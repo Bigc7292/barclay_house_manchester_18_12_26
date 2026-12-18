@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  MASTER_ASSET_CATALOG,
+  TWOBED_FURNISHING_PLACEMENTS,
+  LOWER_GF_CORE_REPLACEMENTS,
+  LOWER_GF_EXTRA_PLACEMENTS,
+  LOWER_GF_EXTERIOR_PLACEMENTS,
+} from './furnishingManifest';
+import { LOWER_GF_FURNITURE, northFacadeZ } from './lowerGfPlan';
+
+test('single armchair matching 2-seater sofa is completely removed across all units', () => {
+  assert.equal('armchair_accent' in MASTER_ASSET_CATALOG, false);
+  assert.equal('armchair' in LOWER_GF_CORE_REPLACEMENTS, false);
+
+  for (const furn of LOWER_GF_FURNITURE) {
+    assert.notEqual(furn.id, 'g13_chair');
+    assert.notEqual(furn.id, 'g11_chair');
+    assert.notEqual(String(furn.kind), 'armchair');
+  }
+
+  for (const placement of [
+    ...TWOBED_FURNISHING_PLACEMENTS,
+    ...LOWER_GF_EXTRA_PLACEMENTS,
+    ...LOWER_GF_EXTERIOR_PLACEMENTS,
+  ]) {
+    assert.notEqual(placement.id, 'tb_armchair');
+    assert.notEqual(String(placement.assetKey), 'armchair_accent');
+  }
+});
+
+test('2-seater sofas and wooden dining chairs remain intact across all units', () => {
+  assert.ok('sofa_main' in MASTER_ASSET_CATALOG);
+  assert.ok('dining_chair' in MASTER_ASSET_CATALOG);
+
+  const lgfSofas = LOWER_GF_FURNITURE.filter((f) => f.kind === 'sofa');
+  assert.equal(lgfSofas.length, 3);
+
+  const lgfDiningSets = LOWER_GF_FURNITURE.filter((f) => f.kind === 'dining_set');
+  assert.equal(lgfDiningSets.length, 3);
+
+  const tbDiningChairs = TWOBED_FURNISHING_PLACEMENTS.filter(
+    (p) => p.assetKey === 'dining_chair'
+  );
+  assert.equal(tbDiningChairs.length, 4);
+});
+
+test('G.11 wardrobe sits flush in NW corner and mirror clears both wardrobe and doorway stub', () => {
+  const wardrobe = LOWER_GF_FURNITURE.find((f) => f.id === 'g11_wardrobe');
+  const mirror = LOWER_GF_EXTRA_PLACEMENTS.find((p) => p.id === 'g11_bed_mirror');
+  assert.ok(wardrobe);
+  assert.ok(mirror);
+
+  const p2Start = [3.5, northFacadeZ(3.5)] as const;
+  const p2End = [5.15, 4.8] as const;
+  const dx = p2End[0] - p2Start[0];
+  const dz = p2End[1] - p2Start[1];
+  const len = Math.hypot(dx, dz);
+  const ux = dx / len;
+  const uz = dz / len;
+
+  const along = (pos: readonly [number, number, number]) =>
+    (pos[0] - p2Start[0]) * ux + (pos[2] - p2Start[1]) * uz;
+
+  const wardrobeAlong = along(wardrobe.position);
+  const mirrorAlong = along(mirror.position);
+  const stubNorthFaceAlong = (-2.85 - p2Start[1]) / uz - 0.066;
+
+  // Wardrobe (half-width ~0.50m) starts cleanly past corner (~0.14m)
+  assert.ok(wardrobeAlong - 0.50 > 0.14, `wardrobe north edge clips corner: ${wardrobeAlong}`);
+  // Mirror (half-width 0.28m) sits south of wardrobe without overlap and north of doorway stub
+  assert.ok(mirrorAlong - 0.28 > wardrobeAlong + 0.50 + 0.15, 'mirror overlaps wardrobe');
+  assert.ok(mirrorAlong + 0.28 < stubNorthFaceAlong - 0.25, 'mirror clips doorway stub');
+});
