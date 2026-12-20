@@ -1,14 +1,21 @@
 import fs from 'node:fs';
+import { addRoofFinish } from './roof-finish.mjs';
 
-// Material-only sample. All original geometry and original GLB bytes retained.
+// Map-only finish. The source GLB and its geometry are unchanged.
 const original=fs.readFileSync('public/hero4c.glb');
 const size=original.readUInt32LE(12);
 const json=JSON.parse(original.subarray(20,20+size).toString());
-const roof=json.materials.find(m=>m.name.startsWith('Roof'));
-roof.pbrMetallicRoughness={baseColorFactor:[.285,.311,.350,1],metallicFactor:0,roughnessFactor:.82};
+const roofIndex=json.materials.findIndex(m=>m.name.startsWith('Roof'));
+const roof=json.materials[roofIndex];
+roof.pbrMetallicRoughness={baseColorFactor:[.335,.352,.377,1],metallicFactor:0,roughnessFactor:.81};
+for(const material of json.materials) {
+  if (/^(Portland_stone|Burmantofts_white_glazed_faience)/.test(material.name)) {
+    material.pbrMetallicRoughness.baseColorFactor=[.64,.60,.53,1];
+  }
+}
 const enclosure=json.nodes.find(n=>n.name==='HERO_roof_tower');
 const dark=json.materials.length;
-json.materials.push({name:'Enclosure - dark visual sample',pbrMetallicRoughness:{baseColorFactor:[.025,.028,.033,1],metallicFactor:0,roughnessFactor:.68}});
+json.materials.push({name:'Enclosure - dark ribbed finish',pbrMetallicRoughness:{baseColorFactor:[.072,.076,.081,1],metallicFactor:0,roughnessFactor:.68}});
 const newMesh=structuredClone(json.meshes[enclosure.mesh]);
 newMesh.primitives.forEach(p=>p.material=dark);
 enclosure.mesh=json.meshes.push(newMesh)-1;
@@ -32,9 +39,15 @@ delete json.extensionsUsed;
 const [east,up,south]=json.nodes.find(n=>n.name==='HERO_body').translation;
 const scene=json.scenes[json.scene??0];
 scene.nodes=[json.nodes.push({name:'Barclay project origin',children:scene.nodes,translation:[-east,-up,-south]})-1];
+const binHeader=Buffer.from(original.subarray(20+size,28+size));
+if(binHeader.readUInt32LE(4)!==0x004e4942 || binHeader.readUInt32LE(0)!==original.length-28-size) {
+  throw Error('Expected a single GLB binary chunk');
+}
+const binary=addRoofFinish(json,original.subarray(28+size),roofIndex,dark);
+binHeader.writeUInt32LE(binary.length,0);
 const meta=Buffer.from(JSON.stringify(json));
 const aligned=Buffer.concat([meta,Buffer.alloc((4-meta.length%4)%4,32)]);
-const native=Buffer.concat([h,aligned,original.subarray(20+size)]);
+const native=Buffer.concat([h,aligned,binHeader,binary]);
 native.writeUInt32LE(native.length,8);
 native.writeUInt32LE(aligned.length,12);
 fs.writeFileSync('public/hybrid/barclay-maps.glb',native);

@@ -1065,7 +1065,7 @@ function Map3DViewport({
             onClick={()=>{setNativeError(false);setCustom(v=>!v)}}>
             {custom?'Show Google original':'Show project model'}
           </button>
-          <p role="status" className="mt-1 max-w-60 text-[11px] text-zinc-300">{nativeError?'Replacement unavailable. Original map selected.':custom?'Project model preview · Alignment and finish not yet verified':'Google imagery may predate refurbishment.'}</p>
+          <p role="status" className="mt-1 max-w-60 text-[11px] text-zinc-300">{nativeError?'Replacement unavailable. Original map selected.':custom?'Project model preview · Finish details remain indicative':'Google imagery may predate refurbishment.'}</p>
         </div>
       )}
       {todPreset.mapSkyGradient !== 'none' && (

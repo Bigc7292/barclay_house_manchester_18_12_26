@@ -127,3 +127,7 @@ This document provides a comprehensive, item-by-item record of the architectural
 ### Maps alignment follow-up
 
 - Added a Maps-only orientation candidate, kept the unverified overlay opt-in, and synchronized the address bar with the active view and preset. See [the development log](docs/GOOGLE-REVIEW.md#follow-up-map-alignment-and-shareable-views) for validation scope.
+
+### Reference-led map exterior finish
+
+- Added embedded membrane and ribbed enclosure textures and adjusted the map façade colour using contractor photos. The alignment, geometry and Google mesh mask are unchanged. See [the development log](docs/GOOGLE-REVIEW.md#reference-led-exterior-finish).

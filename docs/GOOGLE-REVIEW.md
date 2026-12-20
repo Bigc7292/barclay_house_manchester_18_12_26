@@ -35,3 +35,13 @@ Explore starts with general navigation and plans. Professional exposes measureme
 - The address bar now follows the active view and camera preset without creating a history entry for every change. The copy button uses the same URL.
 - The roof remains indicative. The original setting in this app already uses Maps JavaScript 3D under the existing Google Maps Platform key; that does not establish the Manchester imagery capture date or a newer paid imagery tier. Compare the original view with dated, current references before drawing a conclusion.
 - No production or basement changes.
+
+## Reference-led exterior finish
+
+Street Front and a high-angle preview capture confirmed the model was upright, with the correct frontage and a readable entrance. The images did not establish survey-grade placement or justify expanding the Google mesh mask. Orientation, position, footprint, and original map defaults are unchanged.
+
+The roofer's [completed-work case study](https://www.enviroplyroofing.co.uk/case-study/barclay-house/) and [street-side](https://www.enviroplyroofing.co.uk/wp-content/uploads/2026/09/Barclay-House-1-1024x576.jpg) and [canal-side](https://www.enviroplyroofing.co.uk/wp-content/uploads/2026/09/Barclay-House-2-1024x576.jpg) photographs show welded lead-grey membrane, vertical enclosure ribs, and lighter stone. The Maps GLB uses small generated, embedded textures for the membrane and enclosure and a lighter stone colour. Texture repeat sizes and colours are indicative, not a measured match; the source photos are not embedded.
+
+The model does not add railings, plant, drainage positions, or alter enclosure geometry without measurements or additional evidence. The standalone model, interiors and basement are unchanged. Compare the preview in Aerial and Street Front, checking for visible seams and ribs without moiré and for a brighter, less yellow frontage.
+
+Validation: type-check, all 18 tests and the production build passed. Khronos glTF Validator reported zero errors and the same three existing tangent warnings as the previous overlay; the GLB grew by 4,768 bytes. Live Google Maps texture rendering still needs a preview check.

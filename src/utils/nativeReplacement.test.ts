@@ -21,7 +21,28 @@ test('native model retains the project geometry, recentres once and uses core PB
  assertNativeAsset(Uint8Array.from(b).buffer);
  const d=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
  assert.equal(JSON.stringify(d).includes('"extensions"'),false);
- assert.deepEqual(b.subarray(20+b.readUInt32LE(12)),source.subarray(20+source.readUInt32LE(12)));
+ const originalBin=source.subarray(28+source.readUInt32LE(12));
+ const newBin=b.subarray(28+b.readUInt32LE(12));
+ assert.deepEqual(newBin.subarray(0,originalBin.length),originalBin);
+ assert.equal(b.readUInt32LE(20+b.readUInt32LE(12)),newBin.length);
+ assert.ok(newBin.length-originalBin.length < 256*1024);
+ const finishes=d.materials.map((m:{name:string})=>m.name).filter((n:string)=>n.startsWith('Roof') || n.startsWith('Enclosure -'));
+ assert.equal(finishes.length,2);
+ for(const name of finishes) {
+   const material=d.materials.findIndex((m:{name:string})=>m.name===name);
+   const texture=d.textures[d.materials[material].pbrMetallicRoughness.baseColorTexture.index];
+   const image=d.images[texture.source];
+   assert.equal(image.mimeType,'image/png');
+   const view=d.bufferViews[image.bufferView];
+   assert.equal(newBin.subarray(view.byteOffset,view.byteOffset+8).toString('hex'),'89504e470d0a1a0a');
+   const primitives=d.meshes.flatMap((m:{primitives:{material:number,attributes:Record<string,number>}[]})=>m.primitives).filter((p:{material:number})=>p.material===material);
+   assert.ok(primitives.length>0);
+   for(const p of primitives) {
+     const uv=d.accessors[p.attributes.TEXCOORD_0];
+     assert.equal(uv.type,'VEC2');
+     assert.equal(uv.count,d.accessors[p.attributes.POSITION].count);
+   }
+ }
  const root=d.nodes[d.scenes[d.scene??0].nodes[0]];
  const body=d.nodes.find((n:{name:string})=>n.name==='HERO_body');
  assert.ok(root.children.includes(d.nodes.indexOf(body)));
