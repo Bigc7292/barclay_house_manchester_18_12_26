@@ -70,6 +70,7 @@ export function Exterior({
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false;
     renderer.toneMapping = T.ACESFilmicToneMapping;
     el.append(renderer.domElement);
@@ -93,6 +94,7 @@ export function Exterior({
       far: 180,
     });
     sun.shadow.normalBias = 0.035;
+    sun.shadow.radius = 2.5;
     sun.shadow.bias = -0.00012;
     const canalSky = new T.DirectionalLight(0xc7d9ee, 0);
     canalSky.position.set(7, 34, -42);
@@ -116,7 +118,7 @@ export function Exterior({
         'varying vec2 exteriorGroundXZ;\nuniform vec4 groundBounds;\n' +
         shader.fragmentShader.replace(
           'opacity * ( 1.0 - getShadowMask() )',
-          'opacity * ( 1.0 - getShadowMask() ) * mix(1.0, 0.38, smoothstep(1.5, 15.0, length(exteriorGroundXZ - clamp(exteriorGroundXZ, groundBounds.xy, groundBounds.zw))))',
+          'opacity * ( 1.0 - getShadowMask() ) * (1.0 - smoothstep(0.0, 12.0, length(exteriorGroundXZ - clamp(exteriorGroundXZ, groundBounds.xy, groundBounds.zw))))',
         );
     };
 

@@ -28,6 +28,13 @@ export function refurbish(model: T.Group) {
       m.roughness = 0.82;
     }
     if (m instanceof T.MeshStandardMaterial) {
+      // Both upper faience variants inherit the limestone scan in the GLB.
+      // Retain its colour and joints, but soften the relief under the glaze.
+      if (m.name === 'Burmantofts_white_glazed_faience.001' ||
+          m.name === 'Burmantofts_white_glazed_faience.001 / indicative ashlar joints') {
+        m.roughness = 0.59;
+        m.normalScale.set(0.11, 0.11);
+      }
       finishWindowFrame(m);
       if (m.name.startsWith('Glass')) glazing.add(m);
     }
