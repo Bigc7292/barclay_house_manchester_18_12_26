@@ -112,10 +112,8 @@ function parseInitialUrlState(): InitialUrlState {
   try {
     const q = new URLSearchParams(window.location.search);
     const space = q.get('space');
-    if (space === 'map3d' || space === 'lowergf') {
+    if (space === 'map3d' || space === 'lowergf' || space === 'interior') {
       defaults.viewMode = space;
-    } else if (space === 'interior') {
-      defaults.viewMode = 'lowergf';
     }
     const tod = q.get('tod') as TimeOfDayKey | null;
     if (tod && tod in TIME_OF_DAY_PRESETS) {
@@ -219,7 +217,10 @@ export default function App() {
 
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
 
-  const [showBuilding, setShowBuilding] = useState(() => new URLSearchParams(location.search).get('space') === 'building' || (!apiKey && !new URLSearchParams(location.search).has('space')));
+  const [showBuilding, setShowBuilding] = useState(() => {
+    const params = new URLSearchParams(location.search);
+    return params.get('space') === 'building' || (!params.has('space') && !params.has('preset'));
+  });
   const [buildingPreset,setBuildingPreset] = useState(() => buildingView(new URLSearchParams(location.search).get('preset')));
   const [viewMode, setViewMode] = useState<AppViewMode>(initialUrlState.viewMode);
   const exterior = viewMode === 'map3d' && showBuilding;
@@ -551,9 +552,9 @@ export default function App() {
     setSectionPanelOpen(false);
     setSectionHeightM(null);
     setSolarHour(null);
-    const resolvedNext: AppViewMode = next === 'interior' ? 'lowergf' : next;
-    setViewMode(resolvedNext);
-    if (resolvedNext === 'lowergf') {
+    setViewMode(next);
+    if (next === 'interior') setLastInteriorSpace('interior');
+    if (next === 'lowergf') {
       setLastInteriorSpace('lowergf');
       setLgfUnit('all');
       setLgfPreset('lgf_all');
@@ -1012,7 +1013,7 @@ export default function App() {
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Loading view…</div>}>
         {exterior ? (
           <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
-            enter={()=>switchMode('lowergf')} touring={tourActive}/>
+            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive}/>
         ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}

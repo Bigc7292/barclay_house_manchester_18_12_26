@@ -1,6 +1,6 @@
 import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/barclayGeo';
 
-export const nativeAsset = '/hybrid/barclay-maps.glb';
+export const nativeAsset = '/barclay-heritage.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{
   const {lat,lng}=localXZToLatLng(x,z);
   return {lat,lng};

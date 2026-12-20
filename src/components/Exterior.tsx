@@ -1,3 +1,4 @@
+import { nativeAsset } from '../utils/nativeReplacement';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -112,7 +113,7 @@ export function Exterior({
       camera.position
         .fromArray(preset.eye)
         .sub(controls.target)
-        .multiplyScalar(Math.max(1, 0.87 / camera.aspect))
+        .multiplyScalar(Math.max(1, 1.06 / camera.aspect))
         .add(controls.target);
       controls.update();
       render();
@@ -126,9 +127,10 @@ export function Exterior({
       sun.intensity = night ? 0.85 : 2.3;
       sky.intensity = night ? 0.35 : gold ? 1 : 1.55;
       scene.environmentIntensity = night ? 0.12 : 0.36;
-      windows.forEach((m) =>
-        m.emissive.set(night ? 0xffb45e : gold ? 0x644229 : 0),
-      );
+      windows.forEach((m) => {
+        m.emissiveMap = m.map;
+        m.emissive.set(night ? 0xffb45e : gold ? 0x644229 : 0);
+      });
       renderer.shadowMap.needsUpdate = true;
       render();
     };
@@ -144,7 +146,7 @@ export function Exterior({
     observer.observe(el);
     resize();
     new GLTFLoader()
-      .loadAsync('/hybrid/barclay-maps.glb')
+      .loadAsync(nativeAsset)
       .then(({ scene: model }) => {
         if (disposed) {
           release(model);
@@ -152,7 +154,7 @@ export function Exterior({
         }
         // Undo the Maps-only recentering so the standalone camera presets
         // stay in the original model coordinates.
-        const origin = model.getObjectByName('Barclay project origin');
+        const origin = model.getObjectByName('Barclay_project_origin') ?? model.getObjectByName('Barclay project origin');
         if (origin) model.position.sub(origin.position);
         scene.add(model);
         windows = refurbish(model);
@@ -235,7 +237,7 @@ export function Exterior({
           )}
         </div>
       )}
-      {!touring && <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap">
+      {!touring && <div className="absolute bottom-6 left-1/2 flex w-max max-w-[96vw] -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap">
         <p
           className={
             'text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
@@ -243,8 +245,8 @@ export function Exterior({
         >
           Drag to rotate · Scroll or pinch to zoom
         </p>
-        <div className="flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl sm:flex-nowrap">
-          <div className="flex">
+        <div className="flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
+          <div className="flex flex-wrap justify-center">
             {(Object.keys(views) as BuildingView[]).map((k) => (
               <button
                 key={k}

@@ -195,10 +195,7 @@ const ALL_INTERIOR_SPACES: ReadonlyArray<InteriorSpaceDef> = [
   },
 ];
 
-// Per user request: Hide Two Bed Apartment from main app for now (not deleted)
-export const BARCLAY_INTERIOR_SPACES: ReadonlyArray<InteriorSpaceDef> = ALL_INTERIOR_SPACES.filter(
-  (s) => s.id !== 'interior'
-);
+export const BARCLAY_INTERIOR_SPACES = ALL_INTERIOR_SPACES;
 
 export function getSpaceById(id: InteriorSpaceId): InteriorSpaceDef {
   return BARCLAY_INTERIOR_SPACES.find((s) => s.id === id) ?? BARCLAY_INTERIOR_SPACES[0];
