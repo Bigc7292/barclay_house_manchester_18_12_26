@@ -21,3 +21,9 @@ Set VITE_GOOGLE_MAPS_API_KEY in the existing Vercel project's branch-specific Pr
 4. Review the current geometry against dated evidence before sign-off. Live Google alignment, mobile performance and account configuration are outside the local test run. Revert the review commit on this branch to roll back.
 
 [Mesh flattening](https://developers.google.com/maps/documentation/javascript/3d/mesh-flattening) · [glTF models](https://developers.google.com/maps/documentation/javascript/3d/models) · [Vercel environments](https://vercel.com/docs/environment-variables)
+
+## Viewing modes and preview configuration
+
+The first preview built from fe798d3. The project already serves barclayhousemanchestergf.vercel.app. A VITE_GOOGLE_MAPS_API_KEY override was added for Preview on chatgpt/barclay-house only, using the existing browser key. No changes to production configuration or Google restrictions. Exact preview host for Google referrers is barclayhousemanchester181226-git-2c4ba0-colin-loaders-projects.vercel.app. Localhost access is unnecessary.
+
+Explore starts with general navigation and plans. Professional exposes measurement, inspection, wall and section tools in supported interiors. Presentation starts the existing tour, requests fullscreen where supported, hides the main toolbars and pauses on tab changes. Use the close button or Escape to leave. Check mode changes, pause, replay, share and exit on desktop and mobile before approval. The existing canal illustration and west photograph are different assets. A matched photographic canal view is still missing. No new geometry is inferred.

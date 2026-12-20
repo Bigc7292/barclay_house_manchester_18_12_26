@@ -65,6 +65,7 @@ export interface Map3DMotionVector {
 }
 
 interface GoogleMap3DSurroundingsProps {
+  presenting?: boolean;
   apiKey: string;
   activePreset: ExteriorPresetKey;
   presetNonce: number;
@@ -800,6 +801,7 @@ function BarclayMapController({
 }
 
 function Map3DViewport({
+  presenting,
   activePreset,
   presetNonce,
   navCommand,
@@ -1056,7 +1058,7 @@ function Map3DViewport({
         </Map3D>
       </div>
 
-      {status===APILoadingStatus.LOADED && !selectedLandmarkId && (
+      {!presenting && status===APILoadingStatus.LOADED && !selectedLandmarkId && (
         <div className="absolute left-3 top-12 z-20 max-w-[55%] rounded-lg bg-zinc-950/95 p-2 text-xs text-white">
           <button type="button" className="rounded-md bg-amber-300 px-3 py-2 font-medium text-zinc-950" aria-pressed={custom}
             onClick={()=>{setNativeError(false);setCustom(v=>!v)}}>
@@ -1141,6 +1143,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
         }}
       >
         <Map3DViewport
+          presenting={props.presenting}
           activePreset={props.activePreset}
           presetNonce={props.presetNonce}
           navCommand={props.navCommand}

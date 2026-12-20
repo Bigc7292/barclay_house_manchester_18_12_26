@@ -1,3 +1,4 @@
+import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
 import { buildingView } from './data/buildingViews';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -252,6 +253,12 @@ export default function App() {
 
   // Guided Building Tour & Share Toast state
   const [tourActive, setTourActive] = useState(false);
+  const [professional,setProfessional] = useState(initialUrlState.showWallTypes || sectionPanelOpen);
+  const experience = viewModeFor(tourActive,professional);
+  const tourFullscreen = useRef(false);
+  useEffect(()=>{
+    if (!tourActive && (inspectMode || measureMode || sectionPanelOpen || showWallTypes)) setProfessional(true);
+  },[tourActive,inspectMode,measureMode,sectionPanelOpen,showWallTypes]);
   const [tourPlaying, setTourPlaying] = useState(false);
   const [tourStepIdx, setTourStepIdx] = useState(0);
   const [shareCopied, setShareCopied] = useState(false);
@@ -652,16 +659,42 @@ export default function App() {
     }
   }, [apiKey]);
 
-  const handleToggleTour = useCallback(() => {
-    if (!tourActive) {
-      setTourActive(true);
-      setTourPlaying(true);
-      applyTourStop(0);
-    } else {
-      setTourActive(false);
-      setTourPlaying(false);
+  const present = () => {
+    setSectionPanelOpen(false);
+    setSectionHeightM(null);
+    setSolarHour(null);
+    setShowWallTypes(false);
+    setLgfPlanOpen(false);
+    setTwoBedPlanOpen(false);
+    setOrbitActive(false);
+    setTourActive(true);
+    setTourPlaying(true);
+    applyTourStop(0);
+    if (!document.fullscreenElement && document.fullscreenEnabled) {
+      tourFullscreen.current = true;
+      void document.documentElement.requestFullscreen().catch(()=>{tourFullscreen.current=false;});
     }
-  }, [tourActive, applyTourStop]);
+  };
+
+  useEffect(() => {
+    if (!tourActive) {
+      if (tourFullscreen.current && document.fullscreenElement) void document.exitFullscreen().catch(()=>{});
+      tourFullscreen.current=false;
+      return;
+    }
+    const exit = () => {setTourPlaying(false);setTourActive(false);};
+    const key = (e: KeyboardEvent) => {if(e.key==='Escape') exit();};
+    const fullscreen = () => {if(tourFullscreen.current && !document.fullscreenElement) exit();};
+    const pause = () => {if(document.hidden) setTourPlaying(false);};
+    document.addEventListener('fullscreenchange',fullscreen);
+    document.addEventListener('visibilitychange',pause);
+    document.addEventListener('keydown',key);
+    return ()=>{
+      document.removeEventListener('fullscreenchange',fullscreen);
+      document.removeEventListener('visibilitychange',pause);
+      document.removeEventListener('keydown',key);
+    };
+  },[tourActive]);
 
   useEffect(() => {
     if (!tourActive || !tourPlaying) return;
@@ -763,7 +796,7 @@ export default function App() {
       )}
 
       {/* Top Architectural Header Bar — ultra-slim single row on mobile phones */}
-      <header className="z-30 flex items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
+      {!tourActive && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
         <div className="hidden min-w-0 items-center gap-2 sm:flex sm:gap-3">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-amber-500/40 bg-amber-500/10 text-amber-300 sm:h-7 sm:w-7">
             <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -786,7 +819,7 @@ export default function App() {
         </div>
 
         {/* Primary View & Lighting Controls */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+        <div className="flex max-w-full flex-wrap items-center justify-center gap-1 sm:gap-1.5">
           {/* Mobile: 1-tap Time-of-Day cycler keeps header single-row */}
           <button
             type="button"
@@ -915,19 +948,21 @@ export default function App() {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={handleToggleTour}
-            title={tourActive ? 'Stop guided building tour' : 'Start guided walkthrough tour'}
-            className={`hidden items-center gap-1 border px-2 py-1 text-[11px] font-medium whitespace-nowrap transition md:flex ${
-              tourActive
-                ? 'border-amber-400 bg-amber-500 text-zinc-950'
-                : 'border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-700 hover:text-white'
-            }`}
-          >
-            {tourActive ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 text-amber-400" />}
-            <span>{tourActive ? 'Tour On' : 'Tour'}</span>
-          </button>
+          <select aria-label="Viewing mode" value={experience}
+            className="h-8 max-w-24 rounded border border-amber-500/40 bg-zinc-900 px-1 text-[11px] font-medium text-amber-200 sm:max-w-none sm:px-2 sm:text-xs"
+            onChange={event=>{
+              const mode=event.target.value;
+              if(mode==='presentation') return present();
+              setProfessional(mode==='professional');
+              if(mode==='explore'){
+                setMeasureMode(false);setInspectMode(false);setSectionPanelOpen(false);
+                setSectionHeightM(null);setSolarHour(null);setShowWallTypes(false);
+              }else if(viewMode!=='map3d') setDockOpen(true);
+            }}>
+            <option value="explore">Explore</option>
+            <option value="professional">Professional</option>
+            <option value="presentation">Presentation</option>
+          </select>
 
           <button
             type="button"
@@ -960,7 +995,7 @@ export default function App() {
             <Info className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
         </div>
-      </header>
+      </header>}
 
       {/* Main 3D Viewport */}
       <main className="relative min-h-0 flex-1 overflow-hidden">
@@ -971,6 +1006,7 @@ export default function App() {
         ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}
+            presenting={tourActive}
             activePreset={extPreset}
             presetNonce={presetNonce}
             navCommand={navCommand}
@@ -1038,7 +1074,7 @@ export default function App() {
 
         </Suspense>
         {/* Split Draggable & Retractable Look + Move Pads (Google Maps 3D mode) */}
-        {!exterior && viewMode === 'map3d' && (
+        {!tourActive && !exterior && viewMode === 'map3d' && (
           <ExploreFloatingPads
             camStats={camStats}
             orbitActive={orbitActive}
@@ -1536,7 +1572,7 @@ export default function App() {
 
         {/* Guided Building Tour Playback Bar */}
         {tourActive && (
-          <div className="pointer-events-auto absolute top-3 left-1/2 z-30 flex max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2 border border-amber-500/55 bg-zinc-950/95 px-3 py-1.5 shadow-2xl">
+          <div className="pointer-events-auto absolute bottom-12 left-1/2 z-40 flex w-max max-w-[calc(100vw-24px)] -translate-x-1/2 items-center gap-2 border border-amber-500/55 bg-zinc-950/95 px-3 py-1.5 shadow-2xl">
             <button
               type="button"
               onClick={() => applyTourStop(Math.max(0, tourStepIdx - 1))}
@@ -1548,7 +1584,10 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => setTourPlaying((p) => !p)}
+              onClick={() => {
+                if(!tourPlaying && tourStepIdx===GUIDED_TOUR_STOPS.length-1) applyTourStop(0);
+                setTourPlaying(p=>!p);
+              }}
               aria-label={tourPlaying ? 'Pause guided tour' : 'Resume guided tour'}
               className="flex h-6 w-6 items-center justify-center border border-amber-400 bg-amber-500 text-zinc-950"
             >
@@ -1590,7 +1629,7 @@ export default function App() {
         )}
 
         {/* Collapsible Bottom Architectural Control Dock — shrinks to a compact tab bar when retracted */}
-        {!exterior && <div
+        {!tourActive && !exterior && <div
           className={`pointer-events-none absolute right-0 bottom-9 left-0 z-30 flex flex-col px-3 sm:bottom-8 sm:items-center sm:px-6 ${
             dockOpen ? 'items-center' : 'items-end'
           }`}
@@ -1688,7 +1727,7 @@ export default function App() {
                         <Footprints className="h-3.5 w-3.5" />
                         <span>{lgfWalkMode ? 'Exit Walk' : 'Walk'}</span>
                       </button>
-                      <button
+                      {professional && (<button
                         type="button"
                         onClick={() => toggleMeasureMode()}
                         aria-pressed={measureMode}
@@ -1701,8 +1740,8 @@ export default function App() {
                       >
                         <Ruler className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Measure</span>
-                      </button>
-                      <button
+                      </button>)}
+                      {professional && (<button
                         type="button"
                         onClick={() => toggleInspectMode()}
                         aria-pressed={inspectMode}
@@ -1715,8 +1754,8 @@ export default function App() {
                       >
                         <Search className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Inspect</span>
-                      </button>
-                      <button
+                      </button>)}
+                      {professional && (<button
                         type="button"
                         onClick={() => setSectionPanelOpen((o) => !o)}
                         aria-pressed={sectionPanelOpen || sectionHeightM !== null}
@@ -1728,7 +1767,7 @@ export default function App() {
                         }`}
                       >
                         <Scissors className="h-3.5 w-3.5" />
-                      </button>
+                      </button>)}
                       <button
                         type="button"
                         onClick={() => setLgfPlanOpen(true)}
@@ -1752,7 +1791,7 @@ export default function App() {
                         <Footprints className="h-3.5 w-3.5" />
                         <span>{walkMode ? 'Exit Walk' : 'Walk'}</span>
                       </button>
-                      <button
+                      {professional && (<button
                         type="button"
                         onClick={() => toggleMeasureMode()}
                         aria-pressed={measureMode}
@@ -1765,8 +1804,8 @@ export default function App() {
                       >
                         <Ruler className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Measure</span>
-                      </button>
-                      <button
+                      </button>)}
+                      {professional && (<button
                         type="button"
                         onClick={() => toggleInspectMode()}
                         aria-pressed={inspectMode}
@@ -1779,8 +1818,8 @@ export default function App() {
                       >
                         <Search className="h-3.5 w-3.5" />
                         <span className="hidden sm:inline">Inspect</span>
-                      </button>
-                      <button
+                      </button>)}
+                      {professional && (<button
                         type="button"
                         onClick={() => setSectionPanelOpen((o) => !o)}
                         aria-pressed={sectionPanelOpen || sectionHeightM !== null}
@@ -1792,7 +1831,7 @@ export default function App() {
                         }`}
                       >
                         <Scissors className="h-3.5 w-3.5" />
-                      </button>
+                      </button>)}
                       <button
                         type="button"
                         onClick={() => setTwoBedPlanOpen(true)}
@@ -2060,7 +2099,7 @@ export default function App() {
                       <Footprints className="h-3.5 w-3.5" />
                       <span>{lgfWalkMode ? 'Exit Walk' : 'Walk'}</span>
                     </button>
-                    <button
+                    {professional && (<button
                       type="button"
                       onClick={() => toggleMeasureMode()}
                       aria-pressed={measureMode}
@@ -2073,8 +2112,8 @@ export default function App() {
                     >
                       <Ruler className="h-3.5 w-3.5" />
                       <span>Measure</span>
-                    </button>
-                    <button
+                    </button>)}
+                    {professional && (<button
                       type="button"
                       onClick={() => toggleInspectMode()}
                       aria-pressed={inspectMode}
@@ -2087,8 +2126,8 @@ export default function App() {
                     >
                       <Search className="h-3.5 w-3.5" />
                       <span>Inspect</span>
-                    </button>
-                    <button
+                    </button>)}
+                    {professional && (<button
                       type="button"
                       onClick={() => setSectionPanelOpen((o) => !o)}
                       aria-pressed={sectionPanelOpen || sectionHeightM !== null}
@@ -2101,8 +2140,8 @@ export default function App() {
                     >
                       <Scissors className="h-3.5 w-3.5" />
                       <span>Cut &amp; Sun</span>
-                    </button>
-                    <button
+                    </button>)}
+                    {professional && (<button
                       type="button"
                       onClick={() => setShowWallTypes((v) => !v)}
                       className={`flex items-center gap-1 border px-2.5 py-1 text-xs whitespace-nowrap transition ${
@@ -2113,7 +2152,7 @@ export default function App() {
                     >
                       <Layers className="h-3.5 w-3.5" />
                       <span>Wall Types</span>
-                    </button>
+                    </button>)}
                     <button
                       type="button"
                       onClick={() => setLgfPlanOpen(true)}
@@ -2143,7 +2182,7 @@ export default function App() {
                       <Footprints className="h-3.5 w-3.5" />
                       <span>{walkMode ? 'Exit Walk' : 'Walk'}</span>
                     </button>
-                    <button
+                    {professional && (<button
                       type="button"
                       onClick={() => toggleMeasureMode()}
                       aria-pressed={measureMode}
@@ -2156,8 +2195,8 @@ export default function App() {
                     >
                       <Ruler className="h-3.5 w-3.5" />
                       <span>Measure</span>
-                    </button>
-                    <button
+                    </button>)}
+                    {professional && (<button
                       type="button"
                       onClick={() => toggleInspectMode()}
                       aria-pressed={inspectMode}
@@ -2170,8 +2209,8 @@ export default function App() {
                     >
                       <Search className="h-3.5 w-3.5" />
                       <span>Inspect</span>
-                    </button>
-                    <button
+                    </button>)}
+                    {professional && (<button
                       type="button"
                       onClick={() => setSectionPanelOpen((o) => !o)}
                       aria-pressed={sectionPanelOpen || sectionHeightM !== null}
@@ -2184,7 +2223,7 @@ export default function App() {
                     >
                       <Scissors className="h-3.5 w-3.5" />
                       <span>Cut &amp; Sun</span>
-                    </button>
+                    </button>)}
                     <button
                       type="button"
                       onClick={() => setTwoBedPlanOpen(true)}

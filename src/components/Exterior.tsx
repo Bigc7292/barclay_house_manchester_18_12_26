@@ -231,7 +231,7 @@ export function Exterior({
           )}
         </div>
       )}
-      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap">
+      {!touring && <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap">
         <p
           className={
             'text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
@@ -269,7 +269,7 @@ export function Exterior({
             Explore interiors <ArrowRight size={15} />
           </button>
         </div>
-      </div>
+      </div>}
     </section>
   );
 }
