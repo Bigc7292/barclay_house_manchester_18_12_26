@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
 import { assertNativeAsset, attachReplacement, nativeAsset } from '../utils/nativeReplacement';
 
+const yardTrial=new URLSearchParams(location.search).get('yard');
+
 export function NativeBuilding({onFailure}:{onFailure:()=>void}){
   const map=useMap3D();
   useEffect(()=>{
@@ -15,7 +17,7 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
         if(!response.ok)throw Error('Model unavailable');
         assertNativeAsset(await response.arrayBuffer());
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
-        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure);
+        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial);
       }catch{if(!request.signal.aborted)onFailure();}
     }
     void place(map);

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,Quaternion} from 'three';
 import {readFileSync} from 'node:fs';
-import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset} from './nativeReplacement';
+import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset,yardPath} from './nativeReplacement';
 import {BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN} from '../data/barclayGeo';
 
 test('native finish changes only selected masonry colours and ceramic response',()=>{
@@ -207,6 +207,25 @@ test('native map mock reverts on model or flattener errors',()=>{
  assert.equal(failures,1);
  assert.ok(children.every(x=>x.removed));
  }
+});
+test('west yard trial is bounded, optional and removed on failure',()=>{
+  assert.deepEqual(yardPath(null),[]);
+  assert.deepEqual(yardPath('999'),[]);
+  for(const trial of ['narrow','middle','outer']){
+    const {map,children,lib}=harness();
+    let failures=0;
+    const detach=attachReplacement(map,lib,'test',()=>failures++,trial);
+    assert.equal(children.length,3);
+    for(const {lat,lng} of yardPath(trial)){
+      const x=(lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);
+      const z=(BARCLAY_ORIGIN.lat-lat)*111290;
+      assert.ok(x>-28 && x<-23 && z>-15 && z<-5);
+    }
+    children[2].dispatchEvent(new Event('error'));
+    detach();
+    assert.equal(failures,1);
+    assert.ok(children.every(el=>el.removed));
+  }
 });
 test('missing native API does not change the mock map',()=>{
  const {map,children}=harness();

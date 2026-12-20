@@ -12,28 +12,43 @@ export const anchor = {lat: BARCLAY_ORIGIN.lat, lng: BARCLAY_ORIGIN.lng};
 export const mapModelOrientation = {heading: 0, tilt: 270, roll: 0} as const;
 type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DElement'>;
 
+// Preview-only display trials relative to the existing west wall. These offsets
+// are mask margins, not measurements of the hoist. Leave the main ring intact.
+export function yardPath(trial:string|null){
+  const width=trial==='narrow'?2.4:trial==='middle'?3.2:trial==='outer'?3.9:0;
+  if(!width) return [];
+  const [x,z]=BARCLAY_FOOTPRINT_XZ[12];
+  const [endX,endZ]=BARCLAY_FOOTPRINT_XZ[0];
+  return [[0.85,-0.18],[0.85,width],[10,width],[10,-0.18]].map(([along,out])=>{
+    const {lat,lng}=localXZToLatLng(x+along*(endX-x)/(endZ-z)-out,z+along);
+    return {lat,lng};
+  });
+}
+
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
+  const path=yardPath(trial);
+  const elements=[model,zone,...(path.length?[new lib.FlattenerElement({path})]:[])];
   let active=true;
   function detach(){
     if(!active) return;
     active=false;
-    for(const el of [model,zone]){
+    for(const el of elements){
       el.removeEventListener('gmp-error',rollback);
       el.removeEventListener('error',rollback);
       el.remove();
     }
   }
   function rollback(){ if(active){detach();failed();} }
-  for(const el of [model,zone]){
+  for(const el of elements){
     el.addEventListener('gmp-error',rollback);
     el.addEventListener('error',rollback);
   }
-  try {map.append(model,zone);} catch(err){detach();throw err;}
+  try {map.append(...elements);} catch(err){detach();throw err;}
   return detach;
 }
 
