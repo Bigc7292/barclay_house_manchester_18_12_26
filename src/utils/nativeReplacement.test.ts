@@ -229,7 +229,7 @@ test('west yard trial is bounded, optional and removed on failure',()=>{
   }
 });
 test('corner and opposite yard edge are independently reversible',()=>{
-  for(const [mode,count] of [['corner',3],['clean',24]] as const){
+  for(const [mode,count] of [['corner',3],['clean',8]] as const){
     const {map,children,lib}=harness();
     let errors=0;
     const detach=attachReplacement(map,lib,'test',()=>errors++,mode);

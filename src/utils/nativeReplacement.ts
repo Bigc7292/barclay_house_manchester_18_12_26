@@ -53,11 +53,11 @@ function paving(lib:NativeLibrary){
     const left=-37.22-1.36*v;
     return [right+(left-right)*u,-15.17+0.34*u+(24.08-0.46*u)*v];
   };
-  for(let i=0;i<4;i++) for(let row=0;row<5;row++){
-    const a=edges[i], b=edges[i+1], c=row/5, d=(row+1)/5;
+  for(let i=0;i<4;i++){
+    const a=edges[i], b=edges[i+1];
     panels.push(new lib.Polygon3DElement({
-      altitudeMode:'CLAMP_TO_GROUND',fillColor:shades[i],strokeWidth:1,strokeColor:'#453d352b',
-      outerCoordinates:yardRing([point(a,c),point(b,c),point(b,d),point(a,d)]),
+      altitudeMode:'CLAMP_TO_GROUND',fillColor:shades[i],strokeWidth:0,strokeColor:'#00000000',
+      outerCoordinates:yardRing([point(a,0),point(b,0),point(b,1),point(a,1)]),
       drawsOccludedSegments:false
     }));
   }
