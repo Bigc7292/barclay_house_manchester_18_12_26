@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
+import { exteriorLights } from '../three/exteriorLighting';
 
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
@@ -66,7 +67,7 @@ export function Exterior({
     controls.minDistance = 7;
     controls.maxDistance = 240;
     controls.enablePan = false;
-    const sky = new T.HemisphereLight(0xf6faff, 0xdac9b8, 1.6);
+    const sky = new T.HemisphereLight();
     const sun = new T.DirectionalLight();
     sun.castShadow = true;
     sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
@@ -80,6 +81,8 @@ export function Exterior({
     });
     sun.shadow.normalBias = 0.035;
     sun.shadow.bias = -0.00012;
+    const canalSky = new T.DirectionalLight(0xc7d9ee, 0);
+    canalSky.position.set(7, 34, -42);
     const floor = new T.Mesh(
       new T.PlaneGeometry(300, 300),
       new T.ShadowMaterial({ opacity: 0.13 }),
@@ -87,9 +90,26 @@ export function Exterior({
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.48;
     floor.receiveShadow = true;
+    // Keep the strongest shadow near the model, not across the neutral stage.
+    // Bounds come from the actual displayed mesh, not a new site measurement.
+    const groundBounds = { value: new T.Vector4() };
+    floor.material.onBeforeCompile = (shader) => {
+      shader.uniforms.groundBounds = groundBounds;
+      shader.vertexShader = 'varying vec2 exteriorGroundXZ;\n' + shader.vertexShader.replace(
+        '#include <project_vertex>',
+        '#include <project_vertex>\n exteriorGroundXZ = (modelMatrix * vec4(transformed, 1.0)).xz;',
+      );
+      shader.fragmentShader =
+        'varying vec2 exteriorGroundXZ;\nuniform vec4 groundBounds;\n' +
+        shader.fragmentShader.replace(
+          'opacity * ( 1.0 - getShadowMask() )',
+          'opacity * ( 1.0 - getShadowMask() ) * mix(1.0, 0.38, smoothstep(1.5, 15.0, length(exteriorGroundXZ - clamp(exteriorGroundXZ, groundBounds.xy, groundBounds.zw))))',
+        );
+    };
+
     const entry=new T.PointLight(0xffcc89,0,6,2);
     entry.position.set(-0.3,3.4,16.7);
-    scene.add(sun, sky, floor, entry);
+    scene.add(sun, sky, canalSky, floor, entry);
     const pm = new T.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     const env = pm.fromScene(room);
@@ -124,12 +144,17 @@ export function Exterior({
       tod = t;
       const night = t === 'night',
         gold = t === 'golden';
-      sun.position.set(t === 'morning' ? 50 : -46, gold ? 17 : 57, 49);
-      sun.color.set(night ? 0x9cbcff : gold ? 0xffcf99 : t==='morning'?0xeaf3ff:0xfff8ed);
-      sun.intensity = night ? 0.85 : 2.3;
-      sky.intensity = night ? 0.35 : gold ? 1 : 1.55;
-      scene.environmentIntensity = night ? 0.12 : 0.36;
-      entry.intensity=night?14:gold?3:0;
+      const profile = exteriorLights[t];
+      sun.position.fromArray(profile.sun);
+      sun.color.setHex(profile.sunColor);
+      sun.intensity = profile.direct;
+      sky.color.setHex(profile.skyColor);
+      sky.groundColor.setHex(profile.groundColor);
+      sky.intensity = profile.hemisphere;
+      canalSky.intensity = profile.canalFill;
+      scene.environmentIntensity = profile.environment;
+      floor.material.opacity = profile.contactShadow;
+      entry.intensity = profile.entrance;
       windows.forEach((m) => {
         m.emissiveIntensity=night ? (m.userData.lightLevel ?? 0.5) : 0.3;
         m.emissiveMap = m.map;
@@ -161,6 +186,8 @@ export function Exterior({
         const origin = model.getObjectByName('Barclay_project_origin') ?? model.getObjectByName('Barclay project origin');
         if (origin) model.position.sub(origin.position);
         scene.add(model);
+        const bounds = new T.Box3().setFromObject(model);
+        if (!bounds.isEmpty()) groundBounds.value.set(bounds.min.x, bounds.min.z, bounds.max.x, bounds.max.z);
         windows = refurbish(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
