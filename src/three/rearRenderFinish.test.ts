@@ -1,0 +1,38 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {refurbish} from './refurbishment';
+import {rearRenderPixels} from './rearRenderFinish';
+
+test('the canal render detail is deterministic, packed and well bounded',()=>{
+  const a=rearRenderPixels(),b=rearRenderPixels();
+  assert.deepEqual(a,b);
+  assert.equal(a.length,128*128*4);
+  for(let i=0;i<a.length;i+=4){
+    assert.ok(a[i]>=72 && a[i]<=184);
+    assert.ok(a[i+1]>=192 && a[i+1]<=238);
+    assert.equal(a[i+3],255);
+  }
+  assert.ok(new Set(a.filter((_,i)=>i%4===0)).size>30);
+});
+
+test('the rear treatment shares one map and leaves front stone and roof finish separate',()=>{
+  const model=new T.Group();
+  const mesh=(name:string)=>new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial({name}));
+  const a=mesh('Concrete_block'),b=mesh('Concrete_block.001'),stone=mesh('Portland_stone.001'),tower=mesh('Enclosure - dark ribbed finish');
+  tower.name='HERO_roof_tower';
+  model.add(a,b,stone,tower);
+  refurbish(model);
+  assert.ok(a.material.bumpMap);
+  assert.equal(a.material.bumpMap,b.material.roughnessMap);
+  assert.equal(stone.material.bumpMap,null);
+  assert.equal(tower.material.bumpMap,null);
+  assert.equal(a.material.customProgramCacheKey(),'barclay-rear-render-v1');
+  const shader={
+    uniforms:{}, vertexShader:'#include <project_vertex>',
+    fragmentShader:'#define STANDARD\n#include <color_fragment>',
+  };
+  a.material.onBeforeCompile(shader as Parameters<T.MeshStandardMaterial["onBeforeCompile"]>[0], {} as T.WebGLRenderer);
+  assert.match(shader.fragmentShader,/}\s*\n\s*#define STANDARD/);
+  assert.match(shader.fragmentShader,/diffuseColor.rgb \*= 1\.0 - weather/);
+});

@@ -25,3 +25,16 @@ This is not a Google Maps fix. The Google native GLB path does not run Three.js 
 - Dependency install used the committed Bun lockfile. TypeScript, 30 automated tests, and both baseline and candidate production builds passed.
 - Baseline and candidate served the identical shared GLB (SHA-256 `7adcf13565c098e98487fea741c3adf1635bc213e618d089a9907cc8675e3fda`). No new textures, geometry, or runtime dependencies.
 - Matched Chromium software-WebGL renders at 1160 × 770 confirmed the front and canal views load with the new rig. In the final noon comparison, the canal elevation is cooler and easier to read; the refined contact shadow fades away from the wall. The visual pass is not a mobile performance benchmark, Google Maps render, or as-built survey.
+
+## Canal-side render materials
+
+Base and rollback point: production `e64df4e7e0fde09c2d99325f7dbfa5a8cfe647bd`. The prototype canal water is **not** being made the default. This pass improves the building in the ordinary project Canal view; the pre-existing water trial stays opt-in.
+
+| What | Why | How |
+| --- | --- | --- |
+| Fine rear-wall surface grain | A uniform rear finish can read as a flat panel even with better lighting. | Add one shared 128² mipmapped texture, generated in the viewer, carrying subtle pitting and roughness variation. Keep the existing scanned tint and rough matte character. |
+| Restrained dampness and runoff | Exposed render benefits from gentle tonal variation rather than an evenly clean wall. | Layer world-space variation and stronger moisture shading near the base, affecting upright rear and side render only. These are illustrative cues, not measured stains. |
+
+No new geometry, unverified openings, standalone assets, third-party dependencies, or changes to the heritage GLB. The front stone, glazing, doorway inscription, roof, interiors, basement, Google Maps and its mask are unchanged. The new source and this log live in the main project; revert the single release commit to go back.
+
+Validation: type-check, 35 tests and build passed. The renderer test rechecked the actual WebGL shader after catching and fixing a preprocessor line-join error. Matched 1160 × 770 canal renders and a separate front-view smoke check showed no page or shader errors; the water remained off. Both builds used the same shared heritage model (SHA-256 `7adcf13565c098e98487fea741c3adf1635bc213e618d089a9907cc8675e3fda`). This is limited material refinement, not a claim of surveyed exterior detail or a fix for Google’s seam.
