@@ -10,14 +10,14 @@ export const anchor = {lat: BARCLAY_ORIGIN.lat, lng: BARCLAY_ORIGIN.lng};
 // Google tilt is clockwise, so 270° is the +90° right-handed X rotation.
 // Keep this on the map model only, not in the shared glTF.
 export const mapModelOrientation = {heading: 0, tilt: 270, roll: 0} as const;
-type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DElement'>;
+type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DElement'|'Polygon3DElement'>;
 
 // Preview display mask relative to the existing west wall. These offsets
 // are mask margins, not measurements of the hoist. Leave the main ring intact.
 export function yardPath(trial:string|null){
   if(trial==='clean'||trial==='corner') return yardRing([
     [-21.7,-15.1],[-21.7,-16.48],[-23.88,-16.12],[-24.2,-15.24],
-    [-28.7,-15.02],[-28.7,-3.1],[-27.3,-0.55],[-23,-0.55]
+    [-29.25,-15.02],[-29.25,-3.1],[-27.3,-0.55],[-23,-0.55]
   ]);
   if(trial!=='middle') return [];
   const width=2.8;
@@ -38,8 +38,23 @@ function yardRing(points:[number,number][]){
 
 // Keep clear of the apartment block, canal towpath and street gate.
 export function yardEdges(){
-  return yardRing([[-37.3,-12.9],[-32.65,-12.9],[-32.65,5.4],
-    [-25.2,5.4],[-25.2,8.65],[-38.65,8.65],[-37.55,-8.9]]);
+  return yardRing([[-37.3,-14.8],[-32.15,-14.8],[-32.15,5.4],
+    [-24.65,5.4],[-24.65,8.95],[-38.65,8.95],[-37.55,-8.9]]);
+}
+
+// Approximate surface colours, only over the project yard. The centre
+// remains visible and no Google imagery is sampled or stored.
+function paving(lib:NativeLibrary){
+  if(!lib.Polygon3DElement) return [];
+  const strips:[string,[number,number][]][]=[
+    ['#897f73ee',[[-23.22,-15.12],[-29.25,-15.02],[-29.25,-2],[-23.86,-2]]],
+    ['#ad9f8eee',[[-37.3,-14.8],[-32.15,-14.8],[-32.15,5.4],[-38.35,5.4],[-37.55,-8.9]]],
+    ['#a69a8bee',[[-38.35,5.4],[-24.65,5.4],[-24.65,8.95],[-38.65,8.95]]]
+  ];
+  return strips.map(([fillColor,points])=>new lib.Polygon3DElement({
+    altitudeMode:'CLAMP_TO_GROUND',fillColor,strokeWidth:0,strokeColor:'#00000000',
+    outerCoordinates:yardRing(points),drawsOccludedSegments:false
+  }));
 }
 
 // The original map stays in place until local asset validation succeeds.
@@ -51,7 +66,8 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   const path=yardPath(trial);
   const rings=path.length?[path]:[];
   if(trial==='clean') rings.push(yardEdges());
-  const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path}))];
+  const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path})),
+    ...(trial==='clean'?paving(lib):[])];
   let active=true;
   function detach(){
     if(!active) return;
