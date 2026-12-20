@@ -15,11 +15,11 @@ type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DE
 // Preview-only display trials relative to the existing west wall. These offsets
 // are mask margins, not measurements of the hoist. Leave the main ring intact.
 export function yardPath(trial:string|null){
-  const width=trial==='narrow'?2.4:trial==='middle'?3.2:trial==='outer'?3.9:0;
+  const width=trial==='narrow'?2.4:trial==='middle'?2.8:trial==='outer'?3.1:0;
   if(!width) return [];
   const [x,z]=BARCLAY_FOOTPRINT_XZ[12];
   const [endX,endZ]=BARCLAY_FOOTPRINT_XZ[0];
-  return [[0.85,-0.18],[0.85,width],[10,width],[10,-0.18]].map(([along,out])=>{
+  return [[0.32,-0.18],[0.32,width],[6.6,width],[7,3.2],[15,3.2],[15,-0.18]].map(([along,out])=>{
     const {lat,lng}=localXZToLatLng(x+along*(endX-x)/(endZ-z)-out,z+along);
     return {lat,lng};
   });

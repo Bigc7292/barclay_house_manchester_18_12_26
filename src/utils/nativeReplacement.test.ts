@@ -219,7 +219,7 @@ test('west yard trial is bounded, optional and removed on failure',()=>{
     for(const {lat,lng} of yardPath(trial)){
       const x=(lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);
       const z=(BARCLAY_ORIGIN.lat-lat)*111290;
-      assert.ok(x>-28 && x<-23 && z>-15 && z<-5);
+      assert.ok(x>-28 && x<-23 && z>-15.3 && z<0);
     }
     children[2].dispatchEvent(new Event('error'));
     detach();
