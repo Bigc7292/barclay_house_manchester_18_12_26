@@ -300,20 +300,8 @@ function BarclayMapController({
           ? selectedLandmark.route
           : [BARCLAY_ORIGIN, selectedLandmark.position];
 
-    let minLat = pts[0].lat;
-    let maxLat = pts[0].lat;
-    let minLng = pts[0].lng;
-    let maxLng = pts[0].lng;
-    for (const p of pts) {
-      if (p.lat < minLat) minLat = p.lat;
-      if (p.lat > maxLat) maxLat = p.lat;
-      if (p.lng < minLng) minLng = p.lng;
-      if (p.lng > maxLng) maxLng = p.lng;
-    }
-
-    const midLat = (minLat + maxLat) / 2;
-    const midLng = (minLng + maxLng) / 2;
-    const spanMeters = haversineMeters({ lat: minLat, lng: minLng }, { lat: maxLat, lng: maxLng });
+    const {center,heading:bearing,range:overviewRange,spanMeters}=routeCamera(selectedLandmark,pts);
+    const {lat:midLat,lng:midLng}=center;
     const frameKey = `${selectedLandmark.id}:${routeTravelMode}`;
     if(restoredRoute.current===frameKey) return;
     restoredRoute.current=null;
@@ -327,9 +315,6 @@ function BarclayMapController({
       return;
     }
     lastFrameRef.current = { key: frameKey, span: spanMeters };
-
-    const bearing = computeBearingDeg(BARCLAY_ORIGIN, selectedLandmark.position);
-    const overviewRange = Math.min(1300, Math.max(250, spanMeters * 1.45));
 
     onOrbitStateChange?.(false);
     // Assign the route bounds on the ready element. An early flyCameraTo
@@ -824,6 +809,30 @@ function BarclayMapController({
   );
 }
 
+function routeCamera(landmark:StudentLandmark, points:readonly {lat:number;lng:number}[]){
+    const pts=points.length>1?points:[BARCLAY_ORIGIN,landmark.position];
+    let minLat = pts[0].lat;
+    let maxLat = pts[0].lat;
+    let minLng = pts[0].lng;
+    let maxLng = pts[0].lng;
+    for (const p of pts) {
+      if (p.lat < minLat) minLat = p.lat;
+      if (p.lat > maxLat) maxLat = p.lat;
+      if (p.lng < minLng) minLng = p.lng;
+      if (p.lng > maxLng) maxLng = p.lng;
+    }
+
+    const midLat = (minLat + maxLat) / 2;
+    const midLng = (minLng + maxLng) / 2;
+    const spanMeters = haversineMeters({ lat: minLat, lng: minLng }, { lat: maxLat, lng: maxLng });
+    return {
+      center:{lat:midLat,lng:midLng,altitude:44},
+      heading:computeBearingDeg(BARCLAY_ORIGIN,landmark.position),
+      range:Math.min(1300,Math.max(250,spanMeters*1.45)),
+      tilt:46,roll:0,spanMeters,
+    };
+}
+
 function Map3DViewport({
   custom,onCustom,initialPose,savePose,
   activePreset,
@@ -853,7 +862,10 @@ function Map3DViewport({
   const status = useApiLoadingStatus();
   const map3dRef = useRef<Map3DRef | null>(null);
   const [restored]=useState(()=>readPose(initialPose));
-  const initialCam = restored ?? MAP3D_CAMERA_PRESETS[activePreset];
+  const [initialCam]=useState(()=>{
+    const landmark=STUDENT_LANDMARKS.find(l=>l.id===selectedLandmarkId);
+    return restored ?? (landmark ? routeCamera(landmark,landmark.route) : MAP3D_CAMERA_PRESETS[activePreset]);
+  });
   const [nativeError,setNativeError]=useState(false);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
