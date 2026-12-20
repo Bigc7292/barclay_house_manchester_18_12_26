@@ -18,7 +18,9 @@ export function refurbish(model: T.Group) {
     const m = obj.material;
     if (m instanceof T.MeshStandardMaterial && rearRenderName(m.name) && obj.geometry.getAttribute('uv') && !rearDone.has(m)) {
       rearDetail ??= createRearRenderDetail();
-      applyRearRenderFinish(m, rearDetail);
+      // GLTFLoader creates a group for a node with multiple primitives.
+      const fromBody = obj.name === 'HERO_body' || obj.parent?.name === 'HERO_body';
+      applyRearRenderFinish(m, rearDetail, fromBody && m.name === 'Concrete_block');
       rearDone.add(m);
     }
     if (m.name.startsWith('Roof')) {

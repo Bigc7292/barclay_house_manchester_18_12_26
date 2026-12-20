@@ -44,7 +44,7 @@ export function createRearRenderDetail() {
   return map;
 }
 
-export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: T.Texture) {
+export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: T.Texture, canalWall = false) {
   material.bumpMap = detail;
   material.bumpScale = 0.030;
   material.roughnessMap = detail;
@@ -52,13 +52,13 @@ export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: 
   // Retain the source tint and scan. Add restrained weathering only to upright
   // render; do not paint speculative joints, openings or surface repairs.
   material.onBeforeCompile = (shader) => {
-    shader.vertexShader = 'varying vec3 vRearPos;\nvarying float vRearUp;\n' +
+    shader.vertexShader = 'varying vec3 vRearPos;\nvarying vec3 vRearNormal;\n' +
       shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vRearPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
-      vRearUp = abs(normalize(mat3(modelMatrix) * normal).y);`);
+      vRearNormal = normalize(mat3(modelMatrix) * normal);`);
     shader.fragmentShader = `
       varying vec3 vRearPos;
-      varying float vRearUp;
+      varying vec3 vRearNormal;
       float rearHash(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
       }
@@ -69,12 +69,19 @@ export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: 
                    mix(rearHash(k+vec2(0.0,1.0)),rearHash(k+vec2(1.0,1.0)),f.x),f.y);
       }
       ` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
-      float upright = 1.0 - smoothstep(0.17, 0.85, vRearUp);
+      float upright = 1.0 - smoothstep(0.17, 0.85, abs(vRearNormal.y));
       float coarseRear = rearNoise(vRearPos.xz * 0.92 + vec2(0.0, vRearPos.y * 0.55));
       float run = smoothstep(0.63, 0.94, rearNoise(vRearPos.xz * 2.1 + vec2(vRearPos.y * 0.024, 0.0)));
       float plinth = 1.0 - smoothstep(0.05, 3.35, vRearPos.y + (coarseRear - 0.5) * 0.75);
       float weather = upright * (0.15 * plinth * (0.60 + 0.40 * coarseRear) + 0.061 * run);
-      diffuseColor.rgb *= 1.0 - weather + upright * (coarseRear - 0.5) * 0.095;`);
+      diffuseColor.rgb *= 1.0 - weather + upright * (coarseRear - 0.5) * 0.095;
+      ${canalWall ? `// Apply only to the existing canal-facing casing, not roofs or returns.
+      float facingCanal = upright * smoothstep(0.56, 0.88, -vRearNormal.z);
+      vec3 render = diffuseColor.rgb;
+      float renderLuma = dot(render, vec3(0.2126, 0.7152, 0.0722));
+      // Preserve local tonal contrast and texture; take the warm cast off the gray render.
+      vec3 grayRender = mix(render, vec3(renderLuma), 0.65) * vec3(0.85, 0.87, 0.89);
+      diffuseColor.rgb = mix(render, grayRender, facingCanal);` : ''}`);
   };
-  material.customProgramCacheKey = () => 'barclay-rear-render-v1';
+  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v2-canal' : 'barclay-rear-render-v2';
 }
