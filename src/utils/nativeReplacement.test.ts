@@ -211,7 +211,8 @@ test('native map mock reverts on model or flattener errors',()=>{
 test('west yard trial is bounded, optional and removed on failure',()=>{
   assert.deepEqual(yardPath(null),[]);
   assert.deepEqual(yardPath('999'),[]);
-  for(const trial of ['narrow','middle','outer']){
+  assert.deepEqual(yardPath('off'),[]);
+  for(const trial of ['middle']){
     const {map,children,lib}=harness();
     let failures=0;
     const detach=attachReplacement(map,lib,'test',()=>failures++,trial);

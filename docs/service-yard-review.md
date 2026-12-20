@@ -1,5 +1,13 @@
 # West service yard and Building finishes | 20 December 2026
 
+## 21 December 2026 update · preview only
+
+Supersedes the earlier decision below. The project view uses a second flattener along the west wall. Open with yard=off to compare the previous project footprint or model=google to see the original capture. Roll back to 657620b on a new branch for the pre-trial code. Both masks and the model detach together on error.
+
+Checked the existing west endpoints and northwest return against [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ways 100646649, 100646688, 100646671 and 449235693. The three building points agree within about 0.11 m in project coordinates. This confirms registration to the same mapping source, not survey accuracy or utility positions. The mask offsets are visual settings. The original main polygon, surrounding model, basement and GLB are unchanged.
+
+Trial 17401a9 left a blue fragment even when widened. In 42dc9cb the longer 2.4 m test left a red upright. The 2.8 m canal end with 3.2 m farther along the wall cleared both tall structures. Compared at heading 166°, 52° tilt / 85 range, 30° / 68 and 5° / 84. The neighbour, wall, white block and canal edge remained visible. Some residual ground colour and a very dark west elevation remain. Avoid widening into the utilities. Recheck after imagery updates.
+
 ## Maps decision
 
 Production was READY on main at 1dc47d2. Only docs/ASTRA-HANDOVER.md changed after 29113ff. A local backup branch references 1dc47d2. Git connectivity and the heritage model checksum matched the handover.

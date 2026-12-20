@@ -12,11 +12,11 @@ export const anchor = {lat: BARCLAY_ORIGIN.lat, lng: BARCLAY_ORIGIN.lng};
 export const mapModelOrientation = {heading: 0, tilt: 270, roll: 0} as const;
 type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DElement'>;
 
-// Preview-only display trials relative to the existing west wall. These offsets
+// Preview display mask relative to the existing west wall. These offsets
 // are mask margins, not measurements of the hoist. Leave the main ring intact.
 export function yardPath(trial:string|null){
-  const width=trial==='narrow'?2.4:trial==='middle'?2.8:trial==='outer'?3.1:0;
-  if(!width) return [];
+  if(trial!=='middle') return [];
+  const width=2.8;
   const [x,z]=BARCLAY_FOOTPRINT_XZ[12];
   const [endX,endZ]=BARCLAY_FOOTPRINT_XZ[0];
   return [[0.32,-0.18],[0.32,width],[6.6,width],[7,3.2],[15,3.2],[15,-0.18]].map(([along,out])=>{
