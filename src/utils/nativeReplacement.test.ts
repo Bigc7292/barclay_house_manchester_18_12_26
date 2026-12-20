@@ -33,7 +33,7 @@ test('native map mock adds independent house and matching 13-corner mask and res
  const {map,children,lib}=harness();
  const detach=attachReplacement(map,lib,'https://example.invalid/model.glb',()=>assert.fail());
  assert.equal(children.length,2);
- assert.deepEqual(children[0].options,{src:'https://example.invalid/model.glb',position:anchor,altitudeMode:'CLAMP_TO_GROUND',scale:1});
+ assert.deepEqual(children[0].options,{src:'https://example.invalid/model.glb',position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:{heading:0,tilt:270,roll:0},scale:1});
  assert.deepEqual(children[1].options,{path:footprint});
  assert.equal(footprint.length,13);
  for(const [i,p] of footprint.entries()){

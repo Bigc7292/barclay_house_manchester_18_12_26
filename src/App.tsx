@@ -709,8 +709,7 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [tourActive, tourPlaying, tourStepIdx, applyTourStop]);
 
-  const handleCopyShareLink = useCallback(() => {
-    if (typeof window === 'undefined') return;
+  const getCurrentViewUrl = useCallback(() => {
     const url = new URL(window.location.href);
     const q = url.searchParams;
     q.set('space', exterior ? 'building' : viewMode);
@@ -740,13 +739,7 @@ export default function App() {
       if (solarHour !== null) q.set('sun', solarHour.toFixed(2));
       else q.delete('sun');
     }
-    window.history.replaceState({}, '', url.toString());
-    const manualCopy = () => window.prompt('Copy this view link', url.toString());
-    if (!navigator.clipboard) return void manualCopy();
-    navigator.clipboard.writeText(url.toString()).then(() => {
-      setShareCopied(true);
-      window.setTimeout(() => setShareCopied(false), 2200);
-    }, manualCopy);
+    return url.toString();
   }, [
     viewMode, exterior, buildingPreset,
     timeOfDay,
@@ -760,6 +753,23 @@ export default function App() {
     sectionHeightM,
     solarHour,
   ]);
+
+  useEffect(() => {
+    const url = getCurrentViewUrl();
+    if (url !== window.location.href) {
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }, [getCurrentViewUrl]);
+
+  const handleCopyShareLink = useCallback(() => {
+    const url = getCurrentViewUrl();
+    const manualCopy = () => window.prompt('Copy this view link', url);
+    if (!navigator.clipboard) return void manualCopy();
+    navigator.clipboard.writeText(url).then(() => {
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    }, manualCopy);
+  }, [getCurrentViewUrl]);
 
   const currentWaypoint =
     flyWaypoints[Math.max(0, Math.min(flyWaypoints.length - 1, birdsEyeFlyStep))] ?? null;

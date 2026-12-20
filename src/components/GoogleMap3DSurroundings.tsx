@@ -829,7 +829,8 @@ function Map3DViewport({
   const status = useApiLoadingStatus();
   const map3dRef = useRef<Map3DRef | null>(null);
   const initialCam = MAP3D_CAMERA_PRESETS.street;
-  const [custom,setCustom]=useState(true);
+  // The model is opt-in while its alignment and roof are being verified.
+  const [custom,setCustom]=useState(false);
   const [nativeError,setNativeError]=useState(false);
   const revert=useCallback(()=>{setCustom(false);setNativeError(true);},[]);
 
@@ -1064,7 +1065,7 @@ function Map3DViewport({
             onClick={()=>{setNativeError(false);setCustom(v=>!v)}}>
             {custom?'Show Google original':'Show project model'}
           </button>
-          <p role="status" className="mt-1 max-w-60 text-[11px] text-zinc-300">{nativeError?'Replacement unavailable. Original map selected.':custom?'Project model · Indicative finish':'Google imagery may predate refurbishment.'}</p>
+          <p role="status" className="mt-1 max-w-60 text-[11px] text-zinc-300">{nativeError?'Replacement unavailable. Original map selected.':custom?'Project model preview · Alignment and finish not yet verified':'Google imagery may predate refurbishment.'}</p>
         </div>
       )}
       {todPreset.mapSkyGradient !== 'none' && (

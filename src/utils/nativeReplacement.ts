@@ -6,13 +6,17 @@ export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{
   return {lat,lng};
 });
 export const anchor = {lat: BARCLAY_ORIGIN.lat, lng: BARCLAY_ORIGIN.lng};
+// Convert the project axes (east, up, south) to the map axes (east, north, up).
+// Google tilt is clockwise, so 270° is the +90° right-handed X rotation.
+// Keep this on the map model only, not in the shared glTF.
+export const mapModelOrientation = {heading: 0, tilt: 270, roll: 0} as const;
 type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DElement'>;
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
 export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
-  const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',scale:1});
+  const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
   let active=true;
   function detach(){

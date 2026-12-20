@@ -123,3 +123,7 @@ This document provides a comprehensive, item-by-item record of the architectural
 - **Static Analysis**: `tsc --noEmit` completes with zero lint warnings or missing imports.
 - **Collision & Clearance**: Separating Axis Theorem (SAT) verified across all furniture boundaries.
 - **Interactive Features**: Split-level stair navigation, dollhouse cutaway mode, 2D floor plan teleporters, and interactive room inspection functioning across all units.
+
+### Maps alignment follow-up
+
+- Added a Maps-only orientation candidate, kept the unverified overlay opt-in, and synchronized the address bar with the active view and preset. See [the development log](docs/GOOGLE-REVIEW.md#follow-up-map-alignment-and-shareable-views) for validation scope.
