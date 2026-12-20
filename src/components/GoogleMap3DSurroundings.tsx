@@ -219,7 +219,7 @@ function BarclayMapController({
       if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
     };
     const emitStats = () => {
-      if(!el.range || el.range<1) return;
+      if(!el.range || el.range<1 || el.range>30000) return;
       window.clearTimeout(sync);
       sync=window.setTimeout(capture,160);
       const next: Map3DCameraStats = {
@@ -239,10 +239,11 @@ function BarclayMapController({
     };
 
     const onAnimEnd = () => {
+      emitStats();
       onOrbitStateChange?.(false);
     };
 
-    const events = ['gmp-centerchange','gmp-headingchange', 'gmp-tiltchange', 'gmp-rangechange'] as const;
+    const events = ['gmp-centerchange','gmp-headingchange', 'gmp-tiltchange', 'gmp-rangechange','gmp-steadychange'] as const;
     for (const ev of events) el.addEventListener(ev, emitStats);
     el.addEventListener('gmp-animationend', onAnimEnd);
     emitStats();
@@ -282,7 +283,8 @@ function BarclayMapController({
 
   // Frame the full Walk or Drive route from a crisp Bird's-Eye View above Manchester
   useEffect(() => {
-    if (!selectedLandmark || birdsEyeFlyActive || !map3dRef.current) {
+    if (!map3d) return;
+    if (!selectedLandmark || birdsEyeFlyActive) {
       if (!selectedLandmark) lastFrameRef.current = null;
       restoredRoute.current=null;
       return;
@@ -291,6 +293,7 @@ function BarclayMapController({
     const pts =
       resolvedRoute &&
       resolvedRoute.landmarkId === selectedLandmark.id &&
+      resolvedRoute.travelMode === routeTravelMode &&
       resolvedRoute.path.length > 1
         ? resolvedRoute.path
         : selectedLandmark.route.length > 1
@@ -329,17 +332,18 @@ function BarclayMapController({
     const overviewRange = Math.min(1300, Math.max(250, spanMeters * 1.45));
 
     onOrbitStateChange?.(false);
-    map3dRef.current.flyCameraTo({
-      endCamera: {
-        center: { lat: midLat, lng: midLng, altitude: 44 },
-        range: overviewRange,
-        heading: bearing,
-        tilt: 46,
-        roll: 0,
-      },
-      durationMillis: 850,
-    });
+    // Assign the route bounds on the ready element. An early flyCameraTo
+    // can leave the street position or a transient globe range in shared links.
+    const el=map3d as unknown as google.maps.maps3d.Map3DElement;
+    map3dRef.current?.stopCameraAnimation();
+    el.center={lat:midLat,lng:midLng,altitude:44};
+    el.heading=bearing;
+    el.tilt=46;
+    el.range=overviewRange;
+    savePose([midLat,midLng,44,bearing,46,overviewRange].map(x=>x.toFixed(7)).join(','));
   }, [
+    map3d,
+    savePose,
     selectedLandmark,
     resolvedRoute,
     routeTravelMode,

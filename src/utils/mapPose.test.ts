@@ -6,6 +6,7 @@ import {LOWER_GF_PRESETS} from '../data/lowerGfPlan';
 import {GUIDED_TOUR_STOPS} from '../data/guidedTour';
 
 test('Manchester camera restores altitude, orientation and positive range',()=>{
+  assert.equal(readPose('53.474,-2.244,44,142,46,45151'),undefined);
   assert.deepEqual(readPose('53.47413,-2.24421,44,315,62,125.4'),{
     center:{lat:53.47413,lng:-2.24421,altitude:44},heading:315,tilt:62,range:125.4,roll:0
   });
