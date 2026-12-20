@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,Quaternion} from 'three';
 import {readFileSync} from 'node:fs';
-import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset,yardPath} from './nativeReplacement';
+import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset,northInteriorPath,yardPath} from './nativeReplacement';
 import {BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN} from '../data/barclayGeo';
 
 test('Maps west finish preserves the original nodes and adds one yard quad',()=>{
@@ -285,4 +285,43 @@ test('entrance glyphs are upright, centered and registered on the existing stone
  assert.ok(Math.abs(center.y-(a.min[1]+a.max[1])/2)<1e-6);
  assert.ok(center.z>a.max[2]&&center.z<a.max[2]+.01);
  assert.ok(d.materials[t.material].pbrMetallicRoughness.baseColorFactor[0]<d.materials[p.material].pbrMetallicRoughness.baseColorFactor[0]);
+});
+
+
+test('north overlap is opt-in, entirely inside the house footprint, and reversible',()=>{
+  assert.deepEqual(northInteriorPath(null),[]);
+  assert.deepEqual(northInteriorPath('off'),[]);
+  const {map,children,lib}=harness();
+  let errors=0;
+  const detach=attachReplacement(map,lib,'test',()=>errors++,'clean','inside');
+  assert.equal(children.length,9);
+  assert.deepEqual(children[1].options,{path:footprint});
+  const {path}=children[4].options as {path:typeof footprint};
+  assert.deepEqual(path,northInteriorPath('inside'));
+  const asXZ=({lat,lng}:typeof footprint[number]):[number,number]=>[
+    (lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180),
+    (BARCLAY_ORIGIN.lat-lat)*111290,
+  ];
+  const inside=(x:number,z:number)=>{
+    let hits=0;
+    for(const [i,[a,b]] of BARCLAY_FOOTPRINT_XZ.entries()){
+      const [c,d]=BARCLAY_FOOTPRINT_XZ[(i+1)%BARCLAY_FOOTPRINT_XZ.length];
+      const cross=(x-a)*(d-b)-(z-b)*(c-a);
+      if(Math.abs(cross)<1e-6 && x>=Math.min(a,c)-1e-8 && x<=Math.max(a,c)+1e-8 &&
+        z>=Math.min(b,d)-1e-8 && z<=Math.max(b,d)+1e-8) return true;
+      if((b>z)!==(d>z) && x<(c-a)*(z-b)/(d-b)+a) hits++;
+    }
+    return hits%2===1;
+  };
+  assert.equal(path.length,4);
+  const [a,b,c,d]=path.map(asXZ);
+  for(let i=0;i<=20;i++) for(let j=0;j<=20;j++){
+    const u=i/20,v=j/20;
+    const p=(n:0|1)=>a[n]*(1-u)*(1-v)+b[n]*u*(1-v)+c[n]*u*v+d[n]*(1-u)*v;
+    assert.ok(inside(p(0),p(1)));
+  }
+  children[4].dispatchEvent(new Event('gmp-error'));
+  detach();
+  assert.equal(errors,1);
+  assert.ok(children.every(el=>el.removed));
 });

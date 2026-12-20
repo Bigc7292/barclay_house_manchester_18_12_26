@@ -4,6 +4,7 @@ import { assertNativeAsset, attachReplacement, nativeAsset } from '../utils/nati
 
 // Keep the old project view available with yard=off even after switching modes.
 const requestedYard=new URLSearchParams(location.search).get('yard');
+const requestedNorth=new URLSearchParams(location.search).get('north');
 const yardTrial=requestedYard==='off'?null:
   requestedYard==='middle'||requestedYard==='corner'?requestedYard:'clean';
 
@@ -21,7 +22,7 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
         if(!response.ok)throw Error('Model unavailable');
         assertNativeAsset(await response.arrayBuffer());
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
-        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial);
+        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth);
       }catch{if(!request.signal.aborted)onFailure();}
     }
     void place(map);

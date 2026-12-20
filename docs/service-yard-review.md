@@ -35,3 +35,10 @@ The two named Burmantofts materials share the limestone normal and roughness tex
 Local Windows checks used npm with legacy peer resolution and no lockfile write after Bun failed with EBADF in its temporary directory. Run the frozen Bun install in a compatible environment before release. Type check, tests and build passed on baseline (37 tests) and preview (38 tests). Build warnings include large chunks and Vite config compatibility. Compare front noon and night, roof and canal in software WebGL. Physical device performance remains open.
 
 No changes to the shared GLB, Maps placement, basement, water, routes or interiors. Roll back by reverting the preview change. Production remains separate.
+
+
+## North façade overlap diagnostic (opt-in)
+
+At the 213° Maps view, Google's old blue window grid bleeds through the project façade. This opt-in adds a second, convex flattener overlapping only a narrow band inside the existing OSM 100646649 building ring. It tests whether a separate ring avoids incomplete flattening at the rear edge. The band is diagnostic, not a survey or a new building footprint. No point is north of the existing rear wall segment, and the existing main and west yard masks, model, paving, and default view remain unchanged.
+
+Append `&north=inside` to the 213° project preview link, compare against the same link without the flag, then repeat at an oblique canal view. Reject the candidate unless the blue strip is visibly reduced, window detail and both permanent canal edges are preserved, and Show Google original is unchanged. Remove the flag to roll back immediately. This does not target the east corner/yellow marking, where the stair and access geometry are not independently resolved. No visual outcome is claimed until an authenticated Maps render has been compared.

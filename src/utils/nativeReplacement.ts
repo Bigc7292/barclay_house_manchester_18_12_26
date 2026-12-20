@@ -36,6 +36,15 @@ function yardRing(points:[number,number][]){
   });
 }
 
+/** Test a separate convex flattener without expanding the mapped building envelope. */
+export function northInteriorPath(trial:string|null) {
+  if(trial!=='inside') return [];
+  // OSM 100646649: exact north segment; the trial inset runs south, not toward the towpath.
+  const [westX,westZ]=BARCLAY_FOOTPRINT_XZ[10];
+  const [eastX,eastZ]=BARCLAY_FOOTPRINT_XZ[9];
+  const inset=2; // Diagnostic width only; does not describe a measured structure.
+  return yardRing([[westX,westZ],[eastX,eastZ],[eastX,eastZ+inset],[westX,westZ+inset]]);
+}
 // Keep clear of the apartment block, canal towpath and street gate.
 export function yardEdges(){
   return yardRing([[-36.15,-14.8],[-32.15,-14.8],[-32.15,5.4],
@@ -66,13 +75,15 @@ function paving(lib:NativeLibrary){
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
   const path=yardPath(trial);
   const rings=path.length?[path]:[];
   if(trial==='clean') rings.push(yardEdges());
+  const north=northInteriorPath(northTrial);
+  if(north.length) rings.push(north);
   const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path})),
     ...(trial==='clean'?paving(lib):[])];
   let active=true;
