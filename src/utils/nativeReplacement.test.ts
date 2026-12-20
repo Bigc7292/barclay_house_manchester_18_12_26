@@ -228,6 +228,27 @@ test('west yard trial is bounded, optional and removed on failure',()=>{
     assert.ok(children.every(el=>el.removed));
   }
 });
+test('corner and opposite yard edge are independently reversible',()=>{
+  for(const [mode,count] of [['corner',3],['clean',4]] as const){
+    const {map,children,lib}=harness();
+    let errors=0;
+    const detach=attachReplacement(map,lib,'test',()=>errors++,mode);
+    assert.equal(children.length,count);
+    for(const el of children.slice(2)){
+      const {path}=el.options as {path:typeof footprint};
+      for(const p of path){
+        const x=(p.lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);
+        const z=(BARCLAY_ORIGIN.lat-p.lat)*111290;
+        assert.ok(z>-16.5 && z<8.7 && x>-38.7 && x<-21.6);
+        if(x<-32) assert.ok(z>-13 && x>-38.03-(z+9.64)*0.09);
+      }
+    }
+    children[count-1].dispatchEvent(new Event('gmp-error'));
+    detach();
+    assert.equal(errors,1);
+    assert.ok(children.every(el=>el.removed));
+  }
+});
 test('missing native API does not change the mock map',()=>{
  const {map,children}=harness();
  assert.throws(()=>attachReplacement(map,{} as google.maps.Maps3DLibrary,'',()=>{}));

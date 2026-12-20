@@ -15,6 +15,10 @@ type NativeLibrary = Pick<google.maps.Maps3DLibrary,'FlattenerElement'|'Model3DE
 // Preview display mask relative to the existing west wall. These offsets
 // are mask margins, not measurements of the hoist. Leave the main ring intact.
 export function yardPath(trial:string|null){
+  if(trial==='clean'||trial==='corner') return yardRing([
+    [-21.7,-15.1],[-21.7,-16.48],[-23.88,-16.12],[-24.2,-15.24],
+    [-28.7,-15.02],[-28.7,-3.1],[-27.3,-0.55],[-23,-0.55]
+  ]);
   if(trial!=='middle') return [];
   const width=2.8;
   const [x,z]=BARCLAY_FOOTPRINT_XZ[12];
@@ -25,6 +29,19 @@ export function yardPath(trial:string|null){
   });
 }
 
+function yardRing(points:[number,number][]){
+  return points.map(([x,z])=>{
+    const {lat,lng}=localXZToLatLng(x,z);
+    return {lat,lng};
+  });
+}
+
+// Keep clear of the apartment block, canal towpath and street gate.
+export function yardEdges(){
+  return yardRing([[-37.3,-12.9],[-32.65,-12.9],[-32.65,5.4],
+    [-25.2,5.4],[-25.2,8.65],[-38.65,8.65],[-37.55,-8.9]]);
+}
+
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
 export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null) {
@@ -32,7 +49,9 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
   const path=yardPath(trial);
-  const elements=[model,zone,...(path.length?[new lib.FlattenerElement({path})]:[])];
+  const rings=path.length?[path]:[];
+  if(trial==='clean') rings.push(yardEdges());
+  const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path}))];
   let active=true;
   function detach(){
     if(!active) return;

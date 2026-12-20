@@ -3,7 +3,9 @@ import { useMap3D } from '@vis.gl/react-google-maps/3d';
 import { assertNativeAsset, attachReplacement, nativeAsset } from '../utils/nativeReplacement';
 
 // Keep the old project view available with yard=off even after switching modes.
-const yardTrial=new URLSearchParams(location.search).get('yard')==='off'?null:'middle';
+const requestedYard=new URLSearchParams(location.search).get('yard');
+const yardTrial=requestedYard==='off'?null:
+  requestedYard==='clean'||requestedYard==='corner'?requestedYard:'middle';
 
 export function NativeBuilding({onFailure}:{onFailure:()=>void}){
   const map=useMap3D();
