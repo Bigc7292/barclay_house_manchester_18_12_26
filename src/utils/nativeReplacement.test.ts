@@ -26,7 +26,7 @@ test('native model retains source geometry bytes, recentres once and uses core P
  const newBin=b.subarray(28+b.readUInt32LE(12));
  assert.deepEqual(newBin.subarray(0,originalBin.length),originalBin);
  assert.equal(b.readUInt32LE(20+b.readUInt32LE(12)),newBin.length);
- assert.ok(newBin.length-originalBin.length < 256*1024);
+ assert.ok(newBin.length-originalBin.length < 1250*1024);
  const finishes=d.materials.map((m:{name:string})=>m.name).filter((n:string)=>n.startsWith('Roof') || n.startsWith('Enclosure -'));
  assert.equal(finishes.length,2);
  for(const name of finishes) {
@@ -86,6 +86,58 @@ test('the new roof enclosure has six plan corners and retains the previous verti
    return [((w.x-ax)*ex+(w.z-az)*ez).toFixed(2),((w.x-ax)*ez-(w.z-az)*ex).toFixed(2)].join(',');
  });
  assert.deepEqual([...new Set(frame)].sort(),['11.55,9.55','17.90,9.55','17.90,16.40','15.55,16.40','15.55,17.55','11.55,17.55'].sort());
+});
+test('scanned exterior textures use core PBR and preserve original facade geometry',()=>{
+ const b=readFileSync('public/hybrid/barclay-maps.glb'),source=readFileSync('public/hero4c.glb');
+ const json=(v:Buffer)=>JSON.parse(v.subarray(20,20+v.readUInt32LE(12)).toString());
+ const d=json(b),old=json(source);
+ let faces=0, windows=0;
+ const bin=b.subarray(28+b.readUInt32LE(12));
+ for(const n of old.nodes.filter((x:{mesh?:number})=>x.mesh!==undefined)){
+  if(n.name==='HERO_roof_tower')continue;
+  const updated=d.nodes.find((x:{name:string})=>x.name===n.name);
+  assert.ok(updated);
+  const newPrimitives=d.meshes[updated.mesh].primitives;
+  const oldPrimitives=old.meshes[n.mesh].primitives;
+  function triangles(doc:any,buf:Buffer,pi:number):string[]{
+   const a=doc.accessors[pi],v=doc.bufferViews[a.bufferView],offset=28+buf.readUInt32LE(12)+(v.byteOffset??0)+(a.byteOffset??0);
+   const bytes=a.componentType===5123?2:4;
+   return Array.from({length:a.count/3},(_,i)=>[0,1,2].map(j=>bytes===2?buf.readUInt16LE(offset+(i*3+j)*bytes):buf.readUInt32LE(offset+(i*3+j)*bytes)).join(','));
+  }
+  if(n.name==='HERO_RB_cartouche'){
+   assert.equal(newPrimitives.length,2);
+   assert.ok(newPrimitives.some((p:any)=>d.materials[p.material].name.includes('indicative ashlar joints')));
+   assert.deepEqual(newPrimitives.flatMap((p:any)=>triangles(d,b,p.indices)).sort(),triangles(old,source,oldPrimitives[0].indices).sort());
+  }
+  for(const [i,p] of newPrimitives.entries()){
+   const prior=n.name==='HERO_RB_cartouche'?oldPrimitives[0]:oldPrimitives[i],m=d.materials[p.material];
+   assert.equal(p.attributes.POSITION,prior.attributes.POSITION);
+   assert.equal(p.attributes.NORMAL,prior.attributes.NORMAL);
+   if(n.name!=='HERO_RB_cartouche')assert.equal(p.indices,prior.indices);
+   if(/^(Portland_stone|Burmantofts_white_glazed_faience)/.test(m.name)){
+    faces++;const count=d.accessors[p.attributes.POSITION].count;
+    for(const [attr,type] of Object.entries({COLOR_0:'VEC3',TEXCOORD_0:'VEC2',TANGENT:'VEC4'})){
+     const a=d.accessors[p.attributes[attr]];assert.equal(a.count,count);assert.equal(a.type,type);
+    }
+    const tangent=d.accessors[p.attributes.TANGENT],view=d.bufferViews[tangent.bufferView];
+    for(let j=0;j<count;j++){
+     const offset=(view.byteOffset??0)+j*16;
+     const [x,y,z,w]=[0,4,8,12].map(k=>bin.readFloatLE(offset+k));
+     assert.ok(Math.abs(Math.hypot(x,y,z)-1)<1e-5);
+     assert.ok(w===1||w===-1);
+    }
+    for(const idx of [m.pbrMetallicRoughness.baseColorTexture.index,m.pbrMetallicRoughness.metallicRoughnessTexture.index,m.normalTexture.index]){
+     const image=d.images[d.textures[idx].source];assert.ok(image.bufferView!==undefined&&!image.uri);
+    }
+   }else if(m.name.startsWith('Glass_dark')){
+    windows++;
+    assert.equal(m.alphaMode,'OPAQUE');
+    assert.equal(m.pbrMetallicRoughness.baseColorFactor[3],1);
+    assert.ok(p.attributes.COLOR_0!==undefined);
+   }
+  }
+ }
+ assert.ok(faces>0&&windows>0);
 });
 test('native map mock adds independent house and matching 13-corner mask and restores both',()=>{
  const {map,children,lib}=harness();

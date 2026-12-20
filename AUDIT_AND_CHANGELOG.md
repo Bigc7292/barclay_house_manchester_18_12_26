@@ -135,3 +135,7 @@ This document provides a comprehensive, item-by-item record of the architectural
 ### Drawing-based roof enclosure
 
 - Replaced the generic box with the proposed stepped exterior footprint and synchronized the generated asset across Maps and Building. Heights remain provisional. See [source and rollback notes](docs/GOOGLE-REVIEW.md#drawing-based-rooftop-enclosure).
+
+### Full exterior material pass
+
+- Applied CC0 scanned stone maps across existing ashlar, subtle lower-level/crevice modulation, joint detail on flat upper panels only, and a softer blue-grey glazing palette. Preserved geometry and map placement; see [rollout notes](docs/GOOGLE-REVIEW.md#full-façade-finish-rollout).

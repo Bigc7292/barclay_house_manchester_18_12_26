@@ -55,3 +55,15 @@ Validation: type-check, all 18 tests and the production build passed. Khronos gl
 - Rollback point: preview commit `6635065086d3954c0a19e17d7c73503a649424c5`, the previously deployed exterior finish. Revert this change on the preview branch rather than rewriting its history. Build from the exact repository revision to regenerate the model with the Bun lockfile; the generated GLB is not committed.
 
 Validation: TypeScript and all 20 unit tests passed. Khronos glTF Validator reported 0 errors and 2 existing tangent warnings. The signed-in Google Maps renderer still needs a live visual check.
+
+## Full façade finish rollout
+
+The approved single-bay study informed the finish, not the building dimensions. The existing complete exterior retains all original position/normal accessors and its triangle geometry; the stepped rooftop enclosure and georeferenced mask/anchor/rotation are unchanged. A combined upper façade mesh is partitioned into its original backing-plane triangles and ornament triangles using source-local depth and normal tests; its triangles are preserved exactly (regression tested). The flat backing receives an indicative staggered joint texture without double-painting the existing lower rustication or cornice/ornament.
+
+- Independent CC0 Sandstone Cracks maps from Rob Tuytel / Poly Haven: diffuse, roughness, OpenGL normal, and an author-generated upper ashlar variant. These are comparable materials, not a site scan. The [material source notes](../assets-handoff/barclay-3d/materials/README.md) explain the processing. No external network fetch is required at build time.
+- Metric local-coordinate UVs, authored tangent frames for the new stone normals, conservative vertex-color changes for broad mineral variation, lower-level dampness, and sheltered surfaces. Painted dark frames are slightly satin. The glass uses opaque blue-grey core PBR with variation and a lowered roughness, rather than uniform black; this is an exterior-only reflection approximation, not an accurate view into apartments.
+- Maps uses standard embedded glTF PBR only; no Draco, transmission extension or downloaded Google data. Building and Roof views reuse the same generated asset as Maps. Existing interiors and basement are unchanged.
+- Demo-map original roof is reportedly still outdated (Colin's check). Google's official Tile API page describes the same source as Google Earth; a paid plan is not evidence of newer imagery. Do not assert that a separate paid feed was visually verified.
+- Rollback: revert this commit on the preview branch, or recover the preceding source commit `59df73e` and regenerate with the Bun lockfile. No main/production changes.
+
+Validation: type-check, 21 tests and build passed. Generated GLB 4,933,484 bytes; zero glTF validator errors and two pre-existing tangent warnings. Matched Blender comparisons and local standalone Front/Roof browser load passed. Live Google Maps visual verification remains pending.
