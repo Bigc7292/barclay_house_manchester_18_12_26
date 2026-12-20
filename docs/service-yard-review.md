@@ -2,6 +2,8 @@
 
 ## Corner and yard cleanup · 21 December 2026
 
+The initial four-strip trial fbe9e22 crossed the red neighbouring wall in close view. Retracted the western edge by roughly 1.1 scene metres and tightened its regression bound.
+
 Reduced the 20-panel experiment fad1c92 to four longitudinal strips after slow browser captures. The exact cause of the delay is unconfirmed.
 
 The three yellow annotations identify additional temporary materials. The project default now includes the corner return and opposite yard edge. Use yard=middle for the earlier tower-only treatment (9d1a630), yard=corner to omit the opposite edge and paving, or yard=off to disable all yard changes. Show Google original removes the project overlays. Restore 9d1a630 for the prior code.

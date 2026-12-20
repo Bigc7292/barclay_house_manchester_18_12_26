@@ -240,7 +240,7 @@ test('corner and opposite yard edge are independently reversible',()=>{
         const x=(p.lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);
         const z=(BARCLAY_ORIGIN.lat-p.lat)*111290;
         assert.ok(z>-16.5 && z<9 && x>-38.7 && x<-21.6);
-        if(x<-32) assert.ok(z>-15 && x>-38.03-(z+9.64)*0.09);
+        if(x<-32) assert.ok(z>-15 && x>-36.7-(z+9.64)*0.09);
       }
     }
     children[count-1].dispatchEvent(new Event('gmp-error'));

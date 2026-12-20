@@ -38,8 +38,8 @@ function yardRing(points:[number,number][]){
 
 // Keep clear of the apartment block, canal towpath and street gate.
 export function yardEdges(){
-  return yardRing([[-37.3,-14.8],[-32.15,-14.8],[-32.15,5.4],
-    [-24.65,5.4],[-24.65,8.95],[-38.65,8.95],[-37.55,-8.9]]);
+  return yardRing([[-36.15,-14.8],[-32.15,-14.8],[-32.15,5.4],
+    [-24.65,5.4],[-24.65,8.95],[-37.45,8.95],[-36.45,-8.9]]);
 }
 
 // Illustrative paving, clipped inside the service yard. No imagery sampled.
@@ -50,7 +50,7 @@ function paving(lib:NativeLibrary){
   const shades=['#665f57ff','#8c8276fe','#a39788ee','#a79c8efe'];
   const point=(u:number,v:number):[number,number]=>{
     const right=-23.26-1.32*v;
-    const left=-37.22-1.36*v;
+    const left=-36.1-1.3*v;
     return [right+(left-right)*u,-15.17+0.34*u+(24.08-0.46*u)*v];
   };
   for(let i=0;i<4;i++){
