@@ -19,6 +19,44 @@ import {
 import type { InteriorPresetKey } from '../data/barclayGeo';
 import type { LowerGfPresetKey, LowerGfUnitId } from '../data/lowerGfPlan';
 
+const homes = BARCLAY_INTERIOR_SPACES.flatMap(space => space.units).filter(u => u.id !== 'all');
+
+function CompareHomes({visit}: {visit:(view:InteriorViewpointDef)=>void}) {
+  const [selected,setSelected]=useState(()=>{
+    const ids=new URLSearchParams(location.search).get('homes')?.split(',');
+    return homes.filter(u=>ids?.includes(u.id)).map(u=>u.id);
+  });
+  const [message,setMessage]=useState('');
+  const shortlist=homes.filter(u=>selected.includes(u.id));
+  const copy=async (enquiry:boolean)=>{
+    const link=new URL(location.href);
+    link.searchParams.set('homes',selected.join(','));
+    const value=enquiry
+      ? 'Please confirm availability, move-in dates, weekly rent, included bills, furniture and viewing times for '+shortlist.map(u=>u.label).join(', ')+'.\n'+link
+      : link.href;
+    try {
+      await navigator.clipboard.writeText(value);
+      setMessage(enquiry?'Enquiry copied. Nothing sent.':'Shortlist link copied.');
+    } catch {window.prompt('Copy this text',value)}
+  };
+  return <details className="rounded border border-zinc-700 p-3 text-xs text-zinc-200" open={new URLSearchParams(location.search).has('homes')}>
+    <summary className="cursor-pointer font-medium text-amber-200">Compare homes · {selected.length} selected</summary>
+    <p className="my-2">Select homes to share. Choose a name to open its plan view.</p>
+    {homes.map(u=><div key={u.id} className="flex items-center gap-2 border-t border-zinc-800 py-2">
+      <input type="checkbox" aria-label={'Shortlist '+u.label} checked={selected.includes(u.id)}
+        onChange={()=>{setMessage('');setSelected(ids=>ids.includes(u.id)?ids.filter(id=>id!==u.id):[...ids,u.id])}}/>
+      <button className="flex-1 text-left text-amber-200 underline" onClick={()=>visit(u.viewpoints.find(v=>v.kind==='overview')!)}>{u.label}</button>
+      <span>{u.occupancy.split('B')[0]} bed · {u.areaSqm} m²</span>
+    </div>)}
+    <p className="my-2 text-zinc-300">Illustrative furnishings. Ask the agent for current rents, bills and availability.</p>
+    <div className="flex gap-2">
+      <button disabled={!selected.length} className="rounded bg-amber-200 p-2 text-zinc-950 disabled:opacity-50" onClick={()=>copy(false)}>Copy shortlist</button>
+      <button disabled={!selected.length} className="rounded border border-zinc-600 p-2 disabled:opacity-50" onClick={()=>copy(true)}>Copy enquiry</button>
+    </div>
+    <span role="status">{message}</span>
+  </details>
+}
+
 interface InternalSpacesDrawerProps {
   activeViewMode: 'map3d' | InteriorSpaceId;
   activeIntPreset: InteriorPresetKey;
@@ -397,6 +435,11 @@ export function InternalSpacesDrawer({
 
         {/* Space Directory Body */}
         <div className="flex-1 space-y-3 overflow-y-auto p-3.5 sm:p-4">
+          <CompareHomes visit={vp=>{
+            if (vp.spaceId==='interior') onSelectTwoBedViewpoint(vp.presetKey as InteriorPresetKey);
+            else onSelectLgfViewpoint(vp.presetKey as LowerGfPresetKey,vp.unitId as LowerGfUnitId);
+            onClose();
+          }}/>
           {filteredSpaces.length === 0 ? (
             <div className="border border-zinc-800 bg-zinc-900/40 p-6 text-center text-xs text-zinc-400">
               No floors, units, or rooms match &ldquo;{query}&rdquo;.

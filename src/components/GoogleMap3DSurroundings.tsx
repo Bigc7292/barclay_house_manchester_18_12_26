@@ -1,4 +1,5 @@
 /// <reference types="google.maps" />
+import {readPose} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -65,7 +66,10 @@ export interface Map3DMotionVector {
 }
 
 interface GoogleMap3DSurroundingsProps {
-  presenting?: boolean;
+  custom: boolean;
+  onCustom: (value:boolean)=>void;
+  initialPose: string|null;
+  savePose: (value:string)=>void;
   apiKey: string;
   activePreset: ExteriorPresetKey;
   presetNonce: number;
@@ -92,6 +96,8 @@ interface GoogleMap3DSurroundingsProps {
 }
 
 interface BarclayMapControllerProps {
+  restoreRoute: boolean;
+  savePose: (value:string)=>void;
   activePreset: ExteriorPresetKey;
   presetNonce: number;
   navCommand: Map3DNavCommand | null;
@@ -126,6 +132,7 @@ function latLngToLiteral(p: google.maps.LatLng | google.maps.LatLngAltitude): {
 }
 
 function BarclayMapController({
+  restoreRoute,savePose,
   activePreset,
   presetNonce,
   navCommand,
@@ -206,7 +213,15 @@ function BarclayMapController({
     if (!map3d) return;
     const el = map3d as unknown as google.maps.maps3d.Map3DElement;
 
+    let sync=0;
+    const capture=()=>{
+      const c=el.center;
+      if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
+    };
     const emitStats = () => {
+      if(!el.range || el.range<1) return;
+      window.clearTimeout(sync);
+      sync=window.setTimeout(capture,160);
       const next: Map3DCameraStats = {
         heading: Math.round((((el.heading ?? 0) % 360) + 360) % 360),
         tilt: Math.round(el.tilt ?? 0),
@@ -227,16 +242,17 @@ function BarclayMapController({
       onOrbitStateChange?.(false);
     };
 
-    const events = ['gmp-headingchange', 'gmp-tiltchange', 'gmp-rangechange'] as const;
+    const events = ['gmp-centerchange','gmp-headingchange', 'gmp-tiltchange', 'gmp-rangechange'] as const;
     for (const ev of events) el.addEventListener(ev, emitStats);
     el.addEventListener('gmp-animationend', onAnimEnd);
     emitStats();
 
     return () => {
+      window.clearTimeout(sync);
       for (const ev of events) el.removeEventListener(ev, emitStats);
       el.removeEventListener('gmp-animationend', onAnimEnd);
     };
-  }, [map3d, onCameraStatsChange, onOrbitStateChange]);
+  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange]);
 
   // Fly to selected exterior camera preset (when no route is being framed)
   useEffect(() => {
@@ -261,12 +277,14 @@ function BarclayMapController({
     });
   }, [activePreset, presetNonce, birdsEyeFlyActive, map3dRef, onOrbitStateChange]);
 
+  const restoredRoute=useRef(restoreRoute ? selectedLandmark?.id+':'+routeTravelMode : null);
   const lastFrameRef = useRef<{ key: string; span: number } | null>(null);
 
   // Frame the full Walk or Drive route from a crisp Bird's-Eye View above Manchester
   useEffect(() => {
     if (!selectedLandmark || birdsEyeFlyActive || !map3dRef.current) {
       if (!selectedLandmark) lastFrameRef.current = null;
+      restoredRoute.current=null;
       return;
     }
 
@@ -294,6 +312,8 @@ function BarclayMapController({
     const midLng = (minLng + maxLng) / 2;
     const spanMeters = haversineMeters({ lat: minLat, lng: minLng }, { lat: maxLat, lng: maxLng });
     const frameKey = `${selectedLandmark.id}:${routeTravelMode}`;
+    if(restoredRoute.current===frameKey) return;
+    restoredRoute.current=null;
     const prevFrame = lastFrameRef.current;
 
     if (
@@ -492,7 +512,7 @@ function BarclayMapController({
       const nextStats: Map3DCameraStats = {
         heading: Math.round((((el.heading ?? 0) % 360) + 360) % 360),
         tilt: Math.round(el.tilt ?? 0),
-        range: Math.round(el.range ?? 0),
+        range: Math.round(el.range || lastStatsRef.current.range),
       };
       const prev = lastStatsRef.current;
       if (
@@ -801,7 +821,7 @@ function BarclayMapController({
 }
 
 function Map3DViewport({
-  presenting,
+  custom,onCustom,initialPose,savePose,
   activePreset,
   presetNonce,
   navCommand,
@@ -828,11 +848,11 @@ function Map3DViewport({
   const todPreset = TIME_OF_DAY_PRESETS[timeOfDay];
   const status = useApiLoadingStatus();
   const map3dRef = useRef<Map3DRef | null>(null);
-  const initialCam = MAP3D_CAMERA_PRESETS.street;
-  // The model is opt-in while its alignment and roof are being verified.
-  const [custom,setCustom]=useState(false);
+  const [restored]=useState(()=>readPose(initialPose));
+  const initialCam = restored ?? MAP3D_CAMERA_PRESETS[activePreset];
   const [nativeError,setNativeError]=useState(false);
-  const revert=useCallback(()=>{setCustom(false);setNativeError(true);},[]);
+  const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
+  useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
   const routeCacheRef = useRef<Record<string, ResolvedWalkingRoute>>({});
   const inFlightRouteRef = useRef<{
@@ -1032,6 +1052,7 @@ function Map3DViewport({
         >
           {custom && <NativeBuilding onFailure={revert} />}
           <BarclayMapController
+            restoreRoute={!!restored} savePose={savePose}
             activePreset={activePreset}
             presetNonce={presetNonce}
             navCommand={navCommand}
@@ -1059,19 +1080,11 @@ function Map3DViewport({
         </Map3D>
       </div>
 
-      {!presenting && status===APILoadingStatus.LOADED && !selectedLandmarkId && (
-        <div className="absolute left-3 top-12 z-20 max-w-[55%] rounded-lg bg-zinc-950/95 p-2 text-xs text-white">
-          <button type="button" className="rounded-md bg-amber-300 px-3 py-2 font-medium text-zinc-950" aria-pressed={custom}
-            onClick={()=>{setNativeError(false);setCustom(v=>!v)}}>
-            {custom?'Show Google original':'Show project model'}
-          </button>
-          <p role="status" className="mt-1 max-w-60 text-[11px] text-zinc-300">{nativeError?'Replacement unavailable. Original map selected.':custom?'Project model preview · Finish details remain indicative':'Google imagery may predate refurbishment.'}</p>
-        </div>
-      )}
+      {nativeError && <p role="status" className="absolute top-2 left-1/2 -translate-x-1/2 bg-zinc-950 p-2 text-xs text-white">Project unavailable · Showing Google original</p>}
       {todPreset.mapSkyGradient !== 'none' && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-x-0 top-0 h-1/3 opacity-50"
           style={{
             background: todPreset.mapSkyGradient,
             backgroundColor: todPreset.mapOverlayTint,
@@ -1144,7 +1157,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
         }}
       >
         <Map3DViewport
-          presenting={props.presenting}
+          custom={props.custom} onCustom={props.onCustom} initialPose={props.initialPose} savePose={props.savePose}
           activePreset={props.activePreset}
           presetNonce={props.presetNonce}
           navCommand={props.navCommand}

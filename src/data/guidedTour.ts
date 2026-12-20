@@ -14,6 +14,7 @@ export interface GuidedTourStop {
 }
 
 export const GUIDED_TOUR_STOPS: ReadonlyArray<GuidedTourStop> = [
+  {id:'overview',viewMode:'map3d',extPreset:'aerial',title:'Barclay House',subtitle:'35 Whitworth Street West · Manchester',durationMs:4000},
   {
     id: 'tour_street',
     viewMode: 'map3d',
@@ -30,6 +31,7 @@ export const GUIDED_TOUR_STOPS: ReadonlyArray<GuidedTourStop> = [
     subtitle: 'North-facing canal towpath aspect & glazed lower ground floor bays',
     durationMs: 3800,
   },
+  {id:'arrival',viewMode:'map3d',extPreset:'entrance',title:'Main entrance',subtitle:'Whitworth Street West · Proposed stonework',durationMs:3500},
   {
     id: 'tour_lgf_all',
     viewMode: 'lowergf',
@@ -83,11 +85,15 @@ export const GUIDED_TOUR_STOPS: ReadonlyArray<GuidedTourStop> = [
     durationMs: 4000,
   },
   {
+    id:'kitchen',viewMode:'interior',intPreset:'i_kitchen',title:'Apartment kitchen',subtitle:'Fitted kitchen and worktops',durationMs:3600,
+  },
+  {
     id: 'tour_twobed_bed1',
     viewMode: 'interior',
     intPreset: 'i_bed1',
     title: 'Two Bed Principal Bedroom',
-    subtitle: 'Quiet north-aspect bedroom · End of guided tour',
+    subtitle: 'Bedroom layout and window aspect',
     durationMs: 4200,
   },
+  {id:'closing',viewMode:'map3d',extPreset:'street',title:'Barclay House at golden hour',subtitle:'Exit to compare homes or explore student routes in Maps 3D.',durationMs:4800},
 ];

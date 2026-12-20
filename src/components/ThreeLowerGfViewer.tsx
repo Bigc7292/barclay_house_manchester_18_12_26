@@ -255,7 +255,7 @@ export function ThreeLowerGfViewer({
       let cleaned = false;
       let sceneReady = false;
 
-      const dprMax = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5);
+      const dprMax = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5, Math.max(0.85, Math.sqrt(2800000 / (innerWidth * innerHeight))));
       renderer.setPixelRatio(dprMax);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.84;
@@ -266,7 +266,7 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current ?? 20
       );
       renderer.shadowMap.enabled = !isSoftwareGl;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -921,7 +921,7 @@ export function ThreeLowerGfViewer({
     const showHint = (msg: string) => {
       window.clearTimeout(hintTimerRef.current);
       setDoorHint(msg);
-      hintTimerRef.current = window.setTimeout(() => setDoorHint(null), 2000);
+      hintTimerRef.current = window.setTimeout(() => setDoorHint(null), 3200);
     };
 
     const syncInteractiveUi = () => {
@@ -1097,10 +1097,11 @@ export function ThreeLowerGfViewer({
       for (let i = 0; i < resources.doors.length; i++) {
         if (!resources.doors[i].open) closedDoorCache.push(resources.doors[i].hitMesh);
       }
-      for (const relH of [0.45, 1.15]) {
-        rayOrigin.set(camera.position.x, floorY + relH, camera.position.z);
+      for (const relH of [0.38, 1.38]) {
+          for(const side of [-0.16,0,0.16]) {
+        rayOrigin.set(camera.position.x - side*rayDir.z, floorY + relH, camera.position.z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
-        colRay.far = len + 0.2;
+        colRay.far = len + (side===0 ? 0.25 : 0.18);
         if (hasVisibleHit(colRay.intersectObjects(resources.collidableMeshes, false))) return true;
         if (
           closedDoorCache.length > 0 &&
@@ -1109,6 +1110,7 @@ export function ThreeLowerGfViewer({
           return true;
         }
       }
+          }
       return false;
     };
 
@@ -1222,6 +1224,7 @@ export function ThreeLowerGfViewer({
               targets: measureTargets,
             });
             setInspectSpec(spec);
+          if (!spec) showHint('No specification here. Try a wall, door or window.');
           } else {
             interactAt(ndcX, ndcY, fp ? 12 : 45, false);
           }
@@ -1575,7 +1578,7 @@ export function ThreeLowerGfViewer({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-zinc-950">
+    <div data-scene-ready={ready} className="relative h-full w-full overflow-hidden bg-zinc-950">
       <div
         ref={containerRef}
         className={`h-full w-full ${measureMode ? 'cursor-crosshair' : inspectMode ? 'cursor-help' : ''}`}
@@ -1652,7 +1655,7 @@ export function ThreeLowerGfViewer({
 
       {/* Split-level Walk Guidance & Live Datum Readout */}
       {walkMode && ready && !measureMode && !inspectMode && (
-        <div className="pointer-events-none absolute top-14 left-1/2 z-10 flex max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2.5 border border-zinc-800 bg-zinc-950/92 px-3 py-1.5 text-[11px] text-zinc-300 shadow-lg sm:top-4 sm:gap-3 sm:px-3.5">
+        <div className="pointer-events-none absolute top-16 hidden xl:flex left-1/2 z-10 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 items-center gap-2.5 border border-zinc-800 bg-zinc-950/92 px-3 py-1.5 text-[11px] text-zinc-300 shadow-lg  sm:gap-3 sm:px-3.5">
           <span className="shrink-0 font-mono text-amber-300 tabular-nums">LEVEL {currentDatum}m</span>
           <span aria-hidden="true" className="text-zinc-600">
             ·
@@ -1705,14 +1708,14 @@ export function ThreeLowerGfViewer({
 
       {/* Door state toast */}
       {doorHint && (
-        <div className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-200 capitalize sm:top-14">
+        <div className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-200 capitalize sm:top-28">
           {doorHint}
         </div>
       )}
 
       {/* Virtual Joystick + Turn & Door Controls in Walk Mode */}
       {walkMode && ready && (
-        <div className="pointer-events-auto absolute bottom-44 left-3 z-20 flex items-end gap-2.5 sm:bottom-36 sm:left-5">
+        <div className="pointer-events-auto absolute bottom-44 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
           <div
             ref={joyRingRef}
             aria-label="Walk joystick"

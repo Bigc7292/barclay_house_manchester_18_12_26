@@ -54,7 +54,7 @@ export function Exterior({
       setStatus('3D unavailable. Enable hardware acceleration and retry.');
       return;
     }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.autoUpdate = false;
     renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -87,7 +87,9 @@ export function Exterior({
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.48;
     floor.receiveShadow = true;
-    scene.add(sun, sky, floor);
+    const entry=new T.PointLight(0xffcc89,0,6,2);
+    entry.position.set(-0.3,3.4,16.7);
+    scene.add(sun, sky, floor, entry);
     const pm = new T.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     const env = pm.fromScene(room);
@@ -122,12 +124,14 @@ export function Exterior({
       tod = t;
       const night = t === 'night',
         gold = t === 'golden';
-      sun.position.set(t === 'morning' ? 50 : -46, gold ? 23 : 57, 49);
-      sun.color.set(night ? 0x9cbcff : gold ? 0xffbd80 : 0xfff3e2);
+      sun.position.set(t === 'morning' ? 50 : -46, gold ? 17 : 57, 49);
+      sun.color.set(night ? 0x9cbcff : gold ? 0xffcf99 : t==='morning'?0xeaf3ff:0xfff8ed);
       sun.intensity = night ? 0.85 : 2.3;
       sky.intensity = night ? 0.35 : gold ? 1 : 1.55;
       scene.environmentIntensity = night ? 0.12 : 0.36;
+      entry.intensity=night?14:gold?3:0;
       windows.forEach((m) => {
+        m.emissiveIntensity=night ? (m.userData.lightLevel ?? 0.5) : 0.3;
         m.emissiveMap = m.map;
         m.emissive.set(night ? 0xffb45e : gold ? 0x644229 : 0);
       });
@@ -158,6 +162,24 @@ export function Exterior({
         if (origin) model.position.sub(origin.position);
         scene.add(model);
         windows = refurbish(model);
+        // Reuse three finishes per glazing material, keeping pane variation stable between visits.
+        const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
+        model.traverse(obj=>{
+          if(!(obj instanceof T.Mesh) || !windows.has(obj.material)) return;
+          const source=obj.material;
+          let variants=finishes.get(source);
+          if(!variants){
+            variants=[source,source.clone(),source.clone()];
+            variants.forEach((m,i)=>{
+              m.userData.lightLevel=[0.05,0.52,1.4][i];
+              m.roughness=[0.19,0.23,0.27][i];
+            });
+            finishes.set(source,variants);
+          }
+          const hash=Array.from(obj.name).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
+          obj.material=variants[hash%3];
+        });
+        windows=new Set([...finishes.values()].flat());
         light(tod);
         setStatus('');
       })
@@ -187,6 +209,7 @@ export function Exterior({
   }[time];
   return (
     <section
+      data-scene-ready={!status}
       className="absolute inset-0"
       style={{
         background:
@@ -212,7 +235,7 @@ export function Exterior({
           <p className="font-mono text-[10px] tracking-[.18em] uppercase">
             Manchester · M1 5NG
           </p>
-          <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
+          <h2 className="sm:hidden mt-1 font-serif text-3xl sm:text-4xl">
             Barclay House
           </h2>
           <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
@@ -262,8 +285,8 @@ export function Exterior({
             ))}
             <button
               className="px-2"
-              title="Reset camera"
-              onClick={() => api.current?.aim(view)}
+              title="Reset to overview" aria-label="Reset to overview"
+              onClick={() => {onView('building');api.current?.aim('building')}}
             >
               <RotateCcw size={15} />
             </button>

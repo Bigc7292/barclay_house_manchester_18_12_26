@@ -149,7 +149,7 @@ export function ExploreFloatingPads({
   const lookPadRef = useRef<HTMLDivElement>(null);
   const movePadRef = useRef<HTMLDivElement>(null);
 
-  // Initialize default corners and keep both pads clamped inside viewport on toggle/resize
+  const previousSize=useRef({w:0,h:0});
   useLayoutEffect(() => {
     const syncLayout = () => {
       const c = containerRef.current;
@@ -157,11 +157,13 @@ export function ExploreFloatingPads({
       const cw = c.clientWidth;
       const ch = c.clientHeight;
       const isCompact = cw < 768;
-
+      const {w:oldW,h:oldH}=previousSize.current;
+      previousSize.current={w:cw,h:ch};
+      const scale=(prev:Pos|null)=>prev && oldW && oldH ? {x:prev.x*cw/oldW,y:prev.y*ch/oldH}:prev;
       if (lookElRef.current) {
         setLookPos((prev) => {
           const w = lookElRef.current!.offsetWidth;
-          const seed = prev ?? { x: cw - w - 12, y: 12 };
+          const seed = scale(prev) ?? { x: cw - w - 12, y: 12 };
           return clampPos(seed, lookElRef.current, c);
         });
       }
@@ -170,7 +172,7 @@ export function ExploreFloatingPads({
           const w = moveElRef.current!.offsetWidth;
           const h = moveElRef.current!.offsetHeight;
           const seed =
-            prev ??
+            scale(prev) ??
             (isCompact
               ? { x: 12, y: Math.max(12, ch - h - 44) }
               : { x: cw - w - 12, y: Math.max(12, ch - h - 108) });
@@ -180,8 +182,9 @@ export function ExploreFloatingPads({
     };
 
     syncLayout();
-    window.addEventListener('resize', syncLayout);
-    return () => window.removeEventListener('resize', syncLayout);
+    const observer=new ResizeObserver(syncLayout);
+    if(containerRef.current)observer.observe(containerRef.current);
+    return ()=>observer.disconnect();
   }, [lookOpen, moveOpen]);
 
   const lookHeaderDrag = useDraggablePad(lookElRef, containerRef, lookPos, setLookPos, () =>
@@ -245,8 +248,25 @@ export function ExploreFloatingPads({
     onMotionActiveChange(true);
   };
 
-  // Continuous hold zoom helper
+  // Give a quick tap enough time to reach the animation loop.
+  const taps=useRef(Array.from({length:3},()=>({start:0,timer:0})));
+  useLayoutEffect(()=>()=>{for(const tap of taps.current)window.clearTimeout(tap.timer);
+    Object.assign(motionVectorRef.current,{dHeading:0,dTilt:0,panForward:0,panRight:0,zoomRate:0});
+    onMotionActiveChange(false);
+  },[motionVectorRef,onMotionActiveChange]);
+  const begin=(index:number)=>{
+    const tap=taps.current[index];
+    window.clearTimeout(tap.timer);
+    tap.start=performance.now();
+  };
+  const release=(index:number,stop:()=>void)=>{
+    const tap=taps.current[index];
+    const delay=110-(performance.now()-tap.start);
+    if(delay>0) tap.timer=window.setTimeout(stop,delay);
+    else stop();
+  };
   const startZoomHold = (rate: number) => (e: React.PointerEvent<HTMLButtonElement>) => {
+          begin(0);
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
     motionVectorRef.current.zoomRate = rate;
@@ -256,11 +276,13 @@ export function ExploreFloatingPads({
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
+          release(0,()=>{
     motionVectorRef.current.zoomRate = 0;
     const v = motionVectorRef.current;
     if (v.panForward === 0 && v.panRight === 0 && v.dHeading === 0 && v.dTilt === 0) {
       onMotionActiveChange(false);
     }
+          });
   };
 
   // Unused Map3DNavCommand type reference guard is clean
@@ -293,7 +315,7 @@ export function ExploreFloatingPads({
             }}
             className="flex cursor-grab touch-none items-center gap-1.5 px-2 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:bg-zinc-900 active:cursor-grabbing"
           >
-            <GripHorizontal className="h-3 w-3 text-zinc-500" />
+            <GripHorizontal className="h-3 w-3 text-zinc-300" />
             <Compass className="h-3.5 w-3.5 text-amber-400" />
             <span>Look</span>
             <span className="font-mono text-[10px] text-zinc-400 tabular-nums">
@@ -309,7 +331,7 @@ export function ExploreFloatingPads({
               className="flex cursor-grab touch-none items-center justify-between gap-1 border-b border-zinc-800/80 pb-1 text-[10px] font-semibold tracking-wide text-zinc-200 uppercase select-none active:cursor-grabbing"
             >
               <span className="flex items-center gap-1">
-                <GripHorizontal className="h-3 w-3 text-zinc-500" />
+                <GripHorizontal className="h-3 w-3 text-zinc-300" />
                 <Compass className="h-3 w-3 text-amber-400" />
                 Look
               </span>
@@ -333,6 +355,7 @@ export function ExploreFloatingPads({
               aria-label="One-finger look and tilt pad"
               onPointerDown={(e) => {
                 e.preventDefault();
+          begin(1);
                 lookStickIdRef.current = e.pointerId;
                 e.currentTarget.setPointerCapture(e.pointerId);
                 updateLookStick(e.clientX, e.clientY);
@@ -348,6 +371,7 @@ export function ExploreFloatingPads({
                   if (e.currentTarget.hasPointerCapture(e.pointerId)) {
                     e.currentTarget.releasePointerCapture(e.pointerId);
                   }
+          release(1,()=>{
                   motionVectorRef.current.dHeading = 0;
                   motionVectorRef.current.dTilt = 0;
                   setLookPuck({ x: 0, y: 0 });
@@ -355,6 +379,7 @@ export function ExploreFloatingPads({
                   if (v.panForward === 0 && v.panRight === 0 && v.zoomRate === 0) {
                     onMotionActiveChange(false);
                   }
+          });
                 }
               }}
               onPointerCancel={() => {
@@ -372,16 +397,16 @@ export function ExploreFloatingPads({
               {/* Crosshair */}
               <div className="pointer-events-none absolute top-1/2 right-0 left-0 h-px bg-zinc-800" />
               <div className="pointer-events-none absolute top-0 bottom-0 left-1/2 w-px bg-zinc-800" />
-              <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-500">
+              <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-300">
                 Tilt ↑
               </span>
-              <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-500">
+              <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-300">
                 Tilt ↓
               </span>
-              <span className="pointer-events-none absolute top-1/2 left-1.5 -translate-y-1/2 text-[9px] text-zinc-500">
+              <span className="pointer-events-none absolute top-1/2 left-1.5 -translate-y-1/2 text-[9px] text-zinc-300">
                 ↺
               </span>
-              <span className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[9px] text-zinc-500">
+              <span className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[9px] text-zinc-300">
                 ↻
               </span>
 
@@ -471,7 +496,7 @@ export function ExploreFloatingPads({
             }}
             className="flex cursor-grab touch-none items-center gap-1.5 px-2 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:bg-zinc-900 active:cursor-grabbing"
           >
-            <GripHorizontal className="h-3 w-3 text-zinc-500" />
+            <GripHorizontal className="h-3 w-3 text-zinc-300" />
             <Move className="h-3.5 w-3.5 text-cyan-400" />
             <span>Move</span>
             <ChevronDown className="h-3.5 w-3.5 text-zinc-400" />
@@ -484,7 +509,7 @@ export function ExploreFloatingPads({
               className="flex cursor-grab touch-none items-center justify-between gap-1 border-b border-zinc-800/80 pb-1 text-[10px] font-semibold tracking-wide text-zinc-200 uppercase select-none active:cursor-grabbing"
             >
               <span className="flex items-center gap-1">
-                <GripHorizontal className="h-3 w-3 text-zinc-500" />
+                <GripHorizontal className="h-3 w-3 text-zinc-300" />
                 <Move className="h-3 w-3 text-cyan-400" />
                 Move
               </span>
@@ -506,6 +531,7 @@ export function ExploreFloatingPads({
                 aria-label="One-finger map move joystick"
                 onPointerDown={(e) => {
                   e.preventDefault();
+          begin(2);
                   moveStickIdRef.current = e.pointerId;
                   e.currentTarget.setPointerCapture(e.pointerId);
                   updateMoveStick(e.clientX, e.clientY);
@@ -521,6 +547,7 @@ export function ExploreFloatingPads({
                     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
                       e.currentTarget.releasePointerCapture(e.pointerId);
                     }
+          release(2,()=>{
                     motionVectorRef.current.panForward = 0;
                     motionVectorRef.current.panRight = 0;
                     setMovePuck({ x: 0, y: 0 });
@@ -528,6 +555,7 @@ export function ExploreFloatingPads({
                     if (v.dHeading === 0 && v.dTilt === 0 && v.zoomRate === 0) {
                       onMotionActiveChange(false);
                     }
+          });
                   }
                 }}
                 onPointerCancel={() => {
@@ -544,16 +572,16 @@ export function ExploreFloatingPads({
               >
                 <div className="pointer-events-none absolute top-1/2 right-2 left-2 h-px bg-zinc-800" />
                 <div className="pointer-events-none absolute top-2 bottom-2 left-1/2 w-px bg-zinc-800" />
-                <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-500">
+                <span className="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-300">
                   ▲
                 </span>
-                <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-500">
+                <span className="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 text-[9px] text-zinc-300">
                   ▼
                 </span>
-                <span className="pointer-events-none absolute top-1/2 left-1.5 -translate-y-1/2 text-[9px] text-zinc-500">
+                <span className="pointer-events-none absolute top-1/2 left-1.5 -translate-y-1/2 text-[9px] text-zinc-300">
                   ◀
                 </span>
-                <span className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[9px] text-zinc-500">
+                <span className="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2 text-[9px] text-zinc-300">
                   ▶
                 </span>
 

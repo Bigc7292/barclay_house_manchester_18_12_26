@@ -261,7 +261,7 @@ export function ThreeBarclayViewer({
         scheduleFrame(false);
       };
 
-    const dprMax = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5);
+    const dprMax = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5, Math.max(0.85, Math.sqrt(2800000 / (innerWidth * innerHeight))));
     renderer.setPixelRatio(dprMax);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 0.84;
@@ -273,7 +273,7 @@ export function ThreeBarclayViewer({
     );
     if (!isSoftwareGl) {
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
     }
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -908,6 +908,7 @@ export function ThreeBarclayViewer({
           panel.castShadow = true;
           panel.receiveShadow = true;
           cSlot.add(panel);
+          collidableWalls.push(panel);
           curtainPanels.push({
             mesh: panel,
             closedX,
@@ -1265,7 +1266,7 @@ export function ThreeBarclayViewer({
     const showHint = (msg: string) => {
       window.clearTimeout(hintTimerId);
       setDoorHint(msg);
-      hintTimerId = window.setTimeout(() => setDoorHint(null), 2000);
+      hintTimerId = window.setTimeout(() => setDoorHint(null), 3200);
     };
 
     const cycleActiveTv = () => {
@@ -1378,10 +1379,11 @@ export function ThreeBarclayViewer({
       for (let i = 0; i < carvedDoors.length; i++) {
         if (!carvedDoors[i].open) closedDoorMeshCache.push(carvedDoors[i].mesh);
       }
-      for (const hY of [0.5, 1.2]) {
-        rayOrigin.set(camera.position.x, hY, camera.position.z);
+      for (const hY of [0.38, 1.38]) {
+          for(const side of [-0.16,0,0.16]) {
+        rayOrigin.set(camera.position.x - side*rayDir.z, hY, camera.position.z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
-        colRay.far = len + 0.22;
+        colRay.far = len + (side===0 ? 0.25 : 0.18);
         if (hasSolidHit(colRay.intersectObjects(collidableWalls, false))) return true;
         if (
           closedDoorMeshCache.length > 0 &&
@@ -1390,6 +1392,7 @@ export function ThreeBarclayViewer({
           return true;
         }
       }
+          }
       return false;
     };
 
@@ -1505,6 +1508,7 @@ export function ThreeBarclayViewer({
               targets: measureTargets,
             });
             setInspectSpec(spec);
+          if (!spec) showHint('No specification here. Try a wall, door or window.');
           } else {
             interactAt(ndcX, ndcY, fp ? 12 : 45, false);
           }
@@ -2014,7 +2018,7 @@ export function ThreeBarclayViewer({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-zinc-950">
+    <div data-scene-ready={modelsReady} className="relative h-full w-full overflow-hidden bg-zinc-950">
       <div
         ref={containerRef}
         className={`h-full w-full ${measureMode ? 'cursor-crosshair' : inspectMode ? 'cursor-help' : ''}`}
@@ -2097,7 +2101,7 @@ export function ThreeBarclayViewer({
 
       {/* Subtle walk guidance bar */}
       {walkMode && modelsReady && !measureMode && !inspectMode && (
-        <div className="pointer-events-none absolute top-14 left-1/2 z-10 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 truncate border border-zinc-800 bg-zinc-950/90 px-3 py-1.5 text-[11px] text-zinc-300 shadow-lg sm:top-4 sm:px-3.5">
+        <div className="pointer-events-none absolute top-16 hidden xl:flex left-1/2 z-10 max-w-[calc(100vw-1.5rem)] -translate-x-1/2 truncate border border-zinc-800 bg-zinc-950/90 px-3 py-1.5 text-[11px] text-zinc-300 shadow-lg  sm:px-3.5">
           Drag to look · WASD to walk · Click door, TV, lamp, or curtains
         </div>
       )}
@@ -2118,14 +2122,14 @@ export function ThreeBarclayViewer({
 
       {/* Door state toast */}
       {doorHint && (
-        <div className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-200 capitalize sm:top-14">
+        <div role="status" className="pointer-events-none absolute top-44 left-1/2 z-20 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-200 capitalize sm:top-28">
           {doorHint}
         </div>
       )}
 
       {/* Virtual Joystick + Quick Look/Door Controls in Walk Mode */}
       {walkMode && modelsReady && (
-        <div className="pointer-events-auto absolute bottom-36 left-3 z-20 flex items-end gap-2.5 sm:bottom-28 sm:left-5">
+        <div className="pointer-events-auto absolute bottom-36 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
           <div
             ref={joyRingRef}
             aria-label="Walk joystick"
