@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {applyRearRenderFinish, createRearRenderDetail, rearRenderName} from './rearRenderFinish';
+import { finishWindowFrame } from './exteriorGlazing';
 
 // Only apply finishes to existing surfaces. Enviroply documents lead grey and
 // shows a dark enclosure. Renderer colours are display settings, not paint codes.
@@ -24,10 +25,9 @@ export function refurbish(model: T.Group) {
       m.color.set('#939ba5');
       m.roughness = 0.82;
     }
-    if (m.name.startsWith('Glass')) {
-      m.roughness = 0.22;
-      m.envMapIntensity = 1.6;
-      glazing.add(m);
+    if (m instanceof T.MeshStandardMaterial) {
+      finishWindowFrame(m);
+      if (m.name.startsWith('Glass')) glazing.add(m);
     }
   });
   return glazing;

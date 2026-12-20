@@ -38,3 +38,14 @@ Base and rollback point: production `e64df4e7e0fde09c2d99325f7dbfa5a8cfe647bd`. 
 No new geometry, unverified openings, standalone assets, third-party dependencies, or changes to the heritage GLB. The front stone, glazing, doorway inscription, roof, interiors, basement, Google Maps and its mask are unchanged. The new source and this log live in the main project; revert the single release commit to go back.
 
 Validation: type-check, 35 tests and build passed. The renderer test rechecked the actual WebGL shader after catching and fixing a preprocessor line-join error. Matched 1160 × 770 canal renders and a separate front-view smoke check showed no page or shader errors; the water remained off. Both builds used the same shared heritage model (SHA-256 `7adcf13565c098e98487fea741c3adf1635bc213e618d089a9907cc8675e3fda`). This is limited material refinement, not a claim of surveyed exterior detail or a fix for Google’s seam.
+
+## Exterior glazing and painted window frames
+
+Base and rollback point: production `4c31c87c2dfa28e1dd775d8ec8fd398084fe8a52`. Revert this one commit if the look is not preferred.
+
+- **Daylight:** Use non-metallic glass shading, retain the existing glass texture and views, compress its brightest color patches, and leave the renderer’s environment reflections angle-dependent. Vary the finish between three small roughness bands without adding materials per pane.
+- **Evening:** Gate emission on warm portions of the existing texture so cool baked reflections do not become bright window lights. Keep the approved entrance point light and avoid rendering a fabricated interior through transparent glass.
+- **Surrounds:** Existing dark painted frames get a satin, non-metallic finish. Surround stone, reveals, dimensions and geometry are unchanged because there is no verified detail drawing for alterations.
+- **Scope:** In-project Building viewer only. The shared GLB, Google Maps mask and seam, window and door placement, roof, water opt-in, apartments and basement remain unchanged. No Patch account, external render job, or new texture asset was used.
+
+Validation: type-check, 37 tests and both builds passed. Six matched Chromium/WebGL renders at 1160 × 770 compared front noon, canal noon and front night against the prior release; no page or shader errors. The night comparison shows a more selective warm glow, not all existing photographic reflections lighting together. The front and rear share the same original geometry and the GLB hashes matched exactly. Water remained opt-in.

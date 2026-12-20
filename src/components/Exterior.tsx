@@ -8,6 +8,7 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
+import { finishExteriorPane, lightExteriorPane } from '../three/exteriorGlazing';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
@@ -200,8 +201,6 @@ export function Exterior({
     };
     const light = (t: TimeOfDayKey) => {
       tod = t;
-      const night = t === 'night',
-        gold = t === 'golden';
       const profile = exteriorLights[t];
       sun.position.fromArray(profile.sun);
       sun.color.setHex(profile.sunColor);
@@ -214,11 +213,7 @@ export function Exterior({
       floor.material.opacity = profile.contactShadow;
       entry.intensity = profile.entrance;
       waterScene?.setLight(t);
-      windows.forEach((m) => {
-        m.emissiveIntensity=night ? (m.userData.lightLevel ?? 0.5) : 0.3;
-        m.emissiveMap = m.map;
-        m.emissive.set(night ? 0xffb45e : gold ? 0x644229 : 0);
-      });
+      windows.forEach(m => lightExteriorPane(m,t));
       renderer.shadowMap.needsUpdate = true;
       render();
     };
@@ -263,10 +258,7 @@ export function Exterior({
           let variants=finishes.get(source);
           if(!variants){
             variants=[source,source.clone(),source.clone()];
-            variants.forEach((m,i)=>{
-              m.userData.lightLevel=[0.05,0.52,1.4][i];
-              m.roughness=[0.19,0.23,0.27][i];
-            });
+            variants.forEach(finishExteriorPane);
             finishes.set(source,variants);
           }
           const hash=Array.from(obj.name).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
