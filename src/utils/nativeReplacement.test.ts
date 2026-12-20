@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {Vector3,Quaternion} from 'three';
 import {readFileSync} from 'node:fs';
 import {assertNativeAsset,attachReplacement,anchor,footprint} from './nativeReplacement';
 import {BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN} from '../data/barclayGeo';
@@ -15,7 +16,7 @@ function harness(){
  const lib={FlattenerElement:TestElement,Model3DElement:TestElement} as unknown as google.maps.Maps3DLibrary;
  return {map,children,lib};
 }
-test('native model retains the project geometry, recentres once and uses core PBR',()=>{
+test('native model retains source geometry bytes, recentres once and uses core PBR',()=>{
  const b=readFileSync('public/hybrid/barclay-maps.glb');
  const source=readFileSync('public/hero4c.glb');
  assertNativeAsset(Uint8Array.from(b).buffer);
@@ -49,6 +50,42 @@ test('native model retains the project geometry, recentres once and uses core PB
  assert.deepEqual(root.translation.map((a:number,i:number)=>a+body.translation[i]),[0,0,0]);
  assert.throws(()=>assertNativeAsset(Uint8Array.from(source).buffer));
  assert.throws(()=>assertNativeAsset(new ArrayBuffer(8)));
+});
+test('the new roof enclosure has six plan corners and retains the previous vertical bounds',()=>{
+ const asset=readFileSync('public/hybrid/barclay-maps.glb');
+ const source=readFileSync('public/hero4c.glb');
+ function read(buf:Buffer){
+   const jsonLength=buf.readUInt32LE(12);
+   const d=JSON.parse(buf.subarray(20,20+jsonLength).toString());
+   const n=d.nodes.find((n:{name:string})=>n.name==='HERO_roof_tower');
+   const p=d.meshes[n.mesh].primitives[0];
+   const a=d.accessors[p.attributes.POSITION];
+   const v=d.bufferViews[a.bufferView], stride=v.byteStride??12;
+   const off=28+jsonLength+(v.byteOffset??0)+(a.byteOffset??0);
+   const vertices=Array.from({length:a.count},(_,i)=>[0,4,8].map(k=>buf.readFloatLE(off+i*stride+k)));
+   return {d,n,a,vertices};
+ }
+ const old=read(source), updated=read(asset);
+ assert.deepEqual([updated.a.min[1],updated.a.max[1]],[old.a.min[1],old.a.max[1]]);
+ const planCorners=(vertices:number[][])=>new Set(vertices.map(([x,,z])=>[x.toFixed(3),z.toFixed(3)].join(',')));
+ assert.equal(planCorners(old.vertices).size,4);
+ assert.equal(planCorners(updated.vertices).size,6);
+ assert.notDeepEqual(updated.a.min,old.a.min);
+ assert.notDeepEqual(updated.a.max,old.a.max);
+ const ySteps=new Set(updated.vertices.map(([,y])=>y.toFixed(3)));
+ assert.equal(ySteps.size,2);
+ const {d,n,vertices}=updated;
+ const frontFrame=d.nodes.find((p:{children?:number[]})=>p.children?.includes(d.nodes.indexOf(n)));
+ const body=d.nodes.find((p:{name:string})=>p.name==='HERO_body');
+ const yaw=new Quaternion(...frontFrame.rotation);
+ const offset=new Vector3(...frontFrame.translation).sub(new Vector3(...body.translation));
+ const [ax,az]=BARCLAY_FOOTPRINT_XZ[0], [bx,bz]=BARCLAY_FOOTPRINT_XZ[1];
+ const width=Math.hypot(bx-ax,bz-az), ex=(bx-ax)/width, ez=(bz-az)/width;
+ const frame=vertices.map(([x,y,z])=>{
+   const w=new Vector3(x,y,z).applyQuaternion(yaw).add(offset);
+   return [((w.x-ax)*ex+(w.z-az)*ez).toFixed(2),((w.x-ax)*ez-(w.z-az)*ex).toFixed(2)].join(',');
+ });
+ assert.deepEqual([...new Set(frame)].sort(),['11.55,9.55','17.90,9.55','17.90,16.40','15.55,16.40','15.55,17.55','11.55,17.55'].sort());
 });
 test('native map mock adds independent house and matching 13-corner mask and restores both',()=>{
  const {map,children,lib}=harness();

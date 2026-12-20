@@ -1,4 +1,6 @@
 import {deflateSync} from 'node:zlib';
+import {Matrix4, Quaternion, Vector3} from 'three';
+import {buildPlanEnclosure} from './plan-enclosure.mjs';
 
 // A compact, deterministic PNG for core glTF. The aerial photos inform the
 // materials, not a measured layout. No reference pixels enter the export.
@@ -29,7 +31,7 @@ function png(size, sample) {
     chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
 }
 
-export function addRoofFinish(doc, source, roofIndex, enclosureIndex) {
+export function addRoofFinish(doc, source, roofIndex, enclosureIndex, enclosure) {
   if (doc.buffers.length!==1 || doc.buffers[0].uri) throw Error('Expected embedded GLB data');
   const blocks=[source];
   let used=source.length;
@@ -70,19 +72,62 @@ export function addRoofFinish(doc, source, roofIndex, enclosureIndex) {
     const offset=(v.byteOffset??0)+(a.byteOffset??0), stride=v.byteStride??12;
     return {count:a.count,get(i,j){return source.readFloatLE(offset+i*stride+j*4);}};
   }
+  const legacy = doc.meshes[enclosure.mesh];
+  if (legacy.primitives.length!==1 || doc.nodes.some(node=>node!==enclosure && node.mesh===enclosure.mesh)
+      || enclosure.translation || enclosure.rotation || enclosure.scale) {
+    throw Error('Unexpected shared or transformed enclosure mesh');
+  }
+  const body=doc.nodes.find(n=>n.name==='HERO_body');
+  const roof=doc.meshes[body.mesh].primitives.find(p=>p.material===roofIndex);
+  const corners=vector(roof.attributes.POSITION);
+  const outline=Array.from({length:corners.count}, (_,i)=>[0,1,2].map(j=>corners.get(i,j)));
+  function worldMatrix(node) {
+    const local=node.matrix ? new Matrix4().fromArray(node.matrix) : new Matrix4().compose(
+      new Vector3(...(node.translation??[0,0,0])),
+      new Quaternion(...(node.rotation??[0,0,0,1])),
+      new Vector3(...(node.scale??[1,1,1])),
+    );
+    const index=doc.nodes.indexOf(node);
+    const parent=doc.nodes.find(n=>n.children?.includes(index));
+    return parent ? worldMatrix(parent).multiply(local) : local;
+  }
+  const roofToEnclosure=worldMatrix(enclosure).invert().multiply(worldMatrix(body));
+  const geometry=buildPlanEnclosure(outline,roofToEnclosure,doc.accessors[legacy.primitives[0].attributes.POSITION]);
+  function floats(values, type, dimensions, bounds=false) {
+    const bytes=Buffer.alloc(values.length*4);
+    for(let i=0;i<values.length;i++) bytes.writeFloatLE(values[i],i*4);
+    const a={bufferView:append(bytes,34962),componentType:5126,count:values.length/dimensions,type};
+    if(bounds) {
+      a.min=[Infinity,Infinity,Infinity];
+      a.max=[-Infinity,-Infinity,-Infinity];
+      for(let i=0;i<values.length;i++) {
+        a.min[i%3]=Math.min(a.min[i%3],values[i]);
+        a.max[i%3]=Math.max(a.max[i%3],values[i]);
+      }
+    }
+    return doc.accessors.push(a)-1;
+  }
+  const positions=geometry.attributes.position.array, normals=geometry.attributes.normal.array;
+  const enclosureUv=[];
+  for(let i=0;i<positions.length;i+=3) {
+    const u=(Math.abs(normals[i])>Math.abs(normals[i+2])?positions[i+2]:positions[i])/.42;
+    enclosureUv.push(u,Math.abs(normals[i+1])>.7 ? .75 : .25);
+  }
+  legacy.primitives=[{material:enclosureIndex,attributes:{
+    POSITION:floats(positions,'VEC3',3,true), NORMAL:floats(normals,'VEC3',3),
+    TEXCOORD_0:floats(enclosureUv,'VEC2',2)
+  }}];
+  geometry.dispose();
+
   for (const mesh of doc.meshes) for (const p of mesh.primitives) {
-    if (p.material!==roofIndex && p.material!==enclosureIndex) continue;
+    if (p.material!==roofIndex) continue;
     const position=vector(p.attributes.POSITION);
-    const normal=p.material===enclosureIndex?vector(p.attributes.NORMAL):null;
     const result=Buffer.alloc(position.count*8);
     for (let i=0;i<position.count;i++){
-      const x=position.get(i,0), z=position.get(i,2);
-      const horizontal=normal && Math.abs(normal.get(i,1))>.7;
-      const u=normal ? (Math.abs(normal.get(i,0))>Math.abs(normal.get(i,2))?z:x)/.42 : x/3.7;
-      const v=normal ? (horizontal ? .75 : .25) : z/6;
-      result.writeFloatLE(u,i*8);result.writeFloatLE(v,i*8+4);
+      result.writeFloatLE(position.get(i,0)/3.7,i*8);
+      result.writeFloatLE(position.get(i,2)/6,i*8+4);
     }
-    // This asset is private to Maps; preserve any original UV sets used by other materials.
+    // Preserve the original UV sets used by other materials.
     p.attributes.TEXCOORD_0=doc.accessors.push({bufferView:append(result,34962),
       componentType:5126,count:position.count,type:'VEC2'})-1;
   }

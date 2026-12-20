@@ -7,7 +7,7 @@ export function refurbish(model: T.Group) {
   model.traverse((obj) => {
     if (!(obj instanceof T.Mesh)) return;
     obj.castShadow = obj.receiveShadow = true;
-    if (obj.name === 'HERO_roof_tower') {
+    if (obj.name === 'HERO_roof_tower' && !obj.material.name.startsWith('Enclosure -')) {
       // The GLB shares its original concrete material with other walls.
       obj.material = new T.MeshStandardMaterial({ color: 0x26282c });
     }

@@ -144,12 +144,16 @@ export function Exterior({
     observer.observe(el);
     resize();
     new GLTFLoader()
-      .loadAsync('/hero4c.glb')
+      .loadAsync('/hybrid/barclay-maps.glb')
       .then(({ scene: model }) => {
         if (disposed) {
           release(model);
           return;
         }
+        // Undo the Maps-only recentering so the standalone camera presets
+        // stay in the original model coordinates.
+        const origin = model.getObjectByName('Barclay project origin');
+        if (origin) model.position.sub(origin.position);
         scene.add(model);
         windows = refurbish(model);
         light(tod);
@@ -209,7 +213,7 @@ export function Exterior({
           <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
             Barclay House
           </h2>
-          <p className="mt-1 text-xs">Project model · Indicative roof finish</p>
+          <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
         </div>
       )}
       {status && (

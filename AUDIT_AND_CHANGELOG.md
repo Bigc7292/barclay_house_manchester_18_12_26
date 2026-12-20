@@ -131,3 +131,7 @@ This document provides a comprehensive, item-by-item record of the architectural
 ### Reference-led map exterior finish
 
 - Added embedded membrane and ribbed enclosure textures and adjusted the map façade colour using contractor photos. The alignment, geometry and Google mesh mask are unchanged. See [the development log](docs/GOOGLE-REVIEW.md#reference-led-exterior-finish).
+
+### Drawing-based roof enclosure
+
+- Replaced the generic box with the proposed stepped exterior footprint and synchronized the generated asset across Maps and Building. Heights remain provisional. See [source and rollback notes](docs/GOOGLE-REVIEW.md#drawing-based-rooftop-enclosure).

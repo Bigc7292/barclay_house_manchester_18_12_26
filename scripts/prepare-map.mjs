@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { addRoofFinish } from './roof-finish.mjs';
 
-// Map-only finish. The source GLB and its geometry are unchanged.
+// Prepare the shared exterior preview; the source GLB remains untouched.
 const original=fs.readFileSync('public/hero4c.glb');
 const size=original.readUInt32LE(12);
 const json=JSON.parse(original.subarray(20,20+size).toString());
@@ -16,9 +16,6 @@ for(const material of json.materials) {
 const enclosure=json.nodes.find(n=>n.name==='HERO_roof_tower');
 const dark=json.materials.length;
 json.materials.push({name:'Enclosure - dark ribbed finish',pbrMetallicRoughness:{baseColorFactor:[.072,.076,.081,1],metallicFactor:0,roughnessFactor:.68}});
-const newMesh=structuredClone(json.meshes[enclosure.mesh]);
-newMesh.primitives.forEach(p=>p.material=dark);
-enclosure.mesh=json.meshes.push(newMesh)-1;
 const glass=json.materials.find(m=>m.name.startsWith('Glass'));
 glass.pbrMetallicRoughness.roughnessFactor=.22;
 const h=Buffer.from(original.subarray(0,20));
@@ -43,7 +40,7 @@ const binHeader=Buffer.from(original.subarray(20+size,28+size));
 if(binHeader.readUInt32LE(4)!==0x004e4942 || binHeader.readUInt32LE(0)!==original.length-28-size) {
   throw Error('Expected a single GLB binary chunk');
 }
-const binary=addRoofFinish(json,original.subarray(28+size),roofIndex,dark);
+const binary=addRoofFinish(json,original.subarray(28+size),roofIndex,dark,enclosure);
 binHeader.writeUInt32LE(binary.length,0);
 const meta=Buffer.from(JSON.stringify(json));
 const aligned=Buffer.concat([meta,Buffer.alloc((4-meta.length%4)%4,32)]);

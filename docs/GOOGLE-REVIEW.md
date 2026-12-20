@@ -45,3 +45,13 @@ The roofer's [completed-work case study](https://www.enviroplyroofing.co.uk/case
 The model does not add railings, plant, drainage positions, or alter enclosure geometry without measurements or additional evidence. The standalone model, interiors and basement are unchanged. Compare the preview in Aerial and Street Front, checking for visible seams and ribs without moiré and for a brighter, less yellow frontage.
 
 Validation: type-check, all 18 tests and the production build passed. Khronos glTF Validator reported zero errors and the same three existing tangent warnings as the previous overlay; the GLB grew by 4,768 bytes. Live Google Maps texture rendering still needs a preview check.
+
+## Drawing-based rooftop enclosure
+
+- Source: Howard & Seddon drawing 12982/2017 Rev A, *Proposed 5th Floor / Roof Plan*, Building Regulations issue, 30 July 2025, 1:50 at A0. The written 1–10 and A–G grid chains establish plan scale; they are not external roof dimensions.
+- Traced only the schematic exterior envelope of the stepped roof core. Registered it from the west end of the Whitworth Street roof edge using the existing base mesh’s eastward edge direction, then checked all six corners against the existing 13-point deck. The export converts from the roof body’s frame to the enclosure node’s parent frame, and a regression test checks the six points after that transform. Coordinates are a drawing-based approximation, not survey coordinates. The private drawing, shaft layouts and original photos are not included in the repository or build.
+- Preserved the previous vertical bounds because the plan does not verify the enclosure or parapet heights. No new roof slopes, plant, vents, rails, drainage geometry, street footprint or neighbouring mesh changes are represented in this pass.
+- Maps and the standalone Building/Roof views now load the same generated exterior GLB. The standalone camera retains its original coordinate frame. Interior models, basement, original GLB, Google fallback, mask, altitude, and production are unchanged.
+- Rollback point: preview commit `6635065086d3954c0a19e17d7c73503a649424c5`, the previously deployed exterior finish. Revert this change on the preview branch rather than rewriting its history. Build from the exact repository revision to regenerate the model with the Bun lockfile; the generated GLB is not committed.
+
+Validation: TypeScript and all 20 unit tests passed. Khronos glTF Validator reported 0 errors and 2 existing tangent warnings. The signed-in Google Maps renderer still needs a live visual check.
