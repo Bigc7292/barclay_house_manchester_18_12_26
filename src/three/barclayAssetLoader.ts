@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
+import { limitMirrorPasses } from './mirrorPass';
 import {
   MASTER_ASSET_CATALOG,
   type AssetAnchorMode,
@@ -474,6 +475,7 @@ function attachReflectiveMirrorPane(
       textureHeight: 512,
       color: 0xaab4be,
     });
+    limitMirrorPasses(reflector);
     reflector.name = 'MirrorReflectorPane';
     reflector.position.set(0, paneY, paneZ);
     reflector.userData.isMirrorReflector = true;
