@@ -10,6 +10,7 @@ import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
+import './Exterior.css';
 
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
@@ -308,7 +309,8 @@ export function Exterior({
   return (
     <section
       data-scene-ready={!status}
-      className="absolute inset-0"
+      data-exterior-controls={!touring}
+      className="exterior-layout absolute inset-0"
       style={{
         background:
           'radial-gradient(ellipse at 50% 38%, ' +
@@ -320,13 +322,13 @@ export function Exterior({
     >
       <div
         ref={host}
-        className="absolute inset-0 cursor-grab active:cursor-grabbing"
+        className="exterior-viewport absolute inset-0 cursor-grab active:cursor-grabbing"
         aria-label="Barclay House 3D model"
       />
       {!touring && (
         <div
           className={
-            'absolute top-5 left-5 sm:top-8 sm:left-9 ' +
+            'exterior-heading absolute top-5 left-5 sm:top-8 sm:left-9 ' +
             (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
@@ -358,21 +360,24 @@ export function Exterior({
           )}
         </div>
       )}
-      {!touring && <div className="absolute bottom-6 left-1/2 flex w-max max-w-[96vw] -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap">
+      {!touring && <div className="exterior-controls absolute bottom-6 flex w-max max-w-[96vw] flex-col items-center gap-2 whitespace-nowrap">
         <p
           className={
-            'text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
+            'exterior-orbit-hint text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
           Drag to rotate · Scroll or pinch to zoom
         </p>
-        {view==='canal' && !status && <div className="flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
+        {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
             Canal water study
           </button>
-          {showWater && <span className="px-1" role="status">{waterUnavailable?'Water study could not load. Toggle to retry.':'Illustrative banks and water level'}</span>}
+          {showWater && <span className="exterior-water-status px-1" role="status">{waterUnavailable?'Water study could not load. Toggle to retry.':<>
+            <span className="exterior-water-detail">Illustrative banks and water level</span>
+            <span className="exterior-water-compact-label">Illustrative</span>
+          </>}</span>}
         </div>}
-        <div className="flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
+        <div className="exterior-view-dock flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
           <div className="flex flex-wrap justify-center">
             {(Object.keys(views) as BuildingView[]).map((k) => (
               <button

@@ -1,0 +1,82 @@
+.exterior-controls {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.exterior-water-compact-label {
+  display: none;
+}
+
+/* Keep a genuine canvas region above the controls on short, wide displays.
+ * Desktop, portrait, and the control-free guided tour retain their layout. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .exterior-layout[data-exterior-controls="true"] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .exterior-layout[data-exterior-controls="true"] > .exterior-viewport {
+    position: relative;
+    inset: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .exterior-heading {
+    top: 0.4rem;
+    left: 0.65rem;
+  }
+
+  .exterior-heading h2,
+  .exterior-heading > :first-child,
+  .exterior-orbit-hint {
+    display: none;
+  }
+
+  .exterior-heading > :last-child {
+    margin-top: 0;
+    font-size: 0.625rem;
+  }
+
+  .exterior-controls {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 0.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.1);
+    padding: 0.25rem max(0.375rem, env(safe-area-inset-right))
+      max(0.25rem, env(safe-area-inset-bottom)) max(0.375rem, env(safe-area-inset-left));
+    background: #15171b;
+  }
+
+  .exterior-water-control {
+    padding-block: 0;
+    max-width: 100%;
+  }
+
+  .exterior-water-status {
+    font-size: 0.625rem;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .exterior-controls:has(.exterior-water-control) .exterior-view-dock {
+    padding: 0.125rem;
+    box-shadow: none;
+  }
+
+  .exterior-water-detail { display: none; }
+  .exterior-water-compact-label { display: inline; }
+
+  .exterior-view-dock button {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.55rem;
+  }
+}
