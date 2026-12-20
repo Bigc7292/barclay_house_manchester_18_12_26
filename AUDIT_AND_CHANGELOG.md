@@ -139,3 +139,8 @@ This document provides a comprehensive, item-by-item record of the architectural
 ### Full exterior material pass
 
 - Applied CC0 scanned stone maps across existing ashlar, subtle lower-level/crevice modulation, joint detail on flat upper panels only, and a softer blue-grey glazing palette. Preserved geometry and map placement; see [rollout notes](docs/GOOGLE-REVIEW.md#full-façade-finish-rollout).
+
+### Canal and rear elevation finish
+
+- Replaced the dark concrete texture on the two rear concrete-block materials with an independent CC0-derived neutral render color and broad weathering, guided by contractor photographs. Geometry, windows, roof, map registration and interiors remain unchanged.
+- Final shared GLB: 4,963,236 bytes; Khronos validator 0 errors/0 warnings; type-check, 21 tests, build and actual standalone Front/Canal browser asset loads passed. See [rear finish notes](docs/GOOGLE-REVIEW.md#canal-and-rear-elevation-finish) and [Astra handover](docs/ASTRA-HANDOVER.md).

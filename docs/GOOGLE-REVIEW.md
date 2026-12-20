@@ -67,3 +67,9 @@ The approved single-bay study informed the finish, not the building dimensions. 
 - Rollback: revert this commit on the preview branch, or recover the preceding source commit `59df73e` and regenerate with the Bun lockfile. No main/production changes.
 
 Validation: type-check, 21 tests and build passed. Generated GLB 4,933,484 bytes; zero glTF validator errors and two pre-existing tangent warnings. Matched Blender comparisons and local standalone Front/Roof browser load passed. Live Google Maps visual verification remains pending.
+
+## Canal and rear elevation finish
+
+Following the front-face rollout, compared the canal-side Blender render against the contractor's completed-project photographs. The original dark-brown concrete diffuse was visually inconsistent with the lighter neutral rendered rear elevation. The two existing concrete-block materials now share an independent low-contrast, neutral grey render texture derived from the same CC0 source, at roughness 0.84, with broad vertex weathering and no coarse stone normal. This is a visually informed approximation, not a verified render specification. No rear geometry, openings, placement, roof or interiors changed.
+
+Final generated core-PBR GLB: 4,963,236 bytes, zero Khronos glTF validator errors or warnings. Type-check, all 21 tests, build, and actual standalone Canal and Front browser loads of the exact asset passed. Blender rear comparison rendered. Live Google Maps rendering still requires owner visual review. Roll back the rear-only pass to preview commit `fd7515797a91fb94394e34649d329b48f70306af` by reverting the follow-up, not rewriting history.

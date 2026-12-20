@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import { Matrix3, Matrix4, Quaternion, Vector3 } from 'three';
 
 const directory = new URL('../assets-handoff/barclay-3d/materials/', import.meta.url);
-const stone = /^Portland_stone|^Burmantofts_white_glazed_faience/;
+const stone = /^(Portland_stone|Burmantofts_white_glazed_faience)/;
+const rear = /^Concrete_block(?:\.001)?$/;
 const glaze = /^Glass_dark/;
 const UP = new Vector3(0,1,0);
 const clamp01 = x=>Math.max(0,Math.min(1,x));
@@ -40,14 +41,21 @@ export function addFacadeFinish(doc, source) {
   const orm=texture('CC0 sandstone · mapped roughness (R neutral)','ashlar-orm.png','image/png');
   const normal=texture('CC0 sandstone · OpenGL tangent normal','ashlar-normal.png','image/png');
   const jointed=texture('Indicative upper ashlar joint pattern','ashlar-jointed.jpg','image/jpeg');
+  const render=texture('CC0 stone · neutral rear render approximation','rear-render.jpg','image/jpeg');
   for(const m of doc.materials) {
     if(stone.test(m.name)) {
       m.pbrMetallicRoughness={
         baseColorFactor:[1,1,1,1],baseColorTexture:{index:color},
-        metallicFactor:0,roughnessFactor:m.name.startsWith('Burmantofts')?.92:1,
+        metallicFactor:0,roughnessFactor:m.name.startsWith('Burmantofts') ? .92 : 1,
         metallicRoughnessTexture:{index:orm},
       };
       m.normalTexture={index:normal,scale:.28};
+    } else if(rear.test(m.name)) {
+      // Contractor photos show pale rendered rear elevations, not the dark
+      // coarse-block texture in the source. Approximate the finish, keep shape.
+      const base=m.name.endsWith('.001')?[.83,.84,.85,1]:[1,1,1,1];
+      m.pbrMetallicRoughness={baseColorFactor:base,baseColorTexture:{index:render},metallicFactor:0,roughnessFactor:.84};
+      delete m.normalTexture;
     } else if(glaze.test(m.name)) {
       // Opaque exterior-only reflection approximation, not a transparent window view.
       m.pbrMetallicRoughness={baseColorFactor:[.105,.143,.165,1],roughnessFactor:.21,metallicFactor:0};
@@ -93,7 +101,7 @@ export function addFacadeFinish(doc, source) {
   for(const node of doc.nodes) {
     if(node.mesh==null)continue;
     let mesh=doc.meshes[node.mesh];
-    if(!mesh.primitives.some(p=>stone.test(doc.materials[p.material]?.name??'')||glaze.test(doc.materials[p.material]?.name??'')))continue;
+    if(!mesh.primitives.some(p=>stone.test(doc.materials[p.material]?.name??'')||rear.test(doc.materials[p.material]?.name??'')||glaze.test(doc.materials[p.material]?.name??'')))continue;
     // The baked geographic weathering must not be shared by differently placed instances.
     if(seen.has(node.mesh)) {
       mesh=structuredClone(mesh);node.mesh=doc.meshes.push(mesh)-1;
@@ -104,13 +112,13 @@ export function addFacadeFinish(doc, source) {
 
     const additional=[];
     for(const p of mesh.primitives) {
-      const mat=doc.materials[p.material]; if(!mat||(!stone.test(mat.name)&&!glaze.test(mat.name))) continue;
+      const mat=doc.materials[p.material]; if(!mat||(!stone.test(mat.name)&&!rear.test(mat.name)&&!glaze.test(mat.name))) continue;
       const points=vectors(p.attributes.POSITION), normals=vectors(p.attributes.NORMAL);
       const colors=[],uvs=[],tangents=[];
       for(let i=0;i<points.length;i++) {
         const position=points[i].clone().applyMatrix4(world), ln=normals[i].clone().normalize(), n=ln.clone().applyMatrix3(nm).normalize();
         const x=position.dot(east), z=position.dot(north), y=position.y;
-        if(stone.test(mat.name)) {
+        if(stone.test(mat.name)||rear.test(mat.name)) {
           let u= east,v=UP;
           if(Math.abs(n.y)>.72){u=east;v=north;}
           else if(Math.abs(n.dot(east))>Math.abs(n.dot(north))){u=north;v=UP;}
@@ -130,7 +138,7 @@ export function addFacadeFinish(doc, source) {
           const under=smooth(.12,.72,-n.y);
           const grain=.5+.5*Math.sin(x*2.65+z*.36+Math.cos(y*.33));
           const streak=.05*Math.pow(grain,6)*(1-smooth(0,1,Math.max(0,n.y)));
-          const shade=clamp01(1-.10*macro-.23*damp-.12*under-streak);
+          const shade=clamp01(1-(rear.test(mat.name) ? .055:.10)*macro-.23*damp-.12*under-streak);
           colors.push(shade,shade*(1-.03*damp),shade*(1-.06*damp));
         } else {
           // Gentle variation in apparent glazing rather than identical black panes.
@@ -139,9 +147,9 @@ export function addFacadeFinish(doc, source) {
           colors.push(light,light,light);
         }
       }
-      if(stone.test(mat.name)) {
+      if(stone.test(mat.name)||rear.test(mat.name)) {
         p.attributes.TEXCOORD_0=floats(uvs,'VEC2',2);
-        p.attributes.TANGENT=floats(tangents,'VEC4',4);
+        if(stone.test(mat.name))p.attributes.TANGENT=floats(tangents,'VEC4',4);
       }
       p.attributes.COLOR_0=floats(colors,'VEC3',3);
       // This source node intentionally combines flat backing panels and ornament.

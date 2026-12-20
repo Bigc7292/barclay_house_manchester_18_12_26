@@ -9,3 +9,5 @@ These compact maps are derived from [Sandstone Cracks](https://polyhaven.com/a/s
 No roofing photos, private architectural drawings, user-supplied reference sheet or Google content are embedded. These are independent CC0 source textures. Existing building geometry provides the masonry joints, window reveals and ornament.
 
 ashlar-jointed.jpg adds an **indicative** staggered joint color pattern over the same scan (roughly 0.67 m by 0.33 m per block with thin joints). It is used only for coplanar, outward-facing backing panels in the combined upper façade mesh. Existing modeled ground-level rustication, trim, cornices, and carved ornament retain the unjointed stone tile. Joint positions and dimensions are not confirmed by an elevation drawing.
+
+rear-render.jpg is a low-contrast neutral tint of the same CC0 diffuse scan, approximating the light rear render visible in contractor photographs. It is used on the two original concrete-block materials, with matte roughness (0.84), broad vertex weathering and no coarse normal map. It is not a site survey or verified render product; geometry is unmodified.

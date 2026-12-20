@@ -28,3 +28,8 @@ for y in range(512):
         src_col=pixels.getpixel((x,y))
         pixels.putpixel((x,y),tuple(round(value*(1-.26*a)+i*a) for value,i in zip(src_col,(0,0,0))))
 pixels.save(out/'ashlar-jointed.jpg',quality=90,subsampling=0,optimize=True)
+
+# Low-contrast neutral render for the rear/side elevations, not ashlar.
+rearbase=(207,207,201)
+rear=Image.merge('RGB',tuple(ch.point(lambda x:max(0,min(255,round(rearbase[i]+.18*(x-mean[i]))))) for i,ch in enumerate(img.split())))
+rear.save(out/'rear-render.jpg', quality=89,subsampling=0,optimize=True)

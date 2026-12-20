@@ -91,7 +91,7 @@ test('scanned exterior textures use core PBR and preserve original facade geomet
  const b=readFileSync('public/hybrid/barclay-maps.glb'),source=readFileSync('public/hero4c.glb');
  const json=(v:Buffer)=>JSON.parse(v.subarray(20,20+v.readUInt32LE(12)).toString());
  const d=json(b),old=json(source);
- let faces=0, windows=0;
+ let faces=0, windows=0, rear=0;
  const bin=b.subarray(28+b.readUInt32LE(12));
  for(const n of old.nodes.filter((x:{mesh?:number})=>x.mesh!==undefined)){
   if(n.name==='HERO_roof_tower')continue;
@@ -129,6 +129,13 @@ test('scanned exterior textures use core PBR and preserve original facade geomet
     for(const idx of [m.pbrMetallicRoughness.baseColorTexture.index,m.pbrMetallicRoughness.metallicRoughnessTexture.index,m.normalTexture.index]){
      const image=d.images[d.textures[idx].source];assert.ok(image.bufferView!==undefined&&!image.uri);
     }
+   }else if(/^Concrete_block(?:\.001)?$/.test(m.name)){
+    rear++;
+    assert.equal(m.normalTexture,undefined);
+    assert.ok(m.pbrMetallicRoughness.baseColorTexture.index!==undefined);
+    assert.equal(d.images[d.textures[m.pbrMetallicRoughness.baseColorTexture.index].source].mimeType,'image/jpeg');
+    assert.equal(d.accessors[p.attributes.TEXCOORD_0].count,d.accessors[p.attributes.POSITION].count);
+    assert.ok(p.attributes.COLOR_0!==undefined);
    }else if(m.name.startsWith('Glass_dark')){
     windows++;
     assert.equal(m.alphaMode,'OPAQUE');
@@ -137,7 +144,7 @@ test('scanned exterior textures use core PBR and preserve original facade geomet
    }
   }
  }
- assert.ok(faces>0&&windows>0);
+ assert.ok(faces>0&&windows>0&&rear>0);
 });
 test('native map mock adds independent house and matching 13-corner mask and restores both',()=>{
  const {map,children,lib}=harness();
