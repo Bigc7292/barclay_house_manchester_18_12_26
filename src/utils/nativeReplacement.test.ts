@@ -2,8 +2,45 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,Quaternion} from 'three';
 import {readFileSync} from 'node:fs';
-import {assertNativeAsset,attachReplacement,anchor,footprint} from './nativeReplacement';
+import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset} from './nativeReplacement';
 import {BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN} from '../data/barclayGeo';
+
+test('native finish changes only selected masonry colours and ceramic response',()=>{
+  function unpack(path:string){
+    const b=readFileSync(path);
+    assertNativeAsset(Uint8Array.from(b).buffer);
+    const end=20+b.readUInt32LE(12);
+    return {doc:JSON.parse(b.toString('utf8',20,end)),bytes:b.subarray(end+8)};
+  }
+  const before=unpack('public/barclay-heritage.glb');
+  const after=unpack('public'+nativeAsset);
+  let shaded=0;
+  for(const node of before.doc.nodes){
+    if(node.name==='Window_00_sill') continue;
+    for(const p of before.doc.meshes[node.mesh]?.primitives||[]){
+      const material=before.doc.materials[p.material];
+      if(!/^(Portland_stone|Burmantofts|Dressed stone courses)/.test(material.name)) continue;
+      const a=before.doc.accessors[p.attributes.COLOR_0];
+      const view=before.doc.bufferViews[a.bufferView];
+      for(let i=0;i<a.count;i++){
+        const offset=(view.byteOffset||0)+(a.byteOffset||0)+i*(view.byteStride||12);
+        for(let c=offset;c<offset+12;c+=4){
+          const v=before.bytes.readFloatLE(c), w=after.bytes.readFloatLE(c);
+          assert.ok(Number.isFinite(w) && w>=v*0.5699 && w<=v);
+          if(w<v) shaded++;
+          before.bytes.writeFloatLE(w,c);
+        }
+      }
+    }
+  }
+  for(const m of before.doc.materials) if(m.name.startsWith('Burmantofts')){
+    m.pbrMetallicRoughness.roughnessFactor=0.59;
+    m.normalTexture.scale=0.11;
+  }
+  assert.ok(shaded>0);
+  assert.deepEqual(after.doc,before.doc);
+  assert.ok(before.bytes.equals(after.bytes));
+});
 
 class TestElement extends EventTarget{
   removed=false;

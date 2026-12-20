@@ -52,3 +52,4 @@ const native=Buffer.concat([h,aligned,binHeader,binary]);
 native.writeUInt32LE(native.length,8);
 native.writeUInt32LE(aligned.length,12);
 fs.writeFileSync('public/hybrid/barclay-maps.glb',native);
+await import('./heritage-depth.mjs');

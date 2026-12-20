@@ -10,3 +10,4 @@ coverage/
 .gmp_cache/
 
 /public/hybrid/barclay-maps.glb
+/public/hybrid/heritage-depth.glb

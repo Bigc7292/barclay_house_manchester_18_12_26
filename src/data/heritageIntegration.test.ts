@@ -8,7 +8,7 @@ import {assertNativeAsset, nativeAsset} from '../utils/nativeReplacement';
 test('the shared exterior contains the reviewed stone, roof, door and glazing', () => {
   const bytes = readFileSync('public' + nativeAsset);
   assertNativeAsset(Uint8Array.from(bytes).buffer);
-  assert.equal(createHash('sha256').update(bytes).digest('hex'),
+  assert.equal(createHash('sha256').update(readFileSync('public/barclay-heritage.glb')).digest('hex'),
     '7adcf13565c098e98487fea741c3adf1635bc213e618d089a9907cc8675e3fda');
   const gltf = JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)));
   const names = gltf.nodes.map((n:{name?:string}) => n.name);
