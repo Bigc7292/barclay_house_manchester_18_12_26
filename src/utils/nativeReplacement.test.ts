@@ -5,6 +5,20 @@ import {readFileSync} from 'node:fs';
 import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset,yardPath} from './nativeReplacement';
 import {BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN} from '../data/barclayGeo';
 
+test('Maps west finish preserves the original nodes and adds one yard quad',()=>{
+  const b=readFileSync('public/hybrid/west-finish.glb');
+  assertNativeAsset(Uint8Array.from(b).buffer);
+  const doc=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));
+  const old=readFileSync('public'+nativeAsset);
+  const base=JSON.parse(old.toString('utf8',20,20+old.readUInt32LE(12)));
+  assert.deepEqual(doc.nodes.slice(0,-1),base.nodes);
+  assert.equal(doc.nodes.at(-1).name,'Yard finish');
+  assert.equal(doc.accessors[doc.meshes.at(-1).primitives[0].indices].count,6);
+  assert.equal(doc.buffers[0].byteLength,b.length-28-b.readUInt32LE(12));
+  assert.ok(b.length<4500000);
+  assert.equal(doc.materials.at(-2).name,'West concrete');
+});
+
 test('native finish changes only selected masonry colours and ceramic response',()=>{
   function unpack(path:string){
     const b=readFileSync(path);

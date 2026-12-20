@@ -15,7 +15,8 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
     let detach:(()=>void)|undefined;
     async function place(host:HTMLElement){
       try{
-        const url=new URL(nativeAsset,location.origin).href;
+        const finish=yardTrial==='clean' && new URLSearchParams(location.search).get('finish')!=='legacy';
+        const url=new URL(finish?'/hybrid/west-finish.glb':nativeAsset,location.origin).href;
         const response=await fetch(url,{signal:request.signal});
         if(!response.ok)throw Error('Model unavailable');
         assertNativeAsset(await response.arrayBuffer());
