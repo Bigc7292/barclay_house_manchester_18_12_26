@@ -5,7 +5,7 @@ import { assertNativeAsset, attachReplacement, nativeAsset } from '../utils/nati
 // Keep the old project view available with yard=off even after switching modes.
 const requestedYard=new URLSearchParams(location.search).get('yard');
 const yardTrial=requestedYard==='off'?null:
-  requestedYard==='clean'||requestedYard==='corner'?requestedYard:'middle';
+  requestedYard==='middle'||requestedYard==='corner'?requestedYard:'clean';
 
 export function NativeBuilding({onFailure}:{onFailure:()=>void}){
   const map=useMap3D();

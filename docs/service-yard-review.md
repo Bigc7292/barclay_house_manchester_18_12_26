@@ -1,5 +1,11 @@
 # West service yard and Building finishes | 20 December 2026
 
+## Corner and yard cleanup · 21 December 2026
+
+The three yellow annotations identify additional temporary materials. The project default now includes the corner return and opposite yard edge. Use yard=middle for the earlier tower-only treatment (9d1a630), yard=corner to omit the opposite edge and paving, or yard=off to disable all yard changes. Show Google original removes the project overlays. Restore 9d1a630 for the prior code.
+
+Test 583ce69 cleared the raised corner but exposed construction colours at ground level. Trial dc2888b covered the marks in three obvious patches. The final treatment uses illustrative panels with a darker margin along Barclay House. These cover the old white site item and containers within the marked area. The screenshots identify temporary material, not surveyed utility locations. Panel dimensions and colours are presentation choices. Retain the gate, neighbouring building and canal wall. Check for texture bleed and raised edges after Google imagery updates.
+
 ## 21 December 2026 update · preview only
 
 Supersedes the earlier decision below. The project view uses a second flattener along the west wall. Open with yard=off to compare the previous project footprint or model=google to see the original capture. Roll back to 657620b on a new branch for the pre-trial code. Both masks and the model detach together on error.

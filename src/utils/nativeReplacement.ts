@@ -42,19 +42,26 @@ export function yardEdges(){
     [-24.65,5.4],[-24.65,8.95],[-38.65,8.95],[-37.55,-8.9]]);
 }
 
-// Approximate surface colours, only over the project yard. The centre
-// remains visible and no Google imagery is sampled or stored.
+// Illustrative paving, clipped inside the service yard. No imagery sampled.
 function paving(lib:NativeLibrary){
   if(!lib.Polygon3DElement) return [];
-  const strips:[string,[number,number][]][]=[
-    ['#897f73ee',[[-23.22,-15.12],[-29.25,-15.02],[-29.25,-2],[-23.86,-2]]],
-    ['#ad9f8eee',[[-37.3,-14.8],[-32.15,-14.8],[-32.15,5.4],[-38.35,5.4],[-37.55,-8.9]]],
-    ['#a69a8bee',[[-38.35,5.4],[-24.65,5.4],[-24.65,8.95],[-38.65,8.95]]]
-  ];
-  return strips.map(([fillColor,points])=>new lib.Polygon3DElement({
-    altitudeMode:'CLAMP_TO_GROUND',fillColor,strokeWidth:0,strokeColor:'#00000000',
-    outerCoordinates:yardRing(points),drawsOccludedSegments:false
-  }));
+  const panels=[];
+  const edges=[0,0.095,0.36,0.68,1];
+  const shades=['#665f57ff','#8c8276fe','#a39788ee','#a79c8efe'];
+  const point=(u:number,v:number):[number,number]=>{
+    const right=-23.26-1.32*v;
+    const left=-37.22-1.36*v;
+    return [right+(left-right)*u,-15.17+0.34*u+(24.08-0.46*u)*v];
+  };
+  for(let i=0;i<4;i++) for(let row=0;row<5;row++){
+    const a=edges[i], b=edges[i+1], c=row/5, d=(row+1)/5;
+    panels.push(new lib.Polygon3DElement({
+      altitudeMode:'CLAMP_TO_GROUND',fillColor:shades[i],strokeWidth:1,strokeColor:'#453d352b',
+      outerCoordinates:yardRing([point(a,c),point(b,c),point(b,d),point(a,d)]),
+      drawsOccludedSegments:false
+    }));
+  }
+  return panels;
 }
 
 // The original map stays in place until local asset validation succeeds.
