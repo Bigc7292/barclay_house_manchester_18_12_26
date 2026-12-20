@@ -144,3 +144,7 @@ This document provides a comprehensive, item-by-item record of the architectural
 
 - Replaced the dark concrete texture on the two rear concrete-block materials with an independent CC0-derived neutral render color and broad weathering, guided by contractor photographs. Geometry, windows, roof, map registration and interiors remain unchanged.
 - Final shared GLB: 4,963,236 bytes; Khronos validator 0 errors/0 warnings; type-check, 21 tests, build and actual standalone Front/Canal browser asset loads passed. See [rear finish notes](docs/GOOGLE-REVIEW.md#canal-and-rear-elevation-finish) and [Astra handover](docs/ASTRA-HANDOVER.md).
+
+### Entrance inscription
+
+- Restored the existing incorrectly positioned inscription to the doorway frieze; dark matte lettering on pale stone, matching the reference treatment. Kept original glyph mesh and doorway dimensions. 22 tests, type-check, build and zero-issue glTF validation passed. See [entrance notes](docs/GOOGLE-REVIEW.md#entrance-inscription).

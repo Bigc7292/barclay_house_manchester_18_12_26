@@ -176,3 +176,21 @@ test('missing native API does not change the mock map',()=>{
  assert.throws(()=>attachReplacement(map,{} as google.maps.Maps3DLibrary,'',()=>{}));
  assert.equal(children.length,0);
 });
+
+test('entrance glyphs are upright, centered and registered on the existing stone panel',()=>{
+ const b=readFileSync('public/hybrid/barclay-maps.glb');
+ const d=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());
+ const text=d.nodes.find((n:any)=>n.name==='HERO_entrance_lettering'),panel=d.nodes.find((n:any)=>n.name==='HERO_entrance_sign');
+ const p=d.meshes[panel.mesh].primitives[0],t=d.meshes[text.mesh].primitives[0];
+ const a=d.accessors[p.attributes.POSITION],g=d.accessors[t.attributes.POSITION];
+ const q=new Quaternion(...panel.rotation),orientation=new Quaternion(...text.rotation);
+ const pos=new Vector3(...text.translation).sub(new Vector3(...panel.translation)).applyQuaternion(q.clone().invert());
+ const rel=orientation.clone().premultiply(q.clone().invert());
+ const up=new Vector3(0,0,-1).applyQuaternion(rel);
+ assert.ok(up.distanceTo(new Vector3(0,1,0))<1e-6);
+ const center=new Vector3((g.min[0]+g.max[0])/2,(g.min[1]+g.max[1])/2,(g.min[2]+g.max[2])/2).multiplyScalar(text.scale[0]).applyQuaternion(rel).add(pos);
+ assert.ok(Math.abs(center.x-(a.min[0]+a.max[0])/2)<1e-6);
+ assert.ok(Math.abs(center.y-(a.min[1]+a.max[1])/2)<1e-6);
+ assert.ok(center.z>a.max[2]&&center.z<a.max[2]+.01);
+ assert.ok(d.materials[t.material].pbrMetallicRoughness.baseColorFactor[0]<d.materials[p.material].pbrMetallicRoughness.baseColorFactor[0]);
+});

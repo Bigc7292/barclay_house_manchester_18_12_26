@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { addRoofFinish } from './roof-finish.mjs';
 import { addFacadeFinish } from './facade-finish.mjs';
+import { finishEntrance } from './entrance-finish.mjs';
 
 // Prepare the shared exterior preview; the source GLB remains untouched.
 const original=fs.readFileSync('public/hero4c.glb');
@@ -43,6 +44,7 @@ if(binHeader.readUInt32LE(4)!==0x004e4942 || binHeader.readUInt32LE(0)!==origina
 }
 const roofBinary=addRoofFinish(json,original.subarray(28+size),roofIndex,dark,enclosure);
 const binary=addFacadeFinish(json,roofBinary);
+finishEntrance(json);
 binHeader.writeUInt32LE(binary.length,0);
 const meta=Buffer.from(JSON.stringify(json));
 const aligned=Buffer.concat([meta,Buffer.alloc((4-meta.length%4)%4,32)]);
