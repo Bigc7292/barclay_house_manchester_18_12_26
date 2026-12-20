@@ -1,0 +1,61 @@
+
+> react-example@0.0.0 lint
+> tsc --noEmit
+
+
+> react-example@0.0.0 test
+> node scripts/prepare-map.mjs && node --import tsx --test src/data/*.test.ts src/three/*.test.ts src/utils/*.test.ts
+
+✔ standalone links open known cameras and reject inherited keys (6.711895ms)
+✔ single armchair matching 2-seater sofa is completely removed across all units (2.633803ms)
+✔ 2-seater sofas and wooden dining chairs remain intact across all units (0.546538ms)
+✔ G.11 wardrobe sits flush in NW corner and mirror clears both wardrobe and doorway stub (0.502887ms)
+✔ nextTvChannel cycles from off through channels and back to off (2.639063ms)
+✔ resolveWindowBackdropSide locks each window permanently to canal or street (0.360371ms)
+✔ classifyInteractiveUserData resolves explicit kinds and assetKeys without panorama switching (0.278729ms)
+✔ resolveLowerGfUnitAtX maps presets and coordinates to the right unit (0.896078ms)
+✔ refinishing the enclosure leaves shared wall material and geometry intact (11.740567ms)
+✔ isGoogleMapsQuotaError detects demo key daily quota and standard GMP quota strings (3.2716ms)
+✔ isGoogleMapsQuotaError ignores empty results, 404s, network errors, and WebGL errors (0.427737ms)
+✔ native model retains the project geometry, recentres once and uses core PBR (105.736052ms)
+✔ native map mock adds independent house and matching 13-corner mask and restores both (0.96686ms)
+✔ native map mock reverts on model or flattener errors (0.707437ms)
+✔ missing native API does not change the mock map (0.267498ms)
+✔ Google results match both the destination and travel mode (1.684576ms)
+✔ offline, partial and pending results never receive Google route labels (0.267027ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1322.684591
+
+> react-example@0.0.0 build
+> node scripts/prepare-map.mjs && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.4 building client environment for production...
+transforming...
+✓ 1707 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                    1.92 kB │ gzip:   0.84 kB
+dist/assets/index-EBZkK7ba.css                    49.00 kB │ gzip:   8.90 kB
+dist/assets/Exterior-DiASMCH6.js                   5.16 kB │ gzip:   2.55 kB
+dist/assets/ThreeBarclayViewer-DfiK2sfS.js        33.27 kB │ gzip:  12.29 kB
+dist/assets/GoogleMap3DSurroundings-BNqiqCpZ.js   62.12 kB │ gzip:  20.18 kB
+dist/assets/ThreeLowerGfViewer-DB_rf-LH.js        69.24 kB │ gzip:  23.45 kB
+dist/assets/SectionSunPanel-Ci-PXh52.js          172.99 kB │ gzip:  43.88 kB
+dist/assets/index-MbNoVt1m.js                    360.05 kB │ gzip: 103.82 kB
+dist/assets/RoomEnvironment-D_KzSixT.js          683.36 kB │ gzip: 171.50 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.10s

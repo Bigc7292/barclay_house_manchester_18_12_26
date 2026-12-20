@@ -1,0 +1,25 @@
+import { useEffect } from 'react';
+import { useMap3D } from '@vis.gl/react-google-maps/3d';
+import { assertNativeAsset, attachReplacement, nativeAsset } from '../utils/nativeReplacement';
+
+export function NativeBuilding({onFailure}:{onFailure:()=>void}){
+  const map=useMap3D();
+  useEffect(()=>{
+    if(!map)return;
+    const request=new AbortController();
+    let detach:(()=>void)|undefined;
+    async function place(host:HTMLElement){
+      try{
+        const url=new URL(nativeAsset,location.origin).href;
+        const response=await fetch(url,{signal:request.signal});
+        if(!response.ok)throw Error('Model unavailable');
+        assertNativeAsset(await response.arrayBuffer());
+        const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
+        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure);
+      }catch{if(!request.signal.aborted)onFailure();}
+    }
+    void place(map);
+    return ()=>{request.abort();detach?.();};
+  },[map,onFailure]);
+  return null;
+}

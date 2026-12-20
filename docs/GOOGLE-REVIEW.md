@@ -1,0 +1,23 @@
+# Barclay House • review branch • 20 December 2026
+
+Source is Bigc7292/barclay_house_manchester_18_12_26 at 3c1769f. The starting Git tree matched ff68667cdceb2dcf4bad2fa25219dbfff0b17e98. Review only on chatgpt/barclay-house. No new dependencies, no edits to apartment geometry, no private drawings, no keys or downloaded Google content.
+
+## What changed
+
+- Maps 3D retains Google's surroundings and adds a reversible project-model comparison. The project footprint defines a flattening zone, separate from the GLB. Both are removed on a reported load error or when switching to the original. Silent rendering or alignment errors need a visual check.
+- The dev, test and build scripts generate public/hybrid/barclay-maps.glb from the existing hero4c.glb using core glTF materials and the project origin. The lead-grey finish is informed by the [roofing case study](https://www.enviroplyroofing.co.uk/case-study-barclay-house/). The dark enclosure and glazing are indicative. No photograph is embedded. The geometry remains unverified against current construction.
+- Building opens the standalone viewer with four presets and simulated lighting. Maps, building and apartment views load on demand. Without a configured browser key, the home page opens Building. Direct Maps navigation explains missing configuration. Auth errors are distinguished from quota errors.
+- Labels and movement panels start retracted. Opening Move retracts the dock. Desktop camera buttons can wrap. Destination markers appear with route exploration. The Routes library loads on destination selection. Partial and illustrative journeys no longer display Google travel times. Places, Solar, Weather and separate Tiles calls are not activated in this change.
+
+## Reproduce and check
+
+Use Node 24 and the existing project dependencies. Run npm run lint, npm test and npm run build. Use the package build script so the model is staged before Vite. See [local test log](./GOOGLE-CHECKS.txt). The tests include mock map attachment, rollback and unsupported API cases. A shared Three.js chunk still exceeds the Vite size warning threshold.
+
+Set VITE_GOOGLE_MAPS_API_KEY in the existing Vercel project's branch-specific Preview environment. Browser keys are visible to clients. Allow only the exact preview origin and needed services (Maps JavaScript API plus Routes API for journeys). Rebuild after configuration changes. Never print credentials. Keep production settings separate.
+
+1. Open /?space=map3d and alternate Show Google original and Show project model. Check the roof from above, street and canal. Look for displaced foundations, missing tiles, surviving old roof fragments and damage to neighbours.
+2. Check /?space=building&preset=roof and front, canal and overview. Exercise the tour, the original interiors, share links and narrow screens. Confirm attribution remains readable.
+3. Test walking and driving separately. Verify the result or the illustrative-path warning. Check Google Cloud usage and applicable credits before wider access.
+4. Review the current geometry against dated evidence before sign-off. Live Google alignment, mobile performance and account configuration are outside the local test run. Revert the review commit on this branch to roll back.
+
+[Mesh flattening](https://developers.google.com/maps/documentation/javascript/3d/mesh-flattening) · [glTF models](https://developers.google.com/maps/documentation/javascript/3d/models) · [Vercel environments](https://vercel.com/docs/environment-variables)

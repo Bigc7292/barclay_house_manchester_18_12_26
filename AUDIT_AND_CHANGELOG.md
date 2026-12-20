@@ -1,3 +1,7 @@
+## 20 December 2026 • Google 3D comparison, standalone viewer and route review
+
+[Branch changes, review steps and limitations](docs/GOOGLE-REVIEW.md) · [Local checks](docs/GOOGLE-CHECKS.txt)
+
 # Barclay House — Lower Ground Floor 3D Architectural Audit & Changelog
 
 **Project**: Barclay House, 35 Whitworth Street West, Manchester M1 5NG  

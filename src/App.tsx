@@ -1,4 +1,6 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {googleRouteFor} from './utils/routeDisplay';
+import { buildingView } from './data/buildingViews';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
   Car,
@@ -35,15 +37,12 @@ import {
 } from 'lucide-react';
 import { ExploreFloatingPads } from './components/ExploreFloatingPads';
 import {
-  GoogleMap3DSurroundings,
   type Map3DCameraStats,
   type Map3DMotionVector,
   type Map3DNavCommand,
 } from './components/GoogleMap3DSurroundings';
 import { InternalSpacesDrawer } from './components/InternalSpacesDrawer';
 import { LowerGfPlanModal } from './components/LowerGfPlanModal';
-import { ThreeBarclayViewer } from './components/ThreeBarclayViewer';
-import { ThreeLowerGfViewer } from './components/ThreeLowerGfViewer';
 import { TwoBedPlanModal } from './components/TwoBedPlanModal';
 import {
   BARCLAY_ORIGIN,
@@ -72,6 +71,11 @@ import {
   getTwoBedViewpoints,
   type InteriorSpaceId,
 } from './data/interiorSpaces';
+
+const Exterior = lazy(() => import('./components/Exterior').then(m => ({default:m.Exterior})));
+const ThreeBarclayViewer = lazy(() => import('./components/ThreeBarclayViewer').then(m => ({default:m.ThreeBarclayViewer})));
+const ThreeLowerGfViewer = lazy(() => import('./components/ThreeLowerGfViewer').then(m => ({default:m.ThreeLowerGfViewer})));
+const GoogleMap3DSurroundings = lazy(() => import('./components/GoogleMap3DSurroundings').then(m => ({default:m.GoogleMap3DSurroundings})));
 
 type AppViewMode = 'map3d' | InteriorSpaceId;
 
@@ -196,10 +200,15 @@ function CategoryIcon({ category }: { category: LandmarkCategory }) {
 }
 
 export default function App() {
-  const apiKey = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined) || '';
+  const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim() || '';
   const isMobile = useMemo(() => detectMobileDevice(), []);
 
-  // Mandatory Demo Key Quota Defense banner state
+  const [authFailed, setAuthFailed] = useState(false);
+  useEffect(() => {
+    const denied = () => setAuthFailed(true);
+    window.addEventListener('gmp-auth-failed', denied);
+    return () => window.removeEventListener('gmp-auth-failed', denied);
+  }, []);
   const [quotaExceeded, setQuotaExceeded] = useState(false);
   useEffect(() => {
     const onQuota = () => setQuotaExceeded(true);
@@ -209,9 +218,12 @@ export default function App() {
 
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
 
+  const [showBuilding, setShowBuilding] = useState(() => new URLSearchParams(location.search).get('space') === 'building' || (!apiKey && !new URLSearchParams(location.search).has('space')));
+  const [buildingPreset,setBuildingPreset] = useState(() => buildingView(new URLSearchParams(location.search).get('preset')));
   const [viewMode, setViewMode] = useState<AppViewMode>(initialUrlState.viewMode);
+  const exterior = viewMode === 'map3d' && showBuilding;
   const [lastInteriorSpace, setLastInteriorSpace] = useState<InteriorSpaceId>(
-    initialUrlState.viewMode === 'map3d' ? 'interior' : initialUrlState.viewMode
+    initialUrlState.viewMode === 'map3d' ? 'lowergf' : initialUrlState.viewMode
   );
   const [spacesDrawerOpen, setSpacesDrawerOpen] = useState(false);
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDayKey>(initialUrlState.timeOfDay);
@@ -245,9 +257,9 @@ export default function App() {
   const [shareCopied, setShareCopied] = useState(false);
 
   // Google Maps 3D state & Bird's-Eye Student Routes (Walk Mode / Drive Mode)
-  const [mapStyleMode, setMapStyleMode] = useState<'hybrid' | 'satellite'>('hybrid');
+  const [mapStyleMode, setMapStyleMode] = useState<'hybrid' | 'satellite'>('satellite');
   const [showBarclayPin, setShowBarclayPin] = useState(true);
-  const [showLandmarks, setShowLandmarks] = useState(true);
+
   const [guideOpen, setGuideOpen] = useState(false);
   const [selectedLandmarkId, setSelectedLandmarkId] = useState<string | null>(null);
   const [routeTravelMode, setRouteTravelMode] = useState<RouteTravelMode>('WALKING');
@@ -266,12 +278,8 @@ export default function App() {
   });
 
   // UI Chrome state — mobile starts clean/retracted; all panels retractable at all times
-  const [lookOpen, setLookOpen] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
-  );
-  const [moveOpen, setMoveOpen] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= 1024 : false
-  );
+  const [lookOpen, setLookOpen] = useState(false);
+  const [moveOpen, setMoveOpen] = useState(false);
   const motionVectorRef = useRef<Map3DMotionVector>({
     panForward: 0,
     panRight: 0,
@@ -341,7 +349,7 @@ export default function App() {
     setBirdsEyeFlyPlaying(false);
     setBirdsEyeFlyStep(0);
     setSelectedLandmarkId(id);
-    setShowLandmarks(true);
+
     if (id) {
       // Auto-retract drawers & toolbars when viewing a student route so the 3D map stays uncluttered
       setGuideOpen(false);
@@ -424,7 +432,7 @@ export default function App() {
     const preset = LOWER_GF_PRESETS[k];
     const isOverview =
       k === 'lgf_all' || k === 'g13_overview' || k === 'g12_overview' || k === 'g11_overview';
-    if (preset && preset.unit !== 'all') {
+    if (preset) {
       setLgfUnit(preset.unit);
     }
     setLgfPreset(k);
@@ -522,7 +530,12 @@ export default function App() {
     });
   }, []);
 
-  const switchMode = useCallback((next: AppViewMode) => {
+  const switchMode = useCallback((next: AppViewMode, building = false) => {
+    setShowBuilding(building);
+    setInfoOpen(false);
+    setTourActive(false);
+    setTourPlaying(false);
+    setBirdsEyeFlyActive(false);
     setOrbitActive(false);
     setBirdsEyeFlyPlaying(false);
     setSpacesDrawerOpen(false);
@@ -610,6 +623,8 @@ export default function App() {
     setSelectedLandmarkId(null);
 
     if (stop.viewMode === 'map3d') {
+      setShowBuilding(!apiKey);
+      setBuildingPreset(stop.extPreset === 'canal' ? 'canal' : 'front');
       setViewMode('map3d');
       setExtPreset(stop.extPreset ?? 'street');
       setOrbitActive(false);
@@ -635,7 +650,7 @@ export default function App() {
       setWalkMode(pKey !== 'interior');
       setPresetNonce((n) => n + 1);
     }
-  }, []);
+  }, [apiKey]);
 
   const handleToggleTour = useCallback(() => {
     if (!tourActive) {
@@ -665,10 +680,10 @@ export default function App() {
     if (typeof window === 'undefined') return;
     const url = new URL(window.location.href);
     const q = url.searchParams;
-    q.set('space', viewMode);
+    q.set('space', exterior ? 'building' : viewMode);
     q.set('tod', timeOfDay);
     if (viewMode === 'map3d') {
-      q.set('preset', extPreset);
+      q.set('preset', exterior ? buildingPreset : extPreset);
       q.delete('unit');
       q.delete('walk');
       q.delete('walls');
@@ -693,11 +708,14 @@ export default function App() {
       else q.delete('sun');
     }
     window.history.replaceState({}, '', url.toString());
-    navigator.clipboard?.writeText(url.toString()).catch(() => {});
-    setShareCopied(true);
-    window.setTimeout(() => setShareCopied(false), 2200);
+    const manualCopy = () => window.prompt('Copy this view link', url.toString());
+    if (!navigator.clipboard) return void manualCopy();
+    navigator.clipboard.writeText(url.toString()).then(() => {
+      setShareCopied(true);
+      window.setTimeout(() => setShareCopied(false), 2200);
+    }, manualCopy);
   }, [
-    viewMode,
+    viewMode, exterior, buildingPreset,
     timeOfDay,
     extPreset,
     intPreset,
@@ -714,23 +732,20 @@ export default function App() {
     flyWaypoints[Math.max(0, Math.min(flyWaypoints.length - 1, birdsEyeFlyStep))] ?? null;
 
   const isDrive = routeTravelMode === 'DRIVING';
-  const activeDuration =
-    resolvedRoute?.landmarkId === selectedLandmark?.id &&
-    resolvedRoute?.travelMode === routeTravelMode
-      ? resolvedRoute.durationMinutes
-      : isDrive
-        ? Math.max(1, Math.round((selectedLandmark?.walkMinutes ?? 3) / 3))
-        : (selectedLandmark?.walkMinutes ?? 0);
-  const activeDistance =
-    resolvedRoute?.landmarkId === selectedLandmark?.id &&
-    resolvedRoute?.travelMode === routeTravelMode
-      ? resolvedRoute.distanceMeters
-      : (selectedLandmark?.distanceMeters ?? 0);
+  const liveRoute = googleRouteFor(resolvedRoute,selectedLandmark?.id,routeTravelMode);
+  const routeSummary = routeLoading ? 'Calculating…' : liveRoute
+    ? `${liveRoute.durationMinutes} min · ${liveRoute.distanceMeters} m`
+    : 'Illustrative path only';
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-100">
-      {/* Mandatory Demo Key Quota Defense Sticky Banner */}
-      {quotaExceeded && (
+      {!exterior && viewMode === 'map3d' && authFailed && (
+        <div role="alert" className="bg-amber-100 px-3 py-2 text-center text-sm text-zinc-900">
+          Google Maps rejected this request. Check Maps JavaScript API access and the allowed website for {location.hostname}.
+          <button className="ml-2 underline" onClick={()=>switchMode('map3d',true)}>Open building</button>
+        </div>
+      )}
+      {!exterior && viewMode === 'map3d' && !authFailed && quotaExceeded && (
         <div className="sticky top-0 z-50 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-center text-xs text-amber-900 shadow-sm md:text-sm">
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
@@ -748,8 +763,8 @@ export default function App() {
       )}
 
       {/* Top Architectural Header Bar — ultra-slim single row on mobile phones */}
-      <header className="z-30 flex items-center justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <header className="z-30 flex items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
+        <div className="hidden min-w-0 items-center gap-2 sm:flex sm:gap-3">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-amber-500/40 bg-amber-500/10 text-amber-300 sm:h-7 sm:w-7">
             <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </div>
@@ -834,11 +849,13 @@ export default function App() {
           </div>
 
           <div className="flex border border-zinc-800 bg-zinc-900/90 p-0.5">
+            <button type="button" aria-pressed={exterior} onClick={()=>switchMode('map3d',true)}
+              className="px-2 py-1 text-[11px] font-medium hover:text-amber-300 aria-pressed:bg-amber-500 aria-pressed:text-zinc-950 sm:text-xs">Building</button>
             <button
               type="button"
               onClick={() => switchMode('map3d')}
               className={`flex items-center gap-1 px-2 py-1 text-[11px] font-medium whitespace-nowrap transition sm:gap-1.5 sm:px-2.5 sm:text-xs ${
-                viewMode === 'map3d'
+                viewMode === 'map3d' && !exterior
                   ? 'bg-amber-500 text-zinc-950'
                   : 'text-zinc-300 hover:text-white'
               }`}
@@ -915,7 +932,7 @@ export default function App() {
           <button
             type="button"
             onClick={handleCopyShareLink}
-            title="Copy shareable link to exact view & settings"
+            title="Copy link to this preset and settings"
             className={`flex h-7 items-center gap-1 border px-2 text-[11px] font-medium whitespace-nowrap transition sm:h-8 ${
               shareCopied
                 ? 'border-emerald-400 bg-emerald-500/20 text-emerald-200'
@@ -947,7 +964,11 @@ export default function App() {
 
       {/* Main 3D Viewport */}
       <main className="relative min-h-0 flex-1 overflow-hidden">
-        {viewMode === 'map3d' ? (
+        <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Loading view…</div>}>
+        {exterior ? (
+          <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
+            enter={()=>switchMode('lowergf')} touring={tourActive}/>
+        ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}
             activePreset={extPreset}
@@ -958,7 +979,7 @@ export default function App() {
             mapStyleMode={mapStyleMode}
             timeOfDay={timeOfDay}
             showBarclayPin={showBarclayPin}
-            showLandmarks={showLandmarks}
+            showLandmarks={guideOpen || !!selectedLandmarkId}
             selectedLandmarkId={selectedLandmarkId}
             routeTravelMode={routeTravelMode}
             birdsEyeFlyActive={birdsEyeFlyActive}
@@ -1015,8 +1036,9 @@ export default function App() {
           />
         )}
 
+        </Suspense>
         {/* Split Draggable & Retractable Look + Move Pads (Google Maps 3D mode) */}
-        {viewMode === 'map3d' && (
+        {!exterior && viewMode === 'map3d' && (
           <ExploreFloatingPads
             camStats={camStats}
             orbitActive={orbitActive}
@@ -1024,7 +1046,7 @@ export default function App() {
             moveOpen={moveOpen}
             motionVectorRef={motionVectorRef}
             onLookOpenChange={setLookOpen}
-            onMoveOpenChange={setMoveOpen}
+            onMoveOpenChange={open=>{setMoveOpen(open); if(open)setDockOpen(false);}}
             onToggleOrbit={() => {
               const next = !orbitActive;
               setOrbitActive(next);
@@ -1042,7 +1064,7 @@ export default function App() {
         )}
 
         {/* Student Routes Drawer — Bird's-Eye View with Walk Mode & Drive Mode (retractable) */}
-        {viewMode === 'map3d' && guideOpen && (
+        {!exterior && viewMode === 'map3d' && guideOpen && (
           <aside className="pointer-events-auto absolute top-3 left-3 z-30 flex max-h-[calc(100%-96px)] w-[min(325px,calc(100vw-24px))] flex-col border border-zinc-800 bg-zinc-950/95 shadow-2xl sm:max-h-[calc(100%-175px)]">
             <div className="flex items-center justify-between border-b border-zinc-800 px-3 py-2">
               <div>
@@ -1096,18 +1118,7 @@ export default function App() {
             <div className="overflow-y-auto divide-y divide-zinc-800/80">
               {STUDENT_LANDMARKS.map((lm) => {
                 const isSelected = selectedLandmarkId === lm.id;
-                const matchedResolved =
-                  resolvedRoute?.landmarkId === lm.id &&
-                  resolvedRoute?.travelMode === routeTravelMode
-                    ? resolvedRoute
-                    : null;
-                const estDriveMins = Math.max(1, Math.round(lm.walkMinutes / 3));
-                const rowDist = matchedResolved ? matchedResolved.distanceMeters : lm.distanceMeters;
-                const rowTimeLabel = matchedResolved
-                  ? `${matchedResolved.durationMinutes} min ${isDrive ? 'drive' : 'walk'}`
-                  : isDrive
-                    ? `~${estDriveMins} min drive`
-                    : `${lm.walkMinutes} min walk`;
+                const result = googleRouteFor(resolvedRoute,lm.id,routeTravelMode);
                 return (
                   <button
                     key={lm.id}
@@ -1129,7 +1140,7 @@ export default function App() {
                         <div className="min-w-0">
                           <div className="truncate text-xs font-medium text-white">{lm.name}</div>
                           <div className="font-mono text-[10px] text-zinc-400">
-                            {lm.category} · {rowTimeLabel} ({rowDist}m)
+                            {lm.category} · {result ? routeSummary : 'View route'}
                           </div>
                         </div>
                       </div>
@@ -1156,7 +1167,7 @@ export default function App() {
         )}
 
         {/* Active Bird's-Eye Route Card (retractable into a tiny 1-line bar at any time) */}
-        {viewMode === 'map3d' && selectedLandmark && (
+        {!exterior && viewMode === 'map3d' && selectedLandmark && (
           <div
             className={`pointer-events-auto absolute z-20 border bg-zinc-950/94 shadow-2xl transition-all ${
               lookOpen
@@ -1189,7 +1200,7 @@ export default function App() {
                   >
                     {birdsEyeFlyActive && flyWaypoints.length > 0
                       ? `${birdsEyeFlyStep + 1}/${flyWaypoints.length}`
-                      : `${activeDuration}m`}
+                      : routeSummary}
                   </span>
                   <ChevronDown className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
                 </button>
@@ -1237,9 +1248,7 @@ export default function App() {
                       >
                         {routeLoading
                           ? `Calculating ${isDrive ? 'driving' : 'walking'} route…`
-                          : `Bird's-Eye · ${activeDuration} min ${
-                              isDrive ? 'drive' : 'walk'
-                            } (${activeDistance}m)`}
+                          : liveRoute ? `Google Routes · ${routeSummary}` : 'Google route unavailable · illustrative path only'}
                       </div>
                     </div>
                   </div>
@@ -1352,12 +1361,12 @@ export default function App() {
                     {currentWaypoint.note}
                   </div>
                 ) : (
-                  resolvedRoute &&
-                  resolvedRoute.steps.length > 0 && (
+                  liveRoute &&
+                  liveRoute.steps.length > 0 && (
                     <div className="mt-1.5 border-t border-zinc-800/80 pt-1.5 text-[11px] text-zinc-300">
-                      Via: {resolvedRoute.steps[0].instructions}
-                      {resolvedRoute.steps.length > 1
-                        ? ` → ${resolvedRoute.steps[1].instructions}`
+                      Via: {liveRoute.steps[0].instructions}
+                      {liveRoute.steps.length > 1
+                        ? ` → ${liveRoute.steps[1].instructions}`
                         : ''}
                     </div>
                   )
@@ -1376,7 +1385,7 @@ export default function App() {
                   ? 'Two Bed Apartment — Barclay House'
                   : viewMode === 'lowergf'
                     ? 'Proposed Lower Ground Floor — 12,982 / 4001A'
-                    : 'Barclay House · Student Neighbourhood'}
+                    : exterior ? 'Barclay House · 2026' : 'Barclay House · Neighbourhood'}
               </h2>
               <button
                 type="button"
@@ -1388,7 +1397,12 @@ export default function App() {
               </button>
             </div>
 
-            {viewMode === 'map3d' ? (
+            {exterior ? (
+              <div className="mt-3 space-y-3">
+                <p>The roof material follows the specified lead-grey finish. Enclosure details remain provisional.</p>
+                <p>Geometry comes from the original project model. No as-built survey has been supplied. The map is for neighbourhood context.</p>
+              </div>
+            ) : viewMode === 'map3d' ? (
               <div className="mt-3 space-y-2.5">
                 <p>
                   <strong className="text-white">Barclay House &amp; Surroundings:</strong> Rendered
@@ -1408,10 +1422,9 @@ export default function App() {
             ) : viewMode === 'lowergf' ? (
               <div className="mt-3 space-y-2.5">
                 <p>
-                  <strong className="text-white">Proposed Lower Ground Floor:</strong> Modeled to
-                  scale from Howard &amp; Seddon Drawing <code className="font-mono">12,982 / 4001 Rev A</code>{' '}
+                  <strong className="text-white">Proposed Lower Ground Floor:</strong> Based on Howard &amp; Seddon Drawing <code className="font-mono">12,982 / 4001 Rev A</code>{' '}
                   (05.11.2024, Scale 1:50 A1), featuring <code className="font-mono">LEVEL 0.000m</code>{' '}
-                  south corridor lobbies stepping down 4 risers to <code className="font-mono">LEVEL -0.700m</code>{' '}
+                  south corridor lobbies stepping down to <code className="font-mono">LEVEL -0.700m</code>{' '}
                   living spaces and <code className="font-mono">2.0m</code> acoustic screens.
                 </p>
                 <div className="divide-y divide-zinc-800/80 border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-[11px] tabular-nums">
@@ -1577,7 +1590,7 @@ export default function App() {
         )}
 
         {/* Collapsible Bottom Architectural Control Dock — shrinks to a compact tab bar when retracted */}
-        <div
+        {!exterior && <div
           className={`pointer-events-none absolute right-0 bottom-9 left-0 z-30 flex flex-col px-3 sm:bottom-8 sm:items-center sm:px-6 ${
             dockOpen ? 'items-center' : 'items-end'
           }`}
@@ -1597,7 +1610,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setDockOpen(true)}
+                    onClick={() => {setMoveOpen(false);setDockOpen(true);}}
                     className="flex h-7 max-w-[140px] items-center gap-1.5 border-x border-zinc-800 px-2 text-[11px] font-medium text-zinc-100 hover:bg-zinc-800"
                     title="Expand viewing points"
                   >
@@ -1624,7 +1637,7 @@ export default function App() {
                 <>
                   <button
                     type="button"
-                    onClick={() => setDockOpen(true)}
+                    onClick={() => {setMoveOpen(false);setDockOpen(true);}}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 transition hover:bg-zinc-900 hover:text-white"
                   >
                     <Compass className="h-3.5 w-3.5 text-amber-400" />
@@ -1817,7 +1830,7 @@ export default function App() {
                         : viewMode === 'lowergf'
                           ? `${activeInteriorSpaceDef.levelCode} · Lower Ground Floor`
                           : selectedLandmark
-                            ? `Bird's-Eye ${isDrive ? 'Drive' : 'Walk'} · ${selectedLandmark.name} (${activeDuration} min)`
+                            ? `Bird's-Eye ${isDrive ? 'Drive' : 'Walk'} · ${selectedLandmark.name} · ${routeSummary}`
                             : 'Google Maps 3D · Barclay House & Surroundings'}
                     </span>
                   </span>
@@ -1831,7 +1844,7 @@ export default function App() {
                       <ChevronDown className="h-3 w-3" />
                     </button>
                   )}
-                  {viewMode === 'map3d' && (
+                  {!exterior && viewMode === 'map3d' && (
                     <span className="hidden font-mono text-[10px] text-zinc-400 tabular-nums sm:inline">
                       H {camStats.heading}° · T {camStats.tilt}° · R {camStats.range}m
                     </span>
@@ -1863,7 +1876,7 @@ export default function App() {
                       </button>
                     </div>
                   )}
-                  {viewMode === 'map3d' && (
+                  {!exterior && viewMode === 'map3d' && (
                     <button
                       type="button"
                       onClick={retractAllPanels}
@@ -1918,7 +1931,7 @@ export default function App() {
 
               <div className="flex flex-col gap-2 px-3 py-2 lg:flex-row lg:items-center lg:justify-between">
                 {/* Camera & Room Viewing Points */}
-                <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5">
+                <div className="flex min-w-0 items-center gap-1.5 overflow-x-auto py-0.5 lg:flex-1 lg:flex-wrap">
                   {viewMode === 'map3d' ? (
                     (Object.keys(EXTERIOR_PRESETS) as ExteriorPresetKey[]).map((key) => (
                       <button
@@ -2191,7 +2204,7 @@ export default function App() {
               </div>
             </div>
           )}
-        </div>
+        </div>}
       </main>
     </div>
   );

@@ -8,3 +8,5 @@ coverage/
 !.env.example
 .aistudio/
 .gmp_cache/
+
+/public/hybrid/barclay-maps.glb

@@ -5,9 +5,9 @@ import './index.css';
 
 import { emitGmpQuotaExceededIfMatched, isGoogleMapsQuotaError } from './utils/mapsQuota';
 
-// Tier 1 Demo Key Quota Defense: register early global auth/quota handlers before React render
+// Credential rejection and quota exhaustion require different responses.
 (window as unknown as { gm_authFailure?: () => void }).gm_authFailure = () => {
-  window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+  window.dispatchEvent(new CustomEvent('gmp-auth-failed'));
 };
 
 const checkArgsForQuota = (args: unknown[]) => {

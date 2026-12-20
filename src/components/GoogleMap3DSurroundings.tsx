@@ -1,4 +1,6 @@
 /// <reference types="google.maps" />
+import {googleRouteFor} from '../utils/routeDisplay';
+import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AltitudeMode,
@@ -557,7 +559,7 @@ function BarclayMapController({
   }, [motionActive, motionVectorRef, map3d, map3dRef, onCameraStatsChange, onOrbitStateChange]);
 
   const routePath = useMemo(() => {
-    if (!selectedLandmark) return [];
+    if (!selectedLandmark || resolvedRoute?.landmarkId !== selectedLandmark.id || resolvedRoute.travelMode !== routeTravelMode) return [];
     const pts =
       resolvedRoute && resolvedRoute.path.length > 1
         ? resolvedRoute.path
@@ -567,7 +569,7 @@ function BarclayMapController({
       lng: pt.lng,
       altitude: 2.2,
     }));
-  }, [selectedLandmark, resolvedRoute]);
+  }, [selectedLandmark, resolvedRoute, routeTravelMode]);
 
   const barclayMarkerEl = barclayMarkerRef.current;
   const openLandmark =
@@ -752,8 +754,8 @@ function BarclayMapController({
               }}
               altitudeMode={AltitudeMode.RELATIVE_TO_GROUND}
               extruded
-              label={`${lm.shortName} · ${lm.walkMinutes}m`}
-              title={`${lm.name} (${lm.walkMinutes} min walk)`}
+              label={lm.shortName}
+              title={lm.name}
               onClick={() => {
                 onSelectLandmark?.(lm.id);
                 setOpenPopoverId(lm.id);
@@ -783,9 +785,7 @@ function BarclayMapController({
                   isDrive ? 'text-amber-300' : 'text-cyan-300'
                 }`}
               >
-                {resolvedRoute?.landmarkId === openLandmark.id
-                  ? `${resolvedRoute.durationMinutes} min · ${resolvedRoute.distanceMeters}m`
-                  : `${openLandmark.walkMinutes} min · ${openLandmark.distanceMeters}m`}
+                {googleRouteFor(resolvedRoute,openLandmark.id,routeTravelMode) ? 'Google Routes' : 'Destination'}
               </span>
             </div>
             <div className="mt-0.5 text-[11px] text-zinc-400">{openLandmark.address}</div>
@@ -827,6 +827,9 @@ function Map3DViewport({
   const status = useApiLoadingStatus();
   const map3dRef = useRef<Map3DRef | null>(null);
   const initialCam = MAP3D_CAMERA_PRESETS.street;
+  const [custom,setCustom]=useState(true);
+  const [nativeError,setNativeError]=useState(false);
+  const revert=useCallback(()=>{setCustom(false);setNativeError(true);},[]);
 
   const routeCacheRef = useRef<Record<string, ResolvedWalkingRoute>>({});
   const inFlightRouteRef = useRef<{
@@ -848,15 +851,6 @@ function Map3DViewport({
         : null,
     [selectedLandmarkId]
   );
-
-  // Warm up Google Maps Routes library so first destination click is immediate
-  useEffect(() => {
-    if (status === APILoadingStatus.LOADED) {
-      void google.maps.importLibrary('routes').catch((err) => {
-        emitGmpQuotaExceededIfMatched(err);
-      });
-    }
-  }, [status]);
 
   // Compute true Google Maps WALKING or DRIVING route along Manchester streets/pavements
   useEffect(() => {
@@ -922,7 +916,7 @@ function Map3DViewport({
               });
 
               const first = result.routes?.[0];
-              if (!first) {
+              if (!first || !first.path || first.path.length < 2 || first.distanceMeters == null || first.durationMillis == null) {
                 const fallback = buildFallbackRoute();
                 routeCacheRef.current[cacheKey] = fallback;
                 return fallback;
@@ -943,12 +937,12 @@ function Map3DViewport({
               const resolved: ResolvedWalkingRoute = {
                 landmarkId: landmark.id,
                 travelMode: routeTravelMode,
-                distanceMeters: Math.round(first.distanceMeters ?? landmark.distanceMeters),
+                distanceMeters: Math.round(first.distanceMeters),
                 durationMinutes: Math.max(
                   1,
-                  Math.round((first.durationMillis ?? landmark.walkMinutes * 60000) / 60000)
+                  Math.round(first.durationMillis / 60000)
                 ),
-                path: pathPts.length > 1 ? pathPts : landmark.route,
+                path: pathPts,
                 steps,
                 source: 'google-routes',
               };
@@ -1033,6 +1027,7 @@ function Map3DViewport({
             }
           }}
         >
+          {custom && <NativeBuilding onFailure={revert} />}
           <BarclayMapController
             activePreset={activePreset}
             presetNonce={presetNonce}
@@ -1061,6 +1056,15 @@ function Map3DViewport({
         </Map3D>
       </div>
 
+      {status===APILoadingStatus.LOADED && !selectedLandmarkId && (
+        <div className="absolute left-3 top-12 z-20 max-w-[55%] rounded-lg bg-zinc-950/95 p-2 text-xs text-white">
+          <button type="button" className="rounded-md bg-amber-300 px-3 py-2 font-medium text-zinc-950" aria-pressed={custom}
+            onClick={()=>{setNativeError(false);setCustom(v=>!v)}}>
+            {custom?'Show Google original':'Show project model'}
+          </button>
+          <p role="status" className="mt-1 max-w-60 text-[11px] text-zinc-300">{nativeError?'Replacement unavailable. Original map selected.':custom?'Project model · Indicative finish':'Google imagery may predate refurbishment.'}</p>
+        </div>
+      )}
       {todPreset.mapSkyGradient !== 'none' && (
         <div
           aria-hidden="true"
@@ -1102,14 +1106,18 @@ function Map3DViewport({
 export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
   const [mountError, setMountError] = useState<string | null>(null);
 
-  if (!props.apiKey) {
+  const [webgl] = useState(() => {
+    const ctx = document.createElement('canvas').getContext('webgl2');
+    ctx?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(ctx);
+  });
+  if (!props.apiKey || !webgl) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-zinc-950 p-6 text-center">
         <div className="max-w-md border border-zinc-800 bg-zinc-900 p-5 text-sm text-zinc-200">
-          <div className="font-semibold text-amber-300">Missing Google Maps API Key</div>
+          <div className="font-semibold text-amber-300">{!props.apiKey ? 'Google Maps key missing' : 'WebGL 2 required'}</div>
           <p className="mt-2 text-xs text-zinc-400">
-            Configure <code className="font-mono text-zinc-200">VITE_GOOGLE_MAPS_API_KEY</code> in
-            your environment secrets to load Google Maps 3D.
+            {!props.apiKey ? 'Set VITE_GOOGLE_MAPS_API_KEY for this preview and rebuild. You can still select Building or Interiors.' : 'Enable hardware acceleration or try another browser.'}
           </p>
         </div>
       </div>
@@ -1121,13 +1129,13 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
       <APIProvider
         apiKey={props.apiKey}
         version="beta"
-        libraries={['maps3d', 'marker', 'routes']}
+        libraries={['maps3d', 'marker']}
         language="en"
         region="GB"
         onError={(err) => {
           if (!emitGmpQuotaExceededIfMatched(err)) {
             setMountError(
-              err instanceof Error ? err.message : 'Unable to load Google Maps JavaScript API.'
+              'Unable to load Google Maps. Check the preview domain and browser key restrictions.'
             );
           }
         }}

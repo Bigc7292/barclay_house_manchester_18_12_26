@@ -1,0 +1,275 @@
+import { useEffect, useRef, useState } from 'react';
+import * as T from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+import type { TimeOfDayKey } from '../data/barclayGeo';
+import { refurbish } from '../three/refurbishment';
+
+import { views, type BuildingView } from '../data/buildingViews';
+function release(root: T.Object3D) {
+  const materials = new Set<T.Material>();
+  root.traverse((o) => {
+    if (o instanceof T.Mesh) {
+      o.geometry.dispose();
+      materials.add(o.material);
+    }
+  });
+  materials.forEach((m) => {
+    Object.values(m).forEach((t) => {
+      if (t instanceof T.Texture) t.dispose();
+    });
+    m.dispose();
+  });
+}
+
+export function Exterior({
+  view,
+  time,
+  onView,
+  enter,
+  touring,
+}: {
+  view: BuildingView;
+  time: TimeOfDayKey;
+  onView: (v: BuildingView) => void;
+  enter: () => void;
+  touring: boolean;
+}) {
+  const host = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState('Loading Barclay House…');
+  const [retry, setRetry] = useState(0);
+  const api = useRef<{
+    aim: (v: BuildingView) => void;
+    light: (t: TimeOfDayKey) => void;
+  } | null>(null);
+  useEffect(() => {
+    const el = host.current!;
+    let renderer: T.WebGLRenderer;
+    try {
+      renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      setStatus('3D unavailable. Enable hardware acceleration and retry.');
+      return;
+    }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    el.append(renderer.domElement);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(36, 1, 0.2, 500);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.maxPolarAngle = Math.PI / 2;
+    controls.minDistance = 7;
+    controls.maxDistance = 240;
+    controls.enablePan = false;
+    const sky = new T.HemisphereLight(0xf6faff, 0xdac9b8, 1.6);
+    const sun = new T.DirectionalLight();
+    sun.castShadow = true;
+    sun.shadow.mapSize.setScalar(innerWidth < 700 ? 1024 : 2048);
+    Object.assign(sun.shadow.camera, {
+      left: -38,
+      right: 38,
+      top: 38,
+      bottom: -38,
+      near: 1,
+      far: 180,
+    });
+    sun.shadow.normalBias = 0.035;
+    sun.shadow.bias = -0.00012;
+    const floor = new T.Mesh(
+      new T.PlaneGeometry(300, 300),
+      new T.ShadowMaterial({ opacity: 0.13 }),
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.48;
+    floor.receiveShadow = true;
+    scene.add(sun, sky, floor);
+    const pm = new T.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    const env = pm.fromScene(room);
+    scene.environment = env.texture;
+    room.dispose();
+    pm.dispose();
+    let disposed = false,
+      frame = 0,
+      selected: BuildingView = 'building',
+      tod: TimeOfDayKey = 'noon';
+    let windows = new Set<T.MeshStandardMaterial>();
+    const render = () => {
+      if (!frame && !disposed)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          renderer.render(scene, camera);
+        });
+    };
+    const aim = (v: BuildingView) => {
+      selected = v;
+      const preset = views[v];
+      controls.target.fromArray(preset.target);
+      camera.position
+        .fromArray(preset.eye)
+        .sub(controls.target)
+        .multiplyScalar(Math.max(1, 0.87 / camera.aspect))
+        .add(controls.target);
+      controls.update();
+      render();
+    };
+    const light = (t: TimeOfDayKey) => {
+      tod = t;
+      const night = t === 'night',
+        gold = t === 'golden';
+      sun.position.set(t === 'morning' ? 50 : -46, gold ? 23 : 57, 49);
+      sun.color.set(night ? 0x9cbcff : gold ? 0xffbd80 : 0xfff3e2);
+      sun.intensity = night ? 0.85 : 2.3;
+      sky.intensity = night ? 0.35 : gold ? 1 : 1.55;
+      scene.environmentIntensity = night ? 0.12 : 0.36;
+      windows.forEach((m) =>
+        m.emissive.set(night ? 0xffb45e : gold ? 0x644229 : 0),
+      );
+      renderer.shadowMap.needsUpdate = true;
+      render();
+    };
+    api.current = { aim, light };
+    controls.addEventListener('change', render);
+    const resize = () => {
+      camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
+      camera.updateProjectionMatrix();
+      renderer.setSize(el.clientWidth, el.clientHeight);
+      aim(selected);
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(el);
+    resize();
+    new GLTFLoader()
+      .loadAsync('/hero4c.glb')
+      .then(({ scene: model }) => {
+        if (disposed) {
+          release(model);
+          return;
+        }
+        scene.add(model);
+        windows = refurbish(model);
+        light(tod);
+        setStatus('');
+      })
+      .catch(() => {
+        if (!disposed) setStatus('Could not load the building.');
+      });
+    return () => {
+      disposed = true;
+      api.current = null;
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      controls.dispose();
+      sun.shadow.dispose();
+      release(scene);
+      env.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, [retry]);
+  useEffect(() => api.current?.aim(view), [view, retry]);
+  useEffect(() => api.current?.light(time), [time, retry]);
+  const bg = {
+    morning: '#d5e4ec',
+    noon: '#e1e5e4',
+    golden: '#ecd0ac',
+    night: '#233347',
+  }[time];
+  return (
+    <section
+      className="absolute inset-0"
+      style={{
+        background:
+          'radial-gradient(ellipse at 50% 38%, ' +
+          bg +
+          ', ' +
+          (time === 'night' ? '#0d1724' : '#b3babb') +
+          ')',
+      }}
+    >
+      <div
+        ref={host}
+        className="absolute inset-0 cursor-grab active:cursor-grabbing"
+        aria-label="Barclay House 3D model"
+      />
+      {!touring && (
+        <div
+          className={
+            'absolute top-5 left-5 sm:top-8 sm:left-9 ' +
+            (time === 'night' ? 'text-white' : 'text-zinc-900')
+          }
+        >
+          <p className="font-mono text-[10px] tracking-[.18em] uppercase">
+            Manchester · M1 5NG
+          </p>
+          <h2 className="mt-1 font-serif text-3xl sm:text-4xl">
+            Barclay House
+          </h2>
+          <p className="mt-1 text-xs">Project model · Indicative roof finish</p>
+        </div>
+      )}
+      {status && (
+        <div
+          role="status"
+          className="absolute top-1/2 left-1/2 -translate-1/2 rounded bg-zinc-950 p-4 text-sm"
+        >
+          {status}
+          {!status.startsWith('Loading') && (
+            <button
+              className="ml-3 text-amber-300"
+              onClick={() => {
+                setStatus('Loading Barclay House…');
+                setRetry((r) => r + 1);
+              }}
+            >
+              Retry
+            </button>
+          )}
+        </div>
+      )}
+      <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 whitespace-nowrap">
+        <p
+          className={
+            'text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
+          }
+        >
+          Drag to rotate · Scroll or pinch to zoom
+        </p>
+        <div className="flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl sm:flex-nowrap">
+          <div className="flex">
+            {(Object.keys(views) as BuildingView[]).map((k) => (
+              <button
+                key={k}
+                aria-pressed={view === k}
+                className="rounded-lg px-2 py-3 hover:bg-zinc-800 aria-pressed:bg-zinc-700 sm:px-4"
+                onClick={() => {
+                  onView(k);
+                  api.current?.aim(k);
+                }}
+              >
+                {views[k].label}
+              </button>
+            ))}
+            <button
+              className="px-2"
+              title="Reset camera"
+              onClick={() => api.current?.aim(view)}
+            >
+              <RotateCcw size={15} />
+            </button>
+          </div>
+          <button
+            className="flex grow items-center justify-center gap-2 rounded-lg bg-amber-400 px-4 py-3 text-zinc-950 hover:bg-amber-300"
+            onClick={enter}
+          >
+            Explore interiors <ArrowRight size={15} />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
