@@ -8,6 +8,8 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
+import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
+import type { createCanalWater } from '../three/canalWater';
 
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
@@ -42,9 +44,18 @@ export function Exterior({
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
+  const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
+  const [waterUnavailable, setWaterUnavailable] = useState(false);
+  const toggleWater = () => {
+    const next = !showWater;
+    window.history.replaceState(window.history.state, '', canalPreviewLocation(window.location.href,next));
+    setWaterUnavailable(false);
+    setShowWater(next);
+  };
   const api = useRef<{
     aim: (v: BuildingView) => void;
     light: (t: TimeOfDayKey) => void;
+    water: (enabled: boolean) => void;
   } | null>(null);
   useEffect(() => {
     const el = host.current!;
@@ -128,16 +139,62 @@ export function Exterior({
           renderer.render(scene, camera);
         });
     };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const touch = window.matchMedia('(pointer: coarse)');
+    let waterRequested = false;
+    let waterBounds: T.Box3 | null = null;
+    let waterScene: ReturnType<typeof createCanalWater> | null = null;
+    let waterPlanar = false;
+    let waterVersion = 0;
+    let waterTimer = 0;
+    const syncWaterClock = () => {
+      window.clearInterval(waterTimer);
+      waterTimer = 0;
+      if (!waterScene || !waterPlanar || document.hidden || disposed) return;
+      const start = performance.now();
+      waterTimer = window.setInterval(() => {
+        waterScene?.setTime((performance.now()-start) / 1000);
+        render();
+      }, 1000/12);
+    };
+    const syncWater = () => {
+      const version = ++waterVersion;
+      const wanted = !disposed && waterRequested && selected==='canal' && !!waterBounds;
+      const planar = usePlanarCanalReflection(el.clientWidth,reduce.matches,touch.matches);
+      if(waterScene && (!wanted || planar!==waterPlanar)){
+        waterScene.dispose();
+        waterScene=null;
+        delete renderer.domElement.dataset.canalWater;
+        syncWaterClock();
+        render();
+      }
+      if (!wanted || waterScene) return;
+      const bounds = waterBounds!;
+      void import('../three/canalWater').then(({createCanalWater}) => {
+        if (disposed || version!==waterVersion) return;
+        waterScene = createCanalWater(bounds,planar);
+        waterPlanar = planar;
+        renderer.domElement.dataset.canalWater = planar ? 'reflective' : 'static';
+        waterScene.setLight(tod);
+        scene.add(waterScene.cluster);
+        syncWaterClock();
+        render();
+      }).catch(() => {
+        if (!disposed && version===waterVersion) setWaterUnavailable(true);
+      });
+    };
     const aim = (v: BuildingView) => {
       selected = v;
       const preset = views[v];
       controls.target.fromArray(preset.target);
+      if (v==='canal' && waterRequested) controls.target.set(0,4,-11);
       camera.position
         .fromArray(preset.eye)
         .sub(controls.target)
         .multiplyScalar(Math.max(1, 1.06 / camera.aspect))
         .add(controls.target);
       controls.update();
+      syncWater();
       render();
     };
     const light = (t: TimeOfDayKey) => {
@@ -155,6 +212,7 @@ export function Exterior({
       scene.environmentIntensity = profile.environment;
       floor.material.opacity = profile.contactShadow;
       entry.intensity = profile.entrance;
+      waterScene?.setLight(t);
       windows.forEach((m) => {
         m.emissiveIntensity=night ? (m.userData.lightLevel ?? 0.5) : 0.3;
         m.emissiveMap = m.map;
@@ -163,7 +221,10 @@ export function Exterior({
       renderer.shadowMap.needsUpdate = true;
       render();
     };
-    api.current = { aim, light };
+    api.current = { aim, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
+    reduce.addEventListener('change',syncWater);
+    touch.addEventListener('change',syncWater);
+    document.addEventListener('visibilitychange',syncWaterClock);
     controls.addEventListener('change', render);
     const resize = () => {
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
@@ -187,7 +248,11 @@ export function Exterior({
         if (origin) model.position.sub(origin.position);
         scene.add(model);
         const bounds = new T.Box3().setFromObject(model);
-        if (!bounds.isEmpty()) groundBounds.value.set(bounds.min.x, bounds.min.z, bounds.max.x, bounds.max.z);
+        if (!bounds.isEmpty()) {
+          groundBounds.value.set(bounds.min.x,bounds.min.z,bounds.max.x,bounds.max.z);
+          waterBounds=bounds;
+          syncWater();
+        }
         windows = refurbish(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
@@ -217,6 +282,11 @@ export function Exterior({
       disposed = true;
       api.current = null;
       observer.disconnect();
+      reduce.removeEventListener('change',syncWater);
+      touch.removeEventListener('change',syncWater);
+      document.removeEventListener('visibilitychange',syncWaterClock);
+      window.clearInterval(waterTimer);
+      waterScene?.dispose();
       cancelAnimationFrame(frame);
       controls.dispose();
       sun.shadow.dispose();
@@ -228,6 +298,7 @@ export function Exterior({
   }, [retry]);
   useEffect(() => api.current?.aim(view), [view, retry]);
   useEffect(() => api.current?.light(time), [time, retry]);
+  useEffect(() => api.current?.water(showWater && !touring), [showWater,touring,retry]);
   const bg = {
     morning: '#d5e4ec',
     noon: '#e1e5e4',
@@ -295,6 +366,12 @@ export function Exterior({
         >
           Drag to rotate · Scroll or pinch to zoom
         </p>
+        {view==='canal' && !status && <div className="flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
+          <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
+            Canal water study
+          </button>
+          {showWater && <span className="px-1" role="status">{waterUnavailable?'Water study could not load. Toggle to retry.':'Illustrative banks and water level'}</span>}
+        </div>}
         <div className="flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
           <div className="flex flex-wrap justify-center">
             {(Object.keys(views) as BuildingView[]).map((k) => (
