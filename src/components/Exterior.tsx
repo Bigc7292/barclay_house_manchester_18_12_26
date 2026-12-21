@@ -15,7 +15,7 @@ import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
 
-import { views, type BuildingView } from '../data/buildingViews';
+import { views, lintelReviewAsset, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
   root.traverse((o) => {
@@ -38,12 +38,14 @@ export function Exterior({
   onView,
   enter,
   touring,
+  lintelReview,
 }: {
   view: BuildingView;
   time: TimeOfDayKey;
   onView: (v: BuildingView) => void;
   enter: () => void;
   touring: boolean;
+  lintelReview: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
@@ -254,9 +256,9 @@ export function Exterior({
     observer.observe(el);
     resize();
     new GLTFLoader()
-      .loadAsync(nativeAsset)
+      .loadAsync(lintelReview?lintelReviewAsset:nativeAsset)
       .then(async ({ scene: model }) => {
-        await shadeModel(model,nativeAsset,0.26);
+        await shadeModel(model,nativeAsset,0.26,lintelReview);
         if (disposed) {
           release(model);
           return;
@@ -337,7 +339,7 @@ export function Exterior({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [retry]);
+  }, [retry,lintelReview]);
   useEffect(() => api.current?.aim(view), [view, retry]);
   useEffect(() => api.current?.light(time), [time, retry]);
   useEffect(() => api.current?.water(showWater && !touring), [showWater,touring,retry]);
@@ -350,6 +352,7 @@ export function Exterior({
   return (
     <section
       data-scene-ready={!status}
+      data-lintel-review={lintelReview ? 'on' : undefined}
       data-exterior-controls={!touring}
       className="exterior-layout absolute inset-0"
       style={{

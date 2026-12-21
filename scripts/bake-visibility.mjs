@@ -1,12 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {fileURLToPath} from 'node:url';
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {MASTER_ASSET_CATALOG} from '../src/data/furnishingManifest.ts';
 globalThis.self=globalThis;
 globalThis.ProgressEvent=class {};
-async function read(url){
+export async function read(url){
  const f='public'+url,b=fs.readFileSync(f),glb=url.endsWith('.glb'),n=glb?b.readUInt32LE(12):0;
  const j=JSON.parse(glb?b.subarray(20,20+n).toString():b.toString());
  delete j.images;delete j.textures;delete j.samplers;
@@ -20,7 +20,7 @@ async function read(url){
 }
 // Fibonacci hemisphere visibility sampled against an orthographic depth buffer.
 // Quantize only the final visibility, keeping positions in the original mesh order.
-function bake(scene,views,local){
+export function bake(scene,views,local){
  scene.updateMatrixWorld(true);
  const meshes=[];scene.traverse(m=>{if(m.isMesh)meshes.push(m)});
  const counts=meshes.map(m=>m.geometry.attributes.position.count),N=counts.reduce((a,b)=>a+b,0);
@@ -70,6 +70,8 @@ function bake(scene,views,local){
  }
  return {counts,bytes:Buffer.from(hits.map((h,i)=>Math.round(255*(1-h/(total[i]||1)))))};
 }
+async function refreshAll() {
+const {MASTER_ASSET_CATALOG}=await import('../src/data/furnishingManifest.ts');
 const index={},all=[];let offset=0;
 const urls=[...new Set(Object.values(MASTER_ASSET_CATALOG).flatMap(m=>[m.url,...(m.alternateUrls||[])]).filter(u=>u&&fs.existsSync('public'+u)))];
 urls.push('/hybrid/heritage-depth.glb','/twobed_v5.glb','/twobed_v5_m.glb');
@@ -90,3 +92,6 @@ if(Object.keys(index).length!==urls.length)throw Error('Incomplete bake');
 fs.writeFileSync('public/finish/visibility.bin',Buffer.concat(all));
 fs.writeFileSync('src/three/visibility.json',JSON.stringify(index));
 console.log('done',Object.keys(index).length,offset);
+
+}
+if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await refreshAll();

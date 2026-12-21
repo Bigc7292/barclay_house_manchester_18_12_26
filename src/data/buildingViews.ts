@@ -9,3 +9,8 @@ export type BuildingView = keyof typeof views;
 export function buildingView(key: string | null): BuildingView {
   return key && Object.hasOwn(views, key) ? (key as BuildingView) : 'building';
 }
+
+export const lintelReviewAsset = '/hybrid/heritage-lintel.glb';
+export function readLintelReview(params: URLSearchParams) {
+  return params.get('space')==='building' && params.get('lintelReview')==='1';
+}

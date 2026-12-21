@@ -10,15 +10,17 @@ const visibilityBytes = makeFinishCache<string, Uint8Array>(async url => {
 });
 
 // Always leave the original GLTF intact if an asset is updated or unavailable.
-export async function shadeModel(root:T.Object3D,url:string,strength=0.33) {
+export async function shadeModel(root:T.Object3D,url:string,strength=0.33,lintelReview=false) {
   const layout=index[url];
   if(!layout)return;
-  const bytes = await visibilityBytes('/finish/visibility.bin?v=128b');
+  const useLintelSlice=lintelReview && url==='/hybrid/heritage-depth.glb';
+  const bytes = await visibilityBytes(useLintelSlice?'/hybrid/heritage-lintel-visibility.bin':'/finish/visibility.bin?v=128b');
   if(!bytes)return;
   const meshes:T.Mesh[]=[];
   root.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o)});
   if(meshes.length!==layout.counts.length || meshes.some((m,i)=>m.geometry.attributes.position.count!==layout.counts[i]))return;
-  let start=layout.offset;
+  if (useLintelSlice && layout.counts.reduce((sum,n)=>sum+n,0)!==bytes.length) return;
+  let start=useLintelSlice?0:layout.offset;
   const seen=new Set<T.BufferGeometry>();
   for(const mesh of meshes){
     const g=mesh.geometry, count=g.attributes.position.count, base=start;
