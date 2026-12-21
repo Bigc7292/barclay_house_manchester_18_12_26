@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {crc32,deflateSync} from 'node:zlib';
+import {Matrix4,Vector3,Quaternion} from 'three';
 
 // Deterministic RGB textures authored for the preview. All scale and lighting
 // choices here are illustrative. No map imagery is embedded.
@@ -40,7 +41,7 @@ function pavement(u,v){
   const grit=27*noise(u*430,v*960)+13*noise(u*72,v*112);
   const damp=22*noise(u*6,v*11)+12*hash(Math.floor(x),Math.floor(y));
   const shade=1-.36*Math.exp(-u*7)-.25*Math.exp((u-1)*12)-.14*Math.exp(-v*17);
-  const tone=(167+grit+damp-36*Math.max(seam(x,.011),seam(y,.012)))*shade;
+  const tone=(123+grit*.82+damp-27*Math.max(seam(x,.011),seam(y,.012)))*shade;
   return [tone+6,tone,tone-10];
 }
 
@@ -86,14 +87,56 @@ for(const [n,u,v] of [[61,0,0],[62,1,0],[63,1,1],[64,0,1]]){
 }
 wall.indices=accessor(rest,'SCALAR');
 body.primitives.push({...wall,indices:accessor(west,'SCALAR'),
-  material:surface('West concrete',png(512,512,concrete),[.39,.41,.44])});
+  material:surface('West concrete',png(512,512,concrete),[.72,.74,.76])});
 const glass=doc.materials.find(m=>m.name==='Glass_dark').pbrMetallicRoughness;
 glass.roughnessFactor=.29;
 glass.metallicFactor=.035;
 glass.baseColorFactor=[.88,.94,1,1];
 
+// Only split the yard-facing primitives. Preserve other elevations and UVs.
+const finishes=new Map();
+function split(id,parent){
+  const n=doc.nodes[id];
+  const world=parent.clone().multiply(new Matrix4().compose(
+    new Vector3(...(n.translation||[])),new Quaternion(...(n.rotation||[])),
+    new Vector3(...(n.scale||[1,1,1]))));
+  const mesh=doc.meshes[n.mesh];
+  for(const p of [...(mesh?.primitives||[])]){
+    if(![4,9,10].includes(p.material))continue;
+    const a=doc.accessors[p.attributes.POSITION],v=doc.bufferViews[a.bufferView];
+    const pos=Array.from({length:a.count},(_,k)=>{
+      const off=(v.byteOffset||0)+(a.byteOffset||0)+k*(v.byteStride||12);
+      return new Vector3(bin.readFloatLE(off),bin.readFloatLE(off+4),bin.readFloatLE(off+8)).applyMatrix4(world);
+    });
+    const index=doc.accessors[p.indices], iv=doc.bufferViews[index.bufferView];
+    if(index.componentType!==5123)throw Error('Review west indices');
+    const ids=new Uint16Array(bin.buffer,bin.byteOffset+iv.byteOffset+(index.byteOffset||0),index.count);
+    const keep=[],side=[];
+    for(let i=0;i<ids.length;i+=3){
+      const tri=ids.slice(i,i+3);
+      (tri.every(k=>Math.abs(pos[k].x+23.23+.0544*(pos[k].z+15.55))<.85)?side:keep).push(...tri);
+    }
+    if(!side.length)continue;
+    if(!finishes.has(p.material)){
+      const m=structuredClone(doc.materials[p.material]);
+      m.name+=' - west';
+      m.emissiveFactor=p.material===4?[.40,.41,.42]:p.material===10?[.58,.66,.76]:[.018,.02,.023];
+      if(p.material!==9)m.emissiveTexture=m.pbrMetallicRoughness.baseColorTexture;
+      finishes.set(p.material,doc.materials.push(m)-1);
+    }
+    const material=finishes.get(p.material);
+    if(keep.length){
+      p.indices=accessor(keep,'SCALAR');
+      mesh.primitives.push({...p,indices:accessor(side,'SCALAR'),material});
+    }else p.material=material;
+  }
+  for(const child of n.children||[])split(child,world);
+}
+for(const node of doc.scenes[doc.scene??0].nodes)split(node,new Matrix4());
+console.log('West finishes',Array.from(finishes.keys()));
+
 // Match the checked yard margins. The flat surface is a display proxy.
-const y=.12;
+const y=.48;
 const yard={attributes:{
   POSITION:accessor([-23.26,y,-15.17,-36.1,y,-14.83,-37.4,y,8.45,-24.58,y,8.91],
     'VEC3',{min:[-37.4,y,-15.17],max:[-23.26,y,8.91]}),

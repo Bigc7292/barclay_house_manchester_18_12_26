@@ -16,7 +16,9 @@ test('Maps west finish preserves the original nodes and adds one yard quad',()=>
   assert.equal(doc.accessors[doc.meshes.at(-1).primitives[0].indices].count,6);
   assert.equal(doc.buffers[0].byteLength,b.length-28-b.readUInt32LE(12));
   assert.ok(b.length<4500000);
-  assert.equal(doc.materials.at(-2).name,'West concrete');
+  for(const name of ['West concrete','Glass_dark - west','Concrete_block.001 - west']){
+    assert.ok(doc.materials.some((m:{name:string})=>m.name===name),name);
+  }
 });
 
 test('native finish changes only selected masonry colours and ceramic response',()=>{
