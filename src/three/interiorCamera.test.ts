@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {overviewScale, wheelFov} from './interiorCamera';
+import {overviewScale, stepInteriorZoom, walkLookAngles, wheelFov} from './interiorCamera';
 
 test('portrait framing fits full floor and units without moving walk cameras',()=>{
   for (const aspect of [0.4,0.51,0.75,1.6]) {
@@ -19,4 +19,16 @@ test('trackpad zoom respects small deltas and is reversible within limits',()=>{
   assert.ok(Math.abs(wheelFov(next,wheel(1))-70)<1e-8);
   assert.equal(wheelFov(31,wheel(-500)),30);
   assert.equal(wheelFov(94,wheel(500)),95);
+});
+
+test('interior zoom is reversible and remains inside lens or orbit limits',()=>{
+  assert.equal(stepInteriorZoom(60, true, 30, 95),50.4);
+  assert.ok(Math.abs(stepInteriorZoom(stepInteriorZoom(60,true,30,95),false,30,95)-60)<0.01);
+  assert.equal(stepInteriorZoom(30,true,30,95),30);
+  assert.equal(stepInteriorZoom(120,false,2,90),90);
+});
+test('walk look turns towards right/down drag and clamps pitch',()=>{
+  const turn=walkLookAngles(0,0,100,30,70);
+  assert.ok(turn.yaw<0 && turn.pitch<0);
+  assert.equal(walkLookAngles(0,0,0,5000,70).pitch,-1.32);
 });

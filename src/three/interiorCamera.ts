@@ -12,3 +12,16 @@ export function wheelFov(fov: number, e: Pick<WheelEvent, 'deltaY' | 'deltaMode'
   const delta = Math.max(-0.2, Math.min(0.2, pixels * (e.ctrlKey ? 0.008 : 0.001)));
   return Math.max(30, Math.min(95, fov * Math.exp(delta)));
 }
+
+export function stepInteriorZoom(value: number, zoomIn: boolean, min: number, max: number) {
+  return Math.max(min, Math.min(max, value * (zoomIn ? .84 : 1 / .84)));
+}
+
+/** Screen-space look: a right/down drag turns the view right/down. */
+export function walkLookAngles(yaw: number, pitch: number, dx: number, dy: number, fov: number) {
+  const radiansPerPixel = .0046 * fov / 70;
+  return {
+    yaw: yaw - dx * radiansPerPixel,
+    pitch: Math.max(-1.32, Math.min(1.32, pitch - dy * radiansPerPixel)),
+  };
+}

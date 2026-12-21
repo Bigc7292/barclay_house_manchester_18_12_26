@@ -1,4 +1,4 @@
-import { overviewScale, wheelFov } from '../three/interiorCamera';
+import { overviewScale, stepInteriorZoom, walkLookAngles, wheelFov } from '../three/interiorCamera';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -174,7 +174,8 @@ export function ThreeLowerGfViewer({
     toggleActiveLamps: () => void;
     toggleMainLights: () => void;
     toggleCurtains: () => void;
-    pokeWalk: () => void;
+    zoomStep: (zoomIn: boolean) => void;
+  pokeWalk: () => void;
     setMeasureEnabled: (on: boolean) => void;
     setMeasureToolMode: (mode: MeasureToolMode) => void;
     setMeasureLockMode: (mode: MeasureLockMode) => void;
@@ -303,6 +304,8 @@ export function ThreeLowerGfViewer({
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.03, 180);
     const controls = new OrbitControls(camera, renderer.domElement);
+    controls.touches.ONE = THREE.TOUCH.ROTATE;
+    controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
     controls.enableDamping = !isSoftwareGl;
     controls.dampingFactor = 0.1;
     controls.maxPolarAngle = Math.PI * 0.485;
@@ -1113,7 +1116,8 @@ export function ThreeLowerGfViewer({
     const keys: Record<string, boolean> = {};
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target as HTMLElement | null)?.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (fp && !measureModeRef.current && !inspectModeRef.current && ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
       keys[e.code] = true;
       if (e.code === 'KeyE' && fp && !measureModeRef.current && !inspectModeRef.current) {
         interactAt(0, 0, 3.2, false);
@@ -1158,7 +1162,7 @@ export function ThreeLowerGfViewer({
     const onPointerDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       tapTracker.down(e);
-      if (fp) {
+      if (fp && fpPts.size < 2) {
         fpPts.set(e.pointerId, [e.clientX, e.clientY]);
         renderer.domElement.setPointerCapture(e.pointerId);
         if (fpPts.size === 2) {
@@ -1191,9 +1195,7 @@ export function ThreeLowerGfViewer({
       if (!fp || !fpPts.has(e.pointerId)) return;
       const prev = fpPts.get(e.pointerId)!;
       if (fpPts.size === 1) {
-        const s = (0.0062 * camera.fov) / 70;
-        yaw += (e.clientX - prev[0]) * s;
-        pitch = Math.max(-1.32, Math.min(1.32, pitch + (e.clientY - prev[1]) * s));
+        ({yaw, pitch} = walkLookAngles(yaw, pitch, e.clientX - prev[0], e.clientY - prev[1], camera.fov));
         camera.rotation.set(pitch, yaw, 0, 'YXZ');
         requestRender();
       }
@@ -1336,6 +1338,22 @@ export function ThreeLowerGfViewer({
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
+      zoomStep: (zoomIn: boolean) => {
+        finishFlight();
+        if (fp) {
+          camera.fov = stepInteriorZoom(camera.fov, zoomIn, 30, 95);
+          camera.updateProjectionMatrix();
+        } else {
+          const offset = camera.position.clone().sub(controls.target);
+          const distance = offset.length();
+          if (distance > 0) {
+            offset.setLength(stepInteriorZoom(distance, zoomIn, controls.minDistance, controls.maxDistance));
+            camera.position.copy(controls.target).add(offset);
+            controls.update();
+          }
+        }
+        requestRender();
+      },
       pokeWalk: () => {
         if (fp) requestRender();
       },
@@ -1520,12 +1538,12 @@ export function ThreeLowerGfViewer({
       return;
     }
 
-    const activeRadius = 30;
-    const visualRadius = 34;
     let activeId: number | null = null;
 
     const updateStick = (e: PointerEvent) => {
       const rect = ring.getBoundingClientRect();
+      const activeRadius = rect.width * .32;
+      const visualRadius = rect.width * .36;
       const rawDx = e.clientX - (rect.left + rect.width / 2);
       const rawDy = e.clientY - (rect.top + rect.height / 2);
       const len = Math.hypot(rawDx, rawDy);
@@ -1540,6 +1558,7 @@ export function ThreeLowerGfViewer({
     };
 
     const onDown = (e: PointerEvent) => {
+      if (activeId !== null || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
       activeId = e.pointerId;
@@ -1561,12 +1580,27 @@ export function ThreeLowerGfViewer({
       knob.style.transform = 'translate(0px, 0px)';
     };
 
+    const cancelStick = () => {
+      const pointerId = activeId;
+      activeId = null;
+      if (pointerId !== null && ring.hasPointerCapture(pointerId)) ring.releasePointerCapture(pointerId);
+      joyVectorRef.current = { x: 0, y: 0 };
+      knob.style.transform = 'translate(0px, 0px)';
+    };
+    const visibilityChanged = () => { if (document.hidden) cancelStick(); };
+    window.addEventListener('blur', cancelStick);
+    document.addEventListener('visibilitychange', visibilityChanged);
+    ring.addEventListener('lostpointercapture', onUp);
     ring.addEventListener('pointerdown', onDown);
     ring.addEventListener('pointermove', onMove);
     ring.addEventListener('pointerup', onUp);
     ring.addEventListener('pointercancel', onUp);
 
     return () => {
+      window.removeEventListener('blur', cancelStick);
+      document.removeEventListener('visibilitychange', visibilityChanged);
+      ring.removeEventListener('lostpointercapture', onUp);
+      cancelStick();
       ring.removeEventListener('pointerdown', onDown);
       ring.removeEventListener('pointermove', onMove);
       ring.removeEventListener('pointerup', onUp);
@@ -1734,12 +1768,19 @@ export function ThreeLowerGfViewer({
       )}
 
       {/* Virtual Joystick + Turn & Door Controls in Walk Mode */}
+      {ready && !measureMode && !inspectMode && (
+        <div className="pointer-events-auto absolute right-3 top-3 z-20 flex gap-1" role="group" aria-label="Interior zoom">
+          <button type="button" aria-label="Interior zoom in" onClick={() => sceneApiRef.current?.zoomStep(true)} className="h-10 w-10 rounded border border-zinc-600 bg-zinc-950/90 text-lg text-white">+</button>
+          <button type="button" aria-label="Interior zoom out" onClick={() => sceneApiRef.current?.zoomStep(false)} className="h-10 w-10 rounded border border-zinc-600 bg-zinc-950/90 text-lg text-white">−</button>
+        </div>
+      )}
+
       {walkMode && ready && (
-        <div className="pointer-events-auto absolute bottom-44 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
+        <div className="pointer-events-auto absolute bottom-44 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5 [@media(max-height:480px)]:bottom-auto [@media(max-height:480px)]:top-2">
           <div
             ref={joyRingRef}
             aria-label="Walk joystick"
-            className="relative flex h-24 w-24 touch-none items-center justify-center rounded-full border border-zinc-600/90 bg-zinc-950/85 shadow-xl select-none"
+            className="relative flex h-24 w-24 [@media(max-height:480px)]:h-18 [@media(max-height:480px)]:w-18 touch-none items-center justify-center rounded-full border border-zinc-600/90 bg-zinc-950/85 shadow-xl select-none"
           >
             <div className="pointer-events-none absolute top-1/2 right-2.5 left-2.5 h-px bg-zinc-800" />
             <div className="pointer-events-none absolute top-2.5 bottom-2.5 left-1/2 w-px bg-zinc-800" />
