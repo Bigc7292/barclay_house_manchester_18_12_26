@@ -1,3 +1,4 @@
+import { createWalkPress } from '../three/walkPress';
 import { overviewScale, stepInteriorZoom, walkLookAngles, wheelFov } from '../three/interiorCamera';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
@@ -162,6 +163,8 @@ export function ThreeLowerGfViewer({
 
   const joyVectorRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const turnRateRef = useRef<number>(0);
+  const turnPressRef = useRef(createWalkPress());
+  const cancelStickRef = useRef<() => void>(() => {});
   const sceneApiRef = useRef<{
     applyPreset: (k: LowerGfPresetKey) => void;
     setWalkMode: (on: boolean) => void;
@@ -1176,8 +1179,15 @@ export function ThreeLowerGfViewer({
     };
     const tapTracker = createSceneTapTracker();
     const onWindowBlur = () => {
+      cancelStickRef.current();
+      turnPressRef.current.cancel();
       cancelSoftwareWalk();
       tapTracker.reset();
+      for (const pointerId of fpPts.keys()) {
+        if (renderer.domElement.hasPointerCapture(pointerId)) {
+          renderer.domElement.releasePointerCapture(pointerId);
+        }
+      }
       fpPts.clear();
       pinch0 = 0;
       for (const k of Object.keys(keys)) keys[k] = false;
@@ -1581,6 +1591,7 @@ export function ThreeLowerGfViewer({
 
     const updateStick = (e: PointerEvent) => {
       const rect = ring.getBoundingClientRect();
+      if (rect.width <= 0) return;
       const activeRadius = rect.width * .32;
       const visualRadius = rect.width * .36;
       const rawDx = e.clientX - (rect.left + rect.width / 2);
@@ -1600,8 +1611,12 @@ export function ThreeLowerGfViewer({
       if (activeId !== null || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
+      try {
+        ring.setPointerCapture(e.pointerId);
+      } catch {
+        return;
+      }
       activeId = e.pointerId;
-      ring.setPointerCapture(e.pointerId);
       updateStick(e);
     };
 
@@ -1629,6 +1644,7 @@ export function ThreeLowerGfViewer({
       sceneApiRef.current?.cancelWalkInput();
     };
     const visibilityChanged = () => { if (document.hidden) cancelStick(); };
+    cancelStickRef.current = cancelStick;
     window.addEventListener('blur', cancelStick);
     document.addEventListener('visibilitychange', visibilityChanged);
     ring.addEventListener('lostpointercapture', onUp);
@@ -1638,10 +1654,13 @@ export function ThreeLowerGfViewer({
     ring.addEventListener('pointercancel', onUp);
 
     return () => {
+      cancelStickRef.current = () => {};
       window.removeEventListener('blur', cancelStick);
       document.removeEventListener('visibilitychange', visibilityChanged);
       ring.removeEventListener('lostpointercapture', onUp);
       cancelStick();
+      turnPressRef.current.cancel();
+      turnRateRef.current = 0;
       ring.removeEventListener('pointerdown', onDown);
       ring.removeEventListener('pointermove', onMove);
       ring.removeEventListener('pointerup', onUp);
@@ -1837,25 +1856,22 @@ export function ThreeLowerGfViewer({
               <button
                 type="button"
                 onPointerDown={(e) => {
+                  if (e.button !== 0 || !turnPressRef.current.begin(e.pointerId, e.currentTarget)) return;
                   e.preventDefault();
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  e.currentTarget.dataset.downAt = String(performance.now());
                   turnRateRef.current = 2.4;
                   sceneApiRef.current?.pokeWalk();
                 }}
                 onPointerUp={(e) => {
-                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                    e.currentTarget.releasePointerCapture(e.pointerId);
-                  }
-                  const heldMs = performance.now() - Number(e.currentTarget.dataset.downAt || 0);
+                  const release = turnPressRef.current.settle(e.pointerId, e.currentTarget, false);
+                  if (!release) return;
                   turnRateRef.current = 0;
-                  if (heldMs < 160) sceneApiRef.current?.turnBy(0.32);
+                  if (release.tap) sceneApiRef.current?.turnBy(0.32);
                 }}
-                onPointerCancel={() => {
-                  turnRateRef.current = 0;
+                onPointerCancel={(e) => {
+                  if (turnPressRef.current.settle(e.pointerId, e.currentTarget, true)) turnRateRef.current = 0;
                 }}
                 className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white active:border-amber-400 active:bg-amber-500/20"
-                onLostPointerCapture={() => { turnRateRef.current = 0; }}
+                onLostPointerCapture={(e) => { if (turnPressRef.current.settle(e.pointerId, e.currentTarget, true)) turnRateRef.current = 0; }}
                 onClick={(e) => { if (e.detail === 0) sceneApiRef.current?.turnBy(0.32); }}
                 aria-label="Turn left"
                 title="Tap or hold to turn left"
@@ -1865,25 +1881,22 @@ export function ThreeLowerGfViewer({
               <button
                 type="button"
                 onPointerDown={(e) => {
+                  if (e.button !== 0 || !turnPressRef.current.begin(e.pointerId, e.currentTarget)) return;
                   e.preventDefault();
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  e.currentTarget.dataset.downAt = String(performance.now());
                   turnRateRef.current = -2.4;
                   sceneApiRef.current?.pokeWalk();
                 }}
                 onPointerUp={(e) => {
-                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                    e.currentTarget.releasePointerCapture(e.pointerId);
-                  }
-                  const heldMs = performance.now() - Number(e.currentTarget.dataset.downAt || 0);
+                  const release = turnPressRef.current.settle(e.pointerId, e.currentTarget, false);
+                  if (!release) return;
                   turnRateRef.current = 0;
-                  if (heldMs < 160) sceneApiRef.current?.turnBy(-0.32);
+                  if (release.tap) sceneApiRef.current?.turnBy(-0.32);
                 }}
-                onPointerCancel={() => {
-                  turnRateRef.current = 0;
+                onPointerCancel={(e) => {
+                  if (turnPressRef.current.settle(e.pointerId, e.currentTarget, true)) turnRateRef.current = 0;
                 }}
                 className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white active:border-amber-400 active:bg-amber-500/20"
-                onLostPointerCapture={() => { turnRateRef.current = 0; }}
+                onLostPointerCapture={(e) => { if (turnPressRef.current.settle(e.pointerId, e.currentTarget, true)) turnRateRef.current = 0; }}
                 onClick={(e) => { if (e.detail === 0) sceneApiRef.current?.turnBy(-0.32); }}
                 aria-label="Turn right"
                 title="Tap or hold to turn right"
