@@ -48,3 +48,4 @@ The Maps-only finish adds weathered concrete, lighter west glazing and lower wal
 
 ## East passage preview
 From 292fb08. Two separate Maps flatteners follow the east elevation and street return. Clearance margins are visual approximations. Preserve the access recess and original model. Compare with east=off at camera 53.4742441,-2.2440472,32.4412497,178.0216029,21.9246196,68.4043561. All 44 tests passed.
+At a702886 the windows cleared but street-end ground imagery remained. Added an illustrative ground-clamped paving strip and widened only that short mask. Same east=off rollback.

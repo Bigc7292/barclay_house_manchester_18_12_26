@@ -331,9 +331,10 @@ test('north overlap is opt-in, entirely inside the house footprint, and reversib
 test('east preview follows each wall without bridging the access recess',()=>{
   const {map,children,lib}=harness();
   const detach=attachReplacement(map,lib,'test',()=>assert.fail(),'clean',null,true);
-  assert.equal(children.length,10);
-  for(const i of [4,5]){
-    const {path}=children[i].options as {path:typeof footprint};
+  assert.equal(children.length,11);
+  for(const i of [4,5,10]){
+    const opts=children[i].options as {path:typeof footprint,outerCoordinates?:typeof footprint};
+    const path=opts.outerCoordinates??opts.path;
     assert.equal(path.length,4);
     for(const p of path){
       const x=(p.lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);

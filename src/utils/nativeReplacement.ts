@@ -87,7 +87,7 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   // Display clearance only. Follow the two east wall segments separately
   // so the recessed access between them stays outside the masks.
   if(east && trial==='clean'){
-    for(const [i,start,end,width] of [[9,0.45,18.85,0.85],[6,0.12,8.15,1.65]]){
+    for(const [i,start,end,width] of [[9,0.45,18.85,0.85],[6,0.12,8.15,2.15]]){
       const [x,z]=BARCLAY_FOOTPRINT_XZ[i];
       const [u,v]=BARCLAY_FOOTPRINT_XZ[i===9?8:5];
       const slope=(u-x)/(v-z);
@@ -97,6 +97,14 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   }
   const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path})),
     ...(trial==='clean'?paving(lib):[])];
+  if(east && trial==='clean' && lib.Polygon3DElement){
+    // Cover residual ground imagery only along the short street return.
+    elements.push(new lib.Polygon3DElement({
+      altitudeMode:'CLAMP_TO_GROUND',fillColor:'#857969f7',strokeWidth:0,strokeColor:'#00000000',
+      outerCoordinates:yardRing([[8.64,1.46],[10.8,1.46],[14.9,9.42],[12.75,9.42]]),
+      drawsOccludedSegments:false
+    }));
+  }
   let active=true;
   function detach(){
     if(!active) return;
