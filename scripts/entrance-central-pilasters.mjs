@@ -179,14 +179,29 @@ export function appendCentralPilasters(file){
   });
   const idx=read(p.indices,'SCALAR',[5123,5125],1).map(v=>v[0]), kept=[];
   let shaftRemoved=0,capRemoved=0;
+  // Ray picks at the marked red faces and the three other exposed intermediate
+  // blanks of the same profile. The oriels and end corners are not matches.
+  // Each detached box has exactly 12 shaft and 12 cap triangles; the jointed
+  // masonry immediately underneath is a separate, retained primitive.
+  const marked=[[-13.93649,-13.17649,12.29734],[-10.80229,-10.04229,12.29741],
+    [-7.66809,-6.90809,12.29749],[-1.39969,-.63969,12.29764],[1.73451,2.49451,12.29771]];
+  const removed=marked.map(()=>[0,0]);
   for(let i=0;i<idx.length;i+=3){
     const t=idx.slice(i,i+3),q=t.map(j=>points[j]);
-    if(q.every(([u,y,d])=>u>-4.535&&u<-3.772&&y>5.761&&y<15.753&&d>12.296&&d<12.600)){
+    const mark=marked.findIndex(([a,b,z])=>q.every(([u,y,d])=>
+      u>a-.001&&u<b+.001&&y>5.762&&y<15.752&&d>z-.001&&d<z+.302));
+    if(mark>=0){
+      const [a,b]=marked[mark];
+      const cap=q.every(([u,y])=>u>a+.058&&u<b-.058&&y>15.45);
+      removed[mark][cap?1:0]++;
+    }
+    else if(q.every(([u,y,d])=>u>-4.535&&u<-3.772&&y>5.761&&y<15.753&&d>12.296&&d<12.600)){
       if(q.every(([u,y,d])=>u>-4.475&&u<-3.832&&y>15.449&&d<12.600))capRemoved++;
       else shaftRemoved++;
     }else kept.push(...t);
   }
   if(shaftRemoved!==12||capRemoved!==12)throw Error('Right pier atlas changed: '+shaftRemoved+' shaft, '+capRemoved+' cap');
+  if(removed.some(pair=>pair.some(count=>count!==12)))throw Error('Marked faux pier atlas changed: '+JSON.stringify(removed));
   let offset=prefix.length;const parts=model.parts=[prefix];
   function put(data,type,width,componentType,target,bounds=false){
     const bytes=Buffer.from(data.buffer,data.byteOffset,data.byteLength),pad=Buffer.alloc((4-bytes.length%4)%4);

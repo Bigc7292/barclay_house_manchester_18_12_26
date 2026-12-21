@@ -80,7 +80,7 @@ test('all nine marked pins are corrected without editing other arch vertices',()
   const removed=(name)=>mesh(draft,name).primitives.map((p,i)=>
     draft.doc.accessors[p.indices].count-model.doc.accessors[mesh(model,name).primitives[i].indices].count);
   assert.deepEqual(removed('HERO_cornice'),[2*184*3]);
-  assert.deepEqual(removed('HERO_RB_cartouche'),[(3*922+24)*3,3*18*3]);
+  assert.deepEqual(removed('HERO_RB_cartouche'),[(3*922+24+5*24)*3,3*18*3]);
 });
 test('the two lion masks are closed raised corbels with a real carved mouth recess',()=>{
   const file=readModel(fs.readFileSync('public/hybrid/heritage-entrance.glb'));
@@ -256,4 +256,26 @@ test('only the traced jambs and head have the smoother glazed material',()=>{
   assert.ok(glaze.pbrMetallicRoughness.roughnessFactor>.35 && glaze.pbrMetallicRoughness.roughnessFactor<.6);
   assert.deepEqual(doc.nodes.filter(n=>doc.meshes[n.mesh]?.primitives.some(p=>p.material===idx)).map(n=>n.name),
     ['HERO_central_pilaster_left','HERO_central_pilaster_right','HERO_central_moulded_crosshead']);
+});
+
+test('the five exposed intermediate slab overlays are gone but the original jointed wall remains',async()=>{
+  const scene=await read(building);scene.updateMatrixWorld(true);
+  const u=new Vector3(.9969,0,.0783).normalize(),n=new Vector3(-.0783,0,.9969).normalize();
+  const sample=(x,y)=>new Raycaster(u.clone().multiplyScalar(x).addScaledVector(n,16).add(new Vector3(0,y,0)),
+    n.clone().negate(),0,4).intersectObject(scene,true)[0];
+  for(const x of [-13.55649,-10.42229,-7.28809,-1.01969,2.11451])for(const y of [6.82,7.66,8.54,9.63,10.77,11.68,12.52,13.42,14.12,15.33]){
+    const hit=sample(x,y);
+    assert.ok(hit,`A wall or reveal covers ${x}, ${y}`);
+    assert.match(hit.object.material.name,/^Burmantofts_white_glazed_faience/);
+    assert.ok(hit.point.dot(n)<12.46,`The projection is absent at ${x}, ${y}`);
+  }
+  for(const x of [-19.70759,9.7201]){
+    const hit=sample(x,11.8);
+    assert.equal(hit.object.name,'HERO_RB_cartouche_1');
+    assert.ok(hit.point.dot(n)>12.51,'broad end corners retained');
+  }
+  for(const x of [-15.12359,5.24871])assert.ok(sample(x,11.8).point.dot(n)>12.88,'projecting oriel surrounds retained');
+  for(const x of [-6.504,-3.37]){
+    assert.match(sample(x,11.8).object.material.name,/Window_frame_black_metal|Glass_dark/);
+  }
 });

@@ -151,3 +151,18 @@ map and geometry but lessens the inherited coarse normal detail. The slight
 cooling and smoother specular response preserve the adjacent old masonry
 tone without repainting it. Both authored seams and relief still shadow as
 geometry. No new texture requests or changes to Maps or the bake layout.
+
+### Remove broad intermediate overlays
+
+The red marks in the supplied close-up select two inherited shaft-and-cap
+forms moulded into the source **HERO_RB_cartouche** primitive, not the two
+narrow moulded jambs beside the centre opening. Both were confirmed by the
+matched render camera, on different offsets from the centre axis. Following
+the April 2025 close-ups bay by bay identified five total exposed intermediate
+boxes of that same profile. Each projects 0.22 model units beyond its wall.
+The Building output omits exactly 24 shaft/cap triangles per intermediate
+overlay, revealing the existing jointed masonry and window surrounds. The two
+broad end corner bays and both projecting oriels are kept intact. The new
+centre mouldings, glass and mullions, carvings, interiors and Maps are not
+edited. Existing courses are indicative rather than a brick-for-brick survey.
+Revert this commit to restore the broad overlays.
