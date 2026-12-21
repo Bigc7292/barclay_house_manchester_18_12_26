@@ -1,3 +1,5 @@
+import {shadeModel} from '../three/assetFinish';
+import { surfaceDetail } from '../three/surfaceDetail';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
@@ -108,17 +110,26 @@ export function Exterior({
     floor.receiveShadow = true;
     // Keep the strongest shadow near the model, not across the neutral stage.
     // Bounds come from the actual displayed mesh, not a new site measurement.
-    const groundBounds = { value: new T.Vector4() };
+    // Project the existing shell base edges, including the diagonal canal side.
+    const edgeLines = Array.from({length:32},()=>new T.Vector4());
+    const edgeCount = {value:0};
     floor.material.onBeforeCompile = (shader) => {
-      shader.uniforms.groundBounds = groundBounds;
+      shader.uniforms.edgeLines = {value:edgeLines};
+      shader.uniforms.edgeCount = edgeCount;
       shader.vertexShader = 'varying vec2 exteriorGroundXZ;\n' + shader.vertexShader.replace(
         '#include <project_vertex>',
         '#include <project_vertex>\n exteriorGroundXZ = (modelMatrix * vec4(transformed, 1.0)).xz;',
       );
       shader.fragmentShader =
-        'varying vec2 exteriorGroundXZ;\nuniform vec4 groundBounds;\n' +
+        'varying vec2 exteriorGroundXZ;\nuniform vec4 edgeLines[32]; uniform int edgeCount;\n' +
         shader.fragmentShader.replace('void main() {', `void main() {
-          float groundDistance = length(exteriorGroundXZ - clamp(exteriorGroundXZ, groundBounds.xy, groundBounds.zw));`).replace(
+          float groundDistance = 100.;
+          for(int i=0;i<32;i++){
+            if(i>=edgeCount) break;
+            vec2 segment = edgeLines[i].zw-edgeLines[i].xy;
+            vec2 p = exteriorGroundXZ-edgeLines[i].xy;
+            groundDistance = min(groundDistance,length(p-segment*clamp(dot(p,segment)/max(dot(segment,segment),0.000001),0.,1.)));
+          }`).replace(
           'opacity * ( 1.0 - getShadowMask() )',
           `opacity * (
             0.62 * (1.0 - getShadowMask()) * (1.0 - smoothstep(0.0, 15.0, groundDistance))
@@ -149,6 +160,9 @@ export function Exterior({
           renderer.render(scene, camera);
         });
     };
+    const stone = new T.TextureLoader().load('/finish/limestone'+(innerWidth<700?'-m':'')+'.png',render);
+    stone.wrapS = stone.wrapT = T.RepeatWrapping;
+    stone.anisotropy = Math.min(4,renderer.capabilities.getMaxAnisotropy());
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const touch = window.matchMedia('(pointer: coarse)');
     let waterRequested = false;
@@ -182,7 +196,7 @@ export function Exterior({
       const bounds = waterBounds!;
       void import('../three/canalWater').then(({createCanalWater}) => {
         if (disposed || version!==waterVersion) return;
-        waterScene = createCanalWater(bounds,planar);
+        waterScene = createCanalWater(bounds,planar,stone);
         waterPlanar = planar;
         renderer.domElement.dataset.canalWater = planar ? 'reflective' : 'static';
         waterScene.setLight(tod);
@@ -241,7 +255,8 @@ export function Exterior({
     resize();
     new GLTFLoader()
       .loadAsync(nativeAsset)
-      .then(({ scene: model }) => {
+      .then(async ({ scene: model }) => {
+        await shadeModel(model,nativeAsset,0.26);
         if (disposed) {
           release(model);
           return;
@@ -255,12 +270,34 @@ export function Exterior({
         if (!bounds.isEmpty()) {
           const body = model.getObjectByName('HERO_body');
           const base = body ? new T.Box3().setFromObject(body) : bounds;
-          groundBounds.value.set(base.min.x,base.min.z,base.max.x,base.max.z);
+          body?.traverse(child=>{
+            if(!(child instanceof T.Mesh))return;
+            const g=child.geometry, pos=g.attributes.position;
+            const point=(i:number)=>new T.Vector3().fromBufferAttribute(pos,g.index?g.index.getX(i):i).applyMatrix4(child.matrixWorld);
+            for(let i=0;i<(g.index?.count??pos.count) && edgeCount.value<32;i+=3){
+              const low=[point(i),point(i+1),point(i+2)].filter(p=>p.y<base.min.y+0.025);
+              if(low.length!==2 || low[0].distanceTo(low[1])<0.06)continue;
+              edgeLines[edgeCount.value++].set(low[0].x,low[0].z,low[1].x,low[1].z);
+            }
+          });
           floor.position.y = base.min.y + 0.015;
           waterBounds=bounds;
           syncWater();
         }
         windows = refurbish(model);
+        const treated = new Set<T.Material>();
+        model.traverse(obj=>{
+          if (!(obj instanceof T.Mesh)) return;
+          const m = obj.material;
+          if (!(m instanceof T.MeshStandardMaterial) || treated.has(m)) return;
+          treated.add(m);
+          if (/^(Portland_stone|Dressed stone|Rustication_channel)/.test(m.name))
+            surfaceDetail(m,stone,0.64,0.67,0.0021);
+          else if (m.name.startsWith('Burmantofts'))
+            surfaceDetail(m,stone,0.85,0.30,0.00065);
+          else if (m.name.startsWith('Concrete_block'))
+            surfaceDetail(m,stone,0.42,0.41,0.0016);
+        });
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
         model.traverse(obj=>{
@@ -295,6 +332,7 @@ export function Exterior({
       controls.dispose();
       sun.shadow.dispose();
       release(scene);
+      stone.dispose();
       env.dispose();
       renderer.dispose();
       renderer.domElement.remove();
@@ -331,8 +369,8 @@ export function Exterior({
       {!touring && (
         <div
           className={
-            'exterior-heading absolute top-5 left-5 sm:top-8 sm:left-9 ' +
-            (time === 'night' ? 'text-white' : 'text-zinc-900')
+            'exterior-heading pointer-events-none rounded px-2 py-1 backdrop-blur-sm absolute top-5 left-5 sm:top-8 sm:left-9 ' +
+            (time === 'night' ? 'text-white bg-zinc-950/65' : 'text-zinc-900 bg-white/70')
           }
         >
           <p className="font-mono text-[10px] tracking-[.18em] uppercase">

@@ -1,3 +1,5 @@
+import {attachContact} from './contactBake';
+import {refineMaster} from './assetFinish';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
@@ -239,7 +241,7 @@ function normalizeLoadedScene(
       if (!mat) continue;
       const std = mat as THREE.MeshStandardMaterial;
       if ('envMapIntensity' in std) {
-        std.envMapIntensity = Math.min(std.envMapIntensity ?? 1, 0.48);
+        std.envMapIntensity = Math.min(std.envMapIntensity ?? 1, std.metalness>0.65?0.94:0.58);
       }
       const texKeys = [
         'map',
@@ -251,7 +253,7 @@ function normalizeLoadedScene(
       ] as const;
       for (const tk of texKeys) {
         const tex = std[tk];
-        if (tex) tex.anisotropy = Math.min(tex.anisotropy || aniso, aniso);
+        if (tex) tex.anisotropy = aniso;
       }
       std.needsUpdate = true;
     }
@@ -267,7 +269,9 @@ async function loadGltfWithFallback(urls: readonly string[]) {
   for (const candidateUrl of urls) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        return await withModelLoadSlot(() => _sharedLoader.loadAsync(candidateUrl));
+        const gltf=await withModelLoadSlot(() => _sharedLoader.loadAsync(candidateUrl));
+        await refineMaster(gltf.scene,candidateUrl);
+        return gltf;
       } catch (err) {
         lastError = err;
         if (attempt === 0) {
@@ -683,6 +687,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
         }
       });
 
+      if(spec.anchorMode==='bottom_center')attachContact(opts.assetKey,modelClone,size,slotGroup);
       slotGroup.add(modelClone);
 
       if (opts.assetKey === 'wall_mirror_full' || opts.assetKey === 'wall_mirror_bath') {

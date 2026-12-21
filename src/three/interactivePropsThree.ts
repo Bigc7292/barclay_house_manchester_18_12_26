@@ -134,13 +134,23 @@ export function getCanalBackdropTexture(): THREE.CanvasTexture {
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, w, h * 0.62);
 
-  // Soft clouds
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.58)';
-  for (let cx = 70; cx < w; cx += 190) {
-    ctx.beginPath();
-    ctx.ellipse(cx, 54 + ((cx * 7) % 34), 76, 20, 0, 0, Math.PI * 2);
-    ctx.fill();
+  // Layered vapour with a fixed seed so the view stays stable across visits.
+  let seed=847;
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  ctx.save();
+  ctx.scale(1,0.42);
+  for(let bank=0;bank<12;bank++){
+    const bx=rand()*w,by=30+rand()*300;
+    for(let i=0;i<38;i++){
+      const x=bx+(rand()-.5)*260,y=by+(rand()-.5)*80,r=15+rand()*70;
+      const cloud=ctx.createRadialGradient(x,y,0,x,y,r);
+      cloud.addColorStop(0,'rgba(249,248,243,0.12)');
+      cloud.addColorStop(1,'rgba(231,237,247,0)');
+      ctx.fillStyle=cloud;
+      ctx.fillRect(x-r,y-r,r*2,r*2);
+    }
   }
+  ctx.restore();
 
   // Far-bank Manchester brick mills, warehouses & castlefield viaduct arches
   for (let x = 0; x < w; x += 108) {
@@ -179,7 +189,7 @@ export function getCanalBackdropTexture(): THREE.CanvasTexture {
   for (let i = 0; i < 46; i++) {
     const rx = (i * 83) % (w - 50);
     const ry = h * 0.66 + (i % 7) * 16;
-    ctx.fillRect(rx, ry, 26 + (i % 4) * 14, 2.5);
+    ctx.fillRect(rx, ry+rand()*15, 4+rand()*28, 0.35+rand());
   }
 
   const tex = new THREE.CanvasTexture(canvas);

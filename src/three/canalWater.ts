@@ -1,3 +1,4 @@
+import {surfaceDetail} from './surfaceDetail';
 import * as T from 'three';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { canalPrototypeLayout } from './canalPrototype';
@@ -41,6 +42,7 @@ const waterShader = {
     varying vec4 canalMirror;
     void main() {
       vec2 xz = canalWorld.xz;
+      xz += 0.21 * vec2(sin(xz.y*1.8+sin(xz.x*1.31)+time*0.32),cos(xz.x*1.17+sin(xz.y*1.26)-time*0.24));
       vec2 k1 = vec2(2.15, 4.65);
       vec2 k2 = vec2(-3.25, 6.1);
       vec2 k3 = vec2(0.85, 11.5);
@@ -51,7 +53,7 @@ const waterShader = {
       vec3 normal = normalize(vec3(-slope.x, 1.0, -slope.y));
       vec3 eye = normalize(cameraPosition - canalWorld);
       float grazing = 1.0 - clamp(dot(normal, eye), 0.0, 1.0);
-      float fresnel = 0.030 + 0.66 * pow(grazing, 3.5);
+      float fresnel = 0.055 + 0.66 * pow(grazing, 3.5);
       vec3 reflected = skyTint;
       #ifdef CANAL_PLANAR
         vec2 proj = canalMirror.xy / max(canalMirror.w, 0.001);
@@ -63,7 +65,7 @@ const waterShader = {
         reflected = mix(skyTint, planar, 0.61);
       #endif
       float edge = smoothstep(0.0, 0.13, min(canalUv.y, 1.0 - canalUv.y));
-      vec3 water = color * (0.71 + 0.29 * edge + 0.029 * sin(p1) + 0.012 * sin(p2));
+      vec3 water = color * (0.71 + 0.29 * edge + 0.012 * sin(p1+p3) + 0.009 * sin(p2));
       float glint = pow(max(0.0, dot(normalize(eye + sunDirection), normal)), 80.0);
       vec3 outColor = mix(water, reflected, fresnel) + 0.07 * dayScale * glint * sunTint;
       gl_FragColor = vec4(outColor, 1.0);
@@ -73,7 +75,7 @@ const waterShader = {
   `,
 };
 
-export function createCanalWater(bounds: T.Box3, planar: boolean) {
+export function createCanalWater(bounds: T.Box3, planar: boolean, texture?:T.Texture) {
   const layout = canalPrototypeLayout(bounds.min.x,bounds.max.x,bounds.min.z);
   const cluster = new T.Group();
   cluster.name = 'Illustrative canal-water study';
@@ -89,6 +91,10 @@ export function createCanalWater(bounds: T.Box3, planar: boolean) {
   // Thin retaining edges explain the water cut without inventing street assets.
   const stone = new T.MeshStandardMaterial({ color:0x68665f, roughness:0.95 });
   const bank = new T.MeshStandardMaterial({ color:0x969184, roughness:0.94 });
+  if(texture){
+    surfaceDetail(stone,texture,0.72,1.3,0.005);
+    surfaceDetail(bank,texture,0.8,1.05,0.004);
+  }
   const edgeShape = new T.BoxGeometry(layout.width,0.64,0.19);
   const pathShape = new T.BoxGeometry(layout.width,0.12,2.15);
   const nearPathShape = new T.BoxGeometry(layout.width,0.12,3);

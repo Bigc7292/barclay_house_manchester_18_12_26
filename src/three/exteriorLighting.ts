@@ -36,6 +36,6 @@ export const exteriorLights = {
   night: {
     sun:[-46,57,49], sunColor:0xa9c4ea, direct:0.45,
     hemisphere:0.30, skyColor:0x9bb8e9, groundColor:0x756b69,
-    canalFill:0.12, environment:0.13, contactShadow:0.20, entrance:14,
+    canalFill:0.12, environment:0.13, contactShadow:0.20, entrance:8.5,
   },
 } as const satisfies Record<TimeOfDayKey,ExteriorLight>;

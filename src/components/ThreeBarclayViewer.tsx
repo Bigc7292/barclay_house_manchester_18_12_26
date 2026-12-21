@@ -1,3 +1,6 @@
+import {shadeModel} from '../three/assetFinish';
+import { softGeometry } from '../three/softGeometry';
+import { surfaceDetail } from '../three/surfaceDetail';
 import { overviewScale, wheelFov } from '../three/interiorCamera';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
@@ -361,6 +364,9 @@ export function ThreeBarclayViewer({
       return t;
     };
 
+    const wovenDetail = tx('/finish/woven'+(isMobile?'-m':'')+'.png',false);
+    const oakDetail = tx('/finish/oak'+(isMobile?'-m':'')+'.png',false);
+    const detailed = new Set<THREE.Material>();
     const streetBackdropTex = tx('/tex/whitworth.jpg', true);
     streetBackdropTex.wrapS = THREE.ClampToEdgeWrapping;
     streetBackdropTex.wrapT = THREE.ClampToEdgeWrapping;
@@ -551,6 +557,7 @@ export function ThreeBarclayViewer({
               sheenColor: new THREE.Color(0x4b6a96),
               envMapIntensity: 0.22,
             });
+            surfaceDetail(mesh.material as THREE.MeshStandardMaterial,wovenDetail,2.4,0.7,0.00055);
             mesh.castShadow = true;
             mesh.receiveShadow = true;
             mat.dispose();
@@ -569,11 +576,16 @@ export function ThreeBarclayViewer({
               sheenColor: new THREE.Color(0xede2d4),
               envMapIntensity: 0.2,
             });
+            surfaceDetail(mesh.material as THREE.MeshStandardMaterial,wovenDetail,2.4,0.7,0.00055);
             mesh.castShadow = true;
             mesh.receiveShadow = true;
             mat.dispose();
             return;
           } else if (/oak|Floor_light/i.test(matName)) {
+            if(!detailed.has(mat)){
+              detailed.add(mat);
+              surfaceDetail(mat,oakDetail,0.74,0.58,0.0008);
+            }
             mat.normalMap = oakTex.n;
             mat.roughnessMap = oakTex.r;
             mat.roughness = 1;
@@ -800,7 +812,7 @@ export function ThreeBarclayViewer({
       const cushionSlot = new THREE.Group();
       cushionSlot.position.set(2.98, 0.42, -0.02);
       cushionSlot.rotation.y = -Math.PI / 2;
-      const cushionGeo = trackExtra(new THREE.BoxGeometry(0.4, 0.36, 0.13));
+      const cushionGeo = trackExtra(softGeometry('pillow'));
       const cushionNavyMat = trackExtra(
         new THREE.MeshPhysicalMaterial({
           map: fabTex.d,
@@ -825,6 +837,10 @@ export function ThreeBarclayViewer({
           envMapIntensity: 0.2,
         })
       );
+      for (const m of [cushionNavyMat,cushionOchreMat]) {
+        surfaceDetail(m,wovenDetail,2.6,0.75,0.00055);
+        m.side = THREE.DoubleSide;
+      }
       for (const cDef of [
         { x: -0.62, y: 0.18, z: -0.18, ry: 0.24, rx: -0.18, mat: cushionNavyMat },
         { x: -0.44, y: 0.17, z: -0.14, ry: -0.15, rx: -0.22, mat: cushionOchreMat },
@@ -837,13 +853,9 @@ export function ThreeBarclayViewer({
         cm.receiveShadow = true;
         cushionSlot.add(cm);
       }
-      const throwTop = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.025, 0.62)), cushionNavyMat);
-      throwTop.position.set(0.38, 0.02, 0.05);
-      throwTop.castShadow = true;
-      const throwFront = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.34, 0.025)), cushionNavyMat);
-      throwFront.position.set(0.38, -0.14, 0.36);
-      throwFront.castShadow = true;
-      cushionSlot.add(throwTop, throwFront);
+      const drape = new THREE.Mesh(trackExtra(softGeometry('throw')),cushionNavyMat);
+      drape.castShadow = drape.receiveShadow = true;
+      cushionSlot.add(drape);
       tagAssetSlot(cushionSlot, 'tb_sofa_cushions', 'sofa_cushions_throws', 'Living & Dining Room');
       softGroup.add(cushionSlot);
 
@@ -860,6 +872,7 @@ export function ThreeBarclayViewer({
           envMapIntensity: 0.16,
         })
       );
+      surfaceDetail(curtainMat,wovenDetail,2.5,0.45,0.0004);
       const trackMat = trackExtra(
         new THREE.MeshStandardMaterial({ color: 0x1e2024, roughness: 0.45, metalness: 0.6 })
       );
@@ -960,7 +973,7 @@ export function ThreeBarclayViewer({
           onLoaded: (loadedSlot, loadedSpec, loadedSize) => {
             if (p.replacesTwoBedNodes) {
               for (const legacyName of p.replacesTwoBedNodes) {
-                const legacyObj = nodeByName.get(legacyName);
+                const legacyObj = nodeByName.get(legacyName) ?? nodeByName.get(THREE.PropertyBinding.sanitizeNodeName(legacyName));
                 if (legacyObj) legacyObj.visible = false;
               }
             }
@@ -1113,7 +1126,8 @@ export function ThreeBarclayViewer({
 
     gltfLoader.load(
       intUrl,
-      (gltf) => {
+      async (gltf) => {
+        await shadeModel(gltf.scene,intUrl,0.16);
         if (disposed) return;
         scene.add(gltf.scene);
         prepInterior(gltf.scene);

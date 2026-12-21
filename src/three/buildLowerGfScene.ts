@@ -1,3 +1,4 @@
+import { surfaceDetail } from './surfaceDetail';
 import * as THREE from 'three';
 import {
   LOWER_GF_DOORS,
@@ -474,6 +475,14 @@ export function buildLowerGfScene(options: {
       metalness: 0.04,
     })
   );
+
+  const finish = (name:string) => loadTex('/finish/'+name+(isMobile?'-m':'')+'.png',false);
+  const woven = finish('woven'), oak = finish('oak'), plaster = finish('plaster');
+  for (const fabric of [sofaFabricMat,accentFabricMat,throwFabricMat,curtainMat])
+    surfaceDetail(fabric,woven,2.4,0.65,0.00055);
+  surfaceDetail(walnutMat,oak,0.72,1.0,0.0012);
+  surfaceDetail(floorOakMat,oak,0.75,0.46,0.00085);
+  const wallDetails = Object.values(wallMaterialsByType).map(m=>surfaceDetail(m,plaster,0.61,0.34,0.0011));
 
   const kitchenCabMat = track(
     new THREE.MeshStandardMaterial({
@@ -2911,10 +2920,10 @@ export function buildLowerGfScene(options: {
     new THREE.MeshStandardMaterial({
       color: 0x162934,
       normalMap: canalNormalTex,
-      normalScale: new THREE.Vector2(0.45, 0.45),
-      roughness: 0.09,
-      metalness: 0.16,
-      envMapIntensity: 1.25,
+      normalScale: new THREE.Vector2(0.21, 0.13),
+      roughness: 0.17,
+      metalness: 0,
+      envMapIntensity: 0.83,
     })
   );
   const canalWater = new THREE.Mesh(track(new THREE.PlaneGeometry(62, 24)), canalWaterMat);
@@ -3104,7 +3113,32 @@ export function buildLowerGfScene(options: {
     [4, -22.8, 9.0, 5.8, 4.8],
     [16, -22.2, 10.0, 6.8, 5.2],
   ];
+  // Indicative warehouse openings on the existing illustrative canal backdrop.
+  const paneGeo = track(new THREE.BoxGeometry(1,1,0.065));
+  const paneMat = track(new THREE.MeshStandardMaterial({color:0x536069,roughness:0.31,metalness:0.08}));
+  const panes = new THREE.InstancedMesh(paneGeo,paneMat,48);
+  const mullions = new THREE.InstancedMesh(paneGeo,windowFrameMat,96);
+  const sills = new THREE.InstancedMesh(paneGeo,stoneSillMat,48);
+  let pane=0;
   for (const [wx, wz, ww, wh, wd] of warehouseSpecs) {
+    for(let row=0;row<2;row++)for(let col=0;col<6;col++){
+      const width=ww/6;
+      dummy.position.set(wx+(col-2.5)*width,-0.6+(row+0.52)*wh/2,wz+wd/2+0.012);
+      dummy.rotation.set(0,0,0);
+      dummy.scale.set(width*0.63,wh*0.275,1);
+      dummy.updateMatrix();
+      panes.setMatrixAt(pane,dummy.matrix);
+      panes.setColorAt(pane,new THREE.Color().setScalar(0.37+0.5*((pane*17)%11)/10));
+      dummy.position.z+=0.045;
+      dummy.scale.set(0.045,wh*0.275,0.45);
+      dummy.updateMatrix();mullions.setMatrixAt(2*pane,dummy.matrix);
+      dummy.scale.set(width*0.63,0.06,0.5);
+      dummy.updateMatrix();mullions.setMatrixAt(2*pane+1,dummy.matrix);
+      dummy.position.y-=wh*0.1375;
+      dummy.scale.set(width*0.73,0.095,3);
+      dummy.updateMatrix();sills.setMatrixAt(pane,dummy.matrix);
+      pane++;
+    }
     const whMesh = new THREE.Mesh(track(new THREE.BoxGeometry(ww, wh, wd)), brickMat);
     whMesh.position.set(wx, -0.6 + wh / 2, wz);
     whMesh.receiveShadow = true;
@@ -3115,6 +3149,8 @@ export function buildLowerGfScene(options: {
     root.add(cornice);
   }
 
+  panes.computeBoundingSphere();
+  root.add(panes,mullions,sills);
   // Instanced multi-part canal-bank trees (trunks + 2 layered canopy crowns per tree, 22 trees total)
   const treeXs = [-23, -17.5, -13, -7.5, -3.5, 1.5, 6.8, 11.5, 16.5, 21.5, 25];
   const trunkGeo = track(new THREE.CylinderGeometry(0.11, 0.17, 2.2, 8));
@@ -3290,6 +3326,7 @@ export function buildLowerGfScene(options: {
   }
 
   const setWallTypeOverlay = (enabled: boolean) => {
+    wallDetails.forEach(u=>u.value=enabled?0:1);
     (Object.keys(wallMaterialsByType) as WallTypeId[]).forEach((wt) => {
       const mat = wallMaterialsByType[wt];
       if (enabled) {

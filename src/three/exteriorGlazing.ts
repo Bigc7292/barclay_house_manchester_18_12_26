@@ -28,7 +28,8 @@ export function finishExteriorPane(m: T.MeshStandardMaterial, variant: number) {
         vec3 reflected = inverseTransformDirection(reflect(-paneEye, normal), viewMatrix);
         float grazing = pow(1.0 - clamp(dot(paneEye, normal), 0.0, 1.0), 5.0);
         float openSky = smoothstep(-0.16, 0.24, reflected.y);
-        float sheen = (0.035 + 0.29 * grazing) * mix(0.23, 1.0, openSky);
+        float skyBand = 0.79 + 0.21 * smoothstep(-0.45,0.6,reflected.x + reflected.z*0.42);
+        float sheen = skyBand * (0.045 + 0.36 * grazing) * mix(0.23, 1.0, openSky);
         outgoingLight = mix(outgoingLight, paneSky, sheen);
         #include <opaque_fragment>
       `)
