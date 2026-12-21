@@ -95,13 +95,16 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
       rings.push(yardRing([point(start,-0.25),point(start,width),point(end,width),point(end,-0.25)]));
     }
   }
+  // Outside the access recess, follow the continuation of the long wall.
+  const tip=yardRing([[12.42,-3.2],[14.62,-3.2],[18.64,4.6],[16.44,4.6]]);
+  if(east && trial==='clean') rings.push(tip);
   const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path})),
     ...(trial==='clean'?paving(lib):[])];
   if(east && trial==='clean' && lib.Polygon3DElement){
     // Cover residual ground imagery only along the short street return.
-    elements.push(new lib.Polygon3DElement({
+    for(const outline of [tip,yardRing([[8.64,1.46],[10.8,1.46],[14.9,9.42],[12.75,9.42]])]) elements.push(new lib.Polygon3DElement({
       altitudeMode:'CLAMP_TO_GROUND',fillColor:'#857969f7',strokeWidth:0,strokeColor:'#00000000',
-      outerCoordinates:yardRing([[8.64,1.46],[10.8,1.46],[14.9,9.42],[12.75,9.42]]),
+      outerCoordinates:outline,
       drawsOccludedSegments:false
     }));
   }
