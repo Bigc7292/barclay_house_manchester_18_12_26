@@ -75,7 +75,7 @@ function paving(lib:NativeLibrary){
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
@@ -84,6 +84,17 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   if(trial==='clean') rings.push(yardEdges());
   const north=northInteriorPath(northTrial);
   if(north.length) rings.push(north);
+  // Display clearance only. Follow the two east wall segments separately
+  // so the recessed access between them stays outside the masks.
+  if(east && trial==='clean'){
+    for(const [i,start,end,width] of [[9,0.45,18.85,0.85],[6,0.12,8.15,1.65]]){
+      const [x,z]=BARCLAY_FOOTPRINT_XZ[i];
+      const [u,v]=BARCLAY_FOOTPRINT_XZ[i===9?8:5];
+      const slope=(u-x)/(v-z);
+      const point=(d:number,w:number):[number,number]=>[x+d*slope+w,z+d];
+      rings.push(yardRing([point(start,-0.25),point(start,width),point(end,width),point(end,-0.25)]));
+    }
+  }
   const elements=[model,zone,...rings.map(path=>new lib.FlattenerElement({path})),
     ...(trial==='clean'?paving(lib):[])];
   let active=true;

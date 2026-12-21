@@ -45,3 +45,6 @@ Append `&north=inside` to the 213° project preview link, compare against the sa
 
 ## West elevation and paving
 The Maps-only finish adds weathered concrete, lighter west glazing and lower wall shading. The generated paving uses a 0.48 local vertical offset for display clearance, not an as-built level. The old four strips remain underneath as fallback. Use finish=legacy to compare. The standalone GLB, tower controls and north diagnostic remain intact. Previous preview dfa9acc. The integrated local suite passed 43 tests.
+
+## East passage preview
+From 292fb08. Two separate Maps flatteners follow the east elevation and street return. Clearance margins are visual approximations. Preserve the access recess and original model. Compare with east=off at camera 53.4742441,-2.2440472,32.4412497,178.0216029,21.9246196,68.4043561. All 44 tests passed.

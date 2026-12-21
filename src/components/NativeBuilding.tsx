@@ -22,7 +22,7 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
         if(!response.ok)throw Error('Model unavailable');
         assertNativeAsset(await response.arrayBuffer());
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
-        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth);
+        if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off');
       }catch{if(!request.signal.aborted)onFailure();}
     }
     void place(map);
