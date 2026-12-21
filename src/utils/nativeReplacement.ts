@@ -1,9 +1,8 @@
 import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/barclayGeo';
 
-import { currentExteriorModel } from '../data/exteriorAssets';
 
-// Legacy Building fallback/fixtures only. Native Maps uses the identical verified release geometry.
-export const nativeProjectAsset = currentExteriorModel[0];
+// Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
+export const nativeProjectAsset = '/hybrid/project-current.glb';
 export const nativeAsset = '/hybrid/heritage-depth.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{
   const {lat,lng}=localXZToLatLng(x,z);

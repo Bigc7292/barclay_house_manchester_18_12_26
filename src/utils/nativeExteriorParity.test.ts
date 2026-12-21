@@ -12,9 +12,41 @@ const parse = (path: string) => {
   return JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
 };
 
-test('native Maps and Building use one identical core glTF release', () => {
-  assert.equal(nativeProjectAsset, exteriorReleaseFiles.model[0]);
+test('native Maps preserves the exact Building geometry and changes only the upper surface finish', () => {
   const scene = parse(nativeProjectAsset);
+  const path = exteriorReleaseFiles.model[0];
+  const building = parse(path);
+  const bin = (name:string) => {
+    const b=readFileSync('public'+name);
+    return b.subarray(20+b.readUInt32LE(12));
+  };
+  assert.ok(bin(nativeProjectAsset).equals(bin(path)), 'all geometry and embedded image bytes unchanged');
+  assert.deepEqual(scene.nodes,building.nodes);
+  assert.deepEqual(scene.scenes,building.scenes);
+  assert.deepEqual(scene.accessors,building.accessors);
+  assert.deepEqual(scene.bufferViews,building.bufferViews);
+  assert.deepEqual(scene.images,building.images);
+  const changed=new Set<number>();
+  for(const [i,material] of building.materials.entries()){
+    if(!/^(Burmantofts|Dressed stone courses\.001$|F04 carved faience$)/.test(material.name)){
+      assert.deepEqual(scene.materials[i],material);
+      continue;
+    }
+    changed.add(i);
+    assert.equal(scene.materials[i].normalTexture,undefined);
+    assert.equal(scene.materials[i].pbrMetallicRoughness.metallicFactor,0);
+  }
+  assert.ok(changed.size>0);
+  for(const [i,mesh] of building.meshes.entries()){
+    for(const [j,primitive] of mesh.primitives.entries()){
+      const expected=structuredClone(primitive);
+      if(changed.has(primitive.material)){
+        delete expected.attributes.COLOR_0;
+        delete expected.attributes.TANGENT;
+      }
+      assert.deepEqual(scene.meshes[i].primitives[j],expected);
+    }
+  }
   assert.ok(scene.images.every((image: { mimeType: string; bufferView?: number }) =>
     Number.isInteger(image.bufferView) && /^(image\/jpeg|image\/png)$/.test(image.mimeType)));
   const arch = scene.nodes.find((node: { name: string }) => node.name === 'HERO_voussoir_046');
