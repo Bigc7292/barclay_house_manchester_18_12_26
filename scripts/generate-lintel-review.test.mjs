@@ -245,3 +245,15 @@ test('paired centre piers reveal the original glazing without cutting new openin
     }
   }
 });
+
+test('only the traced jambs and head have the smoother glazed material',()=>{
+  const {doc}=readModel(fs.readFileSync('public'+building));
+  const idx=doc.materials.findIndex(m=>m.name==='Burmantofts / central moulded glaze');
+  const stone=doc.materials.find(m=>m.name==='Burmantofts_white_glazed_faience.001');
+  const glaze=doc.materials[idx];
+  assert.equal(glaze.pbrMetallicRoughness.baseColorTexture.index,stone.pbrMetallicRoughness.baseColorTexture.index);
+  assert.ok(glaze.normalTexture.scale<stone.normalTexture.scale/2);
+  assert.ok(glaze.pbrMetallicRoughness.roughnessFactor>.35 && glaze.pbrMetallicRoughness.roughnessFactor<.6);
+  assert.deepEqual(doc.nodes.filter(n=>doc.meshes[n.mesh]?.primitives.some(p=>p.material===idx)).map(n=>n.name),
+    ['HERO_central_pilaster_left','HERO_central_pilaster_right','HERO_central_moulded_crosshead']);
+});

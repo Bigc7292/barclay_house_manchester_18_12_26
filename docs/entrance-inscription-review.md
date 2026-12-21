@@ -145,3 +145,9 @@ are included in the distributable model: reproduction permission was not verifie
 Inspect the same Front/noon view and turn slightly to see the depth against the glass.
 The shared Maps model and the remaining façade, lighting, controls, interiors and
 basement are untouched. Revert this commit to restore the previous flat profile.
+
+For the traced inserts only, a satin-glazed variant keeps the existing colour
+map and geometry but lessens the inherited coarse normal detail. The slight
+cooling and smoother specular response preserve the adjacent old masonry
+tone without repainting it. Both authored seams and relief still shadow as
+geometry. No new texture requests or changes to Maps or the bake layout.

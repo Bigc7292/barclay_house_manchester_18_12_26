@@ -294,6 +294,8 @@ export function Exterior({
           treated.add(m);
           if (/^(Portland_stone|Dressed stone|Rustication_channel)/.test(m.name))
             surfaceDetail(m,stone,0.64,0.67,0.0021);
+          else if (m.name === 'Burmantofts / central moulded glaze')
+            surfaceDetail(m,stone,0.85,0.18,0.00025);
           else if (m.name.startsWith('Burmantofts'))
             surfaceDetail(m,stone,0.85,0.30,0.00065);
           else if (m.name.startsWith('Concrete_block'))

@@ -204,13 +204,22 @@ export function appendCentralPilasters(file){
   const kind=doc.accessors[p.indices].componentType,Index=kind===5123?Uint16Array:Uint32Array;
   const replacement={...p,indices:put(Index.from(kept),'SCALAR',1,kind,34963)};
   source.mesh=doc.meshes.push({...mesh,primitives:[replacement,secondary]})-1;
+  // Keep the scan's gentle colour variation, but tone down its deep stone
+  // grain on the moulded glazed inserts. This material is private to this bay.
+  const glazed=structuredClone(doc.materials[material]);
+  glazed.name='Burmantofts / central moulded glaze';
+  glazed.normalTexture={...glazed.normalTexture,scale:.032};
+  glazed.pbrMetallicRoughness={
+    ...glazed.pbrMetallicRoughness,baseColorFactor:[.984,.991,1,1],roughnessFactor:.46
+  };
+  const glazedMaterial=doc.materials.push(glazed)-1;
   for(const [i,b] of [...BAYS,{name:"HERO_central_moulded_crosshead",centre:-4.937}].entries()){
     const {pos,idx,normal,tangent,uv,color}=sculpt(b.centre,i===1?-1:1,i===2);
     const attributes={POSITION:put(pos,'VEC3',3,5126,34962,true),
       NORMAL:put(normal,'VEC3',3,5126,34962),TEXCOORD_0:put(uv,'VEC2',2,5126,34962),
       COLOR_0:put(color,'VEC3',3,5126,34962),TANGENT:put(tangent,'VEC4',4,5126,34962)};
     const indices=put(idx,'SCALAR',1,5123,34963);
-    const mesh=doc.meshes.push({name:b.name,primitives:[{attributes,indices,material,mode:4}]})-1;
+    const mesh=doc.meshes.push({name:b.name,primitives:[{attributes,indices,material:glazedMaterial,mode:4}]})-1;
     scene.nodes.push(doc.nodes.push({name:b.name,mesh,extras:{source:'Photo-traced central jamb courses and tooling: Manchester History barclayhouse3.jpg'}})-1);
   }
   return writeModel(model);
