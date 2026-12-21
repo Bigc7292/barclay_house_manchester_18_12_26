@@ -190,10 +190,10 @@ export const MAP3D_CAMERA_PRESETS: Record<ExteriorPresetKey, Map3DCameraPreset> 
   street: {
     key: 'street',
     label: 'Street front',
-    center: { ...localXZToLatLng(-1.0, 0.0), altitude: 44 },
-    range: 122,
+    center: { ...localXZToLatLng(-4.5, 5.0), altitude: 40 },
+    range: 86,
     heading: 10,
-    tilt: 62,
+    tilt: 68,
     roll: 0,
   },
   facade: {

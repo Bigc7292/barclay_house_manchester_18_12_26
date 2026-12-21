@@ -1,5 +1,5 @@
 /// <reference types="google.maps" />
-import {readPose, stepMapZoomRange} from '../utils/mapPose';
+import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -159,7 +159,7 @@ function BarclayMapController({
 }: BarclayMapControllerProps) {
   const map3d = useMap3D();
   const didMountFlyRef = useRef(false);
-  const lastStatsRef = useRef<Map3DCameraStats>({ heading: 10, tilt: 62, range: 122 });
+  const lastStatsRef = useRef<Map3DCameraStats>(viewportMapPreset('street', window.innerWidth, window.innerHeight));
 
   const [openPopoverId, setOpenPopoverId] = useState<string | null>(null);
   const barclayMarkerRef =
@@ -270,7 +270,7 @@ function BarclayMapController({
       return;
     }
     if (birdsEyeFlyActive) return;
-    const target = MAP3D_CAMERA_PRESETS[activePreset];
+    const target = viewportMapPreset(activePreset, window.innerWidth, window.innerHeight);
     if (!target || !map3dRef.current) return;
 
     onOrbitStateChange?.(false);
@@ -447,7 +447,7 @@ function BarclayMapController({
     }
 
     if (navCommand.type === 'reset') {
-      const target = MAP3D_CAMERA_PRESETS.street;
+      const target = viewportMapPreset('street', window.innerWidth, window.innerHeight);
       map3dRef.current.flyCameraTo({
         endCamera: {
           center: target.center,
@@ -853,7 +853,7 @@ function Map3DViewport({
   const [restored]=useState(()=>readPose(initialPose));
   const [initialCam]=useState(()=>{
     const landmark=STUDENT_LANDMARKS.find(l=>l.id===selectedLandmarkId);
-    return restored ?? (landmark ? routeCamera(landmark,landmark.route) : MAP3D_CAMERA_PRESETS[activePreset]);
+    return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);

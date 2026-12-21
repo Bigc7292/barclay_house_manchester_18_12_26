@@ -1,4 +1,4 @@
-import {readPose} from './utils/mapPose';
+import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
 import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
@@ -293,11 +293,8 @@ export default function App() {
 
   const [orbitActive, setOrbitActive] = useState(false);
   const [navCommand, setNavCommand] = useState<Map3DNavCommand | null>(null);
-  const [camStats, setCamStats] = useState<Map3DCameraStats>({
-    heading: 10,
-    tilt: 62,
-    range: 122,
-  });
+  const [camStats, setCamStats] = useState<Map3DCameraStats>(() =>
+    viewportMapPreset('street', window.innerWidth, window.innerHeight));
 
   // UI Chrome state — mobile starts clean/retracted; all panels retractable at all times
   const [lookOpen, setLookOpen] = useState(false);
