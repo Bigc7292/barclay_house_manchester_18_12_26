@@ -104,6 +104,7 @@ export function Exterior({
     );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.48;
+    floor.material.depthWrite = false;
     floor.receiveShadow = true;
     // Keep the strongest shadow near the model, not across the neutral stage.
     // Bounds come from the actual displayed mesh, not a new site measurement.
@@ -116,9 +117,14 @@ export function Exterior({
       );
       shader.fragmentShader =
         'varying vec2 exteriorGroundXZ;\nuniform vec4 groundBounds;\n' +
-        shader.fragmentShader.replace(
+        shader.fragmentShader.replace('void main() {', `void main() {
+          float groundDistance = length(exteriorGroundXZ - clamp(exteriorGroundXZ, groundBounds.xy, groundBounds.zw));`).replace(
           'opacity * ( 1.0 - getShadowMask() )',
-          'opacity * ( 1.0 - getShadowMask() ) * (1.0 - smoothstep(0.0, 12.0, length(exteriorGroundXZ - clamp(exteriorGroundXZ, groundBounds.xy, groundBounds.zw))))',
+          `opacity * (
+            0.62 * (1.0 - getShadowMask()) * (1.0 - smoothstep(0.0, 15.0, groundDistance))
+            + 0.75 * exp(-groundDistance * 1.9)
+            + 0.30 * exp(-groundDistance * 0.32)
+          )`,
         );
     };
 
@@ -247,7 +253,10 @@ export function Exterior({
         scene.add(model);
         const bounds = new T.Box3().setFromObject(model);
         if (!bounds.isEmpty()) {
-          groundBounds.value.set(bounds.min.x,bounds.min.z,bounds.max.x,bounds.max.z);
+          const body = model.getObjectByName('HERO_body');
+          const base = body ? new T.Box3().setFromObject(body) : bounds;
+          groundBounds.value.set(base.min.x,base.min.z,base.max.x,base.max.z);
+          floor.position.y = base.min.y + 0.015;
           waterBounds=bounds;
           syncWater();
         }

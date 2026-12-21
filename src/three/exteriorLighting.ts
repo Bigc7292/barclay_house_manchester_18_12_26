@@ -24,9 +24,9 @@ export const exteriorLights = {
     canalFill:0.48, environment:0.39, contactShadow:0.29, entrance:0,
   },
   noon: {
-    sun:[-46,57,49], sunColor:0xfff8ed, direct:2.12,
-    hemisphere:1.53, skyColor:0xe6f1ff, groundColor:0xb7aa9a,
-    canalFill:0.56, environment:0.43, contactShadow:0.34, entrance:0,
+    sun:[-46,57,49], sunColor:0xfff8ed, direct:2.25,
+    hemisphere:1.23, skyColor:0xe6f1ff, groundColor:0xb7aa9a,
+    canalFill:0.56, environment:0.36, contactShadow:0.34, entrance:0,
   },
   golden: {
     sun:[-52,17,43], sunColor:0xffce9d, direct:2.03,

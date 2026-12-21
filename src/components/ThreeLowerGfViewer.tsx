@@ -1,3 +1,4 @@
+import { overviewScale, wheelFov } from '../three/interiorCamera';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -306,7 +307,7 @@ export function ThreeLowerGfViewer({
     controls.dampingFactor = 0.1;
     controls.maxPolarAngle = Math.PI * 0.485;
     controls.minDistance = 2.0;
-    controls.maxDistance = 36;
+    controls.maxDistance = 90;
     controls.rotateSpeed = 0.85;
     controls.zoomSpeed = 1.1;
     controls.panSpeed = 0.9;
@@ -764,12 +765,14 @@ export function ThreeLowerGfViewer({
 
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
+    let finishFlight = () => {};
     const flyTo = (
       v: { p: readonly [number, number, number]; t: readonly [number, number, number]; f: number },
       dur: number,
       done?: () => void
     ) => {
       cancelAnimationFrame(animFrameFly);
+      onWindowBlur();
       flying = true;
       controls.enabled = false;
       const p0 = camera.position.clone();
@@ -777,12 +780,13 @@ export function ThreeLowerGfViewer({
       const f0 = camera.fov;
       const p1 = new THREE.Vector3().fromArray(v.p);
       const t1 = new THREE.Vector3().fromArray(v.t);
+      p1.sub(t1).multiplyScalar(overviewScale(currentPreset, camera.aspect)).add(t1);
       const f1 = v.f;
       const st = performance.now();
 
-      const step = () => {
+      const step = (finish = false) => {
         if (disposed) return;
-        const k = Math.min(1, (performance.now() - st) / dur);
+        const k = finish ? 1 : Math.min(1, (performance.now() - st) / dur);
         const e = ease(k);
         camera.position.lerpVectors(p0, p1, e);
         controls.target.lerpVectors(t0, t1, e);
@@ -791,14 +795,20 @@ export function ThreeLowerGfViewer({
         camera.lookAt(controls.target);
         requestRender();
         if (k < 1) {
-          animFrameFly = requestAnimationFrame(step);
+          animFrameFly = requestAnimationFrame(() => step());
         } else {
           flying = false;
           requestRender();
           done?.();
         }
       };
-      animFrameFly = requestAnimationFrame(step);
+      finishFlight = () => {
+        if (!flying) return;
+        cancelAnimationFrame(animFrameFly);
+        step(true);
+      };
+      if (!dur || window.matchMedia('(prefers-reduced-motion: reduce)').matches) finishFlight();
+      else animFrameFly = requestAnimationFrame(() => step());
     };
 
     const syncEulerFromCamera = () => {
@@ -845,23 +855,8 @@ export function ThreeLowerGfViewer({
         return;
       }
 
-      if (fp) {
-        const mid = {
-          p: [
-            (camera.position.x + v.p[0]) / 2,
-            1.95,
-            (camera.position.z + v.p[2]) / 2,
-          ] as const,
-          t: v.t,
-          f: v.f,
-        };
-        fp = false;
-        flyTo(mid, 280, () => {
-          flyTo(v, 500, () => enterFP(true));
-        });
-      } else {
-        flyTo(v, 640, () => enterFP(true));
-      }
+      // A direct cut avoids crossing walls and keeps input live from the first frame.
+      flyTo(v, 0, () => enterFP(true));
     };
 
     const setWalkModeImperative = (wantWalk: boolean) => {
@@ -885,7 +880,7 @@ export function ThreeLowerGfViewer({
                 : 'g13_lounge';
           currentPreset = fallbackRoom;
           callbacksRef.current.onActivePresetChange?.(fallbackRoom);
-          flyTo(LOWER_GF_PRESETS[fallbackRoom], 620, () => enterFP(true));
+          flyTo(LOWER_GF_PRESETS[fallbackRoom], 0, () => enterFP(true));
         } else {
           enterFP(true);
         }
@@ -1256,11 +1251,15 @@ export function ThreeLowerGfViewer({
     const onWheel = (e: WheelEvent) => {
       if (!fp) return;
       e.preventDefault();
-      camera.fov = Math.max(30, Math.min(95, camera.fov * (1 + Math.sign(e.deltaY) * 0.08)));
+      camera.fov = wheelFov(camera.fov, e);
       camera.updateProjectionMatrix();
       requestRender();
     };
 
+    // Resolve a return to the overview before OrbitControls receives the first gesture.
+    const settleCamera = () => finishFlight();
+    renderer.domElement.addEventListener('pointerdown', settleCamera, true);
+    renderer.domElement.addEventListener('wheel', settleCamera, { capture: true, passive: true });
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
@@ -1269,11 +1268,16 @@ export function ThreeLowerGfViewer({
     renderer.domElement.addEventListener('pointerleave', onPointerLeave);
     renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
 
+    let framed = false;
     const resize = () => {
       if (!host || disposed) return;
       const w = Math.max(1, host.clientWidth);
       const h = Math.max(1, host.clientHeight);
       renderer.setSize(w, h);
+      if (framed && !fp && !flying) {
+        const ratio = overviewScale(currentPreset, w / h) / overviewScale(currentPreset, camera.aspect);
+        camera.position.sub(controls.target).multiplyScalar(ratio).add(controls.target);
+      }
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       requestRender();
@@ -1286,6 +1290,8 @@ export function ThreeLowerGfViewer({
     const initCam = LOWER_GF_PRESETS[initPreset] || LOWER_GF_PRESETS.lgf_all;
     camera.position.fromArray(initCam.p);
     controls.target.fromArray(initCam.t);
+    camera.position.sub(controls.target).multiplyScalar(overviewScale(currentPreset, camera.aspect)).add(controls.target);
+    framed = true;
     camera.fov = initCam.f;
     camera.updateProjectionMatrix();
     controls.update();
@@ -1381,6 +1387,8 @@ export function ThreeLowerGfViewer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onWindowBlur);
+      renderer.domElement.removeEventListener('pointerdown', settleCamera, true);
+      renderer.domElement.removeEventListener('wheel', settleCamera, true);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
