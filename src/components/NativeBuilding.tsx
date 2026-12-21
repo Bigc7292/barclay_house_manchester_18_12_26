@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { assertNativeAsset, attachReplacement, nativeProjectAsset } from '../utils/nativeReplacement';
+import { attachReplacement, nativeProjectAsset, preflightNativeAsset } from '../utils/nativeReplacement';
 
 // Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
@@ -17,9 +17,7 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
     async function place(host:HTMLElement){
       try{
         const url=new URL(nativeProjectAsset,location.origin).href;
-        const response=await fetch(url,{signal:request.signal});
-        if(!response.ok)throw Error('Model unavailable');
-        assertNativeAsset(await response.arrayBuffer());
+        await preflightNativeAsset(url, request.signal);
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off');
       }catch{if(!request.signal.aborted)onFailure();}
