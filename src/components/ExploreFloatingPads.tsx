@@ -46,7 +46,7 @@ function clampPos(pos: Pos, el: HTMLElement | null, container: HTMLElement | nul
   const ew = el.offsetWidth;
   const eh = el.offsetHeight;
   const maxX = Math.max(8, cw - ew - 8);
-  const maxY = Math.max(8, ch - eh - 40);
+  const maxY = Math.max(8, ch - eh - 88);
   return {
     x: Math.round(Math.max(8, Math.min(maxX, pos.x))),
     y: Math.round(Math.max(8, Math.min(maxY, pos.y))),
@@ -70,6 +70,7 @@ function useDraggablePad(
   } | null>(null);
 
   const onPointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (dragRef.current || e.button !== 0) return;
     if ((e.target as HTMLElement).closest('button[data-no-drag="true"]')) return;
     e.preventDefault();
     e.stopPropagation();
@@ -111,7 +112,7 @@ function useDraggablePad(
     if (e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
     }
-    if (wasTap && onTap) onTap();
+    if (wasTap && e.type === 'pointerup') onTap?.();
   };
 
   return {
@@ -119,6 +120,7 @@ function useDraggablePad(
     onPointerMove,
     onPointerUp: onPointerUpOrCancel,
     onPointerCancel: onPointerUpOrCancel,
+    onLostPointerCapture: onPointerUpOrCancel,
   };
 }
 
@@ -194,31 +196,41 @@ export function ExploreFloatingPads({
     onMoveOpenChange(!moveOpen)
   );
 
-  // Stop active motion safely on unmount or retract
-  const stopMotion = useCallback(() => {
-    motionVectorRef.current = {
-      panForward: 0,
-      panRight: 0,
-      dHeading: 0,
-      dTilt: 0,
-      zoomRate: 0,
-    };
-    onMotionActiveChange(false);
-    setLookPuck({ x: 0, y: 0 });
-    setMovePuck({ x: 0, y: 0 });
+  const lookStickIdRef = useRef<number | null>(null);
+  const moveStickIdRef = useRef<number | null>(null);
+  const zoomIdRef = useRef<number | null>(null);
+  const taps = useRef(Array.from({length:3},()=>({start:0,timer:0})));
+  const stopChannel = useCallback((channel: number, updatePuck = true) => {
+    window.clearTimeout(taps.current[channel].timer);
+    const v = motionVectorRef.current;
+    if (channel === 0) { zoomIdRef.current = null; v.zoomRate = 0; }
+    if (channel === 1) {
+      lookStickIdRef.current = null; v.dHeading = 0; v.dTilt = 0;
+      if (updatePuck) setLookPuck({x:0,y:0});
+    }
+    if (channel === 2) {
+      moveStickIdRef.current = null; v.panForward = 0; v.panRight = 0;
+      if (updatePuck) setMovePuck({x:0,y:0});
+    }
+    if (!v.dHeading && !v.dTilt && !v.zoomRate && !v.panForward && !v.panRight) onMotionActiveChange(false);
   }, [motionVectorRef, onMotionActiveChange]);
-
+  useLayoutEffect(() => {
+    if (!lookOpen) { stopChannel(0); stopChannel(1); }
+    if (!moveOpen) stopChannel(2);
+  }, [lookOpen, moveOpen, stopChannel]);
   useEffect(() => {
-    if (!lookOpen && !moveOpen) stopMotion();
-  }, [lookOpen, moveOpen, stopMotion]);
-
-  useEffect(() => {
-    window.addEventListener('blur', stopMotion);
-    return () => window.removeEventListener('blur', stopMotion);
-  }, [stopMotion]);
+    const stopAll = () => { for (const channel of [0,1,2]) stopChannel(channel); };
+    const onVisibility = () => { if (document.hidden) stopAll(); };
+    window.addEventListener('blur', stopAll);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('blur', stopAll);
+      document.removeEventListener('visibilitychange', onVisibility);
+      for (const channel of [0,1,2]) stopChannel(channel, false);
+    };
+  }, [stopChannel]);
 
   // 1-Finger Look / Tilt Touchpad handlers
-  const lookStickIdRef = useRef<number | null>(null);
   const updateLookStick = (clientX: number, clientY: number) => {
     const pad = lookPadRef.current;
     if (!pad) return;
@@ -232,7 +244,6 @@ export function ExploreFloatingPads({
   };
 
   // 1-Finger Move Joystick handlers
-  const moveStickIdRef = useRef<number | null>(null);
   const updateMoveStick = (clientX: number, clientY: number) => {
     const pad = movePadRef.current;
     if (!pad) return;
@@ -248,41 +259,32 @@ export function ExploreFloatingPads({
     onMotionActiveChange(true);
   };
 
-  // Give a quick tap enough time to reach the animation loop.
-  const taps=useRef(Array.from({length:3},()=>({start:0,timer:0})));
-  useLayoutEffect(()=>()=>{for(const tap of taps.current)window.clearTimeout(tap.timer);
-    Object.assign(motionVectorRef.current,{dHeading:0,dTilt:0,panForward:0,panRight:0,zoomRate:0});
-    onMotionActiveChange(false);
-  },[motionVectorRef,onMotionActiveChange]);
-  const begin=(index:number)=>{
-    const tap=taps.current[index];
+  // A normal tap gets a short impulse; cancellations never extend travel.
+  const begin = (index:number) => {
+    const tap = taps.current[index];
     window.clearTimeout(tap.timer);
-    tap.start=performance.now();
+    tap.start = performance.now();
   };
-  const release=(index:number,stop:()=>void)=>{
-    const tap=taps.current[index];
-    const delay=110-(performance.now()-tap.start);
-    if(delay>0) tap.timer=window.setTimeout(stop,delay);
-    else stop();
+  const release = (index:number) => {
+    const tap = taps.current[index];
+    const delay = 110 - (performance.now() - tap.start);
+    if (delay > 0) tap.timer = window.setTimeout(() => stopChannel(index), delay);
+    else stopChannel(index);
   };
   const startZoomHold = (rate: number) => (e: React.PointerEvent<HTMLButtonElement>) => {
-          begin(0);
+    if (zoomIdRef.current !== null || e.button !== 0) return;
     e.preventDefault();
+    zoomIdRef.current = e.pointerId;
+    begin(0);
     e.currentTarget.setPointerCapture(e.pointerId);
     motionVectorRef.current.zoomRate = rate;
     onMotionActiveChange(true);
   };
   const endZoomHold = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-      e.currentTarget.releasePointerCapture(e.pointerId);
-    }
-          release(0,()=>{
-    motionVectorRef.current.zoomRate = 0;
-    const v = motionVectorRef.current;
-    if (v.panForward === 0 && v.panRight === 0 && v.dHeading === 0 && v.dTilt === 0) {
-      onMotionActiveChange(false);
-    }
-          });
+    if (zoomIdRef.current !== e.pointerId) return;
+    zoomIdRef.current = null;
+    if (e.type === 'pointerup') release(0);
+    else stopChannel(0);
   };
 
   // Unused Map3DNavCommand type reference guard is clean
@@ -301,7 +303,7 @@ export function ExploreFloatingPads({
             ? { left: lookPos.x, top: lookPos.y }
             : { right: 12, top: 12 }
         }
-        className="pointer-events-auto absolute border border-zinc-800 bg-zinc-950/92 shadow-xl"
+        className="pointer-events-auto absolute max-h-[calc(100%-96px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
       >
         {!lookOpen ? (
           <div
@@ -354,43 +356,26 @@ export function ExploreFloatingPads({
               ref={lookPadRef}
               aria-label="One-finger look and tilt pad"
               onPointerDown={(e) => {
+                if (lookStickIdRef.current !== null || e.button !== 0) return;
                 e.preventDefault();
-          begin(1);
                 lookStickIdRef.current = e.pointerId;
+                begin(1);
                 e.currentTarget.setPointerCapture(e.pointerId);
                 updateLookStick(e.clientX, e.clientY);
               }}
               onPointerMove={(e) => {
-                if (lookStickIdRef.current === e.pointerId) {
-                  updateLookStick(e.clientX, e.clientY);
-                }
+                if (lookStickIdRef.current === e.pointerId) updateLookStick(e.clientX, e.clientY);
               }}
               onPointerUp={(e) => {
-                if (lookStickIdRef.current === e.pointerId) {
-                  lookStickIdRef.current = null;
-                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                    e.currentTarget.releasePointerCapture(e.pointerId);
-                  }
-          release(1,()=>{
-                  motionVectorRef.current.dHeading = 0;
-                  motionVectorRef.current.dTilt = 0;
-                  setLookPuck({ x: 0, y: 0 });
-                  const v = motionVectorRef.current;
-                  if (v.panForward === 0 && v.panRight === 0 && v.zoomRate === 0) {
-                    onMotionActiveChange(false);
-                  }
-          });
-                }
-              }}
-              onPointerCancel={() => {
+                if (lookStickIdRef.current !== e.pointerId) return;
                 lookStickIdRef.current = null;
-                motionVectorRef.current.dHeading = 0;
-                motionVectorRef.current.dTilt = 0;
-                setLookPuck({ x: 0, y: 0 });
-                const v = motionVectorRef.current;
-                if (v.panForward === 0 && v.panRight === 0 && v.zoomRate === 0) {
-                  onMotionActiveChange(false);
-                }
+                release(1);
+              }}
+              onPointerCancel={(e) => {
+                if (lookStickIdRef.current === e.pointerId) stopChannel(1);
+              }}
+              onLostPointerCapture={(e) => {
+                if (lookStickIdRef.current === e.pointerId) stopChannel(1);
               }}
               className="relative h-[86px] w-full touch-none overflow-hidden border border-zinc-700/80 bg-zinc-900/90 select-none"
             >
@@ -428,6 +413,8 @@ export function ExploreFloatingPads({
                 onPointerDown={startZoomHold(-1.15)}
                 onPointerUp={endZoomHold}
                 onPointerCancel={endZoomHold}
+                onLostPointerCapture={endZoomHold}
+                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:0.86}); }}
                 title="Hold to zoom in"
                 aria-label="Zoom in"
                 className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
@@ -440,6 +427,8 @@ export function ExploreFloatingPads({
                 onPointerDown={startZoomHold(1.15)}
                 onPointerUp={endZoomHold}
                 onPointerCancel={endZoomHold}
+                onLostPointerCapture={endZoomHold}
+                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:1.16}); }}
                 title="Hold to zoom out"
                 aria-label="Zoom out"
                 className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
@@ -482,7 +471,7 @@ export function ExploreFloatingPads({
             ? { left: movePos.x, top: movePos.y }
             : { left: 12, bottom: 48 }
         }
-        className="pointer-events-auto absolute border border-zinc-800 bg-zinc-950/92 shadow-xl"
+        className="pointer-events-auto absolute max-h-[calc(100%-96px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
       >
         {!moveOpen ? (
           <div
@@ -530,45 +519,28 @@ export function ExploreFloatingPads({
                 ref={movePadRef}
                 aria-label="One-finger map move joystick"
                 onPointerDown={(e) => {
-                  e.preventDefault();
-          begin(2);
-                  moveStickIdRef.current = e.pointerId;
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  updateMoveStick(e.clientX, e.clientY);
-                }}
-                onPointerMove={(e) => {
-                  if (moveStickIdRef.current === e.pointerId) {
-                    updateMoveStick(e.clientX, e.clientY);
-                  }
-                }}
-                onPointerUp={(e) => {
-                  if (moveStickIdRef.current === e.pointerId) {
-                    moveStickIdRef.current = null;
-                    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                      e.currentTarget.releasePointerCapture(e.pointerId);
-                    }
-          release(2,()=>{
-                    motionVectorRef.current.panForward = 0;
-                    motionVectorRef.current.panRight = 0;
-                    setMovePuck({ x: 0, y: 0 });
-                    const v = motionVectorRef.current;
-                    if (v.dHeading === 0 && v.dTilt === 0 && v.zoomRate === 0) {
-                      onMotionActiveChange(false);
-                    }
-          });
-                  }
-                }}
-                onPointerCancel={() => {
-                  moveStickIdRef.current = null;
-                  motionVectorRef.current.panForward = 0;
-                  motionVectorRef.current.panRight = 0;
-                  setMovePuck({ x: 0, y: 0 });
-                  const v = motionVectorRef.current;
-                  if (v.dHeading === 0 && v.dTilt === 0 && v.zoomRate === 0) {
-                    onMotionActiveChange(false);
-                  }
-                }}
-                className="relative h-[100px] w-[100px] touch-none rounded-full border border-zinc-700 bg-zinc-900/95 select-none"
+                if (moveStickIdRef.current !== null || e.button !== 0) return;
+                e.preventDefault();
+                moveStickIdRef.current = e.pointerId;
+                begin(2);
+                e.currentTarget.setPointerCapture(e.pointerId);
+                updateMoveStick(e.clientX, e.clientY);
+              }}
+              onPointerMove={(e) => {
+                if (moveStickIdRef.current === e.pointerId) updateMoveStick(e.clientX, e.clientY);
+              }}
+              onPointerUp={(e) => {
+                if (moveStickIdRef.current !== e.pointerId) return;
+                moveStickIdRef.current = null;
+                release(2);
+              }}
+              onPointerCancel={(e) => {
+                if (moveStickIdRef.current === e.pointerId) stopChannel(2);
+              }}
+              onLostPointerCapture={(e) => {
+                if (moveStickIdRef.current === e.pointerId) stopChannel(2);
+              }}
+              className="relative h-[100px] w-[100px] touch-none rounded-full border border-zinc-700 bg-zinc-900/95 select-none"
               >
                 <div className="pointer-events-none absolute top-1/2 right-2 left-2 h-px bg-zinc-800" />
                 <div className="pointer-events-none absolute top-2 bottom-2 left-1/2 w-px bg-zinc-800" />

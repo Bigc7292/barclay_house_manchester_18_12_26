@@ -1150,7 +1150,7 @@ export default function App() {
             lookOpen={lookOpen}
             moveOpen={moveOpen}
             motionVectorRef={motionVectorRef}
-            onLookOpenChange={setLookOpen}
+            onLookOpenChange={open=>{setLookOpen(open); if(open)setDockOpen(false);}}
             onMoveOpenChange={open=>{setMoveOpen(open); if(open)setDockOpen(false);}}
             onToggleOrbit={() => {
               const next = !orbitActive;
@@ -1725,7 +1725,7 @@ export default function App() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => {setMoveOpen(false);setDockOpen(true);}}
+                    onClick={() => {setLookOpen(false);setMoveOpen(false);setDockOpen(true);}}
                     className="flex h-7 max-w-[140px] items-center gap-1.5 border-x border-zinc-800 px-2 text-[11px] font-medium text-zinc-100 hover:bg-zinc-800"
                     title="Expand viewing points"
                   >
@@ -1752,7 +1752,7 @@ export default function App() {
                 <>
                   <button
                     type="button"
-                    onClick={() => {setMoveOpen(false);setDockOpen(true);}}
+                    onClick={() => {setLookOpen(false);setMoveOpen(false);setDockOpen(true);}}
                     className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 transition hover:bg-zinc-900 hover:text-white"
                   >
                     <Compass className="h-3.5 w-3.5 text-amber-400" />

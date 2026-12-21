@@ -218,10 +218,10 @@ function BarclayMapController({
       const c=el.center;
       if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
     };
+    let statsTimer = 0;
     const emitStats = () => {
+      statsTimer = 0;
       if(!el.range || el.range<1 || el.range>30000) return;
-      window.clearTimeout(sync);
-      sync=window.setTimeout(capture,160);
       const next: Map3DCameraStats = {
         heading: Math.round((((el.heading ?? 0) % 360) + 360) % 360),
         tilt: Math.round(el.tilt ?? 0),
@@ -238,19 +238,27 @@ function BarclayMapController({
       }
     };
 
+    const queueStats = () => {
+      window.clearTimeout(sync);
+      sync = window.setTimeout(capture, 160);
+      if (!statsTimer) statsTimer = window.setTimeout(emitStats, 120);
+    };
     const onAnimEnd = () => {
+      window.clearTimeout(statsTimer);
       emitStats();
+      queueStats();
       onOrbitStateChange?.(false);
     };
 
     const events = ['gmp-centerchange','gmp-headingchange', 'gmp-tiltchange', 'gmp-rangechange','gmp-steadychange'] as const;
-    for (const ev of events) el.addEventListener(ev, emitStats);
+    for (const ev of events) el.addEventListener(ev, queueStats);
     el.addEventListener('gmp-animationend', onAnimEnd);
     emitStats();
 
     return () => {
       window.clearTimeout(sync);
-      for (const ev of events) el.removeEventListener(ev, emitStats);
+      window.clearTimeout(statsTimer);
+      for (const ev of events) el.removeEventListener(ev, queueStats);
       el.removeEventListener('gmp-animationend', onAnimEnd);
     };
   }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange]);
@@ -495,25 +503,6 @@ function BarclayMapController({
 
     let rafId = 0;
     let lastTime = performance.now();
-    let lastStatsEmitAt = 0;
-
-    const emitStats = () => {
-      const nextStats: Map3DCameraStats = {
-        heading: Math.round((((el.heading ?? 0) % 360) + 360) % 360),
-        tilt: Math.round(el.tilt ?? 0),
-        range: Math.round(el.range || lastStatsRef.current.range),
-      };
-      const prev = lastStatsRef.current;
-      if (
-        prev.heading !== nextStats.heading ||
-        prev.tilt !== nextStats.tilt ||
-        prev.range !== nextStats.range
-      ) {
-        lastStatsRef.current = nextStats;
-        onCameraStatsChange?.(nextStats);
-      }
-    };
-
     const step = (now: number) => {
       const dt = Math.min(0.08, Math.max(0.004, (now - lastTime) / 1000));
       lastTime = now;
@@ -551,11 +540,6 @@ function BarclayMapController({
         };
       }
 
-      if (now - lastStatsEmitAt >= 120) {
-        lastStatsEmitAt = now;
-        emitStats();
-      }
-
       rafId = window.requestAnimationFrame(step);
     };
 
@@ -564,9 +548,8 @@ function BarclayMapController({
     rafId = window.requestAnimationFrame(step);
     return () => {
       window.cancelAnimationFrame(rafId);
-      emitStats();
     };
-  }, [motionActive, motionVectorRef, map3d, map3dRef, onCameraStatsChange, onOrbitStateChange]);
+  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange]);
 
   const routePath = useMemo(() => {
     if (!selectedLandmark || resolvedRoute?.landmarkId !== selectedLandmark.id || resolvedRoute.travelMode !== routeTravelMode) return [];
