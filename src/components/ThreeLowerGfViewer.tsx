@@ -1,3 +1,4 @@
+import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -1141,7 +1142,11 @@ export function ThreeLowerGfViewer({
     const onKeyUp = (e: KeyboardEvent) => {
       keys[e.code] = false;
     };
+    const tapTracker = createSceneTapTracker();
     const onWindowBlur = () => {
+      tapTracker.reset();
+      fpPts.clear();
+      pinch0 = 0;
       for (const k of Object.keys(keys)) keys[k] = false;
       turnRateRef.current = 0;
       joyVectorRef.current = { x: 0, y: 0 };
@@ -1151,13 +1156,13 @@ export function ThreeLowerGfViewer({
     window.addEventListener('blur', onWindowBlur);
 
     const fpPts = new Map<number, [number, number]>();
-    let dragStart: { x: number; y: number; id: number } | null = null;
     let pinch0 = 0;
     let fov0 = 70;
     let lastMeasureHoverAt = 0;
 
     const onPointerDown = (e: PointerEvent) => {
-      dragStart = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      if (e.button !== 0) return;
+      tapTracker.down(e);
       if (fp) {
         fpPts.set(e.pointerId, [e.clientX, e.clientY]);
         renderer.domElement.setPointerCapture(e.pointerId);
@@ -1170,7 +1175,8 @@ export function ThreeLowerGfViewer({
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (measureModeRef.current && e.buttons === 0 && !flying && fpPts.size === 0) {
+      tapTracker.move(e);
+      if (measureModeRef.current && e.pointerType !== 'touch' && e.buttons === 0 && !flying && fpPts.size === 0) {
         const now = performance.now();
         if (now - lastMeasureHoverAt >= 28) {
           lastMeasureHoverAt = now;
@@ -1207,10 +1213,10 @@ export function ThreeLowerGfViewer({
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (dragStart && dragStart.id === e.pointerId) {
-        const dist = Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y);
-        if (dist < 6 && !flying) {
-          const r = renderer.domElement.getBoundingClientRect();
+      if (tapTracker.up(e) && !flying) {
+        const r = renderer.domElement.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 &&
+            e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
           const ndcX = ((e.clientX - r.left) / r.width) * 2 - 1;
           const ndcY = -((e.clientY - r.top) / r.height) * 2 + 1;
           if (measureModeRef.current) {
@@ -1229,15 +1235,19 @@ export function ThreeLowerGfViewer({
             interactAt(ndcX, ndcY, fp ? 12 : 45, false);
           }
         }
-        dragStart = null;
       }
-      if (fp) {
-        fpPts.delete(e.pointerId);
-        if (fpPts.size < 2) pinch0 = 0;
-      }
+      fpPts.delete(e.pointerId);
+      if (fpPts.size < 2) pinch0 = 0;
     };
 
-    const onPointerLeave = () => {
+    const onPointerCancel = (e: PointerEvent) => {
+      tapTracker.cancel(e.pointerId);
+      fpPts.delete(e.pointerId);
+      if (fpPts.size < 2) pinch0 = 0;
+    };
+
+    const onPointerLeave = (e: PointerEvent) => {
+      if (!renderer.domElement.hasPointerCapture(e.pointerId)) onPointerCancel(e);
       if (measureModeRef.current) {
         measureTool.clearHover();
       }
@@ -1254,7 +1264,8 @@ export function ThreeLowerGfViewer({
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerup', onPointerUp);
-    renderer.domElement.addEventListener('pointercancel', onPointerUp);
+    renderer.domElement.addEventListener('pointercancel', onPointerCancel);
+    renderer.domElement.addEventListener('lostpointercapture', onPointerCancel);
     renderer.domElement.addEventListener('pointerleave', onPointerLeave);
     renderer.domElement.addEventListener('wheel', onWheel, { passive: false });
 
@@ -1373,7 +1384,8 @@ export function ThreeLowerGfViewer({
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      renderer.domElement.removeEventListener('pointercancel', onPointerUp);
+      renderer.domElement.removeEventListener('pointercancel', onPointerCancel);
+      renderer.domElement.removeEventListener('lostpointercapture', onPointerCancel);
       renderer.domElement.removeEventListener('pointerleave', onPointerLeave);
       renderer.domElement.removeEventListener('wheel', onWheel);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
@@ -1753,6 +1765,9 @@ export function ThreeLowerGfViewer({
                   turnRateRef.current = 0;
                 }}
                 className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white active:border-amber-400 active:bg-amber-500/20"
+                onLostPointerCapture={() => { turnRateRef.current = 0; }}
+                onClick={(e) => { if (e.detail === 0) sceneApiRef.current?.turnBy(0.32); }}
+                aria-label="Turn left"
                 title="Tap or hold to turn left"
               >
                 ↺ Turn L
@@ -1778,6 +1793,9 @@ export function ThreeLowerGfViewer({
                   turnRateRef.current = 0;
                 }}
                 className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white active:border-amber-400 active:bg-amber-500/20"
+                onLostPointerCapture={() => { turnRateRef.current = 0; }}
+                onClick={(e) => { if (e.detail === 0) sceneApiRef.current?.turnBy(-0.32); }}
+                aria-label="Turn right"
                 title="Tap or hold to turn right"
               >
                 Turn R ↻

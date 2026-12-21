@@ -59,3 +59,9 @@ The audit scored the earlier site 6.8/10. No new score has been assigned. The im
 | 4.10 Concierge | Keep the searchable room directory. Verified inventory, approved answers and escalation contacts are prerequisites for a reliable leasing assistant. |
 
 A survey-linked digital twin, live leasing integration and reusable multi-property platform are separate development programmes. The current unit metadata and view links are useful foundations. None of those programmes is represented as complete.
+
+## Mobile touch follow-up (protected preview)
+
+Baseline and rollback: e8284bafd55e4bd89b70102fc7d525a899a1fd3e. Restore both touch commits by reverting them on this preview branch; leave main alone. Both rear wall sections and the north=off comparison stay unchanged.
+
+At 740 x 360 the expanded Google Maps dock blocked the LOOK zoom targets. LOOK and MOVE now close the expanded dock, the dock closes the pads, and short viewports constrain pad height with space for the compact dock. Pointer ownership, cancellation, lost capture, tab hiding and retraction stop pad movement; keyboard zoom still works. Camera telemetry is grouped instead of driving React on every Maps property event. Apartment canvas taps use pointer input without treating drag or multi-touch as interactions. Check portrait and short landscape on the protected deployment; no measured frame-rate or physical-device claim.
