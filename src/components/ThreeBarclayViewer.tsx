@@ -188,6 +188,7 @@ export function ThreeBarclayViewer({
     toggleMainLights: () => void;
     toggleCurtains: () => void;
     zoomStep: (zoomIn: boolean) => void;
+  cancelWalkInput: () => void;
   pokeWalk: () => void;
     setMeasureEnabled: (on: boolean) => void;
     setMeasureToolMode: (mode: MeasureToolMode) => void;
@@ -261,6 +262,10 @@ export function ThreeBarclayViewer({
       let rafId = 0;
       let swTimerId = 0;
       let renderBusy = false;
+      let softwareWalkTimer = 0;
+      let softwareWalkAt = 0;
+      let velX = 0;
+      let velZ = 0;
       let renderDirty = false;
       let scheduleFrame = (_continuing?: boolean) => {};
       const requestRender = () => {
@@ -1433,13 +1438,14 @@ export function ThreeBarclayViewer({
           callbacksRef.current.onInspectModeChange(false);
         }
       }
-      if (fp) requestRender();
+      if (fp) { startSoftwareWalk(); requestRender(); }
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keys[e.code] = false;
     };
     const tapTracker = createSceneTapTracker();
     const onWindowBlur = () => {
+      cancelSoftwareWalk();
       tapTracker.reset();
       fpPts.clear();
       pinch0 = 0;
@@ -1450,6 +1456,8 @@ export function ThreeBarclayViewer({
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onWindowBlur);
+    const onWalkVisibility = () => { if (document.hidden) onWindowBlur(); };
+    document.addEventListener('visibilitychange', onWalkVisibility);
 
     // Drag-to-look & click-to-toggle doors / measure points & wheel/pinch zoom
     const fpPts = new Map<number, [number, number]>();
@@ -1642,8 +1650,9 @@ export function ThreeBarclayViewer({
         }
         requestRender();
       },
+      cancelWalkInput: cancelSoftwareWalk,
       pokeWalk: () => {
-        if (fp) requestRender();
+        if (fp) { startSoftwareWalk(); requestRender(); }
       },
       setMeasureEnabled: (on: boolean) => {
         measureTool.setEnabled(on);
@@ -1686,10 +1695,98 @@ export function ThreeBarclayViewer({
     const rt = new THREE.Vector3();
     const mv = new THREE.Vector3();
     const mapDir = new THREE.Vector3();
-    let velX = 0;
-    let velZ = 0;
     let loopActive = false;
     let prevTime = performance.now();
+
+    function advanceWalk(dt: number) {
+      if (!fp || flying || disposed || document.hidden) return false;
+      let keepLooping = false;
+      if (turnRateRef.current !== 0) {
+        yaw += turnRateRef.current * dt;
+        camera.rotation.set(pitch, yaw, 0, 'YXZ');
+        keepLooping = true;
+      }
+
+      camera.getWorldDirection(fw);
+      fw.y = 0;
+      fw.normalize();
+      rt.set(-fw.z, 0, fw.x);
+      mv.set(0, 0, 0);
+
+      if (keys.KeyW || keys.ArrowUp) mv.add(fw);
+      if (keys.KeyS || keys.ArrowDown) mv.sub(fw);
+      if (keys.KeyD || keys.ArrowRight) mv.add(rt);
+      if (keys.KeyA || keys.ArrowLeft) mv.sub(rt);
+
+      const j = joyVectorRef.current;
+      mv.addScaledVector(fw, -j.y).addScaledVector(rt, j.x);
+
+      const rawMag = Math.min(1, mv.length());
+      let targetVx = 0;
+      let targetVz = 0;
+      if (rawMag >= 0.03) {
+        const sprintMult = keys.ShiftLeft || keys.ShiftRight ? 1.5 : 1.0;
+        const easedMag = 0.48 + 0.52 * Math.pow(rawMag, 0.78);
+        const speed = 3.2 * sprintMult * easedMag;
+        mv.normalize();
+        targetVx = mv.x * speed;
+        targetVz = mv.z * speed;
+      }
+
+      const accelLambda = rawMag >= 0.03 ? 22 : 16;
+      velX = THREE.MathUtils.damp(velX, targetVx, accelLambda, dt);
+      velZ = THREE.MathUtils.damp(velZ, targetVz, accelLambda, dt);
+
+      const speedSq = velX * velX + velZ * velZ;
+      if (rawMag >= 0.03 || speedSq > 0.0004) {
+        const stepX = velX * dt;
+        const stepZ = velZ * dt;
+        if (!blocked(stepX, 0)) {
+          camera.position.x += stepX;
+        } else if (!blocked(stepX * 0.45, 0)) {
+          camera.position.x += stepX * 0.45;
+          velX *= 0.4;
+        } else {
+          velX = 0;
+        }
+        if (!blocked(0, stepZ)) {
+          camera.position.z += stepZ;
+        } else if (!blocked(0, stepZ * 0.45)) {
+          camera.position.z += stepZ * 0.45;
+          velZ *= 0.4;
+        } else {
+          velZ = 0;
+        }
+        keepLooping = true;
+      } else {
+        velX = 0;
+        velZ = 0;
+      }
+      return keepLooping;
+    }
+
+    function cancelSoftwareWalk() {
+      if (!isSoftwareGl) return;
+      window.clearInterval(softwareWalkTimer);
+      softwareWalkTimer = 0;
+      velX = 0;
+      velZ = 0;
+    }
+
+    // Keep CPU input moving even while a software-WebGL draw waits for its fence.
+    // requestRender still coalesces into at most one pending GPU draw.
+    function startSoftwareWalk() {
+      if (!isSoftwareGl || !fp || flying || disposed || document.hidden || softwareWalkTimer) return;
+      if (!advanceWalk(.035)) return;
+      softwareWalkAt = performance.now();
+      softwareWalkTimer = window.setInterval(() => {
+        const now = performance.now();
+        const moving = advanceWalk(Math.min(.05, Math.max(.004, (now - softwareWalkAt) / 1000)));
+        softwareWalkAt = now;
+        requestRender();
+        if (!moving) cancelSoftwareWalk();
+      }, 33);
+    }
 
     const tick = (now: number) => {
       rafId = 0;
@@ -1710,67 +1807,7 @@ export function ThreeBarclayViewer({
 
       if (!flying) {
         if (fp) {
-          if (turnRateRef.current !== 0) {
-            yaw += turnRateRef.current * dt;
-            camera.rotation.set(pitch, yaw, 0, 'YXZ');
-            keepLooping = true;
-          }
-
-          camera.getWorldDirection(fw);
-          fw.y = 0;
-          fw.normalize();
-          rt.set(-fw.z, 0, fw.x);
-          mv.set(0, 0, 0);
-
-          if (keys.KeyW || keys.ArrowUp) mv.add(fw);
-          if (keys.KeyS || keys.ArrowDown) mv.sub(fw);
-          if (keys.KeyD || keys.ArrowRight) mv.add(rt);
-          if (keys.KeyA || keys.ArrowLeft) mv.sub(rt);
-
-          const j = joyVectorRef.current;
-          mv.addScaledVector(fw, -j.y).addScaledVector(rt, j.x);
-
-          const rawMag = Math.min(1, mv.length());
-          let targetVx = 0;
-          let targetVz = 0;
-          if (rawMag >= 0.03) {
-            const sprintMult = keys.ShiftLeft || keys.ShiftRight ? 1.5 : 1.0;
-            const easedMag = 0.48 + 0.52 * Math.pow(rawMag, 0.78);
-            const speed = 3.2 * sprintMult * easedMag;
-            mv.normalize();
-            targetVx = mv.x * speed;
-            targetVz = mv.z * speed;
-          }
-
-          const accelLambda = rawMag >= 0.03 ? 22 : 16;
-          velX = THREE.MathUtils.damp(velX, targetVx, accelLambda, dt);
-          velZ = THREE.MathUtils.damp(velZ, targetVz, accelLambda, dt);
-
-          const speedSq = velX * velX + velZ * velZ;
-          if (rawMag >= 0.03 || speedSq > 0.0004) {
-            const stepX = velX * dt;
-            const stepZ = velZ * dt;
-            if (!blocked(stepX, 0)) {
-              camera.position.x += stepX;
-            } else if (!blocked(stepX * 0.45, 0)) {
-              camera.position.x += stepX * 0.45;
-              velX *= 0.4;
-            } else {
-              velX = 0;
-            }
-            if (!blocked(0, stepZ)) {
-              camera.position.z += stepZ;
-            } else if (!blocked(0, stepZ * 0.45)) {
-              camera.position.z += stepZ * 0.45;
-              velZ *= 0.4;
-            } else {
-              velZ = 0;
-            }
-            keepLooping = true;
-          } else {
-            velX = 0;
-            velZ = 0;
-          }
+          if (!isSoftwareGl) keepLooping = advanceWalk(dt);
         } else if (controls.enabled && controls.enableDamping) {
           velX = 0;
           velZ = 0;
@@ -1888,6 +1925,8 @@ export function ThreeBarclayViewer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onWindowBlur);
+      document.removeEventListener('visibilitychange', onWalkVisibility);
+      cancelSoftwareWalk();
       renderer.domElement.removeEventListener('pointerdown', settleCamera, true);
       renderer.domElement.removeEventListener('wheel', settleCamera, true);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
@@ -2043,6 +2082,7 @@ export function ThreeBarclayViewer({
       }
       joyVectorRef.current = { x: 0, y: 0 };
       knob.style.transform = 'translate(0px, 0px)';
+      if ('type' in e && e.type !== 'pointerup') sceneApiRef.current?.cancelWalkInput();
     };
 
     const cancelStick = () => {
@@ -2051,6 +2091,7 @@ export function ThreeBarclayViewer({
       if (pointerId !== null && ring.hasPointerCapture(pointerId)) ring.releasePointerCapture(pointerId);
       joyVectorRef.current = { x: 0, y: 0 };
       knob.style.transform = 'translate(0px, 0px)';
+      sceneApiRef.current?.cancelWalkInput();
     };
     const visibilityChanged = () => { if (document.hidden) cancelStick(); };
     window.addEventListener('blur', cancelStick);

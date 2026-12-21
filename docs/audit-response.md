@@ -69,3 +69,8 @@ At 740 x 360 the expanded Google Maps dock blocked the LOOK zoom targets. LOOK a
 Browser follow-up: measure the actual rendered dock exclusion (compact or expanded), open only one pad at a time, keep Zoom above the Look touchpad, and use a discrete quick zoom distinct from the sustained hold. Production stays unchanged.
 
 Maps retest found animated quick zoom could emit zero range and drift off the building. The quick/keyboard action now changes only native range, bounded to the same limits as hold zoom, and falls back from transient ranges to last usable telemetry. Camera-event and share handling are unchanged; verify both on the ready preview.
+
+
+## Standalone apartment control follow-up
+
+Base and rollback: 96c930d preview. Both apartment views expose zoom buttons for Walk lens or Orbit distance, retain wheel/pinch, and follow right/down drag. Joystick capture/cancellation and short-landscape alignment are guarded. In software WebGL, walk simulation uses a single bounded timer while drawings continue to respect GPU backpressure; hardware rendering and room geometry are unchanged.
