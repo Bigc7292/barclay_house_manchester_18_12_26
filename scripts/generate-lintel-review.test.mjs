@@ -80,7 +80,7 @@ test('all nine marked pins are corrected without editing other arch vertices',()
   const removed=(name)=>mesh(draft,name).primitives.map((p,i)=>
     draft.doc.accessors[p.indices].count-model.doc.accessors[mesh(model,name).primitives[i].indices].count);
   assert.deepEqual(removed('HERO_cornice'),[2*184*3]);
-  assert.deepEqual(removed('HERO_RB_cartouche'),[3*922*3,3*18*3]);
+  assert.deepEqual(removed('HERO_RB_cartouche'),[(3*922+24)*3,3*18*3]);
 });
 test('the two lion masks are closed raised corbels with a real carved mouth recess',()=>{
   const file=readModel(fs.readFileSync('public/hybrid/heritage-entrance.glb'));
@@ -201,5 +201,25 @@ test('ornament silhouettes mirror the central glazing axis on one level course',
     assert.equal(hits[0]?.object.name,'HERO_upper_central_fan_rosette');
     const stone=hits.find(h=>h.object.name!=='HERO_upper_central_fan_rosette');
     assert.match(stone?.object.material.name,/^Burmantofts_white_glazed_faience/);
+  }
+});
+
+test('paired centre piers reveal the original glazing without cutting new openings',async()=>{
+  const scene=await read(building);scene.updateMatrixWorld(true);
+  const u=new Vector3(.9969,0,.0783).normalize(),n=new Vector3(-.0783,0,.9969).normalize();
+  const pair=[scene.getObjectByName('HERO_central_pilaster_left'),scene.getObjectByName('HERO_central_pilaster_right')];
+  pair.forEach(x=>assert.ok(x));
+  assert.equal(pair[0].material.name,pair[1].material.name);
+  const sample=(x,y)=>new Raycaster(u.clone().multiplyScalar(x).addScaledVector(n,16).add(new Vector3(0,y,0)),
+    n.clone().negate(),0,4).intersectObject(scene,true)[0];
+  for(const y of [6.70,7.80,9.00,12.95,14.75,15.40]){
+    const hits=[sample(-5.72125,y),sample(-4.15425,y)];
+    assert.deepEqual(hits.map(h=>h?.object.name),pair.map(p=>p.name));
+    assert.ok(Math.abs(hits[0].point.dot(n)-hits[1].point.dot(n))<1e-5);
+  }
+  for(const y of [7.8,11.8,14.5]){
+    for(const x of [-6.504,-4.937,-3.37]){
+      assert.match(sample(x,y)?.object.material.name,/Window_frame_black_metal|Glass_dark/);
+    }
   }
 });

@@ -98,9 +98,16 @@ The upper pair, lower crest, openings and stone course are unmodified.
 Guides on the QA export are measurement aids only; the app has no new overlay.
 These numbers are model coordinates, not a site measurement.
 
-The existing left and right central bay surrounds are not identical: the
-model's right-hand projecting pilaster overlaps several levels, whereas the
-opposite panel trim is much shallower. Trimming only the spandrel would end
-halfway through a continuing feature and leave a false seam. A matching stone
-frame is a separate photo-backed façade correction, not an ornament alignment
-adjustment. No part of the pilasters is changed here.
+The broad right-hand generic pier formerly projected across parts of the
+central glazing and made the otherwise centred group look off-centre. The
+April 2025 elevation shows a matching pair of slender piers. Change the
+continuous assembly, not just the spandrel: the builder removes the uniquely
+selected 12 shaft and 12 cap triangles and adds matching restrained fluted
+stone profiles in the two original masonry gaps. The shaft centres are
+U = −5.72125 and −4.15425, symmetric about the existing bay gaps. Their
+midpoint differs from the ornament axis by less than 0.001 model unit.
+All original glazing vertices and neighboring trim are preserved; the
+revealed glass is original model geometry, not a newly drawn opening.
+Only this pair, the old right assembly and the rosette are affected.
+Revert the pair and level commits to restore the 2f488b9 Building finish;
+Google Maps, entrances, and interiors are not part of this release.
