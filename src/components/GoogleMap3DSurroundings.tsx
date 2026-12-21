@@ -1,5 +1,5 @@
 /// <reference types="google.maps" />
-import {readPose} from '../utils/mapPose';
+import {readPose, stepMapZoomRange} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -438,6 +438,14 @@ function BarclayMapController({
 
     onOrbitStateChange?.(false);
 
+    if (navCommand.type === 'zoom') {
+      // Changing only native range preserves the settled geographic centre,
+      // unlike a flyCameraTo animation, which can emit a transient zero range.
+      map3dRef.current.stopCameraAnimation();
+      el.range = stepMapZoomRange(el.range, lastStatsRef.current.range, navCommand.factor);
+      return;
+    }
+
     if (navCommand.type === 'reset') {
       const target = MAP3D_CAMERA_PRESETS.street;
       map3dRef.current.flyCameraTo({
@@ -462,8 +470,6 @@ function BarclayMapController({
       nextHeading = (((curHeading + navCommand.delta) % 360) + 360) % 360;
     } else if (navCommand.type === 'tilt') {
       nextTilt = Math.max(15, Math.min(84, curTilt + navCommand.delta));
-    } else if (navCommand.type === 'zoom') {
-      nextRange = Math.max(12, Math.min(1600, curRange * navCommand.factor));
     } else if (navCommand.type === 'birdseye') {
       nextTilt = 32;
       nextRange = Math.min(1100, Math.max(360, curRange * 1.45));

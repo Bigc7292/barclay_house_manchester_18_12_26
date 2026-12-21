@@ -8,3 +8,11 @@ export function readPose(value: string | null) {
       range<1 || range>30000 || Math.abs(heading)>360) return;
   return {center:{lat,lng,altitude}, heading,tilt,range,roll:0};
 }
+
+export function stepMapZoomRange(nativeRange: number | null | undefined, lastRange: number, factor: number) {
+  const valid = (range: number | null | undefined): range is number =>
+    typeof range === 'number' && Number.isFinite(range) && range >= 1 && range <= 30000;
+  const range = valid(nativeRange) ? nativeRange : valid(lastRange) ? lastRange : 122;
+  const multiplier = Number.isFinite(factor) && factor > 0 ? factor : 1;
+  return Math.max(15, Math.min(1800, range * multiplier));
+}

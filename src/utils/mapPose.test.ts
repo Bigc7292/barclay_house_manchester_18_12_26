@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readPose} from './mapPose';
+import {readPose, stepMapZoomRange} from './mapPose';
 import {INTERIOR_PRESETS, STUDENT_LANDMARKS} from '../data/barclayGeo';
 import {LOWER_GF_PRESETS} from '../data/lowerGfPlan';
 import {GUIDED_TOUR_STOPS} from '../data/guidedTour';
@@ -36,4 +36,13 @@ test('tour covers arrival, all lower homes, kitchen, bedroom and exterior close'
   for(const unit of ['g11','g12','g13']) assert.ok(stops.some(s=>s.lgfUnit===unit));
   for(const preset of ['i_kitchen','i_bed1']) assert.ok(stops.some(s=>s.intPreset===preset));
   assert.equal(new Set(stops.map(s=>s.id)).size,stops.length);
+});
+
+test('direct Maps zoom rejects transient native ranges and bounds the zoom step', () => {
+  assert.equal(stepMapZoomRange(122, 110, .86), 104.92);
+  assert.equal(stepMapZoomRange(0, 100, 1.16), 115.99999999999999);
+  assert.equal(stepMapZoomRange(Infinity, 0, 1), 122);
+  assert.equal(stepMapZoomRange(90000, 122, .5), 61);
+  assert.equal(stepMapZoomRange(16, 122, .86), 15);
+  assert.equal(stepMapZoomRange(1720, 122, 1.16), 1800);
 });
