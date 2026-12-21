@@ -5,6 +5,9 @@ import {seatEntranceLettering} from './entrance-lintel.mjs';
 import {appendMarkedEntrance,withBakedCounts} from './entrance-marked.mjs';
 import {appendEntranceLedge} from './entrance-arch-ledge.mjs';
 import {appendRbRelief} from './entrance-rb-cartouches.mjs';
+import {appendLionMasks} from './entrance-lion-masks.mjs';
+import {appendUpperCarvings} from './entrance-upper-carvings.mjs';
+import {appendEntranceWingedCrest} from './entrance-winged-crest.mjs';
 
 export function appendLintelReview(file) {
   const end=20+file.readUInt32LE(12);
@@ -31,7 +34,8 @@ export function appendLintelReview(file) {
 }
 
 export function buildOpenEntrance(file) {
-  return appendRbRelief(appendEntranceLedge(appendMarkedEntrance(appendLintelReview(file))));
+  const base=appendRbRelief(appendEntranceLedge(appendMarkedEntrance(appendLintelReview(file))));
+  return appendEntranceWingedCrest(appendUpperCarvings(appendLionMasks(base)));
 }
 export async function generateBuildingEntrance() {
   const source='/hybrid/heritage-depth.glb', target='/hybrid/heritage-entrance.glb';

@@ -47,13 +47,36 @@ stand-ins. Verify no mode labels/controls are shown. Native Maps continues to
 use its previous asset. Revert this isolated commit on preview to restore the
 earlier entrance review workflow.
 
-## Evidence held for a separate detail pass
+## Carved stone and faience detail pass
 
-The supplied ornamental reference sheet is a composite guide, not an independent
-survey. Its entrance lion-mask is a tall, roughly four-fifths-as-wide-as-high
-block front, with a visibly recessed mouth, rounded muzzle, and waved mane
-against a squared corbel; use it as a front-appearance lookup, not a measurement
-or a depth estimate. It also differentiates crossed torches with a wreath,
-the larger winged eagle/griffin-like centerpiece, and the little fan/rosette.
-These historic upper motifs are not RB monograms. No new upper sculptural
-reconstruction or lion likeness is claimed from this branch.
+The supplied ornamental sheet and the straight-on frontage reference identify
+separate carvings. They are a matching guide, not a material or depth survey,
+and no reference photograph is projected, baked or packaged.
+The supplied April 2025 street view corroborates both seated heads are visible
+from the oblique entrance angle and confirms the three-plus-one panel order.
+
+- The paired entrance corbels are separate reliefs on the existing pilaster
+  caps. They replace the two small placeholder heads only. The silhouette uses
+  a tall mane over a squared backing, projecting muzzle with a genuinely lower
+  carved mouth, and recessed eyes under broader brows. The lower pendant,
+  threshold, transom cames, stair, and original BARCLAY HOUSE lettering do not
+  change. Both use the existing Portland-stone material. Front rays verify
+  their carved faces clear the projecting returns while their backing still
+  seats through the existing masonry.
+- The three *central* upper motifs are the paired crossed torch/wreath plaques
+  and the small separate fan/rosette, within the source façade's verified panel
+  bands between window openings. These are not the three misplaced higher
+  medallion placeholders removed in the earlier correction. Upper reliefs use
+  the existing glazed faience material.
+- The separate winged medallion belongs to the lower central panel between the
+  two lower stacked windows. It is a visual reading of the crest, not an exact
+  identification of heraldic species or surveyed sculptural depth. It does not
+  replace either lower end RB & Co. cartouche.
+
+The detail meshes nest in the single default Building asset. Verify Front in
+neutral noon light, Entrance straight and slight oblique, then inspect the
+upper and lower panel boundaries. The new reliefs should come from the facade
+face, not hide adjacent glazing; existing access, room selection, and Share
+remain as before. A release revert removes just this carving pass and restores
+the previous single open Building entrance. The native Maps overlay, original
+Google imagery, basement and shared visibility files are unchanged.

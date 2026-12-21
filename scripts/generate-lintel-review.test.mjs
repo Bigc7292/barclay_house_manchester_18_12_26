@@ -5,6 +5,7 @@ import {Raycaster,Vector3} from 'three';
 import {appendLintelReview,buildOpenEntrance} from './generate-lintel-review.mjs';
 import {appendMarkedEntrance,readModel,withBakedCounts} from './entrance-marked.mjs';
 import {read} from './bake-visibility.mjs';
+import {lionDepth,makeLion} from './entrance-lion-masks.mjs';
 
 const ordinary='/hybrid/heritage-depth.glb', building='/hybrid/heritage-entrance.glb';
 const pick=(doc,name)=>doc.nodes.find(n=>n.name===name);
@@ -80,4 +81,68 @@ test('all nine marked pins are corrected without editing other arch vertices',()
     draft.doc.accessors[p.indices].count-model.doc.accessors[mesh(model,name).primitives[i].indices].count);
   assert.deepEqual(removed('HERO_cornice'),[2*184*3]);
   assert.deepEqual(removed('HERO_RB_cartouche'),[3*922*3,3*18*3]);
+});
+test('the two lion masks are closed raised corbels with a real carved mouth recess',()=>{
+  const file=readModel(fs.readFileSync('public/hybrid/heritage-entrance.glb'));
+  const masks=file.doc.nodes.filter(n=>n.name.startsWith('EntranceLionMask_'));
+  assert.deepEqual(masks.map(n=>n.name),['EntranceLionMask_left','EntranceLionMask_right']);
+  const frame=pick(file.doc,'HERO_front_frame');
+  assert.ok(masks.every(n=>frame.children.includes(file.doc.nodes.indexOf(n))));
+  for(const node of masks){
+    const p=file.doc.meshes[node.mesh].primitives[0];
+    assert.equal(file.doc.materials[p.material].name,'Portland_stone.001');
+    const bounds=file.doc.accessors[p.attributes.POSITION];
+    assert.ok(bounds.max[1]-bounds.min[1] > 1.22*(bounds.max[0]-bounds.min[0]));
+    assert.ok(bounds.max[1]<5.18 && bounds.min[1]>4.66);
+  }
+  assert.ok(lionDepth(0,-.09)-lionDepth(0,-.44)>.08);
+  const shell=makeLion(18.768), counts=new Map(),ix=shell.index.array;
+  for(let i=0;i<ix.length;i+=3)for(let j=0;j<3;j++){
+    const a=ix[i+j],b=ix[i+(j+1)%3],key=a<b?a+':'+b:b+':'+a;
+    counts.set(key,(counts.get(key)||0)+1);
+  }
+  assert.ok(counts.size>5000 && [...counts.values()].every(k=>k===2));
+  shell.dispose();
+});
+test('both carved fields stand in front of the projecting return and seat through the original stone',async()=>{
+  const scene=await read(building);scene.updateMatrixWorld(true);
+  const frame=scene.getObjectByName('HERO_front_frame');
+  const hit=(x,y)=>{
+    const a=frame.localToWorld(new Vector3(x,y,4));
+    const b=frame.localToWorld(new Vector3(x,y,.9));
+    return new Raycaster(a,b.sub(a).normalize(),0,3.1).intersectObject(scene,true);
+  };
+  for(const [name,cx,inside] of [['left',17.043,.06],['right',20.493,-.06]]){
+    for(const x of [cx-.115,cx,cx+.115]){
+      for(const y of [4.83,4.93,5.03]){
+        const first=hit(x,y)[0];
+        assert.equal(first?.object.name,'EntranceLionMask_'+name,'front view must expose the carved field');
+      }
+    }
+    const seat=hit(cx+inside,4.93).find(h=>h.object.name.includes('Dressed_stone_courses'));
+    assert.ok(seat,'inherited return remains solid behind the sculpture');
+    const base=frame.worldToLocal(seat.point.clone()).z;
+    assert.ok(base>1.11 && base<1.442,'backing intersects the return without burying the carved face');
+  }
+});
+test('the three upper motifs and lower winged panel stay distinct, with no wide end-cartouche duplication',()=>{
+  const {doc}=readModel(fs.readFileSync('public/hybrid/heritage-entrance.glb'));
+  const names=['HERO_upper_crossed_torches_left','HERO_upper_central_fan_rosette','HERO_upper_crossed_torches_right','F04 lower central winged wreath'];
+  const panels=names.map(name=>{
+    const nodes=doc.nodes.filter(n=>n.name===name);
+    assert.equal(nodes.length,1,name);
+    const p=doc.meshes[nodes[0].mesh].primitives[0];
+    return {node:nodes[0],material:doc.materials[p.material].name,bounds:doc.accessors[p.attributes.POSITION]};
+  });
+  for(const panel of panels.slice(0,3)){
+    assert.equal(panel.material,'Burmantofts_white_glazed_faience.001');
+    assert.ok(panel.bounds.min[1]>12.46&&panel.bounds.max[1]<13.62);
+  }
+  assert.equal(panels[3].material,'F04 carved faience');
+  assert.equal(panels[3].node.extras.seatChecks,25);
+  assert.ok(panels[3].bounds.min[1]>8.7&&panels[3].bounds.max[1]<10.4);
+  const centre=(p)=>(p.bounds.min[0]+p.bounds.max[0])/2;
+  assert.ok(centre(panels[0])<centre(panels[1]) && centre(panels[1])<centre(panels[2]));
+  assert.ok(Math.abs(centre(panels[1])-centre(panels[3]))<.16);
+  assert.equal(doc.nodes.filter(n=>n.name.startsWith('HERO_end_RB_cartouche_')).length,2);
 });

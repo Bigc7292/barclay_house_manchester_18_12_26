@@ -175,14 +175,6 @@ function geometry(){
     part(mat,new SphereGeometry(1,9,7),new Vector3(x,y,z),new Quaternion().setFromAxisAngle(new Vector3(0,0,1),angle),
       new Vector3(w/2,h/2,d/2));
   }
-  function curl(cx,cy,z,r,hand){
-    let prev;
-    for(let k=0;k<=16;k++){
-      const t=k/16,a=.3+t*5.35,rr=r*(1-t*.92),p=[cx+hand*rr*Math.cos(a),cy+rr*Math.sin(a),z];
-      if(prev)link('relief',prev,p,.024,.027);
-      prev=p;
-    }
-  }
   // Four stepped lines define the dressing of the fanlight, separate from the
   // frieze lintel under it. Keep the current glass and near door opening intact.
   for(const [y,w,z,h,d] of [[5.072,2.23,1.227,.033,.038],[5.163,2.19,1.227,.030,.036],
@@ -211,12 +203,7 @@ function geometry(){
     for(const y of [3.46,3.67,4.38,4.62]){
       block('stone',p,y,pZ+.067,.249,.068,.226);
     }
-    block('relief',p,4.84,pZ+.128,.234,.47,.236);
-    bead('relief',p,4.88,1.293,.189,.244,.136);
-    bead('relief',p,4.804,1.312,.113,.104,.098);
     for(const j of [-1,1]){
-      curl(p+j*.072,4.9,1.36,.076,j);
-      bead('relief',p+j*.065,4.778,1.29,.099,.172,.08,j*.3);
       bead('relief',p+j*.07,3.46,1.263,.078,.20,.086,j*.2);
     }
     bead('relief',p,3.37,1.297,.097,.205,.118);
