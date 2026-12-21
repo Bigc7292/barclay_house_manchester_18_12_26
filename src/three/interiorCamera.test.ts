@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {overviewScale, stepInteriorZoom, walkLookAngles, wheelFov} from './interiorCamera';
+import {overviewScale, stepInteriorZoom, walkLookAngles, wheelFov, walkPinchFov } from './interiorCamera';
 
 test('portrait framing fits full floor and units without moving walk cameras',()=>{
   for (const aspect of [0.4,0.51,0.75,1.6]) {
@@ -31,4 +31,21 @@ test('walk look turns towards right/down drag and clamps pitch',()=>{
   const turn=walkLookAngles(0,0,100,30,70);
   assert.ok(turn.yaw<0 && turn.pitch<0);
   assert.equal(walkLookAngles(0,0,0,5000,70).pitch,-1.32);
+});
+
+test('walk pinch responds immediately when reversing at either zoom bound', () => {
+  const near = walkPinchFov(70, 60, 250);
+  assert.equal(near, 30);
+  assert.ok(walkPinchFov(near, 250, 230) > near);
+  const far = walkPinchFov(70, 200, 30);
+  assert.equal(far, 95);
+  assert.ok(walkPinchFov(far, 30, 34) < far);
+});
+test('walk pinch ignores collapsed or invalid contact spans and round-trips ordinary zoom', () => {
+  assert.equal(walkPinchFov(70, 8, 50), 70);
+  assert.equal(walkPinchFov(70, 50, 0), 70);
+  assert.equal(walkPinchFov(70, NaN, 80), 70);
+  const closer = walkPinchFov(70, 100, 125);
+  assert.ok(closer < 70);
+  assert.ok(Math.abs(walkPinchFov(closer, 125, 100) - 70) < .00001);
 });

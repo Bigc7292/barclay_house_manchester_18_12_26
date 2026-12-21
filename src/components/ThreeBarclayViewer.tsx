@@ -2,7 +2,7 @@ import { createWalkPress } from '../three/walkPress';
 import {shadeModel} from '../three/assetFinish';
 import { softGeometry } from '../three/softGeometry';
 import { surfaceDetail } from '../three/surfaceDetail';
-import { overviewScale, stepInteriorZoom, walkLookAngles, wheelFov } from '../three/interiorCamera';
+import { overviewScale, stepInteriorZoom, walkLookAngles, walkPinchFov, wheelFov } from '../three/interiorCamera';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -1458,7 +1458,7 @@ export function ThreeBarclayViewer({
         }
       }
       fpPts.clear();
-      pinch0 = 0;
+      pinchSpan = 0;
       for (const k of Object.keys(keys)) keys[k] = false;
       turnRateRef.current = 0;
       joyVectorRef.current = { x: 0, y: 0 };
@@ -1471,8 +1471,7 @@ export function ThreeBarclayViewer({
 
     // Drag-to-look & click-to-toggle doors / measure points & wheel/pinch zoom
     const fpPts = new Map<number, [number, number]>();
-    let pinch0 = 0;
-    let fov0 = 70;
+    let pinchSpan = 0;
     let lastMeasureHoverAt = 0;
 
     const onPointerDown = (e: PointerEvent) => {
@@ -1483,8 +1482,7 @@ export function ThreeBarclayViewer({
         renderer.domElement.setPointerCapture(e.pointerId);
         if (fpPts.size === 2) {
           const pts = [...fpPts.values()];
-          pinch0 = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
-          fov0 = camera.fov;
+          pinchSpan = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
         }
       }
     };
@@ -1516,12 +1514,16 @@ export function ThreeBarclayViewer({
         requestRender();
       }
       fpPts.set(e.pointerId, [e.clientX, e.clientY]);
-      if (fpPts.size === 2 && pinch0 > 0) {
+      if (fpPts.size === 2) {
         const pts = [...fpPts.values()];
-        const d = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
-        camera.fov = Math.max(30, Math.min(95, (fov0 * pinch0) / d));
-        camera.updateProjectionMatrix();
-        requestRender();
+        const span = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
+        const nextFov = walkPinchFov(camera.fov, pinchSpan, span);
+        pinchSpan = span;
+        if (nextFov !== camera.fov) {
+          camera.fov = nextFov;
+          camera.updateProjectionMatrix();
+          requestRender();
+        }
       }
     };
 
@@ -1550,13 +1552,13 @@ export function ThreeBarclayViewer({
         }
       }
       fpPts.delete(e.pointerId);
-      if (fpPts.size < 2) pinch0 = 0;
+      if (fpPts.size < 2) pinchSpan = 0;
     };
 
     const onPointerCancel = (e: PointerEvent) => {
       tapTracker.cancel(e.pointerId);
       fpPts.delete(e.pointerId);
-      if (fpPts.size < 2) pinch0 = 0;
+      if (fpPts.size < 2) pinchSpan = 0;
     };
 
     const onPointerLeave = (e: PointerEvent) => {

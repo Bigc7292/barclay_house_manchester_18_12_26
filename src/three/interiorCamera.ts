@@ -25,3 +25,12 @@ export function walkLookAngles(yaw: number, pitch: number, dx: number, dy: numbe
     pitch: Math.max(-1.32, Math.min(1.32, pitch - dy * radiansPerPixel)),
   };
 }
+
+/** Incremental optical zoom: reversing from a clamp responds immediately. */
+export function walkPinchFov(fov: number, previousSpan: number, currentSpan: number) {
+  // Two nearly coincident/crossed contacts cannot provide a stable ratio.
+  if (!Number.isFinite(previousSpan) || !Number.isFinite(currentSpan) ||
+      previousSpan < 12 || currentSpan < 12 || previousSpan === currentSpan) return fov;
+  const halfAngle = Math.atan(Math.tan(fov * Math.PI / 360) * previousSpan / currentSpan);
+  return Math.max(30, Math.min(95, halfAngle * 360 / Math.PI));
+}
