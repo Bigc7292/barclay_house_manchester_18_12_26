@@ -266,7 +266,11 @@ export function Exterior({
         const origin = model.getObjectByName('Barclay_project_origin') ?? model.getObjectByName('Barclay project origin');
         if (origin) model.position.sub(origin.position);
         scene.add(model);
-        const bounds = new T.Box3().setFromObject(model);
+        // Preserve original context extents if the optional west detail extends the model.
+        model.updateWorldMatrix(true,false);
+        const bounds = model.children.reduce((box,child)=>
+          child.name==='BarclayWestFireEscape' && child.userData.barclayVisibility==='authored'
+            ? box : box.expandByObject(child),new T.Box3());
         if (!bounds.isEmpty()) {
           const body = model.getObjectByName('HERO_body');
           const base = body ? new T.Box3().setFromObject(body) : bounds;

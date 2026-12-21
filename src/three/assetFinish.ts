@@ -16,7 +16,13 @@ export async function shadeModel(root:T.Object3D,url:string,strength=0.33) {
   const bytes = await visibilityBytes('/finish/visibility.bin?v=128b');
   if(!bytes)return;
   const meshes:T.Mesh[]=[];
-  root.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o)});
+  root.traverse(o=>{
+    if (!(o instanceof T.Mesh)) return;
+    // One opt-in exterior mesh has authored vertex shading, not a baked row.
+    if (url==='/hybrid/heritage-depth.glb' && o.name==='BarclayWestFireEscape' &&
+        o.userData.barclayVisibility==='authored' && o.geometry.hasAttribute('color')) return;
+    meshes.push(o);
+  });
   if(meshes.length!==layout.counts.length || meshes.some((m,i)=>m.geometry.attributes.position.count!==layout.counts[i]))return;
   let start=layout.offset;
   const seen=new Set<T.BufferGeometry>();
