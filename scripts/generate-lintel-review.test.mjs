@@ -146,3 +146,60 @@ test('the three upper motifs and lower winged panel stay distinct, with no wide 
   assert.ok(Math.abs(centre(panels[1])-centre(panels[3]))<.16);
   assert.equal(doc.nodes.filter(n=>n.name.startsWith('HERO_end_RB_cartouche_')).length,2);
 });
+
+test('ornament silhouettes mirror the central glazing axis on one level course',async()=>{
+  const scene=await read(building);scene.updateMatrixWorld(true);
+  const u=new Vector3(.9969,0,.0783).normalize(),n=new Vector3(-.0783,0,.9969).normalize();
+  const [left,fan,right,lower]=['HERO_upper_crossed_torches_left','HERO_upper_central_fan_rosette',
+    'HERO_upper_crossed_torches_right','F04_lower_central_winged_wreath'].map(name=>{
+    const mesh=scene.getObjectByName(name);assert.ok(mesh,name);
+    const p=mesh.geometry.getAttribute('position'),v=new Vector3(),xs=[],ys=[];
+    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);xs.push(v.dot(u));ys.push(v.y);}
+    return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2];
+  });
+  assert.ok(Math.abs(fan[0]+4.937)<1e-5 && Math.abs(lower[0]-fan[0])<1e-5);
+  assert.ok(Math.abs(fan[0]-left[0]-1.567)<1e-5 && Math.abs(right[0]-fan[0]-1.567)<1e-5);
+  // Rasterise front-normal visible relief area, independent of vertex density.
+  const optical=(name,cx)=>{
+    const mesh=scene.getObjectByName(name), geometry=mesh.geometry;
+    const position=geometry.getAttribute('position'),indices=geometry.index.array;
+    const p=new Vector3(), xs=new Float64Array(position.count), ys=xs.slice(), zs=xs.slice();
+    for(let i=0;i<position.count;i++){
+      p.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld);xs[i]=p.dot(u);ys[i]=p.y;zs[i]=p.dot(n);
+    }
+    const step=.008,x0=cx-.364,y0=12.724,width=92,height=91,area=new Uint8Array(width*height);
+    const ceil=(v,o)=>Math.ceil((v-o)/step), floor=(v,o)=>Math.floor((v-o)/step);
+    for(let i=0;i<indices.length;i+=3){
+      const [a,b,c]=indices.subarray(i,i+3);
+      if(Math.max(zs[a],zs[b],zs[c])<=12.299)continue;
+      const ax=xs[a],ay=ys[a],bx=xs[b]-ax,by=ys[b]-ay,dx=xs[c]-ax,dy=ys[c]-ay;
+      const det=bx*dy-by*dx;if(Math.abs(det)<1e-11)continue;
+      const loX=Math.max(0,ceil(Math.min(ax,xs[b],xs[c]),x0)),hiX=Math.min(width-1,floor(Math.max(ax,xs[b],xs[c]),x0));
+      const loY=Math.max(0,ceil(Math.min(ay,ys[b],ys[c]),y0)),hiY=Math.min(height-1,floor(Math.max(ay,ys[b],ys[c]),y0));
+      for(let y=loY;y<=hiY;y++)for(let x=loX;x<=hiX;x++){
+        const px=x0+x*step-ax,py=y0+y*step-ay;
+        const qb=(px*dy-py*dx)/det,qc=(bx*py-by*px)/det,qa=1-qb-qc;
+        if(Math.min(qa,qb,qc)>=-1e-8 && qa*zs[a]+qb*zs[b]+qc*zs[c]>12.299)area[y*width+x]=1;
+      }
+    }
+    let weight=0,sum=0;
+    for(let j=0;j<area.length;j++)if(area[j]){sum+=y0+Math.floor(j/width)*step;weight++;}
+    assert.ok(weight>350,'projected silhouette has a visible carved field');
+    return sum/weight;
+  };
+  const heights=['HERO_upper_crossed_torches_left','HERO_upper_central_fan_rosette',
+    'HERO_upper_crossed_torches_right'].map((name,i)=>optical(name,[left,fan,right][i][0]));
+  assert.ok(Math.abs(heights[0]-heights[2])<1e-5,'pair has equivalent silhouette height');
+  assert.ok(Math.abs(heights[0]-heights[1])<.006,`matched optical centres: ${heights}`);
+  const hit=(x,y)=>new Raycaster(u.clone().multiplyScalar(x).addScaledVector(n,16).add(new Vector3(0,y,0)),
+    n.clone().negate(),0,4).intersectObject(scene,true);
+  for(const x of [left[0],fan[0],right[0]]) for(const y of [12,14.5]){
+    assert.match(hit(x,y)[0]?.object.material.name,/^Window_frame_black_metal/,'pair over matching glazing mullions');
+  }
+  for(const x of [-.14,0,.14])for(const y of [-.12,0,.12]){
+    const hits=hit(fan[0]+x,fan[1]+y);
+    assert.equal(hits[0]?.object.name,'HERO_upper_central_fan_rosette');
+    const stone=hits.find(h=>h.object.name!=='HERO_upper_central_fan_rosette');
+    assert.match(stone?.object.material.name,/^Burmantofts_white_glazed_faience/);
+  }
+});

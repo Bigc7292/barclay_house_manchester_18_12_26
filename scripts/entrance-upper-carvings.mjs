@@ -6,10 +6,15 @@ import {readModel,writeModel} from './entrance-marked.mjs';
 // a smaller shell/fan in the middle, all between the same two window courses.
 // Coordinates fit the existing model, not a measured carving restoration.
 const A=.9969/Math.hypot(.9969,.0783),B=.0783/Math.hypot(.9969,.0783),D0=12.274;
+// The marked purple axis bisects the central glazing (not the lower, offset
+// entrance). Both torches keep their window-bay pitch. The carved silhouettes
+// are level by front-plane projected area, not vertex density or perimeter.
+const CENTRAL_GLAZING_U=-4.937, BAY_PITCH=1.567;
+const TORCH_ANCHOR_Y=13.07, FAN_ANCHOR_Y=13.09002;
 const TARGETS=[
-  {name:'HERO_upper_crossed_torches_left',u:-6.504,y:13.07,kind:'torch'},
-  {name:'HERO_upper_central_fan_rosette',u:-4.937,y:13.15,kind:'fan'},
-  {name:'HERO_upper_crossed_torches_right',u:-3.370,y:13.07,kind:'torch'}
+  {name:'HERO_upper_crossed_torches_left',u:CENTRAL_GLAZING_U-BAY_PITCH,y:TORCH_ANCHOR_Y,kind:'torch'},
+  {name:'HERO_upper_central_fan_rosette',u:CENTRAL_GLAZING_U,y:FAN_ANCHOR_Y,kind:'fan'},
+  {name:'HERO_upper_crossed_torches_right',u:CENTRAL_GLAZING_U+BAY_PITCH,y:TORCH_ANCHOR_Y,kind:'torch'}
 ];
 const angle=(a)=>a*Math.PI/180;
 const polar=(a,r)=>[r*Math.cos(a),r*Math.sin(a)];

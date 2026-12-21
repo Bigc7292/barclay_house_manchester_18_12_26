@@ -80,3 +80,27 @@ face, not hide adjacent glazing; existing access, room selection, and Share
 remain as before. A release revert removes just this carving pass and restores
 the previous single open Building entrance. The native Maps overlay, original
 Google imagery, basement and shared visibility files are unchanged.
+
+## Centring the upper carvings
+
+Colin's marked April 2025 street view draws a purple centreline through the
+middle glazing bay, not the lower entrance. Orthographic projection of the
+model towards the street puts the central glazing mullion, rosette and lower
+winged crest on the same façade-local U = −4.937 axis. The torches already sit
+at U = −6.504 and −3.370, exactly 1.567 model units from that centre. The
+entrance frame is centred separately at U ≈ −4.994; it does not move.
+
+Front-normal ray samples of visible relief area centre both torches at
+Y ≈ 13.090, versus a prior rosette centre near 13.150. Only the rosette lowers
+by 0.060 model units to meet the same horizontal course, keeping its shape,
+width, depth and material. Front rays confirm it remains on glazed terracotta, not glass.
+The upper pair, lower crest, openings and stone course are unmodified.
+Guides on the QA export are measurement aids only; the app has no new overlay.
+These numbers are model coordinates, not a site measurement.
+
+The existing left and right central bay surrounds are not identical: the
+model's right-hand projecting pilaster overlaps several levels, whereas the
+opposite panel trim is much shallower. Trimming only the spandrel would end
+halfway through a continuing feature and leave a false seam. A matching stone
+frame is a separate photo-backed façade correction, not an ornament alignment
+adjustment. No part of the pilasters is changed here.
