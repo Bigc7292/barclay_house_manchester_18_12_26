@@ -1,0 +1,5 @@
+# Standalone exterior: uncompressed arch repair
+- Based on production code b194fdc. Only the standalone Exterior loader changes. Native Google Maps, interiors, presets, lighting, controls and share URLs keep their existing paths.
+- Exact file SHA-256 values are in src/three/exteriorRelease.ts. The release uses 101,494 triangles and a 138,206-byte visibility sidecar baked against the same vertex order. The GLB is uncompressed; it does not include the rejected Draco variant.
+- The file trio is fetched in parallel with normal browser caching. Integrity, mesh layout and target PBR attributes are checked before applying local visibility. If unavailable or invalid, the viewer falls back to the previous standalone model. The native Maps asset is unchanged.
+- Protected preview and physical phone/cellular signoff are required before merging. Rollback is a revert of this single release commit, or restoration of the previous approved production deployment under the normal release process. Do not overwrite an existing asset trio for a deployed immutable preview; version any successor together.

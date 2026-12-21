@@ -1,4 +1,5 @@
 import { nativeAsset } from '../utils/nativeReplacement';
+import { loadExteriorRelease } from '../three/exteriorRelease';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -233,8 +234,14 @@ export function Exterior({
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     resize();
-    new GLTFLoader()
-      .loadAsync(nativeAsset)
+    const load = new AbortController();
+    loadExteriorRelease(load.signal, release)
+      .catch((error: unknown) => {
+        if (disposed) throw error;
+        load.abort();
+        console.warn('Barclay House: loading the previous standalone exterior.');
+        return new GLTFLoader().loadAsync(nativeAsset);
+      })
       .then(({ scene: model }) => {
         if (disposed) {
           release(model);
@@ -275,6 +282,7 @@ export function Exterior({
       });
     return () => {
       disposed = true;
+      load.abort();
       api.current = null;
       observer.disconnect();
       reduce.removeEventListener('change',syncWater);
