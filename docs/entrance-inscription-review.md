@@ -1,35 +1,41 @@
-# Entrance inscription review
+# Entrance review from the colour markup
 
-Open the isolated Building review with
-`?space=building&preset=entrance&tod=noon&lintelReview=1`.
-Normal links, Google Original, the Maps project layer, roof and apartments stay
-unchanged. Sharing retains the flag only in Building. Remove the flag to compare
-the production entrance with the same camera and lighting.
+- Closed reference: `?space=building&preset=entrance&tod=noon&lintelReview=1`.
+- Historic photo reference: add `&entranceReference=1`. The Entrance dock
+  states that stair depth is illustrative. Switching these states does not enter
+  a room or alter a live navigation/egress path.
+- Without the review flag, Building, the normal Maps asset, Google Original,
+  apartment views and basement stay as before. Share carries both active flags
+  in Building only. Revert this commit to return to the earlier lettering-only
+  review; omit the flag to return to the untouched ordinary model.
+
+## Markup inventory
+
+| Marked region | What the 3D review does |
+| --- | --- |
+| Cyan at top | Separates the upper transom frame, groove strips and horizontal casing from the lettering lintel. The closed interpretation retains the existing divided glazing; historic adds the visually reconstructed diamond cames shown in the archival detail. |
+| Cyan jambs and crosspiece | Models layered inner reveals, narrow molding and a leaf-motif strap border. The exact original project BARCLAY HOUSE glyph mesh is placed below the glazing; no replacement font, backlight or spelling change. |
+| Pink pillar axis | Models two pilaster shafts, stepped faces, small upper capitals and pendant carving in relief. Sculptural wear and iconography are not reproduced as scanned originals. Pink dots are instructions about location, not a decorative pattern. |
+| Cyan at bottom and dark-blue/orange interior marks | Models a weathered threshold. Historic view alone opens a bounded doorway and shows a recessed stair-and-landing interpretation of the old photo. A local cut through the inherited solid face and crossing slab is necessary to see the modeled void. No colored handrail or blue bar is inferred. |
+| Foreground obstruction | No traffic light, post, signs, coloured strokes or reconstructed crowds added. |
 
 [ManchesterHistory photo 4](https://manchesterhistory.net/manchester/tours/tour7/barclayhouse4.jpg)
-clearly shows BARCLAY HOUSE on the stone just below the glazed transom.
-The [existing front elevation E05B](https://docs.planning.org.uk/20210803/27/QKTOMYBCKT600/goza3b6sv2a2q83u.pdf)
-establishes the same transom/lintel/door order; [Gerald England's July 2025
-street photograph](https://www.geograph.org.uk/photo/8144686) corroborates the
-broad order but not current fine leadwork or the steps. No reference photos are
-embedded in the model. No architectural measurements, reconstruction of the
-old steps or changes to transom, carved surrounds, joinery or door opening are implied.
+is the archival detail behind the owner markup. The [existing front elevation E05B](https://docs.planning.org.uk/20210803/27/QKTOMYBCKT600/goza3b6sv2a2q83u.pdf)
+confirms surround proportions and lintel/transom order. [Gerald England's July 2025
+photo](https://www.geograph.org.uk/photo/8144686) shows closed doors, but not
+their exact modern finish, transom cames or stair depth. The models are
+reconstructions from visual evidence fitted to the project opening, not measured
+versions of today's entrance. No reference photo is used as a baked or projected texture.
 
-The generator uses the identical original BARCLAY HOUSE glyph mesh and material.
-Nine placement rays verify the flat existing lintel between the door and transom.
-The old plaque is retained in the same mesh slot, reduced and parked inside the
-existing stone. All model buffer bytes and material records are unchanged; only
-the lettering and plaque transforms differ. The type is naturally small at a
-wide phone view; zoom rather than lighting the inscription artificially.
+Two separate generated GLBs use the ordinary core format; existing data remain
+in each variant's BIN prefix. Two shallow mold lines break the inherited upper cap visually, without cutting its
+original stone. Only the historical option edits the aperture and inherited slab,
+with new cheek walls, treads and a rear landing. The review assets have separate
+128-view, exterior-only AO slices with exact traversal/count verification. The
+ordinary visibility index, shared binary, ordinary Building model and Maps GLBs
+are not overwritten by the review generator.
 
-The generator rebakes only the Building review's own exterior AO row using the
-ordinary 128-view method. It requires identical mesh counts/order and writes
-`heritage-lintel-visibility.bin` alongside the optional GLB. The ordinary
-visibility index and shared binary, including every apartment entry and byte,
-are not written. The original model and Maps assets are not modified by the review.
-
-Run `npm test`, `npm run lint`, and `npm run build`. At matched Front,
-Entrance and slight oblique angles, check text legibility, no upper duplicate,
-and no adjacent opening/glazing change. Compare a 390px phone view where practical.
-Do not judge old stair or actual glazing condition from the review. Rollback:
-remove the query flag, or revert the isolated feature commits.
+Run `npm test`, `npm run lint`, and `npm run build`. Inspect matched Entrance
+and slight oblique views for the closed and historic versions. Confirm that
+letters are legible, the open stair shows no former wall or pale floor slab
+across the opening, and both versions leave adjacent windows and arches alone.

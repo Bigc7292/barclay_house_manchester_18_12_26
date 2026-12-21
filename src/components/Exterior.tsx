@@ -15,7 +15,7 @@ import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
 
-import { views, lintelReviewAsset, type BuildingView } from '../data/buildingViews';
+import { views, lintelReviewAsset, entranceHistoricAsset, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
   root.traverse((o) => {
@@ -39,6 +39,8 @@ export function Exterior({
   enter,
   touring,
   lintelReview,
+  entranceHistoric,
+  onEntranceHistoric,
 }: {
   view: BuildingView;
   time: TimeOfDayKey;
@@ -46,6 +48,8 @@ export function Exterior({
   enter: () => void;
   touring: boolean;
   lintelReview: boolean;
+  entranceHistoric: boolean;
+  onEntranceHistoric: (v:boolean)=>void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
@@ -255,10 +259,12 @@ export function Exterior({
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     resize();
+    const entranceVariant = lintelReview ? entranceHistoric?'historic':'current' : undefined;
+    setStatus('Loading Barclay House.');
     new GLTFLoader()
-      .loadAsync(lintelReview?lintelReviewAsset:nativeAsset)
+      .loadAsync(entranceVariant==='historic'?entranceHistoricAsset:entranceVariant==='current'?lintelReviewAsset:nativeAsset)
       .then(async ({ scene: model }) => {
-        await shadeModel(model,nativeAsset,0.26,lintelReview);
+        await shadeModel(model,nativeAsset,0.26,entranceVariant);
         if (disposed) {
           release(model);
           return;
@@ -339,7 +345,7 @@ export function Exterior({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [retry,lintelReview]);
+  }, [retry,lintelReview,entranceHistoric]);
   useEffect(() => api.current?.aim(view), [view, retry]);
   useEffect(() => api.current?.light(time), [time, retry]);
   useEffect(() => api.current?.water(showWater && !touring), [showWater,touring,retry]);
@@ -352,7 +358,7 @@ export function Exterior({
   return (
     <section
       data-scene-ready={!status}
-      data-lintel-review={lintelReview ? 'on' : undefined}
+      data-lintel-review={lintelReview ? (entranceHistoric?'historic':'current') : undefined}
       data-exterior-controls={!touring}
       className="exterior-layout absolute inset-0"
       style={{
@@ -412,6 +418,16 @@ export function Exterior({
         >
           Drag to rotate · Scroll or pinch to zoom
         </p>
+        {view==='entrance' && lintelReview && !status && (
+          <div role="group" aria-label="Entrance reference condition"
+            className="flex max-w-[94vw] flex-wrap items-center justify-center gap-1 rounded-lg bg-zinc-950/95 p-1 text-xs text-white">
+            <button type="button" aria-pressed={!entranceHistoric} onClick={()=>onEntranceHistoric(false)}
+              className="rounded px-2 py-2 aria-pressed:bg-zinc-700">Closed entrance</button>
+            <button type="button" aria-pressed={entranceHistoric} onClick={()=>onEntranceHistoric(true)}
+              className="rounded px-2 py-2 aria-pressed:bg-zinc-700">Historic photo reference</button>
+            {entranceHistoric && <span className="px-2">Illustrative stair depth</span>}
+          </div>
+        )}
         {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
             Canal water study

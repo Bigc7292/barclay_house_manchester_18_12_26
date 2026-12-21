@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {seatEntranceLettering} from './entrance-lintel.mjs';
+import {appendMarkedEntrance,withBakedCounts} from './entrance-marked.mjs';
 
 export function appendLintelReview(file) {
   const end=20+file.readUInt32LE(12);
@@ -28,18 +29,17 @@ export function appendLintelReview(file) {
 }
 
 export async function generateLintelReview() {
-  const source='/hybrid/heritage-depth.glb',target='/hybrid/heritage-lintel.glb';
-  fs.writeFileSync('public'+target,appendLintelReview(fs.readFileSync('public'+source)));
-  // Existing exterior algorithm, 128 views. Only a dedicated review slice is
-  // written: the ordinary index/visibility binary and every apartment stay exact.
+  const source='/hybrid/heritage-depth.glb';
+  const positioned=appendLintelReview(fs.readFileSync('public'+source));
   const {read,bake}=await import('./bake-visibility.mjs');
-  const original=JSON.parse(fs.readFileSync('src/three/visibility.json'))[source];
-  const {counts,bytes}=bake(await read(target),128,true);
-  if(!original || counts.length!==original.counts.length ||
-     counts.some((n,i)=>n!==original.counts[i]) || bytes.length!==counts.reduce((a,b)=>a+b,0)) {
-    throw Error('Lintel review changed legacy exterior mesh traversal');
+  for(const historic of [false,true]){
+    const target=historic?'/hybrid/heritage-lintel-historic.glb':'/hybrid/heritage-lintel.glb';
+    const variant=appendMarkedEntrance(positioned,historic);
+    const {counts,bytes}=bake(await read(target,variant),128,true);
+    if(bytes.length!==counts.reduce((a,b)=>a+b,0))throw Error('Entrance AO layout mismatch');
+    fs.writeFileSync('public'+target,withBakedCounts(variant,counts));
+    fs.writeFileSync('public'+target.replace('.glb','-visibility.bin'),bytes);
+    console.log('Entrance AO variant',historic?'historic':'current',bytes.length);
   }
-  fs.writeFileSync('public/hybrid/heritage-lintel-visibility.bin',bytes);
-  console.log('Lintel review AO bytes',bytes.length);
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await generateLintelReview();

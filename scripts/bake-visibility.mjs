@@ -6,8 +6,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 globalThis.self=globalThis;
 globalThis.ProgressEvent=class {};
-export async function read(url){
- const f='public'+url,b=fs.readFileSync(f),glb=url.endsWith('.glb'),n=glb?b.readUInt32LE(12):0;
+export async function read(url,source){
+ const f='public'+url,b=source??fs.readFileSync(f),glb=url.endsWith('.glb'),n=glb?b.readUInt32LE(12):0;
  const j=JSON.parse(glb?b.subarray(20,20+n).toString():b.toString());
  delete j.images;delete j.textures;delete j.samplers;
  j.materials=j.materials?.map(m=>({name:m.name}));

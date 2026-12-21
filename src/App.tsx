@@ -1,7 +1,7 @@
 import {readPose} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
-import { buildingView,readLintelReview } from './data/buildingViews';
+import { buildingView,readLintelReview,readEntranceHistoric } from './data/buildingViews';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
@@ -242,6 +242,7 @@ export default function App() {
     return projectDetail || params.get('space') === 'building' || (!params.has('space') && !params.has('preset'));
   });
   const lintelReview=readLintelReview(params);
+  const [entranceHistoric,setEntranceHistoric]=useState(()=>readEntranceHistoric(params));
   const [buildingPreset,setBuildingPreset] = useState(() => buildingView(params.get('preset')==='facade'?'front':params.get('preset')));
   const [viewMode, setViewMode] = useState<AppViewMode>(initialUrlState.viewMode);
   const exterior = viewMode === 'map3d' && showBuilding;
@@ -770,6 +771,7 @@ export default function App() {
     }
     q.set('space', exterior ? 'building' : viewMode);
     if (exterior && lintelReview) q.set('lintelReview','1'); else q.delete('lintelReview');
+    if (exterior && lintelReview && entranceHistoric) q.set('entranceReference','1'); else q.delete('entranceReference');
     q.set('tod', timeOfDay);
     if (viewMode === 'map3d') {
       q.set('preset', exterior ? buildingPreset : extPreset);
@@ -798,7 +800,7 @@ export default function App() {
     }
     return url.toString();
   }, [
-    viewMode, exterior, buildingPreset, lintelReview, custom, professional, selectedLandmarkId, routeTravelMode, poseVersion,
+    viewMode, exterior, buildingPreset, lintelReview, entranceHistoric, custom, professional, selectedLandmarkId, routeTravelMode, poseVersion,
     timeOfDay,
     extPreset,
     intPreset,
@@ -1073,7 +1075,7 @@ export default function App() {
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
         {exterior ? (
           <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
-            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive} lintelReview={lintelReview}/>
+            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive} lintelReview={lintelReview} entranceHistoric={entranceHistoric} onEntranceHistoric={setEntranceHistoric}/>
         ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}

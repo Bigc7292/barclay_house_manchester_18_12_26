@@ -11,6 +11,11 @@ export function buildingView(key: string | null): BuildingView {
 }
 
 export const lintelReviewAsset = '/hybrid/heritage-lintel.glb';
+export const entranceHistoricAsset = '/hybrid/heritage-lintel-historic.glb';
 export function readLintelReview(params: URLSearchParams) {
   return params.get('space')==='building' && params.get('lintelReview')==='1';
+}
+
+export function readEntranceHistoric(params: URLSearchParams) {
+  return readLintelReview(params) && params.get('entranceReference')==='1';
 }

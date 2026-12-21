@@ -10,17 +10,22 @@ const visibilityBytes = makeFinishCache<string, Uint8Array>(async url => {
 });
 
 // Always leave the original GLTF intact if an asset is updated or unavailable.
-export async function shadeModel(root:T.Object3D,url:string,strength=0.33,lintelReview=false) {
+export async function shadeModel(root:T.Object3D,url:string,strength=0.33,entranceVariant?:'current'|'historic') {
   const layout=index[url];
   if(!layout)return;
-  const useLintelSlice=lintelReview && url==='/hybrid/heritage-depth.glb';
-  const bytes = await visibilityBytes(useLintelSlice?'/hybrid/heritage-lintel-visibility.bin':'/finish/visibility.bin?v=128b');
+  const marked=entranceVariant && url==='/hybrid/heritage-depth.glb';
+  const sidecar=entranceVariant==='historic'?'/hybrid/heritage-lintel-historic-visibility.bin':'/hybrid/heritage-lintel-visibility.bin';
+  if(marked && root.userData.barclayMarkedEntrance!==entranceVariant)return;
+  const counts=marked ? root.userData.entranceAoCounts as readonly number[] | undefined : layout.counts;
+  if(!Array.isArray(counts)||counts.length>160||
+    counts.some(n=>typeof n!=='number'||!Number.isInteger(n)||n<1||n>100000))return;
+  const bytes = await visibilityBytes(marked?sidecar:'/finish/visibility.bin?v=128b');
   if(!bytes)return;
   const meshes:T.Mesh[]=[];
   root.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o)});
-  if(meshes.length!==layout.counts.length || meshes.some((m,i)=>m.geometry.attributes.position.count!==layout.counts[i]))return;
-  if (useLintelSlice && layout.counts.reduce((sum,n)=>sum+n,0)!==bytes.length) return;
-  let start=useLintelSlice?0:layout.offset;
+  if(meshes.length!==counts.length || meshes.some((m,i)=>m.geometry.attributes.position.count!==counts[i]))return;
+  if(marked && counts.reduce((sum,n)=>sum+n,0)!==bytes.length) return;
+  let start=marked?0:layout.offset;
   const seen=new Set<T.BufferGeometry>();
   for(const mesh of meshes){
     const g=mesh.geometry, count=g.attributes.position.count, base=start;

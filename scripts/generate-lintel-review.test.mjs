@@ -1,43 +1,55 @@
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {Raycaster,Vector3} from 'three';
 import {appendLintelReview} from './generate-lintel-review.mjs';
-const parse=file=>{
-  const jend=20+file.readUInt32LE(12);
-  return {doc:JSON.parse(file.toString('utf8',20,jend)),bin:file.subarray(jend+8)};
-};
-const source='public/hybrid/heritage-depth.glb';
-const review='public/hybrid/heritage-lintel.glb';
+import {appendMarkedEntrance,readModel,withBakedCounts} from './entrance-marked.mjs';
+import {read} from './bake-visibility.mjs';
 
-test('the original BARCLAY HOUSE glyph mesh moves below the transom without changing any geometry or material bytes',()=>{
-  const a=fs.readFileSync(source),b=fs.readFileSync(review);
-  const original=parse(a), model=parse(b);
-  assert.deepEqual(appendLintelReview(a),b);
+const ordinary='/hybrid/heritage-depth.glb';
+const url=historical=>historical?'/hybrid/heritage-lintel-historic.glb':'/hybrid/heritage-lintel.glb';
+const pick=(doc,name)=>doc.nodes.find(n=>n.name===name);
+for(const historic of [false,true])test('doorway review keeps original glTF assets and glyphs intact ('+(historic?'historic':'closed')+')',()=>{
+  const a=fs.readFileSync('public'+ordinary),b=fs.readFileSync('public'+url(historic));
+  const original=readModel(a), next=readModel(b), newScene=next.doc.scenes[next.doc.scene??0];
   assert.equal(b.readUInt32LE(8),b.length);
-  assert.ok(model.bin.equals(original.bin),'all original glyph/geometry/material texture bytes must match');
-  const glyph=model.doc.nodes.find(n=>n.name==='HERO_entrance_lettering');
-  const panel=model.doc.nodes.find(n=>n.name==='HERO_entrance_sign');
-  const oldGlyph=original.doc.nodes.find(n=>n.name===glyph.name);
-  const oldPanel=original.doc.nodes.find(n=>n.name===panel.name);
-  assert.equal(glyph.mesh,oldGlyph.mesh);
-  assert.equal(panel.mesh,oldPanel.mesh,'keep existing mesh traversal order');
-  assert.ok(panel.scale.every(v=>v===.001));
-  const aabb=model.doc.accessors[model.doc.meshes[glyph.mesh].primitives[0].attributes.POSITION];
-  const bottom=glyph.translation[1]-glyph.scale[1]*aabb.max[2];
-  const top=glyph.translation[1]-glyph.scale[1]*aabb.min[2];
-  assert.ok(bottom>3.4&&top<3.7);
-  Object.assign(glyph,oldGlyph);
-  delete panel.scale;Object.assign(panel,oldPanel);
-  assert.deepEqual(model.doc,original.doc,'only the two sign transforms may change');
+  assert.ok(next.prefix.subarray(0,original.prefix.length).equals(original.prefix));
+  assert.deepEqual(next.doc.meshes.slice(0,original.doc.meshes.length),original.doc.meshes,'original mesh definitions');
+  assert.deepEqual(next.doc.materials.slice(0,original.doc.materials.length),original.doc.materials,'original materials');
+  assert.equal(pick(next.doc,'HERO_entrance_lettering').mesh,pick(original.doc,'HERO_entrance_lettering').mesh);
+  assert.ok(pick(next.doc,'HERO_entrance_lettering').translation[1]>3.4 &&
+    pick(next.doc,'HERO_entrance_lettering').translation[1]<3.7);
+  const originNodes=original.doc.nodes, nextNodes=next.doc.nodes;
+  const permitted=new Set([...newScene.extras.localPortalChanges,'HERO_entrance_lettering','HERO_entrance_sign']);
+  for(let i=0;i<originNodes.length;i++)if(!permitted.has(originNodes[i].name)) {
+    assert.deepEqual(nextNodes[i],originNodes[i],originNodes[i].name+' changed outside entrance');
+  }
+  assert.equal(newScene.extras.barclayMarkedEntrance,historic?'historic':'current');
+  if(historic)assert.ok(newScene.extras.localPortalChanges.includes('Floor_01'));
+  else assert.ok(!newScene.extras.localPortalChanges.includes('Floor_01'));
+  const {entranceAoCounts}=newScene.extras;
+  const slice=fs.readFileSync('public'+url(historic).replace('.glb','-visibility.bin'));
+  assert.equal(slice.length,entranceAoCounts.reduce((sum,n)=>sum+n,0));
+  assert.ok(slice.length<fs.statSync('public/finish/visibility.bin').size);
+  const rebuilt=withBakedCounts(appendMarkedEntrance(appendLintelReview(a),historic),entranceAoCounts);
+  assert.deepEqual(rebuilt,b,'exact deterministic candidate');
 });
 
-test('the rebaked AO sidecar is exactly one exterior entry with no apartment rows',()=>{
-  const index=JSON.parse(fs.readFileSync('src/three/visibility.json'));
-  const path='/hybrid/heritage-depth.glb', row=index[path];
-  const base=fs.readFileSync('public/finish/visibility.bin');
-  const candidate=fs.readFileSync('public/hybrid/heritage-lintel-visibility.bin');
-  assert.equal(candidate.length,row.counts.reduce((sum,n)=>sum+n,0));
-  assert.ok(candidate.length<base.length);
-  assert.ok(!candidate.equals(base.subarray(row.offset,row.offset+candidate.length)),
-    'candidate should have freshly baked lighting instead of copied entrance AO');
+test('historical aperture clears the inherited indoor slab while keeping the ordinary closed variant',async()=>{
+  const rayPhoto=async(historic)=>{
+    const scene=await read(url(historic)); scene.updateMatrixWorld(true);
+    const frame=scene.getObjectByName('HERO_front_frame');
+    assert.ok(frame);
+    const a=new Vector3(18.55,1.98,2.8).applyMatrix4(frame.matrixWorld);
+    const b=new Vector3(18.55,1.98,-4).applyMatrix4(frame.matrixWorld);
+    const ray=new Raycaster(a,b.sub(a).normalize(),0,6.8);
+    const hits=ray.intersectObject(scene,true);
+    assert.ok(hits.length);
+    const first=frame.worldToLocal(hits[0].point.clone());
+    return {first,hits,frame};
+  };
+  const closed=await rayPhoto(false),historic=await rayPhoto(true);
+  assert.ok(closed.first.z>.075,'closed historic proxy must not replace current leaves');
+  assert.ok(historic.first.z<-1.0,'old front wall/floor must not cross the recessed historic opening');
+  assert.ok(!historic.hits.some(h=>h.object.name.startsWith('Floor_01')&&historic.frame.worldToLocal(h.point.clone()).z>-2.95));
 });
