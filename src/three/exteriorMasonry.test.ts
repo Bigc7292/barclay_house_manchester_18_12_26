@@ -25,7 +25,7 @@ test('daylight only softens exterior stone and faience, with exact Night restora
     setExteriorMasonryTime(captured, time);
     samples.add(materials[0].color.r);
     for (const material of materials.slice(0, 7)) {
-      assert.ok(material.color.r < base.r && material.color.r > base.r * 0.5);
+      assert.ok(material.color.r < base.r && material.color.r > base.r * 0.25);
       assert.equal(material.map, albedo);
       assert.equal(material.normalMap, normal);
       assert.equal(material.roughness, 0.78);
@@ -35,7 +35,8 @@ test('daylight only softens exterior stone and faience, with exact Night restora
   assert.equal(samples.size, 3);
   setExteriorMasonryTime(captured, 'noon');
   setExteriorMasonryTime(captured, 'noon');
-  assert.equal(materials[0].color.r, base.r * 0.58);
+  assert.equal(materials[0].color.r, base.r * 0.31);
+  assert.equal(materials[4].color.r, base.r * 0.35);
   setExteriorMasonryTime(captured, 'night');
   for (const material of materials) assert.ok(material.color.equals(base));
 });

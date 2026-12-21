@@ -3,27 +3,29 @@ import type { TimeOfDayKey } from '../data/barclayGeo';
 
 // Diffuse-only in linear colour space. Keep Night exactly as approved; daylight
 // stays daytime with its existing sun, sky, shadows, reflections and doorway light.
-const baseColorScale: Record<TimeOfDayKey, number> = {
-  morning: 0.66,
-  noon: 0.58,
-  golden: 0.64,
-  night: 1,
+type MasonryKind = 'limestone' | 'faience';
+const baseColorScale: Record<TimeOfDayKey, Record<MasonryKind, number>> = {
+  morning: { limestone: 0.37, faience: 0.41 },
+  noon: { limestone: 0.31, faience: 0.35 },
+  golden: { limestone: 0.35, faience: 0.39 },
+  night: { limestone: 1, faience: 1 },
 };
-type MasonryColors = ReadonlyMap<MeshStandardMaterial, Color>;
+type MasonryColor = { original: Color; kind: MasonryKind };
+type MasonryColors = ReadonlyMap<MeshStandardMaterial, MasonryColor>;
 
-function isFacadeMasonry(name: string): boolean {
-  return /^(MAT_Arch_Rustication$|MAT_Facade_Limestone$|Portland[ _]stone\b|Burmantofts\b|Burmantofts_|Dressed stone courses\b|F04 carved faience$)/.test(name);
+function facadeMasonry(name: string): MasonryKind | undefined {
+  if (/^(Burmantofts[ _]|F04 carved faience$)/.test(name)) return 'faience';
+  if (/^(MAT_Arch_Rustication$|MAT_Facade_Limestone$|Portland[ _]stone\b|Dressed stone courses\b)/.test(name)) return 'limestone';
 }
-
 export function captureExteriorMasonry(model: Object3D): MasonryColors {
-  const materials = new Map<MeshStandardMaterial, Color>();
+  const materials = new Map<MeshStandardMaterial, MasonryColor>();
   model.traverse(object => {
     if (!(object instanceof Mesh)) return;
     const faces = Array.isArray(object.material) ? object.material : [object.material];
     for (const material of faces) {
-      if (material instanceof MeshStandardMaterial && isFacadeMasonry(material.name) && !materials.has(material)) {
-        materials.set(material, material.color.clone());
-      }
+      if (!(material instanceof MeshStandardMaterial) || materials.has(material)) continue;
+      const kind = facadeMasonry(material.name);
+      if (kind) materials.set(material, { original: material.color.clone(), kind });
     }
   });
   return materials;
@@ -32,5 +34,5 @@ export function captureExteriorMasonry(model: Object3D): MasonryColors {
 export function setExteriorMasonryTime(materials: MasonryColors, time: TimeOfDayKey): void {
   const scale = baseColorScale[time];
   // Apply against the captured colour to avoid drift when switching presets.
-  for (const [material, original] of materials) material.color.copy(original).multiplyScalar(scale);
+  for (const [material, { original, kind }] of materials) material.color.copy(original).multiplyScalar(scale[kind]);
 }
