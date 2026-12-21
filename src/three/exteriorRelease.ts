@@ -1,9 +1,11 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-// Standalone only. The native Maps replacement has its own recentered asset.
+import { currentExteriorModel } from '../data/exteriorAssets';
+
+// Model is shared with native Maps; the AO files are standalone-only.
 export const exteriorReleaseFiles = {
-  model: ['/stage/plain.glb', 'bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4'],
+  model: currentExteriorModel,
   ao: ['/stage/plain.ao.bin', 'ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde'],
   layout: ['/stage/plain.ao.json', 'a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415'],
 } as const;

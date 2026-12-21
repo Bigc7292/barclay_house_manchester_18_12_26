@@ -9,6 +9,7 @@ import { ArrowRight, RotateCcw } from 'lucide-react';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
+import { captureExteriorMasonry, setExteriorMasonryTime } from '../three/exteriorMasonry';
 import { finishExteriorPane, lightExteriorPane } from '../three/exteriorGlazing';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
@@ -137,6 +138,7 @@ export function Exterior({
       selected: BuildingView = 'building',
       tod: TimeOfDayKey = 'noon';
     let windows = new Set<T.MeshStandardMaterial>();
+    let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     const render = () => {
       if (!frame && !disposed)
         frame = requestAnimationFrame(() => {
@@ -217,6 +219,7 @@ export function Exterior({
       entry.intensity = profile.entrance;
       waterScene?.setLight(t);
       windows.forEach(m => lightExteriorPane(m,t));
+      setExteriorMasonryTime(masonry, t);
       renderer.shadowMap.needsUpdate = true;
       render();
     };
@@ -259,6 +262,7 @@ export function Exterior({
           syncWater();
         }
         windows = refurbish(model);
+        masonry = captureExteriorMasonry(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
         model.traverse(obj=>{

@@ -1,5 +1,8 @@
 import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/barclayGeo';
 
+
+// Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
+export const nativeProjectAsset = '/hybrid/project-current.glb';
 export const nativeAsset = '/hybrid/heritage-depth.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{
   const {lat,lng}=localXZToLatLng(x,z);
@@ -136,12 +139,58 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   return detach;
 }
 
-export function assertNativeAsset(buffer:ArrayBuffer){
+function assertNativeAssetMetadata(buffer:ArrayBuffer, totalLength:number){
   const view=new DataView(buffer);
   if(buffer.byteLength<20 || view.getUint32(0,true)!==0x46546c67 ||
-    view.getUint32(4,true)!==2 || view.getUint32(8,true)!==buffer.byteLength ||
+    view.getUint32(4,true)!==2 || view.getUint32(8,true)!==totalLength ||
     view.getUint32(16,true)!==0x4e4f534a) throw Error('Invalid GLB');
-  const spec=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,view.getUint32(12,true))));
+  const jsonLength=view.getUint32(12,true);
+  const binOffset=20+jsonLength;
+  if(jsonLength%4 || binOffset+8>buffer.byteLength || view.getUint32(binOffset+4,true)!==0x004e4942 ||
+    binOffset+8+view.getUint32(binOffset,true)!==totalLength) throw Error('Invalid GLB chunk layout');
+  const spec=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,20,jsonLength)));
   if(spec.extensionsRequired?.length || spec.extensionsUsed?.length || !spec.meshes?.length ||
     [...(spec.buffers??[]),...(spec.images??[])].some(item=>item.uri)) throw Error('Expected local core glTF');
+}
+
+
+export function assertNativeAsset(buffer:ArrayBuffer){
+  assertNativeAssetMetadata(buffer,buffer.byteLength);
+}
+
+// The native API loads the binary itself. Read only the GLB JSON and BIN header first
+// on servers that support byte ranges, and use the old full check everywhere else.
+export async function preflightNativeAsset(url:string, signal:AbortSignal){
+  const lastByte=131071;
+  const response=await fetch(url,{signal,headers:{Range:'bytes=0-'+lastByte}});
+  if(response.status===200){
+    assertNativeAsset(await response.arrayBuffer());
+    return;
+  }
+  if(response.status===206){
+    const range=/^bytes 0-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')??'');
+    if(range){
+      const end=Number(range[1]), total=Number(range[2]);
+      if(Number.isSafeInteger(total) && end===Math.min(lastByte,total-1)){
+        const bytes=await response.arrayBuffer();
+        signal.throwIfAborted();
+        if(bytes.byteLength===end+1){
+          try{
+            assertNativeAssetMetadata(bytes,total);
+            return;
+          }catch{
+            // Incomplete JSON or invalid range response: use the full check below.
+          }
+        }
+      }
+    }
+    if(!response.bodyUsed) await response.body?.cancel();
+  }else if(response.status!==416){
+    throw Error('Model unavailable');
+  }
+
+  signal.throwIfAborted();
+  const full=await fetch(url,{signal,cache:'reload'});
+  if(full.status!==200) throw Error('Model unavailable');
+  assertNativeAsset(await full.arrayBuffer());
 }
