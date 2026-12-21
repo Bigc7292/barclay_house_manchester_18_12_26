@@ -17,6 +17,7 @@ interface Pos {
 }
 
 interface ExploreFloatingPadsProps {
+  dockRef: React.RefObject<HTMLDivElement | null>;
   camStats: Map3DCameraStats;
   orbitActive: boolean;
   lookOpen: boolean;
@@ -46,7 +47,7 @@ function clampPos(pos: Pos, el: HTMLElement | null, container: HTMLElement | nul
   const ew = el.offsetWidth;
   const eh = el.offsetHeight;
   const maxX = Math.max(8, cw - ew - 8);
-  const maxY = Math.max(8, ch - eh - 88);
+  const maxY = Math.max(8, ch - eh - 8);
   return {
     x: Math.round(Math.max(8, Math.min(maxX, pos.x))),
     y: Math.round(Math.max(8, Math.min(maxY, pos.y))),
@@ -125,6 +126,7 @@ function useDraggablePad(
 }
 
 export function ExploreFloatingPads({
+  dockRef,
   camStats,
   orbitActive,
   lookOpen,
@@ -141,6 +143,7 @@ export function ExploreFloatingPads({
   const lookElRef = useRef<HTMLDivElement>(null);
   const moveElRef = useRef<HTMLDivElement>(null);
 
+  const [dockInset, setDockInset] = useState(88);
   const [lookPos, setLookPos] = useState<Pos | null>(null);
   const [movePos, setMovePos] = useState<Pos | null>(null);
 
@@ -150,6 +153,22 @@ export function ExploreFloatingPads({
 
   const lookPadRef = useRef<HTMLDivElement>(null);
   const movePadRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    const viewport = containerRef.current?.parentElement;
+    if (!dock || !viewport) return;
+    const update = () => {
+      const area = viewport.getBoundingClientRect();
+      const dockTop = dock.getBoundingClientRect().top;
+      setDockInset(Math.max(8, Math.min(area.height - 42, Math.ceil(area.bottom - dockTop + 8))));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(dock);
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, [dockRef]);
 
   const previousSize=useRef({w:0,h:0});
   useLayoutEffect(() => {
@@ -176,8 +195,8 @@ export function ExploreFloatingPads({
           const seed =
             scale(prev) ??
             (isCompact
-              ? { x: 12, y: Math.max(12, ch - h - 44) }
-              : { x: cw - w - 12, y: Math.max(12, ch - h - 108) });
+              ? { x: 12, y: Math.max(12, ch - h - 12) }
+              : { x: cw - w - 12, y: Math.max(12, ch - h - 12) });
           return clampPos(seed, moveElRef.current, c);
         });
       }
@@ -199,6 +218,7 @@ export function ExploreFloatingPads({
   const lookStickIdRef = useRef<number | null>(null);
   const moveStickIdRef = useRef<number | null>(null);
   const zoomIdRef = useRef<number | null>(null);
+  const zoomDirectionRef = useRef(0);
   const taps = useRef(Array.from({length:3},()=>({start:0,timer:0})));
   const stopChannel = useCallback((channel: number, updatePuck = true) => {
     window.clearTimeout(taps.current[channel].timer);
@@ -277,14 +297,18 @@ export function ExploreFloatingPads({
     zoomIdRef.current = e.pointerId;
     begin(0);
     e.currentTarget.setPointerCapture(e.pointerId);
-    motionVectorRef.current.zoomRate = rate;
-    onMotionActiveChange(true);
+    zoomDirectionRef.current = rate;
+    taps.current[0].timer = window.setTimeout(() => {
+      motionVectorRef.current.zoomRate = rate;
+      onMotionActiveChange(true);
+    }, 110);
   };
   const endZoomHold = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (zoomIdRef.current !== e.pointerId) return;
-    zoomIdRef.current = null;
-    if (e.type === 'pointerup') release(0);
-    else stopChannel(0);
+    const rate = zoomDirectionRef.current;
+    const quickTap = e.type === 'pointerup' && motionVectorRef.current.zoomRate === 0;
+    stopChannel(0);
+    if (quickTap) onDispatchNav({type:'zoom',factor:rate < 0 ? .86 : 1.16});
   };
 
   // Unused Map3DNavCommand type reference guard is clean
@@ -294,7 +318,7 @@ export function ExploreFloatingPads({
   };
 
   return (
-    <div ref={containerRef} className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
+    <div ref={containerRef} style={{bottom:dockInset}} className="pointer-events-none absolute inset-x-0 top-0 z-20 overflow-hidden">
       {/* 1. Retractable & Movable LOOK Tab (main > div:nth-of-type(2) > div:nth-of-type(1)) */}
       <div
         ref={lookElRef}
@@ -303,7 +327,7 @@ export function ExploreFloatingPads({
             ? { left: lookPos.x, top: lookPos.y }
             : { right: 12, top: 12 }
         }
-        className="pointer-events-auto absolute max-h-[calc(100%-96px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
+        className="pointer-events-auto absolute max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
       >
         {!lookOpen ? (
           <div
@@ -349,6 +373,38 @@ export function ExploreFloatingPads({
                   <ChevronUp className="h-3.5 w-3.5" />
                 </button>
               </div>
+            </div>
+
+            {/* Hold-to-Zoom +/- */}
+            <div className="grid grid-cols-2 gap-1">
+              <button
+                type="button"
+                onPointerDown={startZoomHold(-1.15)}
+                onPointerUp={endZoomHold}
+                onPointerCancel={endZoomHold}
+                onLostPointerCapture={endZoomHold}
+                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:0.86}); }}
+                title="Hold to zoom in"
+                aria-label="Zoom in"
+                className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
+              >
+                <ZoomIn className="h-3.5 w-3.5" />
+                <span>In</span>
+              </button>
+              <button
+                type="button"
+                onPointerDown={startZoomHold(1.15)}
+                onPointerUp={endZoomHold}
+                onPointerCancel={endZoomHold}
+                onLostPointerCapture={endZoomHold}
+                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:1.16}); }}
+                title="Hold to zoom out"
+                aria-label="Zoom out"
+                className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
+              >
+                <ZoomOut className="h-3.5 w-3.5" />
+                <span>Out</span>
+              </button>
             </div>
 
             {/* 1-Finger Orbit & Tilt Touchpad */}
@@ -406,37 +462,7 @@ export function ExploreFloatingPads({
               </div>
             </div>
 
-            {/* Hold-to-Zoom +/- */}
-            <div className="grid grid-cols-2 gap-1">
-              <button
-                type="button"
-                onPointerDown={startZoomHold(-1.15)}
-                onPointerUp={endZoomHold}
-                onPointerCancel={endZoomHold}
-                onLostPointerCapture={endZoomHold}
-                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:0.86}); }}
-                title="Hold to zoom in"
-                aria-label="Zoom in"
-                className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
-              >
-                <ZoomIn className="h-3.5 w-3.5" />
-                <span>In</span>
-              </button>
-              <button
-                type="button"
-                onPointerDown={startZoomHold(1.15)}
-                onPointerUp={endZoomHold}
-                onPointerCancel={endZoomHold}
-                onLostPointerCapture={endZoomHold}
-                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:1.16}); }}
-                title="Hold to zoom out"
-                aria-label="Zoom out"
-                className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
-              >
-                <ZoomOut className="h-3.5 w-3.5" />
-                <span>Out</span>
-              </button>
-            </div>
+
 
             {/* Quick 360° Orbit & District Overview */}
             <div className="grid grid-cols-2 gap-1">
@@ -471,7 +497,7 @@ export function ExploreFloatingPads({
             ? { left: movePos.x, top: movePos.y }
             : { left: 12, bottom: 48 }
         }
-        className="pointer-events-auto absolute max-h-[calc(100%-96px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
+        className="pointer-events-auto absolute max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
       >
         {!moveOpen ? (
           <div

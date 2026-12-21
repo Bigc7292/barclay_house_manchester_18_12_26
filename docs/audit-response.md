@@ -65,3 +65,5 @@ A survey-linked digital twin, live leasing integration and reusable multi-proper
 Baseline and rollback: e8284bafd55e4bd89b70102fc7d525a899a1fd3e. Restore both touch commits by reverting them on this preview branch; leave main alone. Both rear wall sections and the north=off comparison stay unchanged.
 
 At 740 x 360 the expanded Google Maps dock blocked the LOOK zoom targets. LOOK and MOVE now close the expanded dock, the dock closes the pads, and short viewports constrain pad height with space for the compact dock. Pointer ownership, cancellation, lost capture, tab hiding and retraction stop pad movement; keyboard zoom still works. Camera telemetry is grouped instead of driving React on every Maps property event. Apartment canvas taps use pointer input without treating drag or multi-touch as interactions. Check portrait and short landscape on the protected deployment; no measured frame-rate or physical-device claim.
+
+Browser follow-up: measure the actual rendered dock exclusion (compact or expanded), open only one pad at a time, keep Zoom above the Look touchpad, and use a discrete quick zoom distinct from the sustained hold. Production stays unchanged.

@@ -318,6 +318,7 @@ export default function App() {
   const [motionActive, setMotionActive] = useState(false);
 
   const [routeCardOpen, setRouteCardOpen] = useState(true);
+  const mapDockRef = useRef<HTMLDivElement>(null);
   const [dockOpen, setDockOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
@@ -1145,13 +1146,14 @@ export default function App() {
         {/* Split Draggable & Retractable Look + Move Pads (Google Maps 3D mode) */}
         {!tourActive && !exterior && viewMode === 'map3d' && (
           <ExploreFloatingPads
+            dockRef={mapDockRef}
             camStats={camStats}
             orbitActive={orbitActive}
             lookOpen={lookOpen}
             moveOpen={moveOpen}
             motionVectorRef={motionVectorRef}
-            onLookOpenChange={open=>{setLookOpen(open); if(open)setDockOpen(false);}}
-            onMoveOpenChange={open=>{setMoveOpen(open); if(open)setDockOpen(false);}}
+            onLookOpenChange={open=>{setLookOpen(open); if(open){setDockOpen(false);setMoveOpen(false);}}}
+            onMoveOpenChange={open=>{setMoveOpen(open); if(open){setDockOpen(false);setLookOpen(false);}}}
             onToggleOrbit={() => {
               const next = !orbitActive;
               setOrbitActive(next);
@@ -1706,6 +1708,7 @@ export default function App() {
 
         {/* Collapsible Bottom Architectural Control Dock — shrinks to a compact tab bar when retracted */}
         {!tourActive && !exterior && <div
+          ref={mapDockRef}
           className={`pointer-events-none absolute right-0 bottom-9 left-0 z-30 flex flex-col px-3 sm:bottom-8 sm:items-center sm:px-6 ${
             dockOpen ? 'items-center' : 'items-end'
           }`}
