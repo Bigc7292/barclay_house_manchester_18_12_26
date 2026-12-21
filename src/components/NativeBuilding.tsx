@@ -16,7 +16,10 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
     let detach:(()=>void)|undefined;
     async function place(host:HTMLElement){
       try{
-        const url=new URL(nativeProjectAsset,location.origin).href;
+        const asset=new URL(nativeProjectAsset,location.origin);
+        // Avoid reusing an earlier native material finish cached under the same GLB path.
+        asset.searchParams.set('finish','night-grade-v1');
+        const url=asset.href;
         await preflightNativeAsset(url, request.signal);
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off');
