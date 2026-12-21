@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { assertNativeAsset, attachReplacement, nativeAsset } from '../utils/nativeReplacement';
+import { assertNativeAsset, attachReplacement, nativeProjectAsset } from '../utils/nativeReplacement';
 
-// Keep the old project view available with yard=off even after switching modes.
+// Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
 const requestedNorth=new URLSearchParams(location.search).get('north')??'full';
 const yardTrial=requestedYard==='off'?null:
@@ -16,8 +16,7 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
     let detach:(()=>void)|undefined;
     async function place(host:HTMLElement){
       try{
-        const finish=yardTrial==='clean' && new URLSearchParams(location.search).get('finish')!=='legacy';
-        const url=new URL(finish?'/hybrid/west-finish.glb':nativeAsset,location.origin).href;
+        const url=new URL(nativeProjectAsset,location.origin).href;
         const response=await fetch(url,{signal:request.signal});
         if(!response.ok)throw Error('Model unavailable');
         assertNativeAsset(await response.arrayBuffer());
