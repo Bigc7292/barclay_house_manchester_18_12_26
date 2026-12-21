@@ -9,3 +9,12 @@ export type BuildingView = keyof typeof views;
 export function buildingView(key: string | null): BuildingView {
   return key && Object.hasOwn(views, key) ? (key as BuildingView) : 'building';
 }
+
+/** A bare link opens the Maps street preset; explicit and legacy detail links still work. */
+export function initialStandaloneBuilding(params: URLSearchParams): boolean {
+  const space = params.get('space');
+  if (space === 'building') return true;
+  return space === 'map3d' && params.get('model') !== 'google' &&
+    !params.has('camera') && !params.has('destination') &&
+    ['entrance', 'facade', 'canal'].includes(params.get('preset') ?? '');
+}

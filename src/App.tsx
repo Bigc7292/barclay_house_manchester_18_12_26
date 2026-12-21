@@ -1,7 +1,7 @@
 import {readPose} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
-import { buildingView } from './data/buildingViews';
+import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
@@ -234,13 +234,7 @@ export default function App() {
     window.addEventListener('keydown',exit);
     return ()=>window.removeEventListener('keydown',exit);
   },[clear]);
-  const [showBuilding, setShowBuilding] = useState(() => {
-    const params = new URLSearchParams(location.search);
-    const detail=params.get('preset');
-    const projectDetail=params.get('space')==='map3d' && !params.has('camera') && !params.has('destination')
-      && params.get('model')!=='google' && ['entrance','facade','canal'].includes(detail??'');
-    return projectDetail || params.get('space') === 'building' || (!params.has('space') && !params.has('preset'));
-  });
+  const [showBuilding, setShowBuilding] = useState(() => initialStandaloneBuilding(params));
   const [buildingPreset,setBuildingPreset] = useState(() => buildingView(params.get('preset')==='facade'?'front':params.get('preset')));
   const [viewMode, setViewMode] = useState<AppViewMode>(initialUrlState.viewMode);
   const exterior = viewMode === 'map3d' && showBuilding;

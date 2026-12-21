@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { BoxGeometry, Color, Group, Mesh, MeshStandardMaterial, Texture } from 'three';
+import { captureExteriorMasonry, setExteriorMasonryTime } from './exteriorMasonry';
+
+test('daylight only softens exterior stone and faience, with exact Night restoration', () => {
+  const mesh = new Group();
+  const geometry = new BoxGeometry();
+  const originals = ['MAT_Facade_Limestone', 'MAT_Arch_Rustication', 'Portland_stone.001',
+    'Portland stone carved entrance relief', 'Burmantofts_white_glazed_faience.001',
+    'Dressed stone courses.001', 'F04 carved faience',
+    'MAT_Canal_Render', 'Glass_dark', 'MAT_Mullions_DarkSteel', 'Roof.001', 'BH_Joint_Cavity_Test'];
+  const albedo = new Texture();
+  const normal = new Texture();
+  const base = new Color(0.68, 0.61, 0.57);
+  const materials = originals.map(name => new MeshStandardMaterial({
+    name, color: base.clone(), map: albedo, normalMap: normal, roughness: 0.78,
+  }));
+  mesh.add(new Mesh(geometry, materials));
+  mesh.add(new Mesh(geometry, materials[0]));
+  const captured = captureExteriorMasonry(mesh);
+  assert.equal(captured.size, 7);
+  const samples = new Set<number>();
+  for (const time of ['morning', 'noon', 'golden'] as const) {
+    setExteriorMasonryTime(captured, time);
+    samples.add(materials[0].color.r);
+    for (const material of materials.slice(0, 7)) {
+      assert.ok(material.color.r < base.r && material.color.r > base.r * 0.5);
+      assert.equal(material.map, albedo);
+      assert.equal(material.normalMap, normal);
+      assert.equal(material.roughness, 0.78);
+    }
+    for (const material of materials.slice(7)) assert.ok(material.color.equals(base));
+  }
+  assert.equal(samples.size, 3);
+  setExteriorMasonryTime(captured, 'noon');
+  setExteriorMasonryTime(captured, 'noon');
+  assert.equal(materials[0].color.r, base.r * 0.58);
+  setExteriorMasonryTime(captured, 'night');
+  for (const material of materials) assert.ok(material.color.equals(base));
+});
