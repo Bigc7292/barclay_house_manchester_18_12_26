@@ -82,8 +82,15 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
   const path=yardPath(trial);
   const rings=path.length?[path]:[];
   if(trial==='clean') rings.push(yardEdges());
-  const north=northInteriorPath(northTrial);
+  // north=full tests both rear sections as separate convex rings.
+  // Keep the shared edge at vertex 10 and all clearance on the building side.
+  const north=northInteriorPath(northTrial==='full'?'inside':northTrial);
   if(north.length) rings.push(north);
+  if(northTrial==='full'){
+    const [x,z]=BARCLAY_FOOTPRINT_XZ[11];
+    const [u,v]=BARCLAY_FOOTPRINT_XZ[10];
+    rings.push(yardRing([[x,z],[u,v],[u,v+2],[x,z+2]]));
+  }
   // Display clearance only. Follow the two east wall segments separately
   // so the recessed access between them stays outside the masks.
   if(east && trial==='clean'){
