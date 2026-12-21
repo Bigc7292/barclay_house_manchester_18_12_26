@@ -58,7 +58,7 @@ export function buildEscape() {
     }
   }
   function landing(z,y,outer) {
-    const min=outer?.29:.035,max=fit[2], span=.82;
+    const min=outer ? .29 : .035,max=fit[2], span=.82;
     slab(z,y,(min+max)/2,span,max-min,deck,.71);
     guard(z-span/2,z+span/2,y,y,max,3);
     if (!outer) {

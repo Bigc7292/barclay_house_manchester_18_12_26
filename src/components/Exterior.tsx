@@ -15,7 +15,7 @@ import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
 
-import { views, type BuildingView } from '../data/buildingViews';
+import { views, westEscapeReviewAsset, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
   root.traverse((o) => {
@@ -38,12 +38,14 @@ export function Exterior({
   onView,
   enter,
   touring,
+  westEscapeReview,
 }: {
   view: BuildingView;
   time: TimeOfDayKey;
   onView: (v: BuildingView) => void;
   enter: () => void;
   touring: boolean;
+  westEscapeReview: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
@@ -254,7 +256,7 @@ export function Exterior({
     observer.observe(el);
     resize();
     new GLTFLoader()
-      .loadAsync(nativeAsset)
+      .loadAsync(westEscapeReview ? westEscapeReviewAsset : nativeAsset)
       .then(async ({ scene: model }) => {
         await shadeModel(model,nativeAsset,0.26);
         if (disposed) {
@@ -267,10 +269,10 @@ export function Exterior({
         if (origin) model.position.sub(origin.position);
         scene.add(model);
         // Preserve original context extents if the optional west detail extends the model.
-        model.updateWorldMatrix(true,false);
-        const bounds = model.children.reduce((box,child)=>
+        if (westEscapeReview) model.updateWorldMatrix(true,false);
+        const bounds = westEscapeReview ? model.children.reduce((box,child)=>
           child.name==='BarclayWestFireEscape' && child.userData.barclayVisibility==='authored'
-            ? box : box.expandByObject(child),new T.Box3());
+            ? box : box.expandByObject(child),new T.Box3()) : new T.Box3().setFromObject(model);
         if (!bounds.isEmpty()) {
           const body = model.getObjectByName('HERO_body');
           const base = body ? new T.Box3().setFromObject(body) : bounds;
@@ -341,7 +343,7 @@ export function Exterior({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [retry]);
+  }, [retry,westEscapeReview]);
   useEffect(() => api.current?.aim(view), [view, retry]);
   useEffect(() => api.current?.light(time), [time, retry]);
   useEffect(() => api.current?.water(showWater && !touring), [showWater,touring,retry]);
@@ -354,6 +356,7 @@ export function Exterior({
   return (
     <section
       data-scene-ready={!status}
+      data-west-escape-review={westEscapeReview ? 'on' : undefined}
       data-exterior-controls={!touring}
       className="exterior-layout absolute inset-0"
       style={{
@@ -424,7 +427,7 @@ export function Exterior({
         </div>}
         <div className="exterior-view-dock flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
           <div className="flex flex-wrap justify-center">
-            {(Object.keys(views) as BuildingView[]).map((k) => (
+            {(Object.keys(views) as BuildingView[]).filter(k=>westEscapeReview || k!=='west-stair-review').map((k) => (
               <button
                 key={k}
                 aria-pressed={view === k}

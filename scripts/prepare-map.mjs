@@ -53,9 +53,7 @@ native.writeUInt32LE(native.length,8);
 native.writeUInt32LE(aligned.length,12);
 fs.writeFileSync('public/hybrid/barclay-maps.glb',native);
 await import('./heritage-depth.mjs');
-if (process.env.BARCLAY_WEST_ESCAPE === '1') {
-  const {appendEscape}=await import('./west-escape.mjs');
-  const path='public/hybrid/heritage-depth.glb';
-  fs.writeFileSync(path,appendEscape(fs.readFileSync(path)));
-}
+const {appendEscape}=await import('./west-escape.mjs');
+fs.writeFileSync('public/hybrid/heritage-west-escape.glb',
+  appendEscape(fs.readFileSync('public/hybrid/heritage-depth.glb')));
 await import('./west-finish.mjs');
