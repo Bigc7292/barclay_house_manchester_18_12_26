@@ -4,23 +4,21 @@ import {readModel,writeModel} from './entrance-marked.mjs';
 // April 2025 street image and full frontage show matching slender, continuous
 // piers immediately flanking the central window stack, unlike the misplaced
 // broad right pier in the reference GLB. Fits below are model coordinates, not
-// site dimensions; only shallow macro-fluting is asserted by the photos.
+// site dimensions. Match the neighboring plain faced family, not full width.
 const A=.9969/Math.hypot(.9969,.0783),B=.0783/Math.hypot(.9969,.0783);
 const U=new Vector3(A,0,B),N=new Vector3(-B,0,A);
 const BAYS=[
   {name:'HERO_central_pilaster_left',centre:-5.72125,gap:[-5.88465,-5.55785]},
   {name:'HERO_central_pilaster_right',centre:-4.15425,gap:[-4.31765,-3.99085]}
 ];
-// Depths remain behind the original right pilaster/cap face. Side returns root
-// into the existing faience panel; the shaft runs across all three window rows.
+// The neighboring 0.760-wide pier profile would obstruct the original 0.3268
+// stone gaps. The broad plane is 0.286 across, plus 0.009 on either side.
+// Keep only straight rectangular shoulder relief at the head and foot.
+const HALF=.152, EDGE=.009;
 const PROFILE=[
-  [5.763,.143,12.453,false],[5.790,.146,12.475,false],[5.858,.146,12.475,false],
-  [5.892,.132,12.452,false],[5.954,.132,12.442,false],[6.003,.109,12.427,true],
-  [15.425,.109,12.427,true],[15.479,.125,12.448,false],[15.523,.126,12.456,false],
-  [15.549,.142,12.481,false],[15.638,.142,12.481,false],[15.671,.148,12.496,false],
-  [15.728,.148,12.496,false],[15.751,.141,12.478,false]
+  [5.763,12.454],[5.790,12.471],[5.875,12.471],[5.896,12.456],
+  [15.472,12.456],[15.492,12.471],[15.729,12.471],[15.751,12.454],
 ];
-
 function shaft({centre,gap}){
   const positions=[],faces=[];
   const add=(x,y,d)=>{
@@ -28,14 +26,10 @@ function shaft({centre,gap}){
     if(u<=gap[0]+.01||u>=gap[1]-.01)throw Error('Central pier overlaps existing opening');
     return positions.push([A*u-B*d,y,B*u+A*d])-1;
   };
-  const rings=PROFILE.map(([y,w,d,fluted])=>{
-    // A bevel and three shallow rounded flute facets, not details borrowed
-    // from an unrelated stone column. Common ring count keeps continuity.
-    const facets=[[-.88,0],[-.70,0],[-.56,0],[-.45,-1],[-.34,0],
-      [-.14,0],[0,-1],[.14,0],[.34,0],[.45,-1],[.56,0],[.70,0],[.88,0]];
-    const front=facets.map(([x,z])=>add(w*x,y,d+(fluted?z*.016:0)));
-    return [add(-w,y,12.270),add(-w,y,d-.020),...front,add(w,y,d-.020),add(w,y,12.270)];
-  });
+  const rings=PROFILE.map(([y,d])=>[
+    add(-HALF,y,12.270),add(-HALF,y,d-EDGE),add(-HALF+EDGE,y,d),
+    add(HALF-EDGE,y,d),add(HALF,y,d-EDGE),add(HALF,y,12.270),
+  ]);
   const n=rings[0].length;
   for(let k=0;k<rings.length-1;k++)for(let i=0;i<n;i++){
     const j=(i+1)%n,a=rings[k],b=rings[k+1];
@@ -53,16 +47,19 @@ function shaft({centre,gap}){
   }
   if(Math.abs(volume)<1e-10)throw Error('Unoriented central pier');
   if(volume<0)for(const tri of faces)tri.reverse();
-  const pos=Float32Array.from(positions.flat()),idx=Uint16Array.from(faces.flat());
-  const g=new BufferGeometry().setAttribute('position',new BufferAttribute(pos,3));
-  g.setIndex(new BufferAttribute(idx,1));g.computeVertexNormals();
-  const normal=g.getAttribute('normal').array, tangent=new Float32Array(positions.length*4);
-  for(let i=0;i<positions.length;i++){
+  // Split bevel/web normals so the main stone face is genuinely flat.
+  const shared=new BufferGeometry().setAttribute('position',new BufferAttribute(Float32Array.from(positions.flat()),3));
+  shared.setIndex(new BufferAttribute(Uint16Array.from(faces.flat()),1));
+  const g=shared.toNonIndexed(); g.computeVertexNormals();
+  const pos=g.getAttribute('position').array,count=pos.length/3;
+  const idx=Uint16Array.from({length:count},(_,i)=>i);
+  const normal=g.getAttribute('normal').array,tangent=new Float32Array(count*4);
+  for(let i=0;i<count;i++){
     const n=new Vector3().fromArray(normal,i*3),t=U.clone().addScaledVector(n,-n.dot(U));
     if(t.lengthSq()<1e-9)t.set(0,1,0).addScaledVector(n,-n.y);
     tangent.set([...t.normalize().toArray(),1],4*i);
   }
-  return {pos,idx,normal,tangent,uv:Float32Array.from(positions.flatMap(([x,y,z])=>[(A*x+B*z)/2,y/2]))};
+  return {pos,idx,normal,tangent,uv:Float32Array.from(Array.from({length:count},(_,i)=>[(A*pos[3*i]+B*pos[3*i+2])/2,pos[3*i+1]/2]).flat())};
 }
 
 export function appendCentralPilasters(file){
@@ -130,7 +127,7 @@ export function appendCentralPilasters(file){
       TANGENT:put(tangent,'VEC4',4,5126,34962)};
     const indices=put(idx,'SCALAR',1,5123,34963);
     const mesh=doc.meshes.push({name:b.name,primitives:[{attributes,indices,material,mode:4}]})-1;
-    scene.nodes.push(doc.nodes.push({name:b.name,mesh,extras:{source:'April 2025 Street View and front frontage; indicative full-height profile'}})-1);
+    scene.nodes.push(doc.nodes.push({name:b.name,mesh,extras:{source:'April 2025 Street View and front frontage; plain rectangular profile fitted to the original gaps'}})-1);
   }
   return writeModel(model);
 }

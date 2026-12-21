@@ -217,6 +217,23 @@ test('paired centre piers reveal the original glazing without cutting new openin
     assert.deepEqual(hits.map(h=>h?.object.name),pair.map(p=>p.name));
     assert.ok(Math.abs(hits[0].point.dot(n)-hits[1].point.dot(n))<1e-5);
   }
+  for(const [i,centre] of [-5.72125,-4.15425].entries()){
+    const p=pair[i].geometry.getAttribute('position'),v=new Vector3();
+    const halfGap=.1634, nominalWidth=.304;
+    let left=Infinity,right=-Infinity;
+    for(let k=0;k<p.count;k++){
+      const x=v.fromBufferAttribute(p,k).applyMatrix4(pair[i].matrixWorld).dot(u);
+      left=Math.min(left,x);right=Math.max(right,x);
+    }
+    assert.ok(Math.abs(right-left-nominalWidth)<1e-5);
+    assert.ok(left>centre-halfGap+.01 && right<centre+halfGap-.01);
+    for(const y of [7.8,11.8,14.5])for(const dx of [-.140,-.083,0,.083,.140]){
+      const hit=sample(centre+dx,y);
+      assert.equal(hit?.object.name,pair[i].name);
+      assert.ok(Math.abs(hit.point.dot(n)-12.456)<1e-5,'single constant-depth plane replaces flutes');
+      assert.ok(hit.face.normal.dot(n)>.99999,'plane carries flat geometric normals');
+    }
+  }
   for(const y of [7.8,11.8,14.5]){
     for(const x of [-6.504,-4.937,-3.37]){
       assert.match(sample(x,y)?.object.material.name,/Window_frame_black_metal|Glass_dark/);

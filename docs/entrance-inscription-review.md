@@ -111,3 +111,18 @@ revealed glass is original model geometry, not a newly drawn opening.
 Only this pair, the old right assembly and the rosette are affected.
 Revert the pair and level commits to restore the 2f488b9 Building finish;
 Google Maps, entrances, and interiors are not part of this release.
+
+### Plain centre pier profile update
+
+The blue markup identifies the two former fluted shafts; the red examples
+identify the plain, broader neighboring style. In the source façade model
+the central masonry gaps are each 0.3268 units wide; repeating the original
+0.760-unit wide pier there would hide about 0.217 units of adjacent glazing
+on each side. Keep the existing symmetrical centres, fit 0.304-unit bodies
+with a flat 0.286-unit stone face and small perimeter bevels, and limit the
+depth to preserve the adjoining window reveals in oblique views. A simple
+rectangular head and foot replace the former sculpted/fluted profile.
+No windows, ornaments, or façade centres move. These are modeled-fit
+dimensions, not measured site dimensions. The finish change is confined to
+the Building asset and can be reverted independently; native Maps is not
+changed.
