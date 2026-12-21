@@ -54,5 +54,5 @@ native.writeUInt32LE(aligned.length,12);
 fs.writeFileSync('public/hybrid/barclay-maps.glb',native);
 await import('./heritage-depth.mjs');
 await import('./west-finish.mjs');
-const {generateLintelReview}=await import('./generate-lintel-review.mjs');
-await generateLintelReview();
+const {generateBuildingEntrance}=await import('./generate-lintel-review.mjs');
+await generateBuildingEntrance();

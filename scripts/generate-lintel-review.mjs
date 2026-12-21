@@ -3,6 +3,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {seatEntranceLettering} from './entrance-lintel.mjs';
 import {appendMarkedEntrance,withBakedCounts} from './entrance-marked.mjs';
+import {appendEntranceLedge} from './entrance-arch-ledge.mjs';
+import {appendRbRelief} from './entrance-rb-cartouches.mjs';
 
 export function appendLintelReview(file) {
   const end=20+file.readUInt32LE(12);
@@ -28,18 +30,17 @@ export function appendLintelReview(file) {
   return Buffer.concat([header,aligned,file.subarray(end)]);
 }
 
-export async function generateLintelReview() {
-  const source='/hybrid/heritage-depth.glb';
-  const positioned=appendLintelReview(fs.readFileSync('public'+source));
-  const {read,bake}=await import('./bake-visibility.mjs');
-  for(const historic of [false,true]){
-    const target=historic?'/hybrid/heritage-lintel-historic.glb':'/hybrid/heritage-lintel.glb';
-    const variant=appendMarkedEntrance(positioned,historic);
-    const {counts,bytes}=bake(await read(target,variant),128,true);
-    if(bytes.length!==counts.reduce((a,b)=>a+b,0))throw Error('Entrance AO layout mismatch');
-    fs.writeFileSync('public'+target,withBakedCounts(variant,counts));
-    fs.writeFileSync('public'+target.replace('.glb','-visibility.bin'),bytes);
-    console.log('Entrance AO variant',historic?'historic':'current',bytes.length);
-  }
+export function buildOpenEntrance(file) {
+  return appendRbRelief(appendEntranceLedge(appendMarkedEntrance(appendLintelReview(file))));
 }
-if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await generateLintelReview();
+export async function generateBuildingEntrance() {
+  const source='/hybrid/heritage-depth.glb', target='/hybrid/heritage-entrance.glb';
+  const model=buildOpenEntrance(fs.readFileSync('public'+source));
+  const {read,bake}=await import('./bake-visibility.mjs');
+  const {counts,bytes}=bake(await read(target,model),128,true);
+  if(bytes.length!==counts.reduce((sum,n)=>sum+n,0))throw Error('Building entrance AO layout mismatch');
+  fs.writeFileSync('public'+target,withBakedCounts(model,counts));
+  fs.writeFileSync('public/hybrid/heritage-entrance-visibility.bin',bytes);
+  console.log('Building entrance AO',bytes.length);
+}
+if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) await generateBuildingEntrance();

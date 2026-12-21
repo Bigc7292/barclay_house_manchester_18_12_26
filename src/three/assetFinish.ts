@@ -10,16 +10,15 @@ const visibilityBytes = makeFinishCache<string, Uint8Array>(async url => {
 });
 
 // Always leave the original GLTF intact if an asset is updated or unavailable.
-export async function shadeModel(root:T.Object3D,url:string,strength=0.33,entranceVariant?:'current'|'historic') {
+export async function shadeModel(root:T.Object3D,url:string,strength=0.33,buildingEntrance=false) {
   const layout=index[url];
   if(!layout)return;
-  const marked=entranceVariant && url==='/hybrid/heritage-depth.glb';
-  const sidecar=entranceVariant==='historic'?'/hybrid/heritage-lintel-historic-visibility.bin':'/hybrid/heritage-lintel-visibility.bin';
-  if(marked && root.userData.barclayMarkedEntrance!==entranceVariant)return;
+  const marked=buildingEntrance && url==='/hybrid/heritage-depth.glb';
+  if(marked && root.userData.barclayMarkedEntrance!=='historic')return;
   const counts=marked ? root.userData.entranceAoCounts as readonly number[] | undefined : layout.counts;
   if(!Array.isArray(counts)||counts.length>160||
     counts.some(n=>typeof n!=='number'||!Number.isInteger(n)||n<1||n>100000))return;
-  const bytes = await visibilityBytes(marked?sidecar:'/finish/visibility.bin?v=128b');
+  const bytes = await visibilityBytes(marked?'/hybrid/heritage-entrance-visibility.bin':'/finish/visibility.bin?v=128b');
   if(!bytes)return;
   const meshes:T.Mesh[]=[];
   root.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o)});

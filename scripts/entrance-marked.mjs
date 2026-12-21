@@ -139,7 +139,7 @@ function createEditor(model){
   return {clipNode,appendGeometry};
 }
 
-function geometry(historic){
+function geometry(){
   const groups=new Map(),Y=new Vector3(0,1,0);
   const palette={
     stone:['Portland stone entrance profiles',[.57,.53,.45,1]],
@@ -234,7 +234,7 @@ function geometry(historic){
     bead('relief',x,y,.661,.128,.033,.038,k%2?-.26:.26);
   }
   block('ground',X,.036,.465,2.44,.072,.64);
-  if(historic){
+  {
     const gl=17.733,gr=19.8,gb=3.80,gt=4.77,z=.371;
     for(const y of [gb,4.106,4.492,gt])link('lead',[gl,y,z],[gr,y,z],.024,.026);
     for(let k=0;k<=4;k++){
@@ -266,23 +266,19 @@ function geometry(historic){
   return groups;
 }
 
-export function appendMarkedEntrance(file,historic=false) {
+export function appendMarkedEntrance(file) {
   const model=readModel(file), editor=createEditor(model);
-  let cut=[];
-  if(historic){
-    cut=editor.clipNode(['HERO_body','HERO_cornice','Heritage Window_frame_black_metal',
-      'Door_entrance_L_leaf','Door_entrance_R_leaf','Heritage Door_dark.001','Heritage Aged brass','Floor_01'],
-      box(17.58,.00,-3.25,19.96,3.403,.44));
-    if(!cut.includes('HERO_body')||!cut.includes('Door_entrance_L_leaf')||!cut.includes('Door_entrance_R_leaf')||!cut.includes('Floor_01')) {
-      throw Error('Historical door opening not verified in the source GLB');
-    }
+  const cut=editor.clipNode(['HERO_body','HERO_cornice','Heritage Window_frame_black_metal',
+    'Door_entrance_L_leaf','Door_entrance_R_leaf','Heritage Door_dark.001','Heritage Aged brass','Floor_01'],
+    box(17.58,.00,-3.25,19.96,3.403,.44));
+  if(!cut.includes('HERO_body')||!cut.includes('Door_entrance_L_leaf')||!cut.includes('Door_entrance_R_leaf')||!cut.includes('Floor_01')) {
+    throw Error('Photo-based door opening not verified in the source GLB');
   }
-  editor.appendGeometry(geometry(historic), historic?'EntranceMarkedHistorical':'EntranceMarkedCurrent');
+  editor.appendGeometry(geometry(),'EntranceMarkedHistorical');
   const scene=model.doc.scenes[model.doc.scene??0];
-  scene.extras={...(scene.extras??{}),barclayMarkedEntrance:historic?'historic':'current',localPortalChanges:cut};
+  scene.extras={...(scene.extras??{}),barclayMarkedEntrance:'historic',localPortalChanges:cut};
   return writeModel(model);
 }
-
 export function withBakedCounts(file,counts){
   const model=readModel(file), scene=model.doc.scenes[model.doc.scene??0];
   if(!scene.extras?.barclayMarkedEntrance)throw Error('Not an entrance variant');

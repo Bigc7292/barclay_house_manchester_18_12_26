@@ -1,41 +1,59 @@
-# Entrance review from the colour markup
+# Barclay House: open entrance and annotated front details
 
-- Closed reference: `?space=building&preset=entrance&tod=noon&lintelReview=1`.
-- Historic photo reference: add `&entranceReference=1`. The Entrance dock
-  states that stair depth is illustrative. Switching these states does not enter
-  a room or alter a live navigation/egress path.
-- Without the review flag, Building, the normal Maps asset, Google Original,
-  apartment views and basement stay as before. Share carries both active flags
-  in Building only. Revert this commit to return to the earlier lettering-only
-  review; omit the flag to return to the untouched ordinary model.
+The protected Building view has one exterior model. Open
+`?space=building&preset=entrance&tod=noon&model=project` for the close entrance, or
+change the preset to `front` for the complete frontage. The former `lintelReview`
+and `entranceReference` URL fields are ignored and stripped from links; old bookmarks
+retain their Building camera. The Maps overlay, original Google imagery, ordinary
+Maps GLBs, apartment models, and basement are not part of this change.
 
-## Markup inventory
+## What the annotated corrections change
 
-| Marked region | What the 3D review does |
+| Pins | Project change |
 | --- | --- |
-| Cyan at top | Separates the upper transom frame, groove strips and horizontal casing from the lettering lintel. The closed interpretation retains the existing divided glazing; historic adds the visually reconstructed diamond cames shown in the archival detail. |
-| Cyan jambs and crosspiece | Models layered inner reveals, narrow molding and a leaf-motif strap border. The exact original project BARCLAY HOUSE glyph mesh is placed below the glazing; no replacement font, backlight or spelling change. |
-| Pink pillar axis | Models two pilaster shafts, stepped faces, small upper capitals and pendant carving in relief. Sculptural wear and iconography are not reproduced as scanned originals. Pink dots are instructions about location, not a decorative pattern. |
-| Cyan at bottom and dark-blue/orange interior marks | Models a weathered threshold. Historic view alone opens a bounded doorway and shows a recessed stair-and-landing interpretation of the old photo. A local cut through the inherited solid face and crossing slab is necessary to see the modeled void. No colored handrail or blue bar is inferred. |
-| Foreground obstruction | No traffic light, post, signs, coloured strokes or reconstructed crowds added. |
+| 1–2 | Original low, simple disks are replaced by two modeled oval RB & Co. cartouches near the outer arch crowns, with leafy surround, lobed relief and local stone placement. The outlines are reference-fitted, not scanned. |
+| 3–6 | Four projecting inboard keystone tips end under the continuous stone ledge; the two outer peaks and nearby projecting bay glazing are kept. The ledge is a real modeled stepped profile. |
+| 7–9 | Three misplaced high stand-ins are removed from their original mesh instances. This is not a wholesale removal or reinterpretation of every actual carved panel on the frontage. |
 
-[ManchesterHistory photo 4](https://manchesterhistory.net/manchester/tours/tour7/barclayhouse4.jpg)
-is the archival detail behind the owner markup. The [existing front elevation E05B](https://docs.planning.org.uk/20210803/27/QKTOMYBCKT600/goza3b6sv2a2q83u.pdf)
-confirms surround proportions and lintel/transom order. [Gerald England's July 2025
-photo](https://www.geograph.org.uk/photo/8144686) shows closed doors, but not
-their exact modern finish, transom cames or stair depth. The models are
-reconstructions from visual evidence fitted to the project opening, not measured
-versions of today's entrance. No reference photo is used as a baked or projected texture.
+The doorway uses the single open reconstruction from the close reference: carved
+pilasters and pendant details, a separately framed geometric diamond transom,
+BARCLAY HOUSE in the original glyph geometry below the glass, the threshold and
+recessed stair and landing. No traffic post, marks, or other street foreground was
+recreated. It is not a survey of the stair or verification of today's access.
+These evidence limits live here, not in the Building UI.
 
-Two separate generated GLBs use the ordinary core format; existing data remain
-in each variant's BIN prefix. Two shallow mold lines break the inherited upper cap visually, without cutting its
-original stone. Only the historical option edits the aperture and inherited slab,
-with new cheek walls, treads and a rear landing. The review assets have separate
-128-view, exterior-only AO slices with exact traversal/count verification. The
-ordinary visibility index, shared binary, ordinary Building model and Maps GLBs
-are not overwritten by the review generator.
+[ManchesterHistory entrance photo 4](https://manchesterhistory.net/manchester/tours/tour7/barclayhouse4.jpg),
+[cartouche photo 5](https://manchesterhistory.net/manchester/tours/tour7/barclayhouse5.jpg),
+[existing elevation E05B](https://docs.planning.org.uk/20210803/27/QKTOMYBCKT600/goza3b6sv2a2q83u.pdf),
+the supplied straight-on reference and the owner's marked pin images inform the
+layout. [July 2025 street photo](https://www.geograph.org.uk/photo/8144686) corroborates
+the broad surround and transom order, not the as-built stair. No source image is
+embedded, projected, or packaged.
 
-Run `npm test`, `npm run lint`, and `npm run build`. Inspect matched Entrance
-and slight oblique views for the closed and historic versions. Confirm that
-letters are legible, the open stair shows no former wall or pale floor slab
-across the opening, and both versions leave adjacent windows and arches alone.
+## Generation and verification
+
+`npm run build` writes one Building GLB `public/hybrid/heritage-entrance.glb` and
+one matching exterior-only 128-view AO slice. The generator preserves original
+geometry buffers, uses isolated appended accesses and scoped node assignments,
+and verifies the lighting row length against the exported traversal counts.
+The ordinary Maps asset and the shared visibility index and binary (including
+every apartment entry) are not written by this Building step. No former
+closed-door/option-specific asset is preloaded or emitted by this step.
+
+Run `npm run lint`, `npm test`, and `npm run build`. In Browser, check one
+Building-model request for the current and old annotated URL, inspect Entrance
+and Front/noon, count the two lower reliefs, four tucked tips and removed three
+stand-ins. Verify no mode labels/controls are shown. Native Maps continues to
+use its previous asset. Revert this isolated commit on preview to restore the
+earlier entrance review workflow.
+
+## Evidence held for a separate detail pass
+
+The supplied ornamental reference sheet is a composite guide, not an independent
+survey. Its entrance lion-mask is a tall, roughly four-fifths-as-wide-as-high
+block front, with a visibly recessed mouth, rounded muzzle, and waved mane
+against a squared corbel; use it as a front-appearance lookup, not a measurement
+or a depth estimate. It also differentiates crossed torches with a wreath,
+the larger winged eagle/griffin-like centerpiece, and the little fan/rosette.
+These historic upper motifs are not RB monograms. No new upper sculptural
+reconstruction or lion likeness is claimed from this branch.

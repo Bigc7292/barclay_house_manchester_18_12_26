@@ -10,12 +10,11 @@ export function buildingView(key: string | null): BuildingView {
   return key && Object.hasOwn(views, key) ? (key as BuildingView) : 'building';
 }
 
-export const lintelReviewAsset = '/hybrid/heritage-lintel.glb';
-export const entranceHistoricAsset = '/hybrid/heritage-lintel-historic.glb';
-export function readLintelReview(params: URLSearchParams) {
-  return params.get('space')==='building' && params.get('lintelReview')==='1';
-}
+export const buildingEntranceAsset='/hybrid/heritage-entrance.glb';
 
-export function readEntranceHistoric(params: URLSearchParams) {
-  return readLintelReview(params) && params.get('entranceReference')==='1';
+// Old protected links still select the same Building and camera. The entrance
+// no longer has modes, so omit the former review switches from regenerated links.
+export function normalizeBuildingEntranceLink(params:URLSearchParams){
+  params.delete('lintelReview');
+  params.delete('entranceReference');
 }
