@@ -9,6 +9,35 @@ import {lionDepth,makeLion} from './entrance-lion-masks.mjs';
 
 const ordinary='/hybrid/heritage-depth.glb', building='/hybrid/heritage-entrance.glb';
 const pick=(doc,name)=>doc.nodes.find(n=>n.name===name);
+test('three April 2025 middle-tier apertures get only the traced sash grid',async()=>{
+  const ordinaryGlb=fs.readFileSync('public'+ordinary), currentGlb=fs.readFileSync('public'+building);
+  const base=readModel(ordinaryGlb), change=readModel(currentGlb);
+  const want=pick(change.doc,'Window_03_frame'), original=pick(base.doc,'Window_03_frame');
+  const old=base.doc.meshes[original.mesh].primitives[0],[wallFrame,traced]=change.doc.meshes[want.mesh].primitives;
+  assert.deepEqual(wallFrame.attributes,old.attributes,'all retained frame vertex bytes are reused');
+  assert.equal(change.doc.accessors[wallFrame.indices].count,base.doc.accessors[old.indices].count-21*36);
+  assert.equal(change.doc.accessors[traced.indices].count,16*36);
+  assert.equal(traced.material,old.material);
+  for(const n of base.doc.nodes.filter(n=>/^Window_\d\d_glass$/.test(n.name)))
+    assert.deepEqual(pick(change.doc,n.name),n,'no glazing nodes, glass texture or linkage changed');
+  const scene=await read(building);scene.updateMatrixWorld(true);
+  const frame=scene.getObjectByName('Window_03_frame');
+  assert.ok(frame);
+  function hit(x,y){
+    const a=new Vector3(x,y,2).applyMatrix4(frame.matrixWorld),b=new Vector3(x,y,-1).applyMatrix4(frame.matrixWorld);
+    return new Raycaster(a,b.sub(a).normalize(),0,3).intersectObject(scene,true)[0]?.object.material?.name;
+  }
+  for(const [x,columns] of [[16.63686,3],[18.20396,2],[19.77106,3]]){
+    for(let j=1;j<columns;j++)assert.match(hit(x+1.24*j/columns,11.43),/Window_frame_black_metal/);
+    for(let j=0;j<columns;j++)for(const y of [10.71,11.34,12.11])
+      assert.match(hit(x+1.24*(j+.5)/columns,y),/Glass_dark/);
+    assert.match(hit(x+.12,10.438+1.99*.23),/Window_frame_black_metal/);
+    assert.match(hit(x+.12,10.438+1.99*.61),/Window_frame_black_metal/);
+    assert.match(hit(x+.12,11.234),/Glass_dark/,'old extra middle bar removed');
+  }
+});
+
+
 test('Building has one open entrance while keeping all source glyph/asset bytes',()=>{
   const a=fs.readFileSync('public'+ordinary),b=fs.readFileSync('public'+building);
   const original=readModel(a), next=readModel(b), scene=next.doc.scenes[next.doc.scene??0];
@@ -194,7 +223,7 @@ test('ornament silhouettes mirror the central glazing axis on one level course',
   const hit=(x,y)=>new Raycaster(u.clone().multiplyScalar(x).addScaledVector(n,16).add(new Vector3(0,y,0)),
     n.clone().negate(),0,4).intersectObject(scene,true);
   for(const x of [left[0],fan[0],right[0]]) for(const y of [12,14.5]){
-    assert.match(hit(x,y)[0]?.object.material.name,/^Window_frame_black_metal/,'pair over matching glazing mullions');
+    assert.match(hit(x,y)[0]?.object.material.name,y===12&&x!==fan[0]?/^Glass_dark/:/^Window_frame_black_metal/,'pair centered on corresponding window lights');
   }
   for(const x of [-.14,0,.14])for(const y of [-.12,0,.12]){
     const hits=hit(fan[0]+x,fan[1]+y);

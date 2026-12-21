@@ -1,5 +1,6 @@
 import {appendCentralPilasters} from './entrance-central-pilasters.mjs';
 import fs from 'node:fs';
+import {fitMiddleTierWindowSashes} from './entrance-middle-tier-sashes.mjs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {seatEntranceLettering} from './entrance-lintel.mjs';
@@ -36,7 +37,7 @@ export function appendLintelReview(file) {
 
 export function buildOpenEntrance(file) {
   const base=appendRbRelief(appendEntranceLedge(appendMarkedEntrance(appendLintelReview(file))));
-  return appendCentralPilasters(appendEntranceWingedCrest(appendUpperCarvings(appendLionMasks(base))));
+  return fitMiddleTierWindowSashes(appendCentralPilasters(appendEntranceWingedCrest(appendUpperCarvings(appendLionMasks(base)))));
 }
 export async function generateBuildingEntrance() {
   const source='/hybrid/heritage-depth.glb', target='/hybrid/heritage-entrance.glb';
