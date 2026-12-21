@@ -364,8 +364,8 @@ export function ThreeBarclayViewer({
       return t;
     };
 
-    const wovenDetail = tx('/finish/woven'+(isMobile?'-m':'')+'.png',false);
-    const oakDetail = tx('/finish/oak'+(isMobile?'-m':'')+'.png',false);
+    const wovenDetail = tx('/finish/woven'+(isMobile?'-m':'')+'.webp',false);
+    const oakDetail = tx('/finish/oak'+(isMobile?'-m':'')+'.webp',false);
     const detailed = new Set<THREE.Material>();
     const streetBackdropTex = tx('/tex/whitworth.jpg', true);
     streetBackdropTex.wrapS = THREE.ClampToEdgeWrapping;

@@ -160,7 +160,7 @@ export function Exterior({
           renderer.render(scene, camera);
         });
     };
-    const stone = new T.TextureLoader().load('/finish/limestone'+(innerWidth<700?'-m':'')+'.png',render);
+    const stone = new T.TextureLoader().load('/finish/limestone'+(innerWidth<700?'-m':'')+'.webp',render);
     stone.wrapS = stone.wrapT = T.RepeatWrapping;
     stone.anisotropy = Math.min(4,renderer.capabilities.getMaxAnisotropy());
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');

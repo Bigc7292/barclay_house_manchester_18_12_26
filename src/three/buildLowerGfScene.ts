@@ -476,7 +476,7 @@ export function buildLowerGfScene(options: {
     })
   );
 
-  const finish = (name:string) => loadTex('/finish/'+name+(isMobile?'-m':'')+'.png',false);
+  const finish = (name:string) => loadTex('/finish/'+name+(isMobile?'-m':'')+'.webp',false);
   const woven = finish('woven'), oak = finish('oak'), plaster = finish('plaster');
   for (const fabric of [sofaFabricMat,accentFabricMat,throwFabricMat,curtainMat])
     surfaceDetail(fabric,woven,2.4,0.65,0.00055);

@@ -1,17 +1,19 @@
 import * as T from 'three';
 import visibility from './visibility.json';
 import {surfaceDetail} from './surfaceDetail';
+import {makeFinishCache} from './finishCache';
 
 const index:Record<string,{offset:number;counts:number[]}>=visibility;
-let cache:Promise<Uint8Array|null>|undefined;
+const visibilityBytes = makeFinishCache<string, Uint8Array>(async url => {
+  const response = await fetch(url,{signal:AbortSignal.timeout?.(8500)});
+  return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
+});
 
 // Always leave the original GLTF intact if an asset is updated or unavailable.
 export async function shadeModel(root:T.Object3D,url:string,strength=0.33) {
   const layout=index[url];
   if(!layout)return;
-  cache ??= fetch('/finish/visibility.bin?v=128b',{signal:AbortSignal.timeout?.(8500)})
-    .then(async r=>r.ok?new Uint8Array(await r.arrayBuffer()):null).catch(()=>null);
-  const bytes=await cache;
+  const bytes = await visibilityBytes('/finish/visibility.bin?v=128b');
   if(!bytes)return;
   const meshes:T.Mesh[]=[];
   root.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o)});
@@ -38,17 +40,15 @@ export async function shadeModel(root:T.Object3D,url:string,strength=0.33) {
   }
 }
 
-const tiles=new Map<string,Promise<T.Texture|null>>();
-async function tile(kind:string){
-  if(!tiles.has(kind)){
-    const mobile=matchMedia('(max-width: 700px)').matches;
-    tiles.set(kind,new T.TextureLoader().loadAsync('/finish/'+kind+(mobile?'-m':'')+'.png').then(t=>{
-      t.wrapS=t.wrapT=T.RepeatWrapping;
-      t.anisotropy=mobile?1:4;
-      return t;
-    }).catch(()=>null));
-  }
-  return tiles.get(kind)!;
+const decodedTile = makeFinishCache<string, T.Texture>(async variant => {
+  const t = await new T.TextureLoader().loadAsync('/finish/'+variant+'.webp');
+  t.wrapS=t.wrapT=T.RepeatWrapping;
+  t.anisotropy=variant.endsWith('-m')?1:4;
+  return t;
+});
+function tile(kind:string){
+  const mobile=matchMedia('(max-width: 700px)').matches;
+  return decodedTile(kind+(mobile?'-m':''));
 }
 
 // Run on each master once, before cloning. Preserve embedded scans and maps.
