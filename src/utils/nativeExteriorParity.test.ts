@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { Vector3, Quaternion } from 'three';
@@ -14,6 +15,8 @@ const parse = (path: string) => {
 
 test('native Maps preserves the exact Building geometry and changes only the upper surface finish', () => {
   const scene = parse(nativeProjectAsset);
+  assert.equal(createHash('sha256').update(readFileSync('public'+nativeProjectAsset)).digest('hex'),
+    '0617d580c43290cbac54088b2e2cd64695f7650cb5976a7f63b51096bd56faf1');
   const path = exteriorReleaseFiles.model[0];
   const building = parse(path);
   const bin = (name:string) => {
@@ -34,7 +37,9 @@ test('native Maps preserves the exact Building geometry and changes only the upp
     }
     changed.add(i);
     assert.equal(scene.materials[i].normalTexture,undefined);
-    assert.equal(scene.materials[i].pbrMetallicRoughness.metallicFactor,0);
+    assert.deepEqual(scene.materials[i].pbrMetallicRoughness,{
+      baseColorFactor:[.73,.69,.61,1],roughnessFactor:.71,metallicFactor:0,
+    });
   }
   assert.ok(changed.size>0);
   for(const [i,mesh] of building.meshes.entries()){

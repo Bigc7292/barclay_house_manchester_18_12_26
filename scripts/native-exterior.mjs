@@ -1,25 +1,13 @@
 import fs from 'node:fs';
-import { createHash } from 'node:crypto';
 
 const source = fs.readFileSync('public/stage/plain.glb');
 const jsonEnd = 20 + source.readUInt32LE(12);
 const doc = JSON.parse(source.subarray(20, jsonEnd));
-const originalBin = source.subarray(jsonEnd + 8);
 const upper = /^(Burmantofts|Dressed stone courses\.001$|F04 carved faience$)/;
 
 // Native Maps renders the Blender material packing differently from Three.js.
 // Keep geometry byte-identical and use a restrained core PBR surface finish only
-// on the detailed street-facing courses/panels; retain the rest of the model.
-const facadeTexture = 1;
-const image = doc.images[doc.textures[facadeTexture].source];
-const imageView = doc.bufferViews[image.bufferView];
-const offset = imageView.byteOffset ?? 0;
-const imageHash = createHash('sha256')
-  .update(originalBin.subarray(offset, offset + imageView.byteLength)).digest('hex');
-if (!imageHash.startsWith('5fb6616e') || image.mimeType !== 'image/jpeg') {
-  throw Error('Review the native facade color texture before releasing a new exterior');
-}
-
+// on the detailed street-facing courses/panels; retain the rest of the model.`n// Use an untextured PBR factor: the tinted texture looked too golden in Maps.
 let updated = 0;
 for (const [i, material] of doc.materials.entries()) {
   if (!upper.test(material.name)) continue;
@@ -27,7 +15,6 @@ for (const [i, material] of doc.materials.entries()) {
     baseColorFactor: [.73, .69, .61, 1],
     roughnessFactor: .71,
     metallicFactor: 0,
-    baseColorTexture: { index: facadeTexture },
   };
   delete material.normalTexture;
   for (const mesh of doc.meshes) {
