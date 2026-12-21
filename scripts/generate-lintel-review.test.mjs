@@ -227,13 +227,18 @@ test('paired centre piers reveal the original glazing without cutting new openin
     }
     assert.ok(Math.abs(right-left-nominalWidth)<1e-5);
     assert.ok(left>centre-halfGap+.01 && right<centre+halfGap-.01);
-    for(const y of [7.8,11.8,14.5])for(const dx of [-.140,-.083,0,.083,.140]){
-      const hit=sample(centre+dx,y);
-      assert.equal(hit?.object.name,pair[i].name);
-      assert.ok(Math.abs(hit.point.dot(n)-12.456)<1e-5,'single constant-depth plane replaces flutes');
-      assert.ok(hit.face.normal.dot(n)>.99999,'plane carries flat geometric normals');
+    assert.ok(pair[i].geometry.getAttribute('color'),'course patina is baked as mesh vertex tint');
+    const scan=(y)=>Array.from({length:75},(_,j)=>sample(centre-.148+.004*j,y));
+    for(const y of [7.8,11.8,14.5]){
+      const hits=scan(y);
+      assert.ok(hits.every(h=>h?.object.name===pair[i].name));
+      const depths=hits.map(h=>h.point.dot(n));
+      assert.ok(Math.max(...depths)-Math.min(...depths)>(y<12.4?.039:.008), String([i,y,Math.min(...depths),Math.max(...depths)]));
+      if(y<12.4)assert.ok(depths.slice(1,-1).filter((d,j)=>d<depths[j]&&d<depths[j+2]).length>=3,'the return has real shadow-catching channels');
     }
   }
+  assert.equal(sample(-4.937,12.55)?.object.name,'HERO_central_moulded_crosshead');
+  for(const x of [-5.47,-4.937,-4.44])assert.match(sample(x,12.425)?.object.material.name,/Window_frame_black_metal|Glass_dark/);
   for(const y of [7.8,11.8,14.5]){
     for(const x of [-6.504,-4.937,-3.37]){
       assert.match(sample(x,y)?.object.material.name,/Window_frame_black_metal|Glass_dark/);

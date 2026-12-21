@@ -126,3 +126,22 @@ No windows, ornaments, or façade centres move. These are modeled-fit
 dimensions, not measured site dimensions. The finish change is confined to
 the Building asset and can be reverted independently; native Maps is not
 changed.
+
+### Photo-registered central bay mouldings
+
+The flattened central strips were replaced with the paired window reveals visible in
+[Manchester History's facade close-up](https://manchesterhistory.net/manchester/tours/tour7/barclayhouse3.jpg).
+The dark tooling lines and light shoulders are geometry, not painted bars. The two
+returns follow the roughly one-quarter-opening width seen in the photograph, within
+the existing model's .3268-wide stone gaps. The straight blocks above the carved
+head remain plain, except for visible horizontal joints.
+
+The tracing aligns the photo to the model at the ledge and at the two window heads
+and sill rather than scaling the photograph uniformly. Individually placed course
+joints, paired binding bands, stepped head moulding under the fan, and a restrained
+course-to-course tint were fitted in the model's front plane. Relief depth and tiny
+weathering details are visually fitted, not surveyed. No source photograph pixels
+are included in the distributable model: reproduction permission was not verified.
+Inspect the same Front/noon view and turn slightly to see the depth against the glass.
+The shared Maps model and the remaining façade, lighting, controls, interiors and
+basement are untouched. Revert this commit to restore the previous flat profile.
