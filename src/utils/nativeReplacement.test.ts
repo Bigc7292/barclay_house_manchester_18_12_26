@@ -335,11 +335,12 @@ test('east preview follows each wall without bridging the access recess',()=>{
   for(const i of [4,5,6,11,12]){
     const opts=children[i].options as {path:typeof footprint,outerCoordinates?:typeof footprint};
     const path=opts.outerCoordinates??opts.path;
-    assert.equal(path.length,4);
+    assert.equal(path.length,i===11?7:4);
     for(const p of path){
       const x=(p.lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);
       const z=(BARCLAY_ORIGIN.lat-p.lat)*111290;
-      if(i===6||i===11) assert.ok(z>=-3.21 && z<=4.61 && x>12 && x<18.7 && x>13.3+0.515*(z+1.22));
+      if(i===11) assert.ok(x>10.9 && x<18.7 && z>-3.21 && z<7);
+      else if(i===6) assert.ok(z>=-3.21 && z<=4.61 && x>12 && x<18.7 && x>13.3+0.515*(z+1.22));
       else assert.ok(x>3 && x<15 && (i===4 ? z>-20.65 && z<-1.22 : z>1.31 && z<9.8));
     }
   }

@@ -102,8 +102,10 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
     ...(trial==='clean'?paving(lib):[])];
   if(east && trial==='clean' && lib.Polygon3DElement){
     // Cover residual ground imagery only along the short street return.
-    for(const outline of [tip,yardRing([[8.64,1.46],[10.8,1.46],[14.9,9.42],[12.75,9.42]])]) elements.push(new lib.Polygon3DElement({
-      altitudeMode:'CLAMP_TO_GROUND',fillColor:'#857969f7',strokeWidth:0,strokeColor:'#00000000',
+    // Ground only across the gap. Keep raised access features intact.
+    const cover=yardRing([[12.42,-3.2],[14.62,-3.2],[18.64,4.6],[17.4,6.9],[13.25,6.9],[11,1.46],[13.6,-1.22]]);
+    for(const outline of [cover,yardRing([[8.64,1.46],[10.8,1.46],[14.9,9.42],[12.75,9.42]])]) elements.push(new lib.Polygon3DElement({
+      altitudeMode:'CLAMP_TO_GROUND',fillColor:'#736656f7',strokeWidth:0,strokeColor:'#00000000',
       outerCoordinates:outline,
       drawsOccludedSegments:false
     }));
