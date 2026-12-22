@@ -1,0 +1,504 @@
+{
+  "commit": "db492560a80f46a956ac6672b60e29d32bb9ea05",
+  "timestampUtc": "2026-12-22T19:09:48.313Z",
+  "viewport": "1360\u00c3\u2014850 DPR1 desktop; isolated fresh Chrome per case",
+  "cases": [
+    {
+      "label": "off",
+      "device": {
+        "width": 1360,
+        "memory": 16,
+        "coarse": false,
+        "saveData": false,
+        "visible": true
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "phases": [
+        {
+          "name": "cold",
+          "t": 0,
+          "pass": true,
+          "wallMs": 12177,
+          "space": "building",
+          "preset": "front",
+          "flag": "0",
+          "original": null,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "routeAck": null,
+          "firstSubmission": 12477,
+          "postTwoRaf": 12497.29999999702,
+          "marks": [
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 1046.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 1083.8999999985099,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 2338.7999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:model-load-start",
+              "ms": 2378.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:assets-ready",
+              "ms": 3542.89999999851,
+              "detail": {
+                "verified": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:compile-capability",
+              "ms": 3574.39999999851,
+              "detail": {
+                "desktop": false,
+                "extension": false,
+                "enabled": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 3575.89999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 12477,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 12497.29999999702,
+              "detail": null
+            }
+          ],
+          "longTasks": [
+            {
+              "start": 592.6000000014901,
+              "duration": 79
+            },
+            {
+              "start": 675.1000000014901,
+              "duration": 60
+            },
+            {
+              "start": 736.1000000014901,
+              "duration": 100
+            },
+            {
+              "start": 1043.6999999955297,
+              "duration": 1342
+            },
+            {
+              "start": 2386.39999999851,
+              "duration": 126
+            },
+            {
+              "start": 2911.10000000149,
+              "duration": 98
+            },
+            {
+              "start": 3010.39999999851,
+              "duration": 243
+            },
+            {
+              "start": 3575.7999999970198,
+              "duration": 8902
+            }
+          ],
+          "maxRAF": 8933.7,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 1,
+              "t": 2386.39999999851
+            }
+          ],
+          "screenshotAfterMs": 13631.19999999553
+        }
+      ],
+      "tests": [
+        {
+          "name": "warm-entrance",
+          "pass": true,
+          "ackMs": 52.100000001490116,
+          "screenshotMs": 2278.2000000029802,
+          "maxRAF": 18,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ]
+        },
+        {
+          "name": "warm-night",
+          "pass": true,
+          "screenshotMs": 2248.1999999955297,
+          "maxRAF": 18.400000000001455,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "tod": "night"
+        }
+      ],
+      "assets": [
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "encodedBytes": 138411,
+          "ms": 18.940000001748558
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "encodedBytes": 1988,
+          "ms": 19.148999999742955
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "encodedBytes": 17150179,
+          "ms": 526.3400000039837
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "encodedBytes": 1093514,
+          "ms": 23.409000001265667
+        }
+      ],
+      "responseCounts": {
+        "cold": {
+          "200": 31,
+          "404": 2
+        }
+      },
+      "blockedExternalFonts": 1,
+      "favicon404": 2
+    },
+    {
+      "label": "on",
+      "device": {
+        "width": 1360,
+        "memory": 16,
+        "coarse": false,
+        "saveData": false,
+        "visible": true
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "phases": [
+        {
+          "name": "cold",
+          "t": 0,
+          "pass": true,
+          "wallMs": 5847,
+          "space": "building",
+          "preset": "front",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "routeAck": null,
+          "firstSubmission": 5923.70000000298,
+          "postTwoRaf": 5937.79999999702,
+          "marks": [
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 818.2000000029802,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 1022.6000000014901,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 2453.10000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:model-load-start",
+              "ms": 2499,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:assets-ready",
+              "ms": 3430.7000000029802,
+              "detail": {
+                "verified": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:compile-capability",
+              "ms": 3463.39999999851,
+              "detail": {
+                "desktop": true,
+                "extension": true,
+                "enabled": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:compile-start",
+              "ms": 3465.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:compile-end",
+              "ms": 5389.20000000298,
+              "detail": {
+                "outcome": "compiled"
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 5396.70000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 5923.70000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 5937.79999999702,
+              "detail": null
+            }
+          ],
+          "longTasks": [
+            {
+              "start": 355.20000000298023,
+              "duration": 91
+            },
+            {
+              "start": 451.1000000014901,
+              "duration": 55
+            },
+            {
+              "start": 507.29999999701977,
+              "duration": 96
+            },
+            {
+              "start": 814.3999999985099,
+              "duration": 1692
+            },
+            {
+              "start": 2506.60000000149,
+              "duration": 134
+            },
+            {
+              "start": 2823,
+              "duration": 95
+            },
+            {
+              "start": 2920.10000000149,
+              "duration": 224
+            },
+            {
+              "start": 3464.89999999851,
+              "duration": 138
+            },
+            {
+              "start": 5396.5,
+              "duration": 529
+            }
+          ],
+          "maxRAF": 1816.6000000000001,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 1,
+              "t": 2506.5
+            }
+          ],
+          "screenshotAfterMs": 7116.79999999702
+        }
+      ],
+      "tests": [
+        {
+          "name": "warm-entrance",
+          "pass": true,
+          "ackMs": 40.5,
+          "screenshotMs": 2257.5,
+          "maxRAF": 18,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ]
+        },
+        {
+          "name": "warm-night",
+          "pass": true,
+          "screenshotMs": 2214,
+          "maxRAF": 19.5,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "tod": "night"
+        }
+      ],
+      "assets": [
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "encodedBytes": 138411,
+          "ms": 24.416000000201166
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "encodedBytes": 1988,
+          "ms": 22.038000002794433
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "encodedBytes": 17150179,
+          "ms": 318.01500000437954
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "encodedBytes": 1093514,
+          "ms": 18.967999996675644
+        }
+      ],
+      "responseCounts": {
+        "cold": {
+          "200": 31,
+          "404": 2
+        }
+      },
+      "blockedExternalFonts": 1,
+      "favicon404": 2
+    }
+  ],
+  "pixelDiff": {
+    "cold": {
+      "changed": 100,
+      "total": 1156000,
+      "maxRGB": [
+        27,
+        26,
+        22
+      ],
+      "boxXYXYExclusive": [
+        440,
+        405,
+        865,
+        519
+      ]
+    },
+    "warm-entrance": {
+      "changed": 4,
+      "maxRGB": [
+        12,
+        13,
+        16
+      ]
+    },
+    "warm-night": {
+      "changed": 4,
+      "maxRGB": [
+        7,
+        5,
+        5
+      ]
+    }
+  }
+}
