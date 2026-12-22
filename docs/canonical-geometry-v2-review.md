@@ -11,3 +11,10 @@ Base 3a167373; front source 4293a85 (five ground arches complement the existing 
 - Static asset structural PASS; actual native Maps appearance, standalone visual inspection, physical cellular and release remain HOLD. Existing startup poster is v1 context only, not a claim it represents the v2 rendered detail.
 
 Reproduce offline: python -B scripts/canonical_geometry_v2.py --east-native <exact native east review donor GLB> --proof-out <new proof directory>; node scripts/prepare-review-speed.mjs --geometry-v2; npm test; npm run lint; npm run build. The complete binary proof and full semantic snapshot are written to the new proof directory; only native runtime GLB, source derivatives, manifests, local evidence and deterministic recipes are committed.
+
+## Local automated QA checkpoint
+
+- Full npm test: 101 passed, 0 failed; old frozen verification and v2 verification executed first. Direct Node repeat: 101/101.
+- Exact packed canonical/native semantic snapshot verifier: PASS; all 140 primitives and five protected locks checked.
+- Installed-type lint: npm run lint -- --types vite/client,google.maps passed. Bare lint has pre-existing missing-google-namespace issue in unchanged tsconfig (only vite/client included); no type config or external dependencies changed.
+- Offline Vite build: PASS, 1732 modules transformed, 33.23 s; existing >500 kB chunk and config-loader warnings. No actual Google Maps, browser, deployment or device checks done.

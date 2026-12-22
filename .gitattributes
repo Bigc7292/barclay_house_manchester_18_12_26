@@ -1,0 +1,6 @@
+# Exact generated v2 JSON evidence must survive Windows checkout without CRLF.
+src/three/externalGeometryV2Manifest.json text eol=lf
+src/three/reviewTextureSpeedV2Manifest.json text eol=lf
+docs/canonical-geometry-v2-manifest.json text eol=lf
+docs/canonical-geometry-v2-pack-manifest.json text eol=lf
+docs/canonical-geometry-v2-snapshot.json text eol=lf
