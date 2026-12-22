@@ -1,0 +1,122 @@
+{
+  "sourceSha256": "0ac52ded56f09b2e04076874a96891959d9fd6bb39541bcd262197f8d73a92e3",
+  "prototype": "W/F3/40 structural open aperture only; E1/F2/F3 retained",
+  "evidence": "2018 Schedule PD Rev D page5 measured; 301-A F3 plan and 67-D elevation center corroboration (~34mm discrepancy); E08-C existing; 2026 05-A existing; historical APM0309.20 p8 Pic5 verifies outermost broad upper group, current photo occluded",
+  "historicalWidth_m": 2.968,
+  "historicalHeight_m": 2.08,
+  "inferredDimensions": {
+    "centerFractionOfStrip": 0.4800545443742447,
+    "centerFromNotch_m": 14.138661245640137,
+    "centerFromStripStart_m": 1.7672378874234482,
+    "elevationCenterFromNotch_m": 14.172341553637485,
+    "leftSillEndMarginOnStrip_m": 0.22823788742344825,
+    "rightSillEndMarginOnStrip_m": 0.3750893870158724,
+    "headY": 16.020746987951807,
+    "sillY": 13.940746987951806,
+    "revealDepth_m": 0.11,
+    "sillProjection_m": 0.07,
+    "frameFace_m": 0.045,
+    "mullionWidth_m": 0.032
+  },
+  "sourceStripStartXZ": [
+    -0.7340519428253174,
+    -15.555865287780762
+  ],
+  "bevelXZ": [
+    -2.288264751434326,
+    -18.89301872253418
+  ],
+  "centerXZ": [
+    -1.4801588645227304,
+    -17.15788095940826
+  ],
+  "oldArea_m2": 51.604846196514316,
+  "newArea_m2": 45.43140909073365,
+  "cutoutArea_m2": 6.17344,
+  "frameInterface": {
+    "outerWallSillOriginXYZ": [
+      -0.8536316269173615,
+      13.940746987951806,
+      -15.81262276094278
+    ],
+    "tangentXYZ": [
+      -0.4221881655022701,
+      0.0,
+      -0.9065082199902149
+    ],
+    "outwardNormalXYZ": [
+      0.906508195953141,
+      0.0,
+      -0.422188217113862
+    ],
+    "upXYZ": [
+      0,
+      1,
+      0
+    ],
+    "openingWidth_m": 2.968,
+    "openingHeight_m": 2.08,
+    "recessDepth_m": 0.11,
+    "suggestedFrameFrontOffset_m": -0.055,
+    "suggestedGlassOffset_m": -0.103,
+    "phase": "inferred prior E1 depths, Windows lane owns all framing/glazing"
+  },
+  "areaResidual_m2": -2.8942193353032053e-06,
+  "mask": {
+    "version": 1,
+    "targetAsset": "upper-registration-e1-f2-f3.glb",
+    "sourceSha256": "0ac52ded56f09b2e04076874a96891959d9fd6bb39541bcd262197f8d73a92e3",
+    "mesh": 44,
+    "primitive": 0,
+    "expectedTriangles": 8,
+    "triangles": [
+      2,
+      3
+    ],
+    "originalTriangleTriples": [
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10,
+        11
+      ]
+    ]
+  },
+  "newTriangleCount": 26,
+  "meshStats": {
+    "East reentrant W-F3-40 cutout replacement substrate": {
+      "triangles": 8,
+      "minTriangleArea": 1.9852160087111963,
+      "minUV0Area": 0.22057977318763733
+    },
+    "East reentrant W-F3-40 inferred reveal": {
+      "triangles": 6,
+      "minTriangleArea": 0.11439973285147138,
+      "minUV0Area": 0.012711110524833202
+    },
+    "East reentrant W-F3-40 projecting sill": {
+      "triangles": 12,
+      "minTriangleArea": 0.006300067253579165,
+      "minUV0Area": 0.000699999975040555
+    }
+  },
+  "sourceBinaryPrefixExact": true,
+  "sourceMaterialsAccessorsExact": true,
+  "sourceNodeDescriptorsExact": true,
+  "retained6TrianglesExact": true,
+  "assetHashes": {
+    "east-reentrant-W-F3-40-overlay.glb": {
+      "sha256": "3ec8959572e2383008efdf974c5e02b5dabe6b027ad7aa85ecf31f8d658b85bd",
+      "bytes": 1877136
+    },
+    "upper-registration-e1-f2-f3-F3-40-open-structure-review.glb": {
+      "sha256": "50bcc875a45ae8bc86e4a166af060297bc170c35e81b3ed85e1935f1c497251b",
+      "bytes": 6764196
+    }
+  },
+  "status": "OPEN aperture only, incomplete until independent Windows frame/glass/hopper fill. Current installed finish/grid/reveal/sill depths inferred; no activation or release"
+}

@@ -1,0 +1,19 @@
+{
+  "newGeometryTriangles": 26,
+  "coplanarPairsChecked": 21,
+  "positiveAreaCoplanarOverlaps": [],
+  "seamCoverage": [
+    404,
+    404
+  ],
+  "openApertureInteriorSamples": [
+    15251,
+    15251
+  ],
+  "remainingProjectedFacesInsideAperture": 0,
+  "exactUntouchedPrimitiveCount": 57,
+  "sourceBinaryPrefixExact": true,
+  "maximumWallPlaneResidual_m": 1.3078080176305678e-07,
+  "sha256": "50bcc875a45ae8bc86e4a166af060297bc170c35e81b3ed85e1935f1c497251b",
+  "status": "OPEN STRUCTURAL STUDY, not a finished facade; frame and glazing owned by Windows lane"
+}
