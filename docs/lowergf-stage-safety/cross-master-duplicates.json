@@ -1,0 +1,1008 @@
+{
+  "masters": 46,
+  "urls": 45,
+  "textureRows": 144,
+  "uniqueSHA": 111,
+  "crossMasterGroups": 10,
+  "crossDistinctURLGroups": 7,
+  "crossMasterDuplicates": [
+    {
+      "sha256": "e5eb8f6fc20d8cfc09b81d4bd738ee7b8f39f21d4b4431b8356a93f762bc433f",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb|1.34x0.75x0.84|exact_box|bottom_center|0.0000",
+          "key": "dining_table",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 512,
+          "height": 512,
+          "encodedBytes": 20426,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000",
+          "key": "dining_chair",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+          "texture": 2,
+          "image": 2,
+          "uri": "bufferView:2",
+          "width": 512,
+          "height": 512,
+          "encodedBytes": 20426,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000",
+          "key": "fitted_wardrobe",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 512,
+          "height": 512,
+          "encodedBytes": 20426,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "eea48c80fcd2fbbf332cbabda82a6a26f25008743b7e51b23ef9a26146cd91a1",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb|1.34x0.75x0.84|exact_box|bottom_center|0.0000",
+          "key": "dining_table",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 512,
+          "height": 512,
+          "encodedBytes": 43617,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000",
+          "key": "dining_chair",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+          "texture": 3,
+          "image": 3,
+          "uri": "bufferView:3",
+          "width": 512,
+          "height": 512,
+          "encodedBytes": 43617,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000",
+          "key": "fitted_wardrobe",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 512,
+          "height": 512,
+          "encodedBytes": 43617,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "bfa3a35070f0c5f4fa8e7127ffe536001cc6f65c3896e377d7a2a38f9358d3be",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000",
+          "key": "wall_mirror_bath",
+          "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "texture": 0,
+          "image": 0,
+          "uri": "textures/ornate_mirror_01_nor_gl_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encodedBytes": 59073,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000",
+          "key": "wall_mirror_full",
+          "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "texture": 0,
+          "image": 0,
+          "uri": "textures/ornate_mirror_01_nor_gl_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encodedBytes": 59073,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "7b131a08fcf21cb823d7c4914829c2c35215612cdadb241387c20657d6b25a62",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000",
+          "key": "wall_mirror_bath",
+          "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "texture": 1,
+          "image": 1,
+          "uri": "textures/ornate_mirror_01_diff_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encodedBytes": 115752,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000",
+          "key": "wall_mirror_full",
+          "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "texture": 1,
+          "image": 1,
+          "uri": "textures/ornate_mirror_01_diff_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encodedBytes": 115752,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "0efbcf5ffae8afbcea89c3fdd7f82951f03067abe6236388303713273ea44752",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000",
+          "key": "wall_mirror_bath",
+          "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "texture": 2,
+          "image": 2,
+          "uri": "textures/ornate_mirror_01_arm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encodedBytes": 126947,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "metallicRoughnessTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000",
+          "key": "wall_mirror_full",
+          "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+          "texture": 2,
+          "image": 2,
+          "uri": "textures/ornate_mirror_01_arm_1k.jpg",
+          "width": 1024,
+          "height": 1024,
+          "encodedBytes": 126947,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "metallicRoughnessTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "07c0c842bcdcf52432df5c7ff4babe52b605cc76ac7c29efeb3194688117f940",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000",
+          "key": "kitchen_range_cooker",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb|0.6x0.92x0.48|uniform_box|bottom_center|0.0000",
+          "key": "cooker_hood",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb|0.64x1.8x0.64|uniform_box|bottom_center|0.0000",
+          "key": "fridge_freezer",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000",
+          "key": "kitchen_microwave",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb|0.22x0.24x0.18|uniform_box|bottom_center|0.0000",
+          "key": "kitchen_kettle",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb|0.28x0.18x0.16|uniform_box|bottom_center|0.0000",
+          "key": "toaster",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb|0.26x0.32x0.34|uniform_box|bottom_center|0.0000",
+          "key": "espresso_machine",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 3081,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "5032850a6fd6369875eac13a644cca8244e57573e1ee2055de33ce8208d8a05a",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000",
+          "key": "kitchen_range_cooker",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb|0.6x0.92x0.48|uniform_box|bottom_center|0.0000",
+          "key": "cooker_hood",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb|0.64x1.8x0.64|uniform_box|bottom_center|0.0000",
+          "key": "fridge_freezer",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000",
+          "key": "kitchen_microwave",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb|0.22x0.24x0.18|uniform_box|bottom_center|0.0000",
+          "key": "kitchen_kettle",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb|0.28x0.18x0.16|uniform_box|bottom_center|0.0000",
+          "key": "toaster",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb|0.26x0.32x0.34|uniform_box|bottom_center|0.0000",
+          "key": "espresso_machine",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 713,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "6a4ed58b4d044d909294255b43ec6622bce2968fec3c9a07e4a79bef3aad8914",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000",
+          "key": "kitchen_range_cooker",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+          "texture": 2,
+          "image": 2,
+          "uri": "bufferView:2",
+          "width": 256,
+          "height": 128,
+          "encodedBytes": 2063,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            },
+            {
+              "role": "emissiveTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb|0.6x0.85x0.62|uniform_box|bottom_center|0.0000",
+          "key": "kitchen_washing_machine",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 128,
+          "encodedBytes": 2063,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            },
+            {
+              "role": "emissiveTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000",
+          "key": "kitchen_microwave",
+          "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+          "texture": 2,
+          "image": 2,
+          "uri": "bufferView:2",
+          "width": 256,
+          "height": 128,
+          "encodedBytes": 2063,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            },
+            {
+              "role": "emissiveTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "218e06189327c67bd98280efdd8775218208a5c91b7dfd7970940d9a78c92625",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000",
+          "key": "floor_lamp",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 1452,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb|1.05x0.75x0.54|exact_box|bottom_center|0.0000",
+          "key": "study_desk",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+          "texture": 0,
+          "image": 0,
+          "uri": "bufferView:0",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 1452,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "baseColorTexture",
+              "colorspace": "srgb",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sha256": "d5caacb32ce705e471779c38ffce4a565f448826d7c495825d0c49c489c8bcaf",
+      "entries": [
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000",
+          "key": "floor_lamp",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 19698,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        },
+        {
+          "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb|1.05x0.75x0.54|exact_box|bottom_center|0.0000",
+          "key": "study_desk",
+          "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+          "texture": 1,
+          "image": 1,
+          "uri": "bufferView:1",
+          "width": 256,
+          "height": 256,
+          "encodedBytes": 19698,
+          "sampler": {
+            "magFilter": 9729,
+            "minFilter": 9987,
+            "wrapS": 10497,
+            "wrapT": 10497
+          },
+          "flipY": false,
+          "roles": [
+            {
+              "role": "normalTexture",
+              "colorspace": "linear",
+              "texCoord": 0,
+              "transform": {},
+              "scale": null,
+              "strength": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
