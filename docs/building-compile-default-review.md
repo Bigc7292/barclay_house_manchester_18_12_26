@@ -1,0 +1,8 @@
+# Guarded Building compilation default (isolated review only)
+Follow-up to opt-in proof a773c84. Existing controlled local hardware A/B baseline and candidate: first pair +2RAF 17.816s off versus 8.479s on. Reversed-order confirmation +2RAF 8.403s on first, 18.962s off second; max RAF gap 1.466s on versus 14.600s off and zero matched settled-pixel differences. These are local measured pairs, not hosted/device/Google timings.
+
+Default in this branch only for canonical Building on a visible ≥900px fine-pointer desktop reporting ≥8GiB and not using Save-Data, with KHR_parallel_shader_compile actually exposed by the renderer. Explicit buildingCompile=0, malformed/duplicate option, canonicalOriginal, low/unknown memory, unsupported extension, mobile and failed/unverified source all remain on the ordinary draw path. The former prepared model cache is not wired into this runtime; buildingResume cannot activate it. No GLB, texture, shaders, lighting, camera, or route semantics changed. exteriorPerf=1 still enables diagnostic marks.
+
+The active renderer compiles once, has no competing render/resize during preparation, and leaves the ordinary loading UI up until real submission. Abort, disposed generation and context loss cannot update a newer route; the same-context timed ordinary draw fallback does not recompile. Paint proxy is not a GPU fence. Existing canonicalOriginal fallback assets unchanged. No actual Maps, production push or deployment; keep HOLD for release and separately review LowerGF Walk before any join.
+
+Offline verification: V1/V2/V3 guards, 113/113 tests, explicit Google ambient TypeScript and Vite compile PASS. Five protected assets and three V3 runtime GLBs match in source/compiled output.

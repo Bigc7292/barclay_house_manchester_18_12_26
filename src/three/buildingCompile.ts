@@ -14,9 +14,18 @@ const browserClock:CompileClock={
   timeout:(cb,ms)=>setTimeout(cb,ms),clear:i=>clearTimeout(i),
 };
 export const BUILDING_COMPILE_TIMEOUT_MS=8_000;
-export function buildingCompileRequested(search:string,extension:boolean){
+export type BuildingCompileDevice={
+  memoryGiB?:number;
+  width:number;
+  coarse:boolean;
+  saveData:boolean;
+  visible:boolean;
+};
+export function buildingCompileRequested(search:string,device:BuildingCompileDevice){
   const p=new URLSearchParams(search),values=p.getAll('buildingCompile');
-  return extension&&values.length===1&&values[0]==='1'&&!p.has('canonicalOriginal');
+  const enabled=values.length===0||(values.length===1&&values[0]==='1');
+  return enabled&&!p.has('canonicalOriginal')&&device.visible&&device.width>=900&&
+    !device.coarse&&!device.saveData&&(device.memoryGiB??0)>=8;
 }
 export function scheduleBuildingCompile({
   signal, compile, begin, finish, clock=browserClock, timeoutMs=BUILDING_COMPILE_TIMEOUT_MS,

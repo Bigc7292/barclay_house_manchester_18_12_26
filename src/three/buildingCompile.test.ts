@@ -15,11 +15,14 @@ function fake(){
   }
   return {clock,frames,timers,frame:()=>run(frames),expire:()=>run(timers)};
 }
-test('async compile requires exact opt-in and a working extension; canonicalOriginal stays untouched',()=>{
-  assert.ok(buildingCompileRequested('?buildingCompile=1',true));
-  assert.equal(buildingCompileRequested('?buildingCompile=1',false),false);
-  for(const x of ['', '?buildingCompile=0','?buildingCompile=1&buildingCompile=1','?buildingCompile=1&canonicalOriginal=1']){
-    assert.equal(buildingCompileRequested(x,true),false);
+test('default compile is limited to eligible desktop; explicit disable and canonicalOriginal fail closed',()=>{
+  const desktop={memoryGiB:8,width:1360,coarse:false,saveData:false,visible:true};
+  for(const query of ['','?buildingCompile=1'])assert.equal(buildingCompileRequested(query,desktop),true);
+  for(const query of ['?buildingCompile=0','?buildingCompile=bad','?buildingCompile=1&buildingCompile=1','?buildingCompile=1&canonicalOriginal=1']){
+    assert.equal(buildingCompileRequested(query,desktop),false);
+  }
+  for(const x of [{width:899},{memoryGiB:4},{memoryGiB:undefined},{coarse:true},{saveData:true},{visible:false}]){
+    assert.equal(buildingCompileRequested('',{...desktop,...x}),false);
   }
 });
 test('first submission is not authorized by an async compile until it settles, once',async()=>{
