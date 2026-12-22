@@ -5,8 +5,9 @@ import test from 'node:test';
 import { Vector3, Quaternion } from 'three';
 import { BARCLAY_FOOTPRINT_XZ, localXZToLatLng } from '../data/barclayGeo';
 import { exteriorReleaseFiles } from '../three/exteriorRelease';
-import { anchor, assertNativeAsset, mapModelOrientation, nativeAsset, nativeProjectAsset } from './nativeReplacement';
+import { anchor, assertNativeAsset, mapModelOrientation, nativeAsset } from './nativeReplacement';
 
+const nativeProjectAsset = "/hybrid/project-weathered-all-v3.glb";
 const parse = (path: string) => {
   const bytes = readFileSync('public' + path);
   assertNativeAsset(Uint8Array.from(bytes).buffer);

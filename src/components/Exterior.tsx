@@ -239,14 +239,16 @@ export function Exterior({
     observer.observe(el);
     resize();
     const load = new AbortController();
+    let verifiedCanonical = true;
     loadExteriorRelease(load.signal, release)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
+        verifiedCanonical = false;
         console.warn('Barclay House: loading the previous standalone exterior.');
         return new GLTFLoader().loadAsync(nativeAsset);
       })
-      .then(({ scene: model }) => {
+      .then(async ({ scene: model }) => {
         if (disposed) {
           release(model);
           return;
@@ -261,6 +263,14 @@ export function Exterior({
           groundBounds.value.set(bounds.min.x,bounds.min.z,bounds.max.x,bounds.max.z);
           waterBounds=bounds;
           syncWater();
+        }
+        if (verifiedCanonical) {
+          // Separate geometry only after the original GLB and AO sidecar have
+          // passed their existing hash/layout verification. Bounds above remain
+          // those of the source model, including water/footprint calculations.
+          const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
+          if(disposed){release(detail.scene);return;}
+          model.add(detail.scene);
         }
         windows = refurbish(model);
         applyExteriorPatina(model);

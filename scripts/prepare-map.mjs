@@ -55,3 +55,4 @@ fs.writeFileSync('public/hybrid/barclay-maps.glb',native);
 await import('./heritage-depth.mjs');
 await import('./west-finish.mjs');
 await import('./native-exterior.mjs');
+await import('./side-rear-geometry.mjs');

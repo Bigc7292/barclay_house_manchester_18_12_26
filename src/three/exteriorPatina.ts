@@ -3,8 +3,8 @@ import * as T from 'three';
 // Display weather, not surveyed grime or geometry. Do not change the
 // original GLB, PBR maps, baked AO, windows, lighting or topology.
 export function exteriorWeatherKind(name:string): 'stone'|'render'|'roof'|undefined {
-  if (/^(MAT_Arch_Rustication|MAT_Facade_Limestone|Portland[ _]stone\b|Dressed stone courses\b|Burmantofts|F04 carved faience$)/.test(name)) return 'stone';
-  if (/^(Concrete_block(?:\.001)?|MAT_Canal_Render)$/.test(name)) return 'render';
+  if (/^(Inferred aged sill stone$|Inferred limestone return trim$|MAT_Arch_Rustication|MAT_Facade_Limestone|Portland[ _]stone\b|Dressed stone courses\b|Burmantofts|F04 carved faience$)/.test(name)) return 'stone';
+  if (/^(Inferred painted masonry reveal$|Concrete_block(?:\.001)?|MAT_Canal_Render)$/.test(name)) return 'render';
   if (/^Roof(?:\.001)?$/.test(name)) return 'roof';
 }
 export function applyExteriorPatina(root:T.Object3D) {

@@ -1,0 +1,16 @@
+import fs from 'node:fs';import {Matrix4,Vector3,Quaternion} from 'three';
+const pts=[[-24.62,10],[12.8,12.94],[13.07,12.04],[13.15,11.33],[13.16,10.63],[13.01,9.8],[8.62,1.31],[10.83,0.19],[13.59,-1.22],[3.59,-20.65],[-10.87,-17.37],[-22.75,-16.22],[-23.23,-15.55]];
+export function readGlb(b){const end=20+b.readUInt32LE(12);return {d:JSON.parse(b.subarray(20,end)),bin:b.subarray(end+8)};}
+export function bays(b){
+const {d,bin}=readGlb(b),matrices=new Map;
+function walk(i,parent=new Matrix4()){const n=d.nodes[i],local=n.matrix?new Matrix4().fromArray(n.matrix):new Matrix4().compose(new Vector3(...(n.translation??[0,0,0])),new Quaternion(...(n.rotation??[0,0,0,1])),new Vector3(...(n.scale??[1,1,1])));const m=parent.clone().multiply(local);matrices.set(i,m);for(const k of n.children??[])walk(k,m);}
+for(const i of d.scenes[d.scene??0].nodes)walk(i);
+function acc(i){const a=d.accessors[i],v=d.bufferViews[a.bufferView],dim={VEC3:3,VEC2:2,SCALAR:1}[a.type],size={5126:4,5125:4,5123:2,5121:1}[a.componentType],read={5126:'readFloatLE',5125:'readUInt32LE',5123:'readUInt16LE',5121:'readUInt8'}[a.componentType];return Array.from({length:a.count},(_,k)=>Array.from({length:dim},(_,j)=>bin[read]((v.byteOffset??0)+(a.byteOffset??0)+k*(v.byteStride??dim*size)+j*size)));}
+const edges=[5,8,9,10,12].map(i=>{const a=new Vector3(pts[i][0],0,pts[i][1]),c=pts[(i+1)%pts.length],diff=new Vector3(c[0],0,c[1]).sub(a),length=diff.length(),t=diff.normalize(),n=new Vector3(-t.z,0,t.x);return {id:i,a,t,n,length};});
+let result=[];
+for(const [i,n] of d.nodes.entries())if(/^Window_0[2-5]_glass$/.test(n.name)){const m=matrices.get(i);for(const p of d.meshes[n.mesh].primitives){const pos=acc(p.attributes.POSITION).map(x=>new Vector3(...x).applyMatrix4(m)),normal=acc(p.attributes.NORMAL).map(x=>new Vector3(...x).transformDirection(m)),idx=acc(p.indices).flat();let groups=[];
+for(let t=0;t<idx.length;t+=3){const tri=idx.slice(t,t+3);const ns=normal[tri[0]],q=pos[tri[0]];const triPoints=tri.map(i=>pos[i]);const edge=edges.find(e=>ns.dot(e.n)>.999 && Math.abs(e.n.dot(q.clone().sub(e.a)))<.8 && e.t.dot(q.clone().sub(e.a))>=-.05 && e.t.dot(q.clone().sub(e.a))<=e.length+.05);if(!edge)continue;let candidates=groups.filter(g=>g.edge.id===edge.id&&Math.abs(g.n.dot(q)-g.plane)<.005&&triPoints.some(v=>g.ps.some(w=>v.distanceToSquared(w)<.00001)));if(candidates.length!==0){let g=candidates[0];g.ps.push(...triPoints);for(let other of candidates.slice(1)){g.ps.push(...other.ps);groups.splice(groups.indexOf(other),1);}}else groups.push({edge,n:ns,plane:ns.dot(q),ps:triPoints});}
+for(const g of groups){const e=g.edge; const s=g.ps.map(p=>e.t.dot(p.clone().sub(e.a))),ys=g.ps.map(p=>p.y);const min=Math.min(...s),max=Math.max(...s);if(max-min<2)continue;result.push({edge:e.id,floor:Number(n.name.match(/0[2-5]/)[0]),start:min,end:max,bottom:Math.min(...ys),top:Math.max(...ys),offset:g.plane-e.n.dot(e.a),a:e.a.toArray(),t:e.t.toArray(),n:e.n.toArray(),length:e.length});}}}
+return result.sort((a,b)=>a.edge-b.edge||a.floor-b.floor||a.start-b.start);}
+if(process.argv[1]?.endsWith("side-rear-bays.mjs") && process.argv[2]){const result=bays(fs.readFileSync(process.argv[2])); for(const b of result)console.log(b.edge,b.floor,...[b.start,b.end,b.bottom,b.top,b.offset,b.length].map(n=>n.toFixed(3)));console.log('count',result.length);}
+
