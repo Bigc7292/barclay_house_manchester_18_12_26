@@ -14,6 +14,12 @@ const alternatePlan=alternatePlanPath?JSON.parse(await fs.readFile(alternatePlan
 assert.ok(!alternatePlan||mode==='depth','Alternate heading plan only in depth mode');
 const alternateRows=alternatePlan?.phase1_exact_rgb_matched_depth_only??null;
 if(alternateRows)assert.equal(alternateRows.length,12);
+const newPlanPath=process.env.QA_DEPTH_PHASE2_PLAN;
+const newPlan=newPlanPath?JSON.parse(await fs.readFile(newPlanPath,'utf8')):null;
+assert.ok(!newPlan||(mode==='depth'&&!alternatePlan),'New train-only plan only in separate depth mode');
+const newRows=newPlan?.phase2_new_train_only_rgb_depth??null;
+if(newRows)assert.equal(newRows.length,16);
+
 
 assert.ok(['smoke','medium','dense','depth'].includes(mode),'Mode must be smoke, medium, dense or depth');
 const port = Number(process.env.QA_PORT || 5391);
@@ -283,7 +289,7 @@ try {
   plan=await evaluate('globalThis.__g13DenseQa.posePlan()');
   assert.ok(plan.poses.length>=144&&plan.poses.length<=168);assert.equal(plan.poses.length,plan.selectedCenters*4);
   assert.equal(new Set(plan.poses.map(p=>p.id)).size,plan.poses.length);
-  const planText=JSON.stringify(plan,null,2);const planSha256=fileHash(Buffer.from(planText));if(alternatePlan)assert.equal(planSha256,alternatePlan.source_pose_plan_sha256);await fs.writeFile(path.join(out,'pose-plan.json'),planText);
+  const planText=JSON.stringify(plan,null,2);const planSha256=fileHash(Buffer.from(planText));if(alternatePlan)assert.equal(planSha256,alternatePlan.source_pose_plan_sha256);if(newPlan)assert.equal(planSha256,newPlan.source_pose_plan_sha256);await fs.writeFile(path.join(out,'pose-plan.json'),planText);
   console.log('plan',plan.attemptedLatticeCenters,plan.eligibleCenters,plan.selectedCenters,plan.heldOutCenters,plan.poses.length,planSha256);
   let poses=plan.poses;
   if(mode==='smoke'){
@@ -301,7 +307,15 @@ try {
   }
   if(mode==='depth'){
     const exact=['c00','c06','c09','c12','c15','c19','c23','c26','c29','c33','c37','c40'];
-    poses=poses.filter(p=>exact.includes(p.centerId)&&p.id.endsWith(alternateRows?'-a2':'-a0'));assert.equal(poses.length,12);assert.ok(poses.every(p=>p.split==='train'));
+    if(newRows){
+      const excluded=new Set([...newPlan.original_train_centres,...newPlan.longitudinal_holdout_centres,...newPlan.unused_reserved_holdout_centres]);
+      poses=poses.filter(p=>newRows.some(r=>r.id===p.id));
+      assert.equal(poses.length,16);assert.equal(new Set(poses.map(p=>p.centerId)).size,8);
+      assert.ok(poses.every(p=>p.split==='train'&&!excluded.has(p.centerId)));
+      for(const pose of poses)assert.deepEqual(pose,newRows.find(r=>r.id===pose.id));
+    }else{
+      poses=poses.filter(p=>exact.includes(p.centerId)&&p.id.endsWith(alternateRows?'-a2':'-a0'));assert.equal(poses.length,12);assert.ok(poses.every(p=>p.split==='train'));
+    }
     if(alternateRows){
       assert.deepEqual(poses.map(p=>p.id),alternateRows.map(p=>p.id));
       for(const pose of poses){const {prior_rgb_sha256,...expected}=alternateRows.find(r=>r.id===pose.id);assert.deepEqual(pose,expected);assert.match(prior_rgb_sha256,/^[a-f0-9]{64}$/);}
