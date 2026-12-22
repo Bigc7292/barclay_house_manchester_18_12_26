@@ -25,3 +25,25 @@ if (q/'proof'/'capture-metadata.json').exists():
         x=(i%4)*thumbW;y=(i//4)*(thumbH+labelH); dr.text((x+8,y+4),f['pose']['id']+' | '+f['pose']['split'],font=font,fill='#f9fafb'); im=Image.open(q/'proof'/f['file']).convert('RGB'); im.thumbnail((thumbW,thumbH));contact.paste(im,(x,y+labelH))
     contact.save(q/'G13_POSED_QA_CONTACT.jpg',quality=94,subsampling=0)
     print('Pose checksum/reprojection proof validated')
+
+    # Remote review derivative only: opaque redaction of existing photo-based
+    # window context in synthetic renders. Never use this contact sheet as data.
+    masks={
+        'c0-a0':[(0,0,220,340)], 'c0-a1':[(455,0,640,340)],
+        'c1-a0':[(0,0,250,290)], 'c1-a1':[(0,0,240,205),(330,0,640,210)],
+        'c2-a0':[(0,0,145,275)], 'c2-a1':[(205,0,430,240),(490,0,640,315)],
+        'c3-a0':[(0,0,245,265)], 'c3-a1':[(80,0,640,225)],
+        'c4-a0':[(0,0,190,290)], 'c4-a1':[(0,0,640,225)],
+        'c5-a0':[], 'c5-a1':[(220,0,430,210),(430,0,640,280)],
+    }
+    preview=Image.new('RGB',(4*thumbW,3*(thumbH+labelH)+56),'#171b20');pd=ImageDraw.Draw(preview)
+    pd.text((20,12),'G.13 synthetic renderer proof • window context redacted • QA display only — NOT TRAINING DATA',font=font,fill='#f9fafb')
+    for i,f in enumerate(proof_frames):
+        x=(i%4)*thumbW;y=(i//4)*(thumbH+labelH)+56
+        pd.text((x+8,y+4),f['pose']['id']+' | '+f['pose']['split'],font=font,fill='#f9fafb')
+        im=Image.open(q/'proof'/f['file']).convert('RGB');im.thumbnail((thumbW,thumbH));idraw=ImageDraw.Draw(im)
+        for x0,y0,x1,y1 in masks[f['pose']['id']]:
+            idraw.rectangle((x0,y0,x1,y1),fill='#333b44')
+            idraw.text((x0+8,y0+7),'Context hidden',font=font,fill='#eeeeee')
+        preview.paste(im,(x,y+labelH))
+    preview.save(q/'G13_POSED_QA_CONTACT_REDACTED.jpg',quality=84,subsampling=2)
