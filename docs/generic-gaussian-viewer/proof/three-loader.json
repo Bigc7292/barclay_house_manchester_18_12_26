@@ -1,0 +1,7 @@
+{
+  "count": 4650,
+  "maxPos": 0,
+  "maxCov": 1.603559943164079e-8,
+  "maxColor": 0.49996817111968994,
+  "warning": "Loader packs RGBA8; its GaussianSplat object requires WebGPURenderer, not current WebGLRenderer. No GPU render verified; learned colors trained in display RGB, output color conversion/compositing must be measured."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "camera": "c02-view0",
+    "ms": 188.12689999999998,
+    "visible": 2034,
+    "samples": 497103
+  },
+  {
+    "camera": "c02-view1",
+    "ms": 131.07170000000002,
+    "visible": 2137,
+    "samples": 524408
+  },
+  {
+    "camera": "c05-view0",
+    "ms": 98.37220000000002,
+    "visible": 2559,
+    "samples": 565483
+  },
+  {
+    "camera": "c05-view1",
+    "ms": 102.96999999999991,
+    "visible": 2378,
+    "samples": 569662
+  },
+  {
+    "camera": "c08-view0",
+    "ms": 119.28390000000002,
+    "visible": 2159,
+    "samples": 508678
+  },
+  {
+    "camera": "c08-view1",
+    "ms": 84.57849999999996,
+    "visible": 2242,
+    "samples": 540357
+  },
+  {
+    "camera": "c11-view0",
+    "ms": 85.50210000000004,
+    "visible": 2478,
+    "samples": 545702
+  },
+  {
+    "camera": "c11-view1",
+    "ms": 77.46709999999985,
+    "visible": 2407,
+    "samples": 583752
+  }
+]
