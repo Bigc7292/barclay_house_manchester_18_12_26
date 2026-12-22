@@ -5,6 +5,7 @@ import { nativeAsset } from '../utils/nativeReplacement';
 import { exteriorReleaseFiles, loadExteriorRelease } from '../three/exteriorRelease';
 import { buildingPreparedRequested, canRetainPrepared, createOwnedSceneSlot, PREPARED_BUILDING_TTL_MS, PREPARED_BUILDING_MAX_BYTES } from '../three/exteriorPreparedSlot';
 import { createExteriorPerf } from '../utils/exteriorPerf';
+import { buildingCompileRequested, scheduleBuildingCompile } from '../three/buildingCompile';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -94,7 +95,7 @@ export function Exterior({
   touring: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState('Loading Barclay Houseâ€¦');
+  const [status, setStatus] = useState('Loading Barclay HouseÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦');
   const [retry, setRetry] = useState(0);
   const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
@@ -120,7 +121,9 @@ export function Exterior({
       memoryGiB:caps.deviceMemory,width:innerWidth,coarse:matchMedia('(pointer: coarse)').matches,
       saveData:!!caps.connection?.saveData,visible:!document.hidden,
     });
-    const eligible=allowPrepared();
+    // Keep the distinct prepared-memory experiment OFF in the compile comparison.
+    const compileFlag=new URLSearchParams(search).has('buildingCompile');
+    const eligible=!compileFlag&&allowPrepared();
     const preparedKey=JSON.stringify([exteriorReleaseFiles,manifest.add,reviewRequested(search)&&reviewTextureSpeedRequested(search),reviewLoadConcurrency(search)]);
     if(!eligible)preparedSlot.clear();
     let renderer: T.WebGLRenderer;
@@ -202,15 +205,16 @@ export function Exterior({
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     let prepared:PreparedBuilding|undefined;
     let contextLost=false;
-    let readyForDraw=false,drawn=false,paintTick=0;
-    const noteContextLoss=()=>{contextLost=true;};
+    let readyForDraw=false,drawn=false,paintTick=0,compiling=false,compileUsed=false,pendingResize=false;
+    const compileAttempt=new AbortController();
+    const noteContextLoss=()=>{contextLost=true;compileAttempt.abort();};
     renderer.domElement.addEventListener('webglcontextlost',noteContextLoss);
     perf('renderer-setup-ready');
     const render = () => {
-      if (!frame && !disposed)
+      if (!frame && !disposed && !compiling)
         frame = requestAnimationFrame(() => {
           frame = 0;
-          if(disposed)return;
+          if(disposed||compiling)return;
           const first=readyForDraw&&!drawn;
           if(first)perf('first-model-render-start');
           try{renderer.render(scene,camera);}
@@ -308,6 +312,36 @@ export function Exterior({
       renderer.shadowMap.needsUpdate = true;
       render();
     };
+    const startModelDraw=(fromPrepared:boolean, allowCompile:boolean)=>{
+      const haveExtension=compileFlag&&renderer.extensions.has('KHR_parallel_shader_compile');
+      const useCompile=allowCompile&&buildingCompileRequested(search,haveExtension);
+      if(compileFlag)perf('compile-capability',{extension:haveExtension,enabled:useCompile});
+      const allowDraw=()=>{
+        if(disposed||contextLost||compileAttempt.signal.aborted)return;
+        compiling=false;
+        if(pendingResize){pendingResize=false;resize();}
+        readyForDraw=true;
+        perf('scene-ready-for-draw',{prepared:fromPrepared});
+        light(tod);
+      };
+      if(!useCompile){allowDraw();return;}
+      compiling=true;compileUsed=true;
+      cancelAnimationFrame(frame);frame=0;
+      // Set the exact current light profile before Three makes cache keys. The
+      // draw scheduler is paused while the single active context compiles.
+      light(tod);
+      scheduleBuildingCompile({
+        signal:compileAttempt.signal,
+        compile:()=>renderer.compileAsync(scene,camera),
+        begin:()=>perf('compile-start'),
+        finish:outcome=>{
+          perf('compile-end',{outcome});
+          // On timeout, draw normally in the same context without restarting
+          // compile. The Three promise can settle later; it has no UI ownership.
+          allowDraw();
+        },
+      });
+    };
     api.current = { aim, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
     reduce.addEventListener('change',syncWater);
     touch.addEventListener('change',syncWater);
@@ -315,6 +349,7 @@ export function Exterior({
     controls.addEventListener('change', render);
     const resize = () => {
       if(disposed)return;
+      if(compiling){pendingResize=true;return;}
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
       renderer.setSize(el.clientWidth, el.clientHeight);
@@ -348,9 +383,7 @@ export function Exterior({
         if(hit.seeded)renderer.domElement.dataset.reviewSpeed='ready';
       }
       attachPrepared(hit.model);
-      readyForDraw=true;
-      perf('scene-ready-for-draw',{prepared:true});
-      light(tod);
+      startModelDraw(true,true);
     }else{
     perf('prepared-miss',{eligible});
     loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,perf)
@@ -434,9 +467,7 @@ export function Exterior({
           prepared={model,windows,masonry,loadMode:dataset.externalLoad??'',seeded:dataset.reviewSpeed==='ready'};
         }
         perf('scene-finish-ready');
-        readyForDraw=true;
-        perf('scene-ready-for-draw',{prepared:false});
-        light(tod);
+        startModelDraw(false,verifiedCanonical&&(!reviewRequested(search)||dataset.externalReview==='ready'));
       })
       .catch(() => {
         if (!disposed) setStatus('Could not load the building.');
@@ -447,6 +478,7 @@ export function Exterior({
       perf('unmount',{drawn});
       const canRetain=canRetainPrepared({configured:allowPrepared(),verified:!!prepared,drawn,contextLost,aborted:load.signal.aborted});
       load.abort();
+      compileAttempt.abort();
       api.current = null;
       observer.disconnect();
       reduce.removeEventListener('change',syncWater);
@@ -464,13 +496,13 @@ export function Exterior({
           prepared.model.removeFromParent();
           prepared=undefined;
           perf('prepared-stored',{bytes});
-        }else perf('prepared-too-large');
+        }else perf('prepared-too-large',Number.isFinite(bytes)?{bytes}:{unknownLayout:true});
       }
       sun.shadow.dispose();
       release(scene);
       env.dispose();
       renderer.dispose();
-      if(eligible)renderer.forceContextLoss();
+      if(eligible||compileUsed)renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [retry]);
@@ -510,12 +542,12 @@ export function Exterior({
           }
         >
           <p className="font-mono text-[10px] tracking-[.18em] uppercase">
-            Manchester Â· M1 5NG
+            Manchester Ãƒâ€šÃ‚Â· M1 5NG
           </p>
           <h2 className="sm:hidden mt-1 font-serif text-3xl sm:text-4xl">
             Barclay House
           </h2>
-          <p className="mt-1 text-xs">Project model Â· Roof heights provisional</p>
+          <p className="mt-1 text-xs">Project model Ãƒâ€šÃ‚Â· Roof heights provisional</p>
         </div>
       )}
       {reviewFallback&&!status&&<div role="status" className="absolute left-1/2 top-24 z-10 w-max max-w-[90vw] -translate-x-1/2 rounded bg-zinc-950/95 px-3 py-2 text-xs text-amber-200">Updated exterior unavailable; showing the previous model. <button className="underline" onClick={()=>{setStatus('Loading Barclay House.');setRetry(r=>r+1);}}>Retry</button></div>}
@@ -529,7 +561,7 @@ export function Exterior({
             <button
               className="ml-3 text-amber-300"
               onClick={() => {
-                setStatus('Loading Barclay Houseâ€¦');
+                setStatus('Loading Barclay HouseÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¦');
                 setRetry((r) => r + 1);
               }}
             >
@@ -544,7 +576,7 @@ export function Exterior({
             'exterior-orbit-hint text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
-          Drag to rotate Â· Scroll or pinch to zoom
+          Drag to rotate Ãƒâ€šÃ‚Â· Scroll or pinch to zoom
         </p>
         {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
