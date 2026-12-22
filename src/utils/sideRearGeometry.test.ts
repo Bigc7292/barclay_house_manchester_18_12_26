@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import test from 'node:test';
-import {nativeProjectAsset} from './nativeReplacement';
+// This test targets the locked side/rear baseline; entrance derivative has its own parity test.
+const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
 
 const parse=(p:string)=>{
  const b=readFileSync(p),end=20+b.readUInt32LE(12);return {doc:JSON.parse(b.subarray(20,end).toString()),bin:b.subarray(end+8),hash:createHash('sha256').update(b).digest('hex')};

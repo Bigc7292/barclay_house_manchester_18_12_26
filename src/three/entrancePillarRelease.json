@@ -1,0 +1,17 @@
+{
+  "canonical": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "nativeBase": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+  "asset": "/release-milestone/entrance-pillars-v3.glb",
+  "sha256": "13af0a9c6848aa6f6b1a3288bbb12f84fecaffce11ef082553ec16dea569a0b3",
+  "bytes": 1218420,
+  "node": 39,
+  "mesh": 35,
+  "primitive": 1,
+  "triangles": 8052,
+  "vertexCount": 6582,
+  "indexSha256": "6a2141bb4a0a7c556054e3599f17c27e123d20875db7ea87cb3213d61961547c",
+  "positionSha256": "7bcef92e352c466c32aab58e04e285850538e135e57dbea003c95b05b104e51c",
+  "normalSha256": "7d5ff39c096022023f46b4f610805fc172430efbff662ff1cd04d2e672fc9324",
+  "ranges": [[192,3324],[3516,6648]],
+  "removed": 6264
+}

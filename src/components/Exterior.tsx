@@ -1,6 +1,7 @@
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
+import { applyEntrancePillarRelease } from '../three/entrancePillarRelease';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -248,7 +249,8 @@ export function Exterior({
         console.warn('Barclay House: loading the previous standalone exterior.');
         return new GLTFLoader().loadAsync(nativeAsset);
       })
-      .then(async ({ scene: model }) => {
+      .then(async (gltf) => {
+        const model = gltf.scene;
         if (disposed) {
           release(model);
           return;
@@ -271,6 +273,8 @@ export function Exterior({
           const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
+          await applyEntrancePillarRelease(gltf,load.signal,release);
+          if(disposed)return;
         }
         windows = refurbish(model);
         applyExteriorPatina(model);
