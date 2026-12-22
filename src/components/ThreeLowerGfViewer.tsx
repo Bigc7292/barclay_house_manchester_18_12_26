@@ -1,5 +1,6 @@
 import { createSceneTapTracker } from '../three/sceneTap';
 import { lowerGfPerfMode, createLowerGfPerfTrace, visibleWalkColliders } from '../three/lowerGfPerf';
+import { batchLowerGfStaticSiblings, LGF_PICK_LAYER_MASK } from '../three/lowerGfStaticBatch';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -361,9 +362,14 @@ export function ThreeLowerGfViewer({
     perf?.event('scene-build-end', resources.collidableMeshes.length);
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
+    perf?.event('static-batch-start');
+    const staticBatch = perfMode === 'batch'
+      ? batchLowerGfStaticSiblings(resources.root,resources.collidableMeshes,resources.interactiveMeshes) : null;
+    perf?.event('static-batch-end', staticBatch?.savedDrawUpperBound ?? 0);
 
     let hydrationComplete = false;
     const measureTool = new MeasureTool3D({
+      pickLayerMask: staticBatch ? LGF_PICK_LAYER_MASK : undefined,
       onChange: (snap) => {
         if (!disposed) {
           setMeasureSnapshot(snap);
@@ -567,6 +573,7 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
+      staticBatch?.validate();
       const drawStart = perf?.now() ?? 0;
       renderer.render(scene, camera);
       if (perf) {
@@ -629,6 +636,7 @@ export function ThreeLowerGfViewer({
             rayQueries: perfRayQueries, drawCallsLastCounter: renderer.info.render.calls,
             trianglesLastCounter: renderer.info.render.triangles, textures: renderer.info.memory.textures,
             geometries: renderer.info.memory.geometries, programs: renderer.info.programs?.length ?? 0,
+            staticBatches: staticBatch?.batches ?? 0, staticSaved: staticBatch?.savedDrawUpperBound ?? 0,
           });
         } catch (err) {
           renderBusy = false;
@@ -1282,6 +1290,7 @@ export function ThreeLowerGfViewer({
           } else if (inspectModeRef.current) {
             const spec = inspectAtNdc({
               space: 'lowergf',
+              pickLayerMask: staticBatch ? LGF_PICK_LAYER_MASK : undefined,
               ndcX,
               ndcY,
               camera,
@@ -1452,6 +1461,7 @@ export function ThreeLowerGfViewer({
 
       scene.remove(measureTool.group);
       measureTool.dispose();
+      staticBatch?.dispose();
       resources.dispose();
       envTarget.dispose();
       controls.dispose();

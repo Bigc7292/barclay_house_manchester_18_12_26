@@ -1,10 +1,10 @@
 import type { Object3D } from 'three';
 
 /** Intentionally opt-in. Malformed or duplicate flags take the existing path. */
-export type LowerGfPerfMode = 'trace' | 'visible';
+export type LowerGfPerfMode = 'trace' | 'visible' | 'batch';
 export function lowerGfPerfMode(search: string): LowerGfPerfMode | null {
   const values = new URLSearchParams(search).getAll('lowerGfPerf');
-  return values.length === 1 && (values[0] === 'trace' || values[0] === 'visible') ? values[0] : null;
+  return values.length === 1 && (values[0] === 'trace' || values[0] === 'visible' || values[0] === 'batch') ? values[0] : null;
 }
 
 export function isAncestorVisible(object: Object3D): boolean {
@@ -24,6 +24,7 @@ export type LowerGfFrameSample = {
   cpuTickMs: number; cpuRenderMs: number; cpuCollisionMs: number;
   colliders: number; testedColliders: number; rayQueries: number;
   drawCallsLastCounter: number; trianglesLastCounter: number; textures: number; geometries: number;
+  staticBatches?: number; staticSaved?: number;
   programs: number; // Three's counters may reset during nested mirror draws; not a total GPU cost.
 };
 export function createLowerGfPerfTrace(mode: LowerGfPerfMode, now = () => performance.now()) {

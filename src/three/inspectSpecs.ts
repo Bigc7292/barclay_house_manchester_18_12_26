@@ -131,9 +131,11 @@ export function inspectAtNdc(options: {
   ndcY: number;
   camera: THREE.Camera;
   targets: THREE.Object3D[];
+  pickLayerMask?: number;
 }): InspectSpecResult | null {
   const { space, ndcX, ndcY, camera, targets } = options;
   _ndc.set(ndcX, ndcY);
+  _raycaster.layers.mask = options.pickLayerMask ?? 1;
   _raycaster.setFromCamera(_ndc, camera);
   _raycaster.near = 0.04;
   _raycaster.far = 85;

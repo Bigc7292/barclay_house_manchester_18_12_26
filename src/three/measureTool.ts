@@ -323,10 +323,14 @@ export class MeasureTool3D {
   private readonly previewEndMarker: THREE.Mesh;
   private readonly areaDraftGroup = new THREE.Group();
 
+  private readonly pickLayerMask: number;
+
   constructor(options: {
+    pickLayerMask?: number;
     onChange: (snapshot: MeasureSnapshot) => void;
     onRequestRender: () => void;
   }) {
+    this.pickLayerMask = options.pickLayerMask ?? 1;
     this.onChange = options.onChange;
     this.onRequestRender = options.onRequestRender;
     this.group.name = 'MeasureToolGroup';
@@ -413,6 +417,7 @@ export class MeasureTool3D {
     recursive: boolean
   ): { pos: THREE.Vector3; normal: THREE.Vector3; snapKind: MeasureSnapKind } | null {
     _ndc.set(ndcX, ndcY);
+    _raycaster.layers.mask = this.pickLayerMask;
     _raycaster.setFromCamera(_ndc, camera);
     _raycaster.near = 0.04;
     _raycaster.far = 85;
