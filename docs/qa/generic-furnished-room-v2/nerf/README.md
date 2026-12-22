@@ -1,0 +1,23 @@
+# Bounded genuine NeRF baseline, no GPU run yet
+
+This is a real positional-encoded neural radiance field, **not** Zip-NeRF, SMERF, gsplat, or a browser viewer. Four 64-wide MLP trunk layers learn spatial density; a direction-conditioned color head learns RGB. Differentiable stratified 48-sample alpha/transmittance integration trains jointly on random 512-ray batches. No mesh, point-cloud, visibility counts, surface/depth priors or authored texture/color used. Fixed 0.05–9 m ray bounds and a neutral gray terminal background; one scene and fixed illumination. Seed-controlled (not a claim of bitwise CUDA repeatability).
+
+## Proven local preflight
+
+Exact furnished capture c66187a5a2363e84144b8986aa77009024086a7c, 30 neutral 480x360 frames, filtered manifest SHA36a3119e..., transforms SHA08131654...; 20 training centres, 5 validation, 5 test. Two warm-shift diagnostics not in archive. Every input byte verified. Worker loads only training RGB before fitting; untouched val/test RGB evaluated after the final update, downsampled by Pillow BOX to explicitly labelled 160x120. Never use these locked test metrics to tune or extend this run.
+
+- Worker SHA256 59a539391901d031ca470352eaa2218a0fc07e36043e7661a21f67ae2f4c6945
+- Offline archive SHA256 8362ac2c9eca342aa96c875aaed0d13691db1afdc2135c95596646e9c4e07fa6, bytes 3,784,277, only 32 exact generic data files and original worker.
+- Independent CPU pose projection max 2.2737367544323206e-13 pixels, ray norm 3.3306690738754696e-16; analytic constant-density volume quadrature agreement 5.551115123125783e-17. Python AST/import and unpacked worker dataset checks PASS.
+- Local torch absent, actual PyTorch gradient smoke not run. Require prior CUDA smoke before training; it verifies finite gradients for density/color heads and other parameters and closed-form constant-density compositing.
+- No external dependency fetch, no GPU, no results, no product/quality claim. Local pack archive not tracked; reproducible with python -B pack.py ../dataset NEW.zip. Never overwrite an existing archive.
+
+## Execution contract for separately authorized integration
+
+Reuse exact already trusted NumPy 1.26.4, Pillow 10.4.0, torch2.4.0+cu124 package/runtime. No gsplat, external weights, LPIPS, additional framework, real G13 data or project mount. One device only, explicit GPU, one unique new attempt lock and app, no retries. One 600s all-in allocation watchdog including setup, stop allocation if not ready within 180s; independently enforce provider current inclusive usage cap and net spend zero, reserve budget headroom; no payment/config changes. No worker launch until previous ended and explicit supervisor approval. Deny external outbound before any generic data upload.
+
+When ready import torch and run worker's gradient smoke (worker.py --gradient-smoke cuda). Then unpack exact reviewed archive and execute worker.py dataset result, in a new directory with sufficient remaining time (worker exec overall timeout <=220s). Do not begin training if insufficient hard-deadline headroom for completion/evaluation/output transfer/stop. Worker internally caps fit/prep to 140s and overall post-smoke at 200s; target 3,000 steps, returns bounded partial if >=100 completed steps; below that fails. A partial result may be visibly poor; not a quality pass. External hard timeout guards stalled CUDA or dependency setup. Capture actual GPU, steps, loss, training/worker time, peak allocated bytes and learned-parameter changes; independently stop and verify zero tasks. Fixed validation/test resolution and metric implementation must be matched exactly when comparing with another method. No inference of 480x360 quality from 160x120 output.
+
+Outputs: metrics.json, nerf-checkpoint.pt (state_dict, architecture, fixed ray bounds, metadata), and 20 PNGs for 10 held-out centres (truth + fitted). Checkpoint reload and equality asserted. Initial and fitted per-view PSNR and uniform 7x7 valid RGB SSIM, mean per split, no pretrained weights. Total output <5MB; worker stdout reports concise summary; transfer only exact allowlisted output files, verify file/hash and PNG dimensions independently. Report actual output images unaltered plus optional contact sheet, not just metrics. Parser checks finite losses and density/color weight changes; held-out quality and visible floaters/holes remain independent QA. No end-to-end SMERF checkpoint compatibility claim, no production changes. Teacher inference via this Python model is possible later but browser delivery requires separate work.
+
+Hold if any phase fails, no automatic retries or release. The objective is a genuine inspectable NeRF baseline under the safe resource cap, not a final production asset.
