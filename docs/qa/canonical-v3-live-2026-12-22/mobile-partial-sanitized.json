@@ -1,0 +1,291 @@
+{
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "commit": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "mode": "mobile",
+  "baseline": false,
+  "viewport": [
+    390,
+    844
+  ],
+  "epochUtc": "2026-12-22T20:58:09.506Z",
+  "responses": {
+    "bare-default": {
+      "barclayhousemanchestergf.vercel.app 200": 5,
+      "fonts.googleapis.com 200": 3,
+      "barclayhousemanchestergf.vercel.app 404": 2,
+      "fonts.gstatic.com 200": 3,
+      "maps.googleapis.com 200": 16,
+      "barclayhousemanchestergf.vercel.app 206": 1,
+      "keyhole-pa.googleapis.com 200": 100
+    }
+  },
+  "assetRequests": [
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "status": 206,
+      "contentLength": 196608,
+      "contentRange": "bytes 0-196607/22511836"
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "transferMs": 676.7540000000736,
+      "encodedBytes": 196940
+    }
+  ],
+  "errors": [],
+  "steps": [],
+  "shots": [
+    {
+      "label": "00-streaming-sample",
+      "elapsedMs": 12386,
+      "eventSerial": 24
+    }
+  ],
+  "outcome": "HOLD",
+  "elapsedMs": 12386,
+  "events": [
+    {
+      "kind": "navigate-bare",
+      "n": 1,
+      "observedMs": 1797973090425
+    },
+    {
+      "kind": "state",
+      "t": 422.09999999403954,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 2,
+      "observedMs": 1797973090854
+    },
+    {
+      "kind": "raf-gap",
+      "t": 641.5,
+      "duration": 300.20000000298023,
+      "n": 3,
+      "observedMs": 1797973091074
+    },
+    {
+      "kind": "document-load",
+      "n": 4,
+      "observedMs": 1797973091114
+    },
+    {
+      "kind": "longtask",
+      "t": 802.3999999985099,
+      "duration": 112,
+      "start": 682.0999999940395,
+      "n": 5,
+      "observedMs": 1797973091236
+    },
+    {
+      "kind": "longtask",
+      "t": 946.0999999940395,
+      "duration": 128,
+      "start": 807,
+      "n": 6,
+      "observedMs": 1797973091380
+    },
+    {
+      "kind": "state",
+      "t": 955,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 7,
+      "observedMs": 1797973091387
+    },
+    {
+      "kind": "map-mount",
+      "t": 1113.2999999970198,
+      "n": 8,
+      "observedMs": 1797973091546
+    },
+    {
+      "kind": "state",
+      "t": 1113.7999999970198,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": true,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 9,
+      "observedMs": 1797973091547
+    },
+    {
+      "kind": "raf-gap",
+      "t": 2208,
+      "duration": 1150.2000000000003,
+      "n": 10,
+      "observedMs": 1797973092641
+    },
+    {
+      "kind": "state",
+      "t": 2660.7999999970198,
+      "marker": {},
+      "pose": {
+        "heading": 10,
+        "tilt": 68,
+        "range": 132
+      },
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": true,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 11,
+      "observedMs": 1797973093094
+    },
+    {
+      "kind": "state",
+      "t": 93.10000000149012,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 12,
+      "observedMs": 1797973093114
+    },
+    {
+      "kind": "raf-gap",
+      "t": 3354.0999999940395,
+      "duration": 583.4000000000001,
+      "n": 13,
+      "observedMs": 1797973093787
+    },
+    {
+      "kind": "raf-gap",
+      "t": 766,
+      "duration": 583.4000000000001,
+      "n": 14,
+      "observedMs": 1797973093787
+    },
+    {
+      "kind": "longtask",
+      "t": 4970,
+      "duration": 147,
+      "start": 4727,
+      "n": 15,
+      "observedMs": 1797973095402
+    },
+    {
+      "kind": "longtask",
+      "t": 2381.89999999851,
+      "duration": 147,
+      "start": 2138.8000000044703,
+      "n": 16,
+      "observedMs": 1797973095402
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 1,
+      "n": 17,
+      "observedMs": 1797973095867
+    },
+    {
+      "kind": "raf-gap",
+      "t": 7348,
+      "duration": 900,
+      "n": 18,
+      "observedMs": 1797973097785
+    },
+    {
+      "kind": "raf-gap",
+      "t": 4849.89999999851,
+      "duration": 900.0999999999995,
+      "n": 19,
+      "observedMs": 1797973097870
+    },
+    {
+      "kind": "raf-gap",
+      "t": 8658.69999999553,
+      "duration": 450,
+      "n": 20,
+      "observedMs": 1797973099092
+    },
+    {
+      "kind": "raf-gap",
+      "t": 6077.39999999851,
+      "duration": 450,
+      "n": 21,
+      "observedMs": 1797973099098
+    },
+    {
+      "kind": "raf-gap",
+      "t": 10380,
+      "duration": 716.6000000000004,
+      "n": 22,
+      "observedMs": 1797973100812
+    },
+    {
+      "kind": "raf-gap",
+      "t": 7797.30000000447,
+      "duration": 716.6000000000004,
+      "n": 23,
+      "observedMs": 1797973100818
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 100,
+      "n": 24,
+      "observedMs": 1797973101829
+    }
+  ]
+}
