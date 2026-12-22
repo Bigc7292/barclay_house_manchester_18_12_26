@@ -1,0 +1,864 @@
+{
+  "deployment": "dpl_7gNKLfThJYCo5G1pYQsHwDxaGogz",
+  "commit": "d1eba2b7eed58e73b688eaf526a6590a2f371bb9",
+  "mode": "mobile",
+  "baseline": false,
+  "viewport": [
+    390,
+    844
+  ],
+  "epochUtc": "2026-12-22T20:25:29.264Z",
+  "responses": {
+    "bare-default": {
+      "barclayhousemanchestergf.vercel.app 200": 6,
+      "fonts.googleapis.com 200": 3,
+      "barclayhousemanchestergf.vercel.app 404": 2,
+      "fonts.gstatic.com 200": 4,
+      "maps.googleapis.com 200": 16,
+      "barclayhousemanchestergf.vercel.app 206": 1,
+      "keyhole-pa.googleapis.com 200": 517,
+      " 200": 1
+    },
+    "building": {
+      "barclayhousemanchestergf.vercel.app 200": 7,
+      " 200": 20
+    },
+    "return-map": {
+      "maps.googleapis.com 200": 4,
+      "barclayhousemanchestergf.vercel.app 206": 1,
+      "keyhole-pa.googleapis.com 200": 523,
+      "barclayhousemanchestergf.vercel.app 200": 1
+    }
+  },
+  "assetRequests": [
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "status": 206
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "transferMs": 123.83499999850756,
+      "encodedBytes": 131383
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "status": 200
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "transferMs": 1375.7059999988996,
+      "encodedBytes": 20125530
+    },
+    {
+      "stage": "building",
+      "path": "/stage/plain.ao.json",
+      "status": 200
+    },
+    {
+      "stage": "building",
+      "path": "/stage/plain.glb",
+      "status": 200
+    },
+    {
+      "stage": "building",
+      "path": "/stage/plain.ao.json",
+      "transferMs": 72.46200000372482,
+      "encodedBytes": 888
+    },
+    {
+      "stage": "building",
+      "path": "/stage/plain.ao.bin",
+      "status": 200
+    },
+    {
+      "stage": "building",
+      "path": "/stage/plain.ao.bin",
+      "transferMs": 388.5249999948428,
+      "encodedBytes": 126254
+    },
+    {
+      "stage": "building",
+      "path": "/stage/plain.glb",
+      "transferMs": 1596.150999997917,
+      "encodedBytes": 11111932
+    },
+    {
+      "stage": "building",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "status": 200
+    },
+    {
+      "stage": "building",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "transferMs": 66.94799999968382,
+      "encodedBytes": 159798
+    },
+    {
+      "stage": "return-map",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "status": 206
+    },
+    {
+      "stage": "return-map",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "transferMs": 49.191999998583924,
+      "encodedBytes": 77
+    },
+    {
+      "stage": "return-map",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "status": 200
+    },
+    {
+      "stage": "return-map",
+      "path": "/hybrid/project-side-rear-geometry-v4.glb",
+      "transferMs": 556.3130000009551,
+      "encodedBytes": 78
+    }
+  ],
+  "errors": [],
+  "steps": [
+    {
+      "label": "cold-bare-project-steady",
+      "wallMs": 22293,
+      "from": 1,
+      "to": 26
+    },
+    {
+      "label": "building-canvas",
+      "wallMs": 1185,
+      "from": 28,
+      "to": 35
+    },
+    {
+      "label": "building-first-model-post-two-raf",
+      "wallMs": 6294,
+      "from": 28,
+      "to": 44,
+      "markMs": 28830.5
+    },
+    {
+      "label": "entrance-ui",
+      "wallMs": 287,
+      "from": 47,
+      "to": 48
+    },
+    {
+      "label": "return-map-ui",
+      "wallMs": 136,
+      "from": 50,
+      "to": 53
+    },
+    {
+      "label": "return-map-steady",
+      "wallMs": 6654,
+      "from": 50,
+      "to": 66
+    }
+  ],
+  "shots": [
+    {
+      "label": "00-streaming-sample",
+      "elapsedMs": 10810,
+      "eventSerial": 18
+    },
+    {
+      "label": "01-bare-project",
+      "elapsedMs": 23487,
+      "eventSerial": 27
+    },
+    {
+      "label": "03-building",
+      "elapsedMs": 30027,
+      "eventSerial": 46
+    },
+    {
+      "label": "04-entrance",
+      "elapsedMs": 31163,
+      "eventSerial": 48
+    },
+    {
+      "label": "05-pinch",
+      "elapsedMs": 32287,
+      "eventSerial": 49
+    },
+    {
+      "label": "06-return-map",
+      "elapsedMs": 39167,
+      "eventSerial": 67
+    }
+  ],
+  "outcome": "PENDING_VISUAL_REVIEW",
+  "elapsedMs": 39176,
+  "events": [
+    {
+      "kind": "navigate-bare",
+      "n": 1,
+      "observedMs": 1797971130234
+    },
+    {
+      "kind": "state",
+      "t": 282,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 2,
+      "observedMs": 1797971130523
+    },
+    {
+      "kind": "raf-gap",
+      "t": 565.6999999955297,
+      "duration": 330.0000000014901,
+      "n": 3,
+      "observedMs": 1797971130806
+    },
+    {
+      "kind": "document-load",
+      "n": 4,
+      "observedMs": 1797971130808
+    },
+    {
+      "kind": "state",
+      "t": 751.1999999955297,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 5,
+      "observedMs": 1797971130992
+    },
+    {
+      "kind": "map-mount",
+      "t": 979.5,
+      "n": 6,
+      "observedMs": 1797971131221
+    },
+    {
+      "kind": "state",
+      "t": 979.5999999940395,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": true,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 7,
+      "observedMs": 1797971131221
+    },
+    {
+      "kind": "state",
+      "t": 85.70000000298023,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 8,
+      "observedMs": 1797971131729
+    },
+    {
+      "kind": "longtask",
+      "t": 2657.7999999970198,
+      "duration": 171,
+      "start": 2389.89999999851,
+      "n": 9,
+      "observedMs": 1797971132899
+    },
+    {
+      "kind": "longtask",
+      "t": 1255.8000000044703,
+      "duration": 171,
+      "start": 987.7000000029802,
+      "n": 10,
+      "observedMs": 1797971132899
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 1,
+      "n": 11,
+      "observedMs": 1797971133206
+    },
+    {
+      "kind": "raf-gap",
+      "t": 5059.29999999702,
+      "duration": 999.9000000000005,
+      "n": 12,
+      "observedMs": 1797971135309
+    },
+    {
+      "kind": "raf-gap",
+      "t": 3741.10000000149,
+      "duration": 999.8999999999996,
+      "n": 13,
+      "observedMs": 1797971135384
+    },
+    {
+      "kind": "raf-gap",
+      "t": 7133.0999999940395,
+      "duration": 466.60000000000036,
+      "n": 14,
+      "observedMs": 1797971137380
+    },
+    {
+      "kind": "raf-gap",
+      "t": 5734.60000000149,
+      "duration": 466.5,
+      "n": 15,
+      "observedMs": 1797971137381
+    },
+    {
+      "kind": "longtask",
+      "t": 8657.69999999553,
+      "duration": 127,
+      "start": 8507.79999999702,
+      "n": 16,
+      "observedMs": 1797971138899
+    },
+    {
+      "kind": "longtask",
+      "t": 7256,
+      "duration": 127,
+      "start": 7105.60000000149,
+      "n": 17,
+      "observedMs": 1797971138900
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 100,
+      "n": 18,
+      "observedMs": 1797971139950
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 300,
+      "n": 19,
+      "observedMs": 1797971143556
+    },
+    {
+      "kind": "raf-gap",
+      "t": 16404.79999999702,
+      "duration": 599.8999999999996,
+      "n": 20,
+      "observedMs": 1797971146645
+    },
+    {
+      "kind": "raf-gap",
+      "t": 15096.39999999851,
+      "duration": 599.8999999999996,
+      "n": 21,
+      "observedMs": 1797971146740
+    },
+    {
+      "kind": "longtask",
+      "t": 20691.39999999851,
+      "duration": 994,
+      "start": 17800.29999999702,
+      "n": 22,
+      "observedMs": 1797971150933
+    },
+    {
+      "kind": "longtask",
+      "t": 19376.30000000447,
+      "duration": 994,
+      "start": 16398.10000000149,
+      "n": 23,
+      "observedMs": 1797971151023
+    },
+    {
+      "kind": "raf-gap",
+      "t": 20785.29999999702,
+      "duration": 2883.399999999998,
+      "n": 24,
+      "observedMs": 1797971151026
+    },
+    {
+      "kind": "raf-gap",
+      "t": 19399.80000000447,
+      "duration": 2883.5,
+      "n": 25,
+      "observedMs": 1797971151043
+    },
+    {
+      "kind": "steady",
+      "t": 22286,
+      "steady": true,
+      "n": 26,
+      "observedMs": 1797971152527
+    },
+    {
+      "kind": "state",
+      "t": 22344.39999999851,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 27,
+      "observedMs": 1797971152585
+    },
+    {
+      "kind": "click",
+      "label": "building",
+      "n": 28,
+      "observedMs": 1797971152778
+    },
+    {
+      "kind": "state",
+      "t": 22665.5,
+      "ready": false,
+      "space": "building",
+      "model": "project",
+      "preset": "building",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 29,
+      "observedMs": 1797971152907
+    },
+    {
+      "kind": "mark",
+      "t": 23721.89999999851,
+      "name": "bh-exterior:building:mount",
+      "ms": 22895.19999999553,
+      "detail": null,
+      "n": 30,
+      "observedMs": 1797971153963
+    },
+    {
+      "kind": "mark",
+      "t": 23722,
+      "name": "bh-exterior:building:renderer-created",
+      "ms": 22931.09999999404,
+      "detail": null,
+      "n": 31,
+      "observedMs": 1797971153963
+    },
+    {
+      "kind": "mark",
+      "t": 23722,
+      "name": "bh-exterior:building:renderer-setup-ready",
+      "ms": 23585.09999999404,
+      "detail": null,
+      "n": 32,
+      "observedMs": 1797971153963
+    },
+    {
+      "kind": "mark",
+      "t": 23722,
+      "name": "bh-exterior:building:model-load-start",
+      "ms": 23594.19999999553,
+      "detail": null,
+      "n": 33,
+      "observedMs": 1797971153963
+    },
+    {
+      "kind": "longtask",
+      "t": 23722.09999999404,
+      "duration": 706,
+      "start": 22891.5,
+      "n": 34,
+      "observedMs": 1797971153963
+    },
+    {
+      "kind": "state",
+      "t": 23722.5,
+      "ready": false,
+      "space": "building",
+      "model": "project",
+      "preset": "building",
+      "tod": "noon",
+      "map": false,
+      "canvas": true,
+      "guard": false,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 35,
+      "observedMs": 1797971153963
+    },
+    {
+      "kind": "raf-gap",
+      "t": 23723.19999999553,
+      "duration": 800,
+      "n": 36,
+      "observedMs": 1797971153964
+    },
+    {
+      "kind": "longtask",
+      "t": 25373.39999999851,
+      "duration": 128,
+      "start": 25239.39999999851,
+      "n": 37,
+      "observedMs": 1797971155626
+    },
+    {
+      "kind": "mark",
+      "t": 28815,
+      "name": "bh-exterior:building:assets-ready",
+      "ms": 25547.19999999553,
+      "detail": {
+        "verified": true
+      },
+      "n": 38,
+      "observedMs": 1797971159056
+    },
+    {
+      "kind": "mark",
+      "t": 28815.29999999702,
+      "name": "bh-exterior:building:compile-capability",
+      "ms": 25573,
+      "detail": {
+        "desktop": false,
+        "extension": false,
+        "enabled": false
+      },
+      "n": 39,
+      "observedMs": 1797971159056
+    },
+    {
+      "kind": "mark",
+      "t": 28815.5,
+      "name": "bh-exterior:building:first-model-render-start",
+      "ms": 25574,
+      "detail": null,
+      "n": 40,
+      "observedMs": 1797971159057
+    },
+    {
+      "kind": "mark",
+      "t": 28815.59999999404,
+      "name": "bh-exterior:building:first-model-render-submitted",
+      "ms": 28814.29999999702,
+      "detail": null,
+      "n": 41,
+      "observedMs": 1797971159057
+    },
+    {
+      "kind": "longtask",
+      "t": 28815.69999999553,
+      "duration": 3240,
+      "start": 25573.79999999702,
+      "n": 42,
+      "observedMs": 1797971159057
+    },
+    {
+      "kind": "raf-gap",
+      "t": 28818.59999999404,
+      "duration": 3266.5999999999985,
+      "n": 43,
+      "observedMs": 1797971159060
+    },
+    {
+      "kind": "mark",
+      "t": 28830.89999999851,
+      "name": "bh-exterior:building:first-model-post-two-raf",
+      "ms": 28830.5,
+      "detail": null,
+      "n": 44,
+      "observedMs": 1797971159072
+    },
+    {
+      "kind": "state",
+      "t": 28897.19999999553,
+      "ready": true,
+      "space": "building",
+      "model": "project",
+      "preset": "building",
+      "tod": "noon",
+      "map": false,
+      "canvas": true,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 45,
+      "observedMs": 1797971159289
+    },
+    {
+      "kind": "baseline-ready-two-raf",
+      "t": 28930.29999999702,
+      "n": 46,
+      "observedMs": 1797971159289
+    },
+    {
+      "kind": "click",
+      "label": "entrance",
+      "n": 47,
+      "observedMs": 1797971159301
+    },
+    {
+      "kind": "state",
+      "t": 29346.5,
+      "ready": true,
+      "space": "building",
+      "model": "project",
+      "preset": "entrance",
+      "tod": "noon",
+      "map": false,
+      "canvas": true,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 48,
+      "observedMs": 1797971159588
+    },
+    {
+      "kind": "gesture",
+      "label": "pinch",
+      "n": 49,
+      "observedMs": 1797971160433
+    },
+    {
+      "kind": "click",
+      "label": "return-map",
+      "n": 50,
+      "observedMs": 1797971161558
+    },
+    {
+      "kind": "mark",
+      "t": 31400.69999999553,
+      "name": "bh-exterior:building:unmount",
+      "ms": 31367.5,
+      "detail": {
+        "drawn": true
+      },
+      "n": 51,
+      "observedMs": 1797971161642
+    },
+    {
+      "kind": "map-mount",
+      "t": 31453.29999999702,
+      "n": 52,
+      "observedMs": 1797971161694
+    },
+    {
+      "kind": "state",
+      "t": 31453.59999999404,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": true,
+      "bad": false,
+      "statusLoading": true,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 53,
+      "observedMs": 1797971161694
+    },
+    {
+      "kind": "state",
+      "t": 86,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 54,
+      "observedMs": 1797971161709
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "return-map",
+      "count": 1,
+      "n": 55,
+      "observedMs": 1797971162411
+    },
+    {
+      "kind": "raf-gap",
+      "t": 32514.29999999702,
+      "duration": 283.40000000000146,
+      "n": 56,
+      "observedMs": 1797971162761
+    },
+    {
+      "kind": "raf-gap",
+      "t": 1174.4000000059605,
+      "duration": 283.4,
+      "n": 57,
+      "observedMs": 1797971162798
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "return-map",
+      "count": 100,
+      "n": 58,
+      "observedMs": 1797971163364
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "return-map",
+      "count": 300,
+      "n": 59,
+      "observedMs": 1797971164685
+    },
+    {
+      "kind": "raf-gap",
+      "t": 35604,
+      "duration": 300.09999999999854,
+      "n": 60,
+      "observedMs": 1797971165845
+    },
+    {
+      "kind": "raf-gap",
+      "t": 4270.70000000298,
+      "duration": 300.10000000000036,
+      "n": 61,
+      "observedMs": 1797971165894
+    },
+    {
+      "kind": "longtask",
+      "t": 6553,
+      "duration": 1248,
+      "start": 4754.10000000149,
+      "n": 62,
+      "observedMs": 1797971168177
+    },
+    {
+      "kind": "longtask",
+      "t": 37936.5,
+      "duration": 1248,
+      "start": 36136.69999999553,
+      "n": 63,
+      "observedMs": 1797971168177
+    },
+    {
+      "kind": "raf-gap",
+      "t": 37937.29999999702,
+      "duration": 1799.800000000003,
+      "n": 64,
+      "observedMs": 1797971168178
+    },
+    {
+      "kind": "raf-gap",
+      "t": 6562,
+      "duration": 1799.7999999999993,
+      "n": 65,
+      "observedMs": 1797971168186
+    },
+    {
+      "kind": "steady",
+      "t": 37970.5,
+      "steady": true,
+      "n": 66,
+      "observedMs": 1797971168212
+    },
+    {
+      "kind": "state",
+      "t": 38030.19999999553,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 390,
+      "coarse": true,
+      "memory": 16,
+      "n": 67,
+      "observedMs": 1797971168273
+    }
+  ],
+  "compile": {
+    "cap": {
+      "kind": "mark",
+      "t": 28815.29999999702,
+      "name": "bh-exterior:building:compile-capability",
+      "ms": 25573,
+      "detail": {
+        "desktop": false,
+        "extension": false,
+        "enabled": false
+      },
+      "n": 39,
+      "observedMs": 1797971159056
+    },
+    "first": {
+      "kind": "mark",
+      "t": 28830.89999999851,
+      "name": "bh-exterior:building:first-model-post-two-raf",
+      "ms": 28830.5,
+      "detail": null,
+      "n": 44,
+      "observedMs": 1797971159072
+    }
+  }
+}
