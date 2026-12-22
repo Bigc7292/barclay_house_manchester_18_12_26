@@ -1,8 +1,9 @@
+import { shouldPrewarmExteriorShaders, recordExteriorDraw } from '../three/exteriorShaderWarmup';
 import { exteriorLoadProfiler } from '../three/exteriorLoadProfile';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
-import { loadExteriorRelease } from '../three/exteriorRelease';
-import { applyEntrancePillarRelease } from '../three/entrancePillarRelease';
+import { loadExteriorRelease, prefetchExteriorRelease } from '../three/exteriorRelease';
+import { applyEntrancePillarRelease, prefetchEntrancePillar } from '../three/entrancePillarRelease';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -76,6 +77,20 @@ export function Exterior({
       return;
     }
     mark('renderer-created');
+    const load = new AbortController();
+    // Run the existing five requests concurrently while lighting/renderer setup proceeds.
+    // These are only bytes: no overlay attaches to an unverified core or partial scene.
+    const core= prefetchExteriorRelease(load.signal,mark);
+    const entrance=prefetchEntrancePillar(load.signal,mark);
+    const side=(async()=>{
+      mark('side-fetch-start');
+      const response=await fetch('/hybrid/side-rear-geometry-overlay.glb',{signal:load.signal});
+      if(!response.ok)throw Error('Side/rear overlay unavailable');
+      const bytes=await response.arrayBuffer();mark('side-bytes');return bytes;
+    })();
+    // Setup is synchronous; attach rejection handlers before waiting later in the verified path.
+    void core.catch(()=>{});void entrance.catch(()=>{});void side.catch(()=>{});
+
     renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFShadowMap;
@@ -146,14 +161,27 @@ export function Exterior({
       selected: BuildingView = 'building',
       tod: TimeOfDayKey = 'noon';
     let fullModel=false,firstDraw=false,profileFrame=0;
+    let pendingModel:T.Object3D|null=null;
     let sync:WebGLSync|null=null;
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     const render = () => {
-      if (!frame && !disposed)
+      if (!frame && !disposed && fullModel)
         frame = requestAnimationFrame(() => {
           frame = 0;
+          const first=fullModel&&!firstDraw;
+          if(first)mark('first-model-render-start');
           renderer.render(scene, camera);
+          if(first){
+            firstDraw=true;mark('first-model-render-end');
+            if(verifiedCanonical)recordExteriorDraw();
+            mark('ready-status');setStatus('');
+            if(profileLoad){
+              const gl=renderer.getContext() as WebGL2RenderingContext;sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+              const poll=()=>{if(disposed||!sync)return;const state=gl.clientWaitSync(sync,0,0);if(state===gl.TIMEOUT_EXPIRED){profileFrame=requestAnimationFrame(poll);return;}gl.deleteSync(sync);sync=null;mark(state===gl.WAIT_FAILED?'gpu-fence-failed':'gpu-complete');};
+              profileFrame=requestAnimationFrame(poll);
+            }
+          }
         });
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -247,9 +275,8 @@ export function Exterior({
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     resize();
-    const load = new AbortController();
     let verifiedCanonical = true;
-    loadExteriorRelease(load.signal, release,mark)
+    loadExteriorRelease(load.signal, release,mark,core)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
@@ -267,7 +294,7 @@ export function Exterior({
         // stay in the original model coordinates.
         const origin = model.getObjectByName('Barclay_project_origin') ?? model.getObjectByName('Barclay project origin');
         if (origin) model.position.sub(origin.position);
-        scene.add(model);
+        pendingModel=model;
         const bounds = new T.Box3().setFromObject(model);
         if (!bounds.isEmpty()) {
           groundBounds.value.set(bounds.min.x,bounds.min.z,bounds.max.x,bounds.max.z);
@@ -279,11 +306,13 @@ export function Exterior({
           // passed their existing hash/layout verification. Bounds above remain
           // those of the source model, including water/footprint calculations.
           mark('side-load-start');
-          const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
+          const bytes=await side;
+          load.signal.throwIfAborted();
+          const detail = await new GLTFLoader().parseAsync(bytes,'/hybrid/');
           mark('side-load-end');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
-          await applyEntrancePillarRelease(gltf,load.signal,release,mark);
+          await applyEntrancePillarRelease(gltf,load.signal,release,mark,entrance);
           if(disposed)return;
         }
         mark('materials-start');
@@ -306,12 +335,32 @@ export function Exterior({
         });
         windows=new Set([...finishes.values()].flat());
         mark('materials-end');
-        fullModel=true;
+        scene.add(model);pendingModel=null;
         light(tod);
-        mark('ready-status');
-        setStatus('');
+        // On supported drivers start all final scene shader programs together, rather
+        // than synchronously waiting for each shader the first time it is drawn.
+        // Keep the same shaders and diagnostics; no quality reduction or fake ready.
+        if(!load.signal.aborted&&shouldPrewarmExteriorShaders()&&renderer.extensions.has('KHR_parallel_shader_compile')){
+          mark('parallel-compile-start');
+          let timer=0;
+          let cancelled:()=>void=()=>{};
+          try{
+            await Promise.race([
+              renderer.compileAsync(scene,camera),
+              new Promise<void>(resolve=>{timer=window.setTimeout(resolve,12_000);}),
+              new Promise<void>(resolve=>{cancelled=resolve;load.signal.addEventListener('abort',cancelled,{once:true});}),
+            ]);
+          }catch{mark('parallel-compile-unavailable');}
+          finally{window.clearTimeout(timer);load.signal.removeEventListener('abort',cancelled);}
+          mark('parallel-compile-end');
+        } else mark('parallel-compile-skipped');
+        if(disposed)return;
+        fullModel=true;
+        render();
+
       })
       .catch(() => {
+        if(pendingModel){release(pendingModel);pendingModel=null;}
         if (!disposed) setStatus('Could not load the building.');
       });
     return () => {
@@ -326,9 +375,10 @@ export function Exterior({
       waterScene?.dispose();
       cancelAnimationFrame(frame);
       cancelAnimationFrame(profileFrame);
-      if(sync)renderer.getContext().deleteSync(sync);
+      if(sync)(renderer.getContext() as WebGL2RenderingContext).deleteSync(sync);
       controls.dispose();
       sun.shadow.dispose();
+      if(pendingModel){release(pendingModel);pendingModel=null;}
       release(scene);
       env.dispose();
       renderer.dispose();

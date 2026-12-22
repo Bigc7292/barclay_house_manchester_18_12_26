@@ -21,9 +21,21 @@ export function filteredPillarIndices(source:ArrayLike<number>) {
 async function hash(bytes:ArrayBuffer){
   return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
 }
+/** Fetch and verify independent overlay bytes; do not apply a mask until the core is verified. */
+export async function prefetchEntrancePillar(signal:AbortSignal,mark:ExteriorLoadMark=noExteriorLoadMark){
+  mark('entrance-fetch-start');
+  const response=await fetch(spec.asset,{signal});
+  if(!response.ok)throw Error('Entrance asset unavailable');
+  const bytes=await response.arrayBuffer();
+  mark('entrance-bytes');
+  if(bytes.byteLength!==spec.bytes || await hash(bytes)!==spec.sha256)throw Error('Entrance asset hash mismatch');
+  mark('entrance-sha');
+  signal.throwIfAborted();
+  return bytes;
+}
 /** Call only after canonical source and AO have passed their original hash and layout verification.
  * A failed overlay load, parse, hash or mask leaves the original source intact. */
-export async function applyEntrancePillarRelease(gltf:GLTF,signal:AbortSignal,dispose:(root:T.Object3D)=>void,mark:ExteriorLoadMark=noExteriorLoadMark){
+export async function applyEntrancePillarRelease(gltf:GLTF,signal:AbortSignal,dispose:(root:T.Object3D)=>void,mark:ExteriorLoadMark=noExteriorLoadMark,prepared?:ReturnType<typeof prefetchEntrancePillar>){
   let added:T.Group|undefined, clone:T.BufferGeometry|undefined;
   try{
     const matches:T.Mesh[]=[];
@@ -35,13 +47,7 @@ export async function applyEntrancePillarRelease(gltf:GLTF,signal:AbortSignal,di
     if(matches.length!==1)throw Error('Unexpected pillar source mesh');
     const mesh=matches[0], original=mesh.geometry, index=original.getIndex();
     if(!index||original.getAttribute('position')?.count!==spec.vertexCount||Array.isArray(mesh.material))throw Error('Unexpected pillar geometry');
-    mark('entrance-fetch-start');
-    const response=await fetch(spec.asset,{signal});
-    if(!response.ok)throw Error('Entrance asset unavailable');
-    const bytes=await response.arrayBuffer();
-    mark('entrance-bytes');
-    if(bytes.byteLength!==spec.bytes || await hash(bytes)!==spec.sha256)throw Error('Entrance asset hash mismatch');
-    mark('entrance-sha');
+    const bytes=await (prepared??prefetchEntrancePillar(signal,mark));
     signal.throwIfAborted();
     mark('entrance-parse-start');
     added=(await new GLTFLoader().parseAsync(bytes,'/release-milestone/')).scene;

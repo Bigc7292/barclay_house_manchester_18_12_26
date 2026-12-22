@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import * as T from 'three';
-import { applyExteriorReleaseAO, exteriorReleaseFiles } from './exteriorRelease';
+import { applyExteriorReleaseAO, exteriorReleaseFiles, prefetchExteriorRelease } from './exteriorRelease';
 
 const read = (key: keyof typeof exteriorReleaseFiles) =>
   readFileSync('public' + exteriorReleaseFiles[key][0]);
@@ -63,4 +63,20 @@ test('release AO rejects the wrong hash, layout, or target textures without part
   mesh[1].material.normalMap = null;
   assert.throws(() => applyExteriorReleaseAO(scene, layout, bytes), /PBR attributes/);
   assert.equal(mesh[0].geometry.getAttribute('color'), undefined);
+});
+
+
+test('prefetch starts the exact three verified files together without changing pairing',async t=>{
+  const requests:string[]=[];const resolvers:Array<()=>void>=[];
+  const lookup=new Map<string,keyof typeof exteriorReleaseFiles>(Object.entries(exteriorReleaseFiles).map(([key,[url]])=>[url,key as keyof typeof exteriorReleaseFiles]));
+  const signal=new AbortController().signal;
+  t.mock.method(globalThis,'fetch',(url:string,options:{signal:AbortSignal})=>{
+    assert.equal(options.signal,signal);requests.push(url);
+    return new Promise<Response>(resolve=>resolvers.push(()=>resolve(new Response(new Uint8Array(read(lookup.get(url)!))))));
+  });
+  const pending=prefetchExteriorRelease(signal);
+  assert.deepEqual(requests,[exteriorReleaseFiles.model[0],exteriorReleaseFiles.ao[0],exteriorReleaseFiles.layout[0]]);
+  for(const resolve of resolvers.reverse())resolve();
+  const result=await pending;
+  for(const [i,key] of ['model','ao','layout'].entries())assert.equal(createHash('sha256').update(new Uint8Array(result[i])).digest('hex'),exteriorReleaseFiles[key as keyof typeof exteriorReleaseFiles][1]);
 });

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-import {filteredPillarIndices, applyEntrancePillarRelease} from './entrancePillarRelease';
+import {filteredPillarIndices, applyEntrancePillarRelease, prefetchEntrancePillar} from './entrancePillarRelease';
 import * as T from 'three';
 import type {GLTF} from 'three/addons/loaders/GLTFLoader.js';
 import spec from './entrancePillarRelease.json';
@@ -63,4 +63,17 @@ test('failed V3 verification keeps exact original pillar attached and index/attr
  t.mock.method(console,'warn',()=>{});
  const result=await applyEntrancePillarRelease(gltf,new AbortController().signal,()=>{throw Error('Nothing should be disposed')});
  assert.equal(result,false);assert.equal(scene.children.length,1);assert.equal(mesh.geometry,original);assert.equal(call.mock.callCount(),1);
+});
+
+
+test('failed early entrance verification is consumed once and leaves original mask untouched',async t=>{
+ const scene=new T.Group(),original=new T.BufferGeometry();
+ original.setAttribute('position',new T.Float32BufferAttribute(new Float32Array(spec.vertexCount*3),3));
+ original.setIndex(new T.BufferAttribute(new Uint16Array(spec.triangles*3),1));
+ const mesh=new T.Mesh(original,new T.MeshStandardMaterial());scene.add(mesh);
+ const gltf={scene,parser:{associations:new Map([[mesh,{meshes:spec.mesh,primitives:spec.primitive}]])}} as unknown as GLTF;
+ const call=t.mock.method(globalThis,'fetch',async()=>new Response(new Uint8Array([0,1,2])));t.mock.method(console,'warn',()=>{});
+ const signal=new AbortController().signal;const prepared=prefetchEntrancePillar(signal);void prepared.catch(()=>{});
+ assert.equal(await applyEntrancePillarRelease(gltf,signal,()=>{throw Error('Nothing should be disposed')},undefined,prepared),false);
+ assert.equal(mesh.geometry,original);assert.equal(scene.children.length,1);assert.equal(call.mock.callCount(),1);
 });

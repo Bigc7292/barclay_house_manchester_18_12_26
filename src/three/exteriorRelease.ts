@@ -86,16 +86,21 @@ async function fetchVerified([url, hash]: readonly [string, string], signal: Abo
   return bytes;
 }
 
-export async function loadExteriorRelease(
-  signal: AbortSignal,
-  dispose: (scene: T.Object3D) => void,
-  mark:ExteriorLoadMark=noExteriorLoadMark,
-) {
-  const [model, ao, metadata] = await Promise.all([
+/** Start the existing three verified transfers without waiting for renderer/PMREM setup. */
+export function prefetchExteriorRelease(signal:AbortSignal,mark:ExteriorLoadMark=noExteriorLoadMark){
+  return Promise.all([
     fetchVerified(exteriorReleaseFiles.model, signal,mark,'core'),
     fetchVerified(exteriorReleaseFiles.ao, signal,mark,'ao'),
     fetchVerified(exteriorReleaseFiles.layout, signal,mark,'layout'),
   ]);
+}
+export async function loadExteriorRelease(
+  signal: AbortSignal,
+  dispose: (scene: T.Object3D) => void,
+  mark:ExteriorLoadMark=noExteriorLoadMark,
+  prepared?:ReturnType<typeof prefetchExteriorRelease>,
+) {
+  const [model, ao, metadata] = await (prepared??prefetchExteriorRelease(signal,mark));
   signal.throwIfAborted();
   const layout: unknown = JSON.parse(new TextDecoder().decode(metadata));
   mark('core-parse-start');
