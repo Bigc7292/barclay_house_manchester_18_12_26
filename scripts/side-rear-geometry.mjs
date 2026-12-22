@@ -8,4 +8,3 @@ const native=appendEscape(appendGroups(fs.readFileSync('public/hybrid/project-we
 fs.writeFileSync('public/hybrid/side-rear-geometry-overlay.glb',overlay);
 fs.writeFileSync('public/hybrid/project-side-rear-geometry-v4.glb',native);
 console.log('Geometry gate',result.selected.length,'industrial groups;',result.withheld.length,'stone return windows explicitly withheld; overlay',overlay.length,'native',native.length);
-

@@ -13,4 +13,3 @@ for(let t=0;t<idx.length;t+=3){const tri=idx.slice(t,t+3);const ns=normal[tri[0]
 for(const g of groups){const e=g.edge; const s=g.ps.map(p=>e.t.dot(p.clone().sub(e.a))),ys=g.ps.map(p=>p.y);const min=Math.min(...s),max=Math.max(...s);if(max-min<2)continue;result.push({edge:e.id,floor:Number(n.name.match(/0[2-5]/)[0]),start:min,end:max,bottom:Math.min(...ys),top:Math.max(...ys),offset:g.plane-e.n.dot(e.a),a:e.a.toArray(),t:e.t.toArray(),n:e.n.toArray(),length:e.length});}}}
 return result.sort((a,b)=>a.edge-b.edge||a.floor-b.floor||a.start-b.start);}
 if(process.argv[1]?.endsWith("side-rear-bays.mjs") && process.argv[2]){const result=bays(fs.readFileSync(process.argv[2])); for(const b of result)console.log(b.edge,b.floor,...[b.start,b.end,b.bottom,b.top,b.offset,b.length].map(n=>n.toFixed(3)));console.log('count',result.length);}
-

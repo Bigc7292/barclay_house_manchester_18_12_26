@@ -23,4 +23,3 @@ test('geometry gate appends independent side/rear details after the exact weathe
   assert.equal(current.doc.meshes.length,baseline.doc.meshes.length+5);
   assert.deepEqual(current.bin.subarray(baseline.bin.length),overlay.bin,'native appended geometry identical to standalone overlay');
 });
-

@@ -94,4 +94,3 @@ export function emptyGlb(){
  const json=Buffer.concat([j,Buffer.alloc((4-j.length%4)%4,32)]),h=Buffer.alloc(20),bh=Buffer.alloc(8);
  h.writeUInt32LE(0x46546c67);h.writeUInt32LE(2,4);h.writeUInt32LE(28+json.length,8);h.writeUInt32LE(json.length,12);h.writeUInt32LE(0x4e4f534a,16);bh.writeUInt32LE(0x004e4942,4);return Buffer.concat([h,json,bh]);
 }
-
