@@ -1,0 +1,1333 @@
+{
+  "candidate": "e912ff4510e82b241903535f4c1166451ed5661d",
+  "condition": "one actual completed warm return pair; flag-on never retained; protocol differences/polling and device contention; not causal",
+  "runs": [
+    {
+      "label": "off",
+      "opt": false,
+      "device": {
+        "width": 1360,
+        "memory": 16,
+        "coarse": false,
+        "saveData": false,
+        "visible": true
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "failure": "CDP timeout Runtime.evaluate",
+      "responseCounts": {
+        "cold": {
+          "200": 59,
+          "404": 2
+        },
+        "leave-1": {
+          "200": 35
+        },
+        "return-1": {
+          "200": 193
+        },
+        "leave-2": {
+          "200": 22
+        }
+      },
+      "startUtc": "2026-12-22T18-21-20-881Z",
+      "rawQaSha256": "1fa9bff7935ca10afb32f474339504c555b69c8ddd5e4e33615218699f297711",
+      "phases": [
+        {
+          "name": "cold",
+          "t": 0,
+          "pass": true,
+          "wallMs": 9020,
+          "space": "building",
+          "preset": "front",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {
+                "externalLoad": "2",
+                "externalReview": "ready",
+                "reviewSpeed": "ready"
+              }
+            }
+          ],
+          "routeAck": 457.5,
+          "firstSubmission": 9185.79999999702,
+          "postTwoRaf": 9196.20000000298,
+          "maxRAF": 6666.799999999999,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 1,
+              "t": 1406.8999999985099
+            }
+          ],
+          "screenshotAfterMs": 9796.29999999702,
+          "marks": [
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 457.5,
+              "detail": {
+                "mode": "building",
+                "custom": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 716.7000000029802,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 748.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 1379.2000000029802,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:prepared-miss",
+              "ms": 1403,
+              "detail": {
+                "eligible": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-fetch-start",
+              "ms": 1403.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-fetch-start",
+              "ms": 1405.6000000014901,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-fetch-start",
+              "ms": 1406,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-bytes-ready",
+              "ms": 1600.6000000014901,
+              "detail": {
+                "bytes": 138206
+              }
+            },
+            {
+              "name": "bh-exterior:building:ao-verified",
+              "ms": 1601.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-bytes-ready",
+              "ms": 1601.3999999985099,
+              "detail": {
+                "bytes": 1793
+              }
+            },
+            {
+              "name": "bh-exterior:building:layout-verified",
+              "ms": 1601.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:stage-bytes-ready",
+              "ms": 1896.6000000014901,
+              "detail": {
+                "bytes": 17149972
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-verified",
+              "ms": 1927.7999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-start",
+              "ms": 1928.1000000014901,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-ready",
+              "ms": 2115.2000000029802,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-applied",
+              "ms": 2120.89999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:base-attached",
+              "ms": 2122.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-start",
+              "ms": 2122.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-ready",
+              "ms": 2142.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-start",
+              "ms": 2142.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-ready",
+              "ms": 2506,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-start",
+              "ms": 2506,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-ready",
+              "ms": 2520.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-ready-for-draw",
+              "ms": 2520.39999999851,
+              "detail": {
+                "prepared": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 2520.7999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 9185.79999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 9196.20000000298,
+              "detail": null
+            }
+          ]
+        },
+        {
+          "name": "leave-1",
+          "t": 9812.10000000149,
+          "pass": true,
+          "wallMs": 3695,
+          "space": "lowergf",
+          "preset": "lgf_all",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 2,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "routeAck": 14.399999998509884,
+          "firstSubmission": null,
+          "postTwoRaf": null,
+          "maxRAF": 1883.2999999999993,
+          "canvasEvents": [
+            {
+              "type": "removed",
+              "id": 1,
+              "t": 10129.70000000298
+            },
+            {
+              "type": "attached",
+              "id": 2,
+              "t": 12037.5
+            }
+          ],
+          "screenshotAfterMs": 10363.5,
+          "marks": [
+            {
+              "name": "bh-exterior:route:requested",
+              "ms": 9820.29999999702,
+              "detail": {
+                "mode": "lowergf"
+              }
+            },
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 9826.5,
+              "detail": {
+                "mode": "lowergf",
+                "custom": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:unmount",
+              "ms": 10132.89999999851,
+              "detail": {
+                "drawn": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "return-1",
+          "t": 20665.39999999851,
+          "pass": true,
+          "wallMs": 2512,
+          "space": "building",
+          "preset": "front",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 3,
+              "w": 1360,
+              "h": 801,
+              "dataset": {
+                "externalLoad": "2",
+                "externalReview": "ready",
+                "reviewSpeed": "ready"
+              }
+            }
+          ],
+          "routeAck": 317.80000000447035,
+          "firstSubmission": 2592.8000000044703,
+          "postTwoRaf": 2732.5,
+          "maxRAF": 916.3999999999978,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 3,
+              "t": 20983.79999999702
+            },
+            {
+              "type": "removed",
+              "id": 2,
+              "t": 20983.79999999702
+            },
+            {
+              "type": "contextlost",
+              "id": 2,
+              "t": 21019.10000000149
+            }
+          ],
+          "screenshotAfterMs": 3376.5,
+          "marks": [
+            {
+              "name": "bh-exterior:route:requested",
+              "ms": 20679.39999999851,
+              "detail": {
+                "mode": "building"
+              }
+            },
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 20889.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 20912.10000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 20971.70000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:prepared-miss",
+              "ms": 20980.29999999702,
+              "detail": {
+                "eligible": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-fetch-start",
+              "ms": 20980.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-fetch-start",
+              "ms": 20982,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-fetch-start",
+              "ms": 20982.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 20983.20000000298,
+              "detail": {
+                "mode": "building",
+                "custom": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:ao-bytes-ready",
+              "ms": 21046.89999999851,
+              "detail": {
+                "bytes": 138206
+              }
+            },
+            {
+              "name": "bh-exterior:building:ao-verified",
+              "ms": 21047.29999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-bytes-ready",
+              "ms": 21047.29999999702,
+              "detail": {
+                "bytes": 1793
+              }
+            },
+            {
+              "name": "bh-exterior:building:layout-verified",
+              "ms": 21047.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:stage-bytes-ready",
+              "ms": 21155.5,
+              "detail": {
+                "bytes": 17149972
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-verified",
+              "ms": 21191.20000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-start",
+              "ms": 21191.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-ready",
+              "ms": 21459.89999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-applied",
+              "ms": 21465,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:base-attached",
+              "ms": 21465.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-start",
+              "ms": 21465.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-ready",
+              "ms": 21486.20000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-start",
+              "ms": 21486.20000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-ready",
+              "ms": 22339,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-start",
+              "ms": 22339,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-ready",
+              "ms": 22344.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-ready-for-draw",
+              "ms": 22344.5,
+              "detail": {
+                "prepared": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 22344.89999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 23258.20000000298,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 23397.89999999851,
+              "detail": null
+            }
+          ]
+        },
+        {
+          "name": "leave-2",
+          "t": 24064.60000000149,
+          "pass": true,
+          "wallMs": 15379,
+          "space": "lowergf",
+          "preset": "lgf_all",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 4,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "routeAck": 10.5,
+          "firstSubmission": null,
+          "postTwoRaf": null,
+          "maxRAF": 1433.300000000003,
+          "canvasEvents": [
+            {
+              "type": "removed",
+              "id": 3,
+              "t": 24075.79999999702
+            },
+            {
+              "type": "attached",
+              "id": 4,
+              "t": 25506.60000000149
+            }
+          ],
+          "screenshotAfterMs": 28133.29999999702,
+          "marks": [
+            {
+              "name": "bh-exterior:route:requested",
+              "ms": 24068.79999999702,
+              "detail": {
+                "mode": "lowergf"
+              }
+            },
+            {
+              "name": "bh-exterior:building:unmount",
+              "ms": 24071.10000000149,
+              "detail": {
+                "drawn": true
+              }
+            },
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 24075.10000000149,
+              "detail": {
+                "mode": "lowergf",
+                "custom": true
+              }
+            }
+          ]
+        }
+      ],
+      "buildingAssetSummary": {
+        "cold": {
+          "count": 11,
+          "encodedBytes": 23787780,
+          "assets": [
+            {
+              "path": "/stage/plain.ao.bin",
+              "encodedBytes": 138411,
+              "ms": 10.195000002568122
+            },
+            {
+              "path": "/stage/plain.ao.json",
+              "encodedBytes": 1988,
+              "ms": 9.009000001242384
+            },
+            {
+              "path": "/stage/plain.glb",
+              "encodedBytes": 17150179,
+              "ms": 441.51200000487734
+            },
+            {
+              "path": "/hybrid/side-rear-geometry-overlay.glb",
+              "encodedBytes": 1093514,
+              "ms": 11.290999995253514
+            },
+            {
+              "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+              "encodedBytes": 162053,
+              "ms": 8.679999999003485
+            },
+            {
+              "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+              "encodedBytes": 202713,
+              "ms": 9.197999999742024
+            },
+            {
+              "path": "/review-speed/addons/east-return-overlay.glb",
+              "encodedBytes": 232445,
+              "ms": 8.68099999934202
+            },
+            {
+              "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+              "encodedBytes": 2768450,
+              "ms": 32.31899999809684
+            },
+            {
+              "path": "/review-external-first/upper-coping-registration-addon.glb",
+              "encodedBytes": 15232,
+              "ms": 6.334999998216517
+            },
+            {
+              "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+              "encodedBytes": 1218626,
+              "ms": 19.53200000571087
+            },
+            {
+              "path": "/review-speed/addons/frontarch-five-arches.glb",
+              "encodedBytes": 804169,
+              "ms": 9.417000001121778
+            }
+          ]
+        },
+        "return-1": {
+          "count": 11,
+          "encodedBytes": 0,
+          "assets": [
+            {
+              "path": "/stage/plain.ao.bin",
+              "encodedBytes": 0,
+              "ms": 4.408000000694301
+            },
+            {
+              "path": "/stage/plain.ao.json",
+              "encodedBytes": 0,
+              "ms": 3.563000005669892
+            },
+            {
+              "path": "/stage/plain.glb",
+              "encodedBytes": 0,
+              "ms": 117.0060000004014
+            },
+            {
+              "path": "/hybrid/side-rear-geometry-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 4.810000005818438
+            },
+            {
+              "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 7.56800000090152
+            },
+            {
+              "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+              "encodedBytes": 0,
+              "ms": 7.7780000065104105
+            },
+            {
+              "path": "/review-speed/addons/east-return-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 27.33000000444008
+            },
+            {
+              "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+              "encodedBytes": 0,
+              "ms": 121.25200000446057
+            },
+            {
+              "path": "/review-external-first/upper-coping-registration-addon.glb",
+              "encodedBytes": 0,
+              "ms": 4.754000001412351
+            },
+            {
+              "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 34.464000003936235
+            },
+            {
+              "path": "/review-speed/addons/frontarch-five-arches.glb",
+              "encodedBytes": 0,
+              "ms": 184.6880000011879
+            }
+          ]
+        }
+      },
+      "errors": [
+        {
+          "stage": "cold",
+          "path": "fonts.googleapis.com",
+          "blocked": "inspector",
+          "error": ""
+        },
+        {
+          "stage": "cold",
+          "path": "/favicon.ico",
+          "status": 404
+        },
+        {
+          "stage": "cold",
+          "path": "/favicon.ico",
+          "status": 404
+        }
+      ]
+    },
+    {
+      "label": "on",
+      "opt": true,
+      "device": {
+        "width": 1360,
+        "memory": 16,
+        "coarse": false,
+        "saveData": false,
+        "visible": true
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "responseCounts": {
+        "cold": {
+          "200": 59,
+          "404": 2
+        },
+        "leave-1": {
+          "200": 32
+        },
+        "return-1": {
+          "200": 196
+        }
+      },
+      "startUtc": "2026-12-22T18-23-16-199Z",
+      "rawQaSha256": "c4f30cd379e1c0be18744d8a9f3bc7b7ec191590fd089fadf9c7d540a59c9d85",
+      "phases": [
+        {
+          "name": "cold",
+          "t": 0,
+          "pass": true,
+          "wallMs": 9297,
+          "space": "building",
+          "preset": "front",
+          "flag": "1",
+          "original": null,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 1360,
+              "h": 801,
+              "dataset": {
+                "externalLoad": "2",
+                "externalReview": "ready",
+                "reviewSpeed": "ready"
+              }
+            }
+          ],
+          "routeAck": 478.69999999552965,
+          "firstSubmission": 9377.10000000149,
+          "postTwoRaf": 9390.39999999851,
+          "maxRAF": 7066.8,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 1,
+              "t": 1361.2999999970198
+            }
+          ],
+          "screenshotAfterMs": 10139.10000000149,
+          "marks": [
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 478.69999999552965,
+              "detail": {
+                "mode": "building",
+                "custom": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 741.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 776.1000000014901,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 1343.3999999985099,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:prepared-miss",
+              "ms": 1357.8999999985099,
+              "detail": {
+                "eligible": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-fetch-start",
+              "ms": 1358.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-fetch-start",
+              "ms": 1360,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-fetch-start",
+              "ms": 1360.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-bytes-ready",
+              "ms": 1544.6999999955297,
+              "detail": {
+                "bytes": 138206
+              }
+            },
+            {
+              "name": "bh-exterior:building:ao-verified",
+              "ms": 1545.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-bytes-ready",
+              "ms": 1545.5,
+              "detail": {
+                "bytes": 1793
+              }
+            },
+            {
+              "name": "bh-exterior:building:layout-verified",
+              "ms": 1545.6000000014901,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:stage-bytes-ready",
+              "ms": 1654.6999999955297,
+              "detail": {
+                "bytes": 17149972
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-verified",
+              "ms": 1680.7999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-start",
+              "ms": 1681.1000000014901,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-ready",
+              "ms": 1847,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-applied",
+              "ms": 1851.8999999985099,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:base-attached",
+              "ms": 1853.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-start",
+              "ms": 1853.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-ready",
+              "ms": 1871.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-start",
+              "ms": 1871.6999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-ready",
+              "ms": 2315.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-start",
+              "ms": 2315.60000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-ready",
+              "ms": 2339.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-ready-for-draw",
+              "ms": 2339.1999999955297,
+              "detail": {
+                "prepared": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 2340.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 9377.10000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 9390.39999999851,
+              "detail": null
+            }
+          ]
+        },
+        {
+          "name": "leave-1",
+          "t": 10153.39999999851,
+          "pass": true,
+          "wallMs": 3678,
+          "space": "lowergf",
+          "preset": "lgf_all",
+          "flag": "1",
+          "original": null,
+          "canvas": [
+            {
+              "id": 2,
+              "w": 1360,
+              "h": 801,
+              "dataset": {}
+            }
+          ],
+          "routeAck": 16,
+          "firstSubmission": null,
+          "postTwoRaf": null,
+          "maxRAF": 1549.8999999999996,
+          "canvasEvents": [
+            {
+              "type": "removed",
+              "id": 1,
+              "t": 10470.19999999553
+            },
+            {
+              "type": "attached",
+              "id": 2,
+              "t": 12018.69999999553
+            }
+          ],
+          "marks": [
+            {
+              "name": "bh-exterior:route:requested",
+              "ms": 10162.39999999851,
+              "detail": {
+                "mode": "lowergf"
+              }
+            },
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 10169.39999999851,
+              "detail": {
+                "mode": "lowergf",
+                "custom": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:unmount",
+              "ms": 10470.79999999702,
+              "detail": {
+                "drawn": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:prepared-too-large",
+              "ms": 10476.10000000149,
+              "detail": null
+            }
+          ]
+        },
+        {
+          "name": "return-1",
+          "t": 21395.79999999702,
+          "pass": true,
+          "wallMs": 3266,
+          "space": "building",
+          "preset": "front",
+          "flag": "1",
+          "original": null,
+          "canvas": [
+            {
+              "id": 3,
+              "w": 1360,
+              "h": 801,
+              "dataset": {
+                "externalLoad": "2",
+                "externalReview": "ready",
+                "reviewSpeed": "ready"
+              }
+            }
+          ],
+          "routeAck": 957.7000000029802,
+          "firstSubmission": 3969.7000000029802,
+          "postTwoRaf": 3977.7000000029802,
+          "maxRAF": 999.9000000000015,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 3,
+              "t": 22354.69999999553
+            },
+            {
+              "type": "removed",
+              "id": 2,
+              "t": 22354.69999999553
+            },
+            {
+              "type": "contextlost",
+              "id": 2,
+              "t": 22398.39999999851
+            }
+          ],
+          "screenshotAfterMs": 4591.70000000298,
+          "marks": [
+            {
+              "name": "bh-exterior:route:requested",
+              "ms": 22003,
+              "detail": {
+                "mode": "building"
+              }
+            },
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 22251,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 22280.19999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 22343.60000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:prepared-miss",
+              "ms": 22350.79999999702,
+              "detail": {
+                "eligible": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-fetch-start",
+              "ms": 22350.79999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-fetch-start",
+              "ms": 22352.29999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-fetch-start",
+              "ms": 22352.79999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:route:committed",
+              "ms": 22353.5,
+              "detail": {
+                "mode": "building",
+                "custom": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:ao-bytes-ready",
+              "ms": 22418.19999999553,
+              "detail": {
+                "bytes": 138206
+              }
+            },
+            {
+              "name": "bh-exterior:building:ao-verified",
+              "ms": 22418.60000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:layout-bytes-ready",
+              "ms": 22418.60000000149,
+              "detail": {
+                "bytes": 1793
+              }
+            },
+            {
+              "name": "bh-exterior:building:layout-verified",
+              "ms": 22418.69999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:stage-bytes-ready",
+              "ms": 23854.5,
+              "detail": {
+                "bytes": 17149972
+              }
+            },
+            {
+              "name": "bh-exterior:building:stage-verified",
+              "ms": 23880.19999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-start",
+              "ms": 23880.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:parse-ready",
+              "ms": 24035.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:ao-applied",
+              "ms": 24040.29999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:base-attached",
+              "ms": 24040.69999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-start",
+              "ms": 24040.69999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:baseline-overlay-ready",
+              "ms": 24056.19999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-start",
+              "ms": 24056.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:review-overlays-ready",
+              "ms": 24355.69999999553,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-start",
+              "ms": 24355.79999999702,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-finish-ready",
+              "ms": 24363.10000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:scene-ready-for-draw",
+              "ms": 24363.19999999553,
+              "detail": {
+                "prepared": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 24363.39999999851,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 25365.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 25373.5,
+              "detail": null
+            }
+          ]
+        }
+      ],
+      "buildingAssetSummary": {
+        "cold": {
+          "count": 11,
+          "encodedBytes": 23787780,
+          "assets": [
+            {
+              "path": "/stage/plain.ao.bin",
+              "encodedBytes": 138411,
+              "ms": 16.586999998253305
+            },
+            {
+              "path": "/stage/plain.ao.json",
+              "encodedBytes": 1988,
+              "ms": 15.260000000125729
+            },
+            {
+              "path": "/stage/plain.glb",
+              "encodedBytes": 17150179,
+              "ms": 249.79600000369828
+            },
+            {
+              "path": "/hybrid/side-rear-geometry-overlay.glb",
+              "encodedBytes": 1093514,
+              "ms": 10.849999998754356
+            },
+            {
+              "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+              "encodedBytes": 162053,
+              "ms": 13.465000003634486
+            },
+            {
+              "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+              "encodedBytes": 202713,
+              "ms": 23.123999999370426
+            },
+            {
+              "path": "/review-speed/addons/east-return-overlay.glb",
+              "encodedBytes": 232445,
+              "ms": 15.927000000374392
+            },
+            {
+              "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+              "encodedBytes": 2768450,
+              "ms": 60.95600000116974
+            },
+            {
+              "path": "/review-external-first/upper-coping-registration-addon.glb",
+              "encodedBytes": 15232,
+              "ms": 9.303999999247026
+            },
+            {
+              "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+              "encodedBytes": 1218626,
+              "ms": 13.895999996748287
+            },
+            {
+              "path": "/review-speed/addons/frontarch-five-arches.glb",
+              "encodedBytes": 804169,
+              "ms": 25.00999999756459
+            }
+          ]
+        },
+        "return-1": {
+          "count": 11,
+          "encodedBytes": 0,
+          "assets": [
+            {
+              "path": "/stage/plain.ao.bin",
+              "encodedBytes": 0,
+              "ms": 7.348000006459188
+            },
+            {
+              "path": "/stage/plain.ao.json",
+              "encodedBytes": 0,
+              "ms": 6.015999999362975
+            },
+            {
+              "path": "/stage/plain.glb",
+              "encodedBytes": 0,
+              "ms": 1447.400999997626
+            },
+            {
+              "path": "/hybrid/side-rear-geometry-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 4.560000001220033
+            },
+            {
+              "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 3.6069999987375923
+            },
+            {
+              "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+              "encodedBytes": 0,
+              "ms": 3.7830000001122244
+            },
+            {
+              "path": "/review-speed/addons/east-return-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 3.5619999980553985
+            },
+            {
+              "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+              "encodedBytes": 0,
+              "ms": 8.767999999690801
+            },
+            {
+              "path": "/review-external-first/upper-coping-registration-addon.glb",
+              "encodedBytes": 0,
+              "ms": 1.6100000066217035
+            },
+            {
+              "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+              "encodedBytes": 0,
+              "ms": 4.767999998875894
+            },
+            {
+              "path": "/review-speed/addons/frontarch-five-arches.glb",
+              "encodedBytes": 0,
+              "ms": 4.041000000142958
+            }
+          ]
+        }
+      },
+      "errors": [
+        {
+          "stage": "cold",
+          "path": "fonts.googleapis.com",
+          "blocked": "inspector",
+          "error": ""
+        },
+        {
+          "stage": "cold",
+          "path": "/favicon.ico",
+          "status": 404
+        },
+        {
+          "stage": "cold",
+          "path": "/favicon.ico",
+          "status": 404
+        }
+      ]
+    }
+  ],
+  "pixelDiff": {
+    "cold": {
+      "totalPixels": 1156000,
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    },
+    "return-1": {
+      "totalPixels": 1156000,
+      "changedPixels": 0,
+      "maxChannelDelta": 0
+    }
+  }
+}
