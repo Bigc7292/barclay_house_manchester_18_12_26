@@ -1,0 +1,56 @@
+{
+  "sourceCompactSha256": "4e807489010f17a5c66aec20f9cd587933d24787dfa630621ffd259ed7159aed",
+  "originalLiveV3Sha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "outputSha256": "5cbba56025870bf9ea1d7919ed180da46a32ec0e1ed6fa04e19cf2ffeb7ad779",
+  "exactBytes": 22511836,
+  "prefixHeaderBytes": 116844,
+  "unpaddedBytes": 22480568,
+  "tailZeroBytes": 31270,
+  "imageSavings": 677058,
+  "changedPhysicalImages": [
+    {
+      "physicalView": 339,
+      "imageObjects": [
+        5
+      ],
+      "sourceSha256": "f97950cdc70a5beb2fdec0ab80a5bf9638e39d05761189337ccb91724a9473a7",
+      "outputSha256": "5aaa3f0c27ff20b285baab1568dbb94cd5dbf77b1341e1c9581967590b80d29c",
+      "sourceBytes": 845413,
+      "outputBytes": 623269,
+      "decodedSamplesSha256": "a67446d195e4736338ab0788303761acd660581047ef4ebfd7dc2f111eac3569",
+      "nonIDATChunksAndMetadataExact": true
+    },
+    {
+      "physicalView": 342,
+      "imageObjects": [
+        8,
+        28,
+        37,
+        45
+      ],
+      "sourceSha256": "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+      "outputSha256": "5d6c04a512d2f7bbbf500743d7a10656ab5429f90664aa5c105446df2a146997",
+      "sourceBytes": 934542,
+      "outputBytes": 701343,
+      "decodedSamplesSha256": "8f99db4d7aade78df3c8cc659792daa52e09f28cb93110782606bde9fb4a7c59",
+      "nonIDATChunksAndMetadataExact": true
+    },
+    {
+      "physicalView": 353,
+      "imageObjects": [
+        19
+      ],
+      "sourceSha256": "78ab47d772790dd62c2cb4e34ec9dcf2662928a5c3353437c3be933e00a82c18",
+      "outputSha256": "f58b7f6867a73ac97f8d195cfb121afdc91ef701e74511a7848c5841c9f44b48",
+      "sourceBytes": 845199,
+      "outputBytes": 623484,
+      "decodedSamplesSha256": "d1d4e5e6afbb90c6bb02162c58fb71b2ba59b904453279a83eb6750835520cd9",
+      "nonIDATChunksAndMetadataExact": true
+    }
+  ],
+  "allOtherViewBytesExact": true,
+  "allAccessorViewsExact": true,
+  "allOtherJSONExceptOffsetsAndBufferSizeDeepEqual": true,
+  "deterministicReencodeAndRepack": true,
+  "imageSamplingDecodedMetadataExact": true
+}

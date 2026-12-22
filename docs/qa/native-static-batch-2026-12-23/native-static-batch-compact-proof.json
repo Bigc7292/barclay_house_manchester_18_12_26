@@ -1,0 +1,2145 @@
+{
+  "sourceSha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "outputSha256": "4e807489010f17a5c66aec20f9cd587933d24787dfa630621ffd259ed7159aed",
+  "source": {
+    "bytes": 22511836,
+    "jsonBytes": 190540,
+    "bufferBytes": 22321268,
+    "nodes": 148,
+    "meshNodes": 142,
+    "meshes": 142,
+    "primitives": 158,
+    "materials": 64,
+    "images": 46,
+    "logicalImageBytes": 21133781,
+    "physicalImageBytes": 12598170,
+    "uniqueImageViews": 29,
+    "bufferViews": 619,
+    "accessors": 749
+  },
+  "output": {
+    "bytes": 23157628,
+    "jsonBytes": 116816,
+    "bufferBytes": 23040784,
+    "nodes": 148,
+    "meshNodes": 57,
+    "meshes": 57,
+    "primitives": 73,
+    "materials": 64,
+    "images": 46,
+    "logicalImageBytes": 21133781,
+    "physicalImageBytes": 12598170,
+    "uniqueImageViews": 29,
+    "bufferViews": 363,
+    "accessors": 348
+  },
+  "proof": {
+    "triangles": 157633,
+    "geometricDegenerateSource": 0,
+    "geometricDegenerateOutput": 0,
+    "uv0ZeroAreaSource": 15581,
+    "uv0ZeroAreaOutput": 15581,
+    "rawGroupAttributeChecks": 275,
+    "rawAttributesSha256": "6ab3c1e4c64ef3f4be568edfcd7680e92ec87864404d76e071c44f41de19fa39",
+    "imageSha256": [
+      "5c5d021193715716634707ebd5f9b42bad144a20b7f7cae50105fea94395666e",
+      "5fb6616e69c13055629c1e4a946c08bc4bcb7d382d02dd3ab982918725cc6f28",
+      "04cb378b6683ce1ab3bc3a5798c9f276bd547374ddcd012522b7aee68328bab2",
+      "8e18ccbcdadc8bf06cda90bd430080beade406f6a0b614e7201939993942be95",
+      "ebd01138de7636d8f7c3f2313a49558d551e8fc53237bf176c9960bec756c2af",
+      "f97950cdc70a5beb2fdec0ab80a5bf9638e39d05761189337ccb91724a9473a7",
+      "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+      "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+      "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+      "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+      "12a802565c8c3ef61a0d41f1cb038e05cd2deef0884abe6640e310838313a313",
+      "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+      "b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644",
+      "0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c",
+      "4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09",
+      "14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb",
+      "6f2d63d96f0a3ca8b69124261eda8fea3c071ff0cfd6a76444f191cd51011d0f",
+      "6ed0f79cf9983abc8f31971dfe995b80b697507754fb7c3b5007261532d613b3",
+      "eff4c9a3c09751b7187069435fce9a94174fb8b71e2a931838590bc7eca20de0",
+      "78ab47d772790dd62c2cb4e34ec9dcf2662928a5c3353437c3be933e00a82c18",
+      "3057a7df5d1514bc0ea3ecdbcb07d1810881ad05ef5171031cc8261034f3d690",
+      "1601a4dd7a2ebe07aac9ca9cd2303bfcd798aaba3bb09b7640551c8c73ce44f0",
+      "abbfb4580ad6e7f53a4445a014df8ca84f7de391a9fac3792260565a01b15bf0",
+      "16720c2289418bc24e72cace93b5f665601adc7de3051df28e6fde0832e6268e",
+      "69b76a612c95b37963fd9ee15ab631bd903ddf777887a43af6797b83a33da87b",
+      "11111ad8302e6e0ab63f1bbd7114181d1648f997caa78683b6ebeede7e33d870",
+      "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+      "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+      "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+      "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+      "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+      "28be64176926266dddefff502c3379c0b93d7bad2bfac8ba072cdcfb48814c4d",
+      "0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c",
+      "4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09",
+      "14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb",
+      "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+      "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+      "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+      "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+      "4ae180cb5b9fe4403537202bb2fafc755966fbe0f36eefc1f74b2054a28a3d55",
+      "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+      "b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644",
+      "ea446d54ca2dc226a95f325dc85250d8f7a5607688ae09e97be8838c202f8fc1",
+      "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+      "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+      "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8"
+    ],
+    "groups": [
+      {
+        "material": 0,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 16,
+        "triangleMultisetSha256": "9ede89fb44f012f134b94c348fe948b8b467cbf09c2e94fb9e1f530b80a7c746"
+      },
+      {
+        "material": 1,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 8,
+        "triangleMultisetSha256": "8bb65f6e70f382596a9a7114b1e2f20cd426e24f2ce7b7f534c316a3a4536991"
+      },
+      {
+        "material": 2,
+        "sourcePrimitives": 6,
+        "outputPrimitives": 1,
+        "triangles": 250,
+        "triangleMultisetSha256": "aea8cc4f312234a4339fb60ba318dd9dec8de03f4e858c209009b6c9d53f61cb"
+      },
+      {
+        "material": 0,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 503,
+        "triangleMultisetSha256": "7c12b83e9b3558757574ab89554d925134d6ab8419698626064933f86ebb3de7"
+      },
+      {
+        "material": 1,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 377,
+        "triangleMultisetSha256": "e8d9a9515602d77025b26c60cd7a61a807b7393fcc4dbf6ecf4a4a95782cbcc7"
+      },
+      {
+        "material": 3,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 2596,
+        "triangleMultisetSha256": "b6d96777ba8a658368fcb888a2deb496fd1e364222cb95cd58678ea2c468a619"
+      },
+      {
+        "material": 4,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 12,
+        "triangleMultisetSha256": "7d6d08fdb37dc8ac105dcb0127eddef46d65a46f0cd32a0d228c4dd5cba51580"
+      },
+      {
+        "material": 5,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 1140,
+        "triangleMultisetSha256": "6092335cfb3afb716bc1b39974f45bb512fe6e6050c9e940592ce650b6f636c0"
+      },
+      {
+        "material": 6,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 12,
+        "triangleMultisetSha256": "bfa5c8d4b6aa6dbedc133659ef910ee9436272d116d4e77196df249fea42cca1"
+      },
+      {
+        "material": 8,
+        "sourcePrimitives": 5,
+        "outputPrimitives": 1,
+        "triangles": 10596,
+        "triangleMultisetSha256": "81153eac1c339f2ce881dea970b62d74818e5f7833204589cf48fb8450ea16e4"
+      },
+      {
+        "material": 34,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 108,
+        "triangleMultisetSha256": "01491267dc3fe94dd473372ea75c545620862c0ccd72fe873ce48e5c6db30a32"
+      },
+      {
+        "material": 10,
+        "sourcePrimitives": 4,
+        "outputPrimitives": 1,
+        "triangles": 2036,
+        "triangleMultisetSha256": "38ab6705b70551d9455aaae7ccb2c8fc1bb7cb78719dac81a0814af87330161b"
+      },
+      {
+        "material": 11,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 656,
+        "triangleMultisetSha256": "04d856b58939c89e84e745a52a0362b768df17db36d1d1ce7b74afec91d623eb"
+      },
+      {
+        "material": 35,
+        "sourcePrimitives": 2,
+        "outputPrimitives": 1,
+        "triangles": 696,
+        "triangleMultisetSha256": "231113373bd960fd30d4fa5a5b6111edf5f8578df4f44b2e4868eb4548ae9139"
+      },
+      {
+        "material": 33,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 384,
+        "triangleMultisetSha256": "194eac366f268a10fec470083a75a99e580dac58bea5cb56a3c5406bb3ee0591"
+      },
+      {
+        "material": 34,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 360,
+        "triangleMultisetSha256": "848436052982845227d81ed892877a1648eb5a6db26f5051192bbfe754702196"
+      },
+      {
+        "material": 12,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 33,
+        "triangleMultisetSha256": "2e2f3b3488b05bd9cb467b54b6beb9cc8b62915e05e4c4e3b6b94b73ba1f5faf"
+      },
+      {
+        "material": 13,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 8,
+        "triangleMultisetSha256": "d6e068cc9cc026301f07097de9a2a03e6eca3821ac93acb09bd769e6abec98c1"
+      },
+      {
+        "material": 0,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 120,
+        "triangleMultisetSha256": "ff576b4dac4c76930b45c36c5ffa031b8d9471a24d2ad5f894d677ebdac90b42"
+      },
+      {
+        "material": 15,
+        "sourcePrimitives": 2,
+        "outputPrimitives": 1,
+        "triangles": 26,
+        "triangleMultisetSha256": "96eba2e4ffdd57e33fd9da074f5d299d762097ffc022c3c8dc7abb9f6881f176"
+      },
+      {
+        "material": 16,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 24,
+        "triangleMultisetSha256": "76e7715320bbe0c9484692e525b4f656f2750e0485f24912fcf92055476d1568"
+      },
+      {
+        "material": 17,
+        "sourcePrimitives": 2,
+        "outputPrimitives": 1,
+        "triangles": 13728,
+        "triangleMultisetSha256": "f2782cc2bc2b3e451d139c909a1eba60785d00f2e7b76f4c444e06cf04b57482"
+      },
+      {
+        "material": 18,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 20,
+        "triangleMultisetSha256": "1f8d0cb1e49f36936f93e0e3dbc8026e300df1aa8af47d53ab418b5deeb1ebec"
+      },
+      {
+        "material": 0,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 302,
+        "triangleMultisetSha256": "aa5548c343b1daebbe05f13067aa99e98508a1594f62cf1bf501ec540e89274f"
+      },
+      {
+        "material": 19,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 382,
+        "triangleMultisetSha256": "d234c46299328ab6af51e35b03ed7d4ec22c30d254a4662b6a3e08129155e36a"
+      },
+      {
+        "material": 19,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 10,
+        "triangleMultisetSha256": "fbfd470703b0c0468e36b63e010cc0a21a1a2bb759450791aaac62f6e2d3dd8d"
+      },
+      {
+        "material": 20,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 56,
+        "triangleMultisetSha256": "57386456f46404ffcd2edf4d3a17952603d2afad83767627d4ced1452883f878"
+      },
+      {
+        "material": 14,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 4,
+        "triangleMultisetSha256": "ccc92d609fa6a6603dcd24beb02358947ad8b38464c937cf2b5803c59fae1b7b"
+      },
+      {
+        "material": 21,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 336,
+        "triangleMultisetSha256": "05dd0aebf1d821439237f818c6643cade9bdb889f87a2a9f4d9ff48b79107c6c"
+      },
+      {
+        "material": 22,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 1788,
+        "triangleMultisetSha256": "714a613b74cf4d212787b02a58f4eaf1cad4b7b7c5df4b7edef0d9525a3a6bb0"
+      },
+      {
+        "material": 23,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 180,
+        "triangleMultisetSha256": "bfc3e501e0a39047214f14df7e1538d5eabc46528672297a4402cdf7fb45e43e"
+      },
+      {
+        "material": 24,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 300,
+        "triangleMultisetSha256": "69d1aad3700f280ef8c9ce29d45efa18378d910aef9a77bde1f8d7f3152f9e44"
+      },
+      {
+        "material": 25,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 24,
+        "triangleMultisetSha256": "f4e9575f3e466a8b5c07bae2f9107a6edab4fe6d6c5ed876f439ab5edd404d1c"
+      },
+      {
+        "material": 26,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 72,
+        "triangleMultisetSha256": "387d79df2d187be256a89612545f03c8e16a56af2d9f85995f045a6e9ba16250"
+      },
+      {
+        "material": 27,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 120,
+        "triangleMultisetSha256": "17fc8cb853c4663043e8915fe875135d77f65e4d896c0881c2fc26b7c900d287"
+      },
+      {
+        "material": 28,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 3304,
+        "triangleMultisetSha256": "8dd88f7e8daab5099a16f5475a4ef18e5010bc3d2eb1b9c58e68bdbd24c4d5da"
+      },
+      {
+        "material": 29,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 11778,
+        "triangleMultisetSha256": "f1feb408b65343fab8084ba39a33b00676052ecb823a0f0336871a6dc1295329"
+      },
+      {
+        "material": 1,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 1646,
+        "triangleMultisetSha256": "021cccd59bbdc252789ea345afaafb13f74c1859733412ff1e69a5d9462060b3"
+      },
+      {
+        "material": 8,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 144,
+        "triangleMultisetSha256": "937fcf2675f3c4d14b5c868cf7b94202c2276866865131d32791408579655d21"
+      },
+      {
+        "material": 30,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 320,
+        "triangleMultisetSha256": "72bac6b481bc576dc553bb668e1aeccbb94c4689406c0daeb30c3e4318c6998d"
+      },
+      {
+        "material": 31,
+        "sourcePrimitives": 3,
+        "outputPrimitives": 1,
+        "triangles": 9572,
+        "triangleMultisetSha256": "55c59e36b2103b4ef7f9c935ad794f34d027bc5232f5f6728b25631659183f0f"
+      },
+      {
+        "material": 17,
+        "sourcePrimitives": 2,
+        "outputPrimitives": 1,
+        "triangles": 11168,
+        "triangleMultisetSha256": "cec3351ca6f2d576585a7740de70cc63b6a82d438a00e278d656503b6b33e442"
+      },
+      {
+        "material": 32,
+        "sourcePrimitives": 3,
+        "outputPrimitives": 1,
+        "triangles": 17940,
+        "triangleMultisetSha256": "d3d6e12225abfb383c4a50e52a15fb0c5dcfd0a4020f0cb51174eff4e9445531"
+      },
+      {
+        "material": 36,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 1152,
+        "triangleMultisetSha256": "6356b9929b572735d7d02232a2ea47e676f121ef4f457ebb602c799607de3945"
+      },
+      {
+        "material": 37,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 3888,
+        "triangleMultisetSha256": "c4985e1ed14a863cc23d9e2d2ceaacb7d5eab7c4cea7f855b76f44ba1361fa17"
+      },
+      {
+        "material": 38,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 768,
+        "triangleMultisetSha256": "4a42b145f22afdc56a3dc45ed909479bac58ebeb5860343d4e4054c4124b7753"
+      },
+      {
+        "material": 39,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 240,
+        "triangleMultisetSha256": "42dda42fc30685da27c38f9095cc7976b95c53c76bd5062aa67ab448366120cb"
+      },
+      {
+        "material": 40,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 2580,
+        "triangleMultisetSha256": "4b41251fb60dd1f8337f644641d4ef7393a2fe47eb89dcf09e2fdc4685302d24"
+      },
+      {
+        "material": 41,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 1022,
+        "triangleMultisetSha256": "e967dcc7096d7a69e21d7140c3ebfca3fd173d4d1c91130e847912d15d235d2c"
+      },
+      {
+        "material": 42,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 2580,
+        "triangleMultisetSha256": "b7349ccb91c67a9580406a597b63a009b14598121f67d0037ecb10287d90c4d5"
+      },
+      {
+        "material": 12,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 212,
+        "triangleMultisetSha256": "dc1487d617dc14c6c9f9b648e8876d926f229b92fd480e912eed37e579297387"
+      },
+      {
+        "material": 44,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 176,
+        "triangleMultisetSha256": "abbad524ddb9ad608877b3469bf1ef5e82f6a7460f53b63fa7bdbf0b97b2a30e"
+      },
+      {
+        "material": 45,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 1568,
+        "triangleMultisetSha256": "c04f6fe4f5105829e65422fd1cbd6b7ddd0270e25a450b50e62f86ff57c1660c"
+      },
+      {
+        "material": 46,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 272,
+        "triangleMultisetSha256": "45b27e8a23601276036736824585d233d2ab05abd522f16ccfb8d413c4119881"
+      },
+      {
+        "material": 9,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 144,
+        "triangleMultisetSha256": "9c84fced672731cb4b8461350e32a825bbd1073a9e7a9e8842d72d6706dd087f"
+      },
+      {
+        "material": 48,
+        "sourcePrimitives": 2,
+        "outputPrimitives": 1,
+        "triangles": 98,
+        "triangleMultisetSha256": "98f71e2b15b08844e7e40ad008e5141a6ae589400801e34ec136d12936a61288"
+      },
+      {
+        "material": 49,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 192,
+        "triangleMultisetSha256": "2c50850498aab330a54734fd622254284688c9ffb3b1b4bb0f060f9b70666cd5"
+      },
+      {
+        "material": 50,
+        "sourcePrimitives": 11,
+        "outputPrimitives": 1,
+        "triangles": 3528,
+        "triangleMultisetSha256": "a305edaf6f284ec9f35fee9867424bc1db7e4bc397ad04be9c8ae15bfeaf02b1"
+      },
+      {
+        "material": 51,
+        "sourcePrimitives": 15,
+        "outputPrimitives": 1,
+        "triangles": 1866,
+        "triangleMultisetSha256": "45f26109ea866d4857c6800b36aeacbd9cf0cecc7b47a0f011554fc28fb39bf9"
+      },
+      {
+        "material": 52,
+        "sourcePrimitives": 2,
+        "outputPrimitives": 1,
+        "triangles": 178,
+        "triangleMultisetSha256": "24711f8c3e5e14b52ff6e108225f6833f6a5f3c65900cd2db0b9a799d738ea87"
+      },
+      {
+        "material": 53,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 384,
+        "triangleMultisetSha256": "c82aa00e0cbecc905fca1a228b720f993ffe9610395aec395938303ccb711e4f"
+      },
+      {
+        "material": 54,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 4032,
+        "triangleMultisetSha256": "6786b4f276eb4b6d1485ff611852c45fa7d81f5a29fc800e6526c157cb89380d"
+      },
+      {
+        "material": 55,
+        "sourcePrimitives": 16,
+        "outputPrimitives": 1,
+        "triangles": 2304,
+        "triangleMultisetSha256": "a61d247490c4566966c0f81d36bbee7fe50f76733d2d9f9770201b52e11e6f63"
+      },
+      {
+        "material": 56,
+        "sourcePrimitives": 3,
+        "outputPrimitives": 1,
+        "triangles": 180,
+        "triangleMultisetSha256": "113284f5f435b9cb644002c7209ee6a149c9843517065c8543190f6ddca6fe81"
+      },
+      {
+        "material": 57,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 3,
+        "triangleMultisetSha256": "9e11b7a6d11cd4c8c0c266d8350f729a70a3bad2df7ea10c9f3ee3a2b55274a1"
+      },
+      {
+        "material": 58,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 19,
+        "triangleMultisetSha256": "9586ed3a24b038176c8b66372da385d0a537fe98cbcbf99c99f984a3a0affe3c"
+      },
+      {
+        "material": 59,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 6,
+        "triangleMultisetSha256": "36f75f81f87bf286926258f959fe069c80474e6cecd0ecd9d2c1d1cfb75cdcf2"
+      },
+      {
+        "material": 57,
+        "sourcePrimitives": 13,
+        "outputPrimitives": 1,
+        "triangles": 84,
+        "triangleMultisetSha256": "8340802be028df45ed4614809d5c6f3dd05c6b1481bb84897d3dcaf9bc538af3"
+      },
+      {
+        "material": 59,
+        "sourcePrimitives": 7,
+        "outputPrimitives": 1,
+        "triangles": 84,
+        "triangleMultisetSha256": "4d93d9620ca8b7c7e54908e69c37c59149b1294292736be1bdc70e902d77726c"
+      },
+      {
+        "material": 60,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 112,
+        "triangleMultisetSha256": "579fee7b9f12c6409eeecf757e9efeece3d268c7b2a3efd0e3c329f20c0e9a48"
+      },
+      {
+        "material": 61,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 30904,
+        "triangleMultisetSha256": "bc666be438f682dc46afcf3b7134d2ffe01222265a5e1d18c0ed5f3d9c948c9f"
+      },
+      {
+        "material": 62,
+        "sourcePrimitives": 1,
+        "outputPrimitives": 1,
+        "triangles": 792,
+        "triangleMultisetSha256": "a0c7afe65c576c667d1d743ae55b562ef0ca2ba25b0d79db93ff77b6b50d9af1"
+      },
+      {
+        "material": 63,
+        "sourcePrimitives": 5,
+        "outputPrimitives": 1,
+        "triangles": 5110,
+        "triangleMultisetSha256": "1afa35f21f3d2871ab1deb4e4760cf5c7679ce5a96d0d93333474bea20469eac"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "representativeNode": 0,
+      "outputMesh": 0,
+      "outputPrimitive": 0,
+      "material": 0,
+      "source": [
+        {
+          "node": 0,
+          "primitive": 0,
+          "name": "Window_00_sill",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 0,
+      "outputMesh": 0,
+      "outputPrimitive": 1,
+      "material": 1,
+      "source": [
+        {
+          "node": 0,
+          "primitive": 1,
+          "name": "Window_00_sill",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 1,
+      "outputMesh": 1,
+      "outputPrimitive": 0,
+      "material": 2,
+      "source": [
+        {
+          "node": 1,
+          "primitive": 0,
+          "name": "Floor_00",
+          "offset": 0
+        },
+        {
+          "node": 8,
+          "primitive": 0,
+          "name": "Floor_01",
+          "offset": 78
+        },
+        {
+          "node": 12,
+          "primitive": 0,
+          "name": "Floor_02",
+          "offset": 188
+        },
+        {
+          "node": 16,
+          "primitive": 0,
+          "name": "Floor_03",
+          "offset": 268
+        },
+        {
+          "node": 20,
+          "primitive": 0,
+          "name": "Floor_04",
+          "offset": 352
+        },
+        {
+          "node": 24,
+          "primitive": 0,
+          "name": "Floor_05",
+          "offset": 436
+        }
+      ]
+    },
+    {
+      "representativeNode": 2,
+      "outputMesh": 2,
+      "outputPrimitive": 0,
+      "material": 0,
+      "source": [
+        {
+          "node": 2,
+          "primitive": 0,
+          "name": "HERO_cornice",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 2,
+      "outputMesh": 2,
+      "outputPrimitive": 1,
+      "material": 1,
+      "source": [
+        {
+          "node": 2,
+          "primitive": 1,
+          "name": "HERO_cornice",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 3,
+      "outputMesh": 3,
+      "outputPrimitive": 0,
+      "material": 3,
+      "source": [
+        {
+          "node": 3,
+          "primitive": 0,
+          "name": "HERO_entrance_lettering",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 4,
+      "outputMesh": 4,
+      "outputPrimitive": 0,
+      "material": 4,
+      "source": [
+        {
+          "node": 4,
+          "primitive": 0,
+          "name": "HERO_entrance_sign",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 5,
+      "outputMesh": 5,
+      "outputPrimitive": 0,
+      "material": 5,
+      "source": [
+        {
+          "node": 5,
+          "primitive": 0,
+          "name": "HERO_rustication_groove_040",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 5,
+      "outputMesh": 5,
+      "outputPrimitive": 1,
+      "material": 6,
+      "source": [
+        {
+          "node": 5,
+          "primitive": 1,
+          "name": "HERO_rustication_groove_040",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 6,
+      "outputMesh": 6,
+      "outputPrimitive": 0,
+      "material": 8,
+      "source": [
+        {
+          "node": 6,
+          "primitive": 0,
+          "name": "Window_01_frame",
+          "offset": 0
+        },
+        {
+          "node": 10,
+          "primitive": 0,
+          "name": "Window_02_frame",
+          "offset": 2364
+        },
+        {
+          "node": 13,
+          "primitive": 0,
+          "name": "Window_03_frame",
+          "offset": 8304
+        },
+        {
+          "node": 17,
+          "primitive": 0,
+          "name": "Window_04_frame",
+          "offset": 14112
+        },
+        {
+          "node": 22,
+          "primitive": 0,
+          "name": "Window_05_frame",
+          "offset": 19560
+        }
+      ]
+    },
+    {
+      "representativeNode": 7,
+      "outputMesh": 7,
+      "outputPrimitive": 0,
+      "material": 34,
+      "source": [
+        {
+          "node": 7,
+          "primitive": 0,
+          "name": "Window_01_glass",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 9,
+      "outputMesh": 8,
+      "outputPrimitive": 0,
+      "material": 10,
+      "source": [
+        {
+          "node": 9,
+          "primitive": 0,
+          "name": "HERO_RB_cartouche",
+          "offset": 0
+        },
+        {
+          "node": 15,
+          "primitive": 0,
+          "name": "Window_03_sill",
+          "offset": 2478
+        },
+        {
+          "node": 19,
+          "primitive": 0,
+          "name": "Window_04_sill",
+          "offset": 3030
+        },
+        {
+          "node": 21,
+          "primitive": 0,
+          "name": "HERO_cornice_drip_002",
+          "offset": 3582
+        }
+      ]
+    },
+    {
+      "representativeNode": 9,
+      "outputMesh": 8,
+      "outputPrimitive": 1,
+      "material": 11,
+      "source": [
+        {
+          "node": 9,
+          "primitive": 1,
+          "name": "HERO_RB_cartouche",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 11,
+      "outputMesh": 9,
+      "outputPrimitive": 0,
+      "material": 35,
+      "source": [
+        {
+          "node": 11,
+          "primitive": 0,
+          "name": "Window_02_glass",
+          "offset": 0
+        },
+        {
+          "node": 23,
+          "primitive": 0,
+          "name": "Window_05_glass",
+          "offset": 1130
+        }
+      ]
+    },
+    {
+      "representativeNode": 14,
+      "outputMesh": 10,
+      "outputPrimitive": 0,
+      "material": 33,
+      "source": [
+        {
+          "node": 14,
+          "primitive": 0,
+          "name": "Window_03_glass",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 18,
+      "outputMesh": 11,
+      "outputPrimitive": 0,
+      "material": 34,
+      "source": [
+        {
+          "node": 18,
+          "primitive": 0,
+          "name": "Window_04_glass",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 26,
+      "outputMesh": 12,
+      "outputPrimitive": 0,
+      "material": 12,
+      "source": [
+        {
+          "node": 26,
+          "primitive": 0,
+          "name": "HERO_body",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 26,
+      "outputMesh": 12,
+      "outputPrimitive": 1,
+      "material": 13,
+      "source": [
+        {
+          "node": 26,
+          "primitive": 1,
+          "name": "HERO_body",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 27,
+      "outputMesh": 13,
+      "outputPrimitive": 0,
+      "material": 0,
+      "source": [
+        {
+          "node": 27,
+          "primitive": 0,
+          "name": "Door_entrance_frame",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 28,
+      "outputMesh": 14,
+      "outputPrimitive": 0,
+      "material": 15,
+      "source": [
+        {
+          "node": 28,
+          "primitive": 0,
+          "name": "Door_entrance_L_leaf",
+          "offset": 0
+        },
+        {
+          "node": 29,
+          "primitive": 0,
+          "name": "Door_entrance_R_leaf",
+          "offset": 26
+        }
+      ]
+    },
+    {
+      "representativeNode": 30,
+      "outputMesh": 15,
+      "outputPrimitive": 0,
+      "material": 16,
+      "source": [
+        {
+          "node": 30,
+          "primitive": 0,
+          "name": "Entrance arch ledge (four marked tips)",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 31,
+      "outputMesh": 16,
+      "outputPrimitive": 0,
+      "material": 17,
+      "source": [
+        {
+          "node": 31,
+          "primitive": 0,
+          "name": "EntranceLionMask_left",
+          "offset": 0
+        },
+        {
+          "node": 32,
+          "primitive": 0,
+          "name": "EntranceLionMask_right",
+          "offset": 3527
+        }
+      ]
+    },
+    {
+      "representativeNode": 33,
+      "outputMesh": 17,
+      "outputPrimitive": 0,
+      "material": 18,
+      "source": [
+        {
+          "node": 33,
+          "primitive": 0,
+          "name": "HERO_roof_tower",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 34,
+      "outputMesh": 18,
+      "outputPrimitive": 0,
+      "material": 0,
+      "source": [
+        {
+          "node": 34,
+          "primitive": 0,
+          "name": "HERO_voussoir_046",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 34,
+      "outputMesh": 18,
+      "outputPrimitive": 1,
+      "material": 19,
+      "source": [
+        {
+          "node": 34,
+          "primitive": 1,
+          "name": "HERO_voussoir_046",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 34,
+      "outputMesh": 18,
+      "outputPrimitive": 2,
+      "material": 19,
+      "source": [
+        {
+          "node": 34,
+          "primitive": 2,
+          "name": "HERO_voussoir_046",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 36,
+      "outputMesh": 19,
+      "outputPrimitive": 0,
+      "material": 20,
+      "source": [
+        {
+          "node": 36,
+          "primitive": 0,
+          "name": "HERO_side_block_base",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 36,
+      "outputMesh": 19,
+      "outputPrimitive": 1,
+      "material": 14,
+      "source": [
+        {
+          "node": 36,
+          "primitive": 1,
+          "name": "HERO_side_block_base",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 0,
+      "material": 21,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 0,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 1,
+      "material": 22,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 1,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 2,
+      "material": 23,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 2,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 3,
+      "material": 24,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 3,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 4,
+      "material": 25,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 4,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 5,
+      "material": 26,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 5,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 39,
+      "outputMesh": 20,
+      "outputPrimitive": 6,
+      "material": 27,
+      "source": [
+        {
+          "node": 39,
+          "primitive": 6,
+          "name": "EntranceMarkedHistorical",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 40,
+      "outputMesh": 21,
+      "outputPrimitive": 0,
+      "material": 28,
+      "source": [
+        {
+          "node": 40,
+          "primitive": 0,
+          "name": "F04 lower central winged wreath",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 43,
+      "outputMesh": 22,
+      "outputPrimitive": 0,
+      "material": 29,
+      "source": [
+        {
+          "node": 43,
+          "primitive": 0,
+          "name": "Heritage Dressed stone courses",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 43,
+      "outputMesh": 22,
+      "outputPrimitive": 1,
+      "material": 1,
+      "source": [
+        {
+          "node": 43,
+          "primitive": 1,
+          "name": "Heritage Dressed stone courses",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 44,
+      "outputMesh": 23,
+      "outputPrimitive": 0,
+      "material": 8,
+      "source": [
+        {
+          "node": 44,
+          "primitive": 0,
+          "name": "Heritage Window_frame_black_metal",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 45,
+      "outputMesh": 24,
+      "outputPrimitive": 0,
+      "material": 30,
+      "source": [
+        {
+          "node": 45,
+          "primitive": 0,
+          "name": "Heritage Zinc edge",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 46,
+      "outputMesh": 25,
+      "outputPrimitive": 0,
+      "material": 31,
+      "source": [
+        {
+          "node": 46,
+          "primitive": 0,
+          "name": "HERO_central_moulded_crosshead",
+          "offset": 0
+        },
+        {
+          "node": 47,
+          "primitive": 0,
+          "name": "HERO_central_pilaster_left",
+          "offset": 389
+        },
+        {
+          "node": 48,
+          "primitive": 0,
+          "name": "HERO_central_pilaster_right",
+          "offset": 11765
+        }
+      ]
+    },
+    {
+      "representativeNode": 49,
+      "outputMesh": 26,
+      "outputPrimitive": 0,
+      "material": 17,
+      "source": [
+        {
+          "node": 49,
+          "primitive": 0,
+          "name": "HERO_end_RB_cartouche_left",
+          "offset": 0
+        },
+        {
+          "node": 50,
+          "primitive": 0,
+          "name": "HERO_end_RB_cartouche_right",
+          "offset": 3559
+        }
+      ]
+    },
+    {
+      "representativeNode": 51,
+      "outputMesh": 27,
+      "outputPrimitive": 0,
+      "material": 32,
+      "source": [
+        {
+          "node": 51,
+          "primitive": 0,
+          "name": "HERO_upper_central_fan_rosette",
+          "offset": 0
+        },
+        {
+          "node": 52,
+          "primitive": 0,
+          "name": "HERO_upper_crossed_torches_left",
+          "offset": 1976
+        },
+        {
+          "node": 53,
+          "primitive": 0,
+          "name": "HERO_upper_crossed_torches_right",
+          "offset": 6560
+        }
+      ]
+    },
+    {
+      "representativeNode": 54,
+      "outputMesh": 28,
+      "outputPrimitive": 0,
+      "material": 36,
+      "source": [
+        {
+          "node": 54,
+          "primitive": 0,
+          "name": "Side/rear painted reveal",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 55,
+      "outputMesh": 29,
+      "outputPrimitive": 0,
+      "material": 37,
+      "source": [
+        {
+          "node": 55,
+          "primitive": 0,
+          "name": "Side/rear industrial frame bars",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 56,
+      "outputMesh": 30,
+      "outputPrimitive": 0,
+      "material": 38,
+      "source": [
+        {
+          "node": 56,
+          "primitive": 0,
+          "name": "Side/rear projecting sills",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 57,
+      "outputMesh": 31,
+      "outputPrimitive": 0,
+      "material": 39,
+      "source": [
+        {
+          "node": 57,
+          "primitive": 0,
+          "name": "West dressed limestone return trim",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 58,
+      "outputMesh": 32,
+      "outputPrimitive": 0,
+      "material": 40,
+      "source": [
+        {
+          "node": 58,
+          "primitive": 0,
+          "name": "BarclayWestFireEscape",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 59,
+      "outputMesh": 33,
+      "outputPrimitive": 0,
+      "material": 41,
+      "source": [
+        {
+          "node": 59,
+          "primitive": 0,
+          "name": "FRONT_REVIEW_WFG10_D40B",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 60,
+      "outputMesh": 34,
+      "outputPrimitive": 0,
+      "material": 42,
+      "source": [
+        {
+          "node": 60,
+          "primitive": 0,
+          "name": "BarclayWestFireEscape",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 61,
+      "outputMesh": 35,
+      "outputPrimitive": 0,
+      "material": 12,
+      "source": [
+        {
+          "node": 61,
+          "primitive": 0,
+          "name": "East access south replacement masonry (20 plan-photo supported apertures)",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 62,
+      "outputMesh": 36,
+      "outputPrimitive": 0,
+      "material": 44,
+      "source": [
+        {
+          "node": 62,
+          "primitive": 0,
+          "name": "East access south window reveals",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 63,
+      "outputMesh": 37,
+      "outputPrimitive": 0,
+      "material": 45,
+      "source": [
+        {
+          "node": 63,
+          "primitive": 0,
+          "name": "East access south narrow frames",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 64,
+      "outputMesh": 38,
+      "outputPrimitive": 0,
+      "material": 46,
+      "source": [
+        {
+          "node": 64,
+          "primitive": 0,
+          "name": "East access south projecting sills",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 65,
+      "outputMesh": 39,
+      "outputPrimitive": 0,
+      "material": 9,
+      "source": [
+        {
+          "node": 65,
+          "primitive": 0,
+          "name": "East access south glazing",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 66,
+      "outputMesh": 40,
+      "outputPrimitive": 0,
+      "material": 48,
+      "source": [
+        {
+          "node": 66,
+          "primitive": 0,
+          "name": "Rear E9 weathered wall cutouts",
+          "offset": 0
+        },
+        {
+          "node": 67,
+          "primitive": 0,
+          "name": "Rear E9 reveals",
+          "offset": 68
+        }
+      ]
+    },
+    {
+      "representativeNode": 68,
+      "outputMesh": 41,
+      "outputPrimitive": 0,
+      "material": 49,
+      "source": [
+        {
+          "node": 68,
+          "primitive": 0,
+          "name": "Rear E9 sill profiles",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 69,
+      "outputMesh": 42,
+      "outputPrimitive": 0,
+      "material": 50,
+      "source": [
+        {
+          "node": 69,
+          "primitive": 0,
+          "name": "Rear E9 dark aluminium profiles",
+          "offset": 0
+        },
+        {
+          "node": 108,
+          "primitive": 0,
+          "name": "East reentrant W-F3-37 5x3 drawn replacement frame",
+          "offset": 4896
+        },
+        {
+          "node": 113,
+          "primitive": 0,
+          "name": "East reentrant W-F2-39 5x3 drawn replacement frame",
+          "offset": 5304
+        },
+        {
+          "node": 118,
+          "primitive": 0,
+          "name": "North wing short return W-F3-34 2x3 drawn replacement frame",
+          "offset": 5712
+        },
+        {
+          "node": 122,
+          "primitive": 0,
+          "name": "North wing short return W-F3-35 2x3 drawn replacement frame",
+          "offset": 5904
+        },
+        {
+          "node": 127,
+          "primitive": 0,
+          "name": "North wing short return W-F2-34 2x3 drawn replacement frame",
+          "offset": 6096
+        },
+        {
+          "node": 131,
+          "primitive": 0,
+          "name": "North wing short return W-F2-35 2x3 drawn replacement frame",
+          "offset": 6288
+        },
+        {
+          "node": 136,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 drawn 2+1+2 replacement frame",
+          "offset": 6480
+        },
+        {
+          "node": 137,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 closed lower sash profiles",
+          "offset": 7620
+        },
+        {
+          "node": 138,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 top vent grille horizontal slats",
+          "offset": 7908
+        },
+        {
+          "node": 139,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 recessed vent backing",
+          "offset": 8100
+        }
+      ]
+    },
+    {
+      "representativeNode": 70,
+      "outputMesh": 43,
+      "outputPrimitive": 0,
+      "material": 51,
+      "source": [
+        {
+          "node": 70,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F1 B01",
+          "offset": 0
+        },
+        {
+          "node": 71,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F1 B02",
+          "offset": 432
+        },
+        {
+          "node": 72,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F2 B01",
+          "offset": 864
+        },
+        {
+          "node": 73,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F2 B02",
+          "offset": 1296
+        },
+        {
+          "node": 74,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F3 B01",
+          "offset": 1728
+        },
+        {
+          "node": 75,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F3 B02",
+          "offset": 2160
+        },
+        {
+          "node": 76,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F4 B01",
+          "offset": 2592
+        },
+        {
+          "node": 77,
+          "primitive": 0,
+          "name": "Rear E9 glass bay F4 B02",
+          "offset": 3024
+        },
+        {
+          "node": 109,
+          "primitive": 0,
+          "name": "East reentrant W-F3-37 glass bay closed study",
+          "offset": 3456
+        },
+        {
+          "node": 114,
+          "primitive": 0,
+          "name": "East reentrant W-F2-39 glass bay closed study",
+          "offset": 3546
+        },
+        {
+          "node": 119,
+          "primitive": 0,
+          "name": "North wing short return W-F3-34 glass bay closed study",
+          "offset": 3636
+        },
+        {
+          "node": 123,
+          "primitive": 0,
+          "name": "North wing short return W-F3-35 glass bay closed study",
+          "offset": 3672
+        },
+        {
+          "node": 128,
+          "primitive": 0,
+          "name": "North wing short return W-F2-34 glass bay closed study",
+          "offset": 3708
+        },
+        {
+          "node": 132,
+          "primitive": 0,
+          "name": "North wing short return W-F2-35 glass bay closed study",
+          "offset": 3744
+        },
+        {
+          "node": 140,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 glass bay closed study",
+          "offset": 3780
+        }
+      ]
+    },
+    {
+      "representativeNode": 78,
+      "outputMesh": 44,
+      "outputPrimitive": 0,
+      "material": 52,
+      "source": [
+        {
+          "node": 78,
+          "primitive": 0,
+          "name": "Rear E10 weathered wall cutouts",
+          "offset": 0
+        },
+        {
+          "node": 79,
+          "primitive": 0,
+          "name": "Rear E10 reveals",
+          "offset": 100
+        }
+      ]
+    },
+    {
+      "representativeNode": 80,
+      "outputMesh": 45,
+      "outputPrimitive": 0,
+      "material": 53,
+      "source": [
+        {
+          "node": 80,
+          "primitive": 0,
+          "name": "Rear E10 sill profiles",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 81,
+      "outputMesh": 46,
+      "outputPrimitive": 0,
+      "material": 54,
+      "source": [
+        {
+          "node": 81,
+          "primitive": 0,
+          "name": "Rear E10 dark aluminium profiles",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 82,
+      "outputMesh": 47,
+      "outputPrimitive": 0,
+      "material": 55,
+      "source": [
+        {
+          "node": 82,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F1 B03",
+          "offset": 0
+        },
+        {
+          "node": 83,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F1 B04",
+          "offset": 288
+        },
+        {
+          "node": 84,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F1 B05",
+          "offset": 576
+        },
+        {
+          "node": 85,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F1 B06",
+          "offset": 864
+        },
+        {
+          "node": 86,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F2 B03",
+          "offset": 1152
+        },
+        {
+          "node": 87,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F2 B04",
+          "offset": 1440
+        },
+        {
+          "node": 88,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F2 B05",
+          "offset": 1728
+        },
+        {
+          "node": 89,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F2 B06",
+          "offset": 2016
+        },
+        {
+          "node": 90,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F3 B03",
+          "offset": 2304
+        },
+        {
+          "node": 91,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F3 B04",
+          "offset": 2592
+        },
+        {
+          "node": 92,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F3 B05",
+          "offset": 2880
+        },
+        {
+          "node": 93,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F3 B06",
+          "offset": 3168
+        },
+        {
+          "node": 94,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F4 B03",
+          "offset": 3456
+        },
+        {
+          "node": 95,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F4 B04",
+          "offset": 3744
+        },
+        {
+          "node": 96,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F4 B05",
+          "offset": 4032
+        },
+        {
+          "node": 97,
+          "primitive": 0,
+          "name": "Rear E10 glass bay F4 B06",
+          "offset": 4320
+        }
+      ]
+    },
+    {
+      "representativeNode": 98,
+      "outputMesh": 48,
+      "outputPrimitive": 0,
+      "material": 56,
+      "source": [
+        {
+          "node": 98,
+          "primitive": 0,
+          "name": "Registered clipped upper slab Floor_03",
+          "offset": 0
+        },
+        {
+          "node": 99,
+          "primitive": 0,
+          "name": "Registered clipped upper slab Floor_04",
+          "offset": 180
+        },
+        {
+          "node": 100,
+          "primitive": 0,
+          "name": "Registered clipped upper slab Floor_05",
+          "offset": 360
+        }
+      ]
+    },
+    {
+      "representativeNode": 101,
+      "outputMesh": 49,
+      "outputPrimitive": 0,
+      "material": 57,
+      "source": [
+        {
+          "node": 101,
+          "primitive": 0,
+          "name": "Registered lower retained HERO_body material12",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 102,
+      "outputMesh": 50,
+      "outputPrimitive": 0,
+      "material": 58,
+      "source": [
+        {
+          "node": 102,
+          "primitive": 0,
+          "name": "Registered clipped roof cap",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 103,
+      "outputMesh": 51,
+      "outputPrimitive": 0,
+      "material": 59,
+      "source": [
+        {
+          "node": 103,
+          "primitive": 0,
+          "name": "Registered lower retained HERO_body material14",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 104,
+      "outputMesh": 52,
+      "outputPrimitive": 0,
+      "material": 57,
+      "source": [
+        {
+          "node": 104,
+          "primitive": 0,
+          "name": "Registered upper east blank massing skin - review only",
+          "offset": 0
+        },
+        {
+          "node": 105,
+          "primitive": 0,
+          "name": "East reentrant W-F3-37 cutout replacement substrate",
+          "offset": 24
+        },
+        {
+          "node": 106,
+          "primitive": 0,
+          "name": "East reentrant W-F3-37 inferred reveal",
+          "offset": 48
+        },
+        {
+          "node": 110,
+          "primitive": 0,
+          "name": "East reentrant W-F2-39 cutout replacement substrate",
+          "offset": 66
+        },
+        {
+          "node": 111,
+          "primitive": 0,
+          "name": "East reentrant W-F2-39 inferred reveal",
+          "offset": 90
+        },
+        {
+          "node": 115,
+          "primitive": 0,
+          "name": "North wing short return substrate (F3 pair review)",
+          "offset": 108
+        },
+        {
+          "node": 116,
+          "primitive": 0,
+          "name": "North wing short return W-F3-34 inferred reveal",
+          "offset": 150
+        },
+        {
+          "node": 120,
+          "primitive": 0,
+          "name": "North wing short return W-F3-35 inferred reveal",
+          "offset": 168
+        },
+        {
+          "node": 124,
+          "primitive": 0,
+          "name": "North wing short return F2 pair exact-plane patch",
+          "offset": 186
+        },
+        {
+          "node": 125,
+          "primitive": 0,
+          "name": "North wing short return W-F2-34 inferred reveal",
+          "offset": 210
+        },
+        {
+          "node": 129,
+          "primitive": 0,
+          "name": "North wing short return W-F2-35 inferred reveal",
+          "offset": 228
+        },
+        {
+          "node": 133,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 cutout replacement substrate",
+          "offset": 246
+        },
+        {
+          "node": 134,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 inferred reveal",
+          "offset": 270
+        }
+      ]
+    },
+    {
+      "representativeNode": 107,
+      "outputMesh": 53,
+      "outputPrimitive": 0,
+      "material": 59,
+      "source": [
+        {
+          "node": 107,
+          "primitive": 0,
+          "name": "East reentrant W-F3-37 projecting sill",
+          "offset": 0
+        },
+        {
+          "node": 112,
+          "primitive": 0,
+          "name": "East reentrant W-F2-39 projecting sill",
+          "offset": 36
+        },
+        {
+          "node": 117,
+          "primitive": 0,
+          "name": "North wing short return W-F3-34 projecting sill",
+          "offset": 72
+        },
+        {
+          "node": 121,
+          "primitive": 0,
+          "name": "North wing short return W-F3-35 projecting sill",
+          "offset": 108
+        },
+        {
+          "node": 126,
+          "primitive": 0,
+          "name": "North wing short return W-F2-34 projecting sill",
+          "offset": 144
+        },
+        {
+          "node": 130,
+          "primitive": 0,
+          "name": "North wing short return W-F2-35 projecting sill",
+          "offset": 180
+        },
+        {
+          "node": 135,
+          "primitive": 0,
+          "name": "East reentrant W-F3-40 projecting sill",
+          "offset": 216
+        }
+      ]
+    },
+    {
+      "representativeNode": 141,
+      "outputMesh": 54,
+      "outputPrimitive": 0,
+      "material": 60,
+      "source": [
+        {
+          "node": 141,
+          "primitive": 0,
+          "name": "Registered upper Zinc coping - review only",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 142,
+      "outputMesh": 55,
+      "outputPrimitive": 0,
+      "material": 61,
+      "source": [
+        {
+          "node": 142,
+          "primitive": 0,
+          "name": "ENTRANCE_PILLARS_REVIEW",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 142,
+      "outputMesh": 55,
+      "outputPrimitive": 1,
+      "material": 62,
+      "source": [
+        {
+          "node": 142,
+          "primitive": 1,
+          "name": "ENTRANCE_PILLARS_REVIEW",
+          "offset": 0
+        }
+      ]
+    },
+    {
+      "representativeNode": 143,
+      "outputMesh": 56,
+      "outputPrimitive": 0,
+      "material": 63,
+      "source": [
+        {
+          "node": 143,
+          "primitive": 0,
+          "name": "FRONT_REVIEW_WFG07_D40B",
+          "offset": 0
+        },
+        {
+          "node": 144,
+          "primitive": 0,
+          "name": "FRONT_REVIEW_WFG08_D40B",
+          "offset": 3066
+        },
+        {
+          "node": 145,
+          "primitive": 0,
+          "name": "FRONT_REVIEW_WFG09_D40B",
+          "offset": 6132
+        },
+        {
+          "node": 146,
+          "primitive": 0,
+          "name": "FRONT_REVIEW_WFG11_D40B",
+          "offset": 9198
+        },
+        {
+          "node": 147,
+          "primitive": 0,
+          "name": "FRONT_REVIEW_WFG12_D40B",
+          "offset": 12264
+        }
+      ]
+    }
+  ],
+  "deterministicBytes": true,
+  "imageBytesPreserved": true,
+  "materialsSamplersTexturesDeepEqual": true,
+  "nodeHierarchyAndNonMeshMetadataExact": true,
+  "caveat": "Merged geometry shares representative node. Original node names/extras retained as metadata-only if mesh removed; source per-mesh semantics not preserved, mapping supplied. Native only, not a runtime-ready or renderer performance claim."
+}
