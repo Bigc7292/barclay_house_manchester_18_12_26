@@ -190,10 +190,10 @@ export const MAP3D_CAMERA_PRESETS: Record<ExteriorPresetKey, Map3DCameraPreset> 
   street: {
     key: 'street',
     label: 'Street front',
-    center: { ...localXZToLatLng(-1.0, 0.0), altitude: 44 },
-    range: 122,
+    center: { ...localXZToLatLng(-4.5, 5.0), altitude: 40 },
+    range: 86,
     heading: 10,
-    tilt: 62,
+    tilt: 68,
     roll: 0,
   },
   facade: {
@@ -395,10 +395,10 @@ export const TIME_OF_DAY_PRESETS: Record<TimeOfDayKey, TimeOfDayPreset> = {
     label: 'Night',
     shortLabel: 'Night',
     hour: 22.75,
-    mapFilter: 'none',
-    mapSkyGradient:
-      'linear-gradient(180deg, rgba(2, 6, 18, 0.94) 0%, rgba(7, 15, 38, 0.68) 28%, rgba(12, 24, 52, 0.30) 56%, rgba(4, 9, 24, 0.20) 100%)',
-    mapOverlayTint: 'rgba(6, 12, 30, 0.12)',
+    // The source tiles are daylight photography, not a relit or nighttime survey.
+    mapFilter: 'brightness(0.72) saturate(0.8)',
+    mapSkyGradient: 'none',
+    mapOverlayTint: 'transparent',
     sunColor: 0x5c7ec8,
     sunIntensity: 0.2,
     hemiSky: 0x2c3c68,
@@ -509,60 +509,6 @@ export const LAMP_POSITIONS: ReadonlyArray<readonly [number, number, number]> = 
   [-18.931194305419922, 6.2174577713012695, 5.942068099975586],
   [4.682345867156982, 6.139749050140381, 7.686494827270508],
 ];
-
-export interface StreetLightSpec {
-  id: string;
-  lat: number;
-  lng: number;
-  heightM: number;
-  poolRadiusM: number;
-  zone: 'whitworth' | 'canal' | 'oxford' | 'first';
-}
-
-export const STREET_LIGHTS_WGS84: ReadonlyArray<StreetLightSpec> = [
-  // Direct local-to-WGS84 Barclay House & immediate frontage lamps from LAMP_POSITIONS
-  ...LAMP_POSITIONS.map(([x, y, z], idx) => {
-    const pos = localXZToLatLng(x, z, 0);
-    return {
-      id: `barclay_lamp_${idx}`,
-      lat: pos.lat,
-      lng: pos.lng,
-      heightM: Math.max(4.8, y + 0.8),
-      poolRadiusM: 8.5,
-      zone: (z < 12 ? 'canal' : 'whitworth') as StreetLightSpec['zone'],
-    };
-  }),
-  // Whitworth St West heading west toward Albion St / First St
-  { id: 'whitworth_w1', lat: 53.4739, lng: -2.24505, heightM: 6.6, poolRadiusM: 8.0, zone: 'whitworth' },
-  { id: 'whitworth_w2', lat: 53.47388, lng: -2.24558, heightM: 6.6, poolRadiusM: 8.0, zone: 'first' },
-  { id: 'albion_n1', lat: 53.47422, lng: -2.24528, heightM: 6.4, poolRadiusM: 7.5, zone: 'first' },
-  // Whitworth St West heading east toward Oxford Road Station
-  { id: 'whitworth_e1', lat: 53.47402, lng: -2.24355, heightM: 6.8, poolRadiusM: 8.5, zone: 'whitworth' },
-  { id: 'whitworth_e2', lat: 53.47412, lng: -2.24295, heightM: 6.8, poolRadiusM: 8.5, zone: 'oxford' },
-  { id: 'oxford_jct', lat: 53.47426, lng: -2.24232, heightM: 7.2, poolRadiusM: 9.5, zone: 'oxford' },
-  // Rochdale Canal towpath along the north side of Barclay House
-  { id: 'canal_w1', lat: 53.47432, lng: -2.24482, heightM: 4.5, poolRadiusM: 6.5, zone: 'canal' },
-  { id: 'canal_c1', lat: 53.47436, lng: -2.24415, heightM: 4.5, poolRadiusM: 6.5, zone: 'canal' },
-  { id: 'canal_e1', lat: 53.47441, lng: -2.24352, heightM: 4.5, poolRadiusM: 6.5, zone: 'canal' },
-];
-
-export function createLightPoolPolygon(
-  lat: number,
-  lng: number,
-  radiusMeters: number,
-  sides = 14
-): Array<{ lat: number; lng: number; altitude: number }> {
-  const pts: Array<{ lat: number; lng: number; altitude: number }> = [];
-  for (let i = 0; i < sides; i++) {
-    const a = (i / sides) * Math.PI * 2;
-    pts.push({
-      lat: lat + (Math.sin(a) * radiusMeters) / METERS_PER_DEG_LAT,
-      lng: lng + (Math.cos(a) * radiusMeters) / METERS_PER_DEG_LNG,
-      altitude: 0.25,
-    });
-  }
-  return pts;
-}
 
 export type LandmarkCategory = 'Transit' | 'Supermarket' | 'Cinema' | 'Gym' | 'University';
 

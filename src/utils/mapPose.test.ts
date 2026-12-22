@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readPose, stepMapZoomRange} from './mapPose';
+import {readPose, stepMapZoomRange, viewportMapPreset} from './mapPose';
 import {INTERIOR_PRESETS, STUDENT_LANDMARKS} from '../data/barclayGeo';
 import {LOWER_GF_PRESETS} from '../data/lowerGfPlan';
 import {GUIDED_TOUR_STOPS} from '../data/guidedTour';
@@ -41,8 +41,22 @@ test('tour covers arrival, all lower homes, kitchen, bedroom and exterior close'
 test('direct Maps zoom rejects transient native ranges and bounds the zoom step', () => {
   assert.equal(stepMapZoomRange(122, 110, .86), 104.92);
   assert.equal(stepMapZoomRange(0, 100, 1.16), 115.99999999999999);
-  assert.equal(stepMapZoomRange(Infinity, 0, 1), 122);
+  assert.equal(stepMapZoomRange(Infinity, 0, 1), 86);
   assert.equal(stepMapZoomRange(90000, 122, .5), 61);
   assert.equal(stepMapZoomRange(16, 122, .86), 15);
   assert.equal(stepMapZoomRange(1720, 122, 1.16), 1800);
+});
+
+test('Maps Street Front closes in on desktop and preserves the full frontage in portrait', () => {
+  const desktop = viewportMapPreset('street', 1120, 745);
+  const portrait = viewportMapPreset('street', 390, 844);
+  assert.equal(desktop.range, 86);
+  assert.equal(portrait.range, 132);
+  assert.equal(viewportMapPreset('street', 200, 900).range, 148);
+  assert.equal(viewportMapPreset('street', 0, 900).range, 86);
+  assert.deepEqual(portrait.center, desktop.center);
+  assert.equal(portrait.heading, desktop.heading);
+  assert.equal(portrait.tilt, desktop.tilt);
+  assert.deepEqual(viewportMapPreset('aerial', 390, 844), viewportMapPreset('aerial', 1120, 745));
+  assert.equal(readPose('53.47415,-2.244205,44,10,62,122')?.range, 122);
 });

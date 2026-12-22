@@ -1,3 +1,15 @@
+import { MAP3D_CAMERA_PRESETS, type ExteriorPresetKey } from '../data/barclayGeo';
+
+// The closer desktop camera fills a narrow portrait viewport too much.
+// Back up only as far as needed to preserve the full frontage and street context.
+export function viewportMapPreset(key: ExteriorPresetKey, width: number, height: number) {
+  const target = MAP3D_CAMERA_PRESETS[key];
+  if (key !== 'street' || !Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) {
+    return target;
+  }
+  return { ...target, range: Math.min(148, Math.max(target.range, Math.round(61 * height / width))) };
+}
+
 export function readPose(value: string | null) {
   const fields = value?.split(',');
   if (!fields || fields.length !== 6 || fields.some(x => !x.trim())) return;
@@ -12,7 +24,7 @@ export function readPose(value: string | null) {
 export function stepMapZoomRange(nativeRange: number | null | undefined, lastRange: number, factor: number) {
   const valid = (range: number | null | undefined): range is number =>
     typeof range === 'number' && Number.isFinite(range) && range >= 1 && range <= 30000;
-  const range = valid(nativeRange) ? nativeRange : valid(lastRange) ? lastRange : 122;
+  const range = valid(nativeRange) ? nativeRange : valid(lastRange) ? lastRange : MAP3D_CAMERA_PRESETS.street.range;
   const multiplier = Number.isFinite(factor) && factor > 0 ? factor : 1;
   return Math.max(15, Math.min(1800, range * multiplier));
 }

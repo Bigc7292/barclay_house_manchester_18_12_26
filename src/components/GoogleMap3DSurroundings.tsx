@@ -1,5 +1,5 @@
 /// <reference types="google.maps" />
-import {readPose, stepMapZoomRange} from '../utils/mapPose';
+import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -7,7 +7,6 @@ import {
   AltitudeMode,
   APIProvider,
   APILoadingStatus,
-  CollisionBehavior,
   Pin,
   useApiLoadingStatus,
 } from '@vis.gl/react-google-maps';
@@ -15,7 +14,6 @@ import {
   Map3D,
   MapMode,
   Marker3D,
-  Polygon3D,
   Polyline3D,
   Popover,
   useMap3D,
@@ -25,12 +23,10 @@ import {
   BARCLAY_ORIGIN,
   BARCLAY_STREET_ORIGIN,
   MAP3D_CAMERA_PRESETS,
-  STREET_LIGHTS_WGS84,
   STUDENT_LANDMARKS,
   TIME_OF_DAY_PRESETS,
   buildWalkWaypointsFromRoute,
   computeBearingDeg,
-  createLightPoolPolygon,
   haversineMeters,
   type ExteriorPresetKey,
   type ResolvedWalkingRoute,
@@ -105,7 +101,6 @@ interface BarclayMapControllerProps {
   motionActive?: boolean;
   showBarclayPin: boolean;
   showLandmarks: boolean;
-  timeOfDay: TimeOfDayKey;
   selectedLandmark: StudentLandmark | null;
   routeTravelMode: RouteTravelMode;
   resolvedRoute: ResolvedWalkingRoute | null;
@@ -140,7 +135,6 @@ function BarclayMapController({
   motionActive,
   showBarclayPin,
   showLandmarks,
-  timeOfDay,
   selectedLandmark,
   routeTravelMode,
   resolvedRoute,
@@ -159,7 +153,7 @@ function BarclayMapController({
 }: BarclayMapControllerProps) {
   const map3d = useMap3D();
   const didMountFlyRef = useRef(false);
-  const lastStatsRef = useRef<Map3DCameraStats>({ heading: 10, tilt: 62, range: 122 });
+  const lastStatsRef = useRef<Map3DCameraStats>(viewportMapPreset('street', window.innerWidth, window.innerHeight));
 
   const [openPopoverId, setOpenPopoverId] = useState<string | null>(null);
   const barclayMarkerRef =
@@ -270,7 +264,7 @@ function BarclayMapController({
       return;
     }
     if (birdsEyeFlyActive) return;
-    const target = MAP3D_CAMERA_PRESETS[activePreset];
+    const target = viewportMapPreset(activePreset, window.innerWidth, window.innerHeight);
     if (!target || !map3dRef.current) return;
 
     onOrbitStateChange?.(false);
@@ -447,7 +441,7 @@ function BarclayMapController({
     }
 
     if (navCommand.type === 'reset') {
-      const target = MAP3D_CAMERA_PRESETS.street;
+      const target = viewportMapPreset('street', window.innerWidth, window.innerHeight);
       map3dRef.current.flyCameraTo({
         endCamera: {
           center: target.center,
@@ -583,101 +577,8 @@ function BarclayMapController({
   const strokeColor = isDrive ? '#f59e0b' : '#22d3ee';
   const outerColor = isDrive ? '#451a03' : '#083344';
 
-  const streetLightsActive = timeOfDay === 'night' || timeOfDay === 'golden';
-  const isNight = timeOfDay === 'night';
-
-  const streetLightPolygons = useMemo(
-    () =>
-      STREET_LIGHTS_WGS84.map((lamp) => ({
-        id: lamp.id,
-        outer: createLightPoolPolygon(lamp.lat, lamp.lng, lamp.poolRadiusM, 14),
-        inner: createLightPoolPolygon(lamp.lat, lamp.lng, lamp.poolRadiusM * 0.44, 12),
-      })),
-    []
-  );
-
   return (
     <>
-      {/* Exterior Street Lights & Warm Ground Illumination Pools (Night / Golden Hour) */}
-      {streetLightsActive && (
-        <>
-          {streetLightPolygons.map((pool) => (
-            <Polygon3D
-              key={`${pool.id}_outer`}
-              path={pool.outer}
-              altitudeMode={AltitudeMode.CLAMP_TO_GROUND}
-              fillColor={isNight ? 'rgba(255, 178, 72, 0.36)' : 'rgba(255, 184, 92, 0.16)'}
-              strokeWidth={0}
-              drawsOccludedSegments={false}
-            />
-          ))}
-          {isNight &&
-            streetLightPolygons.map((pool) => (
-              <Polygon3D
-                key={`${pool.id}_inner`}
-                path={pool.inner}
-                altitudeMode={AltitudeMode.CLAMP_TO_GROUND}
-                fillColor="rgba(255, 226, 152, 0.56)"
-                strokeWidth={0}
-                drawsOccludedSegments={false}
-              />
-            ))}
-          {STREET_LIGHTS_WGS84.map((lamp) => (
-            <Marker3D
-              key={lamp.id}
-              position={{
-                lat: lamp.lat,
-                lng: lamp.lng,
-                altitude: lamp.heightM,
-              }}
-              altitudeMode={AltitudeMode.RELATIVE_TO_GROUND}
-              extruded
-              collisionBehavior={CollisionBehavior.OPTIONAL_AND_HIDES_LOWER_PRIORITY}
-              title={
-                lamp.zone === 'canal'
-                  ? 'Rochdale Canal towpath lamp'
-                  : 'Street light'
-              }
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width={isNight ? 30 : 22}
-                height={isNight ? 30 : 22}
-                viewBox="0 0 32 32"
-              >
-                <defs>
-                  <radialGradient id={`glow_${lamp.id}`} cx="50%" cy="50%" r="50%">
-                    <stop
-                      offset="0%"
-                      stopColor="#fff8d6"
-                      stopOpacity={isNight ? '1' : '0.85'}
-                    />
-                    <stop
-                      offset="38%"
-                      stopColor="#ffb74d"
-                      stopOpacity={isNight ? '0.88' : '0.45'}
-                    />
-                    <stop
-                      offset="100%"
-                      stopColor="#ff9800"
-                      stopOpacity="0"
-                    />
-                  </radialGradient>
-                </defs>
-                <circle cx="16" cy="16" r="15" fill={`url(#glow_${lamp.id})`} />
-                <circle
-                  cx="16"
-                  cy="16"
-                  r={isNight ? 4.4 : 3.2}
-                  fill="#fffbe6"
-                  stroke="#fbbf24"
-                  strokeWidth="1.2"
-                />
-              </svg>
-            </Marker3D>
-          ))}
-        </>
-      )}
       {showBarclayPin && (
         <Marker3D
           ref={handleBarclayMarkerRef}
@@ -853,7 +754,7 @@ function Map3DViewport({
   const [restored]=useState(()=>readPose(initialPose));
   const [initialCam]=useState(()=>{
     const landmark=STUDENT_LANDMARKS.find(l=>l.id===selectedLandmarkId);
-    return restored ?? (landmark ? routeCamera(landmark,landmark.route) : MAP3D_CAMERA_PRESETS[activePreset]);
+    return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
@@ -1065,7 +966,6 @@ function Map3DViewport({
             motionActive={motionActive}
             showBarclayPin={showBarclayPin}
             showLandmarks={showLandmarks}
-            timeOfDay={timeOfDay}
             selectedLandmark={selectedLandmark}
             routeTravelMode={routeTravelMode}
             resolvedRoute={resolvedRoute}
@@ -1093,22 +993,6 @@ function Map3DViewport({
           style={{
             background: todPreset.mapSkyGradient,
             backgroundColor: todPreset.mapOverlayTint,
-          }}
-        />
-      )}
-
-      {timeOfDay === 'night' && (
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-2/5 opacity-60"
-          style={{
-            backgroundImage:
-              'radial-gradient(1.5px 1.5px at 14% 18%, rgba(226,238,255,0.85), transparent),' +
-              'radial-gradient(1px 1px at 27% 32%, rgba(226,238,255,0.65), transparent),' +
-              'radial-gradient(1.5px 1.5px at 41% 12%, rgba(255,246,214,0.8), transparent),' +
-              'radial-gradient(1px 1px at 58% 26%, rgba(226,238,255,0.7), transparent),' +
-              'radial-gradient(1.5px 1.5px at 73% 15%, rgba(226,238,255,0.85), transparent),' +
-              'radial-gradient(1px 1px at 86% 29%, rgba(255,244,214,0.7), transparent)',
           }}
         />
       )}
