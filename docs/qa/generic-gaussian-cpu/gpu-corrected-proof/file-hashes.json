@@ -1,0 +1,72 @@
+[
+  {
+    "file": "actual-corrected-one-shot/c05-view0-pred.png",
+    "bytes": 14877,
+    "sha256": "02a7e306f02fe9e0c42eb8d5c3bb90a99cd42b337fbc81c60c6c3ac9b7805d5e"
+  },
+  {
+    "file": "actual-corrected-one-shot/c05-view0-truth.png",
+    "bytes": 7570,
+    "sha256": "17e202c22ff70a8b825a5b65383af950bbbc2c2a7e419b455f6a9ff28551ce93"
+  },
+  {
+    "file": "actual-corrected-one-shot/c05-view1-pred.png",
+    "bytes": 14331,
+    "sha256": "4488e77b51b1ab7d103dbd6074e99eebc53bb810cb6330ea4edc67cf8f2ecf74"
+  },
+  {
+    "file": "actual-corrected-one-shot/c05-view1-truth.png",
+    "bytes": 7139,
+    "sha256": "e56561416000e1d3f953253a2301c02177bcdf7753e45bb8285380ba4b4cb913"
+  },
+  {
+    "file": "actual-corrected-one-shot/c11-view0-pred.png",
+    "bytes": 16523,
+    "sha256": "2cd7d3fc9ce5211b24c6953a1d02153e28721646986bd5bd748aab64b6176ea2"
+  },
+  {
+    "file": "actual-corrected-one-shot/c11-view0-truth.png",
+    "bytes": 9970,
+    "sha256": "a8baf5b3112ff2e36a32107df567a6bdec6f078ec18ae928e3457bc1660cf44e"
+  },
+  {
+    "file": "actual-corrected-one-shot/c11-view1-pred.png",
+    "bytes": 16412,
+    "sha256": "99e68d2114b54eb47ca2c192c822e518f3723340681464b9f6633f73cdf9c496"
+  },
+  {
+    "file": "actual-corrected-one-shot/c11-view1-truth.png",
+    "bytes": 8732,
+    "sha256": "e0ae0ad446350c45a87c68181437faf589e8d37497182a63a0d12f132c9a7999"
+  },
+  {
+    "file": "actual-corrected-one-shot/heldout-contact-sheet.png",
+    "bytes": 117766,
+    "sha256": "cdff4c4a24c407a0683f20e447cfc8fd345f80f3c95a9f49d1077497a3dd9355"
+  },
+  {
+    "file": "actual-corrected-one-shot/independent-qa.json",
+    "bytes": 929,
+    "sha256": "c6f5811fe36c9dd0a6897cc9c720eb1bbf8c1e0aeab2464ae2e9724ceb182c17"
+  },
+  {
+    "file": "actual-corrected-one-shot/learned-gaussians.npz",
+    "bytes": 235449,
+    "sha256": "01edc4b59abb226224463ccf27a7315e0224f8dace9bb50f0cf2522cd7ba9436"
+  },
+  {
+    "file": "actual-corrected-one-shot/metrics.json",
+    "bytes": 21753,
+    "sha256": "04459a07904d6d1ecba165746c627c5610a7e2890041ddb40742799163041ddc"
+  },
+  {
+    "file": "GPU-CORRECTED-TECHNICAL-PROOF.md",
+    "bytes": 5231,
+    "sha256": "b8c12a250a22cff71392b35c41632e30b41d64d097e448ff3990b448fdbe4a67"
+  },
+  {
+    "file": "verify_corrected_result.py",
+    "bytes": 2724,
+    "sha256": "d5f66487175c3a21718c982c9faceee903fef40764bb513a45e901fec93b7a3a"
+  }
+]

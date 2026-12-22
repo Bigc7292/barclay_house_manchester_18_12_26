@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "test_png_pairs": 4,
+  "truth_byte_equal_to_downsample": true,
+  "npz_shapes": {
+    "means": [
+      4650,
+      3
+    ],
+    "scales": [
+      4650,
+      3
+    ],
+    "quats": [
+      4650,
+      4
+    ],
+    "opacities": [
+      4650
+    ],
+    "colors": [
+      4650,
+      3
+    ]
+  },
+  "quantized_png_metrics": [
+    {
+      "name": "c05-view0",
+      "png_psnr": 29.37069413686356,
+      "png_ssim": 0.8541979502492361
+    },
+    {
+      "name": "c05-view1",
+      "png_psnr": 28.611351047601342,
+      "png_ssim": 0.8853994798638035
+    },
+    {
+      "name": "c11-view0",
+      "png_psnr": 29.810559309198595,
+      "png_ssim": 0.8395675483281435
+    },
+    {
+      "name": "c11-view1",
+      "png_psnr": 29.750627586944525,
+      "png_ssim": 0.8614346105697329
+    }
+  ],
+  "mean_psnr": 29.385808020152005,
+  "mean_ssim": 0.8601498972527291
+}
