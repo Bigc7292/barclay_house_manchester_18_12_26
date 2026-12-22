@@ -1,8 +1,15 @@
+import type { NativeTraceMark } from './nativeScheduleTrace';
 import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/barclayGeo';
 
 
 // Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
 export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
+export const packedNativeProjectAsset = '/hybrid/native-speed-review/v4-lossless.glb';
+export function nativeSpeedAssetForSearch(search:string){
+  const flags=new URLSearchParams(search).getAll('nativeSpeedOriginal');
+  // Explicit or malformed rollback flags fail to the original. Only this isolated branch defaults to the packed candidate.
+  return flags.length ? {path:nativeProjectAsset,bytes:20245304} : {path:packedNativeProjectAsset,bytes:17917996};
+}
 export const nativeAsset = '/hybrid/heritage-depth.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{
   const {lat,lng}=localXZToLatLng(x,z);
@@ -112,9 +119,11 @@ function paving(lib:NativeLibrary){
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false,trace?:NativeTraceMark) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
+  trace?.('model-constructor-start');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
+  trace?.('model-constructor-end',{srcConfigured:true});
   const zone=new lib.FlattenerElement({path:footprint});
   const path=yardPath(trial);
   const rings=path.length?[path]:[];
@@ -173,7 +182,8 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
     el.addEventListener('gmp-error',rollback);
     el.addEventListener('error',rollback);
   }
-  try {map.append(...elements);} catch(err){detach();throw err;}
+  trace?.('map-append-start',{elements:elements.length});
+  try {map.append(...elements);trace?.('map-append-end');} catch(err){trace?.('map-append-failed');detach();throw err;}
   return detach;
 }
 
@@ -202,8 +212,9 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
   const lastByte=131071;
   const response=await fetch(url,{signal,headers:{Range:'bytes=0-'+lastByte}});
   if(response.status===200){
-    assertNativeAsset(await response.arrayBuffer());
-    return;
+    const bytes=await response.arrayBuffer();
+    assertNativeAsset(bytes);
+    return bytes.byteLength;
   }
   if(response.status===206){
     const range=/^bytes 0-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')??'');
@@ -215,7 +226,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
         if(bytes.byteLength===end+1){
           try{
             assertNativeAssetMetadata(bytes,total);
-            return;
+            return total;
           }catch{
             // Incomplete JSON or invalid range response: use the full check below.
           }
@@ -230,5 +241,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
   signal.throwIfAborted();
   const full=await fetch(url,{signal,cache:'reload'});
   if(full.status!==200) throw Error('Model unavailable');
-  assertNativeAsset(await full.arrayBuffer());
+  const bytes=await full.arrayBuffer();
+  assertNativeAsset(bytes);
+  return bytes.byteLength;
 }
