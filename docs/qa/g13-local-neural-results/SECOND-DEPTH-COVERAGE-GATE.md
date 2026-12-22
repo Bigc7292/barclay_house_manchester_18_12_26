@@ -1,0 +1,12 @@
+# Second depth-seed coverage gate (untrained)
+
+Local user-directed proof only; external training, transfer, production and source-rights certification remain HOLD. Original source geometry/60,000-splat seed and preview preserved. Twelve alternate train-only headings independently captured depth with exact existing RGB/pose hashes, alongside the first twelve training headings. No heldout source used. 763,100 raw depth samples, 70,284 merged 4cm voxel representatives, +8,021 vs pre-cap base. Original common voxel representatives preferred; no learned color mixing or Gaussian optimization. Known plane alignment passed; arbitrary-surface validation remains HOLD.
+
+Matched same-renderer CPU 160x107 old/new longitudinal comparison, eight existing validation/test views:
+- Test no projected point 25.549% to 23.402% (-2.147 pp), mostly background 28.346% to 25.387%, opaque coverage 66.143% to 71.409% (+5.266 pp). PSNR 19.4581 to 19.6225 dB, SSIM .69948 to .71289.
+- Validation no projected point 20.940% to 15.754%, mostly background 24.268% to 17.652%, opaque coverage 67.434% to 75.054%. PSNR 19.8403 to 20.0753 dB, SSIM .67391 to .68568.
+- Runtime 10.154s, same reference images, no training or fit. LPIPS not measured. Visible modest coverage gains in ceiling/floor areas and some framing; substantial gray uncovered wall, windows and adjacent context persist. One kitchen view PSNR slightly declined. Worst test gap still 38.2%; no photorealism/mesh substitution claim.
+
+Separate local loopback expanded preview prepared, old preview left distinct. Three.js r187 native PLY CPU parser checked all 70,284 positions and packed colors exact, covariance maximum absolute 2.91e-11, 32 camera axes max error 2.50e-16. Local HTTP HEAD confirms distinct PLY sizes and scripts; no expanded-preview hardware/browser verification yet.
+
+If a later authorized capture is warranted, add 16 new training views from eight clearance-tested centers and diverse heading/height choices. Preserve all original heldouts as longitudinal checks and reserve four previously unused heldout centers as independent final confirmation; no training on either set. Opaque-only depth cannot reproduce context through glazing, retain mesh fallback. No additional capture, paid job or production action in this pass. This report contains no private imagery, camera identifiers/coordinates, model weights, HTML, source paths or project asset bytes.
