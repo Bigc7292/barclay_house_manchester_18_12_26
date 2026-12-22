@@ -357,6 +357,7 @@ export default function App() {
 
   const selectExteriorPreset = useCallback((k: ExteriorPresetKey) => {
     pose.current=null;
+    setNavCommand(null);
     if(custom && (k==='entrance'||k==='facade'||k==='canal')){
       setBuildingPreset(k==='facade'?'front':k);
       setShowBuilding(true);
@@ -1134,6 +1135,14 @@ export default function App() {
 
         </Suspense></section>
         {clear ? <button className="absolute top-3 right-3 z-40 rounded bg-zinc-950/70 p-2 text-xs text-white" onClick={()=>{setClear(false);setDockOpen(true)}}>Show controls</button> : <>
+        {!tourActive && !exterior && viewMode==='map3d' && !guideOpen && (
+          <button type="button" data-testid="street-level-toggle"
+            aria-pressed={extPreset==='eye'} title="Switch between pedestrian height and the aerial overview"
+            onClick={()=>selectExteriorPreset(extPreset==='eye'?'street':'eye')}
+            className="absolute top-3 left-3 z-20 border border-zinc-700 bg-zinc-950/90 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-amber-400 hover:text-amber-200 aria-pressed:border-amber-400 aria-pressed:text-amber-200">
+            {extPreset==='eye'?'Back to overview':'Street level'}
+          </button>
+        )}
         {/* Split Draggable & Retractable Look + Move Pads (Google Maps 3D mode) */}
         {!tourActive && !exterior && viewMode === 'map3d' && (
           <ExploreFloatingPads

@@ -60,3 +60,14 @@ test('Maps Street Front closes in on desktop and preserves the full frontage in 
   assert.deepEqual(viewportMapPreset('aerial', 390, 844), viewportMapPreset('aerial', 1120, 745));
   assert.equal(readPose('53.47415,-2.244205,44,10,62,122')?.range, 122);
 });
+
+
+test('street level preserves the shared pedestrian camera at all aspect ratios',()=>{
+  const eye = viewportMapPreset('eye',1120,745);
+  assert.equal(eye.label,'Street level');
+  assert.equal(eye.tilt,90);
+  assert.ok(Math.abs(eye.center.altitude-33.877)<0.01);
+  assert.equal(eye.range,21);
+  assert.deepEqual(eye,viewportMapPreset('eye',390,844));
+  assert.equal(readPose([eye.center.lat,eye.center.lng,eye.center.altitude,eye.heading,eye.tilt,eye.range].join(','))?.tilt,90);
+});

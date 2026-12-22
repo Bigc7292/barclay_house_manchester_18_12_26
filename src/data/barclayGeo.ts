@@ -89,6 +89,7 @@ export const BARCLAY_FLATTEN_WGS84: ReadonlyArray<{ lat: number; lng: number; al
 
 export type ExteriorPresetKey =
   | 'street'
+  | 'eye'
   | 'facade'
   | 'entrance'
   | 'aerial'
@@ -116,6 +117,7 @@ export interface ThreeCameraPreset {
 
 export const EXTERIOR_PRESETS: Record<ExteriorPresetKey, ThreeCameraPreset> = {
   street: { p: [-1.41, 1.7, 29.79], t: [0.2, 8.5, 9.8], f: 70, label: 'Street front' },
+  eye: { p: [-7.1, 1.7, 21.2], t: [-6, 1.7, 5.2], f: 65, label: 'Street level' },
   facade: { p: [-1.4, 1.7, 29.8], t: [-1, 6.5, 17.3], f: 62, label: 'Close facade' },
   entrance: { p: [-0.75, 1.7, 21.0], t: [-0.27, 3.0, 15.3], f: 45, label: 'Entrance' },
   aerial: { p: [24.83, 120, 127.14], t: [-0.2, 5.4, 4], f: 48, label: 'Aerial' },
@@ -194,6 +196,17 @@ export const MAP3D_CAMERA_PRESETS: Record<ExteriorPresetKey, Map3DCameraPreset> 
     range: 86,
     heading: 10,
     tilt: 68,
+    roll: 0,
+  },
+  eye: {
+    key: 'eye',
+    label: 'Street level',
+    // Approximate pedestrian eye height (1.7 m above the surveyed street datum).
+    // Start in front of the entrance, facing the custom facade, clear of the viaduct.
+    center: { lat: 53.474103, lng: -2.24428, altitude: BARCLAY_ORIGIN.streetOdn + 1.7 },
+    range: 21,
+    heading: 4,
+    tilt: 90,
     roll: 0,
   },
   facade: {
