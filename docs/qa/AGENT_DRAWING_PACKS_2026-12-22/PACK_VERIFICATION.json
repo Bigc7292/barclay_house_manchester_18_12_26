@@ -1,0 +1,16 @@
+{
+  "base_register_sha256": "c8ce2465646960e17808e68065a9ff84df7b7c23f19e4b197378e72f0f880bcc",
+  "source_rows": 156,
+  "unique_PDFs_rehashed": 78,
+  "agent_sheet_edges": 126,
+  "counts": {
+    "Front": 21,
+    "Side returns": 26,
+    "Rear / canal": 11,
+    "Roof": 14,
+    "Materials": 13,
+    "Windows": 41
+  },
+  "all_assigned_PDF_sha256_pass": true,
+  "assembly_policy": "Assignment and evidence only; not all sheets implemented / as-built. No raw PDFs copied, no geometry changes."
+}
