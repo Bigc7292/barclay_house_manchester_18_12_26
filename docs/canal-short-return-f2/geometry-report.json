@@ -1,0 +1,183 @@
+{
+  "gate": "isolated geometry only; no current as-built depth/material/installed sash claim, no browser/native release",
+  "mask": {
+    "asset": "upper-registration-e1-f2-f3.glb",
+    "sourceSha256": "0ac52ded56f09b2e04076874a96891959d9fd6bb39541bcd262197f8d73a92e3",
+    "mesh": 49,
+    "primitive": 0,
+    "expectedTriangles": 14,
+    "triangles": [
+      2,
+      3,
+      8,
+      9
+    ],
+    "retainedOrdinals": [
+      0,
+      1,
+      4,
+      5,
+      6,
+      7,
+      10,
+      11,
+      12,
+      13
+    ],
+    "originalTriangleTriples": [
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10,
+        11
+      ],
+      [
+        24,
+        25,
+        26
+      ],
+      [
+        27,
+        28,
+        29
+      ]
+    ]
+  },
+  "drawingStructuralWidth_m": 1.065,
+  "drawingStructuralHeight_m": 1.75,
+  "wallEndpointsXZ": [
+    [
+      9.931382179260254,
+      -7.53391170501709
+    ],
+    [
+      4.489017486572266,
+      -4.341068744659424
+    ]
+  ],
+  "wallLength_m": 6.309800283505202,
+  "selected": [
+    {
+      "id": "W-F2-34",
+      "fractionFromWingNorth": 0.15000002372612448,
+      "assetCenterXZ": [
+        9.115027346230834,
+        -7.054985185209651
+      ]
+    },
+    {
+      "id": "W-F2-35",
+      "fractionFromWingNorth": 0.7600000079260466,
+      "assetCenterXZ": [
+        5.795184969680946,
+        -5.107351029838641
+      ]
+    }
+  ],
+  "floorSillHeadApprox_m": [
+    10.477649122807017,
+    12.227649122807017
+  ],
+  "inferredRevealSillProjection_m": [
+    0.11,
+    0.07
+  ],
+  "triangleCount": 196,
+  "stats": {
+    "North wing short return F2 pair exact-plane patch": {
+      "triangles": 8,
+      "minArea_m2": 0.8801804244409153,
+      "minUV0Area": 0.09779784083366394
+    },
+    "North wing short return W-F2-34 inferred reveal": {
+      "triangles": 6,
+      "minArea_m2": 0.05857492885775173,
+      "minUV0Area": 0.006508336868137121
+    },
+    "North wing short return W-F2-34 projecting sill": {
+      "triangles": 12,
+      "minArea_m2": 0.00629995103964826,
+      "minUV0Area": 0.000699999975040555
+    },
+    "North wing short return W-F2-34 2x3 drawn replacement frame": {
+      "triangles": 64,
+      "minArea_m2": 0.007544132160163084,
+      "minUV0Area": 0.03017602115869522
+    },
+    "North wing short return W-F2-34 glass bay closed study": {
+      "triangles": 12,
+      "minArea_m2": 0.1229042662577342,
+      "minUV0Area": 0.01365604531019926
+    },
+    "North wing short return W-F2-35 inferred reveal": {
+      "triangles": 6,
+      "minArea_m2": 0.05857487034586484,
+      "minUV0Area": 0.006508331745862961
+    },
+    "North wing short return W-F2-35 projecting sill": {
+      "triangles": 12,
+      "minArea_m2": 0.00629998232445021,
+      "minUV0Area": 0.000699999975040555
+    },
+    "North wing short return W-F2-35 2x3 drawn replacement frame": {
+      "triangles": 64,
+      "minArea_m2": 0.007544121718862654,
+      "minUV0Area": 0.03017599508166313
+    },
+    "North wing short return W-F2-35 glass bay closed study": {
+      "triangles": 12,
+      "minArea_m2": 0.12290409615462083,
+      "minUV0Area": 0.01365603320300579
+    }
+  },
+  "wallAreaResidual_m2": 2.4513724383723456e-13,
+  "wallSamples": 14789,
+  "openingSamples": 1368,
+  "assets": {
+    "upper-registration-v2-F2-canal-pair-study.glb": {
+      "sha256": "288b549aa4b2fd88e51436c5058dd37839d1a4e4950e7aba4d73c914885c6b17",
+      "bytes": 6794016
+    }
+  },
+  "sourceBinaryPrefixExact": true,
+  "otherMeshesExact": true,
+  "originalMaterialsAccessorsExact": true,
+  "retainedF3AndPrincipal24Exact": true,
+  "protectedHashes": [
+    {
+      "path": "stage/plain.glb",
+      "expected": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "actual": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "match": true
+    },
+    {
+      "path": "stage/plain.ao.bin",
+      "expected": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "actual": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "match": true
+    },
+    {
+      "path": "stage/plain.ao.json",
+      "expected": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "actual": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "match": true
+    },
+    {
+      "path": "hybrid/project-side-rear-geometry-v4.glb",
+      "expected": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "actual": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "match": true
+    },
+    {
+      "path": "hybrid/side-rear-geometry-overlay.glb",
+      "expected": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "actual": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "match": true
+    }
+  ],
+  "decodedWallResult": "two F2 and two existing F3 cutouts; disjoint neighboring F2/39 and F3/37 remain intact"
+}
