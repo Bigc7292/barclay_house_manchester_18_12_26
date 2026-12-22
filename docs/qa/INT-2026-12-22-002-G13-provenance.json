@@ -1,0 +1,3183 @@
+{
+  "task": "INT-2026-12-22-002",
+  "base": "6b5cd57ac4b0d48122188e3b71b8641020129ff9",
+  "scope": "Conservative full LowerGF catalogue + standalone public/tex images, not an as-built or ML rights clearance. Visibility may include other rooms/exterior in raw rendering; do not infer absence from placement label.",
+  "externalTransfer": "HOLD until owner authorization and source/rights review; local synthetic QA only; no raw image, model or dataset upload",
+  "catalogue": [
+    {
+      "key": "sofa_main",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+        "bytes": 2790,
+        "sha256": "0d28738b0f3f1a250f5dc25eb6808a378f0fd219349cb4b1266c81214d6dd728",
+        "images": [
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_nor_gl_1k.jpg",
+            "bytes": 154517,
+            "sha256": "1d89009f9fba3b6967d63cb718606b3049d2423bc031da12ee228718a0571e84"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_diff_1k.jpg",
+            "bytes": 134925,
+            "sha256": "1772047e7887a9ec44878e0720eda0829abfa744dec6ca03b492a31c4dc51cab"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_arm_1k.jpg",
+            "bytes": 114593,
+            "sha256": "fc5db69e4cf5cf9f881b2d134fae69c4e3b1a96378f131752ef48060bf0c5e39"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/sofa.glb",
+          "bytes": 593960,
+          "sha256": "2408995a22607ba7a4ecc929f17b91ec037ed767644abc5faa4217cab2e3c601",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+              "bytes": 1062,
+              "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+              "bytes": 3285,
+              "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "coffee_table",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf",
+        "bytes": 3362,
+        "sha256": "d5358cab6c7d0fbe39fbdcbd0e2303338d599b741999de21377a49ee2598f35d",
+        "images": [
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_nor_gl_1k.jpg",
+            "bytes": 168414,
+            "sha256": "0aa55f510be698c7c0e2c0c2deff2a4e892a9343da98bb901daa84e104883de7"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_diff_1k.jpg",
+            "bytes": 196775,
+            "sha256": "170967df5c50342bb5f0273d1fb99f22cef80a0e7f50264e16dec75d1b2830ba"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_arm_1k.jpg",
+            "bytes": 194521,
+            "sha256": "b8d7dfe15a11ba361919840f00f360d1133f985ff4321b2e891cf941eb5b51c0"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/coffee-table.glb",
+          "bytes": 158672,
+          "sha256": "639fca713aaa36cdd155218480f8a875b20967d89929ecd82b024230beb91f19",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+              "bytes": 1062,
+              "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+              "bytes": 3285,
+              "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "area_rug_living",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": []
+    },
+    {
+      "key": "tv_console",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+        "bytes": 2883,
+        "sha256": "5843a8f8eb19a392bad305441331f2cec7b9d13e731084311377ca43c620dafc",
+        "images": [
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_nor_gl_1k.jpg",
+            "bytes": 212243,
+            "sha256": "b8619f83d22c8b050f66fe696e0422bd7e6d8b868295b2dd9708a60352539391"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_diff_1k.jpg",
+            "bytes": 146853,
+            "sha256": "cf288157e8d8cfe70eef2d355a5d13076b9a1664ff1f5e6cb07f1970de6a2125"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_arm_1k.jpg",
+            "bytes": 157280,
+            "sha256": "39cd3bd935a13a09a694e5877f528f6d026395da7a4509fd4514d88c1d8dfd36"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "tv_display",
+      "potentialG13OrContext": true,
+      "attribution": "Procedural 4K OLED Display",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/polyhaven/Television_01/Television_01_1k.gltf",
+          "bytes": 3100,
+          "sha256": "5b72682b538ed73f640f539963c6772e96f18673e620372f36f9d4b46735f2f1",
+          "images": [
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/Television_01/textures/Television_01_nor_gl_1k.jpg",
+              "bytes": 144808,
+              "sha256": "289519da9f2fa5aeca0246bbb6d42ea1b03e5f54865d8881d3b1e0b3116d300f"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/Television_01/textures/Television_01_diff_1k.jpg",
+              "bytes": 102231,
+              "sha256": "38e45263d115ab2832a4a2e99f93f03ff5f49c0aa0d5256528677a77c3ca4568"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/Television_01/textures/Television_01_arm_1k.jpg",
+              "bytes": 190774,
+              "sha256": "b55594884fec13e47e22d1fdc3c89a528728454f65a7c26b482d9f3ec9200015"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "soundbar",
+      "potentialG13OrContext": true,
+      "attribution": "3DAssets (normalized mm→m)",
+      "rightsGate": "UNRESOLVED: normalization is not a license",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+        "bytes": 25256,
+        "sha256": "9bfd487a7879c26580a45d79bdda02aa7da8dd2441368d30116b4560ab9e3dcf",
+        "images": [],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "dining_table",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+        "bytes": 113740,
+        "sha256": "39a3f02e829b35ebabbb167151741a436425faba033f88c8dc110ce44902e283",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+            "bytes": 1062,
+            "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+            "bytes": 3285,
+            "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/polyhaven/WoodenTable_02/WoodenTable_02_1k.gltf",
+          "bytes": 2846,
+          "sha256": "49a1e01e98d8c0f5b0e4d395ec0d500d5eee99c4bb85ed91621597e3372543e8",
+          "images": [
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/WoodenTable_02/textures/WoodenTable_02_nor_gl_1k.jpg",
+              "bytes": 149799,
+              "sha256": "9ceabc356fb177af63e118c1ea24245fcec627a027c0e5503fb5d2165e0f5aa3"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/WoodenTable_02/textures/WoodenTable_02_diff_1k.jpg",
+              "bytes": 144218,
+              "sha256": "559a27ea7d127010c5557213020b7d4e43d57289ca041291665dfe1213f5fe6c"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/WoodenTable_02/textures/WoodenTable_02_arm_1k.jpg",
+              "bytes": 157036,
+              "sha256": "232a482ff423c5c214c8a892b378b56995f53058f9c4ee5fb5c1798c9afa2adf"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "dining_chair",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+        "bytes": 312960,
+        "sha256": "c88d21cbccf25294c71f2482df826c2d415c2d63a55d012735b4b49bbb1bf482",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+            "bytes": 1062,
+            "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+            "bytes": 3285,
+            "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf",
+          "bytes": 2859,
+          "sha256": "8c0701a6c8d752f4d49da8ce5a7182b71ad9702ec014a94946e84544594de160",
+          "images": [
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/WoodenChair_01/textures/WoodenChair_01_nor_gl_1k.jpg",
+              "bytes": 213336,
+              "sha256": "ddf8d239f1381a8c9407b1af5508b8b9b178b72228ff39f8dcc2feae5cb47e66"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/WoodenChair_01/textures/WoodenChair_01_diff_1k.jpg",
+              "bytes": 147990,
+              "sha256": "4deb2125ad6e7dc17597db40be4f01c09a4d7c3b991ea0c269836f864aa67301"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/polyhaven/WoodenChair_01/textures/WoodenChair_01_arm_1k.jpg",
+              "bytes": 169084,
+              "sha256": "ab1ef5b47cfe96cb11f380310d9b6efe458f14bccf4540a45c350919c0c1232c"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "kitchen_base_cabinet",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/base-cabinet.glb",
+        "bytes": 110020,
+        "sha256": "d54ce51eb1197746930cdd2965c648aa4197516d022363d2eeb1b4f41f0ec694",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "kitchen_wall_cabinet",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/wall-cabinet.glb",
+        "bytes": 78312,
+        "sha256": "aea03de0e2724fe44d98bc93c81f2b4b71d753bd2dc6f7bbfcedab29f2923ba8",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "kitchen_range_cooker",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+        "bytes": 114336,
+        "sha256": "f432af7b0756c51a92bf7b4dad1dd6539d753fa38388e9fb0fb6d8262ca7bf65",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/png"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "kitchen_induction_hob",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/3dassets/hob_induction_4_zone_d09c4ddb/model.glb",
+          "bytes": 85432,
+          "sha256": "4ec16e3dda29e0559b54103eb28d507c86ce7a2d7dddf0a34dfedf369175cf01",
+          "images": [],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "kitchen_microwave",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+        "bytes": 104372,
+        "sha256": "e413514edcc630483d5b77c9a0c8ea2db94d643426cd2c8f8c70064d276cf79c",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/png"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/vintage_microwave_1k.gltf",
+          "bytes": 4985,
+          "sha256": "8c0470c807e0bc392ef6cbcb76d8cfe9afbef351a63e8341badb4e794fd1ac28",
+          "images": [
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/textures/vintage_microwave_nor_gl_1k.jpg",
+              "bytes": 312615,
+              "sha256": "9fd35346f2a6afa85d07c0904a3a8337dababb7347ee3c207e9243303e437b8c"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/textures/vintage_microwave_diff_1k.jpg",
+              "bytes": 489267,
+              "sha256": "09a23468f70a41b16a3ae97b53940ff4178f5466a6e3a4ad4dfea416ed6691de"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/textures/vintage_microwave_arm_1k.jpg",
+              "bytes": 589054,
+              "sha256": "740abbcdda87c94e5bc2f40e3c9e8f7798e4ca6ca44ecd70f20c2c5b503f1ee0"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/textures/vintage_microwave_diff_1k.jpg",
+              "bytes": 489267,
+              "sha256": "09a23468f70a41b16a3ae97b53940ff4178f5466a6e3a4ad4dfea416ed6691de"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "kitchen_washing_machine",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+        "bytes": 148204,
+        "sha256": "8ee398d76fa3edb1debfc10a887ef39b2deb9839adfa8f3760a209d0e5858554",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/png"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "kitchen_sink_unit",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/sink-unit.glb",
+        "bytes": 153872,
+        "sha256": "9e1a6218271f69845caa1ffa629f83fef42b0da2a3e9f5f40824fa60ec1f938e",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "kitchen_kettle",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+        "bytes": 56120,
+        "sha256": "12c77a5f6d7eb87af640282a7d5020adad1e8133bcdd2b6f9d1b0671ce3e2feb",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf",
+          "bytes": 5059,
+          "sha256": "9bc4c80047eb476b14dd80f588c146a780fd82a8c2cc1697ea9d4015bd80df85",
+          "images": [
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/textures/vintage_electric_kettle_nor_gl_1k.jpg",
+              "bytes": 624432,
+              "sha256": "7723e22b77b73c6cc20d2593849d56cc64ee5c8e54bacf3bf8b2f4dd4f2ffaf0"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/textures/vintage_electric_kettle_diff_1k.jpg",
+              "bytes": 584337,
+              "sha256": "eee3052a610f24055f7b25749cfaf64016a5621afcff931fe513ab62c0a829f3"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/textures/vintage_electric_kettle_arm_1k.jpg",
+              "bytes": 756927,
+              "sha256": "ff683e24348d6319edf7bd5a14659a846d3008ae614bf966d4db23fc156b5e0c"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/textures/vintage_electric_kettle_diff_1k.jpg",
+              "bytes": 584337,
+              "sha256": "eee3052a610f24055f7b25749cfaf64016a5621afcff931fe513ab62c0a829f3"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "kitchen_cutting_board",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+        "bytes": 120808,
+        "sha256": "13e2d32d34714d5c9ef8430eda6eec361fad6b21a8d2cfc59d52c9cb7040b62e",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "kitchen_led_strip",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/3dassets/led_linear_strip_1300_efd738fd/model.glb",
+          "bytes": 14792,
+          "sha256": "2a05c0993617f55f2111351244d1287ff190ad35f89470ac388a65f13b9382b0",
+          "images": [],
+          "licenseFiles": []
+        },
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/3dassets/led_pelmet_run_2m_501417a3/model.glb",
+          "bytes": 8600,
+          "sha256": "c80e7c5cfe82f12fd327892c2ba6c47ec16874e0db4e7963ac3eb9ab322b0f92",
+          "images": [],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "double_bed",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+        "bytes": 2837,
+        "sha256": "ce1c4e82983b76e313f77b9d2606a8f49909fc4d76f48cf547554b442d8c4940",
+        "images": [
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/textures/GothicBed_01_nor_gl_1k.jpg",
+            "bytes": 196568,
+            "sha256": "27533a33617689035cf9880803ed19af45550864442734ee9898697933b7319f"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/textures/GothicBed_01_diff_1k.jpg",
+            "bytes": 116672,
+            "sha256": "f7e8611a731a87a42a35d92e59f78b848ac20475827b79cb8aa34df0dd5bcbd5"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/textures/GothicBed_01_arm_1k.jpg",
+            "bytes": 180642,
+            "sha256": "049014a0bb54fd3da3b555d90966b63cad7e35feb5470b578524a7b1cec8506a"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/double-bed.glb",
+          "bytes": 770396,
+          "sha256": "8b1683366959aaeecc274a57ca7c2ef39add9e6e3815f245846fa31231deeb69",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+              "bytes": 1062,
+              "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+              "bytes": 3285,
+              "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fitted_wardrobe",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+        "bytes": 369980,
+        "sha256": "902caf08dcc6b1b8e8536ab2589ecac300893bcad6f9aaedca52dce52c34f6ca",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+            "bytes": 1062,
+            "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+            "bytes": 3285,
+            "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/GothicCabinet_01_1k.gltf",
+          "bytes": 9458,
+          "sha256": "8c8e5a8d97d60152e0a45fcf874d55652779fded3e31339a3453f18b78f06c86",
+          "images": [
+            {
+              "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/textures/GothicCabinet_01_nor_gl_1k.jpg",
+              "bytes": 169970,
+              "sha256": "8c413ff4acbc3b4c7b58cb08e9a921f1781817a24533e0e9af6880ef40bfd68c"
+            },
+            {
+              "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/textures/GothicCabinet_01_diff_1k.jpg",
+              "bytes": 136344,
+              "sha256": "9b9586d9a840045d3f27ea4237ec56d713212fb877aceb2d0fc1cb75c7d59b98"
+            },
+            {
+              "file": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/textures/GothicCabinet_01_arm_1k.jpg",
+              "bytes": 213632,
+              "sha256": "46b4a66b23836d37d5771ec024abfdc935c7b2bb17d73e2d802abca37edb6994"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "bedside_nightstand",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+        "bytes": 2908,
+        "sha256": "19bd6c01bb8dc36ee3abf08d9dbf9699212d578b245db85e4dabe4760cef71b0",
+        "images": [
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/textures/ClassicNightstand_01_nor_gl_1k.jpg",
+            "bytes": 154306,
+            "sha256": "42692b8c2645559db4803135c9e3b1e1f11bd8b2022bbe0b750f4c3e5d65c225"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/textures/ClassicNightstand_01_diff_1k.jpg",
+            "bytes": 107526,
+            "sha256": "aa841a5dcea9154bb1a26eb1be37d6b69fc8b2777f3dfcc3f7c7880c7048a5c6"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/textures/ClassicNightstand_01_arm_1k.jpg",
+            "bytes": 111670,
+            "sha256": "2a2ba3094e6baedebdddc1660684f42aa8556e405ef8e540f08ffa5a083adbf3"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "bedside_lamp",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+        "bytes": 4702,
+        "sha256": "7ef2a107f0bfdc129db5e65cf09af4de24a4e3317aeb5dd3e5cc7a31403b60c9",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+            "bytes": 651826,
+            "sha256": "feefedc3835ecef3634e97a24977451671f8f57747a023f48cd14c84bc73513a"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/textures/desk_lamp_arm_01_diff_1k.jpg",
+            "bytes": 702522,
+            "sha256": "159eb178aba3271bd555cbe07ca36431d8af9a006f0b8e9d8c67030cbdc9e4d3"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/textures/desk_lamp_arm_01_arm_1k.jpg",
+            "bytes": 780379,
+            "sha256": "206404c79fb7dcf8e2c4558c13544342f87d2190526231a1750c3c9adc256fbc"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf",
+          "bytes": 8195,
+          "sha256": "40295d996f9f0bdd1205d3ac24497a546e298009b7d2f913b9e8b672930f1300",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_glass_nor_gl_1k.jpg",
+              "bytes": 42123,
+              "sha256": "2752589c8f6c7724bf2aa5d097010bd9257fff8ca0f85add13ec2ac702909df0"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_glass_diff_1k.jpg",
+              "bytes": 39058,
+              "sha256": "dbe33017c012a00c74419bb8f05b16a2eeee5e06e2ceab49a80462d25c7a7c0a"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_glass_arm_1k.jpg",
+              "bytes": 282607,
+              "sha256": "0ef2b0eb2087895851be979afc5ccb2c11076f71bc667f9e586b7f8038efc158"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_nor_gl_1k.jpg",
+              "bytes": 227296,
+              "sha256": "54db7efff64c4117782e25851544a0eb4881e5e28a13a06917a16d15ce26b1db"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_diff_1k.jpg",
+              "bytes": 536650,
+              "sha256": "a96cc1383fb056618eca80a0cf4ae192286c8752f8e83cb52f9fec02ca94a471"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_arm_1k.jpg",
+              "bytes": 655961,
+              "sha256": "004b7b6238632e4fc9e2ad7e76529caa292cfd96f5a42d6564531207f25c3e92"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_flame_diff_1k.jpg",
+              "bytes": 92425,
+              "sha256": "827c6a4fa9274141636cee9415f416a32937f2f257901bbe8488b22b862509f1"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/textures/vintage_oil_lamp_flame_diff_1k.jpg",
+              "bytes": 92425,
+              "sha256": "827c6a4fa9274141636cee9415f416a32937f2f257901bbe8488b22b862509f1"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "utility_cabinet",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_cabinet_02/painted_wooden_cabinet_02_1k.gltf",
+        "bytes": 6413,
+        "sha256": "5600b26b5b90d7df971299647f8a35e3435fe4a1818061f28d765066236cb3ba",
+        "images": [
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_cabinet_02/textures/painted_wooden_cabinet_02_nor_gl_1k.jpg",
+            "bytes": 526407,
+            "sha256": "46e8df6be06eca30a05d0e90f12e8799e6e11c73ab7c910cc3541b0833ee0103"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_cabinet_02/textures/painted_wooden_cabinet_02_diff_1k.jpg",
+            "bytes": 560790,
+            "sha256": "ddb2cace49bb05b8e03e6c205223a69f95e5eef84ec66e97e5d0e49d2a1af09e"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_cabinet_02/textures/painted_wooden_cabinet_02_arm_1k.jpg",
+            "bytes": 463616,
+            "sha256": "0cf309449d4b0c1ecb0a3adbc17837b6f77f36cb45c1f0ceb6013b07fac44214"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/bookshelf.glb",
+          "bytes": 615820,
+          "sha256": "3531a642a301cb3e4be61a8563663d192f372cd4fafad5d680e10c319d28b90d",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+              "bytes": 1062,
+              "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+            },
+            {
+              "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+              "bytes": 3285,
+              "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bathtub",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+        "bytes": 56072,
+        "sha256": "1514b4528b62a4043d6149997911a21e228f469ad35e948f321e7d62b584f9fe",
+        "images": [],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "shower_enclosure",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/shower-enclosure.glb",
+        "bytes": 130536,
+        "sha256": "5aeb4013bc9279991b882e180af8ed9aa2a3aaa5f6b7c000430d034d14b77e28",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "vanity_basin",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+        "bytes": 146016,
+        "sha256": "ff5fd326792c10c948aa17b957f2cbf8a9d16aa825954d7e838214772364a10e",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/pedestal-basin.glb",
+          "bytes": 103328,
+          "sha256": "58669eaa1f2796c216b291baa6a4c8454d34bcbb76948eb562ba7d8bb519a1be",
+          "images": [],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+              "bytes": 1182,
+              "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+            },
+            {
+              "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+              "bytes": 3342,
+              "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "toilet_wc",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+        "bytes": 76708,
+        "sha256": "dce1d935c8bb5a7850e79d7cbf7e177d02c34f7127b06f97abde3da541131aab",
+        "images": [],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "towel_rail",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+        "bytes": 114628,
+        "sha256": "0b25852b0ad44d5adb197a6a99ab0955bc783381400e926814f6a19f9ff8aa49",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "wall_mirror_bath",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+        "bytes": 2851,
+        "sha256": "0e04f039ac3e94447fed5b1640e883d766f83c8e496c4d0093c05694bc668024",
+        "images": [
+          {
+            "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/textures/ornate_mirror_01_nor_gl_1k.jpg",
+            "bytes": 59073,
+            "sha256": "bfa3a35070f0c5f4fa8e7127ffe536001cc6f65c3896e377d7a2a38f9358d3be"
+          },
+          {
+            "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/textures/ornate_mirror_01_diff_1k.jpg",
+            "bytes": 115752,
+            "sha256": "7b131a08fcf21cb823d7c4914829c2c35215612cdadb241387c20657d6b25a62"
+          },
+          {
+            "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/textures/ornate_mirror_01_arm_1k.jpg",
+            "bytes": 126947,
+            "sha256": "0efbcf5ffae8afbcea89c3fdd7f82951f03067abe6236388303713273ea44752"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/mirror-cabinet.glb",
+          "bytes": 16332,
+          "sha256": "5048664b7b4d7fedeaa2c8d798c729827746d9970f632d0989f3d18d664a7995",
+          "images": [],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+              "bytes": 1182,
+              "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+            },
+            {
+              "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+              "bytes": 3342,
+              "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plant_floor_tall",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf",
+        "bytes": 8398,
+        "sha256": "04e08239d9a34fda9714536f1e6f12f43928aaef7b4a94b502022f710132b6ab",
+        "images": [
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg",
+            "bytes": 200349,
+            "sha256": "ec02e51751e0822d229d48bea1373b06e2675c3725ff04fd1f87ac516719e620"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg",
+            "bytes": 204900,
+            "sha256": "51c9d80e8abe585bd3dbcebe7cba1d3ed1a22b137c7cb66baf0e462c08dca312"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg",
+            "bytes": 173192,
+            "sha256": "1256199fe3a88a0534bcd4c8bf141cfa9a28b68fce3f286193d0713796fd8561"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg",
+            "bytes": 177105,
+            "sha256": "2faa756e0ee2b8341c752b283b93599157bf56f4083a9f61b825cdfa0c7138ff"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg",
+            "bytes": 124730,
+            "sha256": "b73891a0a606e139d0fcdd9e6fe503cd1210be3fc9c55fbd033941288231ccaa"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg",
+            "bytes": 91706,
+            "sha256": "765e3bd1bfdad39dd0d1cd755eafd1f9f1d46cbbb6013988cbfd1197de27a1f9"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/plants/vinish-garden/garden/terracotta-pots.glb",
+          "bytes": 585128,
+          "sha256": "1bee0e8a2cd9763fcb387e37a8bf6765a48dfc68c28dd929fef37646c6a6da04",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/plants/vinish-garden/garden/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/plants/vinish-garden/garden/CREDITS.txt",
+              "bytes": 828,
+              "sha256": "06df646907165c64c91b4996e3270c4e857d562a93348c6eba555dc04ff3af32"
+            },
+            {
+              "file": "public/models/barclay-house/plants/vinish-garden/garden/README.txt",
+              "bytes": 2499,
+              "sha256": "7133ce3be0af9635f47bc5e231533a811759ee748e0d709795eee07d4a6d14f8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "plant_shelf_small",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/plants/polyhaven/potted_plant_04/potted_plant_04_1k.gltf",
+        "bytes": 7471,
+        "sha256": "e8aec82194d3e173f0e30be7b2b6a2d3544ab090ee5f95f4d9802991293a6146",
+        "images": [
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_04/textures/potted_plant_04_nor_gl_1k.jpg",
+            "bytes": 817786,
+            "sha256": "66e4627f6691a2d8104a6c53a39b41daddbd5bad8103e73f372c39166a3dcb07"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_04/textures/potted_plant_04_diff_1k.jpg",
+            "bytes": 577545,
+            "sha256": "8693a971557fbafb12a24a2e23c1a04ab6b04ecdc4d26808c5ad3516a4971f24"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_04/textures/potted_plant_04_arm_1k.jpg",
+            "bytes": 478413,
+            "sha256": "7f3288345570ef700c851ea382ed267490ffc8c901ccc31f2ec5507e4d098e48"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+          "bytes": 7009,
+          "sha256": "90ece353c1471898b0cdc180beb33056fb94ced2739d42d71c214d916c28c62e",
+          "images": [
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.jpg",
+              "bytes": 108343,
+              "sha256": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_pot_diff_1k.jpg",
+              "bytes": 155244,
+              "sha256": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_pot_rough_1k.jpg",
+              "bytes": 114886,
+              "sha256": "4e92ad8ee0f098050785d9a025e2c5a7d55bc7a7f7e1916cc7627fc7824a938f"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+              "bytes": 127232,
+              "sha256": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.jpg",
+              "bytes": 167700,
+              "sha256": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.jpg",
+              "bytes": 102396,
+              "sha256": "ac8959f70c0e91e77f3cd6fd3f73578b8aed64ac6c33fc34ac027a4e88276960"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "dining_vase",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf",
+        "bytes": 2822,
+        "sha256": "4641e43769d98fdf0a1ddf551bf2c1dcc0bb8f33f0f214189e1b34d574ae2a10",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/textures/brass_vase_03_nor_gl_1k.jpg",
+            "bytes": 465274,
+            "sha256": "a1d46771607c6cfd4a33326d1f4365baf695e3ee29c56e8013dd3e41769a1d19"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/textures/brass_vase_03_diff_1k.jpg",
+            "bytes": 565652,
+            "sha256": "88d6e93a1bc7db023aa4321c3315de3625261bb903d84dc3da60a2147a87a58a"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/textures/brass_vase_03_arm_1k.jpg",
+            "bytes": 482887,
+            "sha256": "06780d103fe90af5bcd2b12b9ae5c1f8c744a29b8f584eed24fb67cf092678b1"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+          "bytes": 2860,
+          "sha256": "40ef22eeb1854f6c52425e8dd312269b80447c885db674005f19d474ad22e6d0",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/textures/ceramic_vase_01_nor_gl_1k.jpg",
+              "bytes": 36504,
+              "sha256": "c35b59d15e0f08db44b0bc8a5870bc65ae781819e5abf0447996d0faf05b7722"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/textures/ceramic_vase_01_diff_1k.jpg",
+              "bytes": 32351,
+              "sha256": "5f7d22178b74a59fe92aa0ccc958b897e2fb80df514eb28b97000097c0e71beb"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/textures/ceramic_vase_01_arm_1k.jpg",
+              "bytes": 74240,
+              "sha256": "121469880a7900513717685e9035dfc1b04613f85c778ab4e9dba98c1675d660"
+            }
+          ],
+          "licenseFiles": []
+        },
+        {
+          "file": "public/models/barclay-house/plants/polyhaven/brass_vase_04/brass_vase_04_1k.gltf",
+          "bytes": 2831,
+          "sha256": "7afedf7fd85924a7cf7ec1818e1641c60f1398b2511aa9222fd3c06f9b479ab0",
+          "images": [
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/brass_vase_04/textures/brass_vase_04_nor_gl_1k.jpg",
+              "bytes": 44837,
+              "sha256": "500450d66a6e0447c61bcf240904284b63117e039af0c36c2978e66db3ab9f3b"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/brass_vase_04/textures/brass_vase_04_diff_1k.jpg",
+              "bytes": 151519,
+              "sha256": "4bc3c13e68318532e57ed0924f875c62fd3dd39aa480520377b4a2012697b963"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/brass_vase_04/textures/brass_vase_04_arm_1k.jpg",
+              "bytes": 127140,
+              "sha256": "f446f64424d098df2f578506573577b46a3fad0065729104d5a0b07e35218035"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "dining_pendant",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf",
+        "bytes": 4680,
+        "sha256": "7188de5f9d4d7ee1a60012fdc1cf7f03009e60f837f9791b42a9c13332a12d5b",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/textures/Chandelier_01_nor_gl_1k.jpg",
+            "bytes": 171686,
+            "sha256": "0830646c51d8d7a8af90b716768052aba973f9b2e43ac40fdaf7e5aeacbe0244"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/textures/Chandelier_01_diff_1k.jpg",
+            "bytes": 86766,
+            "sha256": "b52eaa35e990d61842006ee8c4a24e08c82e36d87e9ff7a751a6400547a0eba2"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/textures/Chandelier_01_arm_1k.jpg",
+            "bytes": 151301,
+            "sha256": "f557f4872ed9a586728df285b5ee7d1e4a48aef81d8040d1e423a7fc02602e4e"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/Chandelier_03_1k.gltf",
+          "bytes": 5140,
+          "sha256": "37e033e02dd14a5ad6b4b0788fd9acd3a6e945b5f93cbb14bdae2fa49f63a785",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/textures/Chandelier_03_nor_gl_1k.jpg",
+              "bytes": 187141,
+              "sha256": "35bf7ca66786a9368064801853191e9d4cf24bcdfb07f84647f86bb498a9d5ec"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/textures/Chandelier_03_diff_1k.jpg",
+              "bytes": 125237,
+              "sha256": "fbedb3f4c3273fccf3a697d0a002e2d60677cb76a33e5a19797bc7ca69b6bb1e"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/textures/Chandelier_03_arm_1k.jpg",
+              "bytes": 207964,
+              "sha256": "9db2d632be31dbf86b17d4722f495f6e44231a94c0540c015d07539056476f9e"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/textures/Chandelier_03_opacity_1k.jpg",
+              "bytes": 21515,
+              "sha256": "708ec4bb612ef2086f93c203b40d05e9e40c441178d000d02a52ffdf524ccbc9"
+            }
+          ],
+          "licenseFiles": []
+        },
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
+          "bytes": 6516,
+          "sha256": "3343f2de57d2c72b5932b30caa8859a843bdf34f51b9e963ef394951a32dd8e7",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_nor_gl_1k.jpg",
+              "bytes": 79333,
+              "sha256": "dd75bd21a901581325f5c363bd89b45430b8531cb27dead314cd087196a33c27"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_diff_1k.jpg",
+              "bytes": 79705,
+              "sha256": "c08bfbf7576a86a4a09d386ae9f0a92965fc652bf82f3a8dba1c796b1aa9e535"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_arm_1k.jpg",
+              "bytes": 124022,
+              "sha256": "f4c6a8e7c86b1deaaf0f74099539ff635063b63f594b0fadfc3ec8fac805df4e"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "recessed_downlight",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf",
+          "bytes": 6516,
+          "sha256": "3343f2de57d2c72b5932b30caa8859a843bdf34f51b9e963ef394951a32dd8e7",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_nor_gl_1k.jpg",
+              "bytes": 79333,
+              "sha256": "dd75bd21a901581325f5c363bd89b45430b8531cb27dead314cd087196a33c27"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_diff_1k.jpg",
+              "bytes": 79705,
+              "sha256": "c08bfbf7576a86a4a09d386ae9f0a92965fc652bf82f3a8dba1c796b1aa9e535"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/textures/modern_ceiling_lamp_01_arm_1k.jpg",
+              "bytes": 124022,
+              "sha256": "f4c6a8e7c86b1deaaf0f74099539ff635063b63f594b0fadfc3ec8fac805df4e"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "wall_art_primary",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf",
+        "bytes": 5330,
+        "sha256": "6fbd405ef551175f33df8962ad278042e7fc51ea5fba9b8d9de33ca662f3884f",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/textures/fancy_picture_frame_01_nor_gl_1k.jpg",
+            "bytes": 216212,
+            "sha256": "b200c284bbdc9c16f6705b1f4c7bca2486898d83333f2e490d298c4422ee4b4a"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/textures/fancy_picture_frame_01_diff_1k.jpg",
+            "bytes": 150435,
+            "sha256": "e511bd3a45b6979d505a652bc21bbb7b0d1cffb9908c67d9b5cd0d77b732a1b1"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/textures/fancy_picture_frame_01_rough_1k.jpg",
+            "bytes": 119837,
+            "sha256": "a393111f86fa9ffb8fa09f26c7f72a2a519f4120e9a68ee462280444a8a6055f"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_nor_gl_1k.jpg",
+            "bytes": 52182,
+            "sha256": "a77c51fc74606c177b79a1f2e5ebafde1e1d4f6ca851f3f39469afadae0e66ab"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_diff_1k.jpg",
+            "bytes": 100534,
+            "sha256": "86619612e96004b3c8dd61a6e745edda46b8d1793d5a1fb8306abed11448ffd9"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/textures/fancy_picture_frame_01_canvas_rough_1k.jpg",
+            "bytes": 71299,
+            "sha256": "58efa8c350534ef0161e37a6eeed480cab611c992deae9df5d64797cef5a269e"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf",
+          "bytes": 6833,
+          "sha256": "46869120ee8b7b9f120d7a364fae2d9cf87178c416a6538b431d206a3eb3b956",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_artwork_nor_gl_1k.jpg",
+              "bytes": 17259,
+              "sha256": "f91caa0cacbefa2c30dff935f0aee41e5f7493f6ba881e5a5021b8a220084195"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_diff_1k.jpg",
+              "bytes": 88363,
+              "sha256": "a6aa51141299ff7366b6e1ac1496dee2d8bd2d6fe775ea7d1fbbb299b2afb5e8"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_arm_1k.jpg",
+              "bytes": 101751,
+              "sha256": "aec54462e91d53610f46b2bb760cbdf453e7b87c5193efa24f995cd5bb0253bc"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_artwork_diff_1k.jpg",
+              "bytes": 44185,
+              "sha256": "2e177d2061d2204efc2a1285dc0a30220148b41134d331ed93fd21ae8b15f6a0"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_artwork_roughness_1k.jpg",
+              "bytes": 12684,
+              "sha256": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_nor_gl_1k.jpg",
+              "bytes": 40281,
+              "sha256": "6f16f93ee6fcffb27dbd5ebf3de8fda71c77c7e1abd61ae9261715029be4d43e"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/textures/hanging_picture_frame_01_diff_1k.jpg",
+              "bytes": 88363,
+              "sha256": "a6aa51141299ff7366b6e1ac1496dee2d8bd2d6fe775ea7d1fbbb299b2afb5e8"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "coffee_table_bowl",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+        "bytes": 2970,
+        "sha256": "08dac8452611c3a65564dbfb1054bb83146e40d24fa7c48bb517a1708c6f3d8f",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/textures/wooden_bowl_01_nor_gl_1k.jpg",
+            "bytes": 597196,
+            "sha256": "f25955450f21c80e8db34b4621ceec3778199f73c8d5c3350367640cac8cc214"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/textures/wooden_bowl_01_diff_1k.jpg",
+            "bytes": 450565,
+            "sha256": "7c33269d85411cf905d5bb53d95bd148c174b26a3cfb86ee58a26735123098b1"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/textures/wooden_bowl_01_arm_1k.jpg",
+            "bytes": 451613,
+            "sha256": "206e84e320ebc4eb538a1509d3a59cfce5feb96596f7cae3700382d1a0790c81"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+          "bytes": 2959,
+          "sha256": "74f65e38c554e2d10802add5abf0387ca4bbd0be248ec23ccfaac91f30375997",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/textures/wooden_bowl_02_nor_gl_1k.jpg",
+              "bytes": 816221,
+              "sha256": "1951d9aae111412f4bd262c18e232b0b11962f33145e46acb936e314a442ec7d"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/textures/wooden_bowl_02_diff_1k.jpg",
+              "bytes": 805338,
+              "sha256": "a3bb80f6ea747491fe91628badc0b98d320fc6d427682564095aba6033a523dc"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/textures/wooden_bowl_02_arm_1k.jpg",
+              "bytes": 770851,
+              "sha256": "0715dde81d3a8acbdf67031702c80e994e0b418a9973237f2964f1d0be9f4645"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "coffee_table_bowl_small",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+        "bytes": 2959,
+        "sha256": "74f65e38c554e2d10802add5abf0387ca4bbd0be248ec23ccfaac91f30375997",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/textures/wooden_bowl_02_nor_gl_1k.jpg",
+            "bytes": 816221,
+            "sha256": "1951d9aae111412f4bd262c18e232b0b11962f33145e46acb936e314a442ec7d"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/textures/wooden_bowl_02_diff_1k.jpg",
+            "bytes": 805338,
+            "sha256": "a3bb80f6ea747491fe91628badc0b98d320fc6d427682564095aba6033a523dc"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/textures/wooden_bowl_02_arm_1k.jpg",
+            "bytes": 770851,
+            "sha256": "0715dde81d3a8acbdf67031702c80e994e0b418a9973237f2964f1d0be9f4645"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "coffee_table_candles",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf",
+        "bytes": 15631,
+        "sha256": "61356ab87d49a0faf74809d7af2cc03cb9fd876e2ffb2449d3a2deccaf9c3a0f",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_03_nor_gl_1k.jpg",
+            "bytes": 773357,
+            "sha256": "6213bf43d69f3344091262608d90729e182bfc6c558fd7bd58fec2f3942c3f13"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_03_diff_1k.jpg",
+            "bytes": 945596,
+            "sha256": "e30b198ae61e8620aec45faf9181dc19d3ef1b852a52170d9e9fc5d8151aee1a"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_03_arm_1k.jpg",
+            "bytes": 866977,
+            "sha256": "943b1e42d92ac9ed67f24c8c49d55172829ca35fcb98f8289cf266bae854f7a0"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_flame_diff_1k.jpg",
+            "bytes": 88579,
+            "sha256": "72b1ef8a6ef2b37148cd9fceb9a239748a87b6866a833c9ae3ac98e1ca81f024"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_flame_diff_1k.jpg",
+            "bytes": 88579,
+            "sha256": "72b1ef8a6ef2b37148cd9fceb9a239748a87b6866a833c9ae3ac98e1ca81f024"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_02_nor_gl_1k.jpg",
+            "bytes": 672717,
+            "sha256": "fbf36bfcc4c75d54f4b3b3603682dda8efee299604b5c1daec25bdad7a032c8e"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_02_diff_1k.jpg",
+            "bytes": 983525,
+            "sha256": "3a8a7b81af977141549ed032b6a2d0a919d0478f225f4dbcd39ddb640cac1203"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_02_arm_1k.jpg",
+            "bytes": 753959,
+            "sha256": "dce7d69149c18c148b9fccc37708d498e8c087e838653ee8745e6d627c005d0b"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_candles_nor_gl_1k.jpg",
+            "bytes": 175178,
+            "sha256": "4655772521d11f205be8101293be6d8ab07177c6eb00a745a2eb8f5760781e9d"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_candles_diff_1k.jpg",
+            "bytes": 271273,
+            "sha256": "4a044a1c4b79173edd19dbd2b0c503f1d5a3cb9431801f89aaaf00c41b5a43bd"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_candles_arm_1k.jpg",
+            "bytes": 288769,
+            "sha256": "c2d4f750067b56cb0cef19b8899e9194e9fc59ebafb7c5e6ae86712baa9da78a"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_01_nor_gl_1k.jpg",
+            "bytes": 627197,
+            "sha256": "57639408a3f29aae15381f605210b89cef60d3e69b2577252abd23e0a44e6488"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_01_diff_1k.jpg",
+            "bytes": 942661,
+            "sha256": "f6d8ae2f8d565cddcdab836bf4d7c6210abd7fbd1a6896381dc182a926e9e9a4"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/textures/brass_candleholders_01_arm_1k.jpg",
+            "bytes": 908699,
+            "sha256": "32e6de735b85ae2e1e800dac0b25e31a89bb37adff28303929ca90c40357352d"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "dining_plate",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+        "bytes": 2995,
+        "sha256": "db8b246f899fe386824bbeaeb3f1d16d6826aee4638ee59acb4139d6f994ed3b",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/textures/carved_wooden_plate_nor_gl_1k.jpg",
+            "bytes": 582309,
+            "sha256": "3a6c6dc2f9a7def9e6a02847743f448bd855d47dbbc36cc0b80a557faf633b61"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/textures/carved_wooden_plate_diff_1k.jpg",
+            "bytes": 476516,
+            "sha256": "ae95d5de9e1dc18e5102d648b589f2043b1c712ac4103f624e1a9c5c5f05a7da"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/textures/carved_wooden_plate_arm_1k.jpg",
+            "bytes": 450417,
+            "sha256": "54f106d208fd68e93d8f0f8da30284189bf0796e9e04425296719a9dc71dd6e8"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "sheer_curtains",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": []
+    },
+    {
+      "key": "entrance_doormat",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": []
+    },
+    {
+      "key": "street_lamp_heritage",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+        "bytes": 6771,
+        "sha256": "f757033838a32c4bb1f3c09e46bc99b38eb2d76130f9854024bb4c69560c6343",
+        "images": [
+          {
+            "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_01/textures/street_lamp_01_nor_gl_1k.jpg",
+            "bytes": 438623,
+            "sha256": "172af0fd7ed4999e9f520b9f56e1f357a6dba87adbd7b8aa87e0a0b95840c63d"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_01/textures/street_lamp_01_diff_1k.jpg",
+            "bytes": 307889,
+            "sha256": "3e9d3471b33eb1f8075ed741c2b1932103598626d057ca12ef38005ea5fcb165"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_01/textures/street_lamp_01_arm_1k.jpg",
+            "bytes": 664324,
+            "sha256": "4b5487a6c7ee300c3cf5449629e01c35409e5c7ac1695edb9fe69d4821853c7c"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_01/textures/street_lamp_01_diff_1k.jpg",
+            "bytes": 307889,
+            "sha256": "3e9d3471b33eb1f8075ed741c2b1932103598626d057ca12ef38005ea5fcb165"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_02/street_lamp_02_1k.gltf",
+          "bytes": 6781,
+          "sha256": "528b66398883d1b0f39548c24da6b7b9ef7d4fa65dd07fcb8feda0f06bc7c5e3",
+          "images": [
+            {
+              "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_02/textures/street_lamp_02_nor_gl_1k.jpg",
+              "bytes": 372301,
+              "sha256": "fdd9fb26ca853020ed156fdd84e90ce3f9a68bf94edf71c0ffe72add67e316c6"
+            },
+            {
+              "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_02/textures/street_lamp_02_diff_1k.jpg",
+              "bytes": 303714,
+              "sha256": "19882567313dd43fef60f9fa41a4c55f81a957f9fee539e931fc36a32e386b6c"
+            },
+            {
+              "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_02/textures/street_lamp_02_arm_1k.jpg",
+              "bytes": 657710,
+              "sha256": "a1e2d654e7d5d48a1fdfbf720840192d171df54e5ea5f055145d0472d617eede"
+            },
+            {
+              "file": "public/models/barclay-house/exterior/polyhaven/street_lamp_02/textures/street_lamp_02_diff_1k.jpg",
+              "bytes": 303714,
+              "sha256": "19882567313dd43fef60f9fa41a4c55f81a957f9fee539e931fc36a32e386b6c"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "path_bollard",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+        "bytes": 52256,
+        "sha256": "be1a882fc7fb1e5ff7d0272d4fcc5c56bfeba6cb6d5c7d7a72970727acdd9dfd",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/exterior/vinish-street/street/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-street/street/CREDITS.txt",
+            "bytes": 1774,
+            "sha256": "c63d8e7529308bf329f6b43f189719b55509a8dec80736809eadd0e75b06354a"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-street/street/README.txt",
+            "bytes": 4999,
+            "sha256": "7abfc3bdeb79d35c57c4553e3bf3278adf417d9a7c004fecc0083d1e8e0951c3"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "canal_tree_oak",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+        "bytes": 718888,
+        "sha256": "bb1280e5d6fcbb8f77cb9ca437c4b5ca1443b39395129e3b41255eea34952adc",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/png"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/CREDITS.txt",
+            "bytes": 1852,
+            "sha256": "2da4d5c5411c3f895fe923615dd1f12e52edacbf235f10b193d49d3ddbd41a7c"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/README.txt",
+            "bytes": 6259,
+            "sha256": "ce3bb1da5424244337cee59eed30f23ab7e73d82855061a01c893bdb50c73a78"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "canal_tree_birch",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+        "bytes": 679740,
+        "sha256": "ba0ffad2ec4dd56f657a8302f47c274fde675f0695d6f5ca61f1374fc564a1ce",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/png"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/CREDITS.txt",
+            "bytes": 1852,
+            "sha256": "2da4d5c5411c3f895fe923615dd1f12e52edacbf235f10b193d49d3ddbd41a7c"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/README.txt",
+            "bytes": 6259,
+            "sha256": "ce3bb1da5424244337cee59eed30f23ab7e73d82855061a01c893bdb50c73a78"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "canal_tree_willow",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+        "bytes": 939604,
+        "sha256": "eccfb72cb50bd2ff17b1f5adb4cb46e647d48c1b606b0d3f83880bc969ea5d39",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/png"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/CREDITS.txt",
+            "bytes": 1852,
+            "sha256": "2da4d5c5411c3f895fe923615dd1f12e52edacbf235f10b193d49d3ddbd41a7c"
+          },
+          {
+            "file": "public/models/barclay-house/exterior/vinish-trees/trees/README.txt",
+            "bytes": 6259,
+            "sha256": "ce3bb1da5424244337cee59eed30f23ab7e73d82855061a01c893bdb50c73a78"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "fridge_freezer",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+        "bytes": 58144,
+        "sha256": "273ba2f40fefc08aaf97a8a5734341228bd36a4e6603ce80f1a37c45af2736e8",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "cooker_hood",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+        "bytes": 51736,
+        "sha256": "b639cac0f156c1784badad5d9b79487113b1bb564926b33ee47594335e5f427f",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "dishwasher_integrated",
+      "potentialG13OrContext": true,
+      "attribution": "3DAssets (normalized mm→m)",
+      "rightsGate": "UNRESOLVED: normalization is not a license",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+        "bytes": 116580,
+        "sha256": "b5019108158b57731debbc5c901bf2dcaec839b7dd9372fc43dd468feb663b96",
+        "images": [],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/base-cabinet.glb",
+          "bytes": 110020,
+          "sha256": "d54ce51eb1197746930cdd2965c648aa4197516d022363d2eeb1b4f41f0ec694",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+              "bytes": 1324,
+              "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+              "bytes": 3813,
+              "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "toaster",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+        "bytes": 66040,
+        "sha256": "9e8f40964fb1211c68f9f2348edef7269865618d1bf33238835ee6206772b8ea",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "espresso_machine",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+        "bytes": 122444,
+        "sha256": "b1c6c265cbb678b8752a9cebed7863a4a4817fb6bad8a665a12d6e3adb628fbe",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/CREDITS.txt",
+            "bytes": 1324,
+            "sha256": "8e0b61f990028c9e02526051182ed5e41c0df3ecea425b2557960acf5bf08438"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/README.txt",
+            "bytes": 3813,
+            "sha256": "be91828af6fde762ccbb20b63e845a89a069b7329e27c22ebe4d13bcc4b65dc1"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "bar_stool",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/kitchen-appliances/polyhaven/wooden_stool_01/wooden_stool_01_1k.gltf",
+        "bytes": 2870,
+        "sha256": "0d32b9d322c4d3d034633fa56f9ac25c260736041452396c6ba1d4b372a8988e",
+        "images": [
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/polyhaven/wooden_stool_01/textures/wooden_stool_01_nor_gl_1k.jpg",
+            "bytes": 230812,
+            "sha256": "10b587d76b74e752f15d03d2c4725cddb439b174dcddae2444e1534de61d77dc"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/polyhaven/wooden_stool_01/textures/wooden_stool_01_diff_1k.jpg",
+            "bytes": 233863,
+            "sha256": "cb5c7ec2e27f5ad2ced7791da5e2cc9f1d03ab2c6ffbb63df8256dc271869206"
+          },
+          {
+            "file": "public/models/barclay-house/kitchen-appliances/polyhaven/wooden_stool_01/textures/wooden_stool_01_rough_1k.jpg",
+            "bytes": 203406,
+            "sha256": "23b43e05961731de864e4902a14c614b33d804fd91821c284fa90a8d2ca23fe1"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/polyhaven/painted_wooden_stool/painted_wooden_stool_1k.gltf",
+          "bytes": 3007,
+          "sha256": "11984ccdb7b29dd63437fd0391c0e97d1c6f00991c07a67d0efbcab302cf2ac4",
+          "images": [
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/painted_wooden_stool/textures/painted_wooden_stool_nor_gl_1k.jpg",
+              "bytes": 489911,
+              "sha256": "39fed6e0a14b464bf5b9555d4ac02df0f85b0bfc89d383e4b8e00c343598384e"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/painted_wooden_stool/textures/painted_wooden_stool_diff_1k.jpg",
+              "bytes": 607519,
+              "sha256": "db0322de5e3c588465d0894515a7c1bdacde9e2a469a9ac154206bfe96746d3f"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/painted_wooden_stool/textures/painted_wooden_stool_arm_1k.jpg",
+              "bytes": 751171,
+              "sha256": "2088f99a25050d6666348388d279b65993fdd50ad8c14d3419a64f1caea6472d"
+            }
+          ],
+          "licenseFiles": []
+        },
+        {
+          "file": "public/models/barclay-house/kitchen-appliances/polyhaven/metal_stool_01/metal_stool_01_1k.gltf",
+          "bytes": 2948,
+          "sha256": "4c15a29359afe6fc1f5ace548663f0441187af5f29f4b661315476638916557e",
+          "images": [
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/metal_stool_01/textures/metal_stool_01_nor_gl_1k.jpg",
+              "bytes": 667394,
+              "sha256": "55d71cb01dd9afba245d4513728ce0cde8b112d5a7e1695a68578445c7b02b82"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/metal_stool_01/textures/metal_stool_01_diff_1k.jpg",
+              "bytes": 617390,
+              "sha256": "d11949df1f0c59b5a85145395703a2aa7617e76b80759a5ef80b09e1798acb3d"
+            },
+            {
+              "file": "public/models/barclay-house/kitchen-appliances/polyhaven/metal_stool_01/textures/metal_stool_01_arm_1k.jpg",
+              "bytes": 783046,
+              "sha256": "eb13e80e9fe232d022b4136e817d4590a7279d8da327d35e525e1aa4cf30e334"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "floor_lamp",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+        "bytes": 263760,
+        "sha256": "7aa7f75f619af7f9ff02a91dc49e8f88fb1ce439931faf5bedfc20bad429354c",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+            "bytes": 1062,
+            "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+            "bytes": 3285,
+            "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "wall_mirror_full",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+        "bytes": 2851,
+        "sha256": "0e04f039ac3e94447fed5b1640e883d766f83c8e496c4d0093c05694bc668024",
+        "images": [
+          {
+            "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/textures/ornate_mirror_01_nor_gl_1k.jpg",
+            "bytes": 59073,
+            "sha256": "bfa3a35070f0c5f4fa8e7127ffe536001cc6f65c3896e377d7a2a38f9358d3be"
+          },
+          {
+            "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/textures/ornate_mirror_01_diff_1k.jpg",
+            "bytes": 115752,
+            "sha256": "7b131a08fcf21cb823d7c4914829c2c35215612cdadb241387c20657d6b25a62"
+          },
+          {
+            "file": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/textures/ornate_mirror_01_arm_1k.jpg",
+            "bytes": 126947,
+            "sha256": "0efbcf5ffae8afbcea89c3fdd7f82951f03067abe6236388303713273ea44752"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "bedroom_area_rug",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": []
+    },
+    {
+      "key": "plant_floor_medium",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+        "bytes": 7009,
+        "sha256": "90ece353c1471898b0cdc180beb33056fb94ced2739d42d71c214d916c28c62e",
+        "images": [
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_pot_nor_gl_1k.jpg",
+            "bytes": 108343,
+            "sha256": "981a68721c8b7b9ac26b96d0210334599d5e8f529362f505082c071a0a58e86c"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_pot_diff_1k.jpg",
+            "bytes": 155244,
+            "sha256": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_pot_rough_1k.jpg",
+            "bytes": 114886,
+            "sha256": "4e92ad8ee0f098050785d9a025e2c5a7d55bc7a7f7e1916cc7627fc7824a938f"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_nor_gl_1k.jpg",
+            "bytes": 127232,
+            "sha256": "e0fe090ff7a511729c9bbe59df7288b400430fdab178529443dec75e0f06007d"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_diff_1k.jpg",
+            "bytes": 167700,
+            "sha256": "3643dce6e6c0a9f40129bd837ec1a11802e8f43ea43cb29e58219d82e0ac632b"
+          },
+          {
+            "file": "public/models/barclay-house/plants/polyhaven/potted_plant_02/textures/potted_plant_02_leaves_rough_1k.jpg",
+            "bytes": 102396,
+            "sha256": "ac8959f70c0e91e77f3cd6fd3f73578b8aed64ac6c33fc34ac027a4e88276960"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+          "bytes": 2972,
+          "sha256": "06134910b65a3d1cc17a3d4632550c6a7df78a5c93edcb3e1ff192979f91aee2",
+          "images": [
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/planter_pot_clay/textures/planter_pot_clay_nor_gl_1k.jpg",
+              "bytes": 506446,
+              "sha256": "25a564e55b247a94863b513853b1aeaad5c894dd78e92e1fd89e794b83b483c4"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/planter_pot_clay/textures/planter_pot_clay_diff_1k.jpg",
+              "bytes": 596319,
+              "sha256": "4f2962fd238401e49fd400596fdccd1ee9e2cca9ed21e44bb924dca3076f524c"
+            },
+            {
+              "file": "public/models/barclay-house/plants/polyhaven/planter_pot_clay/textures/planter_pot_clay_arm_1k.jpg",
+              "bytes": 613484,
+              "sha256": "68e9e509db4e330b48924c606d4a9a99b54e105c1fe1690ff2811a05d95a0def"
+            }
+          ],
+          "licenseFiles": []
+        },
+        {
+          "file": "public/models/barclay-house/plants/vinish-garden/garden/planter-box.glb",
+          "bytes": 459292,
+          "sha256": "40a5a3b99a95a6698089962215355e8f4c83f187c028084bfba081b351a73f00",
+          "images": [
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            },
+            {
+              "embedded": true,
+              "mimeType": "image/jpeg"
+            }
+          ],
+          "licenseFiles": [
+            {
+              "file": "public/models/barclay-house/plants/vinish-garden/garden/LICENSE.txt",
+              "bytes": 793,
+              "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+            },
+            {
+              "file": "public/models/barclay-house/plants/vinish-garden/garden/CREDITS.txt",
+              "bytes": 828,
+              "sha256": "06df646907165c64c91b4996e3270c4e857d562a93348c6eba555dc04ff3af32"
+            },
+            {
+              "file": "public/models/barclay-house/plants/vinish-garden/garden/README.txt",
+              "bytes": 2499,
+              "sha256": "7133ce3be0af9635f47bc5e231533a811759ee748e0d709795eee07d4a6d14f8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "window_blinds_twobed",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": []
+    },
+    {
+      "key": "wall_art_secondary",
+      "potentialG13OrContext": true,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+        "bytes": 5356,
+        "sha256": "5a3300abde990e73ad30e4772fd653d66c988b8b87fc2638467bbd8c266f50db",
+        "images": [
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/textures/fancy_picture_frame_02_nor_gl_1k.jpg",
+            "bytes": 229904,
+            "sha256": "567bc0dc71445abc890dbf6bc50795144a8785300cea0f0cc851cc1c05d45133"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/textures/fancy_picture_frame_02_diff_1k.jpg",
+            "bytes": 216324,
+            "sha256": "7a2cccf33387518b10081dba5ec885888550322dee44f4f4db7ef322a629a1e5"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/textures/fancy_picture_frame_02_rough_1k.jpg",
+            "bytes": 165509,
+            "sha256": "94e06290ae2d906485bebb9a0a870de9629824f60c307cdcfd50c5d7ff246a0b"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_nor_gl_1k.jpg",
+            "bytes": 51705,
+            "sha256": "1c988a47da1ab126fa2487e5be62c9a763878d82987cf648e179ff46906525db"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_diff_1k.jpg",
+            "bytes": 136007,
+            "sha256": "eca52b5f9ed8308fadf3bfda7725cde4df6a062ff2994fa4e4fcfe7ee84f9036"
+          },
+          {
+            "file": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/textures/fancy_picture_frame_02_canvas_rough_1k.jpg",
+            "bytes": 97678,
+            "sha256": "82ca7d94a19bb51afd3c11be69a8a08fadaea901c0f770dd87f64c93b39ae57a"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": [
+        {
+          "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf",
+          "bytes": 7291,
+          "sha256": "f86ea094eac9db2bd41f97577b3853e8a45082b3bcfd951049cfe94d07704127",
+          "images": [
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_nor_gl_1k.jpg",
+              "bytes": 36570,
+              "sha256": "75899a4f4bc80ec69383b148076c054fb1d61f0bf62a32bb913bc151f1d26f04"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_diff_1k.jpg",
+              "bytes": 94436,
+              "sha256": "e9d1030940b00ed576cafd704f7fc44226a255ed8d2db5ef3b8fd02d5521a763"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_arm_1k.jpg",
+              "bytes": 107611,
+              "sha256": "1092eae6ea8c312fbb3acdd3ab90e80a83658b9a593ff8c8412151dbddac2250"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_nor_gl_1k.jpg",
+              "bytes": 17077,
+              "sha256": "2b1cabd85ed19872b1df2d509a8906fea80003925ae71e773b1fb0f6010ffbf0"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_diff_1k.jpg",
+              "bytes": 116687,
+              "sha256": "d65a41f6391563f3c5e35b66fb6a96949d166072d174406223412ac4dfb0c11e"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_artwork_rough_1k.jpg",
+              "bytes": 12684,
+              "sha256": "62d875e9427f5d71f1bb4d9dc9569e34465bfd3067b8b13f5644b73e23a09fa3"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_nor_gl_1k.jpg",
+              "bytes": 36570,
+              "sha256": "75899a4f4bc80ec69383b148076c054fb1d61f0bf62a32bb913bc151f1d26f04"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_diff_1k.jpg",
+              "bytes": 94436,
+              "sha256": "e9d1030940b00ed576cafd704f7fc44226a255ed8d2db5ef3b8fd02d5521a763"
+            },
+            {
+              "file": "public/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/textures/standing_picture_frame_01_arm_1k.jpg",
+              "bytes": 107611,
+              "sha256": "1092eae6ea8c312fbb3acdd3ab90e80a83658b9a593ff8c8412151dbddac2250"
+            }
+          ],
+          "licenseFiles": []
+        }
+      ]
+    },
+    {
+      "key": "bath_soap_set",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+        "bytes": 72868,
+        "sha256": "cd38fca34f7117bf327d6d3b265f0554f23332b5d84da4c0d658ad4829648d7e",
+        "images": [],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "bath_toilet_roll_holder",
+      "potentialG13OrContext": false,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+        "bytes": 35172,
+        "sha256": "a5211903e86cfe413d05a91f8e9e2189b32afa0ed49011ca127eaa51920389b3",
+        "images": [],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/CREDITS.txt",
+            "bytes": 1182,
+            "sha256": "01af637ea7d3bad80abe9b78a0aed0c4e72f24fcdbe44f34c535936259450967"
+          },
+          {
+            "file": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/README.txt",
+            "bytes": 3342,
+            "sha256": "8960a3eec1ec9cb11e99eaa60bab8a3d479215d9bc1254252cbedf4ef10cbb94"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "hall_console",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+        "bytes": 2883,
+        "sha256": "5843a8f8eb19a392bad305441331f2cec7b9d13e731084311377ca43c620dafc",
+        "images": [
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_nor_gl_1k.jpg",
+            "bytes": 212243,
+            "sha256": "b8619f83d22c8b050f66fe696e0422bd7e6d8b868295b2dd9708a60352539391"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_diff_1k.jpg",
+            "bytes": 146853,
+            "sha256": "cf288157e8d8cfe70eef2d355a5d13076b9a1664ff1f5e6cb07f1970de6a2125"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_arm_1k.jpg",
+            "bytes": 157280,
+            "sha256": "39cd3bd935a13a09a694e5877f528f6d026395da7a4509fd4514d88c1d8dfd36"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "hall_bench",
+      "potentialG13OrContext": false,
+      "attribution": "Poly Haven (CC0)",
+      "rightsGate": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "model": {
+        "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+        "bytes": 2994,
+        "sha256": "f8ef3a2a00f2459ec197695b24ce6d0a9b7aec557d1262a5e0741a29e49d40f5",
+        "images": [
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_nor_gl_1k.jpg",
+            "bytes": 830104,
+            "sha256": "a0f53740d77fc61aac01de0b7e1ae6109445d1756839f739ae31fdf10c9911f2"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_diff_1k.jpg",
+            "bytes": 545216,
+            "sha256": "9bc533313091ee71eaca5fa6334b71d27935d9d75311f64df6a53c28a67c435c"
+          },
+          {
+            "file": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_bench/textures/painted_wooden_bench_arm_1k.jpg",
+            "bytes": 586040,
+            "sha256": "878785565eeff706b8f1e4db7e3d794a544e9cf0e56cee424d9a271ab4ead47e"
+          }
+        ],
+        "licenseFiles": []
+      },
+      "alternates": []
+    },
+    {
+      "key": "study_desk",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+        "bytes": 119220,
+        "sha256": "d67cdb8f405852ccc35993860b054c387cd72489b74c077032c65cd2ce3f353c",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+            "bytes": 1062,
+            "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+            "bytes": 3285,
+            "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "study_chair",
+      "potentialG13OrContext": true,
+      "attribution": "Vinish (CC BY 4.0)",
+      "rightsGate": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "model": {
+        "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+        "bytes": 313904,
+        "sha256": "07deba1898b80990d394cba471afe1ce149836e5d83b81d0a5dd6a16ecd0acac",
+        "images": [
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          },
+          {
+            "embedded": true,
+            "mimeType": "image/jpeg"
+          }
+        ],
+        "licenseFiles": [
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/LICENSE.txt",
+            "bytes": 793,
+            "sha256": "410de31830e896f06ec57f124a1c088c59f44a60c114906e4ff2b86eca797a65"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/CREDITS.txt",
+            "bytes": 1062,
+            "sha256": "1a017e4e3b2f67dcbf7980298dd5b2be1516505e0fdf1b519e1c922c91ae0d3d"
+          },
+          {
+            "file": "public/models/barclay-house/living-dining/vinish-furniture/furniture/README.txt",
+            "bytes": 3285,
+            "sha256": "ea919dd6e4b85be99aba3d00a8a0ebe120a28f2a98416b5d9eaa2a3a635a6c43"
+          }
+        ]
+      },
+      "alternates": []
+    },
+    {
+      "key": "sofa_cushions_throws",
+      "potentialG13OrContext": false,
+      "attribution": "Procedural In-App",
+      "rightsGate": "procedural in-app label; source code origin review",
+      "model": null,
+      "alternates": []
+    }
+  ],
+  "standaloneTextures": [
+    {
+      "file": "public/tex/oak_n.jpg",
+      "bytes": 103249,
+      "sha256": "0105b00001a4e04a6d9754b0a69096bb9f659082a1828ec86d24edac2210968c",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/oak_n_m.jpg",
+      "bytes": 7817,
+      "sha256": "8ac1e8937757599a7a47b114cab46ffd6baf789346ca3af63f40f9bfd4947278",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/oak_r.jpg",
+      "bytes": 224378,
+      "sha256": "c6ab677d3ff33e7d1f5194a1551785e5c477e834a7718bcae5c3ad6f3f0425ed",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/oak_r_m.jpg",
+      "bytes": 27497,
+      "sha256": "67c44338d60b44cbae3088f3543a5ae512d0bb4ffa37ffea31c194de9e2d2496",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/teddy_d.jpg",
+      "bytes": 336720,
+      "sha256": "3a10f41ec8f3d4f4d78d878e904a155cdb8a6c97a80f6e340a391649503470c4",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/teddy_d_m.jpg",
+      "bytes": 58334,
+      "sha256": "b943c160e9434f3bcc303476bf3cbe3d82f564929bc39d7e7de47e5b73a2288b",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/teddy_n.jpg",
+      "bytes": 201784,
+      "sha256": "58c358f665ae65f63497eda717a834ad542f38de1e5289beec7d46650525926b",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/teddy_n_m.jpg",
+      "bytes": 47206,
+      "sha256": "9e14b3438a882a4581bc4791d8c1a73d295f2ef3b2e32ea3d2ed215f3749fa18",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/teddy_r.jpg",
+      "bytes": 430294,
+      "sha256": "43a80e58eeec35b7a96b0d4b0b459569daf57a6e32c2f4f7944f40c133a49cd1",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/teddy_r_m.jpg",
+      "bytes": 99178,
+      "sha256": "214103d9451f31d87a598ab3ba878290c28880f47dbdceb648335563c732c05d",
+      "rightsGate": "UNRESOLVED standalone image provenance in current local repo; source license required for external transfer"
+    },
+    {
+      "file": "public/tex/whitworth.jpg",
+      "bytes": 166853,
+      "sha256": "f7cc9caee902b81f92a1c3c6a14c09b6203a566369a51c127a75283956648394",
+      "rightsGate": "UNRESOLVED source photo; both backdrop maps detached in dataset QA only; never upload raw source"
+    }
+  ],
+  "notes": [
+    "G13 locally generated cabinet maps and other procedural canvas textures do not add external source images. getCanalBackdropTexture is procedural but both backdrop materials are neutralized for consistency. Whitworth JPG exists only in lowerGF backdrop references found by source search; QA runtime audit verifies no sample remains.",
+    "Unknown 3DAssets dishwasher/soundbar licenses and standalone oak/teddy JPG provenance are hard external-transfer blockers. Existing furniture model pictures/texture rights and third-party ML service terms require separate verification. Local licence files are evidence, not a legal conclusion."
+  ]
+}

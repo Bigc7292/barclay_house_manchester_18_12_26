@@ -1,0 +1,136 @@
+{
+  "mode": "smoke",
+  "base": "6b5cd57ac4b0d48122188e3b71b8641020129ff9",
+  "nativeResolution": [
+    1024,
+    683
+  ],
+  "uniqueFrames": 8,
+  "repeatQAOnly": 1,
+  "repeatSha256": "c83ff27aef36aad886a4d2a559fbb9666dd14e2b9d5537c27d0d95386319a047",
+  "train": 6,
+  "holdout": 2,
+  "centres": 4,
+  "trainCentres": 3,
+  "holdoutCentres": 1,
+  "heightHistogram": {
+    "0.85": 3,
+    "1.15": 1
+  },
+  "yawQuadrants": {
+    "3": 3,
+    "2": 2,
+    "1": 1,
+    "0": 2
+  },
+  "pitchHistogram": {
+    "-9": 4,
+    "8": 4
+  },
+  "minTrainHoldoutCenterSpacingM": 3.035786553761644,
+  "minBoundaryMarginM": 0.49,
+  "minCentralWallDistanceM": 2.617345205926704,
+  "maxMatrixRoundtrip": 8.881784197001252e-16,
+  "maxRotationError": 4.440892098500626e-16,
+  "maxTargetDirectionError": 2.237726045655905e-16,
+  "maxProjectionErrorPx": 1.1368683772161603e-13,
+  "minImageStd": 39.44967049744132,
+  "minImageRange": 116.33333333333334,
+  "minImageMeanEdge": 5.7025926864750485,
+  "totalRawPngBytes": 7669027,
+  "captureElapsedMs": 58193,
+  "runtimeErrors": 0,
+  "assetResponses": 45,
+  "blockedExternalOrigins": [
+    "https://fonts.googleapis.com"
+  ],
+  "planSha256": "aec5e91fe58f43bf5a06a293a0564930c408c7f80c06626d2006ab4dfc0a066e",
+  "sourceSha256": "e73047c4ae6aab350f63e84d0c98fa68d3df0ce2315ecd3548036448590a4b76",
+  "qaScriptSha256": "990148550fb1f7273255cea3a3d3bed4d34d07e0928367713ffccdcc0f05944c",
+  "neutralAudit": {
+    "entries": [
+      {
+        "mesh": "Canal_Backdrop_Fixed",
+        "mapDetached": true,
+        "hex": 12108492,
+        "toneMapped": false
+      },
+      {
+        "mesh": "Street_Backdrop_Fixed",
+        "mapDetached": true,
+        "hex": 12108492,
+        "toneMapped": false
+      }
+    ],
+    "remainingStreetPhotoMaterialReferences": 0,
+    "photoRefs": [],
+    "neutralColor": "#b8c2cc"
+  },
+  "rawFramesLocalOnly": true,
+  "rightsGate": "HOLD external transfer/training pending source review and explicit authorization",
+  "stats": [
+    {
+      "file": "c00-a0.png",
+      "std": 52.730872014618576,
+      "range05_95": 158.0,
+      "meanEdge": 7.493478179676326,
+      "bytes": 906001
+    },
+    {
+      "file": "c00-a2.png",
+      "std": 52.34853344258745,
+      "range05_95": 156.0,
+      "meanEdge": 7.185629555340035,
+      "bytes": 603753
+    },
+    {
+      "file": "c02-a0.png",
+      "std": 42.624381574564175,
+      "range05_95": 136.34999999999997,
+      "meanEdge": 7.705224834195419,
+      "bytes": 844543
+    },
+    {
+      "file": "c02-a2.png",
+      "std": 41.78164893613081,
+      "range05_95": 116.33333333333334,
+      "meanEdge": 7.5234035186328105,
+      "bytes": 909232
+    },
+    {
+      "file": "c22-a0.png",
+      "std": 45.02968370143594,
+      "range05_95": 173.6833333333333,
+      "meanEdge": 7.355269438566586,
+      "bytes": 671014
+    },
+    {
+      "file": "c22-a2.png",
+      "std": 42.29603386877321,
+      "range05_95": 126.01666666666664,
+      "meanEdge": 6.1783778397401985,
+      "bytes": 904515
+    },
+    {
+      "file": "c40-a0.png",
+      "std": 48.69840734528067,
+      "range05_95": 150.66666666666666,
+      "meanEdge": 9.720058129567585,
+      "bytes": 1069226
+    },
+    {
+      "file": "c40-a2.png",
+      "std": 39.44967049744132,
+      "range05_95": 136.66666666666666,
+      "meanEdge": 5.7025926864750485,
+      "bytes": 854742
+    },
+    {
+      "file": "repeat-c00-a0.png",
+      "std": 52.730872014618576,
+      "range05_95": 158.0,
+      "meanEdge": 7.493478179676326,
+      "bytes": 906001
+    }
+  ]
+}
