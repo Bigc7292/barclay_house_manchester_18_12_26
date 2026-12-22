@@ -510,6 +510,15 @@ export function buildLowerGfScene(options: {
   const g13KitchenCabMat = makeG13KitchenMat('carcass');
   const g13KitchenDoorMat = makeG13KitchenMat('door');
   const kitchenSplashbackMat = makeG13KitchenMat('splashback');
+  // Inferred G.13-only kitchen hardware finish; the recessed toe-kick is not
+  // a metallic window frame. Keep all other assignments and meshes unchanged.
+  const g13KitchenToeKickMat = track(new THREE.MeshStandardMaterial({
+    name: 'G13_Kitchen_ToeKick', color: 0x282b2e, roughness: 0.68, metalness: 0,
+  }));
+  const g13KitchenPullMat = track(new THREE.MeshStandardMaterial({
+    name: 'G13_Kitchen_SatinBrassPull', color: 0xbea174,
+    roughness: 0.43, metalness: 0.85, envMapIntensity: 0.95,
+  }));
   const g13KitchenGeoCache = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
   const g13KitchenUv = (geo: THREE.BufferGeometry) => {
     let mapped = g13KitchenGeoCache.get(geo);
@@ -2022,6 +2031,8 @@ export function buildLowerGfScene(options: {
         const isG13Kitchen = f.id === 'g13_kitchen' && f.roomId === 'g13_living';
         const cabinetMat = isG13Kitchen ? g13KitchenCabMat : kitchenCabMat;
         const doorMat = isG13Kitchen ? g13KitchenDoorMat : kitchenDoorMat;
+        const toeKickMat = isG13Kitchen ? g13KitchenToeKickMat : windowFrameMat;
+        const pullMat = isG13Kitchen ? g13KitchenPullMat : brassAccentMat;
         const cabinetGeometry = (geo: THREE.BufferGeometry) => isG13Kitchen ? g13KitchenUv(geo) : geo;
         const len = f.lengthM ?? (f.scale ? f.scale[0] : 1.0);
         const variant = f.variant ?? 'full';
@@ -2078,7 +2089,7 @@ export function buildLowerGfScene(options: {
             }
             addPart(
               new THREE.BoxGeometry(Math.max(0.06, segLen - 0.02), 0.1, 0.54),
-              windowFrameMat,
+              toeKickMat,
               segCx,
               0.05,
               -0.02
@@ -2098,7 +2109,7 @@ export function buildLowerGfScene(options: {
               );
               addPart(
                 new THREE.BoxGeometry(Math.min(0.11, doorW * 0.55), 0.012, 0.016),
-                brassAccentMat,
+                pullMat,
                 dx,
                 0.825,
                 0.316
