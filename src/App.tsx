@@ -1,3 +1,5 @@
+import {localG13NeuralRequested} from './utils/localG13Neural';
+import {LocalG13NeuralProof} from './components/LocalG13NeuralProof';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
@@ -253,6 +255,9 @@ export default function App() {
   const [lgfPreset, setLgfPreset] = useState<LowerGfPresetKey>(initialUrlState.lgfPreset);
   const [lgfPresetNonce, setLgfPresetNonce] = useState(0);
   const [lgfWalkMode, setLgfWalkMode] = useState(initialUrlState.lgfWalkMode);
+  const [localG13NeuralOpen,setLocalG13NeuralOpen]=useState(()=>localG13NeuralRequested(location.search,location.hostname,import.meta.env.DEV));
+  const localG13NeuralVisible=localG13NeuralOpen && viewMode==='lowergf' && lgfUnit==='g13' && lgfPreset==='g13_lounge';
+  useEffect(()=>{if(localG13NeuralOpen && !localG13NeuralVisible)setLocalG13NeuralOpen(false);},[localG13NeuralOpen,localG13NeuralVisible]);
   const [measureMode, setMeasureMode] = useState(false);
   const [inspectMode, setInspectMode] = useState(false);
   const [sectionPanelOpen, setSectionPanelOpen] = useState(
@@ -786,6 +791,7 @@ export default function App() {
       if (solarHour !== null) q.set('sun', solarHour.toFixed(2));
       else q.delete('sun');
     }
+    if(localG13NeuralVisible)q.set('g13NeuralProof','1'); else q.delete('g13NeuralProof');
     return url.toString();
   }, [
     viewMode, exterior, buildingPreset, custom, professional, selectedLandmarkId, routeTravelMode, poseVersion,
@@ -796,6 +802,7 @@ export default function App() {
     lgfUnit,
     lgfPreset,
     lgfWalkMode,
+    localG13NeuralVisible,
     showWallTypes,
     sectionHeightM,
     solarHour,
@@ -1110,6 +1117,8 @@ export default function App() {
             onSolarHourChange={setSolarHour}
             onActivePresetChange={setIntPreset}
           />
+        ) : localG13NeuralVisible ? (
+          <LocalG13NeuralProof onReturn={()=>{setLocalG13NeuralOpen(false);setLgfWalkMode(true);}} />
         ) : (
           <ThreeLowerGfViewer
             activePreset={lgfPreset}

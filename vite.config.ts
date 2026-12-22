@@ -1,3 +1,4 @@
+import {localG13NeuralServe} from './localG13NeuralServe';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
@@ -7,6 +8,7 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     plugins: [
+      localG13NeuralServe(),
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
