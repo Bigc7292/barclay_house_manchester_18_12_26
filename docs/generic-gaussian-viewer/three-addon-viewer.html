@@ -1,0 +1,30 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Generic Three addon proof</title><style>body{background:#10151b;color:white;font:16px system-ui} canvas{width:320px!important;height:240px!important;image-rendering:pixelated}</style>
+<h1>Generic Three addon proof</h1><p id=status>Initializing isolated renderer only.</p>
+<script type=importmap>{"imports":{"three":"/three/build/three.module.js","three/webgpu":"/three/build/three.webgpu.js","three/tsl":"/three/build/three.tsl.js"}}</script>
+<script type=module>
+import * as THREE from 'three/webgpu';
+import {GaussianSplatPLYLoader} from '/three/examples/jsm/loaders/GaussianSplatPLYLoader.js';
+import {GaussianSplat} from '/three/examples/jsm/objects/GaussianSplat.js';
+window.proof={status:'loading'};
+try{
+const t=performance.now(); const scene=new THREE.Scene();
+scene.background=new THREE.Color().setRGB(.5,.5,.5);
+const renderer=new THREE.WebGPURenderer({forceWebGL:true,antialias:false,alpha:false});
+renderer.setSize(160,120);renderer.setPixelRatio(1);renderer.outputColorSpace=THREE.LinearSRGBColorSpace;renderer.toneMapping=THREE.NoToneMapping;
+document.body.appendChild(renderer.domElement);
+await renderer.init();
+const initialized=performance.now()-t;
+const geo=await new GaussianSplatPLYLoader().loadAsync('/gaussians-degree0.ply');
+const manifest=await fetch('/viewer-manifest.json').then(r=>r.json());
+const splats=new GaussianSplat(geo);scene.add(splats);
+const c=manifest.cameras.find(v=>v.center_id==='c05'&&v.view===0);
+const camera=new THREE.PerspectiveCamera(2*Math.atan(240/2/c.K[1][1])*180/Math.PI,160/120,.05,30);
+const mat=new THREE.Matrix4().set(...c.w2cOpenCV.flat()).invert().multiply(new THREE.Matrix4().makeScale(1,-1,-1));
+mat.decompose(camera.position,camera.quaternion,camera.scale); camera.updateMatrixWorld(true);
+const start=performance.now();renderer.render(scene,camera);const firstReturn=performance.now()-start;
+await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const secondStart=performance.now();renderer.render(scene,camera);const secondReturn=performance.now()-secondStart;
+const adapter=renderer.backend?.gl?.getExtension('WEBGL_debug_renderer_info');const backend=renderer.backend?.gl;
+window.proof={status:'ready',initialized,firstReturn,secondReturn,count:geo.getAttribute('position').count,backend:renderer.backend.constructor.name,renderer:backend&&adapter?backend.getParameter(adapter.UNMASKED_RENDERER_WEBGL):null,elapsed:performance.now()-t,canvas:renderer.domElement.toDataURL('image/png')};
+document.getElementById('status').textContent='Recorded c05 view0; isolated forceWebGL backend. '+window.proof.count+' points.';
+}catch(error){window.proof={status:'failed',message:String(error),stack:String(error.stack).slice(0,2000)};document.getElementById('status').textContent=window.proof.message;}
+</script></html>

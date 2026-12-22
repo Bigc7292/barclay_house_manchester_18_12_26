@@ -1,0 +1,13 @@
+{
+  "proof": {
+    "status": "ready",
+    "initialized": 41,
+    "firstReturn": 174.19999999552965,
+    "secondReturn": 2.2000000029802322,
+    "count": 4650,
+    "backend": "WebGLBackend",
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "elapsed": 340
+  },
+  "errors": []
+}
