@@ -1,0 +1,17 @@
+# Residual Google mesh cleanup — 22 December 2026
+
+Scope: the user's three red marks in the 192-degree rear Maps capture. This is an isolated preview branch; no production change, no edits to the building GLB, AO, Cline files, existing footprint polygon, or Google API key. This uses the supported temporary display flatteners, not modification/deletion of Google's original source map.
+
+## Verified rear seam cleanup (default in this preview)
+- Blue legacy window strip: PASS. Two separate rear edge strips follow footprint edges 9–10 and 10–11, ending 0.38m before each vertex and extending 1.20m inward and at most 0.55m outward. The 0.30m trial reduced the strip but left lower strings. The 0.55m trial cleared it.
+- Lower raised block at the east/rear corner (the left of this rear-facing screenshot): PASS at the exact 192-degree camera after adding three octagonal corner patches of radius 0.48m and a separate 2m east-side terminal strip extending at most 0.55m outward. At a close 180-degree view, some old texture can remain low at the junction. No claim that all provider tiles are permanently deleted.
+- Rotated 166, 180 and 213-degree checks: blue strip absent; no visible canal water or neighboring building removal. The old source overlay returned when the test elements were removed. The existing main boundary was not widened; the new narrow, independent seam rings use the existing building edges. Set rearSeam=off to disable them, or Show Google original to detach all project overlays.
+
+## Right-hand yard-edge mark (optional partial trial, not default)
+The user marked an elevated strip in the private west yard margin. Its location approaches the mapped towpath and the adjoining building. Current photos establish a real canal-side path/railings and some historic brick/hoarding; they do not establish the complete present-day wall or utility boundary. Public OpenStreetMap ways 100646688 (private surface parking), 449235693 (C&RT towpath) and 100646649 (building) were rechecked on 22 December 2026. Copyright OpenStreetMap contributors, https://www.openstreetmap.org/copyright.
+
+A three-part trial stayed >1m from the mapped western site corner and at least 0.40m south of the mapped towpath centreline. This took down most of the marked right-hand wall in the 192-degree test but left small dark mesh fragments near the adjoining building; it also produced intermittent thin remnants at the other corner. The test is therefore PARTIAL, not a complete removal, and is **off by default**. Set yardRear=trial for owner-only review; remove the flag to revert. The full removal gate requires current evidence of the retained boundary/utility features and a more selective clipping method if the provider triangles extend past the safe strip. Do not automatically expand it toward the water or neighboring building.
+
+All margins are visual test offsets, not surveyed site dimensions. No Google model or imagery downloaded or used as an authored texture. All screenshot review uses the existing Google map renderer. Actual map mesh is unchanged by the original-mode toggle.
+
+Verification: 66 tests, type checking and Vite build passed. Manual native A/B trials rendered and removed the same masks at all listed camera angles. The final full application replay hit Google Maps Demo Key daily quota; no additional live requests or key changes were made. Therefore the latest integrated preview needs one fresh browser smoke check after quota is available.

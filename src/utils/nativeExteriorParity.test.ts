@@ -5,8 +5,9 @@ import test from 'node:test';
 import { Vector3, Quaternion } from 'three';
 import { BARCLAY_FOOTPRINT_XZ, localXZToLatLng } from '../data/barclayGeo';
 import { exteriorReleaseFiles } from '../three/exteriorRelease';
-import { anchor, assertNativeAsset, mapModelOrientation, nativeAsset, nativeProjectAsset } from './nativeReplacement';
+import { anchor, assertNativeAsset, mapModelOrientation, nativeAsset } from './nativeReplacement';
 
+const nativeProjectAsset = "/hybrid/project-weathered-all-v3.glb";
 const parse = (path: string) => {
   const bytes = readFileSync('public' + path);
   assertNativeAsset(Uint8Array.from(bytes).buffer);
@@ -16,7 +17,7 @@ const parse = (path: string) => {
 test('native Maps preserves the exact Building geometry and only grades the façade and existing glazing', () => {
   const scene = parse(nativeProjectAsset);
   assert.equal(createHash('sha256').update(readFileSync('public'+nativeProjectAsset)).digest('hex'),
-    '26e114353a7e8f8d5777995bb55b15c40ba83e969d8f0d114611f74dccb871e6');
+    '3647dc3765715bdf90d41fe475f7e1233f2f9efebab3cdd2a4896479c1e0c0e1');
   const path = exteriorReleaseFiles.model[0];
   const building = parse(path);
   const bin = (name:string) => {
@@ -29,7 +30,7 @@ test('native Maps preserves the exact Building geometry and only grades the faç
   assert.deepEqual(scene.accessors.slice(0,building.accessors.length),building.accessors);
   assert.deepEqual(scene.bufferViews.slice(0,building.bufferViews.length),building.bufferViews);
   assert.deepEqual(scene.images.slice(0,building.images.length),building.images);
-  assert.equal(scene.images.length,building.images.length+2);
+  assert.equal(scene.images.length,building.images.length+6);
   const atlas=scene.images[building.images.length];
   assert.equal(atlas.name,'Front masonry rain patina');
   assert.equal(atlas.mimeType,'image/jpeg');
@@ -39,6 +40,7 @@ test('native Maps preserves the exact Building geometry and only grades the faç
   assert.ok(scene.bufferViews[atlas.bufferView].byteLength<350_000);
   const mapped=/^(Burmantofts_white_glazed_faience\.001(?: \/ indicative ashlar joints)?|Dressed stone courses(?:\.001)?)$/;
   const changed=new Set<number>();
+  const weathered=[12,13,14,20];
   for(const [i,material] of building.materials.entries()){
     if(!/^(Burmantofts|Dressed stone courses\.001$|F04 carved faience$)/.test(material.name)){
       if(/^(MAT_Arch_Rustication|MAT_Facade_Limestone|Portland[ _]stone\b|Dressed stone courses$)/.test(material.name)){
@@ -49,6 +51,12 @@ test('native Maps preserves the exact Building geometry and only grades the faç
           expected.pbrMetallicRoughness.baseColorFactor=[.74,.713,.656,1];
           expected.pbrMetallicRoughness.baseColorTexture={index:atlasIndex};
         }
+        assert.deepEqual(scene.materials[i],expected);
+      }else if(weathered.includes(i)){
+        const expected=structuredClone(material);
+        const index=building.textures.length+1+weathered.indexOf(i);
+        expected.pbrMetallicRoughness.baseColorTexture={index,texCoord:1};
+        assert.equal(scene.images[scene.textures[index].source].name,'Elevation-local weather / '+material.name);
         assert.deepEqual(scene.materials[i],expected);
       }else if(/^Entrance (plaster within recess|recess, in shadow)$/.test(material.name)){
         assert.deepEqual(scene.materials[i],{...material,emissiveFactor:[.12,.060,.021]});
@@ -90,6 +98,19 @@ test('native Maps preserves the exact Building geometry and only grades the faç
           assert.ok(coord>0 && coord<1,'patina UV stays inside front elevation');
         }
         expected.attributes.TEXCOORD_0=uvIndex;
+      }
+      if(weathered.includes(primitive.material)){
+        const uvIndex=scene.meshes[i].primitives[j].attributes.TEXCOORD_1;
+        const uv=scene.accessors[uvIndex];
+        assert.ok(uvIndex>=building.accessors.length);
+        assert.deepEqual([uv.type,uv.componentType,uv.count],
+          ['VEC2',5126,building.accessors[primitive.attributes.POSITION].count]);
+        const buf=bin(nativeProjectAsset),offset=8+scene.bufferViews[uv.bufferView].byteOffset;
+        for(let k=0;k<uv.count*2;k++){
+          const coord=buf.readFloatLE(offset+k*4);
+          assert.ok(coord>0&&coord<1,'all-elevation UV is bounded');
+        }
+        expected.attributes.TEXCOORD_1=uvIndex;
       }
       if(building.materials[primitive.material].name==='Glass_dark'){
         const node=building.nodes.find((item:{mesh?:number})=>item.mesh===i);

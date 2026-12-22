@@ -45,7 +45,7 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted){
           installedAt=performance.now();
-          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off');
+          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
         }
       }catch{if(!request.signal.aborted)onFailure();}
     }

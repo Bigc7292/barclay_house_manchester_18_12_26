@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3,Quaternion} from 'three';
 import {readFileSync} from 'node:fs';
-import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset,northInteriorPath,yardPath} from './nativeReplacement';
+import {assertNativeAsset,attachReplacement,anchor,footprint,nativeAsset,northInteriorPath,yardPath,rearSeamPaths,westRearWallTrialPaths} from './nativeReplacement';
 import {BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN} from '../data/barclayGeo';
 
 test('Maps west finish preserves the original nodes and adds one yard quad',()=>{
@@ -346,4 +346,58 @@ test('east preview follows each wall without bridging the access recess',()=>{
   }
   detach();
   assert.ok(children.every(el=>el.removed));
+});
+test('rear seam cleanup stays within the tested 0.55m rear-edge margin and is independently reversible',()=>{
+  const asXZ=({lat,lng}:typeof footprint[number]):[number,number]=>[
+    (lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180),
+    (BARCLAY_ORIGIN.lat-lat)*111290,
+  ];
+  const paths=rearSeamPaths(); assert.equal(paths.length,6);
+  for(const [index,i] of [9,10].entries()){
+    const [x,z]=BARCLAY_FOOTPRINT_XZ[i],[xx,zz]=BARCLAY_FOOTPRINT_XZ[i+1];
+    const len=Math.hypot(xx-x,zz-z),tx=(xx-x)/len,tz=(zz-z)/len;
+    assert.equal(paths[index].length,4);
+    for(const p of paths[index].map(asXZ)){
+      const along=(p[0]-x)*tx+(p[1]-z)*tz,off=-(p[0]-x)*tz+(p[1]-z)*tx;
+      assert.ok(along>=.38-1e-6&&along<=len-.38+1e-6);
+      assert.ok(off>=-1.2-1e-6&&off<=.55+1e-6);
+    }
+  }
+  for(const [j,i] of [9,11,10].entries()){
+    const [x,z]=BARCLAY_FOOTPRINT_XZ[i];assert.equal(paths[j+2].length,8);
+    for(const p of paths[j+2].map(asXZ))assert.ok(Math.hypot(p[0]-x,p[1]-z)<.480001);
+  }
+  const [x,z]=BARCLAY_FOOTPRINT_XZ[8],[xx,zz]=BARCLAY_FOOTPRINT_XZ[9];
+  const len=Math.hypot(xx-x,zz-z),tx=(xx-x)/len,tz=(zz-z)/len;
+  assert.equal(paths[5].length,4);
+  for(const p of paths[5].map(asXZ)){
+    const along=(p[0]-x)*tx+(p[1]-z)*tz,off=-(p[0]-x)*tz+(p[1]-z)*tx;
+    assert.ok(along>=len-2-1e-6&&along<=len+1e-6);
+    assert.ok(off>=-1-1e-6&&off<=.55+1e-6);
+  }
+  const a=harness(),b=harness();
+  const detachA=attachReplacement(a.map,a.lib,'test',()=>assert.fail(),'clean','full',true,false);
+  const detachB=attachReplacement(b.map,b.lib,'test',()=>assert.fail(),'clean','full',true,true);
+  assert.equal(b.children.length,a.children.length+paths.length);
+  assert.deepEqual(b.children[1].options,{path:footprint});
+  for(const path of paths)assert.ok(b.children.some(child=>JSON.stringify(child.options)===JSON.stringify({path})));
+  detachA();detachB();assert.ok(b.children.every(child=>child.removed));
+});
+
+test('west rear-wall trial is opt-in and stays south of mapped towpath centreline',()=>{
+  const paths=westRearWallTrialPaths();
+  const north=(x:number)=>-16.96+(x+22.88)*(-17.24+16.96)/(-35.43+22.88)+.40;
+  assert.equal(paths.length,3);
+  for(const path of paths)for(const p of path){
+    const x=(p.lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180);
+    const z=(BARCLAY_ORIGIN.lat-p.lat)*111290;
+    assert.ok(x>=-35.65-1e-6&&x<=-24.2+1e-6);
+    assert.ok(z>=north(x)-1e-6);
+  }
+  const a=harness(),b=harness();
+  const da=attachReplacement(a.map,a.lib,'test',()=>assert.fail(),'clean','full',true,true,false);
+  const db=attachReplacement(b.map,b.lib,'test',()=>assert.fail(),'clean','full',true,true,true);
+  assert.equal(b.children.length,a.children.length+3);
+  for(const path of paths)assert.ok(b.children.some(child=>JSON.stringify(child.options)===JSON.stringify({path})));
+  da();db();assert.ok(b.children.every(child=>child.removed));
 });

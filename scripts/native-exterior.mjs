@@ -55,7 +55,7 @@ function applyFrontAtlas(primitive) {
 // Native Maps renders the Blender material packing differently from Three.js.
 // Photo-reference daylight candidate: pale buff faience above limestone.
 // Preserve the limestone texture and keep window/entrance lighting separate.
-// Do not tint Google imagery, surroundings, roof, frame metal or canal render.
+// This front pass does not tint surroundings, roof, frame metal or canal render.
 let updated = 0;
 for (const [i, material] of doc.materials.entries()) {
   if (!upper.test(material.name)) {
@@ -94,6 +94,47 @@ for (const [i, material] of doc.materials.entries()) {
   }
 }
 if (!updated) throw Error('Native facade materials not found');
+
+// The native renderer cannot use Three.js procedural weather shaders. Pack
+// reference-guided patina over the existing UV-sampled materials instead.
+// UV0, normal/roughness maps, all positions/indices and lit windows remain intact.
+const weatheredMaterials=[12,13,14,20];
+const weatherNames=['Concrete_block','Roof.001','MAT_Canal_Render','Concrete_block.001'];
+for(const [index,materialIndex] of weatheredMaterials.entries()){
+  const mat=doc.materials[materialIndex];
+  if(mat.name!==weatherNames[index])throw Error('Review weather material assignment: '+mat.name);
+  const data=fs.readFileSync(new URL('./assets/native-weather-'+materialIndex+'.jpg',import.meta.url));
+  const bufferView=append(data);
+  const source=doc.images.push({name:'Elevation-local weather / '+mat.name,mimeType:'image/jpeg',bufferView})-1;
+  const tex=doc.textures.push({sampler:atlasSampler,source})-1;
+  mat.pbrMetallicRoughness.baseColorTexture={index:tex,texCoord:1};
+  for(const node of doc.nodes){
+    if(!['HERO_body','HERO_side_block_base'].includes(node.name))continue;
+    for(const p of doc.meshes[node.mesh]?.primitives??[]){
+      if(p.material!==materialIndex)continue;
+      const pos=doc.accessors[p.attributes.POSITION],normal=doc.accessors[p.attributes.NORMAL];
+      if(pos.componentType!==5126 || normal.componentType!==5126 || pos.count!==normal.count)throw Error('Weather atlas needs float normals and positions');
+      function read(accessor,i){
+        const v=doc.bufferViews[accessor.bufferView],o=(v.byteOffset??0)+(accessor.byteOffset??0)+i*(v.byteStride??12);
+        return [0,4,8].map(k=>originalBin.readFloatLE(o+k));
+      }
+      const out=Buffer.alloc(pos.count*8),S=640;
+      const clamp=v=>Math.max(0,Math.min(1,v));
+      for(let i=0;i<pos.count;i++){
+        const xyz=read(pos,i),n=read(normal,i);
+        if(node.name==='HERO_side_block_base'){xyz[0]-=24.62;xyz[2]+=10;}
+        const [x,y,z]=xyz,abs=n.map(Math.abs),axis=abs.indexOf(Math.max(...abs));
+        const tile=axis===0?(n[0]>=0?0:1):axis===2?(n[2]>=0?2:3):(n[1]>=0?4:5);
+        const u=clamp(axis===0?(z+23)/38:(x+26)/42),v=clamp(axis===1?(z+23)/38:(20.5-y)/21.5);
+        out.writeFloatLE(((tile%3)*S+3+u*(S-6))/(S*3),i*8);
+        out.writeFloatLE((Math.floor(tile/3)*S+3+v*(S-6))/(S*2),i*8+4);
+      }
+      const view=append(out,{target:34962});
+      p.attributes.TEXCOORD_1=doc.accessors.push({bufferView:view,componentType:5126,count:pos.count,type:'VEC2'})-1;
+    }
+  }
+}
+
 
 // Bake the existing window texture's warm/cool discriminator offline. Here, wire
 // it as one core emissive mask. Retain original glass reflections at low strength
@@ -142,4 +183,4 @@ const chunk = Buffer.from(source.subarray(jsonEnd,jsonEnd+8));
 chunk.writeUInt32LE(binary.length,0);
 header.writeUInt32LE(json.length, 12);
 header.writeUInt32LE(header.length + json.length + chunk.length + binary.length, 8);
-fs.writeFileSync('public/hybrid/project-weathered-stone-v2.glb', Buffer.concat([header, json, chunk, binary]));
+fs.writeFileSync('public/hybrid/project-weathered-all-v3.glb', Buffer.concat([header, json, chunk, binary]));
