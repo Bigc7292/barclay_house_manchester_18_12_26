@@ -1,0 +1,5 @@
+# Read-only shoulder diagnosis archive provenance
+
+Prepared against integrated geometry v2, base 9e8f70215406c2714b30a896f3584df6132e8866 at archive time. No geometry or material authoring performed. The source report's exact local byte SHA-256 is **14e0add935c5942283c2276f06a351ad11b228bec2a11af33f7902aed40a0228** (5673 bytes; one CRLF). Git's LF-normalized report content SHA-256 is **0ae5c8b9f1587102d9723af806f61b9321943c114cde717eaa063e9d027fca8d**. [Full report](ENTRANCE-SHOULDER-DIAGNOSIS.md).
+
+Only the diagnostic and provenance are archived. Raw reference photographs, PDFs and QA screenshots were not copied. Existing legitimate radial sides/shadow joints stay intact; no blanket zero-fleck visual target is justified by the source evidence. Keep any new localized test reversible, evidence-gated and owned by FrontArch. No production, runtime, Cline files, AO, locked asset or geometry change. Exact pre-archive verification: node scripts/verify-canonical-geometry-v2.mjs PASS, including all five SHA-256 locks.
