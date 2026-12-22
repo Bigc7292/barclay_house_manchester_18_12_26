@@ -1,0 +1,148 @@
+{
+  "canonical": {
+    "kind": "canonical",
+    "inputSha256": "72055559794683583a7cca812d2c5d9b3a0be18c8f0b1ec1024e2495aa936023",
+    "sha256": "2294eba293428d53a0fcfda6ba55e71042427121d2bc89bb14b173675efdc886",
+    "inputBytes": 32340076,
+    "bytes": 22641964,
+    "savedBytes": 9698112,
+    "inputAccessors": 807,
+    "accessors": 770,
+    "inputBufferViews": 847,
+    "bufferViews": 633,
+    "allImageObjectsPreserved": 40,
+    "allTextureObjectsPreserved": 58,
+    "allSamplersPreserved": 17,
+    "allMaterialSlotsPreserved": 61,
+    "unreferencedViewBytes": 313884,
+    "dedupExactPayloadBytes": 9367235,
+    "dedupImagePayloadBytes": 8535611,
+    "allRetainedViewBytesExact": true,
+    "allMaterialTextureSamplerIndicesStable": true,
+    "imageMetadataAndPayloadExact": true,
+    "signedZeroDescriptorExact": true
+  },
+  "native": {
+    "kind": "native",
+    "inputSha256": "2183008ca222d317fdc84662b4f41bc36321729aeefbd99ced6c07c5912dfa4a",
+    "sha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+    "inputBytes": 34347344,
+    "bytes": 22511836,
+    "savedBytes": 11835508,
+    "inputAccessors": 820,
+    "accessors": 749,
+    "inputBufferViews": 866,
+    "bufferViews": 619,
+    "allImageObjectsPreserved": 46,
+    "allTextureObjectsPreserved": 64,
+    "allSamplersPreserved": 18,
+    "allMaterialSlotsPreserved": 64,
+    "unreferencedViewBytes": 2455604,
+    "dedupExactPayloadBytes": 9358403,
+    "dedupImagePayloadBytes": 8535611,
+    "allRetainedViewBytesExact": true,
+    "allMaterialTextureSamplerIndicesStable": true,
+    "imageMetadataAndPayloadExact": true,
+    "signedZeroDescriptorExact": true
+  },
+  "geometrySnapshotExact": true,
+  "triangleCount": 155053,
+  "visibleMeshNodes": 141,
+  "primitives": 157,
+  "degenerateLocalFaces": [],
+  "inputLocks": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "geometryV3Ownership": [
+    {
+      "mesh": 49,
+      "primitive": 0,
+      "expectedTriangles": 14,
+      "triangles": [
+        2,
+        3,
+        8,
+        9
+      ],
+      "originalTriangleTriples": [
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11
+        ],
+        [
+          24,
+          25,
+          26
+        ],
+        [
+          27,
+          28,
+          29
+        ]
+      ],
+      "addedNodes": 9,
+      "addedTriangles": 196,
+      "netTriangles": 192,
+      "donorSha256": "288b549aa4b2fd88e51436c5058dd37839d1a4e4950e7aba4d73c914885c6b17",
+      "nodeNames": [
+        "North wing short return F2 pair exact-plane patch",
+        "North wing short return W-F2-34 inferred reveal",
+        "North wing short return W-F2-34 projecting sill",
+        "North wing short return W-F2-34 2x3 drawn replacement frame",
+        "North wing short return W-F2-34 glass bay closed study",
+        "North wing short return W-F2-35 inferred reveal",
+        "North wing short return W-F2-35 projecting sill",
+        "North wing short return W-F2-35 2x3 drawn replacement frame",
+        "North wing short return W-F2-35 glass bay closed study"
+      ]
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "expectedTriangles": 8,
+      "triangles": [
+        2,
+        3
+      ],
+      "originalTriangleTriples": [
+        [
+          6,
+          7,
+          8
+        ],
+        [
+          9,
+          10,
+          11
+        ]
+      ],
+      "addedNodes": 8,
+      "addedTriangles": 608,
+      "netTriangles": 606,
+      "donorSha256": "2645af57fbca4b4691005f2b347ddcd1d996bf6eee18449a3219663131206d91",
+      "nodeNames": [
+        "East reentrant W-F3-40 cutout replacement substrate",
+        "East reentrant W-F3-40 inferred reveal",
+        "East reentrant W-F3-40 projecting sill",
+        "East reentrant W-F3-40 drawn 2+1+2 replacement frame",
+        "East reentrant W-F3-40 closed lower sash profiles",
+        "East reentrant W-F3-40 top vent grille horizontal slats",
+        "East reentrant W-F3-40 recessed vent backing",
+        "East reentrant W-F3-40 glass bay closed study"
+      ]
+    }
+  ],
+  "manifestSha256": "dc3d45b50a426f77051bb93512a0ce2478b18dfb757c73125eb5344c99b65b37",
+  "reviewManifestSha256": "945f55e5716c2e2e1970f79cd439b3781913a10ece2ed2ce8119bb07c3442079",
+  "fullParitySha256": "7a7deac3ac8b7b16a02c969e1666e1ae87341d88a6ddf3a49403849e20eb29f8"
+}

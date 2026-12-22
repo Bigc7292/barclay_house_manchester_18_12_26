@@ -1,8 +1,13 @@
+import {useCanonicalExterior} from './canonicalRoute';
 import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/barclayGeo';
 
 
 // Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
 export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
+export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v3-packed.glb';
+export function canonicalNativeAssetForSearch(search:string){
+  return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22511836,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
+}
 export const nativeAsset = '/hybrid/heritage-depth.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{
   const {lat,lng}=localXZToLatLng(x,z);
@@ -198,12 +203,13 @@ export function assertNativeAsset(buffer:ArrayBuffer){
 
 // The native API loads the binary itself. Read only the GLB JSON and BIN header first
 // on servers that support byte ranges, and use the old full check everywhere else.
-export async function preflightNativeAsset(url:string, signal:AbortSignal){
-  const lastByte=131071;
+export async function preflightNativeAsset(url:string, signal:AbortSignal,rangeBytes:131072|196608=131072){
+  const lastByte=rangeBytes-1;
   const response=await fetch(url,{signal,headers:{Range:'bytes=0-'+lastByte}});
   if(response.status===200){
-    assertNativeAsset(await response.arrayBuffer());
-    return;
+    const bytes=await response.arrayBuffer();
+    assertNativeAsset(bytes);
+    return bytes.byteLength;
   }
   if(response.status===206){
     const range=/^bytes 0-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')??'');
@@ -215,7 +221,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
         if(bytes.byteLength===end+1){
           try{
             assertNativeAssetMetadata(bytes,total);
-            return;
+            return total;
           }catch{
             // Incomplete JSON or invalid range response: use the full check below.
           }
@@ -230,5 +236,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
   signal.throwIfAborted();
   const full=await fetch(url,{signal,cache:'reload'});
   if(full.status!==200) throw Error('Model unavailable');
-  assertNativeAsset(await full.arrayBuffer());
+  const bytes=await full.arrayBuffer();
+  assertNativeAsset(bytes);
+  return bytes.byteLength;
 }

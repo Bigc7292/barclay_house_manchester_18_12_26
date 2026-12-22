@@ -1,3 +1,5 @@
+import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
+import manifest from '../three/externalGeometryV3Manifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -13,7 +15,7 @@ import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
 import { captureExteriorMasonry, setExteriorMasonryTime } from '../three/exteriorMasonry';
-import { finishExteriorPane, lightExteriorPane } from '../three/exteriorGlazing';
+import { finishExteriorPane, lightExteriorPane, exteriorPaneVariant } from '../three/exteriorGlazing';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
@@ -51,6 +53,7 @@ export function Exterior({
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
+  const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
   const toggleWater = () => {
@@ -284,15 +287,21 @@ export function Exterior({
     const load = new AbortController();
     let verifiedCanonical = true;
     perf('model-load-start');
-    loadExteriorRelease(load.signal, release)
+    const useTextureSpeed = reviewTextureSpeedRequested(location.search);
+    setReviewFallback(false);
+    if(!reviewRequested(location.search))renderer.domElement.dataset.externalReview='original';
+    let verifiedModelBytes: ArrayBuffer | undefined;
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
         verifiedCanonical = false;
+        if(reviewRequested(location.search)) { renderer.domElement.dataset.externalReview='failed';setReviewFallback(true); }
         console.warn('Barclay House: loading the previous standalone exterior.');
         return new GLTFLoader().loadAsync(nativeAsset);
       })
-      .then(async ({ scene: model }) => {
+      .then(async (gltf) => {
+        const {scene:model}=gltf;
         if (disposed) {
           release(model);
           return;
@@ -315,7 +324,32 @@ export function Exterior({
           const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
+          if(reviewRequested(location.search)){
+            try {
+              const reviewConcurrency=reviewLoadConcurrency(location.search);
+              if(useTextureSpeed){
+                if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
+                const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
+                const speed=await createReviewTextureSpeed(verifiedModelBytes,manifest,release,load.signal);
+                verifiedModelBytes=undefined;
+                try {await applyExternalFirstReview(gltf,detail,speed.manifest,load.signal,release,reviewConcurrency,speed.load);}
+                finally{speed.close();}
+                renderer.domElement.dataset.reviewSpeed='ready';
+              }else await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
+              renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
+              renderer.domElement.dataset.externalReview='ready';
+            } catch (error) {
+              if (disposed) return;
+              renderer.domElement.dataset.externalReview='failed';
+              setReviewFallback(true);
+              if(useTextureSpeed)renderer.domElement.dataset.reviewSpeed='failed';
+              console.warn('Isolated candidate rejected; baseline retained.',error);
+            }
+            if(disposed)return;
+          }
+
         }
+        verifiedModelBytes=undefined;
         perf('assets-ready',{verified:verifiedCanonical});
         windows = refurbish(model);
         applyExteriorPatina(model);
@@ -331,8 +365,7 @@ export function Exterior({
             variants.forEach(finishExteriorPane);
             finishes.set(source,variants);
           }
-          const hash=Array.from(obj.name).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
-          obj.material=variants[hash%3];
+          obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
         const desktop=verifiedCanonical&&desktopRequest();
@@ -433,6 +466,7 @@ export function Exterior({
           <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
         </div>
       )}
+      {reviewFallback&&!status&&<div role="status" className="absolute left-1/2 top-24 z-10 w-max max-w-[90vw] -translate-x-1/2 rounded bg-zinc-950/95 px-3 py-2 text-xs text-amber-200">Updated exterior unavailable; showing the previous model. <button className="underline" onClick={()=>{setStatus('Loading Barclay House…');setRetry(r=>r+1);}}>Retry</button></div>}
       {status && (
         <div
           role="status"
