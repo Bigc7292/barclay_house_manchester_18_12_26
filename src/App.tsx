@@ -1,3 +1,4 @@
+import { lowerGfWalkButton, type LowerGfInteractionStatus } from './utils/lowerGfFeedback';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
@@ -253,6 +254,8 @@ export default function App() {
   const [lgfPreset, setLgfPreset] = useState<LowerGfPresetKey>(initialUrlState.lgfPreset);
   const [lgfPresetNonce, setLgfPresetNonce] = useState(0);
   const [lgfWalkMode, setLgfWalkMode] = useState(initialUrlState.lgfWalkMode);
+  const [lgfInteractionStatus, setLgfInteractionStatus] = useState<LowerGfInteractionStatus>('loading');
+  const lgfWalkButton = lowerGfWalkButton(lgfInteractionStatus, lgfWalkMode);
   const [measureMode, setMeasureMode] = useState(false);
   const [inspectMode, setInspectMode] = useState(false);
   const [sectionPanelOpen, setSectionPanelOpen] = useState(
@@ -488,6 +491,7 @@ export default function App() {
   );
 
   const handleToggleLgfWalk = useCallback(() => {
+    if (lgfInteractionStatus !== 'ready') return;
     if (!lgfWalkMode) {
       const isOverview =
         lgfPreset === 'lgf_all' ||
@@ -504,7 +508,7 @@ export default function App() {
     } else {
       selectLgfUnit(lgfUnit);
     }
-  }, [lgfWalkMode, lgfPreset, lgfUnit, selectLgfPreset, selectLgfUnit]);
+  }, [lgfInteractionStatus, lgfWalkMode, lgfPreset, lgfUnit, selectLgfPreset, selectLgfUnit]);
 
   const activeInteriorSpaceDef = useMemo(
     () => getSpaceById(viewMode === 'map3d' ? lastInteriorSpace : viewMode),
@@ -1124,6 +1128,7 @@ export default function App() {
             showWallTypes={showWallTypes}
             isMobile={isMobile}
             onWalkModeChange={setLgfWalkMode}
+            onInteractionStatusChange={setLgfInteractionStatus}
             onMeasureModeChange={toggleMeasureMode}
             onInspectModeChange={toggleInspectMode}
             onSectionPanelOpenChange={setSectionPanelOpen}
@@ -1797,14 +1802,16 @@ export default function App() {
                       <button
                         type="button"
                         onClick={handleToggleLgfWalk}
-                        className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap transition ${
+                        disabled={lgfWalkButton.disabled}
+                        aria-busy={lgfWalkButton.busy}
+                        className={`flex items-center gap-1.5 border px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap transition disabled:cursor-wait disabled:opacity-60 ${
                           lgfWalkMode
                             ? 'border-teal-400 bg-teal-600 text-white'
                             : 'border-teal-500/60 bg-teal-600/20 text-teal-200 hover:bg-teal-600/35'
                         }`}
                       >
                         <Footprints className="h-3.5 w-3.5" />
-                        <span>{lgfWalkMode ? 'Exit Walk' : 'Walk'}</span>
+                        <span>{lgfWalkButton.label}</span>
                       </button>
                       {professional && (<button
                         type="button"
@@ -2169,14 +2176,16 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleToggleLgfWalk}
-                      className={`flex items-center gap-1.5 border px-3 py-1 text-xs font-semibold whitespace-nowrap transition ${
+                      disabled={lgfWalkButton.disabled}
+                      aria-busy={lgfWalkButton.busy}
+                      className={`flex items-center gap-1.5 border px-3 py-1 text-xs font-semibold whitespace-nowrap transition disabled:cursor-wait disabled:opacity-60 ${
                         lgfWalkMode
                           ? 'border-teal-400 bg-teal-600 text-white'
                           : 'border-teal-500/60 bg-teal-600/20 text-teal-200 hover:bg-teal-600/35'
                       }`}
                     >
                       <Footprints className="h-3.5 w-3.5" />
-                      <span>{lgfWalkMode ? 'Exit Walk' : 'Walk'}</span>
+                      <span>{lgfWalkButton.label}</span>
                     </button>
                     {professional && (<button
                       type="button"

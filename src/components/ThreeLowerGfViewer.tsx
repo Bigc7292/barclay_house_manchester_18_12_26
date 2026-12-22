@@ -1,3 +1,4 @@
+import { createLowerGfFeedback, type LowerGfInteractionStatus } from '../utils/lowerGfFeedback';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -63,6 +64,7 @@ interface ThreeLowerGfViewerProps {
   showWallTypes: boolean;
   isMobile: boolean;
   onWalkModeChange: (walk: boolean) => void;
+  onInteractionStatusChange: (status: LowerGfInteractionStatus) => void;
   onMeasureModeChange: (measure: boolean) => void;
   onInspectModeChange: (inspect: boolean) => void;
   onSectionPanelOpenChange: (open: boolean) => void;
@@ -86,6 +88,7 @@ export function ThreeLowerGfViewer({
   showWallTypes,
   isMobile,
   onWalkModeChange,
+  onInteractionStatusChange,
   onMeasureModeChange,
   onInspectModeChange,
   onSectionPanelOpenChange,
@@ -126,12 +129,14 @@ export function ThreeLowerGfViewer({
 
   const callbacksRef = useRef({
     onWalkModeChange,
+    onInteractionStatusChange,
     onMeasureModeChange,
     onInspectModeChange,
     onActivePresetChange,
   });
   callbacksRef.current = {
     onWalkModeChange,
+    onInteractionStatusChange,
     onMeasureModeChange,
     onInspectModeChange,
     onActivePresetChange,
@@ -192,6 +197,7 @@ export function ThreeLowerGfViewer({
     if (!host) return;
 
     setReady(false);
+    const feedback = createLowerGfFeedback(status => callbacksRef.current.onInteractionStatusChange(status));
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -219,6 +225,8 @@ export function ThreeLowerGfViewer({
 
       if (!probe.hasWebGL) {
         if (!disposed) {
+          feedback.fail();
+          setReady(false);
           setWebglError(
             'This browser or device does not have WebGL enabled, so the Lower Ground Floor 3D view cannot run.'
           );
@@ -236,6 +244,8 @@ export function ThreeLowerGfViewer({
         });
       } catch (e) {
         if (!disposed) {
+          feedback.fail();
+          setReady(false);
           setWebglError(
             `Could not start WebGL renderer (${e instanceof Error ? e.message : 'unknown error'}).`
           );
@@ -277,13 +287,16 @@ export function ThreeLowerGfViewer({
       const onContextLost = (e: Event) => {
         e.preventDefault();
         if (!disposed) {
+          feedback.fail();
+          setReady(false);
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
         }
       };
       const onContextRestored = () => {
         if (!disposed) {
           setWebglError(null);
-          requestRender();
+          setReady(false);
+          setRetryNonce(n => n + 1);
         }
       };
       renderer.domElement.addEventListener('webglcontextlost', onContextLost);
@@ -583,13 +596,18 @@ export function ThreeLowerGfViewer({
           renderBusy = false;
           loopActive = false;
           if (!disposed) {
+            feedback.fail();
+            setReady(false);
             setWebglError(
               `Lower Ground Floor 3D render error (${err instanceof Error ? err.message : 'unknown error'}).`
             );
           }
           return;
         }
+        const drawToken = feedback.frameToken(flying);
         const done = () => {
+          if (disposed) return;
+          if (feedback.frameFinished(drawToken, flying)) setReady(true);
           renderBusy = false;
           if (needMore || renderDirty) {
             const keepGoing = needMore;
@@ -771,6 +789,7 @@ export function ThreeLowerGfViewer({
     ) => {
       cancelAnimationFrame(animFrameFly);
       flying = true;
+      feedback.flightStarted();
       controls.enabled = false;
       const p0 = camera.position.clone();
       const t0 = controls.target.clone();
@@ -808,6 +827,7 @@ export function ThreeLowerGfViewer({
     };
 
     const enterFP = (notify = false) => {
+      feedback.flightStarted();
       fp = true;
       controls.enabled = false;
       const targetEyeY = lowerGfFloorYAt(camera.position.x, camera.position.z) + EYE_OFFSET_M;
@@ -820,6 +840,7 @@ export function ThreeLowerGfViewer({
     };
 
     const exitFP = (notify = false) => {
+      feedback.flightStarted();
       fp = false;
       controls.enabled = true;
       if (notify) callbacksRef.current.onWalkModeChange(false);
@@ -1422,7 +1443,6 @@ export function ThreeLowerGfViewer({
     }
 
     sceneReady = true;
-    setReady(true);
     requestRender();
     };
 
@@ -1431,6 +1451,8 @@ export function ThreeLowerGfViewer({
         initScene();
       } catch (err) {
         if (!disposed) {
+          feedback.fail();
+          setReady(false);
           setWebglError(
             `Could not initialize Lower Ground Floor 3D scene (${err instanceof Error ? err.message : 'unknown error'}).`
           );
@@ -1440,6 +1462,7 @@ export function ThreeLowerGfViewer({
 
     return () => {
       disposed = true;
+      feedback.dispose();
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
     };
@@ -1597,7 +1620,7 @@ export function ThreeLowerGfViewer({
       />
 
       {!ready && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-zinc-950/85 px-6 text-center">
+        <div role="status" className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-zinc-950/85 px-6 text-center">
           <div className="text-xs font-medium tracking-wider text-zinc-200 uppercase">
             Building Lower Ground Floor CAD Scene…
           </div>
