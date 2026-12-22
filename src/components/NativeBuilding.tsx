@@ -1,7 +1,7 @@
 import { projectSceneReady } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { attachReplacement, nativeProjectAsset, preflightNativeAsset } from '../utils/nativeReplacement';
+import { attachReplacement, nativeProjectAssetForSearch, preflightNativeAsset } from '../utils/nativeReplacement';
 
 // Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
@@ -15,7 +15,7 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     if(!map)return;
     const request=new AbortController();
     let detach:(()=>void)|undefined;
-    const url=new URL(nativeProjectAsset,location.origin).href;
+    const url=new URL(nativeProjectAssetForSearch(location.search),location.origin).href;
     let installedAt=Infinity;
     let revealed=false;
     let frame=0;

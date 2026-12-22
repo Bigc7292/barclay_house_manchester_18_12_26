@@ -1,0 +1,535 @@
+{
+  "schema": "native-four-carving-variants-v1",
+  "sourceCommit": "2632d61aa30d8189d5cf7671807db15b614ac0fe",
+  "recommendedMode": "AB-alias-no-normal",
+  "status": "HOLD native runtime QA",
+  "runtimePointerChanged": false,
+  "variants": [
+    {
+      "sourceKind": "v4",
+      "mode": "A-alias",
+      "sourceSHA256": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "sha256": "a8d72bfbcf65f1a3e6426479f4d6362b729b8a970b75474c2b723c7ae1e9b202",
+      "bytes": 20245304,
+      "binSHA256": "1a71b5f0d9dcca64d90f02337390eee94d549299bd160426a69d4ec7dbc653f4",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "file": "v4-A-alias.glb"
+    },
+    {
+      "sourceKind": "v4",
+      "mode": "B-no-normal",
+      "sourceSHA256": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "sha256": "328308a2785d8e0b4ca983c6b416f5842c31e9802e6c46e076030f352e6e0272",
+      "bytes": 20245248,
+      "binSHA256": "1a71b5f0d9dcca64d90f02337390eee94d549299bd160426a69d4ec7dbc653f4",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "file": "v4-B-no-normal.glb"
+    },
+    {
+      "sourceKind": "v4",
+      "mode": "AB-alias-no-normal",
+      "sourceSHA256": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "sha256": "e8afb5c64ce036c2329dc441376f836ac1d7a696f94a541e6389e16399e72372",
+      "bytes": 20245248,
+      "binSHA256": "1a71b5f0d9dcca64d90f02337390eee94d549299bd160426a69d4ec7dbc653f4",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "file": "v4-AB-alias-no-normal.glb"
+    },
+    {
+      "sourceKind": "v4",
+      "mode": "C-untextured",
+      "sourceSHA256": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "sha256": "6f890551b71577f72637569beb133795290b47d15fc6754ec396f46794cdf07d",
+      "bytes": 20245224,
+      "binSHA256": "1a71b5f0d9dcca64d90f02337390eee94d549299bd160426a69d4ec7dbc653f4",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0,
+          "baseColorFactor": [
+            0.589643,
+            0.542123,
+            0.44177,
+            1
+          ],
+          "roughnessFactor": 0.8274509803921568
+        }
+      },
+      "file": "v4-C-untextured.glb"
+    },
+    {
+      "sourceKind": "v4-entrance-v3",
+      "mode": "A-alias",
+      "sourceSHA256": "bd1a04a380cb536d9ea13b59387790adb15e200e7a6f58c9524e403051d71e65",
+      "sha256": "86b1dfeba3324756f25ecc9582dc9730eda7e6d0fae3ac92462b64f437156e3f",
+      "bytes": 21474376,
+      "binSHA256": "9d7d8686ed356435b02218b4d44adbc054a9b59b8c05f15f45ffe04226898ebb",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 0,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "file": "v4-entrance-v3-A-alias.glb"
+    },
+    {
+      "sourceKind": "v4-entrance-v3",
+      "mode": "B-no-normal",
+      "sourceSHA256": "bd1a04a380cb536d9ea13b59387790adb15e200e7a6f58c9524e403051d71e65",
+      "sha256": "1437688833b5a303df172014cca8c0e12da4ee43420b5b45b405aafe7feb3656",
+      "bytes": 21474324,
+      "binSHA256": "9d7d8686ed356435b02218b4d44adbc054a9b59b8c05f15f45ffe04226898ebb",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "file": "v4-entrance-v3-B-no-normal.glb"
+    },
+    {
+      "sourceKind": "v4-entrance-v3",
+      "mode": "AB-alias-no-normal",
+      "sourceSHA256": "bd1a04a380cb536d9ea13b59387790adb15e200e7a6f58c9524e403051d71e65",
+      "sha256": "372484a6fb5f6a563d9bdf4421a6b82bdbe776a11dd4a11a19f002bfe6a8e840",
+      "bytes": 21474320,
+      "binSHA256": "9d7d8686ed356435b02218b4d44adbc054a9b59b8c05f15f45ffe04226898ebb",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 1
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 2
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "file": "v4-entrance-v3-AB-alias-no-normal.glb"
+    },
+    {
+      "sourceKind": "v4-entrance-v3",
+      "mode": "C-untextured",
+      "sourceSHA256": "bd1a04a380cb536d9ea13b59387790adb15e200e7a6f58c9524e403051d71e65",
+      "sha256": "2190c81c8464016946a31503b59b154262784e0e8127870bb7a569c099468504",
+      "bytes": 21474296,
+      "binSHA256": "9d7d8686ed356435b02218b4d44adbc054a9b59b8c05f15f45ffe04226898ebb",
+      "binaryExact": true,
+      "otherJSONExact": true,
+      "nodes": [
+        "EntranceLionMask_left",
+        "EntranceLionMask_right",
+        "HERO_end_RB_cartouche_left",
+        "HERO_end_RB_cartouche_right"
+      ],
+      "triangles": [
+        5584,
+        5584,
+        6864,
+        6864
+      ],
+      "primitiveCount": 4,
+      "before": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "normalTexture": {
+          "index": 22,
+          "scale": 0.2800000011920929
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 23
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 24
+          },
+          "baseColorFactor": [
+            0.945,
+            0.96,
+            0.98,
+            1
+          ]
+        }
+      },
+      "after": {
+        "doubleSided": true,
+        "name": "Portland_stone.002",
+        "pbrMetallicRoughness": {
+          "metallicFactor": 0,
+          "baseColorFactor": [
+            0.589643,
+            0.542123,
+            0.44177,
+            1
+          ],
+          "roughnessFactor": 0.8274509803921568
+        }
+      },
+      "file": "v4-entrance-v3-C-untextured.glb"
+    }
+  ]
+}
