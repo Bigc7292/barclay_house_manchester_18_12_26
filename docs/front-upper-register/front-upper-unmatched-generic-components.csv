@@ -1,0 +1,7 @@
+floor,component,center_x_m,width_mm,reason
+1,F1-flat-08,14.122663018654368,1240.0007245788345,No separate drawn ID in monotonic nearest graphical register; do not simply delete without wall/reveal/carving registration
+1,F1-flat-14,23.525259967565347,1239.999770904518,No separate drawn ID in monotonic nearest graphical register; do not simply delete without wall/reveal/carving registration
+2,F2-flat-08,14.12266797645755,1240.0014146121468,No separate drawn ID in monotonic nearest graphical register; do not simply delete without wall/reveal/carving registration
+2,F2-flat-14,23.52526304909984,1239.9998188350914,No separate drawn ID in monotonic nearest graphical register; do not simply delete without wall/reveal/carving registration
+3,F3-flat-08,14.122662146259128,1240.0021303719875,No separate drawn ID in monotonic nearest graphical register; do not simply delete without wall/reveal/carving registration
+3,F3-flat-14,23.52526030618177,1240.0000065357838,No separate drawn ID in monotonic nearest graphical register; do not simply delete without wall/reveal/carving registration
