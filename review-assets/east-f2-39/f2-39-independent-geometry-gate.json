@@ -1,0 +1,16 @@
+{
+  "newGeometryTriangles": 192,
+  "coplanarPairsChecked": 188,
+  "positiveAreaCoplanarOverlaps": [],
+  "seamCoverage": [
+    404,
+    404
+  ],
+  "projectedApertureCoverage": [
+    15251,
+    15251
+  ],
+  "wallStillInsideApertureCount": 0,
+  "maximumWallPlaneResidual_m": 2.1553217659832203e-07,
+  "sha256": "f9fe8105bec66d2cb94659751dba58544230c8f0309eb8acfa948774498e3a86"
+}

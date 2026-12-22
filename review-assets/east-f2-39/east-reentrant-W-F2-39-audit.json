@@ -1,0 +1,104 @@
+{
+  "sourceSha256": "054b5de6f78b469cb9f4d0312a857a050aa60bad0be76ac3b1765e9338f09b28",
+  "prototype": "W/F2/39 only; W/F3/37 retained",
+  "evidence": "2018 Schedule PD Rev D page4 measured; 301-A plan aperture midpoint and 67-D elevation center corroboration (~50mm discrepancy); 67-D proposed 5x3 grille; E08-C existing; 2026 05-A existing; historic APM0309.20 p8 Pic5 verifies historic broad group, current photo occluded",
+  "historicalWidth_m": 3.11,
+  "historicalHeight_m": 2.04,
+  "inferredDimensions": {
+    "centerFractionOfStrip": 0.4908899106490303,
+    "centerFromNotch_m": 10.81642367958426,
+    "centerFromStripStart_m": 5.048927679584259,
+    "elevationCenterFromNotch_m": 10.86678144266338,
+    "leftSillEndMarginOnStrip_m": 3.438927679584259,
+    "rightSillEndMarginOnStrip_m": 3.6263268552030152,
+    "headY": 12.678909090909091,
+    "sillY": 10.638909090909092,
+    "revealDepth_m": 0.11,
+    "sillProjection_m": 0.07,
+    "frameFace_m": 0.045,
+    "mullionWidth_m": 0.032
+  },
+  "sourceStripStartXZ": [
+    2.054048538208008,
+    -9.569351196289062
+  ],
+  "bevelXZ": [
+    -2.288264751434326,
+    -18.89301872253418
+  ],
+  "centerXZ": [
+    -0.07754924455461465,
+    -14.146245515168793
+  ],
+  "oldArea_m2": 144.1786993634074,
+  "newArea_m2": 137.834301068459,
+  "cutoutArea_m2": 6.3444,
+  "areaResidual_m2": -1.7050516305516794e-06,
+  "mask": {
+    "version": 1,
+    "targetAsset": "upper-registration-e1-review.glb",
+    "sourceSha256": "054b5de6f78b469cb9f4d0312a857a050aa60bad0be76ac3b1765e9338f09b28",
+    "mesh": 39,
+    "primitive": 0,
+    "expectedTriangles": 8,
+    "triangles": [
+      2,
+      3
+    ],
+    "originalTriangleTriples": [
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10,
+        11
+      ]
+    ]
+  },
+  "newTriangleCount": 192,
+  "meshStats": {
+    "East reentrant W-F2-39 cutout replacement substrate": {
+      "triangles": 8,
+      "minTriangleArea": 7.58203710987127,
+      "minUV0Area": 0.8424485325813293
+    },
+    "East reentrant W-F2-39 inferred reveal": {
+      "triangles": 6,
+      "minTriangleArea": 0.11219973633676195,
+      "minUV0Area": 0.012466666288673878
+    },
+    "East reentrant W-F2-39 projecting sill": {
+      "triangles": 12,
+      "minTriangleArea": 0.0063000531613755005,
+      "minUV0Area": 0.000699999975040555
+    },
+    "East reentrant W-F2-39 5x3 drawn replacement frame": {
+      "triangles": 136,
+      "minTriangleArea": 0.00915187590130927,
+      "minUV0Area": 0.036608003079891205
+    },
+    "East reentrant W-F2-39 glass bay closed study": {
+      "triangles": 30,
+      "minTriangleArea": 0.17674788763087662,
+      "minUV0Area": 0.019638666883111
+    }
+  },
+  "sourceBinaryPrefixExact": true,
+  "sourceMaterialsAccessorsExact": true,
+  "sourceNodeDescriptorsExact": true,
+  "retained6TrianglesExact": true,
+  "assetHashes": {
+    "east-reentrant-W-F2-39-overlay.glb": {
+      "sha256": "0a4fe8e5ebb9fba8ffe7ccc1338ce3badc211c0ba40015a3c773488e91846fb3",
+      "bytes": 4146748
+    },
+    "upper-registration-e1-f2-39-review.glb": {
+      "sha256": "f9fe8105bec66d2cb94659751dba58544230c8f0309eb8acfa948774498e3a86",
+      "bytes": 6719192
+    }
+  },
+  "status": "isolated historic-photo-informed/drawing-backed only; current installed finish/grid/reveal/sill depths inferred; no replication or release"
+}
