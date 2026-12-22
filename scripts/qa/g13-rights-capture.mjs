@@ -9,6 +9,12 @@ import {rightsTransform,canFetch,HOLD} from './g13-rights-policy.mjs';
 
 const out = path.resolve(process.argv[2] || '../qa/INT-2026-12-22-002-RIGHTS-VARIANT');
 const mode = process.argv[3] || 'smoke'; // smoke (8), medium (32), dense (168)
+const alternatePlanPath=process.env.QA_DEPTH_PHASE1_PLAN;
+const alternatePlan=alternatePlanPath?JSON.parse(await fs.readFile(alternatePlanPath,'utf8')):null;
+assert.ok(!alternatePlan||mode==='depth','Alternate heading plan only in depth mode');
+const alternateRows=alternatePlan?.phase1_exact_rgb_matched_depth_only??null;
+if(alternateRows)assert.equal(alternateRows.length,12);
+
 assert.ok(['smoke','medium','dense','depth'].includes(mode),'Mode must be smoke, medium, dense or depth');
 const port = Number(process.env.QA_PORT || 5391);
 const debugPort = port + 1;
@@ -268,6 +274,7 @@ try {
     assert.equal(png.readUInt32BE(16),m.width);assert.equal(png.readUInt32BE(20),m.height);
     assert.ok(m.inverseError<1e-8);assert.ok(m.probes.every(p=>p.errorPx<1e-6));
     if(mode==='depth'){const {base64,...info}=r.depth;const b=Buffer.from(base64,'base64');assert.equal(b.length,info.width*info.height*4);m.depth={...info,file:name+'.depth.rgba',sha256:fileHash(b)};await fs.writeFile(path.join(out,m.depth.file),b);}
+    if(alternateRows)assert.equal(fileHash(png),alternateRows.find(r=>r.id===pose.id).prior_rgb_sha256,'Alternate RGB must exactly match prior train capture');
     m.file=name+'.png';m.sha256=fileHash(png);await fs.writeFile(path.join(out,m.file),png);frames.push(m);await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({mode,complete:false,frames,elapsedMs:Date.now()-start},null,2));console.log('capture',frames.length,name,m.width,m.height,m.sha256.slice(0,10));return m;
   }
 
@@ -276,7 +283,7 @@ try {
   plan=await evaluate('globalThis.__g13DenseQa.posePlan()');
   assert.ok(plan.poses.length>=144&&plan.poses.length<=168);assert.equal(plan.poses.length,plan.selectedCenters*4);
   assert.equal(new Set(plan.poses.map(p=>p.id)).size,plan.poses.length);
-  const planText=JSON.stringify(plan,null,2);const planSha256=fileHash(Buffer.from(planText));await fs.writeFile(path.join(out,'pose-plan.json'),planText);
+  const planText=JSON.stringify(plan,null,2);const planSha256=fileHash(Buffer.from(planText));if(alternatePlan)assert.equal(planSha256,alternatePlan.source_pose_plan_sha256);await fs.writeFile(path.join(out,'pose-plan.json'),planText);
   console.log('plan',plan.attemptedLatticeCenters,plan.eligibleCenters,plan.selectedCenters,plan.heldOutCenters,plan.poses.length,planSha256);
   let poses=plan.poses;
   if(mode==='smoke'){
@@ -294,7 +301,11 @@ try {
   }
   if(mode==='depth'){
     const exact=['c00','c06','c09','c12','c15','c19','c23','c26','c29','c33','c37','c40'];
-    poses=poses.filter(p=>exact.includes(p.centerId)&&p.id.endsWith('-a0'));assert.equal(poses.length,12);assert.ok(poses.every(p=>p.split==='train'));
+    poses=poses.filter(p=>exact.includes(p.centerId)&&p.id.endsWith(alternateRows?'-a2':'-a0'));assert.equal(poses.length,12);assert.ok(poses.every(p=>p.split==='train'));
+    if(alternateRows){
+      assert.deepEqual(poses.map(p=>p.id),alternateRows.map(p=>p.id));
+      for(const pose of poses){const {prior_rgb_sha256,...expected}=alternateRows.find(r=>r.id===pose.id);assert.deepEqual(pose,expected);assert.match(prior_rgb_sha256,/^[a-f0-9]{64}$/);}
+    }
   }
   for(const pose of poses){assert.ok(Date.now()<deadline,'Bounded smoke time limit');await capture(pose.id,pose);}
   const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');if(mode==='depth')assert.equal(again.depth.sha256,frames[0].depth.sha256,'Repeat depth differed');
