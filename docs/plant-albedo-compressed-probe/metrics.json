@@ -1,0 +1,107 @@
+{
+  "source": "potted_plant_02_pot_diff_1k.jpg",
+  "sha256": "684949bf24821d7e951d46915366b5a388d2e4ccaaa9d5284e718c83604705e9",
+  "sourceBytes": 155244,
+  "payloadBytes": 699064,
+  "levels": [
+    {
+      "level": 0,
+      "side": 1024,
+      "bytes": 524288,
+      "PSNR": 39.5800457148735,
+      "p95": 5.0,
+      "max": 63.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 1,
+      "side": 512,
+      "bytes": 131072,
+      "PSNR": 38.487096666939976,
+      "p95": 5.0,
+      "max": 78.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 2,
+      "side": 256,
+      "bytes": 32768,
+      "PSNR": 37.03292463479557,
+      "p95": 6.0,
+      "max": 77.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 3,
+      "side": 128,
+      "bytes": 8192,
+      "PSNR": 35.579546367490856,
+      "p95": 6.0,
+      "max": 81.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 4,
+      "side": 64,
+      "bytes": 2048,
+      "PSNR": 35.16508700666651,
+      "p95": 6.0,
+      "max": 62.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 5,
+      "side": 32,
+      "bytes": 512,
+      "PSNR": 33.713177400872986,
+      "p95": 8.0,
+      "max": 53.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 6,
+      "side": 16,
+      "bytes": 128,
+      "PSNR": 33.565917664663864,
+      "p95": 9.0,
+      "max": 61.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 7,
+      "side": 8,
+      "bytes": 32,
+      "PSNR": 35.363553260580545,
+      "p95": 8.0,
+      "max": 22.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 8,
+      "side": 4,
+      "bytes": 8,
+      "PSNR": 33.82723073363103,
+      "p95": 8.300000190734863,
+      "max": 19.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 9,
+      "side": 2,
+      "bytes": 8,
+      "PSNR": 39.784477444299775,
+      "p95": 5.25,
+      "max": 8.0,
+      "potentialBC1ThreeColorBlocks": 0
+    },
+    {
+      "level": 10,
+      "side": 1,
+      "bytes": 8,
+      "PSNR": 38.58837851428585,
+      "p95": 4.599999904632568,
+      "max": 5.0,
+      "potentialBC1ThreeColorBlocks": 0
+    }
+  ]
+}
