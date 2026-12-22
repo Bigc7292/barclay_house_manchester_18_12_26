@@ -1,0 +1,2115 @@
+{
+  "native-scene-v3-packed.glb": {
+    "bytes": 22511836,
+    "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+    "prefix": 190568,
+    "bin": 22321268,
+    "imageViewsBytes": 12598170,
+    "geoViewsBytes": 9723042,
+    "imageGeoViewOverlap": [],
+    "imageMimeBytes": {
+      "image/png": 10341441,
+      "image/jpeg": 2256729
+    },
+    "uniqueImageContent": 29,
+    "imageObjects": 46,
+    "accessors": 749,
+    "duplicateRangesBytes": 0,
+    "duplicates": [
+      {
+        "indices": [
+          6,
+          26,
+          35,
+          43
+        ],
+        "views": [
+          49,
+          49,
+          49,
+          49
+        ],
+        "bytes": 1185301
+      },
+      {
+        "indices": [
+          7,
+          27,
+          36,
+          44
+        ],
+        "views": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "bytes": 30835
+      },
+      {
+        "indices": [
+          8,
+          28,
+          37,
+          45
+        ],
+        "views": [
+          51,
+          51,
+          51,
+          51
+        ],
+        "bytes": 934542
+      },
+      {
+        "indices": [
+          9,
+          30,
+          38
+        ],
+        "views": [
+          58,
+          58,
+          58
+        ],
+        "bytes": 93209
+      },
+      {
+        "indices": [
+          11,
+          29,
+          40
+        ],
+        "views": [
+          124,
+          124,
+          124
+        ],
+        "bytes": 25280
+      },
+      {
+        "indices": [
+          12,
+          41
+        ],
+        "views": [
+          130,
+          130
+        ],
+        "bytes": 3307
+      },
+      {
+        "indices": [
+          13,
+          32
+        ],
+        "views": [
+          132,
+          132
+        ],
+        "bytes": 1182646
+      },
+      {
+        "indices": [
+          14,
+          33
+        ],
+        "views": [
+          133,
+          133
+        ],
+        "bytes": 68991
+      },
+      {
+        "indices": [
+          15,
+          34
+        ],
+        "views": [
+          134,
+          134
+        ],
+        "bytes": 591655
+      }
+    ],
+    "top": [
+      {
+        "index": 17,
+        "view": 180,
+        "bytes": 1554092,
+        "sha": "6ed0f79cf9983abc8f31971dfe995b80b697507754fb7c3b5007261532d613b3",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "view": 17,
+        "bytes": 1308890,
+        "sha": "8e18ccbcdadc8bf06cda90bd430080beade406f6a0b614e7201939993942be95",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 43,
+        "view": 49,
+        "bytes": 1185301,
+        "sha": "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            63,
+            "MAT_Mullions_DarkSteel",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 32,
+        "view": 132,
+        "bytes": 1182646,
+        "sha": "0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            48,
+            "Rear review E9 wall",
+            "normalTexture"
+          ],
+          [
+            49,
+            "Rear review E9 sill",
+            "normalTexture"
+          ],
+          [
+            52,
+            "Rear review E10 wall",
+            "normalTexture"
+          ],
+          [
+            53,
+            "Rear review E10 sill",
+            "normalTexture"
+          ],
+          [
+            59,
+            "MAT_Canal_Render",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 45,
+        "view": 51,
+        "bytes": 934542,
+        "sha": "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            63,
+            "MAT_Mullions_DarkSteel",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "view": 19,
+        "bytes": 845413,
+        "sha": "f97950cdc70a5beb2fdec0ab80a5bf9638e39d05761189337ccb91724a9473a7",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 19,
+        "view": 182,
+        "bytes": 845199,
+        "sha": "78ab47d772790dd62c2cb4e34ec9dcf2662928a5c3353437c3be933e00a82c18",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 31,
+        "view": 351,
+        "bytes": 710597,
+        "sha": "28be64176926266dddefff502c3379c0b93d7bad2bfac8ba072cdcfb48814c4d",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            48,
+            "Rear review E9 wall",
+            "baseColorTexture"
+          ],
+          [
+            49,
+            "Rear review E9 sill",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 39,
+        "view": 352,
+        "bytes": 697075,
+        "sha": "4ae180cb5b9fe4403537202bb2fafc755966fbe0f36eefc1f74b2054a28a3d55",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1536
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            52,
+            "Rear review E10 wall",
+            "baseColorTexture"
+          ],
+          [
+            53,
+            "Rear review E10 sill",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 34,
+        "view": 134,
+        "bytes": 591655,
+        "sha": "14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            48,
+            "Rear review E9 wall",
+            "metallicRoughnessTexture"
+          ],
+          [
+            49,
+            "Rear review E9 sill",
+            "metallicRoughnessTexture"
+          ],
+          [
+            52,
+            "Rear review E10 wall",
+            "metallicRoughnessTexture"
+          ],
+          [
+            53,
+            "Rear review E10 sill",
+            "metallicRoughnessTexture"
+          ],
+          [
+            59,
+            "MAT_Canal_Render",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 22,
+        "view": 284,
+        "bytes": 405859,
+        "sha": "abbfb4580ad6e7f53a4445a014df8ca84f7de391a9fac3792260565a01b15bf0",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            13,
+            "Roof.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 24,
+        "view": 288,
+        "bytes": 302472,
+        "sha": "69b76a612c95b37963fd9ee15ab631bd903ddf777887a43af6797b83a33da87b",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            20,
+            "Concrete_block.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 21,
+        "view": 282,
+        "bytes": 301361,
+        "sha": "1601a4dd7a2ebe07aac9ca9cd2303bfcd798aaba3bb09b7640551c8c73ce44f0",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            12,
+            "Concrete_block",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 20,
+        "view": 274,
+        "bytes": 278154,
+        "sha": "3057a7df5d1514bc0ea3ecdbcb07d1810881ad05ef5171031cc8261034f3d690",
+        "mime": "image/jpeg",
+        "size": [
+          2048,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            10,
+            "Burmantofts_white_glazed_faience.001",
+            "baseColorTexture"
+          ],
+          [
+            11,
+            "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+            "baseColorTexture"
+          ],
+          [
+            16,
+            "Dressed stone courses",
+            "baseColorTexture"
+          ],
+          [
+            29,
+            "Dressed stone courses.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 23,
+        "view": 286,
+        "bytes": 257423,
+        "sha": "16720c2289418bc24e72cace93b5f665601adc7de3051df28e6fde0832e6268e",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 25,
+        "view": 290,
+        "bytes": 214178,
+        "sha": "11111ad8302e6e0ab63f1bbd7114181d1648f997caa78683b6ebeede7e33d870",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            33,
+            "Glass_dark / map night bank 0",
+            "emissiveTexture"
+          ],
+          [
+            34,
+            "Glass_dark / map night bank 1",
+            "emissiveTexture"
+          ],
+          [
+            35,
+            "Glass_dark / map night bank 2",
+            "emissiveTexture"
+          ]
+        ]
+      },
+      {
+        "index": 18,
+        "view": 181,
+        "bytes": 170631,
+        "sha": "eff4c9a3c09751b7187069435fce9a94174fb8b71e2a931838590bc7eca20de0",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "view": 18,
+        "bytes": 161193,
+        "sha": "ebd01138de7636d8f7c3f2313a49558d551e8fc53237bf176c9960bec756c2af",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "view": 7,
+        "bytes": 135131,
+        "sha": "5c5d021193715716634707ebd5f9b42bad144a20b7f7cae50105fea94395666e",
+        "mime": "image/png",
+        "size": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 42,
+        "view": 600,
+        "bytes": 101898,
+        "sha": "ea446d54ca2dc226a95f325dc85250d8f7a5607688ae09e97be8838c202f8fc1",
+        "mime": "image/png",
+        "size": [
+          384,
+          768
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            61,
+            "Portland stone carved entrance relief / entrance review UV1",
+            "baseColorTexture"
+          ],
+          [
+            62,
+            "Portland stone entrance profiles / entrance review UV1",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 38,
+        "view": 58,
+        "bytes": 93209,
+        "sha": "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            51,
+            "Rear review E9 glass",
+            "baseColorTexture"
+          ],
+          [
+            55,
+            "Rear review E10 glass",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 10,
+        "view": 67,
+        "bytes": 82576,
+        "sha": "12a802565c8c3ef61a0d41f1cb038e05cd2deef0884abe6640e310838313a313",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": []
+      },
+      {
+        "index": 1,
+        "view": 8,
+        "bytes": 78745,
+        "sha": "5fb6616e69c13055629c1e4a946c08bc4bcb7d382d02dd3ab982918725cc6f28",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "baseColorTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 33,
+        "view": 133,
+        "bytes": 68991,
+        "sha": "4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            59,
+            "MAT_Canal_Render",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "view": 9,
+        "bytes": 31078,
+        "sha": "04cb378b6683ce1ab3bc3a5798c9f276bd547374ddcd012522b7aee68328bab2",
+        "mime": "image/png",
+        "size": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "metallicRoughnessTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 44,
+        "view": 50,
+        "bytes": 30835,
+        "sha": "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            63,
+            "MAT_Mullions_DarkSteel",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 40,
+        "view": 124,
+        "bytes": 25280,
+        "sha": "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            57,
+            "Concrete_block",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 41,
+        "view": 130,
+        "bytes": 3307,
+        "sha": "b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644",
+        "mime": "image/png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            58,
+            "Roof.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 16,
+        "view": 165,
+        "bytes": 439,
+        "sha": "6f2d63d96f0a3ca8b69124261eda8fea3c071ff0cfd6a76444f191cd51011d0f",
+        "mime": "image/png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            18,
+            "Enclosure - dark ribbed finish",
+            "baseColorTexture"
+          ]
+        ]
+      }
+    ]
+  },
+  "project-side-rear-geometry-v4.glb": {
+    "bytes": 20245304,
+    "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "prefix": 87296,
+    "bin": 20158008,
+    "imageViewsBytes": 11088600,
+    "geoViewsBytes": 9069356,
+    "imageGeoViewOverlap": [],
+    "imageMimeBytes": {
+      "image/png": 8831871,
+      "image/jpeg": 2256729
+    },
+    "uniqueImageContent": 26,
+    "imageObjects": 26,
+    "accessors": 346,
+    "duplicateRangesBytes": 16704,
+    "duplicates": [],
+    "top": [
+      {
+        "index": 17,
+        "view": 225,
+        "bytes": 1554092,
+        "sha": "6ed0f79cf9983abc8f31971dfe995b80b697507754fb7c3b5007261532d613b3",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "view": 17,
+        "bytes": 1308890,
+        "sha": "8e18ccbcdadc8bf06cda90bd430080beade406f6a0b614e7201939993942be95",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 6,
+        "view": 56,
+        "bytes": 1185301,
+        "sha": "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            8,
+            "MAT_Mullions_DarkSteel",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 13,
+        "view": 175,
+        "bytes": 1182646,
+        "sha": "0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 8,
+        "view": 58,
+        "bytes": 934542,
+        "sha": "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            8,
+            "MAT_Mullions_DarkSteel",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "view": 19,
+        "bytes": 845413,
+        "sha": "f97950cdc70a5beb2fdec0ab80a5bf9638e39d05761189337ccb91724a9473a7",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 19,
+        "view": 227,
+        "bytes": 845199,
+        "sha": "78ab47d772790dd62c2cb4e34ec9dcf2662928a5c3353437c3be933e00a82c18",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 15,
+        "view": 177,
+        "bytes": 591655,
+        "sha": "14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 22,
+        "view": 348,
+        "bytes": 405859,
+        "sha": "abbfb4580ad6e7f53a4445a014df8ca84f7de391a9fac3792260565a01b15bf0",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            13,
+            "Roof.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 24,
+        "view": 353,
+        "bytes": 302472,
+        "sha": "69b76a612c95b37963fd9ee15ab631bd903ddf777887a43af6797b83a33da87b",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            20,
+            "Concrete_block.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 21,
+        "view": 346,
+        "bytes": 301361,
+        "sha": "1601a4dd7a2ebe07aac9ca9cd2303bfcd798aaba3bb09b7640551c8c73ce44f0",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            12,
+            "Concrete_block",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 20,
+        "view": 338,
+        "bytes": 278154,
+        "sha": "3057a7df5d1514bc0ea3ecdbcb07d1810881ad05ef5171031cc8261034f3d690",
+        "mime": "image/jpeg",
+        "size": [
+          2048,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            10,
+            "Burmantofts_white_glazed_faience.001",
+            "baseColorTexture"
+          ],
+          [
+            11,
+            "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+            "baseColorTexture"
+          ],
+          [
+            16,
+            "Dressed stone courses",
+            "baseColorTexture"
+          ],
+          [
+            29,
+            "Dressed stone courses.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 23,
+        "view": 350,
+        "bytes": 257423,
+        "sha": "16720c2289418bc24e72cace93b5f665601adc7de3051df28e6fde0832e6268e",
+        "mime": "image/jpeg",
+        "size": [
+          1920,
+          1280
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 25,
+        "view": 355,
+        "bytes": 214178,
+        "sha": "11111ad8302e6e0ab63f1bbd7114181d1648f997caa78683b6ebeede7e33d870",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            33,
+            "Glass_dark / map night bank 0",
+            "emissiveTexture"
+          ],
+          [
+            34,
+            "Glass_dark / map night bank 1",
+            "emissiveTexture"
+          ],
+          [
+            35,
+            "Glass_dark / map night bank 2",
+            "emissiveTexture"
+          ]
+        ]
+      },
+      {
+        "index": 18,
+        "view": 226,
+        "bytes": 170631,
+        "sha": "eff4c9a3c09751b7187069435fce9a94174fb8b71e2a931838590bc7eca20de0",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "view": 18,
+        "bytes": 161193,
+        "sha": "ebd01138de7636d8f7c3f2313a49558d551e8fc53237bf176c9960bec756c2af",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "view": 7,
+        "bytes": 135131,
+        "sha": "5c5d021193715716634707ebd5f9b42bad144a20b7f7cae50105fea94395666e",
+        "mime": "image/png",
+        "size": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "normalTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 9,
+        "view": 65,
+        "bytes": 93209,
+        "sha": "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            9,
+            "Glass_dark",
+            "baseColorTexture"
+          ],
+          [
+            33,
+            "Glass_dark / map night bank 0",
+            "baseColorTexture"
+          ],
+          [
+            34,
+            "Glass_dark / map night bank 1",
+            "baseColorTexture"
+          ],
+          [
+            35,
+            "Glass_dark / map night bank 2",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 10,
+        "view": 81,
+        "bytes": 82576,
+        "sha": "12a802565c8c3ef61a0d41f1cb038e05cd2deef0884abe6640e310838313a313",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": []
+      },
+      {
+        "index": 1,
+        "view": 8,
+        "bytes": 78745,
+        "sha": "5fb6616e69c13055629c1e4a946c08bc4bcb7d382d02dd3ab982918725cc6f28",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "baseColorTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 14,
+        "view": 176,
+        "bytes": 68991,
+        "sha": "4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": []
+      },
+      {
+        "index": 2,
+        "view": 9,
+        "bytes": 31078,
+        "sha": "04cb378b6683ce1ab3bc3a5798c9f276bd547374ddcd012522b7aee68328bab2",
+        "mime": "image/png",
+        "size": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "metallicRoughnessTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 7,
+        "view": 57,
+        "bytes": 30835,
+        "sha": "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            8,
+            "MAT_Mullions_DarkSteel",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 11,
+        "view": 161,
+        "bytes": 25280,
+        "sha": "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": []
+      },
+      {
+        "index": 12,
+        "view": 168,
+        "bytes": 3307,
+        "sha": "b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644",
+        "mime": "image/png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": []
+      },
+      {
+        "index": 16,
+        "view": 210,
+        "bytes": 439,
+        "sha": "6f2d63d96f0a3ca8b69124261eda8fea3c071ff0cfd6a76444f191cd51011d0f",
+        "mime": "image/png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            18,
+            "Enclosure - dark ribbed finish",
+            "baseColorTexture"
+          ]
+        ]
+      }
+    ]
+  },
+  "plain.glb": {
+    "bytes": 17149972,
+    "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "prefix": 79228,
+    "bin": 17070744,
+    "imageViewsBytes": 9329153,
+    "geoViewsBytes": 7741548,
+    "imageGeoViewOverlap": [],
+    "imageMimeBytes": {
+      "image/png": 8617693,
+      "image/jpeg": 711460
+    },
+    "uniqueImageContent": 20,
+    "imageObjects": 20,
+    "accessors": 318,
+    "duplicateRangesBytes": 16704,
+    "duplicates": [],
+    "top": [
+      {
+        "index": 17,
+        "view": 225,
+        "bytes": 1554092,
+        "sha": "6ed0f79cf9983abc8f31971dfe995b80b697507754fb7c3b5007261532d613b3",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 3,
+        "view": 17,
+        "bytes": 1308890,
+        "sha": "8e18ccbcdadc8bf06cda90bd430080beade406f6a0b614e7201939993942be95",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 6,
+        "view": 56,
+        "bytes": 1185301,
+        "sha": "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            8,
+            "MAT_Mullions_DarkSteel",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 13,
+        "view": 175,
+        "bytes": 1182646,
+        "sha": "0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 8,
+        "view": 58,
+        "bytes": 934542,
+        "sha": "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            8,
+            "MAT_Mullions_DarkSteel",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 5,
+        "view": 19,
+        "bytes": 845413,
+        "sha": "f97950cdc70a5beb2fdec0ab80a5bf9638e39d05761189337ccb91724a9473a7",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 19,
+        "view": 227,
+        "bytes": 845199,
+        "sha": "78ab47d772790dd62c2cb4e34ec9dcf2662928a5c3353437c3be933e00a82c18",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 15,
+        "view": 177,
+        "bytes": 591655,
+        "sha": "14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb",
+        "mime": "image/png",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "srgb",
+          "gamma",
+          "chromaticity",
+          "exif",
+          "dpi"
+        ],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 18,
+        "view": 226,
+        "bytes": 170631,
+        "sha": "eff4c9a3c09751b7187069435fce9a94174fb8b71e2a931838590bc7eca20de0",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            19,
+            "MAT_Arch_Rustication",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 4,
+        "view": 18,
+        "bytes": 161193,
+        "sha": "ebd01138de7636d8f7c3f2313a49558d551e8fc53237bf176c9960bec756c2af",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            1,
+            "MAT_Facade_Limestone",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 0,
+        "view": 7,
+        "bytes": 135131,
+        "sha": "5c5d021193715716634707ebd5f9b42bad144a20b7f7cae50105fea94395666e",
+        "mime": "image/png",
+        "size": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "normalTexture"
+          ],
+          [
+            10,
+            "Burmantofts_white_glazed_faience.001",
+            "normalTexture"
+          ],
+          [
+            11,
+            "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+            "normalTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "normalTexture"
+          ],
+          [
+            31,
+            "Burmantofts / central moulded glaze",
+            "normalTexture"
+          ],
+          [
+            32,
+            "Burmantofts_white_glazed_faience.002",
+            "normalTexture"
+          ]
+        ]
+      },
+      {
+        "index": 9,
+        "view": 65,
+        "bytes": 93209,
+        "sha": "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            9,
+            "Glass_dark",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 10,
+        "view": 81,
+        "bytes": 82576,
+        "sha": "12a802565c8c3ef61a0d41f1cb038e05cd2deef0884abe6640e310838313a313",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            11,
+            "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 1,
+        "view": 8,
+        "bytes": 78745,
+        "sha": "5fb6616e69c13055629c1e4a946c08bc4bcb7d382d02dd3ab982918725cc6f28",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "baseColorTexture"
+          ],
+          [
+            10,
+            "Burmantofts_white_glazed_faience.001",
+            "baseColorTexture"
+          ],
+          [
+            16,
+            "Dressed stone courses",
+            "baseColorTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "baseColorTexture"
+          ],
+          [
+            28,
+            "F04 carved faience",
+            "baseColorTexture"
+          ],
+          [
+            29,
+            "Dressed stone courses.001",
+            "baseColorTexture"
+          ],
+          [
+            31,
+            "Burmantofts / central moulded glaze",
+            "baseColorTexture"
+          ],
+          [
+            32,
+            "Burmantofts_white_glazed_faience.002",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 14,
+        "view": 176,
+        "bytes": 68991,
+        "sha": "4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            14,
+            "MAT_Canal_Render",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 2,
+        "view": 9,
+        "bytes": 31078,
+        "sha": "04cb378b6683ce1ab3bc3a5798c9f276bd547374ddcd012522b7aee68328bab2",
+        "mime": "image/png",
+        "size": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            0,
+            "Portland_stone.001",
+            "metallicRoughnessTexture"
+          ],
+          [
+            10,
+            "Burmantofts_white_glazed_faience.001",
+            "metallicRoughnessTexture"
+          ],
+          [
+            11,
+            "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+            "metallicRoughnessTexture"
+          ],
+          [
+            17,
+            "Portland_stone.002",
+            "metallicRoughnessTexture"
+          ],
+          [
+            31,
+            "Burmantofts / central moulded glaze",
+            "metallicRoughnessTexture"
+          ],
+          [
+            32,
+            "Burmantofts_white_glazed_faience.002",
+            "metallicRoughnessTexture"
+          ]
+        ]
+      },
+      {
+        "index": 7,
+        "view": 57,
+        "bytes": 30835,
+        "sha": "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+        "mime": "image/jpeg",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            8,
+            "MAT_Mullions_DarkSteel",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 11,
+        "view": 161,
+        "bytes": 25280,
+        "sha": "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+        "mime": "image/jpeg",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "info": [
+          "jfif",
+          "jfif_version",
+          "jfif_unit",
+          "jfif_density"
+        ],
+        "mats": [
+          [
+            12,
+            "Concrete_block",
+            "baseColorTexture"
+          ],
+          [
+            20,
+            "Concrete_block.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 12,
+        "view": 168,
+        "bytes": 3307,
+        "sha": "b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644",
+        "mime": "image/png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            13,
+            "Roof.001",
+            "baseColorTexture"
+          ]
+        ]
+      },
+      {
+        "index": 16,
+        "view": 210,
+        "bytes": 439,
+        "sha": "6f2d63d96f0a3ca8b69124261eda8fea3c071ff0cfd6a76444f191cd51011d0f",
+        "mime": "image/png",
+        "size": [
+          128,
+          128
+        ],
+        "mode": "RGB",
+        "info": [],
+        "mats": [
+          [
+            18,
+            "Enclosure - dark ribbed finish",
+            "baseColorTexture"
+          ]
+        ]
+      }
+    ]
+  }
+}

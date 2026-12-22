@@ -1,0 +1,33 @@
+{
+  "sourceBytes": 22511836,
+  "sourceSha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "proposedInMemoryBytes": 21612420,
+  "proposedInMemorySha256": "45fba303efe3e9de37ff9b4bc0562bb19b19b7e22dbbe4af227f9d12c05072ba",
+  "totalByteDelta": 899416,
+  "pngOnlyBytes": 899423,
+  "prefixBytes": 190564,
+  "changedImageViews": [
+    7,
+    9,
+    17,
+    19,
+    49,
+    51,
+    130,
+    132,
+    134,
+    165,
+    180,
+    182,
+    290,
+    351,
+    352,
+    600
+  ],
+  "exactAccessorViews": 590,
+  "allOtherContentAndDescriptorFieldsEqual": true,
+  "noCacheHeaderOrModelWritten": true,
+  "materialsJSONHashBeforeAfter": "d36e975b8ebe3d9ecd9fe94bba4c64aa52e9d09725cdf6dbf97426788588649c",
+  "accessorsJSONHashBeforeAfter": "a9f1cc242599befdd1158eddf1fdd824891c888ab4ac6a1df7edc92c67ad654c",
+  "gzipLevel6BytesProposed": 14025282
+}
