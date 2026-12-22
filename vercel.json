@@ -1,0 +1,7 @@
+{
+  "git": {
+    "deploymentEnabled": {
+      "review/bug-agent-qa-2026-12-22": false
+    }
+  }
+}
