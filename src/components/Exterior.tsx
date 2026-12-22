@@ -1,3 +1,5 @@
+import { applyExternalFirstReview, reviewRequested } from '../three/externalFirstReview';
+import manifest from '../three/externalFirstManifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -248,7 +250,8 @@ export function Exterior({
         console.warn('Barclay House: loading the previous standalone exterior.');
         return new GLTFLoader().loadAsync(nativeAsset);
       })
-      .then(async ({ scene: model }) => {
+      .then(async (gltf) => {
+        const {scene:model}=gltf;
         if (disposed) {
           release(model);
           return;
@@ -271,6 +274,18 @@ export function Exterior({
           const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
+          if(reviewRequested(location.search)){
+            try {
+              await applyExternalFirstReview(gltf,detail,manifest,load.signal,release);
+              renderer.domElement.dataset.externalReview='ready';
+            } catch (error) {
+              if (disposed) return;
+              renderer.domElement.dataset.externalReview='failed';
+              console.warn('Isolated candidate rejected; baseline retained.',error);
+            }
+            if(disposed)return;
+          }
+
         }
         windows = refurbish(model);
         applyExteriorPatina(model);
