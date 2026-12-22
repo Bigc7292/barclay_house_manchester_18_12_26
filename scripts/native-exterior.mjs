@@ -93,4 +93,4 @@ const chunk = Buffer.from(source.subarray(jsonEnd,jsonEnd+8));
 chunk.writeUInt32LE(binary.length,0);
 header.writeUInt32LE(json.length, 12);
 header.writeUInt32LE(header.length + json.length + chunk.length + binary.length, 8);
-fs.writeFileSync('public/hybrid/project-current.glb', Buffer.concat([header, json, chunk, binary]));
+fs.writeFileSync('public/hybrid/project-night-grade-v1.glb', Buffer.concat([header, json, chunk, binary]));
