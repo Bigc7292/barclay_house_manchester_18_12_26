@@ -1,0 +1,354 @@
+{
+  "commit": "1944866d7686daa447bdbca703c4d2294b357434",
+  "timestampUtc": "2026-12-22T20:34:04.495Z",
+  "viewport": "1360x850 DPR1 desktop; isolated fresh Chrome per case",
+  "device": {
+    "width": 1360,
+    "memory": 16,
+    "coarse": false,
+    "saveData": false,
+    "visible": true
+  },
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "phases": [
+    {
+      "name": "cold",
+      "t": 0,
+      "pass": true,
+      "wallMs": 5301,
+      "space": "building",
+      "preset": "front",
+      "flag": null,
+      "original": null,
+      "canvas": [
+        {
+          "id": 1,
+          "w": 1360,
+          "h": 801,
+          "dataset": {
+            "externalLoad": "2",
+            "externalReview": "ready",
+            "reviewSpeed": "ready"
+          }
+        }
+      ],
+      "routeAck": null,
+      "firstSubmission": 5306.60000000149,
+      "postTwoRaf": 5314.19999999553,
+      "marks": [
+        {
+          "name": "bh-exterior:building:mount",
+          "ms": 643.6999999955297,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:renderer-created",
+          "ms": 665.2999999970198,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:renderer-setup-ready",
+          "ms": 1334,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:model-load-start",
+          "ms": 1353.7999999970198,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:assets-ready",
+          "ms": 2911.2999999970198,
+          "detail": {
+            "verified": true
+          }
+        },
+        {
+          "name": "bh-exterior:building:compile-capability",
+          "ms": 2928.2999999970198,
+          "detail": {
+            "desktop": true,
+            "extension": true,
+            "enabled": true
+          }
+        },
+        {
+          "name": "bh-exterior:building:compile-start",
+          "ms": 2930,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:compile-end",
+          "ms": 4606.69999999553,
+          "detail": {
+            "outcome": "compiled"
+          }
+        },
+        {
+          "name": "bh-exterior:building:first-model-render-start",
+          "ms": 4613.29999999702,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:first-model-render-submitted",
+          "ms": 5306.60000000149,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:first-model-post-two-raf",
+          "ms": 5314.19999999553,
+          "detail": null
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 341.29999999701977,
+          "duration": 55
+        },
+        {
+          "start": 641.8999999985099,
+          "duration": 715
+        },
+        {
+          "start": 1357.2999999970198,
+          "duration": 68
+        },
+        {
+          "start": 1929.1999999955297,
+          "duration": 84
+        },
+        {
+          "start": 2014.3999999985099,
+          "duration": 151
+        },
+        {
+          "start": 2377.2999999970198,
+          "duration": 66
+        },
+        {
+          "start": 2929.89999999851,
+          "duration": 159
+        },
+        {
+          "start": 4613.10000000149,
+          "duration": 694
+        }
+      ],
+      "maxRAF": 766.8000000000001,
+      "canvasEvents": [
+        {
+          "type": "attached",
+          "id": 1,
+          "t": 1357.2999999970198
+        }
+      ],
+      "screenshotAfterMs": 5975.5
+    }
+  ],
+  "tests": [
+    {
+      "name": "preset-entrance",
+      "pass": true,
+      "ackMs": 29.399999998509884,
+      "afterMs": 1643
+    },
+    {
+      "name": "night",
+      "pass": true,
+      "afterMs": 1527.2000000029802
+    },
+    {
+      "name": "preset-roof",
+      "pass": true,
+      "ackMs": 32.30000000447035,
+      "afterMs": 1255.3000000044703
+    },
+    {
+      "name": "preset-canal",
+      "pass": true,
+      "ackMs": 22,
+      "afterMs": 1576.2999999970198
+    },
+    {
+      "name": "preset-front",
+      "pass": true,
+      "ackMs": 24.799999997019768,
+      "afterMs": 1088.2000000029802
+    },
+    {
+      "name": "orbit-oblique-positive",
+      "dispatched": true,
+      "dx": 180
+    },
+    {
+      "name": "preset-building",
+      "pass": true,
+      "ackMs": 24,
+      "afterMs": 2088.8000000044703
+    },
+    {
+      "name": "preset-front",
+      "pass": true,
+      "ackMs": 28.399999998509884,
+      "afterMs": 1282.6000000014901
+    },
+    {
+      "name": "orbit-oblique-negative",
+      "dispatched": true,
+      "dx": -180
+    }
+  ],
+  "assets": [
+    {
+      "stage": "cold",
+      "path": "/stage/plain.ao.bin",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/stage/plain.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/stage/plain.ao.json",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/stage/plain.ao.bin",
+      "encodedBytes": 138411,
+      "ms": 13.543000000936445
+    },
+    {
+      "stage": "cold",
+      "path": "/stage/plain.ao.json",
+      "encodedBytes": 1988,
+      "ms": 11.792999997851439
+    },
+    {
+      "stage": "cold",
+      "path": "/stage/plain.glb",
+      "encodedBytes": 17150179,
+      "ms": 571.4559999978519
+    },
+    {
+      "stage": "cold",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "encodedBytes": 1093514,
+      "ms": 14.713999997184146
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "encodedBytes": 162053,
+      "ms": 15.127000006032176
+    },
+    {
+      "stage": "cold",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "encodedBytes": 202713,
+      "ms": 31.244000005244743
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "encodedBytes": 232445,
+      "ms": 44.84400000364985
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "encodedBytes": 2768450,
+      "ms": 90.12400000210619
+    },
+    {
+      "stage": "cold",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "encodedBytes": 15232,
+      "ms": 46.663000000989996
+    },
+    {
+      "stage": "cold",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "encodedBytes": 1218626,
+      "ms": 77.26099999854341
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "status": 200,
+      "diskCache": false,
+      "serviceWorker": false
+    },
+    {
+      "stage": "cold",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "encodedBytes": 804169,
+      "ms": 13.613999995868653
+    }
+  ],
+  "responseCounts": {
+    "cold": {
+      "200": 59,
+      "404": 2
+    }
+  },
+  "favicon404": 2,
+  "blockedFont": 1
+}
