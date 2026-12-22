@@ -1,0 +1,249 @@
+/** QA only. Starts private Vite + Chrome, captures the existing renderer, never modifies production runtime. */
+import { createServer } from 'vite';
+import { spawn, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {rightsTransform,canFetch,HOLD} from './g13-rights-policy.mjs';
+
+const out = path.resolve(process.argv[2] || '../qa/INT-2026-12-22-002-RIGHTS-VARIANT');
+const mode = process.argv[3] || 'smoke'; // smoke (8 poses) or dense (168 poses)
+assert.ok(['smoke','dense'].includes(mode),'Mode must be smoke or dense');
+const port = Number(process.env.QA_PORT || 5391);
+const debugPort = port + 1;
+const chromePath = process.env.CHROME_EXE || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fileHash = b => createHash('sha256').update(b).digest('hex');
+const gitHead = execFileSync('git', ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
+const sceneSha256 = fileHash(await fs.readFile('src/three/buildLowerGfScene.ts'));
+const qaScriptSha256 = fileHash(await fs.readFile('scripts/qa/g13-rights-capture.mjs'));
+await fs.mkdir(out, { recursive:true });
+assert.ok(!(await fs.readdir(out)).some(f=>f.endsWith('.png')||f==='journal.json'||f==='capture-metadata.json'),'Output already contains dataset evidence; choose a fresh folder');
+const start=Date.now();
+
+// Insert only in dev server transform, never in source or production-built application.
+const marker = 'renderer.render(scene, camera);';
+const hook = String.raw`
+      if (!(globalThis as any).__g13DenseQa) {
+        const arr = matrix => Array.from({length:4}, (_,r)=>Array.from({length:4},(_,c)=>matrix.elements[c*4+r]));
+        const assetReady = (id) => {
+          let ok = false;
+          scene.getObjectByName('AssetSlot_'+id)?.traverse(o=>{if(o.isMesh && !o.name.includes('Placeholder')) ok=true;});
+          const slot=scene.getObjectByName('AssetSlot_'+id);
+          return !!slot && !slot.getObjectByName('AssetPlaceholder_Pending') && ok;
+        };
+        const required = ['g13_range_cooker','g13_cooker_hood','g13_fridge_freezer','g13_washing_machine','g13_dishwasher','g13_microwave','g13_kettle','g13_toaster','g13_espresso','g13_sofa','g13_ctable','g13_tv','g13_dining'];
+        const lights = () => { const l=[]; scene.traverse(o=>{if(o.isLight) l.push({type:o.type,color:o.color?.getHex(),intensity:o.intensity,position:o.getWorldPosition(new THREE.Vector3()).toArray(),visible:o.visible});}); return l; };
+        const north=x=>-2-.270053*(x+10.2);
+        const polygon=[[-10.2,north(-10.2)],[-4.75,north(-4.75)],[-4.12,.55],[-4.25,1.85],[-10.2,1.85]];
+        const inside=(x,z)=>{ let hit=false; for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){const [xi,zi]=polygon[i], [xj,zj]=polygon[j]; if((zi>z)!=(zj>z) && x<(xj-xi)*(z-zi)/(zj-zi)+xi) hit=!hit;} return hit; };
+
+        const cross=(ax,az,bx,bz)=>ax*bz-az*bx;
+        const distanceToBoundary=(x,z)=>Math.min(...polygon.map(([ax,az],i)=>{
+          const [bx,bz]=polygon[(i+1)%polygon.length];const sx=bx-ax,sz=bz-az;
+          const u=Math.max(0,Math.min(1,((x-ax)*sx+(z-az)*sz)/(sx*sx+sz*sz)));
+          return Math.hypot(x-(ax+u*sx),z-(az+u*sz));
+        }));
+        const roomRay=(x,z,dx,dz)=>{
+          let min=Infinity; for(let i=0;i<polygon.length;i++){
+            const [ax,az]=polygon[i],[bx,bz]=polygon[(i+1)%polygon.length],sx=bx-ax,sz=bz-az;
+            const det=cross(dx,dz,sx,sz); if(Math.abs(det)<1e-9)continue;
+            const t=cross(ax-x,az-z,sx,sz)/det,u=cross(ax-x,az-z,dx,dz)/det;
+            if(t>0&&u>=0&&u<=1)min=Math.min(min,t);
+          }return min;
+        };
+        let boxes=null;
+        const collisionBoxes=()=>{
+          scene.updateMatrixWorld(true);const result=[];
+          for(const mesh of resources.collidableMeshes){if(!mesh.geometry)continue;const g=mesh.geometry;if(!g.boundingBox)g.computeBoundingBox();result.push({box:g.boundingBox.clone().applyMatrix4(mesh.matrixWorld).expandByScalar(.075),name:mesh.name||mesh.parent?.name||mesh.type});}
+          return result;
+        };
+        const checkPos=position=>{
+          const p=new THREE.Vector3(...position);if(!boxes)boxes=collisionBoxes();
+          const hits=boxes.filter(b=>b.box.containsPoint(p)).map(b=>b.name);
+          return {inside:inside(p.x,p.z),boundaryMarginM:distanceToBoundary(p.x,p.z),hits};
+        };
+        let neutral=null;
+        const backdropNames=['Canal_Backdrop_Fixed','Street_Backdrop_Fixed'];
+        const backdropAudit=()=>{
+          const entries=backdropNames.map(name=>{
+            const mesh=scene.getObjectByName(name);if(!mesh||!resources.backdropMaterials.includes(mesh.material))throw Error('Backdrop registration mismatch '+name);
+            return {mesh:name,mapDetached:mesh.material.map===null,hex:mesh.material.color.getHex(),toneMapped:mesh.material.toneMapped};
+          });
+          const photoRefs=[];
+          scene.traverse(o=>{if(!o.material)return;for(const m of Array.isArray(o.material)?o.material:[o.material])for(const [key,value] of Object.entries(m)){
+            if(value?.isTexture&&(value===resources.streetTex||String(value.image?.src||'').includes('whitworth.jpg')))photoRefs.push({object:o.name,slot:key});
+          }});
+          return {entries,remainingStreetPhotoMaterialReferences:photoRefs.length,photoRefs,neutralColor:'#b8c2cc'};
+        };
+        const enableNeutral=()=>{
+          if(neutral)throw Error('Backdrop already in QA state');
+          if(resources.backdropMaterials.length!==2)throw Error('Unexpected backdrop material count');
+          neutral=resources.backdropMaterials.map(m=>({m,map:m.map,color:m.color.clone(),toneMapped:m.toneMapped}));
+          for(const {m} of neutral){m.map=null;m.color.setHex(0xb8c2cc);m.toneMapped=false;m.needsUpdate=true;}
+          const audit=backdropAudit();if(audit.remainingStreetPhotoMaterialReferences||audit.entries.some(x=>!x.mapDetached||x.hex!==0xb8c2cc))throw Error('Neutral audit failed '+JSON.stringify(audit));
+          return audit;
+        };
+        const restoreNeutral=()=>{if(!neutral)return;for(const {m,map,color,toneMapped} of neutral){m.map=map;m.color.copy(color);m.toneMapped=toneMapped;m.needsUpdate=true;}neutral=null;return backdropAudit();};
+        const posePlan=()=>{
+          boxes=collisionBoxes();const candidates=[];let attempted=0;
+          // Deterministic lattice inside the existing G.13 polygon. Heights above model floor: 1.25/1.55/1.85 m.
+          const heights=[.55,.85,1.15];
+          const angles=Array.from({length:12},(_,i)=>i*Math.PI/6);
+          const angular=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+          for(let ix=0;ix<=10;ix++)for(let iz=0;iz<=9;iz++){
+            const x=Number((-9.72+.48*ix).toFixed(2)),z=Number((-2.96+.48*iz).toFixed(2));attempted++;
+            for(let k=0;k<3;k++){
+              const position=[x,heights[(ix+iz+k)%3],z],clearance=checkPos(position);
+              if(!clearance.inside||clearance.boundaryMarginM<.34||clearance.hits.length)continue;
+              const offset=((ix+2*iz)%3-1)*Math.PI/18;
+              const valid=angles.map(a=>a+offset).filter(a=>{
+                const dx=Math.cos(a),dz=Math.sin(a),ahead=checkPos([x+dx*.55,position[1],z+dz*.55]);
+                return roomRay(x,z,dx,dz)>=1.05&&ahead.inside&&!ahead.hits.length;
+              });
+              if(valid.length<4)continue;
+              // Start facing the middle then spread remaining directions around the centre.
+              const middle=Math.atan2(-.6-z,-7.3-x);
+              const headings=[valid.reduce((a,b)=>angular(b,middle)<angular(a,middle)?b:a)];
+              while(headings.length<4){const remaining=valid.filter(a=>!headings.includes(a));headings.push(remaining.reduce((a,b)=>Math.min(...headings.map(t=>angular(b,t)))>Math.min(...headings.map(t=>angular(a,t)))?b:a));}
+              candidates.push({position,clearance,headings});break;
+            }
+          }
+          if(candidates.length<36)throw Error('Too few clear camera centres: '+candidates.length);
+          // Greedy farthest-point selection in floor plane; deterministic tie-break by lattice order.
+          const dist=(a,b)=>Math.hypot(a.position[0]-b.position[0],a.position[2]-b.position[2]);
+          const seed=candidates.reduce((a,b)=>Math.hypot(b.position[0]+7.3,b.position[2]+.6)<Math.hypot(a.position[0]+7.3,a.position[2]+.6)?b:a);
+          const selected=[seed],cap=Math.min(42,candidates.length);
+          while(selected.length<cap){const remaining=candidates.filter(c=>!selected.includes(c)); selected.push(remaining.reduce((a,b)=>Math.min(...selected.map(t=>dist(b,t)))>Math.min(...selected.map(t=>dist(a,t)))?b:a));}
+          // Select held-out centres across the complete selected area, never split angles from one centre.
+          const hold=[selected[selected.length-1]],holdCount=Math.round(selected.length*.2);
+          while(hold.length<holdCount){const remain=selected.filter(c=>!hold.includes(c));hold.push(remain.reduce((a,b)=>Math.min(...hold.map(t=>dist(b,t)))>Math.min(...hold.map(t=>dist(a,t)))?b:a));}
+          const poses=[];for(let i=0;i<selected.length;i++){
+            const c=selected[i],centre='c'+String(i).padStart(2,'0'),split=hold.includes(c)?'holdout':'train';
+            for(let j=0;j<4;j++){
+              const a=c.headings[j],pitch=[-9,0,8,-4][(j+i)%4]*Math.PI/180;
+              const target=[c.position[0]+Math.cos(a)*Math.cos(pitch),c.position[1]+Math.sin(pitch),c.position[2]+Math.sin(a)*Math.cos(pitch)];
+              poses.push({id:centre+'-a'+j,centerId:centre,split,position:c.position,target,clearance:c.clearance,yawDegrees:a*180/Math.PI,pitchDegrees:pitch*180/Math.PI,centralWallDistanceM:roomRay(c.position[0],c.position[2],Math.cos(a),Math.sin(a))});
+            }
+          }
+          return {attemptedLatticeCenters:attempted,eligibleCenters:candidates.length,selectedCenters:selected.length,heldOutCenters:holdCount,poses};
+        };
+        const sourceAudit=()=>{
+          const textures=[], slots=[], rejected=[];
+          const inspect=(owner,key,t)=>{
+            const generated=t.isDataTexture||t.isCanvasTexture||t.isRenderTargetTexture;
+            const src=t.image?.src||t.source?.data?.src||'';
+            const entry={owner,key,name:t.name||null,type:t.isDataTexture?'DataTexture':t.isCanvasTexture?'CanvasTexture':t.isRenderTargetTexture?'RenderTargetTexture':'UNCLASSIFIED',source:t.userData?.captureSource||'existing procedural renderer; rights pending',width:t.image?.width??null,height:t.image?.height??null};
+            textures.push(entry);
+            if(!generated||src)rejected.push(entry);
+          };
+          scene.traverse(o=>{
+            if(o.name.startsWith('AssetSlot_')) slots.push({slot:o.name,assetKey:o.userData.assetKey,source:o.userData.captureSource||'existing procedural/fallback slot; rights pending'});
+            for(const m of (o.material?(Array.isArray(o.material)?o.material:[o.material]):[])){
+              for(const [k,v] of Object.entries(m))if(v?.isTexture)inspect(o.name||o.type,k,v);
+              for(const [k,v] of Object.entries(m.uniforms||{}))if(v?.value?.isTexture)inspect(o.name||o.type,'uniform:'+k,v.value);
+            }
+          });
+          if(scene.environment?.isTexture)inspect('scene','environment',scene.environment);
+          if(scene.background?.isTexture)inspect('scene','background',scene.background);
+          if(rejected.length)throw Error('Unapproved texture source '+JSON.stringify(rejected));
+          return {textures,slots,rejected,policy:'default deny imported catalogue geometry / local image files / external HTTP; procedural sources audited; all rights still HOLD'};
+        };
+        (globalThis as any).__g13DenseQa={
+          status:()=>({ready:required.every(assetReady),pending:required.filter(id=>!assetReady(id)),visibleSlots:scene.children.length,timeOfDay:timeOfDayRef.current,preset:currentPreset}),
+          posePlan, enableNeutral, restoreNeutral, backdropAudit, sourceAudit,
+          capture:(pose)=>{
+            const audit=backdropAudit();if(!neutral||audit.remainingStreetPhotoMaterialReferences||audit.entries.some(e=>!e.mapDetached||e.hex!==0xb8c2cc))throw Error('Capture requires verified neutral backdrop');
+            const rightsAudit=sourceAudit();
+            const view=camera.clone();
+            if(pose){ const check=checkPos(pose.position); if(!check.inside||check.hits.length)throw new Error('Invalid room pose '+JSON.stringify(check)); view.position.fromArray(pose.position);view.lookAt(new THREE.Vector3(...pose.target)); }
+            view.updateProjectionMatrix();view.updateMatrixWorld(true);scene.updateMatrixWorld(true);
+            const old=resources.canalNormalTex.offset.clone(); resources.canalNormalTex.offset.set(.125,.375);
+            try {
+              renderer.render(scene,view);
+              const w=renderer.domElement.width,h=renderer.domElement.height,P=view.projectionMatrix.elements;
+              const K={fx:w*P[0]/2,fy:h*P[5]/2,cx:w*(1-P[8])/2,cy:h*(1+P[9])/2};
+              const glWorld=arr(view.matrixWorld), glCamera=arr(view.matrixWorldInverse), projection=arr(view.projectionMatrix);
+              const sign=[1,-1,-1,1];
+              const cvC2W=glWorld.map(row=>row.map((v,c)=>v*sign[c]));
+              const cvW2C=glCamera.map((row,r)=>row.map(v=>v*sign[r]));
+              let inverseError=0;for(let r=0;r<4;r++)for(let c=0;c<4;c++){let sum=0;for(let k=0;k<4;k++)sum+=cvW2C[r][k]*cvC2W[k][c];inverseError=Math.max(inverseError,Math.abs(sum-(r===c?1:0)));}
+              const probes=[[0,0,-2],[.2,.15,-1.8],[-.3,.17,-2.4],[.3,-.15,-2]].map(p=>{
+                const world=new THREE.Vector3(...p).applyMatrix4(view.matrixWorld);
+                const ndc=world.clone().project(view);
+                const projected=[(ndc.x+1)*w/2,(1-ndc.y)*h/2];
+                const wr=[...world.toArray(),1];const xyz=cvW2C.slice(0,3).map(row=>row.reduce((sum,v,i)=>sum+v*wr[i],0));
+                const analytic=[K.fx*xyz[0]/xyz[2]+K.cx,K.fy*xyz[1]/xyz[2]+K.cy];
+                return {world:world.toArray(),pixelFromRendererProjection:projected,pixelFromCvK:analytic,errorPx:Math.hypot(projected[0]-analytic[0],projected[1]-analytic[1])};
+              });
+              const shaderInfo={toneMapping:renderer.toneMapping,toneMappingExposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace};
+              return {data:renderer.domElement.toDataURL('image/png'),metadata:{pose,position:view.getWorldPosition(new THREE.Vector3()).toArray(),quaternion:view.getWorldQuaternion(new THREE.Quaternion()).toArray(),width:w,height:h,K,near:view.near,far:view.far,projection,c2wOpenGL:glWorld,w2cOpenGL:glCamera,c2wOpenCV:cvC2W,w2cOpenCV:cvW2C,inverseError,probes,timeOfDay:timeOfDayRef.current,preset:currentPreset,lights:lights(),shaderInfo,waterOffset:[.125,.375],backdropAudit:audit,rightsAudit}};
+            } finally {resources.canalNormalTex.offset.copy(old);}
+          }
+        };
+      }
+`;
+let transformed = false;
+const server = await createServer({
+  server:{host:'127.0.0.1',port,strictPort:true,hmr:false},
+  plugins:[{name:'qa-only-dense-render-hook',enforce:'pre',apply:'serve',transform(code,id){
+    const rights=rightsTransform(code,id); if(rights!==null)return {code:rights,map:null};
+    if(!id.replaceAll('\\','/').endsWith('/src/components/ThreeLowerGfViewer.tsx'))return;
+    assert.equal(code.split(marker).length,2,'renderer call changed; audit hook before running'); transformed=true;
+    return {code:code.replace(marker,hook+'\n'+marker),map:null};
+  }}],
+});
+await server.listen();
+const chrome = spawn(chromePath,[ '--headless=new', '--remote-debugging-port='+debugPort, '--user-data-dir='+path.join(out,'browser-profile-'+Date.now()), '--no-first-run','--disable-extensions','--disable-background-networking','--disable-crashpad-for-testing','--enable-unsafe-swiftshader','--use-angle=swiftshader','--window-size=1024,768','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','about:blank'],{windowsHide:true,stdio:'inherit'});
+const errors=[], assets=[], frames=[], blockedExternalOrigins=[], deniedLocalRequests=[];
+let plan=null, completed=false;
+try {
+  let targets;for(let i=0;i<100;i++){try{targets=await(await fetch('http://127.0.0.1:'+debugPort+'/json/list')).json();if(targets.some(t=>t.type==='page'))break;}catch{} await sleep(250);}
+  assert.ok(targets?.length,'Chrome debugging unavailable');
+  const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+  let id=0;const requests=new Map();let lastAssetAt=Date.now();
+  ws.onmessage=e=>{const v=JSON.parse(e.data);if(v.id){requests.get(v.id)?.(v);requests.delete(v.id);} else if(v.method==='Fetch.requestPaused'){const req=v.params.request;const local=canFetch(req.url,port);if(!local){try{const u=new URL(req.url);if(u.origin==='http://127.0.0.1:'+port)deniedLocalRequests.push(u.pathname);else blockedExternalOrigins.push(u.origin);}catch{} }ws.send(JSON.stringify({id:++id,method:local?'Fetch.continueRequest':'Fetch.failRequest',params:local?{requestId:v.params.requestId}:{requestId:v.params.requestId,errorReason:'BlockedByClient'}}));}else if(v.method==='Runtime.exceptionThrown')errors.push(v.params.exceptionDetails);else if(v.method==='Network.responseReceived'&&/\.(glb|gltf)(?:\?|$)/i.test(v.params.response.url)){assets.push({status:v.params.response.status,url:v.params.response.url});lastAssetAt=Date.now();}};
+  const call=(method,params={})=>new Promise((r,j)=>{const i=++id;const timeout=setTimeout(()=>{requests.delete(i);j(Error('CDP timeout: '+method));},180000);requests.set(i,v=>{clearTimeout(timeout);v.error?j(v.error):r(v.result);});ws.send(JSON.stringify({id:i,method,params}));});
+  const evaluate=async expression=>{const res=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(res.exceptionDetails)throw Error(JSON.stringify(res.exceptionDetails));return res.result.value;};
+  await call('Runtime.enable');await call('Page.enable');await call('Network.enable');await call('Fetch.enable',{patterns:[{urlPattern:'http*://*',requestStage:'Request'}]});await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});
+  async function navigate(unit,preset,tod){
+    await call('Page.navigate',{url:`http://127.0.0.1:${port}/?space=lowergf&preset=${preset}&tod=${tod}&model=project&unit=${unit}&walk=1`});
+    let status;for(let i=0;i<100;i++){try{status=await evaluate('globalThis.__g13DenseQa?.status()');if(status?.ready&&status.preset===preset&&status.timeOfDay===tod&&Date.now()-lastAssetAt>5000)break;}catch{} await sleep(1200);}
+    assert.ok(transformed&&status?.ready&&status.preset===preset&&status.timeOfDay===tod,'Hydration failed: '+JSON.stringify(status));
+    console.log('hydrated',preset,tod);
+  }
+  async function capture(name,pose=null){
+    const r=await evaluate('globalThis.__g13DenseQa.capture('+JSON.stringify(pose)+')');
+    const png=Buffer.from(r.data.split(',')[1],'base64');const m=r.metadata;
+    assert.equal(png.readUInt32BE(16),m.width);assert.equal(png.readUInt32BE(20),m.height);
+    assert.ok(m.inverseError<1e-8);assert.ok(m.probes.every(p=>p.errorPx<1e-6));
+    m.file=name+'.png';m.sha256=fileHash(png);await fs.writeFile(path.join(out,m.file),png);frames.push(m);await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({mode,complete:false,frames,elapsedMs:Date.now()-start},null,2));console.log('capture',frames.length,name,m.width,m.height,m.sha256.slice(0,10));return m;
+  }
+
+  await navigate('g13','g13_kitchen','noon');const neutralAudit=await evaluate('globalThis.__g13DenseQa.enableNeutral()');
+  assert.equal(neutralAudit.remainingStreetPhotoMaterialReferences,0);assert.ok(neutralAudit.entries.every(e=>e.mapDetached&&e.hex===0xb8c2cc));
+  plan=await evaluate('globalThis.__g13DenseQa.posePlan()');
+  assert.ok(plan.poses.length>=144&&plan.poses.length<=168);assert.equal(plan.poses.length,plan.selectedCenters*4);
+  assert.equal(new Set(plan.poses.map(p=>p.id)).size,plan.poses.length);
+  const planText=JSON.stringify(plan,null,2);const planSha256=fileHash(Buffer.from(planText));await fs.writeFile(path.join(out,'pose-plan.json'),planText);
+  console.log('plan',plan.attemptedLatticeCenters,plan.eligibleCenters,plan.selectedCenters,plan.heldOutCenters,plan.poses.length,planSha256);
+  let poses=plan.poses;
+  if(mode==='smoke'){
+    const train=[...new Set(poses.filter(p=>p.split==='train').map(p=>p.centerId))],hold=[...new Set(poses.filter(p=>p.split==='holdout').map(p=>p.centerId))];
+    const centers=[train[0],train[Math.floor(train.length/2)],train.at(-1),hold[0]];
+    poses=poses.filter(p=>centers.includes(p.centerId)&&(p.id.endsWith('-a0')||p.id.endsWith('-a2')));assert.equal(poses.length,8);
+  }
+  for(const pose of poses)await capture(pose.id,pose);
+  const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');
+  const sig=JSON.stringify(frames[0].lights);assert.ok(frames.every(f=>JSON.stringify(f.lights)===sig&&f.timeOfDay==='noon'&&f.backdropAudit.remainingStreetPhotoMaterialReferences===0));
+  assert.equal(new Set(frames.slice(0,-1).map(f=>f.sha256)).size,poses.length,'duplicate view render');
+  const restored=await evaluate('globalThis.__g13DenseQa.restoreNeutral()');assert.ok(restored.entries.every(e=>!e.mapDetached));
+  assert.equal(errors.length,0,'Runtime exceptions: '+JSON.stringify(errors));
+  assert.equal(assets.length,0,'Imported model response received');
+  assert.equal(deniedLocalRequests.length,0,'Unexpected local asset request; review sources: '+JSON.stringify(deniedLocalRequests));
+  completed=true;
+  await fs.writeFile(path.join(out,'capture-metadata.json'),JSON.stringify({version:3,rightsGate:HOLD,deniedLocalRequests,head:gitHead,sceneSha256,qaScriptSha256,mode,planSha256,neutralAudit,restoredBackdropAudit:restored,elapsedMs:Date.now()-start,uniqueFrames:poses.length,training:poses.filter(p=>p.split==='train').length,heldOut:poses.filter(p=>p.split==='holdout').length,repeatQAOnly:1,convention:'row-major matrices; Three/OpenGL -Z forward,+Y up; OpenCV +Z forward,+Y down; right-handed model world metres; pixels measured from top-left image edges, no distortion',source:'native existing WebGL draw buffer PNG at native size; no UI screenshot/rescale; QA-only original proxy furniture, generated solid maps, neutral backdrop, fixed Noon; scene rights HOLD',frames,errors,assets,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));
+  await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({complete:true,frames:frames.length,elapsedMs:Date.now()-start},null,2));
+  ws.close();
+}finally{if(!completed){await fs.writeFile(path.join(out,'failed-metadata.json'),JSON.stringify({mode,complete:false,elapsedMs:Date.now()-start,frames,errors,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));}chrome.kill();await server.close();}

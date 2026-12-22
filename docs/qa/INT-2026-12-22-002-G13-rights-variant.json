@@ -1,0 +1,577 @@
+{
+  "sourceCommit": "41b52f06aa7ede6c951e0fc9b106ecfc24904f9a",
+  "sourceInventorySha256": "e2dba6578980e5c38ff03f5c5614f623d3ee09adb41a2fe92bd773f707e1d921",
+  "captureScope": "G13 fixed Noon QA variant, imported model slots replaced by procedural proxies; no as-built or photorealism claim, no production code change.",
+  "rightsGate": "HOLD architectural, dimensional, procedural-source and dependency provenance and external ML permission; local capture only; no upload/train.",
+  "sources": [
+    {
+      "path": "src/data/lowerGfPlan.ts",
+      "sha256": "7e57d0bc79d65c9a1474f2092597f8cf4e76127258ae74f838aa795314b31f91",
+      "status": "architect-derived geometry and dimensional/room schedule data; ML rights unverified"
+    },
+    {
+      "path": "src/data/furnishingManifest.ts",
+      "sha256": "d9e176bd46a20dc3af4bcd4ddc0ee53640a52c28e2cde5dd8923d24b783bc927",
+      "status": "catalog placement and bounds; provenance rights unverified, no imported mesh/image bytes"
+    },
+    {
+      "path": "src/three/buildLowerGfScene.ts",
+      "sha256": "88119953a03f8aaf23eaec35562319da6ee5cb597def34949f086870563a0ff9",
+      "status": "existing procedural architectural/interior meshes and materials; rights pending"
+    },
+    {
+      "path": "src/three/barclayAssetLoader.ts",
+      "sha256": "f1825c714f953022236d87bd55c03767c366190b85a8c430add86f94c43e1e41",
+      "status": "existing procedural TV, placement and interaction code; imported catalogue mesh branch replaced"
+    },
+    {
+      "path": "src/three/lowerGfTextures.ts",
+      "sha256": "f18e281b25f506ec0fb256e3a9b235bd0a4cd4d53077a88cb1274b7acb0cb3da",
+      "status": "existing procedural oak albedo/roughness, plaster, tile, quartz, rug, curtain, art, TV, contact shadow, brick/cobble, canal normal and plaster normal; rights pending"
+    },
+    {
+      "path": "src/three/g13KitchenFinishes.ts",
+      "sha256": "70ac66322673358a40cce7a0b857b3b7be9ca22f9b94306401d7c2b11e03571b",
+      "status": "existing generated G13 kitchen PBR maps; rights pending"
+    },
+    {
+      "path": "src/three/interactivePropsThree.ts",
+      "sha256": "5b736acc3ce963771b504241c4d17317f0e65d760f3682a1ab3940e56ae11e81",
+      "status": "existing procedural TV canvas and canal backdrop; neutralized backdrop; rights pending"
+    },
+    {
+      "path": "src/components/ThreeLowerGfViewer.tsx",
+      "sha256": "ac2686f6b8791d39666b89d63e2a4e0400315b346fec8508b543dfbcf5e08328",
+      "status": "existing viewer, lighting and Three.js procedural RoomEnvironment; dependency terms pending"
+    },
+    {
+      "path": "bun.lock",
+      "sha256": "c4f63ff2684494647712bc42cd33fd4ecdde19d8acc9e9a119f2cd2b7fd0481c",
+      "status": "pinned dependencies; not a blanket rights clearance"
+    },
+    {
+      "path": "scripts/qa/g13-rights-policy.mjs",
+      "sha256": "f7b8dba2f6aeb1be2fc2a635f210decf264a7aa4cec629c71d00e8af5ccc1c77",
+      "status": "new unbranded procedural blocks and solid texels; no third-party source files accessed by proxy"
+    },
+    {
+      "path": "scripts/qa/g13-rights-capture.mjs",
+      "sha256": "55b3697a27de4a3b73111d89f17a9b9ebf29e44af9a88545893b9cc81bf5acae",
+      "status": "local synthetic capture, neutral backdrop and default-deny import policy"
+    }
+  ],
+  "catalogue": [
+    {
+      "key": "sofa_main",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "coffee_table",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "area_rug_living",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "tv_console",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "tv_display",
+      "attributionOriginal": "Procedural 4K OLED Display",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "soundbar",
+      "attributionOriginal": "3DAssets (normalized mm\u2192m)",
+      "priorModel": "public/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+      "sourceRights": "UNRESOLVED: normalization is not a license",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "dining_table",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "dining_chair",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_base_cabinet",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/base-cabinet.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_wall_cabinet",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/wall-cabinet.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_range_cooker",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_induction_hob",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_microwave",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_washing_machine",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_sink_unit",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/sink-unit.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_kettle",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_cutting_board",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "kitchen_led_strip",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "double_bed",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "fitted_wardrobe",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bedside_nightstand",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bedside_lamp",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "utility_cabinet",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_cabinet_02/painted_wooden_cabinet_02_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bathtub",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "shower_enclosure",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/shower-enclosure.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "vanity_basin",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "toilet_wc",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "towel_rail",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "wall_mirror_bath",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "plant_floor_tall",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "plant_shelf_small",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/plants/polyhaven/potted_plant_04/potted_plant_04_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "dining_vase",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "dining_pendant",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "recessed_downlight",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "wall_art_primary",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "coffee_table_bowl",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "coffee_table_bowl_small",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "coffee_table_candles",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "dining_plate",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "sheer_curtains",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "entrance_doormat",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "street_lamp_heritage",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "path_bollard",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "canal_tree_oak",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "canal_tree_birch",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "canal_tree_willow",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "fridge_freezer",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "cooker_hood",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "dishwasher_integrated",
+      "attributionOriginal": "3DAssets (normalized mm\u2192m)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+      "sourceRights": "UNRESOLVED: normalization is not a license",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "toaster",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "espresso_machine",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bar_stool",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/kitchen-appliances/polyhaven/wooden_stool_01/wooden_stool_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "floor_lamp",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "wall_mirror_full",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bedroom_area_rug",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "plant_floor_medium",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "window_blinds_twobed",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "wall_art_secondary",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bath_soap_set",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "bath_toilet_roll_holder",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "hall_console",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "hall_bench",
+      "attributionOriginal": "Poly Haven (CC0)",
+      "priorModel": "public/models/barclay-house/bedrooms-storage/polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf",
+      "sourceRights": "CC0 catalog label; source provenance/reuse confirmation still required for external ML transfer",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "study_desk",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "study_chair",
+      "attributionOriginal": "Vinish (CC BY 4.0)",
+      "priorModel": "public/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+      "sourceRights": "CC BY 4.0 local terms/credits; attribution and derived-output policy review required",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    },
+    {
+      "key": "sofa_cushions_throws",
+      "attributionOriginal": "Procedural In-App",
+      "priorModel": null,
+      "sourceRights": "procedural in-app label; source code origin review",
+      "captureTreatment": "deny all model and alternate URLs; original dimension proxy where imported model branch, otherwise existing procedural source; runtime audit required"
+    }
+  ],
+  "standaloneTextures": [
+    {
+      "file": "public/tex/oak_n.jpg",
+      "originalHash": "0105b00001a4e04a6d9754b0a69096bb9f659082a1828ec86d24edac2210968c",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/oak_n_m.jpg",
+      "originalHash": "8ac1e8937757599a7a47b114cab46ffd6baf789346ca3af63f40f9bfd4947278",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/oak_r.jpg",
+      "originalHash": "c6ab677d3ff33e7d1f5194a1551785e5c477e834a7718bcae5c3ad6f3f0425ed",
+      "captureTreatment": "unreferenced oak roughness files denied; existing procedural oak roughness used"
+    },
+    {
+      "file": "public/tex/oak_r_m.jpg",
+      "originalHash": "67c44338d60b44cbae3088f3543a5ae512d0bb4ffa37ffea31c194de9e2d2496",
+      "captureTreatment": "unreferenced oak roughness files denied; existing procedural oak roughness used"
+    },
+    {
+      "file": "public/tex/teddy_d.jpg",
+      "originalHash": "3a10f41ec8f3d4f4d78d878e904a155cdb8a6c97a80f6e340a391649503470c4",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/teddy_d_m.jpg",
+      "originalHash": "b943c160e9434f3bcc303476bf3cbe3d82f564929bc39d7e7de47e5b73a2288b",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/teddy_n.jpg",
+      "originalHash": "58c358f665ae65f63497eda717a834ad542f38de1e5289beec7d46650525926b",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/teddy_n_m.jpg",
+      "originalHash": "9e14b3438a882a4581bc4791d8c1a73d295f2ef3b2e32ea3d2ed215f3749fa18",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/teddy_r.jpg",
+      "originalHash": "43a80e58eeec35b7a96b0d4b0b459569daf57a6e32c2f4f7944f40c133a49cd1",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/teddy_r_m.jpg",
+      "originalHash": "214103d9451f31d87a598ab3ba878290c28880f47dbdceb648335563c732c05d",
+      "captureTreatment": "original solid texel substitute; no image bytes"
+    },
+    {
+      "file": "public/tex/whitworth.jpg",
+      "originalHash": "f7cc9caee902b81f92a1c3c6a14c09b6203a566369a51c127a75283956648394",
+      "captureTreatment": "neutral solid texel then detached"
+    }
+  ]
+}
