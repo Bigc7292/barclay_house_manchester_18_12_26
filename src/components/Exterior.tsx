@@ -49,7 +49,7 @@ export function Exterior({
   touring: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState('Loading Barclay HouseÃ¢â‚¬Â¦');
+  const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
@@ -425,12 +425,12 @@ export function Exterior({
           }
         >
           <p className="font-mono text-[10px] tracking-[.18em] uppercase">
-            Manchester Ã‚Â· M1 5NG
+            Manchester · M1 5NG
           </p>
           <h2 className="sm:hidden mt-1 font-serif text-3xl sm:text-4xl">
             Barclay House
           </h2>
-          <p className="mt-1 text-xs">Project model Ã‚Â· Roof heights provisional</p>
+          <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
         </div>
       )}
       {status && (
@@ -443,7 +443,7 @@ export function Exterior({
             <button
               className="ml-3 text-amber-300"
               onClick={() => {
-                setStatus('Loading Barclay HouseÃ¢â‚¬Â¦');
+                setStatus('Loading Barclay House…');
                 setRetry((r) => r + 1);
               }}
             >
@@ -458,7 +458,7 @@ export function Exterior({
             'exterior-orbit-hint text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
-          Drag to rotate Ã‚Â· Scroll or pinch to zoom
+          Drag to rotate · Scroll or pinch to zoom
         </p>
         {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
