@@ -1,0 +1,873 @@
+[
+  {
+    "key": "coffee_table_candles",
+    "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf|0.19x0.16x0.08|uniform_box|bottom_center|0.0000",
+    "slots": 3,
+    "cloneTris": 125808,
+    "rgba8MipMiB": 74.667,
+    "textureSlots": 14,
+    "uniqueImages": 14,
+    "dimensionSlotCounts": {
+      "1024x1024": 14
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 773357,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 945596,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 866977,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 3,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 88579,
+        "roles": [
+          "materials[1].emissiveTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 4,
+        "source": 4,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 88579,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 5,
+        "source": 5,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 672717,
+        "roles": [
+          "materials[2].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 6,
+        "source": 6,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 983525,
+        "roles": [
+          "materials[2].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 7,
+        "source": 7,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 753959,
+        "roles": [
+          "materials[2].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 8,
+        "source": 8,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 175178,
+        "roles": [
+          "materials[3].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 9,
+        "source": 9,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 271273,
+        "roles": [
+          "materials[3].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 10,
+        "source": 10,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 288769,
+        "roles": [
+          "materials[3].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 11,
+        "source": 11,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 627197,
+        "roles": [
+          "materials[4].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 12,
+        "source": 12,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 942661,
+        "roles": [
+          "materials[4].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 13,
+        "source": 13,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 908699,
+        "roles": [
+          "materials[4].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "plant_floor_tall",
+    "masterKey": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf|0.58x1.25x0.58|uniform_box|bottom_center|0.0000",
+    "slots": 1,
+    "cloneTris": 176226,
+    "rgba8MipMiB": 32.0,
+    "textureSlots": 6,
+    "uniqueImages": 6,
+    "dimensionSlotCounts": {
+      "1024x1024": 6
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 200349,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 204900,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "encodedBytes": 173192,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 3,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 177105,
+        "roles": [
+          "materials[1].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 4,
+        "source": 4,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 124730,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 5,
+        "source": 5,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "encodedBytes": 91706,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "bedside_lamp",
+    "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416",
+    "slots": 6,
+    "cloneTris": 144612,
+    "rgba8MipMiB": 32.0,
+    "textureSlots": 6,
+    "uniqueImages": 3,
+    "dimensionSlotCounts": {
+      "1024x1024": 6
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 651826,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 702522,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 780379,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 651826,
+        "roles": [
+          "materials[1].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 4,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 702522,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 5,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 780379,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "floor_lamp",
+    "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000",
+    "slots": 3,
+    "cloneTris": 8832,
+    "rgba8MipMiB": 3.333,
+    "textureSlots": 4,
+    "uniqueImages": 4,
+    "dimensionSlotCounts": {
+      "256x256": 2,
+      "512x512": 2
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "encodedBytes": 1452,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          256,
+          256
+        ],
+        "mode": "RGB",
+        "encodedBytes": 19698,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "encodedBytes": 43227,
+        "roles": [
+          "materials[3].pbrMetallicRoughness.baseColorTexture",
+          "materials[4].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 3,
+        "dimensions": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "encodedBytes": 85461,
+        "roles": [
+          "materials[3].normalTexture",
+          "materials[4].normalTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "dining_pendant",
+    "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf|0.58x0.72x0.58|uniform_box|top_center|0.0000",
+    "slots": 3,
+    "cloneTris": 80580,
+    "rgba8MipMiB": 16.0,
+    "textureSlots": 3,
+    "uniqueImages": 3,
+    "dimensionSlotCounts": {
+      "1024x1024": 3
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 171686,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 86766,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 151301,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "plant_floor_medium",
+    "masterKey": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000",
+    "slots": 6,
+    "cloneTris": 418836,
+    "rgba8MipMiB": 32.0,
+    "textureSlots": 6,
+    "uniqueImages": 6,
+    "dimensionSlotCounts": {
+      "1024x1024": 6
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 108343,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 155244,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "encodedBytes": 114886,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 3,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 127232,
+        "roles": [
+          "materials[1].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 4,
+        "source": 4,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 167700,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 5,
+        "source": 5,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "encodedBytes": 102396,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "wall_art_secondary",
+    "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf|0.64x0.76x0.05|uniform_box|center|0.0000",
+    "slots": 4,
+    "cloneTris": 140408,
+    "rgba8MipMiB": 32.0,
+    "textureSlots": 6,
+    "uniqueImages": 6,
+    "dimensionSlotCounts": {
+      "1024x1024": 6
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 229904,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 216324,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "L",
+        "encodedBytes": 165509,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 3,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 51705,
+        "roles": [
+          "materials[1].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 4,
+        "source": 4,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 136007,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 5,
+        "source": 5,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 97678,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  },
+  {
+    "key": "street_lamp_heritage",
+    "masterKey": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf|0.72x3.65x0.45|uniform_box|bottom_center|0.0000",
+    "slots": 3,
+    "cloneTris": 91830,
+    "rgba8MipMiB": 48.0,
+    "textureSlots": 9,
+    "uniqueImages": 4,
+    "dimensionSlotCounts": {
+      "1024x1024": 9
+    },
+    "textures": [
+      {
+        "texture": 0,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 438623,
+        "roles": [
+          "materials[0].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 1,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 307889,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 2,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 664324,
+        "roles": [
+          "materials[0].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 3,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 438623,
+        "roles": [
+          "materials[1].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 4,
+        "source": 3,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 307889,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 5,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 664324,
+        "roles": [
+          "materials[1].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 6,
+        "source": 0,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 438623,
+        "roles": [
+          "materials[2].normalTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 7,
+        "source": 1,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 307889,
+        "roles": [
+          "materials[2].pbrMetallicRoughness.baseColorTexture"
+        ],
+        "sampler": 0
+      },
+      {
+        "texture": 8,
+        "source": 2,
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "encodedBytes": 664324,
+        "roles": [
+          "materials[2].pbrMetallicRoughness.metallicRoughnessTexture"
+        ],
+        "sampler": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "frameAt": 5440,
+    "renderMs": 3294.60000000149,
+    "collisionMs": 0,
+    "programs": 26,
+    "visibleLights": 5,
+    "draws": 1202,
+    "triangles": 273758,
+    "textures": 22,
+    "precedingInsertSlots": [],
+    "precedingAssetFamilyCounts": {}
+  },
+  {
+    "frameAt": 10551.79999999702,
+    "renderMs": 14639.39999999851,
+    "collisionMs": 0,
+    "programs": 45,
+    "visibleLights": 8,
+    "draws": 997,
+    "triangles": 650652,
+    "textures": 42,
+    "precedingInsertSlots": [
+      "g13_ctable",
+      "g12_ctable",
+      "g11_ctable",
+      "g13_tv_prop_0",
+      "g13_tv",
+      "g12_tv_prop_0",
+      "g12_tv",
+      "g11_tv_prop_0",
+      "g11_tv",
+      "g13_plant"
+    ],
+    "precedingAssetFamilyCounts": {
+      "coffee_table": 3,
+      "procedural": 3,
+      "tv_console": 3,
+      "plant_floor_tall": 1
+    }
+  },
+  {
+    "frameAt": 27170.10000000149,
+    "renderMs": 16348,
+    "collisionMs": 0,
+    "programs": 66,
+    "visibleLights": 11,
+    "draws": 722,
+    "triangles": 762892,
+    "textures": 62,
+    "precedingInsertSlots": [
+      "g13_floor_lamp",
+      "g12_floor_lamp",
+      "g11_floor_lamp"
+    ],
+    "precedingAssetFamilyCounts": {
+      "floor_lamp": 3
+    }
+  },
+  {
+    "frameAt": 43655.5,
+    "renderMs": 20615.79999999702,
+    "collisionMs": 0,
+    "programs": 86,
+    "visibleLights": 14,
+    "draws": 725,
+    "triangles": 842608,
+    "textures": 63,
+    "precedingInsertSlots": [
+      "g13_dining_pendant",
+      "g12_dining_pendant",
+      "g11_dining_pendant"
+    ],
+    "precedingAssetFamilyCounts": {
+      "dining_pendant": 3
+    }
+  },
+  {
+    "frameAt": 65645.29999999702,
+    "renderMs": 1236.6999999955297,
+    "collisionMs": 0,
+    "programs": 92,
+    "visibleLights": 14,
+    "draws": 751,
+    "triangles": 1435520,
+    "textures": 81,
+    "precedingInsertSlots": [
+      "ext_tree_01",
+      "ext_tree_04",
+      "ext_tree_07",
+      "ext_tree_09"
+    ],
+    "precedingAssetFamilyCounts": {
+      "canal_tree_oak": 4
+    }
+  },
+  {
+    "frameAt": 68582.39999999851,
+    "renderMs": 17160.60000000149,
+    "collisionMs": 0,
+    "programs": 103,
+    "visibleLights": 20,
+    "draws": 894,
+    "triangles": 1917434,
+    "textures": 102,
+    "precedingInsertSlots": [
+      "g13_bed1_ns_w_prop_0",
+      "g13_bed1_ns_e_prop_0",
+      "g13_bed2_ns_prop_0",
+      "g12_bed2_ns_prop_0",
+      "g12_bed1_ns_prop_0",
+      "g11_bed_ns_prop_0"
+    ],
+    "precedingAssetFamilyCounts": {
+      "bedside_lamp": 6
+    }
+  }
+]

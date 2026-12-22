@@ -1,0 +1,149 @@
+{
+  "cacheKeyRgba8MipMiB": 468.16666666666544,
+  "duplicates": [
+    {
+      "asset": "coffee_table_candles",
+      "hash": "72b1ef8a6ef2b37148cd9fceb9a239748a87b6866a833c9ae3ac98e1ca81f024",
+      "textures": [
+        [
+          3,
+          3,
+          "textures/brass_candleholders_flame_diff_1k.jpg",
+          0
+        ],
+        [
+          4,
+          4,
+          "textures/brass_candleholders_flame_diff_1k.jpg",
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "bedside_lamp",
+      "hash": "feefedc3835ecef3634e97a24977451671f8f57747a023f48cd14c84bc73513a",
+      "textures": [
+        [
+          0,
+          0,
+          "textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+          0
+        ],
+        [
+          3,
+          0,
+          "textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "bedside_lamp",
+      "hash": "159eb178aba3271bd555cbe07ca36431d8af9a006f0b8e9d8c67030cbdc9e4d3",
+      "textures": [
+        [
+          1,
+          1,
+          "textures/desk_lamp_arm_01_diff_1k.jpg",
+          0
+        ],
+        [
+          4,
+          1,
+          "textures/desk_lamp_arm_01_diff_1k.jpg",
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "bedside_lamp",
+      "hash": "206404c79fb7dcf8e2c4558c13544342f87d2190526231a1750c3c9adc256fbc",
+      "textures": [
+        [
+          2,
+          2,
+          "textures/desk_lamp_arm_01_arm_1k.jpg",
+          0
+        ],
+        [
+          5,
+          2,
+          "textures/desk_lamp_arm_01_arm_1k.jpg",
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "street_lamp_heritage",
+      "hash": "172af0fd7ed4999e9f520b9f56e1f357a6dba87adbd7b8aa87e0a0b95840c63d",
+      "textures": [
+        [
+          0,
+          0,
+          "textures/street_lamp_01_nor_gl_1k.jpg",
+          0
+        ],
+        [
+          3,
+          0,
+          "textures/street_lamp_01_nor_gl_1k.jpg",
+          0
+        ],
+        [
+          6,
+          0,
+          "textures/street_lamp_01_nor_gl_1k.jpg",
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "street_lamp_heritage",
+      "hash": "3e9d3471b33eb1f8075ed741c2b1932103598626d057ca12ef38005ea5fcb165",
+      "textures": [
+        [
+          1,
+          1,
+          "textures/street_lamp_01_diff_1k.jpg",
+          0
+        ],
+        [
+          4,
+          3,
+          "textures/street_lamp_01_diff_1k.jpg",
+          0
+        ],
+        [
+          7,
+          1,
+          "textures/street_lamp_01_diff_1k.jpg",
+          0
+        ]
+      ]
+    },
+    {
+      "asset": "street_lamp_heritage",
+      "hash": "4b5487a6c7ee300c3cf5449629e01c35409e5c7ac1695edb9fe69d4821853c7c",
+      "textures": [
+        [
+          2,
+          2,
+          "textures/street_lamp_01_arm_1k.jpg",
+          0
+        ],
+        [
+          5,
+          2,
+          "textures/street_lamp_01_arm_1k.jpg",
+          0
+        ],
+        [
+          8,
+          2,
+          "textures/street_lamp_01_arm_1k.jpg",
+          0
+        ]
+      ]
+    }
+  ]
+}

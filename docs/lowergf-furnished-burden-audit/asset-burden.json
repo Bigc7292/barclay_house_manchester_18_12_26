@@ -1,0 +1,2096 @@
+{
+  "masters": 46,
+  "urls": 45,
+  "slots": 174,
+  "uniquePrimaryReferencedBytes": 44628710,
+  "sumPerMasterRGBA8MipBytes": 546832387,
+  "allCloneDraws": 549,
+  "allCloneTris": 1941875,
+  "families": {
+    "living-dining": {
+      "masters": 6,
+      "slots": 27,
+      "cloneDraws": 45,
+      "cloneTris": 96537,
+      "sourceMasterTransferBytes": 2668884,
+      "rgba8MipBytes": 58720256,
+      "materials": 9,
+      "textures": 15
+    },
+    "lighting-art-decor": {
+      "masters": 9,
+      "slots": 40,
+      "cloneDraws": 89,
+      "cloneTris": 584762,
+      "sourceMasterTransferBytes": 22319222,
+      "rgba8MipBytes": 249561088,
+      "materials": 22,
+      "textures": 48
+    },
+    "plants": {
+      "masters": 3,
+      "slots": 10,
+      "cloneDraws": 25,
+      "cloneTris": 602910,
+      "sourceMasterTransferBytes": 10542393,
+      "rgba8MipBytes": 83886080,
+      "materials": 5,
+      "textures": 15
+    },
+    "bedrooms-storage": {
+      "masters": 5,
+      "slots": 20,
+      "cloneDraws": 74,
+      "cloneTris": 149747,
+      "sourceMasterTransferBytes": 2403565,
+      "rgba8MipBytes": 42642091,
+      "materials": 14,
+      "textures": 14
+    },
+    "bathrooms": {
+      "masters": 6,
+      "slots": 21,
+      "cloneDraws": 102,
+      "cloneTris": 55245,
+      "sourceMasterTransferBytes": 501464,
+      "rgba8MipBytes": 3495254,
+      "materials": 27,
+      "textures": 4
+    },
+    "mirrors": {
+      "masters": 2,
+      "slots": 8,
+      "cloneDraws": 8,
+      "cloneTris": 113968,
+      "sourceMasterTransferBytes": 1354790,
+      "rgba8MipBytes": 33554432,
+      "materials": 2,
+      "textures": 6
+    },
+    "kitchen-appliances": {
+      "masters": 10,
+      "slots": 30,
+      "cloneDraws": 159,
+      "cloneTris": 85740,
+      "sourceMasterTransferBytes": 958784,
+      "rgba8MipBytes": 8563372,
+      "materials": 52,
+      "textures": 20
+    },
+    "exterior": {
+      "masters": 5,
+      "slots": 18,
+      "cloneDraws": 47,
+      "cloneTris": 252966,
+      "sourceMasterTransferBytes": 4557003,
+      "rgba8MipBytes": 66409814,
+      "materials": 13,
+      "textures": 22
+    }
+  },
+  "rows": [
+    {
+      "key": "sofa_main",
+      "category": "living-dining",
+      "url": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+      "masterKey": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf|1.92x0.84x0.84|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_sofa",
+        "g12_sofa",
+        "g11_sofa"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 4101,
+      "vertsPerClone": 2708,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 518089,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 154517
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 134925
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 114593
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 12303
+    },
+    {
+      "key": "coffee_table",
+      "category": "living-dining",
+      "url": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf",
+      "masterKey": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf|1.14x0.43x0.72|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_ctable",
+        "g12_ctable",
+        "g11_ctable"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 10404,
+      "vertsPerClone": 6927,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 957992,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 168414
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 196775
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 194521
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 31212
+    },
+    {
+      "key": "coffee_table_bowl",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf|0.28x0.09x0.28|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_ctable_prop_0",
+        "g12_ctable_prop_0",
+        "g11_ctable_prop_0"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 14122,
+      "vertsPerClone": 7385,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 1823396,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 597196
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 450565
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 451613
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 42366
+    },
+    {
+      "key": "coffee_table_bowl_small",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf|0.15x0.08x0.15|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_ctable_prop_1",
+        "g12_ctable_prop_1",
+        "g11_ctable_prop_1"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 4666,
+      "vertsPerClone": 2755,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 2511525,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 816221
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 805338
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 770851
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 13998
+    },
+    {
+      "key": "coffee_table_candles",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf|0.19x0.16x0.08|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_ctable_prop_2",
+        "g12_ctable_prop_2",
+        "g11_ctable_prop_2"
+      ],
+      "drawsPerClone": 7,
+      "trisPerClone": 41936,
+      "vertsPerClone": 29296,
+      "materials": 5,
+      "textures": 14,
+      "images": 14,
+      "rgba8MipBytes": 78293675,
+      "sourceTransferBytes": 9503206,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 773357
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 945596
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 866977
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 88579
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 88579
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 672717
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 983525
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 753959
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 175178
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 271273
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 288769
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 627197
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 942661
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 908699
+        }
+      ],
+      "extensions": [
+        "KHR_materials_specular",
+        "KHR_materials_ior"
+      ],
+      "cloneDraws": 21,
+      "cloneTris": 125808
+    },
+    {
+      "key": "tv_console",
+      "category": "living-dining",
+      "url": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+      "masterKey": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf|1.4x0.74x0.44|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_tv",
+        "g12_tv",
+        "g11_tv"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 7566,
+      "vertsPerClone": 5506,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 740847,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 212243
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 146853
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 157280
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 22698
+    },
+    {
+      "key": "soundbar",
+      "category": "living-dining",
+      "url": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+      "masterKey": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb|0.76x0.068x0.09|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_tv_prop_1",
+        "g12_tv_prop_1",
+        "g11_tv_prop_1"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 568,
+      "vertsPerClone": 1185,
+      "materials": 3,
+      "textures": 0,
+      "images": 0,
+      "rgba8MipBytes": 0,
+      "sourceTransferBytes": 25256,
+      "imagesInfo": [],
+      "extensions": [
+        "KHR_mesh_quantization"
+      ],
+      "cloneDraws": 9,
+      "cloneTris": 1704
+    },
+    {
+      "key": "plant_floor_tall",
+      "category": "plants",
+      "url": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf",
+      "masterKey": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf|0.58x1.25x0.58|uniform_box|bottom_center|0.0000",
+      "slots": 1,
+      "slotIds": [
+        "g13_plant"
+      ],
+      "drawsPerClone": 4,
+      "trisPerClone": 176226,
+      "vertsPerClone": 113951,
+      "materials": 2,
+      "textures": 6,
+      "images": 6,
+      "rgba8MipBytes": 33554432,
+      "sourceTransferBytes": 6325568,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 200349
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 204900
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "L",
+          "bytes": 173192
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 177105
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 124730
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "L",
+          "bytes": 91706
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 4,
+      "cloneTris": 176226
+    },
+    {
+      "key": "dining_table",
+      "category": "living-dining",
+      "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb|1.34x0.75x0.84|exact_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_dining",
+        "g12_dining",
+        "g11_dining"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 1052,
+      "vertsPerClone": 864,
+      "materials": 1,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 2796203,
+      "sourceTransferBytes": 113740,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 20426
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 43617
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 3156
+    },
+    {
+      "key": "dining_vase",
+      "category": "plants",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf|0.11x0.23x0.11|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_dining_prop_0",
+        "g12_dining_prop_0",
+        "g11_dining_prop_0"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 2616,
+      "vertsPerClone": 1545,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 1581771,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 465274
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 565652
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 482887
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 7848
+    },
+    {
+      "key": "dining_chair",
+      "category": "living-dining",
+      "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+      "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000",
+      "slots": 12,
+      "slotIds": [
+        "g13_dining_prop_1",
+        "g13_dining_prop_2",
+        "g13_dining_prop_3",
+        "g13_dining_prop_4",
+        "g12_dining_prop_1",
+        "g12_dining_prop_2",
+        "g12_dining_prop_3",
+        "g12_dining_prop_4",
+        "g11_dining_prop_1",
+        "g11_dining_prop_2",
+        "g11_dining_prop_3",
+        "g11_dining_prop_4"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 2122,
+      "vertsPerClone": 1857,
+      "materials": 2,
+      "textures": 4,
+      "images": 4,
+      "rgba8MipBytes": 5592405,
+      "sourceTransferBytes": 312960,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 50468
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 93398
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 20426
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 43617
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 24,
+      "cloneTris": 25464
+    },
+    {
+      "key": "dining_plate",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000",
+      "slots": 12,
+      "slotIds": [
+        "g13_dining_prop_5",
+        "g13_dining_prop_6",
+        "g13_dining_prop_7",
+        "g13_dining_prop_8",
+        "g12_dining_prop_5",
+        "g12_dining_prop_6",
+        "g12_dining_prop_7",
+        "g12_dining_prop_8",
+        "g11_dining_prop_5",
+        "g11_dining_prop_6",
+        "g11_dining_prop_7",
+        "g11_dining_prop_8"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 2112,
+      "vertsPerClone": 1234,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 1564397,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 582309
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 476516
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 450417
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 25344
+    },
+    {
+      "key": "double_bed",
+      "category": "bedrooms-storage",
+      "url": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+      "masterKey": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf|1.52x1.44x2.02|uniform_box|bottom_center|0.0000",
+      "slots": 5,
+      "slotIds": [
+        "g13_bed1",
+        "g13_bed2",
+        "g12_bed2",
+        "g12_bed1",
+        "g11_bed"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 18745,
+      "vertsPerClone": 17068,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 1155367,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 196568
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 116672
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 180642
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 5,
+      "cloneTris": 93725
+    },
+    {
+      "key": "bedside_nightstand",
+      "category": "bedrooms-storage",
+      "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+      "masterKey": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000",
+      "slots": 6,
+      "slotIds": [
+        "g13_bed1_ns_w",
+        "g13_bed1_ns_e",
+        "g13_bed2_ns",
+        "g12_bed2_ns",
+        "g12_bed1_ns",
+        "g11_bed_ns"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 2002,
+      "vertsPerClone": 1771,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 445094,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 154306
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 107526
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 111670
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 6,
+      "cloneTris": 12012
+    },
+    {
+      "key": "bedside_lamp",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416",
+      "slots": 6,
+      "slotIds": [
+        "g13_bed1_ns_w_prop_0",
+        "g13_bed1_ns_e_prop_0",
+        "g13_bed2_ns_prop_0",
+        "g12_bed2_ns_prop_0",
+        "g12_bed1_ns_prop_0",
+        "g11_bed_ns_prop_0"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 24102,
+      "vertsPerClone": 18506,
+      "materials": 2,
+      "textures": 6,
+      "images": 3,
+      "rgba8MipBytes": 33554432,
+      "sourceTransferBytes": 2876233,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 651826
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 702522
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 780379
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 144612
+    },
+    {
+      "key": "fitted_wardrobe",
+      "category": "bedrooms-storage",
+      "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000",
+      "slots": 5,
+      "slotIds": [
+        "g13_wardrobe1",
+        "g13_wardrobe2",
+        "g12_wardrobe2",
+        "g12_wardrobe1",
+        "g11_wardrobe"
+      ],
+      "drawsPerClone": 7,
+      "trisPerClone": 5616,
+      "vertsPerClone": 4799,
+      "materials": 4,
+      "textures": 4,
+      "images": 4,
+      "rgba8MipBytes": 5592405,
+      "sourceTransferBytes": 369980,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 20426
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 43617
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 15619
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 43463
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 35,
+      "cloneTris": 28080
+    },
+    {
+      "key": "bathtub",
+      "category": "bathrooms",
+      "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "masterKey": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb|1.44x0.62x0.72|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_bath_tub",
+        "g12_bath_tub",
+        "g11_bath_tub"
+      ],
+      "drawsPerClone": 5,
+      "trisPerClone": 1996,
+      "vertsPerClone": 1665,
+      "materials": 5,
+      "textures": 0,
+      "images": 0,
+      "rgba8MipBytes": 0,
+      "sourceTransferBytes": 56072,
+      "imagesInfo": [],
+      "extensions": [],
+      "cloneDraws": 15,
+      "cloneTris": 5988
+    },
+    {
+      "key": "bath_soap_set",
+      "category": "bathrooms",
+      "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+      "masterKey": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000",
+      "slots": 6,
+      "slotIds": [
+        "g13_bath_tub_prop_0",
+        "g13_bath_vanity_prop_1",
+        "g12_bath_tub_prop_0",
+        "g12_bath_vanity_prop_1",
+        "g11_bath_tub_prop_0",
+        "g11_bath_vanity_prop_1"
+      ],
+      "drawsPerClone": 7,
+      "trisPerClone": 2960,
+      "vertsPerClone": 2058,
+      "materials": 7,
+      "textures": 0,
+      "images": 0,
+      "rgba8MipBytes": 0,
+      "sourceTransferBytes": 72868,
+      "imagesInfo": [],
+      "extensions": [],
+      "cloneDraws": 42,
+      "cloneTris": 17760
+    },
+    {
+      "key": "vanity_basin",
+      "category": "bathrooms",
+      "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+      "masterKey": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb|0.64x0.92x0.46|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_bath_vanity",
+        "g12_bath_vanity",
+        "g11_bath_vanity"
+      ],
+      "drawsPerClone": 6,
+      "trisPerClone": 3103,
+      "vertsPerClone": 2323,
+      "materials": 6,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 2796203,
+      "sourceTransferBytes": 146016,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 20990
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 37869
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 18,
+      "cloneTris": 9309
+    },
+    {
+      "key": "wall_mirror_bath",
+      "category": "mirrors",
+      "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+      "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_bath_vanity_prop_0",
+        "g12_bath_vanity_prop_0",
+        "g11_bath_vanity_prop_0"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 14246,
+      "vertsPerClone": 8978,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 677395,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 59073
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 115752
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 126947
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 3,
+      "cloneTris": 42738
+    },
+    {
+      "key": "toilet_wc",
+      "category": "bathrooms",
+      "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+      "masterKey": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb|0.4x0.8x0.62|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_bath_wc",
+        "g12_bath_wc",
+        "g11_bath_wc"
+      ],
+      "drawsPerClone": 4,
+      "trisPerClone": 3284,
+      "vertsPerClone": 2230,
+      "materials": 4,
+      "textures": 0,
+      "images": 0,
+      "rgba8MipBytes": 0,
+      "sourceTransferBytes": 76708,
+      "imagesInfo": [],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 9852
+    },
+    {
+      "key": "bath_toilet_roll_holder",
+      "category": "bathrooms",
+      "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+      "masterKey": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb|0.18x0.15x0.12|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_bath_wc_prop_0",
+        "g12_bath_wc_prop_0",
+        "g11_bath_wc_prop_0"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 1324,
+      "vertsPerClone": 1016,
+      "materials": 3,
+      "textures": 0,
+      "images": 0,
+      "rgba8MipBytes": 0,
+      "sourceTransferBytes": 35172,
+      "imagesInfo": [],
+      "extensions": [],
+      "cloneDraws": 9,
+      "cloneTris": 3972
+    },
+    {
+      "key": "kitchen_range_cooker",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_range_cooker",
+        "g12_range_cooker",
+        "g11_range_cooker"
+      ],
+      "drawsPerClone": 6,
+      "trisPerClone": 3199,
+      "vertsPerClone": 3021,
+      "materials": 7,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 873813,
+      "sourceTransferBytes": 114336,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        },
+        {
+          "w": 256,
+          "h": 128,
+          "mode": "P",
+          "bytes": 2063
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 18,
+      "cloneTris": 9597
+    },
+    {
+      "key": "cooker_hood",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb|0.6x0.92x0.48|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_cooker_hood",
+        "g12_cooker_hood",
+        "g11_cooker_hood"
+      ],
+      "drawsPerClone": 4,
+      "trisPerClone": 1740,
+      "vertsPerClone": 1132,
+      "materials": 4,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 51736,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 5220
+    },
+    {
+      "key": "fridge_freezer",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb|0.64x1.8x0.64|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_fridge_freezer",
+        "g12_fridge_freezer",
+        "g11_fridge_freezer"
+      ],
+      "drawsPerClone": 4,
+      "trisPerClone": 1264,
+      "vertsPerClone": 1132,
+      "materials": 4,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 58144,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 3792
+    },
+    {
+      "key": "kitchen_washing_machine",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb|0.6x0.85x0.62|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_washing_machine",
+        "g12_washing_machine",
+        "g11_washing_machine"
+      ],
+      "drawsPerClone": 9,
+      "trisPerClone": 6423,
+      "vertsPerClone": 4171,
+      "materials": 10,
+      "textures": 1,
+      "images": 1,
+      "rgba8MipBytes": 174763,
+      "sourceTransferBytes": 148204,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 128,
+          "mode": "P",
+          "bytes": 2063
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 27,
+      "cloneTris": 19269
+    },
+    {
+      "key": "dishwasher_integrated",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb|0.59x0.82x0.58|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_dishwasher",
+        "g12_dishwasher",
+        "g11_dishwasher"
+      ],
+      "drawsPerClone": 7,
+      "trisPerClone": 2776,
+      "vertsPerClone": 8328,
+      "materials": 3,
+      "textures": 0,
+      "images": 0,
+      "rgba8MipBytes": 0,
+      "sourceTransferBytes": 116580,
+      "imagesInfo": [],
+      "extensions": [
+        "KHR_mesh_quantization"
+      ],
+      "cloneDraws": 21,
+      "cloneTris": 8328
+    },
+    {
+      "key": "kitchen_microwave",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_microwave",
+        "g12_microwave",
+        "g11_microwave"
+      ],
+      "drawsPerClone": 6,
+      "trisPerClone": 4524,
+      "vertsPerClone": 2518,
+      "materials": 7,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 873813,
+      "sourceTransferBytes": 104372,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        },
+        {
+          "w": 256,
+          "h": 128,
+          "mode": "P",
+          "bytes": 2063
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 18,
+      "cloneTris": 13572
+    },
+    {
+      "key": "kitchen_kettle",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb|0.22x0.24x0.18|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_kettle",
+        "g12_kettle",
+        "g11_kettle"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 1580,
+      "vertsPerClone": 1237,
+      "materials": 3,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 56120,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 9,
+      "cloneTris": 4740
+    },
+    {
+      "key": "toaster",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb|0.28x0.18x0.16|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_toaster",
+        "g12_toaster",
+        "g11_toaster"
+      ],
+      "drawsPerClone": 4,
+      "trisPerClone": 2084,
+      "vertsPerClone": 1306,
+      "materials": 4,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 66040,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 6252
+    },
+    {
+      "key": "espresso_machine",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb|0.26x0.32x0.34|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_espresso",
+        "g12_espresso",
+        "g11_espresso"
+      ],
+      "drawsPerClone": 7,
+      "trisPerClone": 3164,
+      "vertsPerClone": 3088,
+      "materials": 7,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 1048576,
+      "sourceTransferBytes": 122444,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 3081
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 713
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 8374
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 21,
+      "cloneTris": 9492
+    },
+    {
+      "key": "kitchen_cutting_board",
+      "category": "kitchen-appliances",
+      "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+      "masterKey": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb|0.36x0.03x0.24|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_chopping_board",
+        "g12_chopping_board",
+        "g11_chopping_board"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 1826,
+      "vertsPerClone": 1201,
+      "materials": 3,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 2796203,
+      "sourceTransferBytes": 120808,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 21360
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 46880
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 9,
+      "cloneTris": 5478
+    },
+    {
+      "key": "floor_lamp",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+      "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_floor_lamp",
+        "g12_floor_lamp",
+        "g11_floor_lamp"
+      ],
+      "drawsPerClone": 6,
+      "trisPerClone": 2944,
+      "vertsPerClone": 3139,
+      "materials": 6,
+      "textures": 4,
+      "images": 4,
+      "rgba8MipBytes": 3495253,
+      "sourceTransferBytes": 263760,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 1452
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 19698
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 43227
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 85461
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 18,
+      "cloneTris": 8832
+    },
+    {
+      "key": "dining_pendant",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf|0.58x0.72x0.58|uniform_box|top_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_dining_pendant",
+        "g12_dining_pendant",
+        "g11_dining_pendant"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 26860,
+      "vertsPerClone": 22842,
+      "materials": 2,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 1306537,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 171686
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 86766
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 151301
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 6,
+      "cloneTris": 80580
+    },
+    {
+      "key": "wall_art_primary",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf|0.78x0.62x0.04|uniform_box|center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_art_primary",
+        "g12_art_primary",
+        "g11_art_primary"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 938,
+      "vertsPerClone": 635,
+      "materials": 2,
+      "textures": 6,
+      "images": 6,
+      "rgba8MipBytes": 33554432,
+      "sourceTransferBytes": 741777,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 216212
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 150435
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "L",
+          "bytes": 119837
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 52182
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 100534
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 71299
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 6,
+      "cloneTris": 2814
+    },
+    {
+      "key": "plant_floor_medium",
+      "category": "plants",
+      "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+      "masterKey": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000",
+      "slots": 6,
+      "slotIds": [
+        "g13_bed1_plant",
+        "g13_bed2_plant",
+        "g12_plant_lounge",
+        "g12_bed2_plant",
+        "g12_bed1_plant",
+        "g11_bed_plant"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 69806,
+      "vertsPerClone": 44794,
+      "materials": 2,
+      "textures": 6,
+      "images": 6,
+      "rgba8MipBytes": 33554432,
+      "sourceTransferBytes": 2635054,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 108343
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 155244
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "L",
+          "bytes": 114886
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 127232
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 167700
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "L",
+          "bytes": 102396
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 18,
+      "cloneTris": 418836
+    },
+    {
+      "key": "wall_mirror_full",
+      "category": "mirrors",
+      "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+      "masterKey": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000",
+      "slots": 5,
+      "slotIds": [
+        "g13_bed1_mirror",
+        "g13_bed2_mirror",
+        "g12_bed2_mirror",
+        "g12_bed1_mirror",
+        "g11_bed_mirror"
+      ],
+      "drawsPerClone": 1,
+      "trisPerClone": 14246,
+      "vertsPerClone": 8978,
+      "materials": 1,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 16777216,
+      "sourceTransferBytes": 677395,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 59073
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 115752
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 126947
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 5,
+      "cloneTris": 71230
+    },
+    {
+      "key": "wall_art_secondary",
+      "category": "lighting-art-decor",
+      "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+      "masterKey": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf|0.64x0.76x0.05|uniform_box|center|0.0000",
+      "slots": 4,
+      "slotIds": [
+        "g13_bed1_art",
+        "g13_bed2_art",
+        "g12_bed1_art",
+        "g11_bed_art"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 35102,
+      "vertsPerClone": 19228,
+      "materials": 2,
+      "textures": 6,
+      "images": 6,
+      "rgba8MipBytes": 33554432,
+      "sourceTransferBytes": 1728391,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 229904
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 216324
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "L",
+          "bytes": 165509
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 51705
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 136007
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 97678
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 8,
+      "cloneTris": 140408
+    },
+    {
+      "key": "study_desk",
+      "category": "bedrooms-storage",
+      "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+      "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb|1.05x0.75x0.54|exact_box|bottom_center|0.0000",
+      "slots": 2,
+      "slotIds": [
+        "g13_bed2_desk",
+        "g12_bed2_desk"
+      ],
+      "drawsPerClone": 8,
+      "trisPerClone": 2229,
+      "vertsPerClone": 2226,
+      "materials": 3,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 119220,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 1452
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 19698
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 16,
+      "cloneTris": 4458
+    },
+    {
+      "key": "study_chair",
+      "category": "bedrooms-storage",
+      "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+      "masterKey": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb|0.56x0.96x0.58|uniform_box|bottom_center|0.0000",
+      "slots": 2,
+      "slotIds": [
+        "g13_bed2_chair",
+        "g12_bed2_chair"
+      ],
+      "drawsPerClone": 6,
+      "trisPerClone": 5736,
+      "vertsPerClone": 4219,
+      "materials": 5,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 2796203,
+      "sourceTransferBytes": 313904,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 39758
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 116378
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 11472
+    },
+    {
+      "key": "towel_rail",
+      "category": "bathrooms",
+      "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+      "masterKey": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb|0.54x1.24x0.08|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "g13_bath_towel_rail",
+        "g12_bath_towel_rail",
+        "g11_bath_towel_rail"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 2788,
+      "vertsPerClone": 2492,
+      "materials": 2,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 114628,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 7794
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 20820
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 6,
+      "cloneTris": 8364
+    },
+    {
+      "key": "street_lamp_heritage",
+      "category": "exterior",
+      "url": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+      "masterKey": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf|0.72x3.65x0.45|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "ext_lamp_towpath_w",
+        "ext_lamp_towpath_c",
+        "ext_lamp_towpath_e"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 30610,
+      "vertsPerClone": 17664,
+      "materials": 3,
+      "textures": 9,
+      "images": 4,
+      "rgba8MipBytes": 50331648,
+      "sourceTransferBytes": 2166515,
+      "imagesInfo": [
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 438623
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 307889
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 664324
+        },
+        {
+          "w": 1024,
+          "h": 1024,
+          "mode": "RGB",
+          "bytes": 307889
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 9,
+      "cloneTris": 91830
+    },
+    {
+      "key": "path_bollard",
+      "category": "exterior",
+      "url": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+      "masterKey": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb|0.24x0.85x0.24|uniform_box|bottom_center|0.0000",
+      "slots": 4,
+      "slotIds": [
+        "ext_bollard_1",
+        "ext_bollard_2",
+        "ext_bollard_3",
+        "ext_bollard_4"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 648,
+      "vertsPerClone": 603,
+      "materials": 3,
+      "textures": 2,
+      "images": 2,
+      "rgba8MipBytes": 699051,
+      "sourceTransferBytes": 52256,
+      "imagesInfo": [
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 5443
+        },
+        {
+          "w": 256,
+          "h": 256,
+          "mode": "RGB",
+          "bytes": 22096
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 2592
+    },
+    {
+      "key": "canal_tree_oak",
+      "category": "exterior",
+      "url": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+      "masterKey": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb|5.4x5.2x5|uniform_box|bottom_center|0.0000",
+      "slots": 4,
+      "slotIds": [
+        "ext_tree_01",
+        "ext_tree_04",
+        "ext_tree_07",
+        "ext_tree_09"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 13064,
+      "vertsPerClone": 11592,
+      "materials": 2,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 4194304,
+      "sourceTransferBytes": 718888,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 30132
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 69497
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "P",
+          "bytes": 36818
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 8,
+      "cloneTris": 52256
+    },
+    {
+      "key": "canal_tree_willow",
+      "category": "exterior",
+      "url": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+      "masterKey": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb|5.2x5x5|uniform_box|bottom_center|0.0000",
+      "slots": 3,
+      "slotIds": [
+        "ext_tree_02",
+        "ext_tree_06",
+        "ext_tree_10"
+      ],
+      "drawsPerClone": 2,
+      "trisPerClone": 23360,
+      "vertsPerClone": 16039,
+      "materials": 2,
+      "textures": 3,
+      "images": 3,
+      "rgba8MipBytes": 4194304,
+      "sourceTransferBytes": 939604,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 32153
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 69494
+        },
+        {
+          "w": 1024,
+          "h": 256,
+          "mode": "P",
+          "bytes": 79829
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 6,
+      "cloneTris": 70080
+    },
+    {
+      "key": "canal_tree_birch",
+      "category": "exterior",
+      "url": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+      "masterKey": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb|4.2x5.8x4.2|uniform_box|bottom_center|0.0000",
+      "slots": 4,
+      "slotIds": [
+        "ext_tree_03",
+        "ext_tree_05",
+        "ext_tree_08",
+        "ext_tree_11"
+      ],
+      "drawsPerClone": 3,
+      "trisPerClone": 9052,
+      "vertsPerClone": 9749,
+      "materials": 3,
+      "textures": 5,
+      "images": 5,
+      "rgba8MipBytes": 6990507,
+      "sourceTransferBytes": 679740,
+      "imagesInfo": [
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 39970
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 58172
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 25001
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "RGB",
+          "bytes": 48881
+        },
+        {
+          "w": 512,
+          "h": 512,
+          "mode": "P",
+          "bytes": 33567
+        }
+      ],
+      "extensions": [],
+      "cloneDraws": 12,
+      "cloneTris": 36208
+    }
+  ]
+}

@@ -1,0 +1,1562 @@
+[
+  {
+    "id": "g13_sofa",
+    "key": "sofa_main",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/sofa.glb"
+    ],
+    "k": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf|1.92x0.84x0.84|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_ctable",
+    "key": "coffee_table",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/coffee-table.glb"
+    ],
+    "k": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf|1.14x0.43x0.72|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_ctable_prop_0",
+    "key": "coffee_table_bowl",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf|0.28x0.09x0.28|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_ctable_prop_1",
+    "key": "coffee_table_bowl_small",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf|0.15x0.08x0.15|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_ctable_prop_2",
+    "key": "coffee_table_candles",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf|0.19x0.16x0.08|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_tv",
+    "key": "tv_console",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf|1.4x0.74x0.44|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_tv_prop_1",
+    "key": "soundbar",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb|0.76x0.068x0.09|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_plant",
+    "key": "plant_floor_tall",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/vinish-garden/garden/terracotta-pots.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf|0.58x1.25x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining",
+    "key": "dining_table",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenTable_02/WoodenTable_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb|1.34x0.75x0.84|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_0",
+    "key": "dining_vase",
+    "category": "plants",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+      "/models/barclay-house/plants/polyhaven/brass_vase_04/brass_vase_04_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf|0.11x0.23x0.11|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_1",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_2",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_3",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_4",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_5",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_6",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_7",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_prop_8",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed1",
+    "key": "double_bed",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/double-bed.glb"
+    ],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf|1.52x1.44x2.02|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed1_ns_w",
+    "key": "bedside_nightstand",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed1_ns_w_prop_0",
+    "key": "bedside_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416"
+  },
+  {
+    "id": "g13_bed1_ns_e",
+    "key": "bedside_nightstand",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed1_ns_e_prop_0",
+    "key": "bedside_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416"
+  },
+  {
+    "id": "g13_wardrobe1",
+    "key": "fitted_wardrobe",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+    "alternates": [
+      "/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/GothicCabinet_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2",
+    "key": "double_bed",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/double-bed.glb"
+    ],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf|1.52x1.44x2.02|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2_ns",
+    "key": "bedside_nightstand",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2_ns_prop_0",
+    "key": "bedside_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416"
+  },
+  {
+    "id": "g13_wardrobe2",
+    "key": "fitted_wardrobe",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+    "alternates": [
+      "/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/GothicCabinet_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_tub",
+    "key": "bathtub",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb|1.44x0.62x0.72|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_tub_prop_0",
+    "key": "bath_soap_set",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_vanity",
+    "key": "vanity_basin",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+    "alternates": [
+      "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/pedestal-basin.glb"
+    ],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb|0.64x0.92x0.46|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_vanity_prop_0",
+    "key": "wall_mirror_bath",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/mirror-cabinet.glb"
+    ],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_vanity_prop_1",
+    "key": "bath_soap_set",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_wc",
+    "key": "toilet_wc",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb|0.4x0.8x0.62|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bath_wc_prop_0",
+    "key": "bath_toilet_roll_holder",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb|0.18x0.15x0.12|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_tv",
+    "key": "tv_console",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf|1.4x0.74x0.44|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_tv_prop_1",
+    "key": "soundbar",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb|0.76x0.068x0.09|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_ctable",
+    "key": "coffee_table",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/coffee-table.glb"
+    ],
+    "k": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf|1.14x0.43x0.72|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_ctable_prop_0",
+    "key": "coffee_table_bowl",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf|0.28x0.09x0.28|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_ctable_prop_1",
+    "key": "coffee_table_bowl_small",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf|0.15x0.08x0.15|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_ctable_prop_2",
+    "key": "coffee_table_candles",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf|0.19x0.16x0.08|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_sofa",
+    "key": "sofa_main",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/sofa.glb"
+    ],
+    "k": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf|1.92x0.84x0.84|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining",
+    "key": "dining_table",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenTable_02/WoodenTable_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb|1.34x0.75x0.84|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_0",
+    "key": "dining_vase",
+    "category": "plants",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+      "/models/barclay-house/plants/polyhaven/brass_vase_04/brass_vase_04_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf|0.11x0.23x0.11|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_1",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_2",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_3",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_4",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_5",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_6",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_7",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_prop_8",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed2",
+    "key": "double_bed",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/double-bed.glb"
+    ],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf|1.52x1.44x2.02|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed2_ns",
+    "key": "bedside_nightstand",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed2_ns_prop_0",
+    "key": "bedside_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416"
+  },
+  {
+    "id": "g12_wardrobe2",
+    "key": "fitted_wardrobe",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+    "alternates": [
+      "/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/GothicCabinet_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed1",
+    "key": "double_bed",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/double-bed.glb"
+    ],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf|1.52x1.44x2.02|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed1_ns",
+    "key": "bedside_nightstand",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed1_ns_prop_0",
+    "key": "bedside_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416"
+  },
+  {
+    "id": "g12_wardrobe1",
+    "key": "fitted_wardrobe",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+    "alternates": [
+      "/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/GothicCabinet_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_tub",
+    "key": "bathtub",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb|1.44x0.62x0.72|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_tub_prop_0",
+    "key": "bath_soap_set",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_vanity",
+    "key": "vanity_basin",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+    "alternates": [
+      "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/pedestal-basin.glb"
+    ],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb|0.64x0.92x0.46|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_vanity_prop_0",
+    "key": "wall_mirror_bath",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/mirror-cabinet.glb"
+    ],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_vanity_prop_1",
+    "key": "bath_soap_set",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_wc",
+    "key": "toilet_wc",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb|0.4x0.8x0.62|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bath_wc_prop_0",
+    "key": "bath_toilet_roll_holder",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb|0.18x0.15x0.12|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_tv",
+    "key": "tv_console",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf|1.4x0.74x0.44|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_tv_prop_1",
+    "key": "soundbar",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb|0.76x0.068x0.09|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_ctable",
+    "key": "coffee_table",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/coffee-table.glb"
+    ],
+    "k": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf|1.14x0.43x0.72|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_ctable_prop_0",
+    "key": "coffee_table_bowl",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01_1k.gltf|0.28x0.09x0.28|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_ctable_prop_1",
+    "key": "coffee_table_bowl_small",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02_1k.gltf|0.15x0.08x0.15|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_ctable_prop_2",
+    "key": "coffee_table_candles",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders_1k.gltf|0.19x0.16x0.08|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_sofa",
+    "key": "sofa_main",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/sofa.glb"
+    ],
+    "k": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf|1.92x0.84x0.84|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining",
+    "key": "dining_table",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenTable_02/WoodenTable_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb|1.34x0.75x0.84|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_0",
+    "key": "dining_vase",
+    "category": "plants",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/ceramic_vase_01/ceramic_vase_01_1k.gltf",
+      "/models/barclay-house/plants/polyhaven/brass_vase_04/brass_vase_04_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03_1k.gltf|0.11x0.23x0.11|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_1",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_2",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_3",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_4",
+    "key": "dining_chair",
+    "category": "living-dining",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+    "alternates": [
+      "/models/barclay-house/living-dining/polyhaven/WoodenChair_01/WoodenChair_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb|0.46x0.84x0.52|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_5",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_6",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_7",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_prop_8",
+    "key": "dining_plate",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate_1k.gltf|0.25x0.036x0.25|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bed",
+    "key": "double_bed",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/living-dining/vinish-furniture/furniture/double-bed.glb"
+    ],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf|1.52x1.44x2.02|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bed_ns",
+    "key": "bedside_nightstand",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf|0.46x0.58x0.38|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bed_ns_prop_0",
+    "key": "bedside_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/vintage_oil_lamp/vintage_oil_lamp_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf|0.22x0.38x0.28|uniform_box|bottom_center|3.1416"
+  },
+  {
+    "id": "g11_wardrobe",
+    "key": "fitted_wardrobe",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+    "alternates": [
+      "/models/barclay-house/bedrooms-storage/polyhaven/GothicCabinet_01/GothicCabinet_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb|1.06x2x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_tub",
+    "key": "bathtub",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb|1.44x0.62x0.72|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_tub_prop_0",
+    "key": "bath_soap_set",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_vanity",
+    "key": "vanity_basin",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+    "alternates": [
+      "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/pedestal-basin.glb"
+    ],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb|0.64x0.92x0.46|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_vanity_prop_0",
+    "key": "wall_mirror_bath",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/mirror-cabinet.glb"
+    ],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.52x0.76x0.04|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_vanity_prop_1",
+    "key": "bath_soap_set",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb|0.24x0.15x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_wc",
+    "key": "toilet_wc",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb|0.4x0.8x0.62|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bath_wc_prop_0",
+    "key": "bath_toilet_roll_holder",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb|0.18x0.15x0.12|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_range_cooker",
+    "key": "kitchen_range_cooker",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_cooker_hood",
+    "key": "cooker_hood",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb|0.6x0.92x0.48|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_fridge_freezer",
+    "key": "fridge_freezer",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb|0.64x1.8x0.64|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_washing_machine",
+    "key": "kitchen_washing_machine",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb|0.6x0.85x0.62|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dishwasher",
+    "key": "dishwasher_integrated",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/base-cabinet.glb"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb|0.59x0.82x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_microwave",
+    "key": "kitchen_microwave",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/vintage_microwave_1k.gltf"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_kettle",
+    "key": "kitchen_kettle",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb|0.22x0.24x0.18|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_toaster",
+    "key": "toaster",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb|0.28x0.18x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_espresso",
+    "key": "espresso_machine",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb|0.26x0.32x0.34|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_chopping_board",
+    "key": "kitchen_cutting_board",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb|0.36x0.03x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_floor_lamp",
+    "key": "floor_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_dining_pendant",
+    "key": "dining_pendant",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/Chandelier_03_1k.gltf",
+      "/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf|0.58x0.72x0.58|uniform_box|top_center|0.0000"
+  },
+  {
+    "id": "g13_art_primary",
+    "key": "wall_art_primary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf|0.78x0.62x0.04|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g13_bed1_plant",
+    "key": "plant_floor_medium",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+      "/models/barclay-house/plants/vinish-garden/garden/planter-box.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed1_mirror",
+    "key": "wall_mirror_full",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed1_art",
+    "key": "wall_art_secondary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf|0.64x0.76x0.05|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g13_bed2_plant",
+    "key": "plant_floor_medium",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+      "/models/barclay-house/plants/vinish-garden/garden/planter-box.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2_desk",
+    "key": "study_desk",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb|1.05x0.75x0.54|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2_chair",
+    "key": "study_chair",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb|0.56x0.96x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2_mirror",
+    "key": "wall_mirror_full",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g13_bed2_art",
+    "key": "wall_art_secondary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf|0.64x0.76x0.05|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g13_bath_towel_rail",
+    "key": "towel_rail",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb|0.54x1.24x0.08|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_range_cooker",
+    "key": "kitchen_range_cooker",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_cooker_hood",
+    "key": "cooker_hood",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb|0.6x0.92x0.48|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_fridge_freezer",
+    "key": "fridge_freezer",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb|0.64x1.8x0.64|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_washing_machine",
+    "key": "kitchen_washing_machine",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb|0.6x0.85x0.62|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dishwasher",
+    "key": "dishwasher_integrated",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/base-cabinet.glb"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb|0.59x0.82x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_microwave",
+    "key": "kitchen_microwave",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/vintage_microwave_1k.gltf"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_kettle",
+    "key": "kitchen_kettle",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb|0.22x0.24x0.18|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_toaster",
+    "key": "toaster",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb|0.28x0.18x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_espresso",
+    "key": "espresso_machine",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb|0.26x0.32x0.34|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_chopping_board",
+    "key": "kitchen_cutting_board",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb|0.36x0.03x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_floor_lamp",
+    "key": "floor_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_plant_lounge",
+    "key": "plant_floor_medium",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+      "/models/barclay-house/plants/vinish-garden/garden/planter-box.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_dining_pendant",
+    "key": "dining_pendant",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/Chandelier_03_1k.gltf",
+      "/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf|0.58x0.72x0.58|uniform_box|top_center|0.0000"
+  },
+  {
+    "id": "g12_art_primary",
+    "key": "wall_art_primary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf|0.78x0.62x0.04|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g12_bed2_plant",
+    "key": "plant_floor_medium",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+      "/models/barclay-house/plants/vinish-garden/garden/planter-box.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed2_desk",
+    "key": "study_desk",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb|1.05x0.75x0.54|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed2_chair",
+    "key": "study_chair",
+    "category": "bedrooms-storage",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb|0.56x0.96x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed2_mirror",
+    "key": "wall_mirror_full",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed1_plant",
+    "key": "plant_floor_medium",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+      "/models/barclay-house/plants/vinish-garden/garden/planter-box.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed1_mirror",
+    "key": "wall_mirror_full",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g12_bed1_art",
+    "key": "wall_art_secondary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf|0.64x0.76x0.05|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g12_bath_towel_rail",
+    "key": "towel_rail",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb|0.54x1.24x0.08|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_range_cooker",
+    "key": "kitchen_range_cooker",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb|0.595x0.9x0.64|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_cooker_hood",
+    "key": "cooker_hood",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb|0.6x0.92x0.48|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_fridge_freezer",
+    "key": "fridge_freezer",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb|0.64x1.8x0.64|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_washing_machine",
+    "key": "kitchen_washing_machine",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb|0.6x0.85x0.62|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dishwasher",
+    "key": "dishwasher_integrated",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/base-cabinet.glb"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb|0.59x0.82x0.58|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_microwave",
+    "key": "kitchen_microwave",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/polyhaven/vintage_microwave/vintage_microwave_1k.gltf"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb|0.46x0.28x0.36|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_kettle",
+    "key": "kitchen_kettle",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+    "alternates": [
+      "/models/barclay-house/kitchen-appliances/polyhaven/vintage_electric_kettle/vintage_electric_kettle_1k.gltf"
+    ],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb|0.22x0.24x0.18|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_toaster",
+    "key": "toaster",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb|0.28x0.18x0.16|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_espresso",
+    "key": "espresso_machine",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb|0.26x0.32x0.34|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_chopping_board",
+    "key": "kitchen_cutting_board",
+    "category": "kitchen-appliances",
+    "url": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb|0.36x0.03x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_floor_lamp",
+    "key": "floor_lamp",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb|0.46x1.64x0.46|height|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_dining_pendant",
+    "key": "dining_pendant",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_03/Chandelier_03_1k.gltf",
+      "/models/barclay-house/lighting-art-decor/polyhaven/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01_1k.gltf|0.58x0.72x0.58|uniform_box|top_center|0.0000"
+  },
+  {
+    "id": "g11_art_primary",
+    "key": "wall_art_primary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01_1k.gltf|0.78x0.62x0.04|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g11_bed_plant",
+    "key": "plant_floor_medium",
+    "category": "plants",
+    "url": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/plants/polyhaven/planter_pot_clay/planter_pot_clay_1k.gltf",
+      "/models/barclay-house/plants/vinish-garden/garden/planter-box.glb"
+    ],
+    "k": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02_1k.gltf|0.56x0.72x0.54|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bed_mirror",
+    "key": "wall_mirror_full",
+    "category": "mirrors",
+    "url": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf",
+    "alternates": [],
+    "k": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01_1k.gltf|0.56x1.48x0.045|exact_box|bottom_center|0.0000"
+  },
+  {
+    "id": "g11_bed_art",
+    "key": "wall_art_secondary",
+    "category": "lighting-art-decor",
+    "url": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/lighting-art-decor/polyhaven/standing_picture_frame_01/standing_picture_frame_01_1k.gltf"
+    ],
+    "k": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02_1k.gltf|0.64x0.76x0.05|uniform_box|center|0.0000"
+  },
+  {
+    "id": "g11_bath_towel_rail",
+    "key": "towel_rail",
+    "category": "bathrooms",
+    "url": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb|0.54x1.24x0.08|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_lamp_towpath_w",
+    "key": "street_lamp_heritage",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/exterior/polyhaven/street_lamp_02/street_lamp_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf|0.72x3.65x0.45|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_lamp_towpath_c",
+    "key": "street_lamp_heritage",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/exterior/polyhaven/street_lamp_02/street_lamp_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf|0.72x3.65x0.45|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_lamp_towpath_e",
+    "key": "street_lamp_heritage",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf",
+    "alternates": [
+      "/models/barclay-house/exterior/polyhaven/street_lamp_02/street_lamp_02_1k.gltf"
+    ],
+    "k": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01_1k.gltf|0.72x3.65x0.45|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_bollard_1",
+    "key": "path_bollard",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb|0.24x0.85x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_bollard_2",
+    "key": "path_bollard",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb|0.24x0.85x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_bollard_3",
+    "key": "path_bollard",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb|0.24x0.85x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_bollard_4",
+    "key": "path_bollard",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb|0.24x0.85x0.24|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_01",
+    "key": "canal_tree_oak",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb|5.4x5.2x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_02",
+    "key": "canal_tree_willow",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb|5.2x5x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_03",
+    "key": "canal_tree_birch",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb|4.2x5.8x4.2|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_04",
+    "key": "canal_tree_oak",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb|5.4x5.2x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_05",
+    "key": "canal_tree_birch",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb|4.2x5.8x4.2|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_06",
+    "key": "canal_tree_willow",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb|5.2x5x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_07",
+    "key": "canal_tree_oak",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb|5.4x5.2x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_08",
+    "key": "canal_tree_birch",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb|4.2x5.8x4.2|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_09",
+    "key": "canal_tree_oak",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb|5.4x5.2x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_10",
+    "key": "canal_tree_willow",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb|5.2x5x5|uniform_box|bottom_center|0.0000"
+  },
+  {
+    "id": "ext_tree_11",
+    "key": "canal_tree_birch",
+    "category": "exterior",
+    "url": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+    "alternates": [],
+    "k": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb|4.2x5.8x4.2|uniform_box|bottom_center|0.0000"
+  }
+]
