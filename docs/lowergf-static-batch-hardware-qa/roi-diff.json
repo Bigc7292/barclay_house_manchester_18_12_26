@@ -1,0 +1,128 @@
+[
+  {
+    "stage": "walk-stable",
+    "roi": "interior-center",
+    "box": [
+      300,
+      360,
+      1100,
+      620
+    ],
+    "changed": 16251,
+    "over10": 259,
+    "meanMaxAbs": 0.25340384615384615,
+    "max": 37
+  },
+  {
+    "stage": "walk-stable",
+    "roi": "wall-column",
+    "box": [
+      670,
+      140,
+      740,
+      450
+    ],
+    "changed": 0,
+    "over10": 0,
+    "meanMaxAbs": 0.0,
+    "max": 0
+  },
+  {
+    "stage": "walk-stable",
+    "roi": "top-water",
+    "box": [
+      0,
+      53,
+      900,
+      160
+    ],
+    "changed": 2,
+    "over10": 0,
+    "meanMaxAbs": 0.00016614745586708205,
+    "max": 8
+  },
+  {
+    "stage": "overview",
+    "roi": "interior-center",
+    "box": [
+      300,
+      360,
+      1100,
+      620
+    ],
+    "changed": 10,
+    "over10": 3,
+    "meanMaxAbs": 0.0005336538461538461,
+    "max": 24
+  },
+  {
+    "stage": "overview",
+    "roi": "wall-column",
+    "box": [
+      670,
+      140,
+      740,
+      450
+    ],
+    "changed": 2432,
+    "over10": 743,
+    "meanMaxAbs": 1.376589861751152,
+    "max": 79
+  },
+  {
+    "stage": "overview",
+    "roi": "top-water",
+    "box": [
+      0,
+      53,
+      900,
+      160
+    ],
+    "changed": 65940,
+    "over10": 19105,
+    "meanMaxAbs": 13.101536863966771,
+    "max": 229
+  },
+  {
+    "stage": "section",
+    "roi": "interior-center",
+    "box": [
+      300,
+      360,
+      1100,
+      620
+    ],
+    "changed": 14,
+    "over10": 2,
+    "meanMaxAbs": 0.0005961538461538462,
+    "max": 23
+  },
+  {
+    "stage": "section",
+    "roi": "wall-column",
+    "box": [
+      670,
+      140,
+      740,
+      450
+    ],
+    "changed": 3608,
+    "over10": 1527,
+    "meanMaxAbs": 2.9832718894009216,
+    "max": 102
+  },
+  {
+    "stage": "section",
+    "roi": "top-water",
+    "box": [
+      0,
+      53,
+      900,
+      160
+    ],
+    "changed": 66194,
+    "over10": 26251,
+    "meanMaxAbs": 16.460820353063344,
+    "max": 228
+  }
+]
