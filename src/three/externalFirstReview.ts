@@ -17,6 +17,10 @@ export function reviewRequested(search:string) {
   return new URLSearchParams(search).get('externalReview') === '1';
 }
 
+// Private comparison switch for the isolated review only; baseline unaffected.
+export function reviewLoadConcurrency(search:string):1|2 {
+  return new URLSearchParams(search).get('externalLoad')==='serial'?1:2;
+}
 export function filteredIndices(source:ArrayLike<number>, mask:ReviewMask): Uint32Array {
   if (source.length !== mask.expectedTriangles * 3) throw Error('Review mask cardinality mismatch');
   const skip = new Set(mask.triangles);
@@ -75,18 +79,36 @@ async function verifiedAsset(asset: ReviewAsset, signal:AbortSignal) {
   signal.throwIfAborted();
   return (await new GLTFLoader().parseAsync(bytes,'/review-external-first/')).scene;
 }
+// Decode at most two verified add-ons concurrently. Preserve manifest order,
+// and await every in-flight decode so successful siblings are disposed on failure.
+export async function loadReviewAssets<TAsset,TResult>(
+  assets: readonly TAsset[], signal: AbortSignal,
+  load: (asset:TAsset,signal:AbortSignal)=>Promise<TResult>, dispose:(result:TResult)=>void, batchSize:1|2=2,
+):Promise<TResult[]> {
+  const loaded:TResult[]=[];
+  try{
+    for(let start=0;start<assets.length;start+=batchSize){
+      signal.throwIfAborted();
+      const batch=await Promise.allSettled(assets.slice(start,start+batchSize).map(a=>load(a,signal)));
+      for(const item of batch)if(item.status==='fulfilled') loaded.push(item.value);
+      const rejected=batch.find(item=>item.status==='rejected');
+      if(rejected?.status==='rejected')throw rejected.reason;
+      signal.throwIfAborted();
+    }
+    return loaded;
+  }catch(e){for(const result of loaded)dispose(result);throw e;}
+}
+
 export async function applyExternalFirstReview(
   gltf:GLTF, overlayGLTF:GLTF, manifest:ReviewManifest, signal:AbortSignal,
-  dispose:(root:T.Object3D)=>void,
+  dispose:(root:T.Object3D)=>void, batchSize:1|2=2,
 ) {
   // All candidate downloads are local same-origin application assets; no external references.
   const baselineOverlay=overlayGLTF.scene;
-  const loaded:T.Group[]=[];
+  let loaded:T.Group[]=[];
   let masks:{mesh:T.Mesh;geometry:T.BufferGeometry}[]=[];
   try{
-    for(const a of [...(manifest.retainedOverlay?[manifest.retainedOverlay]:[]),...manifest.add]){
-      loaded.push(await verifiedAsset(a,signal));
-    }
+    loaded=await loadReviewAssets([...(manifest.retainedOverlay?[manifest.retainedOverlay]:[]),...manifest.add],signal,verifiedAsset,dispose,batchSize);
     masks=prepareMasks(gltf,manifest.canonicalMasks);
     masks.push(...prepareMasks(overlayGLTF,manifest.overlayMasks??[]));
     const hide=manifest.hideOverlayNames.map(n=>{

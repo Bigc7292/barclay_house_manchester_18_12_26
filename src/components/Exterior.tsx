@@ -1,4 +1,4 @@
-import { applyExternalFirstReview, reviewRequested } from '../three/externalFirstReview';
+import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency } from '../three/externalFirstReview';
 import manifest from '../three/externalFirstManifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
@@ -13,7 +13,7 @@ import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
 import { captureExteriorMasonry, setExteriorMasonryTime } from '../three/exteriorMasonry';
-import { finishExteriorPane, lightExteriorPane } from '../three/exteriorGlazing';
+import { finishExteriorPane, lightExteriorPane, exteriorPaneVariant } from '../three/exteriorGlazing';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
@@ -276,7 +276,9 @@ export function Exterior({
           model.add(detail.scene);
           if(reviewRequested(location.search)){
             try {
-              await applyExternalFirstReview(gltf,detail,manifest,load.signal,release);
+              const reviewConcurrency=reviewLoadConcurrency(location.search);
+              await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
+              renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
             } catch (error) {
               if (disposed) return;
@@ -301,8 +303,7 @@ export function Exterior({
             variants.forEach(finishExteriorPane);
             finishes.set(source,variants);
           }
-          const hash=Array.from(obj.name).reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,0);
-          obj.material=variants[hash%3];
+          obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
         light(tod);

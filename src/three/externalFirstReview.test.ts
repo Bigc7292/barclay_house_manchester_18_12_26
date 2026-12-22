@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {filteredIndices, prepareMasks, reviewRequested, type ReviewMask} from './externalFirstReview';
+import {filteredIndices, prepareMasks, reviewRequested, reviewLoadConcurrency, loadReviewAssets, type ReviewMask} from './externalFirstReview';
 import type {GLTF} from 'three/addons/loaders/GLTFLoader.js';
 test('review is explicitly opt-in',()=>{
   assert.equal(reviewRequested('?space=building&externalReview=1'),true);
@@ -34,4 +34,41 @@ test('mask preparation clones indices without touching protected vertex channels
   for (const channel of ['position','normal','uv','color'])assert.deepEqual([...result[0].geometry.getAttribute(channel).array],[...g.getAttribute(channel).array]);
   assert.throws(()=>prepareMasks(gltf,[mask,mask]));
   assert.throws(()=>prepareMasks(gltf,[{...mask,mesh:0}]));
+});
+
+test('review fetch/decode batches overlap at most twice and retain manifest order',async()=>{
+  const signal=new AbortController().signal;
+  let active=0,max=0;
+  const results=await loadReviewAssets([0,1,2,3],signal,async n=>{
+    active++;max=Math.max(max,active);
+    await new Promise(r=>setTimeout(r,n%2?1:8));
+    active--;return n;
+  },()=>assert.fail('successful asset disposed'));
+  assert.equal(max,2);assert.deepEqual(results,[0,1,2,3]);
+});
+test('failed candidate batch disposes all fulfilled siblings and retains none',async()=>{
+  const disposed:number[]=[];const started:number[]=[];
+  await assert.rejects(loadReviewAssets([0,1,2,3],new AbortController().signal,async n=>{
+    started.push(n);
+    if(n===1)throw Error('hash mismatch');
+    await new Promise(r=>setTimeout(r,2));return n;
+  },n=>disposed.push(n)),/hash mismatch/);
+  assert.deepEqual(started,[0,1]);assert.deepEqual(disposed,[0]);
+});
+test('abort during parse disposes completed candidates before any later batch',async()=>{
+  const controller=new AbortController(),disposed:number[]=[];
+  await assert.rejects(loadReviewAssets([0,1,2],controller.signal,async n=>{
+    if(n===0)controller.abort();return n;
+  },n=>disposed.push(n)));
+  assert.deepEqual(disposed,[0,1]);
+});
+
+test('isolated QA can compare a serial decode control',async()=>{
+  assert.equal(reviewLoadConcurrency('?externalLoad=serial'),1);
+  assert.equal(reviewLoadConcurrency(''),2);
+  let active=0,max=0;
+  await loadReviewAssets([0,1,2],new AbortController().signal,async n=>{
+    active++;max=Math.max(max,active);await new Promise(r=>setTimeout(r,2));active--;return n;
+  },()=>assert.fail('unexpected disposal'),1);
+  assert.equal(max,1);
 });
