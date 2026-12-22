@@ -153,7 +153,17 @@ export function Exterior({
       if (!frame && !disposed)
         frame = requestAnimationFrame(() => {
           frame = 0;
+          const first=fullModel&&!firstDraw;
+          if(first)mark('first-model-render-start');
           renderer.render(scene, camera);
+          if(first){
+            firstDraw=true;mark('first-model-render-end');
+            if(profileLoad){
+              const gl=renderer.getContext() as WebGL2RenderingContext;sync=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();
+              const poll=()=>{if(disposed||!sync)return;const state=gl.clientWaitSync(sync,0,0);if(state===gl.TIMEOUT_EXPIRED){profileFrame=requestAnimationFrame(poll);return;}gl.deleteSync(sync);sync=null;mark(state===gl.WAIT_FAILED?'gpu-fence-failed':'gpu-complete');};
+              profileFrame=requestAnimationFrame(poll);
+            }
+          }
         });
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -326,7 +336,7 @@ export function Exterior({
       waterScene?.dispose();
       cancelAnimationFrame(frame);
       cancelAnimationFrame(profileFrame);
-      if(sync)renderer.getContext().deleteSync(sync);
+      if(sync)(renderer.getContext() as WebGL2RenderingContext).deleteSync(sync);
       controls.dispose();
       sun.shadow.dispose();
       release(scene);
