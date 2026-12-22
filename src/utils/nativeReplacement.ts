@@ -202,8 +202,9 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
   const lastByte=131071;
   const response=await fetch(url,{signal,headers:{Range:'bytes=0-'+lastByte}});
   if(response.status===200){
-    assertNativeAsset(await response.arrayBuffer());
-    return;
+    const bytes=await response.arrayBuffer();
+    assertNativeAsset(bytes);
+    return bytes.byteLength;
   }
   if(response.status===206){
     const range=/^bytes 0-(\d+)\/(\d+)$/.exec(response.headers.get('Content-Range')??'');
@@ -215,7 +216,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
         if(bytes.byteLength===end+1){
           try{
             assertNativeAssetMetadata(bytes,total);
-            return;
+            return total;
           }catch{
             // Incomplete JSON or invalid range response: use the full check below.
           }
@@ -230,5 +231,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal){
   signal.throwIfAborted();
   const full=await fetch(url,{signal,cache:'reload'});
   if(full.status!==200) throw Error('Model unavailable');
-  assertNativeAsset(await full.arrayBuffer());
+  const bytes=await full.arrayBuffer();
+  assertNativeAsset(bytes);
+  return bytes.byteLength;
 }

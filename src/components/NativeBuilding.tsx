@@ -1,4 +1,4 @@
-import { projectSceneReady } from '../utils/nativeStartup';
+import { createNativeReadinessGate } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
 import { attachReplacement, nativeProjectAsset, preflightNativeAsset } from '../utils/nativeReplacement';
@@ -16,35 +16,38 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     const request=new AbortController();
     let detach:(()=>void)|undefined;
     const url=new URL(nativeProjectAsset,location.origin).href;
-    let installedAt=Infinity;
+    let gate:ReturnType<typeof createNativeReadinessGate>|undefined;
     let revealed=false;
     let frame=0;
-    let nativeTransfer:PerformanceResourceTiming|undefined;
+    const reveal=()=>{
+      if(revealed||frame||request.signal.aborted||!gate?.ready())return;
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        if(!request.signal.aborted&&gate?.ready()){revealed=true;onReady();}
+      });
+    };
     const observe = typeof PerformanceObserver !== 'undefined' ? new PerformanceObserver(list=>{
-      for(const entry of list.getEntries()){
-        const timing=entry as PerformanceResourceTiming;
-        if(projectSceneReady(timing,url,installedAt,Infinity))nativeTransfer=timing;
-      }
+      for(const entry of list.getEntries())gate?.observeTransfer(entry as PerformanceResourceTiming);
+      reveal();
     }) : undefined;
     observe?.observe({type:'resource'});
     const onSteady=(event:Event)=>{
-      if(revealed || request.signal.aborted || !(event as google.maps.maps3d.SteadyChangeEvent).isSteady) return;
-      const now=performance.now();
-      const downloaded=(nativeTransfer && projectSceneReady(nativeTransfer,url,installedAt,now)) ||
-        performance.getEntriesByName(url,'resource').some(entry=>
-        projectSceneReady(entry as PerformanceResourceTiming,url,installedAt,now));
-      if(!downloaded) return;
-      revealed=true;
-      frame=requestAnimationFrame(()=>{if(!request.signal.aborted)onReady();});
+      if(revealed||request.signal.aborted||!gate)return;
+      const isSteady=(event as google.maps.maps3d.SteadyChangeEvent).isSteady;
+      gate.observeSteady(Boolean(isSteady),performance.now());
+      if(!isSteady)return;
+      for(const entry of performance.getEntriesByName(url,'resource'))gate.observeTransfer(entry as PerformanceResourceTiming);
+      reveal();
     };
     map.addEventListener('gmp-steadychange',onSteady);
     async function place(host:HTMLElement){
       try{
-        // The native renderer needs a plain .glb URL. Use a file revision, not a query parameter.
-        await preflightNativeAsset(url, request.signal);
+        // Native renderer requires a plain .glb URL. Preflight returns validated exact full size.
+        const bytes=await preflightNativeAsset(url, request.signal);
+        request.signal.throwIfAborted();
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted){
-          installedAt=performance.now();
+          gate=createNativeReadinessGate(url,performance.now(),bytes);
           detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
         }
       }catch{if(!request.signal.aborted)onFailure();}
