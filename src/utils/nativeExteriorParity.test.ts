@@ -16,7 +16,7 @@ const parse = (path: string) => {
 test('native Maps preserves the exact Building geometry and only grades the façade and existing glazing', () => {
   const scene = parse(nativeProjectAsset);
   assert.equal(createHash('sha256').update(readFileSync('public'+nativeProjectAsset)).digest('hex'),
-    'e5fa7392b34e9ad2825a2d1f9fcf2c5e2d3825142cc7f565edae5f2a21c4677f');
+    '26e114353a7e8f8d5777995bb55b15c40ba83e969d8f0d114611f74dccb871e6');
   const path = exteriorReleaseFiles.model[0];
   const building = parse(path);
   const bin = (name:string) => {
@@ -26,10 +26,18 @@ test('native Maps preserves the exact Building geometry and only grades the faç
   assert.ok(bin(nativeProjectAsset).subarray(8,bin(path).length).equals(bin(path).subarray(8)), 'all geometry and embedded image bytes unchanged');
   assert.deepEqual(scene.nodes,building.nodes);
   assert.deepEqual(scene.scenes,building.scenes);
-  assert.deepEqual(scene.accessors,building.accessors);
+  assert.deepEqual(scene.accessors.slice(0,building.accessors.length),building.accessors);
   assert.deepEqual(scene.bufferViews.slice(0,building.bufferViews.length),building.bufferViews);
   assert.deepEqual(scene.images.slice(0,building.images.length),building.images);
-  assert.equal(scene.images.length,building.images.length+1);
+  assert.equal(scene.images.length,building.images.length+2);
+  const atlas=scene.images[building.images.length];
+  assert.equal(atlas.name,'Front masonry rain patina');
+  assert.equal(atlas.mimeType,'image/jpeg');
+  const atlasIndex=building.textures.length;
+  assert.equal(scene.textures[atlasIndex].source,building.images.length);
+  assert.equal(scene.bufferViews[atlas.bufferView].byteOffset,bin(path).length-8);
+  assert.ok(scene.bufferViews[atlas.bufferView].byteLength<350_000);
+  const mapped=/^(Burmantofts_white_glazed_faience\.001(?: \/ indicative ashlar joints)?|Dressed stone courses(?:\.001)?)$/;
   const changed=new Set<number>();
   for(const [i,material] of building.materials.entries()){
     if(!/^(Burmantofts|Dressed stone courses\.001$|F04 carved faience$)/.test(material.name)){
@@ -37,6 +45,10 @@ test('native Maps preserves the exact Building geometry and only grades the faç
         const expected=structuredClone(material);
         const base=expected.pbrMetallicRoughness.baseColorFactor??[1,1,1,1];
         expected.pbrMetallicRoughness.baseColorFactor=[.945*base[0],.96*base[1],.98*base[2],base[3]];
+        if(material.name==='Dressed stone courses'){
+          expected.pbrMetallicRoughness.baseColorFactor=[.74,.713,.656,1];
+          expected.pbrMetallicRoughness.baseColorTexture={index:atlasIndex};
+        }
         assert.deepEqual(scene.materials[i],expected);
       }else if(/^Entrance (plaster within recess|recess, in shadow)$/.test(material.name)){
         assert.deepEqual(scene.materials[i],{...material,emissiveFactor:[.12,.060,.021]});
@@ -53,6 +65,7 @@ test('native Maps preserves the exact Building geometry and only grades the faç
     assert.equal(scene.materials[i].normalTexture,undefined);
     assert.deepEqual(scene.materials[i].pbrMetallicRoughness,{
       baseColorFactor:[.77,.746,.70,1],roughnessFactor:.71,metallicFactor:0,
+      ...(mapped.test(material.name)?{baseColorTexture:{index:atlasIndex}}:{}),
     });
   }
   assert.ok(changed.size>0);
@@ -62,6 +75,21 @@ test('native Maps preserves the exact Building geometry and only grades the faç
       if(changed.has(primitive.material)){
         delete expected.attributes.COLOR_0;
         delete expected.attributes.TANGENT;
+      }
+      if(mapped.test(building.materials[primitive.material].name)){
+        delete expected.attributes.TANGENT;
+        const uvIndex=scene.meshes[i].primitives[j].attributes.TEXCOORD_0;
+        const uv=scene.accessors[uvIndex];
+        assert.ok(uvIndex>=building.accessors.length);
+        assert.deepEqual([uv.type,uv.componentType,uv.count],
+          ['VEC2',5126,building.accessors[primitive.attributes.POSITION].count]);
+        const buffer=bin(nativeProjectAsset);
+        const offset=8+scene.bufferViews[uv.bufferView].byteOffset;
+        for(let k=0;k<uv.count*2;k++){
+          const coord=buffer.readFloatLE(offset+k*4);
+          assert.ok(coord>0 && coord<1,'patina UV stays inside front elevation');
+        }
+        expected.attributes.TEXCOORD_0=uvIndex;
       }
       if(building.materials[primitive.material].name==='Glass_dark'){
         const node=building.nodes.find((item:{mesh?:number})=>item.mesh===i);
@@ -75,7 +103,8 @@ test('native Maps preserves the exact Building geometry and only grades the faç
         const image=scene.images[scene.textures[appearance.emissiveTexture.index].source];
         assert.equal(image.mimeType,'image/png');
         assert.equal(image.bufferView,scene.bufferViews.length-1);
-        assert.equal(scene.bufferViews[image.bufferView].byteOffset,bin(path).length-8);
+        assert.equal(scene.bufferViews[image.bufferView].byteOffset+scene.bufferViews[image.bufferView].byteLength+
+          ((4-scene.bufferViews[image.bufferView].byteLength%4)%4),bin(nativeProjectAsset).length-8);
       }
       assert.deepEqual(scene.meshes[i].primitives[j],expected);
     }
