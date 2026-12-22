@@ -1,0 +1,119 @@
+{
+  "mode": "lossless",
+  "sourceSha256": "61356ab87d49a0faf74809d7af2cc03cb9fd876e2ffb2449d3a2deccaf9c3a0f",
+  "bufferSha256": "a2f406ea19e6e606ba6b618958cb496b2c18a41fa580409512afd6e644878d51",
+  "sha256": "96a2de54f593bdbfd481ec85cf1cba5c0117142b44439cda8c0ac0794d153b49",
+  "bytes": 897404,
+  "sourceGeometryBytes": 1204719,
+  "totalOld": 41936,
+  "totalNew": 41936,
+  "textures": [
+    {
+      "uri": "textures/brass_candleholders_03_nor_gl_1k.jpg",
+      "sha256": "6213bf43d69f3344091262608d90729e182bfc6c558fd7bd58fec2f3942c3f13"
+    },
+    {
+      "uri": "textures/brass_candleholders_03_diff_1k.jpg",
+      "sha256": "e30b198ae61e8620aec45faf9181dc19d3ef1b852a52170d9e9fc5d8151aee1a"
+    },
+    {
+      "uri": "textures/brass_candleholders_03_arm_1k.jpg",
+      "sha256": "943b1e42d92ac9ed67f24c8c49d55172829ca35fcb98f8289cf266bae854f7a0"
+    },
+    {
+      "uri": "textures/brass_candleholders_flame_diff_1k.jpg",
+      "sha256": "72b1ef8a6ef2b37148cd9fceb9a239748a87b6866a833c9ae3ac98e1ca81f024"
+    },
+    {
+      "uri": "textures/brass_candleholders_flame_diff_1k.jpg",
+      "sha256": "72b1ef8a6ef2b37148cd9fceb9a239748a87b6866a833c9ae3ac98e1ca81f024"
+    },
+    {
+      "uri": "textures/brass_candleholders_02_nor_gl_1k.jpg",
+      "sha256": "fbf36bfcc4c75d54f4b3b3603682dda8efee299604b5c1daec25bdad7a032c8e"
+    },
+    {
+      "uri": "textures/brass_candleholders_02_diff_1k.jpg",
+      "sha256": "3a8a7b81af977141549ed032b6a2d0a919d0478f225f4dbcd39ddb640cac1203"
+    },
+    {
+      "uri": "textures/brass_candleholders_02_arm_1k.jpg",
+      "sha256": "dce7d69149c18c148b9fccc37708d498e8c087e838653ee8745e6d627c005d0b"
+    },
+    {
+      "uri": "textures/brass_candleholders_candles_nor_gl_1k.jpg",
+      "sha256": "4655772521d11f205be8101293be6d8ab07177c6eb00a745a2eb8f5760781e9d"
+    },
+    {
+      "uri": "textures/brass_candleholders_candles_diff_1k.jpg",
+      "sha256": "4a044a1c4b79173edd19dbd2b0c503f1d5a3cb9431801f89aaaf00c41b5a43bd"
+    },
+    {
+      "uri": "textures/brass_candleholders_candles_arm_1k.jpg",
+      "sha256": "c2d4f750067b56cb0cef19b8899e9194e9fc59ebafb7c5e6ae86712baa9da78a"
+    },
+    {
+      "uri": "textures/brass_candleholders_01_nor_gl_1k.jpg",
+      "sha256": "57639408a3f29aae15381f605210b89cef60d3e69b2577252abd23e0a44e6488"
+    },
+    {
+      "uri": "textures/brass_candleholders_01_diff_1k.jpg",
+      "sha256": "f6d8ae2f8d565cddcdab836bf4d7c6210abd7fbd1a6896381dc182a926e9e9a4"
+    },
+    {
+      "uri": "textures/brass_candleholders_01_arm_1k.jpg",
+      "sha256": "32e6de735b85ae2e1e800dac0b25e31a89bb37adff28303929ca90c40357352d"
+    }
+  ],
+  "detail": [
+    {
+      "mesh": 0,
+      "prim": 0,
+      "oldTris": 32104,
+      "newTris": 32104,
+      "error": 0
+    },
+    {
+      "mesh": 0,
+      "prim": 1,
+      "oldTris": 56,
+      "newTris": 56,
+      "error": 0
+    },
+    {
+      "mesh": 1,
+      "prim": 0,
+      "oldTris": 6588,
+      "newTris": 6588,
+      "error": 0
+    },
+    {
+      "mesh": 1,
+      "prim": 1,
+      "oldTris": 792,
+      "newTris": 792,
+      "error": 0
+    },
+    {
+      "mesh": 1,
+      "prim": 2,
+      "oldTris": 24,
+      "newTris": 24,
+      "error": 0
+    },
+    {
+      "mesh": 2,
+      "prim": 0,
+      "oldTris": 2364,
+      "newTris": 2364,
+      "error": 0
+    },
+    {
+      "mesh": 2,
+      "prim": 1,
+      "oldTris": 8,
+      "newTris": 8,
+      "error": 0
+    }
+  ]
+}
