@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
+import { noExteriorLoadMark, type ExteriorLoadMark } from './exteriorLoadProfile';
 import { currentExteriorModel } from '../data/exteriorAssets';
 
 // Model is shared with native Maps; the AO files are standalone-only.
@@ -72,12 +73,15 @@ export function applyExteriorReleaseAO(scene: T.Object3D, layout: unknown, bytes
   }
 }
 
-async function fetchVerified([url, hash]: readonly [string, string], signal: AbortSignal) {
+async function fetchVerified([url, hash]: readonly [string, string], signal: AbortSignal, mark:ExteriorLoadMark, name:string) {
+  mark(name+'-fetch-start');
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('Standalone exterior asset HTTP ' + response.status);
   const bytes = await response.arrayBuffer();
+  mark(name+'-bytes');
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const actual = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('');
+  mark(name+'-sha');
   if (actual !== hash) throw new Error('Unexpected standalone exterior asset');
   return bytes;
 }
@@ -85,18 +89,22 @@ async function fetchVerified([url, hash]: readonly [string, string], signal: Abo
 export async function loadExteriorRelease(
   signal: AbortSignal,
   dispose: (scene: T.Object3D) => void,
+  mark:ExteriorLoadMark=noExteriorLoadMark,
 ) {
   const [model, ao, metadata] = await Promise.all([
-    fetchVerified(exteriorReleaseFiles.model, signal),
-    fetchVerified(exteriorReleaseFiles.ao, signal),
-    fetchVerified(exteriorReleaseFiles.layout, signal),
+    fetchVerified(exteriorReleaseFiles.model, signal,mark,'core'),
+    fetchVerified(exteriorReleaseFiles.ao, signal,mark,'ao'),
+    fetchVerified(exteriorReleaseFiles.layout, signal,mark,'layout'),
   ]);
   signal.throwIfAborted();
   const layout: unknown = JSON.parse(new TextDecoder().decode(metadata));
+  mark('core-parse-start');
   const gltf = await new GLTFLoader().parseAsync(model, '/stage/');
+  mark('core-parse-end');
   try {
     signal.throwIfAborted();
     applyExteriorReleaseAO(gltf.scene, layout, new Uint8Array(ao));
+    mark('core-ao-applied');
     return gltf;
   } catch (error) {
     dispose(gltf.scene);

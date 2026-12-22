@@ -1,3 +1,4 @@
+import { exteriorLoadProfiler } from '../three/exteriorLoadProfile';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -64,6 +65,8 @@ export function Exterior({
     water: (enabled: boolean) => void;
   } | null>(null);
   useEffect(() => {
+    const {enabled:profileLoad,mark}=exteriorLoadProfiler();
+    mark('effect-start');
     const el = host.current!;
     let renderer: T.WebGLRenderer;
     try {
@@ -72,6 +75,7 @@ export function Exterior({
       setStatus('3D unavailable. Enable hardware acceleration and retry.');
       return;
     }
+    mark('renderer-created');
     renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFShadowMap;
@@ -129,16 +133,20 @@ export function Exterior({
     const entry=new T.PointLight(0xffcc89,0,6,2);
     entry.position.set(-0.3,3.4,16.7);
     scene.add(sun, sky, canalSky, floor, entry);
+    mark('pmrem-start');
     const pm = new T.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     const env = pm.fromScene(room);
     scene.environment = env.texture;
     room.dispose();
     pm.dispose();
+    mark('pmrem-end');
     let disposed = false,
       frame = 0,
       selected: BuildingView = 'building',
       tod: TimeOfDayKey = 'noon';
+    let fullModel=false,firstDraw=false,profileFrame=0;
+    let sync:WebGLSync|null=null;
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     const render = () => {
@@ -241,7 +249,7 @@ export function Exterior({
     resize();
     const load = new AbortController();
     let verifiedCanonical = true;
-    loadExteriorRelease(load.signal, release)
+    loadExteriorRelease(load.signal, release,mark)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
@@ -270,12 +278,15 @@ export function Exterior({
           // Separate geometry only after the original GLB and AO sidecar have
           // passed their existing hash/layout verification. Bounds above remain
           // those of the source model, including water/footprint calculations.
+          mark('side-load-start');
           const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
+          mark('side-load-end');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
-          await applyEntrancePillarRelease(gltf,load.signal,release);
+          await applyEntrancePillarRelease(gltf,load.signal,release,mark);
           if(disposed)return;
         }
+        mark('materials-start');
         windows = refurbish(model);
         applyExteriorPatina(model);
         masonry = captureExteriorMasonry(model);
@@ -294,7 +305,10 @@ export function Exterior({
           obj.material=variants[hash%3];
         });
         windows=new Set([...finishes.values()].flat());
+        mark('materials-end');
+        fullModel=true;
         light(tod);
+        mark('ready-status');
         setStatus('');
       })
       .catch(() => {
@@ -311,6 +325,8 @@ export function Exterior({
       window.clearInterval(waterTimer);
       waterScene?.dispose();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(profileFrame);
+      if(sync)renderer.getContext().deleteSync(sync);
       controls.dispose();
       sun.shadow.dispose();
       release(scene);
