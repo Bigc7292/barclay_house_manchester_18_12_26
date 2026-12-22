@@ -31,3 +31,30 @@ Both full actual screen samples appear identical at same settled Front/Noon angl
 A fresh Chrome profile does not guarantee the underlying Windows GPU shader cache was cold. OFF before ON may influence results. Do not claim this as universal latency or causal proof; one reversed-order bounded pair can help distinguish order effects. No default/promotion until reviewed.
 
 Artifacts: sanitized JSON contains allowlisted local resource paths, marks, viewport, counts, and Long Task durations; contact sheet is downscaled for inspection while crop is 2x nearest neighbor, with labeled amplified difference. No browser profiles, external request URLs, key/token values or original model assets included. No source edits, no production changes, no push.
+
+# Reversed-order independent confirmation
+UTC 2026-12-22 18:34:49.189; exact same candidate dist a773c8426e8618d02b719ea0fd3abbf2e6734563, loopback host and fresh sequential private profiles (Flag ON first, Flag OFF second). Same physical laptop Iris Xe hardware ANGLE Direct3D11, 1360x850 DPR1, fine pointer, visible, 16 GB deviceMemory. Same blocked external-network conditions, no user sign-in, native Maps or interior roundtrip. No repeated test or additional browser startup rescue.
+
+| Metric (ms) | Pair 1 OFF first | Pair 1 ON second | Pair 2 ON first | Pair 2 OFF second |
+|---|---:|---:|---:|---:|
+| Route committed | 477.1 | 766.5 | 780.8 | 975.6 |
+| Scene finish ready before compile | 3870.5 | 4381.1 | 4288.2 | 4389.7 |
+| Compile start | absent | 4384.4 | 4293.3 | absent |
+| Compile end | absent | 7524.5 | 7441.2 | absent |
+| Compile duration | absent | 3140.1 | 3147.9 | absent |
+| Scene ready for draw | 3871.0 | 7524.7 | 7441.4 | 4390.3 |
+| First render start | 3872.0 | 7529.1 | 7453.0 | 4391.3 |
+| Actual first render submitted | 17800.3 | 8461.7 | 8392.2 | 18949.1 |
+| Actual +two RAF | 17816.3 | 8479.1 | 8403.2 | 18961.5 |
+| First render call duration | 13928.3 | 932.6 | 939.2 | 14557.8 |
+| Largest RAF gap | 13966.6 | 1616.6 | 1466.1 | 14600.1 |
+| Largest observed Long Task | 13929 | 1479 | 1357 | 14559 |
+| Long Task count | 10 | 12 | 12 | 11 |
+| GLB/BIN/JSON requests | 11 | 11 | 11 | 11 |
+| Encoded resource bytes | 23,787,780 | 23,787,780 | 23,787,780 | 23,787,780 |
+
+Reversed ON first reports extension supported and enabled; compile outcome compiled. Pair 2 two-RAF latency improves 10.558 s (55.7%); maximum RAF gap improves 90.0%. Pair 1 two-RAF latency improved 9.337 s (52.4%). Two paired tests, opposite order, consistent with a substantial local hardware benefit independent of tested order; not universal, not statistical population proof. Initial GPU driver cache state cannot be fully controlled. Equal payload, all expected canvas ready markers. Both screenshots actual same-angle Front/Noon. Pair 2 full-screen RGB comparison: precisely **0 of 1,156,000 pixels differ**, max channel 0. Pair 1 had 100 localized edge pixels differing, no visual material shift.
+
+**GO for guarded isolated candidate validation; broader interactions, default and production remain held pending appropriate functional/routing/device checks.** During-compile control response not independently measured; max RAF and Long Task do not guarantee every click responds instantly. No mobile/physical-cellular, Native Maps, repeated return or broad TOD/preset test. Only expected font external block and 2 favicon404 each. No further browser runs, browser closed. No code, assets, deployment or production edits.
+
+Reverse pair artifacts: sanitized-compile-reverse-ab.json and compile-reverse-ab-contact-sheet.jpg, allowlisted local asset paths/metrics and reduced public UI screenshots only.
