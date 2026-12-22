@@ -3,12 +3,13 @@ from pathlib import Path
 import argparse,hashlib,json
 import numpy as np
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-def run(source,metadata,out):
+def run(source,metadata,out,max_points=60000):
     p=np.load(source,allow_pickle=False);m=json.loads(metadata.read_text());assert m['initializer_sha256']==sha(source)
     xyz=p['means'];rgb=p['rgb'].astype(np.float32)/255.;n=p['normals'];counts=p['sample_counts']
     assert np.isfinite(xyz).all() and np.max(abs(np.linalg.norm(n,axis=1)-1))<1e-5
     # Prefer voxels with more observed samples; counts are not distinct cameras.
-    order=np.argsort(-counts,kind='stable')[:60000];xyz,rgb,n=xyz[order],rgb[order],n[order]
+    assert 1<=max_points<=200000
+    order=np.argsort(-counts,kind='stable')[:max_points];xyz,rgb,n=xyz[order],rgb[order],n[order]
     scales=np.tile(np.array([.027,.027,.008],np.float32),(len(xyz),1));alpha=np.full(len(xyz),.85,np.float32)
     # Rotate local ellipsoid z axis onto measured local surface normal.
     w=np.sqrt(np.maximum(0,(1+n[:,2])/2));q=np.zeros((len(n),4),np.float32);good=w>1e-5
@@ -32,4 +33,4 @@ def run(source,metadata,out):
     (out/'export.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('metadata',type=Path);a.add_argument('output',type=Path);r=a.parse_args();run(r.source,r.metadata,r.output)
+    a=argparse.ArgumentParser();a.add_argument('source',type=Path);a.add_argument('metadata',type=Path);a.add_argument('output',type=Path);a.add_argument('--max-points',type=int,default=60000);r=a.parse_args();run(r.source,r.metadata,r.output,r.max_points)
