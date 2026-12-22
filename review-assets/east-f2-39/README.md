@@ -1,0 +1,4 @@
+# F2/39 one-bay private checkpoint
+No active runtime route or production change. Vercel deploy disabled on review/**. Source upper-registration-e1-review.glb unchanged.
+
+Rebuild from repository root after standard native asset generation (requires numpy already installed): `python scripts/east-f2-39/build_f2_39.py <separate output directory>` then `python scripts/east-f2-39/verify_f2_39.py <same output directory>`. Five protected source hashes checked by builder, not changed. Rebuilt immutable derivative expected SHA f9fe8105bec66d2cb94659751dba58544230c8f0309eb8acfa948774498e3a86. Overlay is generated but uncommitted. A future isolated integration may substitute ONLY the upper registration asset in the review manifest after independent visual/material/identity QA. Do not combine both whole upper assets or place overlay without mask. Existing E1 remains. No raw source drawings/photos committed. Analytical projection is not real rendering.

@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "targetAsset": "upper-registration-e1-review.glb",
+  "sourceSha256": "054b5de6f78b469cb9f4d0312a857a050aa60bad0be76ac3b1765e9338f09b28",
+  "mesh": 39,
+  "primitive": 0,
+  "expectedTriangles": 8,
+  "triangles": [
+    2,
+    3
+  ],
+  "originalTriangleTriples": [
+    [
+      6,
+      7,
+      8
+    ],
+    [
+      9,
+      10,
+      11
+    ]
+  ]
+}
