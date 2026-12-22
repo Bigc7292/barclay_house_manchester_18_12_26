@@ -1,10 +1,10 @@
 import type { Object3D } from 'three';
 
 /** Intentionally opt-in. Malformed or duplicate flags take the existing path. */
-export type LowerGfPerfMode = 'trace' | 'visible' | 'mount';
+export type LowerGfPerfMode = 'trace' | 'visible' | 'mount' | 'lights';
 export function lowerGfPerfMode(search: string): LowerGfPerfMode | null {
   const values = new URLSearchParams(search).getAll('lowerGfPerf');
-  return values.length === 1 && (values[0] === 'trace' || values[0] === 'visible' || values[0] === 'mount') ? values[0] : null;
+  return values.length === 1 && (values[0] === 'trace' || values[0] === 'visible' || values[0] === 'mount' || values[0] === 'lights') ? values[0] : null;
 }
 
 export function isAncestorVisible(object: Object3D): boolean {
@@ -26,6 +26,7 @@ export type LowerGfFrameSample = {
   drawCallsLastCounter: number; trianglesLastCounter: number; textures: number; geometries: number;
   pendingMounts?: number; trackedPointLights?: number; visibleTrackedPointLights?: number;
   lampHandles?: number; tvHandles?: number;
+  reservedLights?: number; boundReservedLights?: number; reservationActive?: boolean;
   programs: number; // Three's counters may reset during nested mirror draws; not a total GPU cost.
 };
 export function createLowerGfPerfTrace(mode: LowerGfPerfMode, now = () => performance.now()) {

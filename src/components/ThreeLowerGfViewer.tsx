@@ -1,6 +1,7 @@
 import { createSceneTapTracker } from '../three/sceneTap';
-import { lowerGfPerfMode, createLowerGfPerfTrace, visibleWalkColliders, isAncestorVisible } from '../three/lowerGfPerf';
+import { lowerGfPerfMode, createLowerGfPerfTrace, visibleWalkColliders } from '../three/lowerGfPerf';
 import { createFurnishingMountQueue } from '../three/furnishingMountQueue';
+import { isLightInCameraLayers } from '../three/lowerGfLightReservation';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -371,10 +372,12 @@ export function ThreeLowerGfViewer({
         if (sceneReady && !mountDraining) requestRender();
       } : undefined,
       traceFurnishingPhase: perf ? (phase, slotId) => perf.asset(phase, slotId) : undefined,
+      reservePointLights: perfMode === 'lights',
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
     perf?.event('scene-build-end', resources.collidableMeshes.length);
+    if (resources.pointLightReservation) perf?.event('point-light-reserved', resources.pointLightReservation.proxies.length);
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
 
@@ -597,6 +600,8 @@ export function ThreeLowerGfViewer({
         perf?.asset('first-draw-after-insert-start', nextMount.slotId);
       }
       if (mountQueue?.size) keepLooping = true;
+      const reservation = resources.pointLightReservation;
+      if (reservation?.active && !reservation.sync()) perf?.event('light-reservation-abort', reservation.abortReason ?? 'unknown');
       const drawStart = perf?.now() ?? 0;
       renderer.render(scene, camera);
       if (nextMount) perf?.asset('first-draw-after-insert-returned', nextMount.slotId);
@@ -654,7 +659,8 @@ export function ThreeLowerGfViewer({
           needMore = tickFrame(now);
           if (perf) {
             const trackedLights = [...resources.pointLights, ...resources.exteriorLights,
-              ...resources.lampHandles.map(h => h.light), ...resources.tvHandles.map(h => h.bounceLight)];
+              ...resources.lampHandles.map(h => h.light), ...resources.tvHandles.map(h => h.bounceLight),
+              ...(resources.pointLightReservation?.proxies ?? [])];
             perf.frame({
             at: tickStart, scheduledWaitMs: tickStart - scheduledAt,
             walk: fp, flying, cpuTickMs: perf.now() - tickStart,
@@ -665,7 +671,10 @@ export function ThreeLowerGfViewer({
             geometries: renderer.info.memory.geometries, programs: renderer.info.programs?.length ?? 0,
             pendingMounts: mountQueue?.size ?? 0,
             trackedPointLights: trackedLights.length,
-            visibleTrackedPointLights: trackedLights.filter(isAncestorVisible).length,
+            visibleTrackedPointLights: trackedLights.filter(l=>isLightInCameraLayers(l,camera)).length,
+            reservedLights: resources.pointLightReservation?.proxies.length ?? 0,
+            boundReservedLights: resources.pointLightReservation?.bound ?? 0,
+            reservationActive: resources.pointLightReservation?.active ?? false,
             lampHandles: resources.lampHandles.length, tvHandles: resources.tvHandles.length,
             });
           }

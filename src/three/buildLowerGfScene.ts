@@ -19,6 +19,7 @@ import {
   MASTER_ASSET_CATALOG,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from './barclayAssetLoader';
+import { createPointLightReservation, lowerGfDynamicPointLightSlots, type PointLightReservation } from './lowerGfLightReservation';
 import {
   createArtCanvasTexture,
   createCanalNormalTexture,
@@ -68,6 +69,7 @@ export interface LowerGfSceneResources {
   curtainHandles: InteractiveCurtainHandle[];
   streetTex: THREE.Texture;
   pointLights: THREE.PointLight[];
+  pointLightReservation?: PointLightReservation;
   exteriorLights: THREE.PointLight[];
   backdropMaterials: THREE.MeshBasicMaterial[];
   ceilingLightMaterials: THREE.MeshStandardMaterial[];
@@ -88,6 +90,7 @@ export function buildLowerGfScene(options: {
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   scheduleFurnishingInsertion?: (slotId: string, insert: () => void) => void;
+  reservePointLights?: boolean;
   traceFurnishingPhase?: (phase: string, slotId: string) => void;
   isDisposed?: () => boolean;
 }): LowerGfSceneResources {
@@ -99,11 +102,23 @@ export function buildLowerGfScene(options: {
     onTextureLoad,
     onAsyncAssetLoaded,
     scheduleFurnishingInsertion,
+    reservePointLights,
     traceFurnishingPhase,
     isDisposed,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
+  let pointLightReservation: PointLightReservation | undefined;
+  if (reservePointLights) {
+    try { pointLightReservation = createPointLightReservation(root, lowerGfDynamicPointLightSlots()); }
+    catch { traceFurnishingPhase?.('light-reservation-unavailable', 'all'); }
+  }
+  const bindReservedLight = (id: string, light: THREE.PointLight) => {
+    if (pointLightReservation) {
+      const ok = pointLightReservation.bind(id, light);
+      traceFurnishingPhase?.(ok ? 'light-reservation-bound' : 'light-reservation-abort', id);
+    }
+  };
 
   const disposables = new Set<{ dispose: () => void }>();
   const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -2745,6 +2760,7 @@ export function buildLowerGfScene(options: {
                       };
                       applyTvChannelState(tvHandle, 'off');
                       tvHandles.push(tvHandle);
+                      bindReservedLight(tvHandle.id, bounceLight);
                     }
                     interactiveMeshes.push(propSlot);
                   } else if (dp.assetKey === 'bedside_lamp') {
@@ -2761,6 +2777,7 @@ export function buildLowerGfScene(options: {
                     track(lampHandle.bulbMat);
                     lampHandle.shadeMaterials.forEach((s) => track(s.mat));
                     lampHandles.push(lampHandle);
+                    bindReservedLight(lampHandle.id, lampHandle.light);
                     interactiveMeshes.push(propSlot);
                   }
                   onAsyncAssetLoaded?.();
@@ -2918,6 +2935,7 @@ export function buildLowerGfScene(options: {
           track(lampHandle.bulbMat);
           lampHandle.shadeMaterials.forEach((s) => track(s.mat));
           lampHandles.push(lampHandle);
+          bindReservedLight(lampHandle.id, lampHandle.light);
           interactiveMeshes.push(slotGroup);
         }
         onAsyncAssetLoaded?.();
@@ -3386,6 +3404,7 @@ export function buildLowerGfScene(options: {
     curtainHandles,
     streetTex,
     pointLights,
+    pointLightReservation,
     exteriorLights,
     backdropMaterials,
     ceilingLightMaterials,
@@ -3396,6 +3415,7 @@ export function buildLowerGfScene(options: {
     canalNormalTex,
     setWallTypeOverlay,
     dispose: () => {
+      pointLightReservation?.dispose();
       disposeMirrorReflectors(root);
       disposables.forEach((d) => d.dispose());
     },
