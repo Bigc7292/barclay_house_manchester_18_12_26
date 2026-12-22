@@ -15,12 +15,13 @@ function scaleDiffuse(material, grade) {
 }
 
 // Native Maps renders the Blender material packing differently from Three.js.
-// Use a neutral, diffuse-only finish for the detailed upper street courses.
+// Photo-reference daylight candidate: pale buff faience above limestone.
+// Preserve the limestone texture and keep window/entrance lighting separate.
 // Do not tint Google imagery, surroundings, roof, frame metal or canal render.
 let updated = 0;
 for (const [i, material] of doc.materials.entries()) {
   if (!upper.test(material.name)) {
-    if (lower.test(material.name)) scaleDiffuse(material, [.6156, .6498, .6954]);
+    if (lower.test(material.name)) scaleDiffuse(material, [.945, .96, .98]);
     if (portal.test(material.name)) material.emissiveFactor = [.12, .060, .021];
     // Existing portal-only materials: lettering and the narrow transom grille,
     // not the profiles, masonry relief or entire door surround.
@@ -29,7 +30,7 @@ for (const [i, material] of doc.materials.entries()) {
     continue;
   }
   material.pbrMetallicRoughness = {
-    baseColorFactor: [.44, .44, .43, 1],
+    baseColorFactor: [.77, .746, .70, 1],
     roughnessFactor: .71,
     metallicFactor: 0,
   };
@@ -93,4 +94,4 @@ const chunk = Buffer.from(source.subarray(jsonEnd,jsonEnd+8));
 chunk.writeUInt32LE(binary.length,0);
 header.writeUInt32LE(json.length, 12);
 header.writeUInt32LE(header.length + json.length + chunk.length + binary.length, 8);
-fs.writeFileSync('public/hybrid/project-night-grade-v1.glb', Buffer.concat([header, json, chunk, binary]));
+fs.writeFileSync('public/hybrid/project-reference-stone-v1.glb', Buffer.concat([header, json, chunk, binary]));

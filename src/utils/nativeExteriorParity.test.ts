@@ -16,7 +16,7 @@ const parse = (path: string) => {
 test('native Maps preserves the exact Building geometry and only grades the façade and existing glazing', () => {
   const scene = parse(nativeProjectAsset);
   assert.equal(createHash('sha256').update(readFileSync('public'+nativeProjectAsset)).digest('hex'),
-    'a9ae183bc55628638dcfb101b4676668bfdcffe988a0527042677966503476ba');
+    'e5fa7392b34e9ad2825a2d1f9fcf2c5e2d3825142cc7f565edae5f2a21c4677f');
   const path = exteriorReleaseFiles.model[0];
   const building = parse(path);
   const bin = (name:string) => {
@@ -36,7 +36,7 @@ test('native Maps preserves the exact Building geometry and only grades the faç
       if(/^(MAT_Arch_Rustication|MAT_Facade_Limestone|Portland[ _]stone\b|Dressed stone courses$)/.test(material.name)){
         const expected=structuredClone(material);
         const base=expected.pbrMetallicRoughness.baseColorFactor??[1,1,1,1];
-        expected.pbrMetallicRoughness.baseColorFactor=[.6156*base[0],.6498*base[1],.6954*base[2],base[3]];
+        expected.pbrMetallicRoughness.baseColorFactor=[.945*base[0],.96*base[1],.98*base[2],base[3]];
         assert.deepEqual(scene.materials[i],expected);
       }else if(/^Entrance (plaster within recess|recess, in shadow)$/.test(material.name)){
         assert.deepEqual(scene.materials[i],{...material,emissiveFactor:[.12,.060,.021]});
@@ -52,7 +52,7 @@ test('native Maps preserves the exact Building geometry and only grades the faç
     changed.add(i);
     assert.equal(scene.materials[i].normalTexture,undefined);
     assert.deepEqual(scene.materials[i].pbrMetallicRoughness,{
-      baseColorFactor:[.44,.44,.43,1],roughnessFactor:.71,metallicFactor:0,
+      baseColorFactor:[.77,.746,.70,1],roughnessFactor:.71,metallicFactor:0,
     });
   }
   assert.ok(changed.size>0);
