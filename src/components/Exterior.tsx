@@ -1,6 +1,8 @@
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
+import { buildingCompileRequested, scheduleBuildingCompile } from '../three/buildingCompile';
+import { createExteriorPerf, exteriorPerfRequested } from '../utils/exteriorPerf';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -47,7 +49,7 @@ export function Exterior({
   touring: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState('Loading Barclay House…');
+  const [status, setStatus] = useState('Loading Barclay HouseÃ¢â‚¬Â¦');
   const [retry, setRetry] = useState(0);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
@@ -64,6 +66,15 @@ export function Exterior({
   } | null>(null);
   useEffect(() => {
     const el = host.current!;
+    const search=location.search;
+    const trace=exteriorPerfRequested(search);
+    const perf=createExteriorPerf(search,'building');
+    perf('mount');
+    const caps=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
+    const desktopRequest=()=>buildingCompileRequested(search,{
+      memoryGiB:caps.deviceMemory,width:innerWidth,coarse:matchMedia('(pointer: coarse)').matches,
+      saveData:!!caps.connection?.saveData,visible:!document.hidden,
+    });
     let renderer: T.WebGLRenderer;
     try {
       renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -71,6 +82,7 @@ export function Exterior({
       setStatus('3D unavailable. Enable hardware acceleration and retry.');
       return;
     }
+    perf('renderer-created');
     renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFShadowMap;
@@ -140,11 +152,40 @@ export function Exterior({
       tod: TimeOfDayKey = 'noon';
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
+    let compiling=false,compileUsed=false,modelDrawable=false,drawn=false;
+    let pendingResize=false,paintTick=0,contextLost=false;
+    const compileAttempt=new AbortController();
+    const onContextLost=()=>{
+      contextLost=true;
+      compileAttempt.abort();
+      if(compileUsed&&!disposed)setStatus('3D unavailable. Enable hardware acceleration and retry.');
+    };
+    renderer.domElement.addEventListener('webglcontextlost',onContextLost);
+    perf('renderer-setup-ready');
     const render = () => {
-      if (!frame && !disposed)
+      if (!frame && !disposed && !compiling)
         frame = requestAnimationFrame(() => {
           frame = 0;
-          renderer.render(scene, camera);
+          if(disposed||compiling)return;
+          const first=modelDrawable&&!drawn;
+          if(first)perf('first-model-render-start');
+          try{renderer.render(scene,camera);}
+          catch(error){
+            if(first&&compileUsed){modelDrawable=false;perf('first-model-render-failed');setStatus('Could not load the building.');return;}
+            throw error;
+          }
+          if(first&&!contextLost){
+            drawn=true;
+            perf('first-model-render-submitted');
+            if(compileUsed)setStatus('');
+            if(!trace)return;
+            paintTick=requestAnimationFrame(()=>{
+              paintTick=requestAnimationFrame(()=>{
+                paintTick=0;
+                if(!disposed&&!contextLost&&!document.hidden)perf('first-model-post-two-raf');
+              });
+            });
+          }
         });
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -230,6 +271,8 @@ export function Exterior({
     document.addEventListener('visibilitychange',syncWaterClock);
     controls.addEventListener('change', render);
     const resize = () => {
+      if(disposed)return;
+      if(compiling){pendingResize=true;return;}
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
       renderer.setSize(el.clientWidth, el.clientHeight);
@@ -240,6 +283,7 @@ export function Exterior({
     resize();
     const load = new AbortController();
     let verifiedCanonical = true;
+    perf('model-load-start');
     loadExteriorRelease(load.signal, release)
       .catch((error: unknown) => {
         if (disposed) throw error;
@@ -272,6 +316,7 @@ export function Exterior({
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
         }
+        perf('assets-ready',{verified:verifiedCanonical});
         windows = refurbish(model);
         applyExteriorPatina(model);
         masonry = captureExteriorMasonry(model);
@@ -290,15 +335,42 @@ export function Exterior({
           obj.material=variants[hash%3];
         });
         windows=new Set([...finishes.values()].flat());
+        const desktop=verifiedCanonical&&desktopRequest();
+        const extension=desktop&&renderer.extensions.has('KHR_parallel_shader_compile');
+        perf('compile-capability',{desktop,extension,enabled:desktop&&extension});
+        if(!extension){
+          // Exact current main path on opt-out, mobile, fallback or unsupported contexts.
+          modelDrawable=true;
+          light(tod);
+          setStatus('');
+          return;
+        }
+        compileUsed=true;compiling=true;
+        cancelAnimationFrame(frame);frame=0;
         light(tod);
-        setStatus('');
+        scheduleBuildingCompile({
+          signal:compileAttempt.signal,
+          compile:()=>renderer.compileAsync(scene,camera),
+          begin:()=>perf('compile-start'),
+          finish:outcome=>{
+            if(disposed||contextLost||compileAttempt.signal.aborted)return;
+            perf('compile-end',{outcome});
+            compiling=false;
+            if(pendingResize){pendingResize=false;resize();}
+            modelDrawable=true;
+            light(tod);
+          },
+        });
       })
       .catch(() => {
         if (!disposed) setStatus('Could not load the building.');
       });
     return () => {
       disposed = true;
+      perf('unmount',{drawn});
       load.abort();
+      compileAttempt.abort();
+      renderer.domElement.removeEventListener('webglcontextlost',onContextLost);
       api.current = null;
       observer.disconnect();
       reduce.removeEventListener('change',syncWater);
@@ -307,11 +379,13 @@ export function Exterior({
       window.clearInterval(waterTimer);
       waterScene?.dispose();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(paintTick);
       controls.dispose();
       sun.shadow.dispose();
       release(scene);
       env.dispose();
       renderer.dispose();
+      if(compileUsed)renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [retry]);
@@ -351,12 +425,12 @@ export function Exterior({
           }
         >
           <p className="font-mono text-[10px] tracking-[.18em] uppercase">
-            Manchester · M1 5NG
+            Manchester Ã‚Â· M1 5NG
           </p>
           <h2 className="sm:hidden mt-1 font-serif text-3xl sm:text-4xl">
             Barclay House
           </h2>
-          <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
+          <p className="mt-1 text-xs">Project model Ã‚Â· Roof heights provisional</p>
         </div>
       )}
       {status && (
@@ -369,7 +443,7 @@ export function Exterior({
             <button
               className="ml-3 text-amber-300"
               onClick={() => {
-                setStatus('Loading Barclay House…');
+                setStatus('Loading Barclay HouseÃ¢â‚¬Â¦');
                 setRetry((r) => r + 1);
               }}
             >
@@ -384,7 +458,7 @@ export function Exterior({
             'exterior-orbit-hint text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
-          Drag to rotate · Scroll or pinch to zoom
+          Drag to rotate Ã‚Â· Scroll or pinch to zoom
         </p>
         {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
