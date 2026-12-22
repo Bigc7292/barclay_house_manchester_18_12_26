@@ -2,7 +2,9 @@ import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, revie
 import manifest from '../three/externalGeometryV3Manifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
-import { loadExteriorRelease } from '../three/exteriorRelease';
+import { exteriorReleaseFiles, loadExteriorRelease } from '../three/exteriorRelease';
+import { buildingPreparedRequested, canRetainPrepared, createOwnedSceneSlot, PREPARED_BUILDING_TTL_MS, PREPARED_BUILDING_MAX_BYTES } from '../three/exteriorPreparedSlot';
+import { createExteriorPerf } from '../utils/exteriorPerf';
 import { useEffect, useRef, useState } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -24,7 +26,7 @@ function release(root: T.Object3D) {
   root.traverse((o) => {
     if (o instanceof T.Mesh) {
       o.geometry.dispose();
-      materials.add(o.material);
+      for(const material of (Array.isArray(o.material)?o.material:[o.material])) materials.add(material);
     }
   });
   materials.forEach((m) => {
@@ -33,6 +35,49 @@ function release(root: T.Object3D) {
     });
     m.dispose();
   });
+}
+
+type PreparedBuilding = {
+  model:T.Group;
+  windows:Set<T.MeshStandardMaterial>;
+  masonry:ReturnType<typeof captureExteriorMasonry>;
+  loadMode:string;
+  seeded:boolean;
+};
+const preparedSlot=createOwnedSceneSlot<PreparedBuilding>(PREPARED_BUILDING_TTL_MS,PREPARED_BUILDING_MAX_BYTES);
+const discardPrepared=(value:PreparedBuilding)=>release(value.model);
+if(typeof window!=='undefined')window.addEventListener('pagehide',preparedSlot.clear);
+function preparedMemory(root:T.Object3D){
+  const arrays=new Set<ArrayBufferLike>(),images=new Set<object>(),mats=new Set<T.Material>();
+  let bytes=0,unknown=false;
+  const addArray=(view:ArrayBufferView)=>{
+    if(!arrays.has(view.buffer)){arrays.add(view.buffer);bytes+=view.buffer.byteLength;}
+  };
+  root.traverse(o=>{
+    // Foreground emits only ordinary meshes. Fail closed for unsupported shared layouts.
+    if(!(o instanceof T.Mesh))return;
+    if(o instanceof T.SkinnedMesh||o instanceof T.InstancedMesh){unknown=true;return;}
+    const g=o.geometry;
+    for(const a of [...Object.values(g.attributes),...Object.values(g.morphAttributes).flat(),...(g.index?[g.index]:[])]){
+      const array=a instanceof T.InterleavedBufferAttribute?a.data.array:a.array;
+      if(!ArrayBuffer.isView(array)){unknown=true;continue;}
+      addArray(array);
+    }
+    for(const m of Array.isArray(o.material)?o.material:[o.material])mats.add(m);
+  });
+  for(const m of mats)for(const t of Object.values(m)){
+    if(!(t instanceof T.Texture))continue;
+    const image=t.source.data;
+    if(!image||typeof image!=='object'||Array.isArray(image)||t.isRenderTargetTexture){unknown=true;continue;}
+    if(images.has(image))continue;
+    images.add(image);
+    if(ArrayBuffer.isView(image.data))addArray(image.data);
+    else if(Number.isSafeInteger(image.width)&&Number.isSafeInteger(image.height)&&image.width>0&&image.height>0)
+      bytes+=Math.ceil(image.width*image.height*4*1.34);
+    else unknown=true;
+  }
+  // Reserve headroom for decoded scene graph objects and JS descriptors.
+  return unknown?Infinity:bytes+8*1024*1024;
 }
 
 export function Exterior({
@@ -49,7 +94,7 @@ export function Exterior({
   touring: boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState('Loading Barclay House…');
+  const [status, setStatus] = useState('Loading Barclay Houseâ€¦');
   const [retry, setRetry] = useState(0);
   const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
@@ -67,6 +112,17 @@ export function Exterior({
   } | null>(null);
   useEffect(() => {
     const el = host.current!;
+    const search=location.search;
+    const perf=createExteriorPerf(search,'building');
+    perf('mount');
+    const caps=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
+    const allowPrepared=()=>buildingPreparedRequested(search,{
+      memoryGiB:caps.deviceMemory,width:innerWidth,coarse:matchMedia('(pointer: coarse)').matches,
+      saveData:!!caps.connection?.saveData,visible:!document.hidden,
+    });
+    const eligible=allowPrepared();
+    const preparedKey=JSON.stringify([exteriorReleaseFiles,manifest.add,reviewRequested(search)&&reviewTextureSpeedRequested(search),reviewLoadConcurrency(search)]);
+    if(!eligible)preparedSlot.clear();
     let renderer: T.WebGLRenderer;
     try {
       renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
@@ -74,6 +130,7 @@ export function Exterior({
       setStatus('3D unavailable. Enable hardware acceleration and retry.');
       return;
     }
+    perf('renderer-created');
     renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 700 ? 1.25 : 1.75));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFShadowMap;
@@ -143,11 +200,35 @@ export function Exterior({
       tod: TimeOfDayKey = 'noon';
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
+    let prepared:PreparedBuilding|undefined;
+    let contextLost=false;
+    let readyForDraw=false,drawn=false,paintTick=0;
+    const noteContextLoss=()=>{contextLost=true;};
+    renderer.domElement.addEventListener('webglcontextlost',noteContextLoss);
+    perf('renderer-setup-ready');
     const render = () => {
       if (!frame && !disposed)
         frame = requestAnimationFrame(() => {
           frame = 0;
-          renderer.render(scene, camera);
+          if(disposed)return;
+          const first=readyForDraw&&!drawn;
+          if(first)perf('first-model-render-start');
+          try{renderer.render(scene,camera);}
+          catch(error){
+            if(first){readyForDraw=false;setStatus('Could not display the building.');perf('first-model-render-failed');return;}
+            throw error;
+          }
+          if(first&&!contextLost){
+            drawn=true;
+            perf('first-model-render-submitted');
+            setStatus('');
+            paintTick=requestAnimationFrame(()=>{
+              paintTick=requestAnimationFrame(()=>{
+                paintTick=0;
+                if(!disposed&&!contextLost&&!document.hidden)perf('first-model-post-two-raf');
+              });
+            });
+          }
         });
     };
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -233,6 +314,7 @@ export function Exterior({
     document.addEventListener('visibilitychange',syncWaterClock);
     controls.addEventListener('change', render);
     const resize = () => {
+      if(disposed)return;
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
       renderer.setSize(el.clientWidth, el.clientHeight);
@@ -247,7 +329,31 @@ export function Exterior({
     setReviewFallback(false);
     if(!reviewRequested(location.search))renderer.domElement.dataset.externalReview='original';
     let verifiedModelBytes: ArrayBuffer | undefined;
-    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
+    const attachPrepared=(model:T.Group)=>{
+      scene.add(model);
+      const bounds=new T.Box3().setFromObject(model);
+      if(!bounds.isEmpty()){
+        groundBounds.value.set(bounds.min.x,bounds.min.z,bounds.max.x,bounds.max.z);
+        waterBounds=bounds;
+        syncWater();
+      }
+    };
+    const hit=eligible?preparedSlot.take(preparedKey):undefined;
+    if(hit){
+      perf('prepared-hit');
+      prepared=hit;windows=hit.windows;masonry=hit.masonry;
+      if(reviewRequested(search)){
+        renderer.domElement.dataset.externalReview='ready';
+        renderer.domElement.dataset.externalLoad=hit.loadMode;
+        if(hit.seeded)renderer.domElement.dataset.reviewSpeed='ready';
+      }
+      attachPrepared(hit.model);
+      readyForDraw=true;
+      perf('scene-ready-for-draw',{prepared:true});
+      light(tod);
+    }else{
+    perf('prepared-miss',{eligible});
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,perf)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
@@ -266,23 +372,21 @@ export function Exterior({
         // stay in the original model coordinates.
         const origin = model.getObjectByName('Barclay_project_origin') ?? model.getObjectByName('Barclay project origin');
         if (origin) model.position.sub(origin.position);
-        scene.add(model);
-        const bounds = new T.Box3().setFromObject(model);
-        if (!bounds.isEmpty()) {
-          groundBounds.value.set(bounds.min.x,bounds.min.z,bounds.max.x,bounds.max.z);
-          waterBounds=bounds;
-          syncWater();
-        }
+        attachPrepared(model);
+        perf('base-attached');
         if (verifiedCanonical) {
           // Separate geometry only after the original GLB and AO sidecar have
           // passed their existing hash/layout verification. Bounds above remain
           // those of the source model, including water/footprint calculations.
+          perf('baseline-overlay-start');
           const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
+          perf('baseline-overlay-ready');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
           if(reviewRequested(location.search)){
             try {
-              const reviewConcurrency=reviewLoadConcurrency(location.search);
+              perf('review-overlays-start');
+              const reviewConcurrency=reviewLoadConcurrency(search);
               if(useTextureSpeed){
                 if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
                 const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
@@ -294,6 +398,7 @@ export function Exterior({
               }else await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
               renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
+              perf('review-overlays-ready');
             } catch (error) {
               if (disposed) return;
               renderer.domElement.dataset.externalReview='failed';
@@ -306,6 +411,7 @@ export function Exterior({
 
         }
         verifiedModelBytes=undefined;
+        perf('scene-finish-start');
         windows = refurbish(model);
         applyExteriorPatina(model);
         masonry = captureExteriorMasonry(model);
@@ -323,14 +429,23 @@ export function Exterior({
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
+        const dataset=renderer.domElement.dataset;
+        if(eligible&&verifiedCanonical&&(!reviewRequested(search)||dataset.externalReview==='ready')){
+          prepared={model,windows,masonry,loadMode:dataset.externalLoad??'',seeded:dataset.reviewSpeed==='ready'};
+        }
+        perf('scene-finish-ready');
+        readyForDraw=true;
+        perf('scene-ready-for-draw',{prepared:false});
         light(tod);
-        setStatus('');
       })
       .catch(() => {
         if (!disposed) setStatus('Could not load the building.');
       });
+    }
     return () => {
       disposed = true;
+      perf('unmount',{drawn});
+      const canRetain=canRetainPrepared({configured:allowPrepared(),verified:!!prepared,drawn,contextLost,aborted:load.signal.aborted});
       load.abort();
       api.current = null;
       observer.disconnect();
@@ -340,11 +455,22 @@ export function Exterior({
       window.clearInterval(waterTimer);
       waterScene?.dispose();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(paintTick);
       controls.dispose();
+      renderer.domElement.removeEventListener('webglcontextlost',noteContextLoss);
+      if(prepared&&canRetain){
+        const bytes=preparedMemory(prepared.model);
+        if(preparedSlot.put(preparedKey,prepared,bytes,discardPrepared)){
+          prepared.model.removeFromParent();
+          prepared=undefined;
+          perf('prepared-stored',{bytes});
+        }else perf('prepared-too-large');
+      }
       sun.shadow.dispose();
       release(scene);
       env.dispose();
       renderer.dispose();
+      if(eligible)renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [retry]);
@@ -384,12 +510,12 @@ export function Exterior({
           }
         >
           <p className="font-mono text-[10px] tracking-[.18em] uppercase">
-            Manchester · M1 5NG
+            Manchester Â· M1 5NG
           </p>
           <h2 className="sm:hidden mt-1 font-serif text-3xl sm:text-4xl">
             Barclay House
           </h2>
-          <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
+          <p className="mt-1 text-xs">Project model Â· Roof heights provisional</p>
         </div>
       )}
       {reviewFallback&&!status&&<div role="status" className="absolute left-1/2 top-24 z-10 w-max max-w-[90vw] -translate-x-1/2 rounded bg-zinc-950/95 px-3 py-2 text-xs text-amber-200">Updated exterior unavailable; showing the previous model. <button className="underline" onClick={()=>{setStatus('Loading Barclay House.');setRetry(r=>r+1);}}>Retry</button></div>}
@@ -403,7 +529,7 @@ export function Exterior({
             <button
               className="ml-3 text-amber-300"
               onClick={() => {
-                setStatus('Loading Barclay House…');
+                setStatus('Loading Barclay Houseâ€¦');
                 setRetry((r) => r + 1);
               }}
             >
@@ -418,7 +544,7 @@ export function Exterior({
             'exterior-orbit-hint text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
-          Drag to rotate · Scroll or pinch to zoom
+          Drag to rotate Â· Scroll or pinch to zoom
         </p>
         {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">

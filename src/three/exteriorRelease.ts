@@ -1,3 +1,4 @@
+import type { ExteriorPerf } from '../utils/exteriorPerf';
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -72,31 +73,37 @@ export function applyExteriorReleaseAO(scene: T.Object3D, layout: unknown, bytes
   }
 }
 
-async function fetchVerified([url, hash]: readonly [string, string], signal: AbortSignal) {
+async function fetchVerified([url, hash]: readonly [string, string], signal: AbortSignal, label:string, perf?:ExteriorPerf) {
+  perf?.(label+'-fetch-start');
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('Standalone exterior asset HTTP ' + response.status);
   const bytes = await response.arrayBuffer();
+  perf?.(label+'-bytes-ready',{bytes:bytes.byteLength});
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   const actual = Array.from(digest, (n) => n.toString(16).padStart(2, '0')).join('');
   if (actual !== hash) throw new Error('Unexpected standalone exterior asset');
+  perf?.(label+'-verified');
   return bytes;
 }
 
 export async function loadExteriorRelease(
   signal: AbortSignal,
-  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void,
+  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void, perf?:ExteriorPerf,
 ) {
   const [model, ao, metadata] = await Promise.all([
-    fetchVerified(exteriorReleaseFiles.model, signal),
-    fetchVerified(exteriorReleaseFiles.ao, signal),
-    fetchVerified(exteriorReleaseFiles.layout, signal),
+    fetchVerified(exteriorReleaseFiles.model, signal, 'stage',perf),
+    fetchVerified(exteriorReleaseFiles.ao, signal, 'ao',perf),
+    fetchVerified(exteriorReleaseFiles.layout, signal, 'layout',perf),
   ]);
   signal.throwIfAborted();
   const layout: unknown = JSON.parse(new TextDecoder().decode(metadata));
+  perf?.('parse-start');
   const gltf = await new GLTFLoader().parseAsync(model, '/stage/');
+  perf?.('parse-ready');
   try {
     signal.throwIfAborted();
     applyExteriorReleaseAO(gltf.scene, layout, new Uint8Array(ao));
+    perf?.('ao-applied');
     onVerifiedModel?.(model);
     return gltf;
   } catch (error) {

@@ -1,3 +1,4 @@
+import { createExteriorPerf } from './utils/exteriorPerf';
 import { startMapStartupDeadline, type MapStartupPhase } from './utils/nativeStartup';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
@@ -561,7 +562,12 @@ export default function App() {
     });
   }, []);
 
+  const routePerf=useRef(createExteriorPerf(location.search,'route')).current;
+  useEffect(()=>{
+    routePerf('committed',{mode:exterior?'building':viewMode,custom});
+  },[exterior,viewMode,custom,routePerf]);
   const switchMode = useCallback((next: AppViewMode, building = false) => {
+    routePerf('requested',{mode:building?'building':next});
     setNavCommand(null);
     setShowBuilding(building);
     setInfoOpen(false);
@@ -585,7 +591,7 @@ export default function App() {
       setLgfWalkMode(false);
       setLgfPresetNonce((n) => n + 1);
     }
-  }, []);
+  }, [routePerf]);
 
   // App-level deadline also covers a lazy Maps module/API import that never mounts.
   // A timed-out custom map is never unmasked: switch to the standalone Building instead.
@@ -993,7 +999,7 @@ export default function App() {
             </button>
               {!exterior && viewMode==='map3d' && <button type="button" aria-pressed={custom}
                 className="border-l border-zinc-700 px-2 py-1 text-xs text-amber-200 hover:bg-zinc-800"
-                onClick={()=>setCustom(v=>!v)}>{custom?'Show Google original':'Show project model'}</button>}
+                onClick={()=>{routePerf('model-toggle',{custom:!custom});setCustom(v=>!v);}}>{custom?'Show Google original':'Show project model'}</button>}
             <button
               type="button"
               onClick={() => {
