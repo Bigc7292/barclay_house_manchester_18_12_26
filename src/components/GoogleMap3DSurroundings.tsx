@@ -1,4 +1,4 @@
-import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
+import type { MapStartupPhase } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
@@ -90,6 +90,10 @@ interface GoogleMap3DSurroundingsProps {
   onBirdsEyeFlyPlayingChange?: (playing: boolean) => void;
   onEnterInterior?: () => void;
   onMapError?: (message: string) => void;
+  startupPhase: MapStartupPhase;
+  onStartupReady:()=>void;
+  onStartupFailure:()=>void;
+  onOpenBuilding:()=>void;
 }
 
 interface BarclayMapControllerProps {
@@ -784,6 +788,7 @@ function Map3DViewport({
   onBirdsEyeFlyPlayingChange,
   onEnterInterior,
   onMapError,
+  startupPhase,onStartupReady,onStartupFailure,onOpenBuilding,
 }: Omit<GoogleMap3DSurroundingsProps, 'apiKey'>) {
   const todPreset = TIME_OF_DAY_PRESETS[timeOfDay];
   const status = useApiLoadingStatus();
@@ -794,16 +799,6 @@ function Map3DViewport({
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
-  const [guardInitialProject]=useState(custom);
-  const [projectReady,setProjectReady]=useState(false);
-  const [slowStart,setSlowStart]=useState(false);
-  const markProjectReady=useCallback(()=>setProjectReady(true),[]);
-  useEffect(()=>{
-    if(!custom){setSlowStart(false);return;}
-    if(!guardInitialProject || projectReady)return;
-    const timer=window.setTimeout(()=>setSlowStart(true),MAP_STARTUP_SLOW_MS);
-    return ()=>window.clearTimeout(timer);
-  },[custom,guardInitialProject,projectReady]);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
@@ -960,11 +955,12 @@ function Map3DViewport({
 
   useEffect(() => {
     if (status === APILoadingStatus.AUTH_FAILURE || status === APILoadingStatus.FAILED) {
+      onStartupFailure();
       onMapErrorRef.current?.(
         'Google Maps 3D could not initialize. Verify Maps JavaScript API access and quota.'
       );
     }
-  }, [status]);
+  }, [status,onStartupFailure]);
 
   if (status === APILoadingStatus.AUTH_FAILURE || status === APILoadingStatus.FAILED) {
     return (
@@ -977,6 +973,7 @@ function Map3DViewport({
             <span className="text-zinc-200">Interiors · Two Bed</span> walkthroughs from the header
             menu.
           </p>
+          <button type="button" className="mt-3 text-amber-300 underline" onClick={onOpenBuilding}>Open Building instead</button>
         </div>
       </div>
     );
@@ -997,13 +994,15 @@ function Map3DViewport({
           defaultTilt={initialCam.tilt}
           defaultRoll={initialCam.roll}
           style={{ width: '100%', height: '100%' }}
+          onSteadyChange={(event)=>{if(!custom&&event.detail.isSteady)onStartupReady();}}
           onError={(err) => {
+            onStartupFailure();
             if (!emitGmpQuotaExceededIfMatched(err)) {
               onMapErrorRef.current?.('Google Maps 3D reported a rendering error.');
             }
           }}
         >
-          {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
+          {custom && <NativeBuilding onFailure={revert} onReady={onStartupReady} />}
           <BarclayMapController
             restoreRoute={!!restored} savePose={savePose}
             activePreset={activePreset}
@@ -1044,20 +1043,17 @@ function Map3DViewport({
         />
       )}
 
-      {custom && guardInitialProject && !projectReady ? (
+      {((custom && startupPhase!=='ready') || (!custom && status===APILoadingStatus.LOADING)) && (
         <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
           <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
             <p role="status" aria-live="polite">
-              {slowStart ? 'Barclay House is taking longer to load.' : 'Loading Barclay House in Maps 3D…'}
+              {startupPhase==='failed' ? 'Google Maps 3D is unavailable right now.' : startupPhase==='slow' ? 'Barclay House is taking longer to load.' : custom ? 'Loading Barclay House in Maps 3D…' : 'Loading Google Maps 3D…'}
             </p>
-            {slowStart && <button type="button" className="mt-3 text-amber-300 underline"
-              onClick={()=>onCustom(false)}>Show Google original instead</button>}
-          </div>
-        </div>
-      ) : status === APILoadingStatus.LOADING && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/70">
-          <div className="border border-zinc-800 bg-zinc-950 px-4 py-2 text-xs tracking-wide text-zinc-300">
-            Loading Google Maps 3D…
+            <div className="mt-3 flex flex-wrap justify-center gap-3 text-amber-300">
+              <button type="button" className="underline" onClick={onOpenBuilding}>Open Building instead</button>
+              {custom && <button type="button" className="underline" onClick={()=>onCustom(false)}>Show Google original instead</button>}
+            </div>
+            {startupPhase==='slow' && <p className="mt-2 text-xs text-zinc-400">If Maps cannot finish, the standalone Building will open automatically.</p>}
           </div>
         </div>
       )}
@@ -1081,6 +1077,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
           <p className="mt-2 text-xs text-zinc-400">
             {!props.apiKey ? 'Set VITE_GOOGLE_MAPS_API_KEY for this preview and rebuild. You can still select Building or Interiors.' : 'Enable hardware acceleration or try another browser.'}
           </p>
+          <button type="button" className="mt-3 text-amber-300 underline" onClick={props.onOpenBuilding}>Open Building instead</button>
         </div>
       </div>
     );
@@ -1095,6 +1092,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
         language="en"
         region="GB"
         onError={(err) => {
+          props.onStartupFailure();
           if (!emitGmpQuotaExceededIfMatched(err)) {
             setMountError(
               'Unable to load Google Maps. Check the preview domain and browser key restrictions.'
@@ -1125,6 +1123,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
           onBirdsEyeFlyStepChange={props.onBirdsEyeFlyStepChange}
           onBirdsEyeFlyPlayingChange={props.onBirdsEyeFlyPlayingChange}
           onEnterInterior={props.onEnterInterior}
+          startupPhase={props.startupPhase} onStartupReady={props.onStartupReady} onStartupFailure={props.onStartupFailure} onOpenBuilding={props.onOpenBuilding}
           onMapError={(msg) => {
             setMountError(msg);
             props.onMapError?.(msg);
@@ -1134,7 +1133,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
 
       {mountError && (
         <div className="pointer-events-auto absolute top-4 left-1/2 z-30 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3.5 py-2 text-xs text-amber-200">
-          {mountError}
+          {mountError} <button type="button" className="ml-2 underline" onClick={props.onOpenBuilding}>Open Building instead</button>
         </div>
       )}
     </div>
