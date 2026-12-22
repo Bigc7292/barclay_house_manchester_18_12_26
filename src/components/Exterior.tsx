@@ -1,3 +1,4 @@
+import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
 import { useEffect, useRef, useState } from 'react';
@@ -262,6 +263,7 @@ export function Exterior({
           syncWater();
         }
         windows = refurbish(model);
+        applyExteriorPatina(model);
         masonry = captureExteriorMasonry(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
