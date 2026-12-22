@@ -268,6 +268,21 @@ function BarclayMapController({
     const target = viewportMapPreset(activePreset, window.innerWidth, window.innerHeight);
     if (!target || !map3dRef.current) return;
 
+    if (activePreset==='eye' && map3d) {
+      // The native fly animation can recompute the target range and restore
+      // its default FOV. Apply the calibrated pedestrian pose directly.
+      map3dRef.current.stopCameraAnimation();
+      onOrbitStateChange?.(false);
+      const el=map3d as google.maps.maps3d.Map3DElement;
+      el.center=target.center;
+      el.heading=target.heading;
+      el.range=target.range;
+      el.tilt=target.tilt;
+      el.roll=target.roll;
+      el.fov=65;
+      return;
+    }
+
     onOrbitStateChange?.(false);
     map3dRef.current.flyCameraTo({
       endCamera: {
