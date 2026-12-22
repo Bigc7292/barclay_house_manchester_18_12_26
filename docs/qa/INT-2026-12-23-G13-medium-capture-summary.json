@@ -1,0 +1,57 @@
+{
+  "base": "b75d6cf9a475238ac22fb3a95f53a82ca533c12e",
+  "nativeResolution": [
+    1024,
+    683
+  ],
+  "uniqueFrames": 32,
+  "repeatQAOnly": 1,
+  "repeatSha256": "f60d66f594762c2fbe2a4591ec98dc95476912c5f8b9dba128cbb2c182f5a199",
+  "train": 24,
+  "holdout": 8,
+  "centres": 16,
+  "trainCentres": 12,
+  "holdoutCentres": 4,
+  "minTrainHoldoutCenterSpacingM": 0.4800000000000001,
+  "minBoundaryMarginM": 0.3754275010552533,
+  "minCentralWallDistanceM": 1.1178730418862353,
+  "maxMatrixRoundtrip": 1.3322676295501878e-15,
+  "maxRotationError": 6.661338147750939e-16,
+  "maxProjectionErrorPx": 1.2710574864626038e-13,
+  "minImageStd": 24.614476437389015,
+  "minImageRange": 61.0,
+  "totalRawPngBytes": 18584082,
+  "captureElapsedMs": 99666,
+  "runtimeErrors": 0,
+  "assetResponses": 0,
+  "blockedExternalOrigins": [
+    "https://fonts.googleapis.com"
+  ],
+  "planSha256": "8fbb77da83e889f77bf7067c9117e86a63c6ca6929430f0fc196782403540538",
+  "sourceSha256": "88119953a03f8aaf23eaec35562319da6ee5cb597def34949f086870563a0ff9",
+  "qaScriptSha256": "d1811a889ce79b4bbabc6f1a9e8d99bb10f6d56c6d65f1c8330ef097c32a0c5e",
+  "capture_metadata_sha256": "4915215f4a4ad0f93fb43fa451a1889dcea872fbc78a38cb568b14d3f865df46",
+  "validation_sha256": "8e5f9e1ebce5d85c59060ae69933b7cf21fe3a9cfbd45982af8245780ea1417b",
+  "contact_sha256": "7c9dc8b9c4a559213bf6503bd98ab82b35e58e584953fa6744ea2a27e11f4b91",
+  "sourceAudit": {
+    "slotReferences": 177,
+    "slotsBySource": {
+      "original procedural proxy": 174,
+      "existing procedural/fallback slot; rights pending": 3
+    },
+    "textureRefsByType": {
+      "CanvasTexture": 640,
+      "DataTexture": 577,
+      "RenderTargetTexture": 1
+    },
+    "textureRefsBySource": {
+      "existing procedural renderer; rights pending": 745,
+      "original solid texel, no source image": 473
+    },
+    "rejected": 0,
+    "consistentAllFrames": true,
+    "localDeniedRequests": 0,
+    "remainingPhotoRefs": 0
+  },
+  "disposition": "LOCAL SOURCE-DENIED CAPTURE PASS; no raw images, pose data or architecture sent off-device; no training rights assertion. Catalog proxy dimensions, existing app procedural sources, user-project architect-derived layout provenance for external ML/production remain unresolved. No imported texture or mesh bytes."
+}
