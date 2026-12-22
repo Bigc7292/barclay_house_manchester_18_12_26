@@ -1,0 +1,21 @@
+{
+  "scope": "read-only compiled v3 local, mock substituted ONLY Maps lazy chunk; no actual Maps/provider, one headless desktop hardware-or-software renderer; local cache forced 1h, not Vercel or cellular",
+  "source": "dc2726bc3adfd25a71cf6f236c7fd1f2968d7f47 plus docs-only",
+  "indexChunk": "index-Bw6fbSvr.js",
+  "mapChunk": "GoogleMap3DSurroundings-B2SwCj0N.js",
+  "indexSha": "ed1a670fb6a9d0771d59a67a9ddae2f2965c3fd34321a3c20653ea50549ae365",
+  "realMapSha": "e5d3f8388a2327bdfafe1d6cfd8079731becd8d6fa5098369b4462b16e9a9720",
+  "mockSha": "c04782568958d2b22b74af75e08d5f60bf0b4660e1766ef8b1c317e7fa7c8164",
+  "started": "2026-12-22T18:17:23.111Z",
+  "steps": [],
+  "inventories": {},
+  "fatal": "TypeError: Cannot read properties of undefined (reading 'find')\n    at file:///C:/Users/Alfa/bh-ui-v3-perf/batch.mjs:37:27",
+  "finished": "2026-12-22T18:17:39.625Z",
+  "serverCalls": [],
+  "network": {
+    "blockedExternal": [],
+    "externalResponses": [],
+    "exceptions": [],
+    "cacheEvents": 0
+  }
+}
