@@ -1,5 +1,6 @@
 import { createSceneTapTracker } from '../three/sceneTap';
-import { lowerGfPerfMode, createLowerGfPerfTrace, visibleWalkColliders } from '../three/lowerGfPerf';
+import { lowerGfPerfMode, createLowerGfPerfTrace, visibleWalkColliders, isAncestorVisible } from '../three/lowerGfPerf';
+import { createFurnishingMountQueue } from '../three/furnishingMountQueue';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -195,6 +196,8 @@ export function ThreeLowerGfViewer({
     setReady(false);
     const perfMode = lowerGfPerfMode(window.location.search);
     const perf = perfMode ? createLowerGfPerfTrace(perfMode) : null;
+    const mountQueue = perfMode === 'mount' ? createFurnishingMountQueue() : null;
+    let mountDraining = false;
     // Local opt-in QA snapshot only; no logging, uploads or default global.
     if (perf) {
       (window as Window & { __bhLowerGfPerf?: typeof perf }).__bhLowerGfPerf = perf;
@@ -279,6 +282,8 @@ export function ThreeLowerGfViewer({
       );
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFShadowMap;
+      perf?.event('shadow-enabled', renderer.shadowMap.enabled);
+      perf?.event('shadow-auto-update', renderer.shadowMap.autoUpdate);
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -354,7 +359,18 @@ export function ThreeLowerGfViewer({
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
       onTextureLoad: () => { perf?.event('texture-loaded'); requestRender(); },
-      onAsyncAssetLoaded: () => { perf?.event('asset-inserted'); requestRender(); },
+      onAsyncAssetLoaded: () => {
+        perf?.event('asset-inserted');
+        if (!mountDraining) requestRender();
+      },
+      scheduleFurnishingInsertion: mountQueue ? (slotId, insert) => {
+        if (disposed || !mountQueue.enqueue({slotId, insert})) return;
+        perf?.asset('queue-enter', slotId);
+        // If initial build is in progress, its existing first draw drains later.
+        // Enqueues caused synchronously by insertion share this frame's scheduler.
+        if (sceneReady && !mountDraining) requestRender();
+      } : undefined,
+      traceFurnishingPhase: perf ? (phase, slotId) => perf.asset(phase, slotId) : undefined,
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
@@ -567,8 +583,23 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
+      // The initial procedural scene is allowed to draw before replacing anything.
+      // At most one completed model insertion per subsequent scheduled frame.
+      const nextMount = !perfFirstDraw && mountQueue
+        ? mountQueue.takeOne(resolveLowerGfUnitAtX(fp ? camera.position.x : controls.target.x, currentPreset)) : null;
+      if (nextMount) {
+        mountDraining = true;
+        try {
+          perf?.asset('queue-drain-start', nextMount.slotId);
+          nextMount.insert();
+          perf?.asset('queue-drain-end', nextMount.slotId);
+        } finally { mountDraining = false; }
+        perf?.asset('first-draw-after-insert-start', nextMount.slotId);
+      }
+      if (mountQueue?.size) keepLooping = true;
       const drawStart = perf?.now() ?? 0;
       renderer.render(scene, camera);
+      if (nextMount) perf?.asset('first-draw-after-insert-returned', nextMount.slotId);
       if (perf) {
         perfRenderMs = perf.now() - drawStart;
         if (perfFirstDraw) {
@@ -621,7 +652,10 @@ export function ThreeLowerGfViewer({
         try {
           const tickStart = perf?.now() ?? 0;
           needMore = tickFrame(now);
-          if (perf) perf.frame({
+          if (perf) {
+            const trackedLights = [...resources.pointLights, ...resources.exteriorLights,
+              ...resources.lampHandles.map(h => h.light), ...resources.tvHandles.map(h => h.bounceLight)];
+            perf.frame({
             at: tickStart, scheduledWaitMs: tickStart - scheduledAt,
             walk: fp, flying, cpuTickMs: perf.now() - tickStart,
             cpuRenderMs: perfRenderMs, cpuCollisionMs: perfCollisionMs,
@@ -629,7 +663,12 @@ export function ThreeLowerGfViewer({
             rayQueries: perfRayQueries, drawCallsLastCounter: renderer.info.render.calls,
             trianglesLastCounter: renderer.info.render.triangles, textures: renderer.info.memory.textures,
             geometries: renderer.info.memory.geometries, programs: renderer.info.programs?.length ?? 0,
-          });
+            pendingMounts: mountQueue?.size ?? 0,
+            trackedPointLights: trackedLights.length,
+            visibleTrackedPointLights: trackedLights.filter(isAncestorVisible).length,
+            lampHandles: resources.lampHandles.length, tvHandles: resources.tvHandles.length,
+            });
+          }
         } catch (err) {
           renderBusy = false;
           loopActive = false;
@@ -1431,6 +1470,7 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       perf?.event('cleanup');
+      mountQueue?.cancel();
       cleaned = true;
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
@@ -1502,6 +1542,7 @@ export function ThreeLowerGfViewer({
 
     return () => {
       disposed = true;
+      mountQueue?.cancel();
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
     };

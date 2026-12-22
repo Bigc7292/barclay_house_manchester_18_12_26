@@ -287,6 +287,7 @@ export async function loadNormalizedMasterAsset(opts: {
   anchorMode?: AssetAnchorMode;
   yawOffsetRad?: number;
   maxAnisotropy?: number;
+  onPhase?: (phase: string) => void;
 }): Promise<{ group: THREE.Group; size: THREE.Vector3 }> {
   const {
     url,
@@ -296,34 +297,39 @@ export async function loadNormalizedMasterAsset(opts: {
     anchorMode = 'bottom_center',
     yawOffsetRad = 0,
     maxAnisotropy = 4,
+    onPhase,
   } = opts;
 
   const key = makeCacheKey(url, targetDimsM, fitMode, anchorMode, yawOffsetRad);
   let pending = masterPromiseCache.get(key);
   if (!pending) {
+    onPhase?.('master-request');
     const candidates = [url, ...(alternateUrls ?? [])];
-    pending = loadGltfWithFallback(candidates).then((gltf) =>
-      normalizeLoadedScene(
-        gltf.scene,
-        targetDimsM,
-        fitMode,
-        anchorMode,
-        yawOffsetRad,
-        maxAnisotropy
-      )
-    );
+    pending = loadGltfWithFallback(candidates).then((gltf) => {
+      onPhase?.('master-decode-returned');
+      onPhase?.('normalize-start');
+      const normalized = normalizeLoadedScene(
+        gltf.scene, targetDimsM, fitMode, anchorMode, yawOffsetRad, maxAnisotropy
+      );
+      onPhase?.('normalize-end');
+      return normalized;
+    });
     pending.catch(() => {
       masterPromiseCache.delete(key);
     });
     masterPromiseCache.set(key, pending);
+  } else {
+    onPhase?.('master-cache-reuse');
   }
 
   const entry = await pending;
+  onPhase?.('clone-start');
   const clone = entry.group.clone(true);
   clone.traverse((obj) => {
     // Flag shared GPU clones so viewer unmount disposal skips shared cached buffers/textures
     obj.userData.sharedAssetClone = true;
   });
+  onPhase?.('clone-end');
   return { group: clone, size: entry.size.clone() };
 }
 
@@ -452,7 +458,8 @@ function attachReflectiveMirrorPane(
   slotGroup: THREE.Group,
   assetKey: MasterAssetKey,
   fittedSize: THREE.Vector3,
-  isSoftwareGl: boolean
+  isSoftwareGl: boolean,
+  observe?: (phase: string) => void
 ) {
   const paneW =
     assetKey === 'wall_mirror_full'
@@ -475,7 +482,7 @@ function attachReflectiveMirrorPane(
       textureHeight: 512,
       color: 0xaab4be,
     });
-    limitMirrorPasses(reflector);
+    limitMirrorPasses(reflector, observe);
     reflector.name = 'MirrorReflectorPane';
     reflector.position.set(0, paneY, paneZ);
     reflector.userData.isMirrorReflector = true;
@@ -568,6 +575,9 @@ export interface PlaceAssetOptions {
   isDisposed?: () => boolean;
   onLoaded?: (slotGroup: THREE.Group, spec: MasterAssetSpec, fittedSize: THREE.Vector3) => void;
   showWirePlaceholderIfNoFallback?: boolean;
+  /** LowerGF opt-in only: defer completed insertion, not loading or normalization. */
+  scheduleInsertion?: (slotId: string, insert: () => void) => void;
+  tracePhase?: (phase: string, slotId: string) => void;
 }
 
 /**
@@ -577,6 +587,21 @@ export interface PlaceAssetOptions {
  */
 export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
   const spec = MASTER_ASSET_CATALOG[opts.assetKey];
+  const phase = opts.tracePhase ? (name: string) => opts.tracePhase?.(name, opts.slotId) : undefined;
+  phase?.('slot-request');
+  const dispatchInsert = (insert: () => void) => {
+    if (opts.scheduleInsertion) {
+      if (opts.isDisposed?.()) return;
+      phase?.('queued');
+      opts.scheduleInsertion(opts.slotId, () => {
+        if (opts.isDisposed?.()) return;
+        try { insert(); } catch (err) {
+          phase?.('insert-error');
+          if (import.meta.env.DEV) console.warn('[barclayAssetLoader] queued insert failed', opts.slotId, err);
+        }
+      });
+    } else insert();
+  };
   const slotGroup = new THREE.Group();
   slotGroup.name = `AssetSlot_${opts.slotId}`;
   slotGroup.position.set(opts.position[0], opts.position[1], opts.position[2]);
@@ -612,6 +637,8 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
 
   // Bespoke 55" 4K OLED flatscreen TV replacement for retro CRT TV
   if (opts.assetKey === 'tv_display') {
+    dispatchInsert(() => {
+    phase?.('insert-start');
     const { group: tvGroup, size } = createModernFlatscreenTvGroup(dims);
     tvGroup.traverse((obj) => {
       obj.userData.assetKey = opts.assetKey;
@@ -634,6 +661,8 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       opts.proceduralFallback.visible = false;
     }
     opts.onLoaded?.(slotGroup, spec, size);
+    phase?.('insert-end');
+    });
     return slotGroup;
   }
 
@@ -658,9 +687,12 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     anchorMode: spec.anchorMode,
     yawOffsetRad: spec.yawOffsetRad,
     maxAnisotropy: opts.maxAnisotropy ?? 4,
+    onPhase: phase,
   })
     .then(({ group: modelClone, size }) => {
       if (opts.isDisposed?.()) return;
+      dispatchInsert(() => {
+      phase?.('insert-start');
       if (placeholder) {
         slotGroup.remove(placeholder);
         placeholder.traverse((o) => {
@@ -686,7 +718,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       slotGroup.add(modelClone);
 
       if (opts.assetKey === 'wall_mirror_full' || opts.assetKey === 'wall_mirror_bath') {
-        attachReflectiveMirrorPane(slotGroup, opts.assetKey, size, Boolean(opts.isSoftwareGl));
+        attachReflectiveMirrorPane(slotGroup, opts.assetKey, size, Boolean(opts.isSoftwareGl), phase);
       }
 
       if (opts.clipPlane) {
@@ -698,8 +730,11 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       }
 
       opts.onLoaded?.(slotGroup, spec, size);
+      phase?.('insert-end');
+      });
     })
     .catch((err) => {
+      phase?.('load-error');
       // Keep procedural fallback or clean architectural placeholder if an asset fails to fetch
       if (import.meta.env.DEV) {
         console.warn(`[barclayAssetLoader] Keeping fallback for ${opts.slotId} (${spec.url}):`, err);

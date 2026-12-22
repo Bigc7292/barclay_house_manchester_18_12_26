@@ -5,6 +5,7 @@ import { lowerGfPerfMode, isAncestorVisible, visibleWalkColliders, createLowerGf
 
 test('LowerGF trial only accepts single exact allowlisted flag', () => {
   assert.equal(lowerGfPerfMode('?lowerGfPerf=trace'), 'trace');
+  assert.equal(lowerGfPerfMode('?lowerGfPerf=mount'), 'mount');
   assert.equal(lowerGfPerfMode('?space=lowergf&lowerGfPerf=visible'), 'visible');
   for (const q of ['', '?lowerGfPerf=1', '?lowerGfPerf=VISIBLE', '?lowerGfPerf=trace&lowerGfPerf=visible']) assert.equal(lowerGfPerfMode(q), null);
 });

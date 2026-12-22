@@ -87,6 +87,8 @@ export function buildLowerGfScene(options: {
   clipPlane?: THREE.Plane;
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
+  scheduleFurnishingInsertion?: (slotId: string, insert: () => void) => void;
+  traceFurnishingPhase?: (phase: string, slotId: string) => void;
   isDisposed?: () => boolean;
 }): LowerGfSceneResources {
   const {
@@ -96,6 +98,8 @@ export function buildLowerGfScene(options: {
     clipPlane,
     onTextureLoad,
     onAsyncAssetLoaded,
+    scheduleFurnishingInsertion,
+    traceFurnishingPhase,
     isDisposed,
   } = options;
   const root = new THREE.Group();
@@ -2680,6 +2684,8 @@ export function buildLowerGfScene(options: {
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
     if (coreRule) {
       mountFurnishingSlot({
+        scheduleInsertion: scheduleFurnishingInsertion,
+        tracePhase: traceFurnishingPhase,
         slotId: furn.id,
         assetKey: coreRule.assetKey,
         parent: root,
@@ -2702,6 +2708,8 @@ export function buildLowerGfScene(options: {
                 ? Number((fittedSize.y + (dp.topSurfaceOffsetY ?? 0)).toFixed(4))
                 : dp.localOffset[1];
               mountFurnishingSlot({
+                scheduleInsertion: scheduleFurnishingInsertion,
+                tracePhase: traceFurnishingPhase,
                 slotId: `${furn.id}_prop_${dpIdx}`,
                 assetKey: dp.assetKey,
                 parent: slotGroup,
@@ -2860,6 +2868,8 @@ export function buildLowerGfScene(options: {
       : procWallArtByPlacementId.get(extra.id);
 
     mountFurnishingSlot({
+      scheduleInsertion: scheduleFurnishingInsertion,
+      tracePhase: traceFurnishingPhase,
       slotId: extra.id,
       assetKey: extra.assetKey,
       parent: parentTarget,
@@ -3228,6 +3238,8 @@ export function buildLowerGfScene(options: {
       towpathLampFallbackById.get(ext.id) ?? bollardFallbackById.get(ext.id) ?? null;
 
     mountFurnishingSlot({
+      scheduleInsertion: scheduleFurnishingInsertion,
+      tracePhase: traceFurnishingPhase,
       slotId: ext.id,
       assetKey: ext.assetKey,
       parent: parentTarget,

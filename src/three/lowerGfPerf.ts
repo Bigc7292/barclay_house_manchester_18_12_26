@@ -1,10 +1,10 @@
 import type { Object3D } from 'three';
 
 /** Intentionally opt-in. Malformed or duplicate flags take the existing path. */
-export type LowerGfPerfMode = 'trace' | 'visible';
+export type LowerGfPerfMode = 'trace' | 'visible' | 'mount';
 export function lowerGfPerfMode(search: string): LowerGfPerfMode | null {
   const values = new URLSearchParams(search).getAll('lowerGfPerf');
-  return values.length === 1 && (values[0] === 'trace' || values[0] === 'visible') ? values[0] : null;
+  return values.length === 1 && (values[0] === 'trace' || values[0] === 'visible' || values[0] === 'mount') ? values[0] : null;
 }
 
 export function isAncestorVisible(object: Object3D): boolean {
@@ -24,21 +24,29 @@ export type LowerGfFrameSample = {
   cpuTickMs: number; cpuRenderMs: number; cpuCollisionMs: number;
   colliders: number; testedColliders: number; rayQueries: number;
   drawCallsLastCounter: number; trianglesLastCounter: number; textures: number; geometries: number;
+  pendingMounts?: number; trackedPointLights?: number; visibleTrackedPointLights?: number;
+  lampHandles?: number; tvHandles?: number;
   programs: number; // Three's counters may reset during nested mirror draws; not a total GPU cost.
 };
 export function createLowerGfPerfTrace(mode: LowerGfPerfMode, now = () => performance.now()) {
   const events: {name: string; at: number; value?: string|number|boolean}[] = [];
   const frames: LowerGfFrameSample[] = [];
+  const assets: {phase: string; slotId: string; at: number}[] = [];
   const counts: Record<string,number> = {};
   let maxScheduledWaitMs = 0;
   return {
-    mode, events, frames, counts,
+    mode, events, frames, assets, counts,
     get maxScheduledWaitMs() { return maxScheduledWaitMs; },
     now,
     event(name: string, value?: string|number|boolean) {
       counts[name] = (counts[name] ?? 0) + 1;
       if (events.length >= 192) events.shift();
       events.push({name,at:now(),value});
+    },
+    asset(phase: string, slotId: string) {
+      counts['asset:' + phase] = (counts['asset:' + phase] ?? 0) + 1;
+      if (assets.length >= 2048) assets.shift();
+      assets.push({phase,slotId,at:now()});
     },
     frame(sample: LowerGfFrameSample) {
       if (frames.length >= 300) frames.shift();
