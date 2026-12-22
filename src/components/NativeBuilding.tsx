@@ -16,10 +16,8 @@ export function NativeBuilding({onFailure}:{onFailure:()=>void}){
     let detach:(()=>void)|undefined;
     async function place(host:HTMLElement){
       try{
-        const asset=new URL(nativeProjectAsset,location.origin);
-        // Avoid reusing an earlier native material finish cached under the same GLB path.
-        asset.searchParams.set('finish','night-grade-v1');
-        const url=asset.href;
+        // The native renderer needs a plain .glb URL. Use a file revision, not a query parameter.
+        const url=new URL(nativeProjectAsset,location.origin).href;
         await preflightNativeAsset(url, request.signal);
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted)detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off');
