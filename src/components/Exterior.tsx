@@ -1,4 +1,4 @@
-import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency } from '../three/externalFirstReview';
+import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import manifest from '../three/externalFirstManifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
@@ -242,7 +242,9 @@ export function Exterior({
     resize();
     const load = new AbortController();
     let verifiedCanonical = true;
-    loadExteriorRelease(load.signal, release)
+    const useTextureSpeed = reviewTextureSpeedRequested(location.search);
+    let verifiedModelBytes: ArrayBuffer | undefined;
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
@@ -277,18 +279,28 @@ export function Exterior({
           if(reviewRequested(location.search)){
             try {
               const reviewConcurrency=reviewLoadConcurrency(location.search);
-              await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
+              if(useTextureSpeed){
+                if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
+                const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
+                const speed=await createReviewTextureSpeed(verifiedModelBytes,manifest,release,load.signal);
+                verifiedModelBytes=undefined;
+                try {await applyExternalFirstReview(gltf,detail,speed.manifest,load.signal,release,reviewConcurrency,speed.load);}
+                finally{speed.close();}
+                renderer.domElement.dataset.reviewSpeed='ready';
+              }else await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
               renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
             } catch (error) {
               if (disposed) return;
               renderer.domElement.dataset.externalReview='failed';
+              if(useTextureSpeed)renderer.domElement.dataset.reviewSpeed='failed';
               console.warn('Isolated candidate rejected; baseline retained.',error);
             }
             if(disposed)return;
           }
 
         }
+        verifiedModelBytes=undefined;
         windows = refurbish(model);
         applyExteriorPatina(model);
         masonry = captureExteriorMasonry(model);
