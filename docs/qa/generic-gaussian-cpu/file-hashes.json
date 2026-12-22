@@ -1,0 +1,82 @@
+[
+  {
+    "file": ".gitattributes",
+    "bytes": 29,
+    "sha256": "730a35ae3d558080083c3103d9ac8100c3f6561678092abe341701dfa331eb1d"
+  },
+  {
+    "file": "contact_sheet.py",
+    "bytes": 643,
+    "sha256": "b4497918bd7bbbc1df1707c9780fc58359194662288bc8ae7822273a0eec4272"
+  },
+  {
+    "file": "cpu_gaussian.py",
+    "bytes": 8338,
+    "sha256": "33ad368cf25e1ffe73bb7163b7eb62d8285efbc5a55f05bd5d83fd897fde15c3"
+  },
+  {
+    "file": "CPU-PROOF-AND-CLOUD-HOLD.md",
+    "bytes": 5080,
+    "sha256": "462829d607c088970ced7665a60480ba42789da7abd1efc0ee2c9d06a089cc09"
+  },
+  {
+    "file": "proof/c05-view0-pred.png",
+    "bytes": 5679,
+    "sha256": "e03c13312e6c7f34fc93bfed03a5125541fd9cc504f04d387155fd769c285ce1"
+  },
+  {
+    "file": "proof/c05-view0-truth.png",
+    "bytes": 3766,
+    "sha256": "ed1d8536938df365e70b4a54ecf31b9a7b6947e29e865d40489351c9556b2c7e"
+  },
+  {
+    "file": "proof/c05-view1-pred.png",
+    "bytes": 5324,
+    "sha256": "bc2bf38834d706e2cd262c94b6fc1adbccdb69ce7eb2e3086e351cee4302cf56"
+  },
+  {
+    "file": "proof/c05-view1-truth.png",
+    "bytes": 3386,
+    "sha256": "7d808a8419cf0a614d3e8b64877c0237137b4fee1e8a5abd7e26007a9956e4b6"
+  },
+  {
+    "file": "proof/c11-view0-pred.png",
+    "bytes": 5495,
+    "sha256": "ddab54cb01d12789ed35c97161729a2e89df3aaa3df52ee5792a6b49828eff4f"
+  },
+  {
+    "file": "proof/c11-view0-truth.png",
+    "bytes": 4425,
+    "sha256": "971a426a3464cead7b06277fff409a8a8cdb6c9bedf454ca64e0982589cebb25"
+  },
+  {
+    "file": "proof/c11-view1-pred.png",
+    "bytes": 5589,
+    "sha256": "de03aace9e5e4f20198936621749489595a62b60ca85c3ebb7f4d03cc9671fdf"
+  },
+  {
+    "file": "proof/c11-view1-truth.png",
+    "bytes": 3857,
+    "sha256": "e8d90445a5e003893383d2653a374362d788c58420b505ea19884cbaf3f15c13"
+  },
+  {
+    "file": "proof/fitted-gaussians.npz",
+    "bytes": 63763,
+    "sha256": "82c47d4d6e5e019c243a1dc1aa2f17cc19a4428494340e50c1c432ef66150ce1"
+  },
+  {
+    "file": "proof/heldout-contact-sheet.png",
+    "bytes": 60565,
+    "sha256": "7e88ee0ebdd960ef48351d2ab69f73451aaa29b713b9c77c45d10b976b653917"
+  },
+  {
+    "file": "proof/metrics.json",
+    "bytes": 12195,
+    "sha256": "b0230cb9a57c6b8859fd92896a4f3fc09c7bacc2cf2fbfc61280338105b2262a"
+  },
+  {
+    "file": "test_cpu_gaussian.py",
+    "bytes": 994,
+    "sha256": "5c8191f255b2de7bc89ed865a92e62373633c3295451bc6ff56422cb65b53ab9"
+  }
+]

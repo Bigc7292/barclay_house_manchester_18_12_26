@@ -1,0 +1,418 @@
+{
+  "status": "PASS",
+  "scope": "fixed geometry isotropic 3D Gaussian RGB fit, not full gsplat/Nerfstudio",
+  "resolution": [
+    80,
+    60
+  ],
+  "num_gaussians": 4650,
+  "iterations": 25,
+  "train_history_mse": [
+    0.013733629026229228,
+    0.004012807334794431,
+    0.002958163497601686,
+    0.002488227538905518,
+    0.0023195278237472623,
+    0.002182195392757643,
+    0.00212382421590711,
+    0.002062174505744675,
+    0.002033541539689328,
+    0.001998898174176503,
+    0.0019813539093328433,
+    0.001959200537432922,
+    0.001946933579790794,
+    0.0019317800436474217,
+    0.0019226286620998845,
+    0.0019120368634415292,
+    0.0019050984596978315,
+    0.001897609705898828,
+    0.001892270160283785,
+    0.0018869492702125532,
+    0.0018829592338189627,
+    0.0018790315154783588,
+    0.0018759874756153873,
+    0.0018729216626665794,
+    0.001870483222605635
+  ],
+  "summary": {
+    "train": {
+      "initial": {
+        "mse": 0.01373362902622923,
+        "psnr_db": 18.71843820149803,
+        "ssim_7x7_uniform_valid_rgb": 0.6283185354459434
+      },
+      "trained": {
+        "mse": 0.0018679847280170178,
+        "psnr_db": 27.357173866748447,
+        "ssim_7x7_uniform_valid_rgb": 0.8006095266716882
+      }
+    },
+    "val": {
+      "initial": {
+        "mse": 0.015049510337904224,
+        "psnr_db": 18.237536837548138,
+        "ssim_7x7_uniform_valid_rgb": 0.6347253756821923
+      },
+      "trained": {
+        "mse": 0.002914209387592179,
+        "psnr_db": 25.394563730624057,
+        "ssim_7x7_uniform_valid_rgb": 0.7464100573020896
+      }
+    },
+    "test": {
+      "initial": {
+        "mse": 0.012319775513691317,
+        "psnr_db": 19.102408068994063,
+        "ssim_7x7_uniform_valid_rgb": 0.6321202878537879
+      },
+      "trained": {
+        "mse": 0.0022918246758989987,
+        "psnr_db": 26.44209246866192,
+        "ssim_7x7_uniform_valid_rgb": 0.7819089067188429
+      }
+    }
+  },
+  "views": [
+    {
+      "file": "images/c00-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.008559838096458628,
+        "psnr_db": 20.675344496312093,
+        "ssim_7x7_uniform_valid_rgb": 0.639985619143909
+      },
+      "trained": {
+        "mse": 0.0014597671461122797,
+        "psnr_db": 28.35716414916739,
+        "ssim_7x7_uniform_valid_rgb": 0.8191471901376466
+      }
+    },
+    {
+      "file": "images/c00-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.010611555384681108,
+        "psnr_db": 19.742209548850294,
+        "ssim_7x7_uniform_valid_rgb": 0.6209672070393729
+      },
+      "trained": {
+        "mse": 0.0018594185307332263,
+        "psnr_db": 27.306228452308517,
+        "ssim_7x7_uniform_valid_rgb": 0.8185334457696812
+      }
+    },
+    {
+      "file": "images/c01-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.009610538681703617,
+        "psnr_db": 20.17252268945942,
+        "ssim_7x7_uniform_valid_rgb": 0.6788772235501157
+      },
+      "trained": {
+        "mse": 0.0018473579612976977,
+        "psnr_db": 27.334489434587283,
+        "ssim_7x7_uniform_valid_rgb": 0.7819445774102068
+      }
+    },
+    {
+      "file": "images/c01-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.011081782647699604,
+        "psnr_db": 19.553903721178575,
+        "ssim_7x7_uniform_valid_rgb": 0.6626854432465347
+      },
+      "trained": {
+        "mse": 0.0021786150946460294,
+        "psnr_db": 26.618194916615256,
+        "ssim_7x7_uniform_valid_rgb": 0.7911936003074351
+      }
+    },
+    {
+      "file": "images/c03-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.018558706053227392,
+        "psnr_db": 17.314523068635463,
+        "ssim_7x7_uniform_valid_rgb": 0.5906758588227892
+      },
+      "trained": {
+        "mse": 0.0029090953804014564,
+        "psnr_db": 25.36242039322567,
+        "ssim_7x7_uniform_valid_rgb": 0.7454297111462699
+      }
+    },
+    {
+      "file": "images/c03-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.016640888119953866,
+        "psnr_db": 17.788234992410555,
+        "ssim_7x7_uniform_valid_rgb": 0.6818843311367888
+      },
+      "trained": {
+        "mse": 0.0023945702934585564,
+        "psnr_db": 26.20772409566005,
+        "ssim_7x7_uniform_valid_rgb": 0.7981198692046354
+      }
+    },
+    {
+      "file": "images/c04-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.01528225468836772,
+        "psnr_db": 18.158125668022628,
+        "ssim_7x7_uniform_valid_rgb": 0.6139299938689179
+      },
+      "trained": {
+        "mse": 0.0019988853326735447,
+        "psnr_db": 26.99212118746062,
+        "ssim_7x7_uniform_valid_rgb": 0.7833325222968835
+      }
+    },
+    {
+      "file": "images/c04-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.018074456405655945,
+        "psnr_db": 17.4293475536533,
+        "ssim_7x7_uniform_valid_rgb": 0.6722514176476037
+      },
+      "trained": {
+        "mse": 0.0019506086031328693,
+        "psnr_db": 27.098298646660655,
+        "ssim_7x7_uniform_valid_rgb": 0.8403429717360198
+      }
+    },
+    {
+      "file": "images/c06-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.013308014011704901,
+        "psnr_db": 18.758867505442044,
+        "ssim_7x7_uniform_valid_rgb": 0.6155646084077087
+      },
+      "trained": {
+        "mse": 0.0015942322439947236,
+        "psnr_db": 27.974484113349398,
+        "ssim_7x7_uniform_valid_rgb": 0.8004999543044635
+      }
+    },
+    {
+      "file": "images/c06-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.01253364517920458,
+        "psnr_db": 19.01922604106663,
+        "ssim_7x7_uniform_valid_rgb": 0.6595397203184502
+      },
+      "trained": {
+        "mse": 0.0015075761038411517,
+        "psnr_db": 28.21720755045844,
+        "ssim_7x7_uniform_valid_rgb": 0.8377872731392668
+      }
+    },
+    {
+      "file": "images/c07-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.015571043188517236,
+        "psnr_db": 18.076822907176787,
+        "ssim_7x7_uniform_valid_rgb": 0.563827465784478
+      },
+      "trained": {
+        "mse": 0.0017171944247267406,
+        "psnr_db": 27.651805302289034,
+        "ssim_7x7_uniform_valid_rgb": 0.7918595214845254
+      }
+    },
+    {
+      "file": "images/c07-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.014086332179930796,
+        "psnr_db": 18.512020744123845,
+        "ssim_7x7_uniform_valid_rgb": 0.6156471424937787
+      },
+      "trained": {
+        "mse": 0.0017025940325982195,
+        "psnr_db": 27.68888893094597,
+        "ssim_7x7_uniform_valid_rgb": 0.8019883522642589
+      }
+    },
+    {
+      "file": "images/c09-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.01346774103977103,
+        "psnr_db": 18.707052428987186,
+        "ssim_7x7_uniform_valid_rgb": 0.5977923715012772
+      },
+      "trained": {
+        "mse": 0.0016458737780672722,
+        "psnr_db": 27.836034738569204,
+        "ssim_7x7_uniform_valid_rgb": 0.7988646075090581
+      }
+    },
+    {
+      "file": "images/c09-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.01586675851168354,
+        "psnr_db": 17.995117880704775,
+        "ssim_7x7_uniform_valid_rgb": 0.6211640096859067
+      },
+      "trained": {
+        "mse": 0.0018960751257703478,
+        "psnr_db": 27.221444591597994,
+        "ssim_7x7_uniform_valid_rgb": 0.8078563441189387
+      }
+    },
+    {
+      "file": "images/c10-view0.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.012126692725020292,
+        "psnr_db": 19.16257626760722,
+        "ssim_7x7_uniform_valid_rgb": 0.5967249271724036
+      },
+      "trained": {
+        "mse": 0.0015929001959552437,
+        "psnr_db": 27.978114343079476,
+        "ssim_7x7_uniform_valid_rgb": 0.7869530258416483
+      }
+    },
+    {
+      "file": "images/c10-view1.png",
+      "split": "train",
+      "initial": {
+        "mse": 0.014357817506087405,
+        "psnr_db": 18.429115710337665,
+        "ssim_7x7_uniform_valid_rgb": 0.6215792273150599
+      },
+      "trained": {
+        "mse": 0.0016329914008629252,
+        "psnr_db": 27.87016102200021,
+        "ssim_7x7_uniform_valid_rgb": 0.8058994600760725
+      }
+    },
+    {
+      "file": "images/c02-view0.png",
+      "split": "val",
+      "initial": {
+        "mse": 0.014907439446366784,
+        "psnr_db": 18.265969460715862,
+        "ssim_7x7_uniform_valid_rgb": 0.6616438336160156
+      },
+      "trained": {
+        "mse": 0.0035010369591601926,
+        "psnr_db": 24.558033045235696,
+        "ssim_7x7_uniform_valid_rgb": 0.7023913256548604
+      }
+    },
+    {
+      "file": "images/c02-view1.png",
+      "split": "val",
+      "initial": {
+        "mse": 0.014544134734503823,
+        "psnr_db": 18.373121108698733,
+        "ssim_7x7_uniform_valid_rgb": 0.6965073169690923
+      },
+      "trained": {
+        "mse": 0.0030631597471609748,
+        "psnr_db": 25.138303536663532,
+        "ssim_7x7_uniform_valid_rgb": 0.7501003138373252
+      }
+    },
+    {
+      "file": "images/c08-view0.png",
+      "split": "val",
+      "initial": {
+        "mse": 0.013789096074159513,
+        "psnr_db": 18.60464202487783,
+        "ssim_7x7_uniform_valid_rgb": 0.5967218260894268
+      },
+      "trained": {
+        "mse": 0.0025626860611706937,
+        "psnr_db": 25.913045932898427,
+        "ssim_7x7_uniform_valid_rgb": 0.7551630829967751
+      }
+    },
+    {
+      "file": "images/c08-view1.png",
+      "split": "val",
+      "initial": {
+        "mse": 0.016957371096586783,
+        "psnr_db": 17.706414755900127,
+        "ssim_7x7_uniform_valid_rgb": 0.5840285260542349
+      },
+      "trained": {
+        "mse": 0.002529954782876855,
+        "psnr_db": 25.968872407698566,
+        "ssim_7x7_uniform_valid_rgb": 0.7779855067193977
+      }
+    },
+    {
+      "file": "images/c05-view0.png",
+      "split": "test",
+      "initial": {
+        "mse": 0.012251200393011233,
+        "psnr_db": 19.118213563182277,
+        "ssim_7x7_uniform_valid_rgb": 0.6271831419939862
+      },
+      "trained": {
+        "mse": 0.0019809775469849175,
+        "psnr_db": 27.031204468621667,
+        "ssim_7x7_uniform_valid_rgb": 0.785991031152708
+      }
+    },
+    {
+      "file": "images/c05-view1.png",
+      "split": "test",
+      "initial": {
+        "mse": 0.01305189670639498,
+        "psnr_db": 18.843263719068556,
+        "ssim_7x7_uniform_valid_rgb": 0.6732261900209023
+      },
+      "trained": {
+        "mse": 0.0019657881492345444,
+        "psnr_db": 27.06463287407198,
+        "ssim_7x7_uniform_valid_rgb": 0.8281218425838902
+      }
+    },
+    {
+      "file": "images/c11-view0.png",
+      "split": "test",
+      "initial": {
+        "mse": 0.011115024136016062,
+        "psnr_db": 19.540895899036133,
+        "ssim_7x7_uniform_valid_rgb": 0.5968022017852125
+      },
+      "trained": {
+        "mse": 0.0027090910670663952,
+        "psnr_db": 25.671763957569134,
+        "ssim_7x7_uniform_valid_rgb": 0.7457775986726146
+      }
+    },
+    {
+      "file": "images/c11-view1.png",
+      "split": "test",
+      "initial": {
+        "mse": 0.01286098081934299,
+        "psnr_db": 18.90725909468928,
+        "ssim_7x7_uniform_valid_rgb": 0.6312696176150506
+      },
+      "trained": {
+        "mse": 0.0025114419403101376,
+        "psnr_db": 26.0007685743849,
+        "ssim_7x7_uniform_valid_rgb": 0.7677451544661589
+      }
+    }
+  ],
+  "cpu_seconds": 11.46875,
+  "elapsed_seconds": 11.820639100002154,
+  "LPIPS": "not measured: package/weights unavailable, no download",
+  "geometry_initialization": "procedurally known generic box geometry only, no color/pattern values used",
+  "test_policy": "entire held-out centres; no training or hyperparameter tuning on validation/test"
+}
