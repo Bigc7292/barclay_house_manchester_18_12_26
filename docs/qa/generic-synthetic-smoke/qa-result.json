@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "frames": 24,
+  "frame_counts": {
+    "train": 16,
+    "val": 4,
+    "test": 4
+  },
+  "center_counts": {
+    "train": 8,
+    "val": 2,
+    "test": 2
+  },
+  "images_exact_sha256": 24,
+  "unique_images": 24,
+  "min_unique_rgb_colors": 152,
+  "max_inverse_error": 4.440892098500626e-16,
+  "max_reprojection_px": 5.684341886080802e-14,
+  "png_bytes": 341251,
+  "manifest_sha256": "15bfb6725a0e4640fb80faf8b02a1233ff3e3778a08ae16cfef7eeb1333f6530",
+  "transforms_sha256": "670c2fee3fd252c5625ff95e98122ac8dfcd1ea352a70cad0eec88abc14687ee",
+  "dataset_total_bytes": 430912
+}
