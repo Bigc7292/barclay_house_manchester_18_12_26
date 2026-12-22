@@ -1,0 +1,6252 @@
+{
+  "sourceKind": "east-ab",
+  "sourceSHA256": "9e66fd01bdd7a5e9ffed69f1734e44acdfc737a898869b35a45da9f613ef8c80",
+  "sha256": "a0b3dda10cbd9c6175358a56c8f2d3679c261f40352efc955045a3253101e15c",
+  "sourceBytes": 20482332,
+  "bytes": 18154576,
+  "savedBytes": 2327756,
+  "sourceJsonBytes": 93188,
+  "jsonBytes": 87480,
+  "sourceBinBytes": 20389116,
+  "binBytes": 18067068,
+  "triangles": 121226,
+  "nodes": 64,
+  "meshes": 58,
+  "materials": 44,
+  "sourceTextures": 44,
+  "textures": 22,
+  "sourceImages": 26,
+  "images": 22,
+  "sourceAccessors": 367,
+  "accessors": 333,
+  "sourceBufferViews": 393,
+  "bufferViews": 355,
+  "keptViewBytesExact": true,
+  "remapReversible": true,
+  "allMaterialsPreserved": true,
+  "noCompressionExtensions": true,
+  "computeMs": 308.46360000000004,
+  "removedImageNames": [
+    "Indicative upper ashlar joint pattern",
+    "CC0 stone · neutral rear render approximation",
+    "Indicative welded lead-grey membrane",
+    "painted_render-basecolor"
+  ],
+  "oldToNew": {
+    "textures": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      18,
+      20,
+      25,
+      26,
+      27,
+      28,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ],
+    "images": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "accessors": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      64,
+      65,
+      66,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      121,
+      122,
+      123,
+      124,
+      125,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      246,
+      247,
+      248,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      264,
+      265,
+      266,
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      275,
+      276,
+      277,
+      278,
+      281,
+      282,
+      283,
+      284,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295,
+      296,
+      297,
+      298,
+      299,
+      300,
+      302,
+      303,
+      304,
+      305,
+      307,
+      308,
+      309,
+      310,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      321,
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366
+    ],
+    "bufferViews": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      74,
+      75,
+      76,
+      80,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      132,
+      133,
+      134,
+      135,
+      136,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255,
+      256,
+      257,
+      258,
+      259,
+      260,
+      261,
+      262,
+      263,
+      266,
+      267,
+      268,
+      272,
+      273,
+      274,
+      275,
+      276,
+      277,
+      278,
+      279,
+      280,
+      281,
+      282,
+      283,
+      284,
+      285,
+      286,
+      287,
+      288,
+      289,
+      290,
+      291,
+      292,
+      295,
+      296,
+      297,
+      298,
+      301,
+      302,
+      303,
+      304,
+      307,
+      308,
+      309,
+      310,
+      311,
+      312,
+      313,
+      314,
+      315,
+      316,
+      317,
+      318,
+      319,
+      320,
+      322,
+      323,
+      324,
+      325,
+      327,
+      328,
+      329,
+      330,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351,
+      352,
+      353,
+      354,
+      355,
+      356,
+      357,
+      358,
+      359,
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369,
+      370,
+      371,
+      372,
+      373,
+      374,
+      375,
+      376,
+      377,
+      378,
+      379,
+      380,
+      381,
+      382,
+      383,
+      384,
+      385,
+      386,
+      387,
+      388,
+      389,
+      390,
+      391,
+      392
+    ]
+  },
+  "originalV4SHA256": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+  "originalV4Bytes": 20245304,
+  "eastSHA256": "262b60fd6227b57cd65e40cfc3f31183d50869747852ca3e36ed2cd95507144f",
+  "eastBytes": 20482420,
+  "abStage": {
+    "sha256": "9e66fd01bdd7a5e9ffed69f1734e44acdfc737a898869b35a45da9f613ef8c80",
+    "bytes": 20482332
+  },
+  "exactResolvedAccessorRefs": 338,
+  "resolvedAccessorSnapshot": [
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 6,
+      "packedAccessor": 6,
+      "metadata": {
+        "componentType": 5123,
+        "count": 48,
+        "type": "SCALAR"
+      },
+      "sha256": "18bf72dd370a3cf453d8405d4f0ed373eb62f4ccc11daf8c694dc42a48cc43bc"
+    },
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 0,
+      "packedAccessor": 0,
+      "metadata": {
+        "componentType": 5126,
+        "count": 32,
+        "max": [
+          36.20840835571289,
+          0.20000000298023224,
+          0.550000011920929
+        ],
+        "min": [
+          1.3269071578979492,
+          0.07999999821186066,
+          0.3499999940395355
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "495ad6b436f244afa911591085f4c0a6f1140058bca364229d9e0d539a877a28"
+    },
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 1,
+      "packedAccessor": 1,
+      "metadata": {
+        "componentType": 5126,
+        "count": 32,
+        "type": "VEC3"
+      },
+      "sha256": "bbc3b8eafcc6bd6a73ac2ce1d9ce8fa768c5f714de9cf4468798121daaf4cba5"
+    },
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 2,
+      "packedAccessor": 2,
+      "metadata": {
+        "componentType": 5126,
+        "count": 32,
+        "type": "VEC2"
+      },
+      "sha256": "68b2f6f6fc4b13395615bb3aa7bff9b3557971b34553ade7409af84402c5e693"
+    },
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 3,
+      "packedAccessor": 3,
+      "metadata": {
+        "componentType": 5126,
+        "count": 32,
+        "type": "VEC2"
+      },
+      "sha256": "2391a11b1f9ea5ba826528ca3c097c8d2144c199a679efe81e425ec575ee514e"
+    },
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 4,
+      "packedAccessor": 4,
+      "metadata": {
+        "componentType": 5126,
+        "count": 32,
+        "type": "VEC4"
+      },
+      "sha256": "61045b8eac73aa11ad66d7a2ff79f5c61de3ff429fd6983f1e7db8b74fb4bbd8"
+    },
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 5,
+      "packedAccessor": 5,
+      "metadata": {
+        "componentType": 5126,
+        "count": 32,
+        "type": "VEC3"
+      },
+      "sha256": "d86cca3476214d7db82ae63677dbbcbfded22703eace109e675de0664b593066"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 13,
+      "packedAccessor": 13,
+      "metadata": {
+        "componentType": 5123,
+        "count": 24,
+        "type": "SCALAR"
+      },
+      "sha256": "2675db74ae8e267bde75812130293fcadd7f3059c4b0c3069304018b48efb871"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 7,
+      "packedAccessor": 7,
+      "metadata": {
+        "componentType": 5126,
+        "count": 16,
+        "max": [
+          36.20840835571289,
+          0.20000000298023224,
+          0.550000011920929
+        ],
+        "min": [
+          1.3269071578979492,
+          0.07999999821186066,
+          0.3499999940395355
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "b4376621f5dcc12c58bb36bbb133cae0d9884e46b28596af142660f5f2bc70e0"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 8,
+      "packedAccessor": 8,
+      "metadata": {
+        "componentType": 5126,
+        "count": 16,
+        "type": "VEC3"
+      },
+      "sha256": "c0625f5b0bb46c6c2aabe8ad56bed5888fb3fbf6bf3a93ed34f793ef1f2af294"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 9,
+      "packedAccessor": 9,
+      "metadata": {
+        "componentType": 5126,
+        "count": 16,
+        "type": "VEC2"
+      },
+      "sha256": "958c8d2bc5e48c7cd152cdde98ff92245cf996156b53a4a1d8270a8f29abbf9f"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 10,
+      "packedAccessor": 10,
+      "metadata": {
+        "componentType": 5126,
+        "count": 16,
+        "type": "VEC2"
+      },
+      "sha256": "05ea1295e0dbe84deaea0767061050bd109e0143dc01b9235c1436af6af32fc4"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 11,
+      "packedAccessor": 11,
+      "metadata": {
+        "componentType": 5126,
+        "count": 16,
+        "type": "VEC4"
+      },
+      "sha256": "7b3b6ba1c9835364f28d4dc8395c7d5cbfe93a34acb85081019eb4cd2bcae5be"
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 12,
+      "packedAccessor": 12,
+      "metadata": {
+        "componentType": 5126,
+        "count": 16,
+        "type": "VEC3"
+      },
+      "sha256": "c90489868a1a64a74239d5331b18d608ef69e28579f36f3ae1949cfe7354907a"
+    },
+    {
+      "mesh": 1,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 16,
+      "packedAccessor": 16,
+      "metadata": {
+        "componentType": 5123,
+        "count": 144,
+        "type": "SCALAR"
+      },
+      "sha256": "fc4915bdc6db2f995403f9e64f7a88f95e3a3560f9bc9afada1e30bc4af09b21"
+    },
+    {
+      "mesh": 1,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 14,
+      "packedAccessor": 14,
+      "metadata": {
+        "componentType": 5126,
+        "count": 78,
+        "max": [
+          13.59000015258789,
+          0,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          -0.20000000298023224,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "4b8c7828b0869cecc48931d9072f102b62b3da5cf5ea318d7613bc4a1d4faea0"
+    },
+    {
+      "mesh": 1,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 15,
+      "packedAccessor": 15,
+      "metadata": {
+        "componentType": 5126,
+        "count": 78,
+        "type": "VEC3"
+      },
+      "sha256": "e59814a427b5db1e8b621f7f571098b0a6b45362c96780959237cf15b34c19e3"
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 22,
+      "packedAccessor": 22,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1509,
+        "type": "SCALAR"
+      },
+      "sha256": "eba827c52afe69c4f96113cd8ac341f892f364e68449fe0637f8755a0e27b758"
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 17,
+      "packedAccessor": 17,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1033,
+        "max": [
+          37.8353157043457,
+          5.763000011444092,
+          0.800000011920929
+        ],
+        "min": [
+          -0.30000001192092896,
+          -0.30000001192092896,
+          0
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "b3dc49176fb75ee3ef5060f5d088fb00efab740847c87ddc2e8f5e58a4c490aa"
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 18,
+      "packedAccessor": 18,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1033,
+        "type": "VEC3"
+      },
+      "sha256": "b85128bd986454a80e71329ec974781f0394a5f696f4e7b305dd0f1a3c20e157"
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 19,
+      "packedAccessor": 19,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1033,
+        "type": "VEC2"
+      },
+      "sha256": "3932b9121793fdc1eb73f0e81965df2fdfd1ea99b6a357cc9a208e2788f7f26f"
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 20,
+      "packedAccessor": 20,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1033,
+        "type": "VEC4"
+      },
+      "sha256": "92ebd6ced1704f99abbd2fa081419377ba86dcecb96b521dd82e7547bb430171"
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 21,
+      "packedAccessor": 21,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1033,
+        "type": "VEC3"
+      },
+      "sha256": "4047490815063b45f8296c99a67ef21c62d0c70c19900989c469f43fd7817248"
+    },
+    {
+      "mesh": 2,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 28,
+      "packedAccessor": 28,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1131,
+        "type": "SCALAR"
+      },
+      "sha256": "6ac662b940589c3f7b76844a0e7d68c3fb57eb556f22f845990c0464b832b018"
+    },
+    {
+      "mesh": 2,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 23,
+      "packedAccessor": 23,
+      "metadata": {
+        "componentType": 5126,
+        "count": 422,
+        "max": [
+          37.8353157043457,
+          5.763000011444092,
+          0.800000011920929
+        ],
+        "min": [
+          -0.30000001192092896,
+          -0.30000001192092896,
+          0.019999265670776367
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "3316ee159acb0e365097d5d92d217c8058aaf546dc99da32c07da82150082d15"
+    },
+    {
+      "mesh": 2,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 24,
+      "packedAccessor": 24,
+      "metadata": {
+        "componentType": 5126,
+        "count": 422,
+        "type": "VEC3"
+      },
+      "sha256": "51746c11bc069cbb319776d95396f37b02f42f09254b8d0d7d3874b0b8764b03"
+    },
+    {
+      "mesh": 2,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 25,
+      "packedAccessor": 25,
+      "metadata": {
+        "componentType": 5126,
+        "count": 422,
+        "type": "VEC2"
+      },
+      "sha256": "136c7eefbe9acb88d210575af6b5aaa814f540ab09db0ee069825e875a18ceeb"
+    },
+    {
+      "mesh": 2,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 26,
+      "packedAccessor": 26,
+      "metadata": {
+        "componentType": 5126,
+        "count": 422,
+        "type": "VEC4"
+      },
+      "sha256": "d929a8961c2fb44ff1880c2da27ebc7db624015e393a94f94dc0a42190b91008"
+    },
+    {
+      "mesh": 2,
+      "primitive": 1,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 27,
+      "packedAccessor": 27,
+      "metadata": {
+        "componentType": 5126,
+        "count": 422,
+        "type": "VEC3"
+      },
+      "sha256": "dc2b9019bba38adda9c4f84835651b1c40dbecc55bb014a9495810946aab3477"
+    },
+    {
+      "mesh": 3,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 31,
+      "packedAccessor": 31,
+      "metadata": {
+        "componentType": 5123,
+        "count": 7788,
+        "type": "SCALAR"
+      },
+      "sha256": "73fa6410475dfb78fa842a91ca57e5da5c1533b74e8991fd468a83c37853f262"
+    },
+    {
+      "mesh": 3,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 29,
+      "packedAccessor": 29,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2620,
+        "max": [
+          1.0453300476074219,
+          0.009999999776482582,
+          0.08033999800682068
+        ],
+        "min": [
+          -1.0333698987960815,
+          -0.009999999776482582,
+          -0.10166000574827194
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "762607b6b6276cfc89890623fcbcbe7da6869b5f66108f6f44f7d5553fdd9cf4"
+    },
+    {
+      "mesh": 3,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 30,
+      "packedAccessor": 30,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2620,
+        "type": "VEC3"
+      },
+      "sha256": "3af51f894a7e409395222f14d52b1e459befed847927e934970fd961b78980a3"
+    },
+    {
+      "mesh": 4,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 34,
+      "packedAccessor": 34,
+      "metadata": {
+        "componentType": 5123,
+        "count": 36,
+        "type": "SCALAR"
+      },
+      "sha256": "111344a69a3f4c9c714bfdd23c3b16f9ad6beb430821bd310f33d9f795061012"
+    },
+    {
+      "mesh": 4,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 32,
+      "packedAccessor": 32,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24,
+        "max": [
+          20.267658233642578,
+          5.482999801635742,
+          1.1699999570846558
+        ],
+        "min": [
+          17.267658233642578,
+          5.103000164031982,
+          1.149999976158142
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "2e906d09eb2f6252741f120b4a2fd36bf40c992f92340ae540805d7c35946185"
+    },
+    {
+      "mesh": 4,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 33,
+      "packedAccessor": 33,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24,
+        "type": "VEC3"
+      },
+      "sha256": "41079e048013efb824637d7d273b9e22a0905a31b353301540cacbdb788c1a06"
+    },
+    {
+      "mesh": 5,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 37,
+      "packedAccessor": 37,
+      "metadata": {
+        "componentType": 5123,
+        "count": 3420,
+        "type": "SCALAR"
+      },
+      "sha256": "684d47f5cb829c8c1b88bf135aa742fa12b35d4abd246b6fb5aa3badcb23c237"
+    },
+    {
+      "mesh": 5,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 35,
+      "packedAccessor": 35,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2280,
+        "max": [
+          37.535316467285156,
+          4.559999942779541,
+          0.45500001311302185
+        ],
+        "min": [
+          0,
+          0.4399999976158142,
+          0.4490000009536743
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "b9e616981bcc8633787cb50cdca5aeba2b8694bf5561b82be7ad89b2e8e0a728"
+    },
+    {
+      "mesh": 5,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 36,
+      "packedAccessor": 36,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2280,
+        "type": "VEC3"
+      },
+      "sha256": "c504a99c12c22cbf343a306659d8d16d8ff03941c10396d3afed611ebd77aff8"
+    },
+    {
+      "mesh": 5,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 34,
+      "packedAccessor": 34,
+      "metadata": {
+        "componentType": 5123,
+        "count": 36,
+        "type": "SCALAR"
+      },
+      "sha256": "111344a69a3f4c9c714bfdd23c3b16f9ad6beb430821bd310f33d9f795061012"
+    },
+    {
+      "mesh": 5,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 38,
+      "packedAccessor": 38,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24,
+        "max": [
+          29.77924156188965,
+          4.559999942779541,
+          0.45500001311302185
+        ],
+        "min": [
+          7.868680477142334,
+          4.440000057220459,
+          0.45500001311302185
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "65c431be320cb4bc8e53e348712f4b55d40b3bf7a3b93b4fb8cc3aba701ea0de"
+    },
+    {
+      "mesh": 5,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 39,
+      "packedAccessor": 39,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24,
+        "type": "VEC3"
+      },
+      "sha256": "9bc80effd2ff1251b55be500471498ca9fce61098a75982ebe775d834e6d30a0"
+    },
+    {
+      "mesh": 6,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 44,
+      "packedAccessor": 44,
+      "metadata": {
+        "componentType": 5123,
+        "count": 36,
+        "type": "SCALAR"
+      },
+      "sha256": "d058d2354eacb3c2e18a9c7aceb9ebc20ff6ab05c00a056d2214cc4f9a588554"
+    },
+    {
+      "mesh": 6,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 40,
+      "packedAccessor": 40,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "max": [
+          31.329242706298828,
+          3.9130001068115234,
+          0.11999999731779099
+        ],
+        "min": [
+          6.318680286407471,
+          3.9130001068115234,
+          0.05000000074505806
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "d39e7bf0e1b67e769be3a5dc509b536fb5ae61ecdb69cd1e008e631a664adbd1"
+    },
+    {
+      "mesh": 6,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 41,
+      "packedAccessor": 41,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "type": "VEC3"
+      },
+      "sha256": "9d98e7dd260622f23dd250056fa3bfb7dd51a4087537fef8790c131430142463"
+    },
+    {
+      "mesh": 6,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 42,
+      "packedAccessor": 42,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "type": "VEC2"
+      },
+      "sha256": "8912f417257c6b7ade31049e60eefe4e9831d0faeaccba00dd30ee6ae5381baf"
+    },
+    {
+      "mesh": 6,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 43,
+      "packedAccessor": 43,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "type": "VEC4"
+      },
+      "sha256": "1f2a631857f967a8d55f1569c9ef96068d10cecf68a068e5465ab48b762f8cea"
+    },
+    {
+      "mesh": 6,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 49,
+      "packedAccessor": 49,
+      "metadata": {
+        "componentType": 5123,
+        "count": 3492,
+        "type": "SCALAR"
+      },
+      "sha256": "7d75b622cc38aa939d9b873ab75fe0342a7d473b4ad4caec3830ff562ea110ad"
+    },
+    {
+      "mesh": 6,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 45,
+      "packedAccessor": 45,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2364,
+        "max": [
+          36.14841079711914,
+          5.162909984588623,
+          0.33000001311302185
+        ],
+        "min": [
+          1.3869071006774902,
+          0.20000000298023224,
+          0.05000000074505806
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "449f642dff8bbc2d07195a0bedb0fc1d423b502143e4dcd78559562a1c3db5c1"
+    },
+    {
+      "mesh": 6,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 46,
+      "packedAccessor": 46,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2364,
+        "type": "VEC3"
+      },
+      "sha256": "83a1e2545ffa438681de2c9e51fef42742bb25be15e6d17cb4b91277bc1bb85f"
+    },
+    {
+      "mesh": 6,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 47,
+      "packedAccessor": 47,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2364,
+        "type": "VEC2"
+      },
+      "sha256": "15db0dcddcc4acdaf1471e994a9049e5929f191efc0d8589543f6e69f86adaa6"
+    },
+    {
+      "mesh": 6,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 48,
+      "packedAccessor": 48,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2364,
+        "type": "VEC4"
+      },
+      "sha256": "f3515b03c4c17f1b2031c21a9cd05b368357f7dbafd1f406f92d3844d6827145"
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 55,
+      "packedAccessor": 55,
+      "metadata": {
+        "componentType": 5123,
+        "count": 324,
+        "type": "SCALAR"
+      },
+      "sha256": "1a54adeec62f16a72678d872a1dbc67a687603301c039659652771aa09e1c2be"
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 50,
+      "packedAccessor": 50,
+      "metadata": {
+        "componentType": 5126,
+        "count": 216,
+        "max": [
+          36.1084098815918,
+          5.163000106811523,
+          0.27000001072883606
+        ],
+        "min": [
+          1.4269070625305176,
+          0.20000000298023224,
+          0.05000000074505806
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "cc69cc73a159f92bdd4a5507755f7f963484a8e3adceb39dcd8f9c4c2c82de7d"
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 51,
+      "packedAccessor": 51,
+      "metadata": {
+        "componentType": 5126,
+        "count": 216,
+        "type": "VEC3"
+      },
+      "sha256": "b01a36eda26cdc3ba2bd1a8af73a995cc0b1ce37b6a0bc20db00d863925d4467"
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 52,
+      "packedAccessor": 52,
+      "metadata": {
+        "componentType": 5126,
+        "count": 216,
+        "type": "VEC2"
+      },
+      "sha256": "274ad1d171bfd102683abba458c275776c468a7009ba12dc91df2ec4598276b2"
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 53,
+      "packedAccessor": 53,
+      "metadata": {
+        "componentType": 5126,
+        "count": 216,
+        "type": "VEC4"
+      },
+      "sha256": "f5df61054b1bc8724103bf7c8639014d415327440b908498fe6cd68074e7d84e"
+    },
+    {
+      "mesh": 7,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 54,
+      "packedAccessor": 54,
+      "metadata": {
+        "componentType": 5126,
+        "count": 216,
+        "type": "VEC3"
+      },
+      "sha256": "67db9c6c60d7668b84424c0e892e1fad90f473f2da7487e2bd7a540dd9b3683e"
+    },
+    {
+      "mesh": 8,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 58,
+      "packedAccessor": 58,
+      "metadata": {
+        "componentType": 5123,
+        "count": 192,
+        "type": "SCALAR"
+      },
+      "sha256": "38f7432fe4b6c94cb92789914533b272ff25cfdb2d8a35058fbe940d62500d4b"
+    },
+    {
+      "mesh": 8,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 56,
+      "packedAccessor": 56,
+      "metadata": {
+        "componentType": 5126,
+        "count": 110,
+        "max": [
+          13.59000015258789,
+          2.0999999046325684,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          1.899999976158142,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "64a6a14d82632df8c90298469e642c7e4b996f688910dc47f7dc0a7e8e731a2a"
+    },
+    {
+      "mesh": 8,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 57,
+      "packedAccessor": 57,
+      "metadata": {
+        "componentType": 5126,
+        "count": 110,
+        "type": "VEC3"
+      },
+      "sha256": "e4788157dd4c347b2ab25f0db5f984f57de9f4e659e7ca6c1a1066d0fde991a8"
+    },
+    {
+      "mesh": 9,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 64,
+      "packedAccessor": 61,
+      "metadata": {
+        "componentType": 5123,
+        "count": 3732,
+        "type": "SCALAR"
+      },
+      "sha256": "abe44dd6ebf6326ced83d4769f30726df085d8f9ff9a21eeb71143a8a9af0d6d"
+    },
+    {
+      "mesh": 9,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 59,
+      "packedAccessor": 59,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2478,
+        "max": [
+          37.8353157043457,
+          20.141000747680664,
+          1.2000000476837158
+        ],
+        "min": [
+          -0.30000001192092896,
+          5.4629998207092285,
+          -0.05000000074505806
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "998f1937e2db1f4bb6408d1a32992d683bc6085514783b9e66dc6efcad20803e"
+    },
+    {
+      "mesh": 9,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 60,
+      "packedAccessor": 60,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2478,
+        "type": "VEC3"
+      },
+      "sha256": "aa6153934710858be3db160ad8e95dc9702be55cee3b3413914353482e712cfd"
+    },
+    {
+      "mesh": 9,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 318,
+      "packedAccessor": 284,
+      "metadata": {
+        "componentType": 5126,
+        "count": 2478,
+        "type": "VEC2"
+      },
+      "sha256": "5ae537263407ca50c6ea7c6bd69ffd188594d9e867ca6c474609ece563501dbd"
+    },
+    {
+      "mesh": 9,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 70,
+      "packedAccessor": 64,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1968,
+        "type": "SCALAR"
+      },
+      "sha256": "600392dd2284150dbf792df4ac585abc7aa8b4a1dc2191ce8c9ae3e6cc2df800"
+    },
+    {
+      "mesh": 9,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 65,
+      "packedAccessor": 62,
+      "metadata": {
+        "componentType": 5126,
+        "count": 659,
+        "max": [
+          37.535316467285156,
+          19.7810001373291,
+          0.4000000059604645
+        ],
+        "min": [
+          0,
+          5.763000011444092,
+          0.12000000476837158
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "faedf0b169fa91e8d21746a434d05d0655f5580604be913d7a6b56f313c815d1"
+    },
+    {
+      "mesh": 9,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 66,
+      "packedAccessor": 63,
+      "metadata": {
+        "componentType": 5126,
+        "count": 659,
+        "type": "VEC3"
+      },
+      "sha256": "745996235eb0cf725b9ec62c93c3996c5ba5485e7b939d3b123fc37dbdbd8ec9"
+    },
+    {
+      "mesh": 9,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 322,
+      "packedAccessor": 288,
+      "metadata": {
+        "componentType": 5126,
+        "count": 659,
+        "type": "VEC2"
+      },
+      "sha256": "d9383daf967e6dc3de8a6ec84c20ad5ef8612a18b3e6d51fc3a54fb19bb9c5b4"
+    },
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 75,
+      "packedAccessor": 69,
+      "metadata": {
+        "componentType": 5123,
+        "count": 8856,
+        "type": "SCALAR"
+      },
+      "sha256": "b7502d5e42c934dd8f66d55c10d2f7a230d9ffa6ff50db335c56c39ebbd9c647"
+    },
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 71,
+      "packedAccessor": 65,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5940,
+        "max": [
+          37.002296447753906,
+          9.137999534606934,
+          1
+        ],
+        "min": [
+          -0.6697435975074768,
+          5.913000106811523,
+          -32.52410888671875
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "8c4c850c3b7f6c1b7c3add7c073c830b4583e9ff67910438f3f1a8b773d4b50e"
+    },
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 72,
+      "packedAccessor": 66,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5940,
+        "type": "VEC3"
+      },
+      "sha256": "2cd8acb42f9eb39b60522c4f5d8805d04d86f03eb605c36d45e96bec42f3f539"
+    },
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 73,
+      "packedAccessor": 67,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5940,
+        "type": "VEC2"
+      },
+      "sha256": "0524d35d78a258551a0a95b1e451223cffed34dcac7e6b8156efbea9d9f74a96"
+    },
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 74,
+      "packedAccessor": 68,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5940,
+        "type": "VEC4"
+      },
+      "sha256": "224300174f5b28541589278d70fb83f05241cb05cf3061e0859faa4914706313"
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 81,
+      "packedAccessor": 75,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1620,
+        "type": "SCALAR"
+      },
+      "sha256": "45841bcc1098031f06b310eb89938b05da792ed314b8739be93732c07e971d37"
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 76,
+      "packedAccessor": 70,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1130,
+        "max": [
+          36.91761779785156,
+          9.137999534606934,
+          0.9399999976158142
+        ],
+        "min": [
+          -0.6178337335586548,
+          5.913000106811523,
+          -32.45261001586914
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "10ff99589e4198bae410cc09b4dbf788f45eea1a6c12952b3641bc5e9e428397"
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 77,
+      "packedAccessor": 71,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1130,
+        "type": "VEC3"
+      },
+      "sha256": "969119b47c2bae00ec50b55dca7d813f18c1469395ded6932dc0bf4d45eff24b"
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 78,
+      "packedAccessor": 72,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1130,
+        "type": "VEC2"
+      },
+      "sha256": "d7a1736348c0633e291d174c3a4700b2de7662482a2fefe7f402a93f60f6b6b1"
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 79,
+      "packedAccessor": 73,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1130,
+        "type": "VEC4"
+      },
+      "sha256": "cf047d960e39a2815b5f12c58f4af621e5c7ac40fcc66cfff646a5cb547ac7ed"
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 80,
+      "packedAccessor": 74,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1130,
+        "type": "VEC3"
+      },
+      "sha256": "3acd5a59014b9c886ca8908fe62b886d3bb88b7fe74d12c1e59e4285a84afeb6"
+    },
+    {
+      "mesh": 12,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 84,
+      "packedAccessor": 78,
+      "metadata": {
+        "componentType": 5123,
+        "count": 144,
+        "type": "SCALAR"
+      },
+      "sha256": "dfea929eb56c737437d81c500fd111fa769e76ef3ae61421195b0b3a9b9d383b"
+    },
+    {
+      "mesh": 12,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 82,
+      "packedAccessor": 76,
+      "metadata": {
+        "componentType": 5126,
+        "count": 80,
+        "max": [
+          13.59000015258789,
+          5.763000011444092,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          5.563000202178955,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "af3e2bcaa8aeb86b67937371b28a9d4560f69107837b93da7eb86ebca4f7d58b"
+    },
+    {
+      "mesh": 12,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 83,
+      "packedAccessor": 77,
+      "metadata": {
+        "componentType": 5126,
+        "count": 80,
+        "type": "VEC3"
+      },
+      "sha256": "55ad76a982973a2372b1aeadf00495ed9a96e2f36bb539c434a60d712521f517"
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 89,
+      "packedAccessor": 83,
+      "metadata": {
+        "componentType": 5123,
+        "count": 8676,
+        "type": "SCALAR"
+      },
+      "sha256": "0680557d419a6ee880c51bc367b017082479aa93c64d85ec0724a747e7ec7082"
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 85,
+      "packedAccessor": 79,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5808,
+        "max": [
+          37.002296447753906,
+          12.628000259399414,
+          1
+        ],
+        "min": [
+          -0.6697435975074768,
+          10.038000106811523,
+          -32.52410888671875
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "2219ddf47a46cac7a72d72074c5c311b6789cc8d99cf292229ab7c97449c8efc"
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 86,
+      "packedAccessor": 80,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5808,
+        "type": "VEC3"
+      },
+      "sha256": "f2be296b72227935570dd2437cdb003c7a19e734cbaeedb663c941f84efae9e5"
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 87,
+      "packedAccessor": 81,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5808,
+        "type": "VEC2"
+      },
+      "sha256": "412eb44a1d985ff21fc0680f98a785a22d70fb926ca2115626f62e0c3b3946ac"
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 88,
+      "packedAccessor": 82,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5808,
+        "type": "VEC4"
+      },
+      "sha256": "988e5a1d534d8a8f7f2b78283a2f66d15722c065171e41ec02dab70f340db70d"
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 95,
+      "packedAccessor": 89,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1620,
+        "type": "SCALAR"
+      },
+      "sha256": "77f8636423f3ac1bb4fa1ba8b13412b681b185fbb65b4a6c5702f7d4f61f28ef"
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 90,
+      "packedAccessor": 84,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1178,
+        "max": [
+          39.13837432861328,
+          12.687999725341797,
+          5.646201133728027
+        ],
+        "min": [
+          -2.190889358520508,
+          10.038000106811523,
+          -32.960655212402344
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "945c941e82ee65304cac23ec4ab7523288255d702ea7874eaa87034ef949ab7c"
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 91,
+      "packedAccessor": 85,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1178,
+        "type": "VEC3"
+      },
+      "sha256": "aa6b8c4d053416fffc4578d6857cdc94c33e874a335d8b5acfcec0c2e9d06385"
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 92,
+      "packedAccessor": 86,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1178,
+        "type": "VEC2"
+      },
+      "sha256": "00666216ba58813f88b3f28fa99004dbc021eef9f9067dca49be7ff3b179c599"
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 93,
+      "packedAccessor": 87,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1178,
+        "type": "VEC4"
+      },
+      "sha256": "6c79f829397fc86f423790875c2af148dc26f0aa1ac89b8211bac6c355a4eac1"
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 94,
+      "packedAccessor": 88,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1178,
+        "type": "VEC3"
+      },
+      "sha256": "d3bb9761bb7299b374f8a59d6cb1385c84ac2c1af61183b5c0d6d1ee4b582c18"
+    },
+    {
+      "mesh": 15,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 101,
+      "packedAccessor": 92,
+      "metadata": {
+        "componentType": 5123,
+        "count": 828,
+        "type": "SCALAR"
+      },
+      "sha256": "aba2789ee20915ac93904e01082ef31a0eb8bd5689d872453677d3bc3568856a"
+    },
+    {
+      "mesh": 15,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 96,
+      "packedAccessor": 90,
+      "metadata": {
+        "componentType": 5126,
+        "count": 552,
+        "max": [
+          36.45840835571289,
+          10.437999725341797,
+          0.550000011920929
+        ],
+        "min": [
+          1.0769071578979492,
+          9.918000221252441,
+          0.3499999940395355
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "9db85fa613412dbb8c50b2da6bef738ad0d910a8a6e7c3dc36da7997486b6ef6"
+    },
+    {
+      "mesh": 15,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 97,
+      "packedAccessor": 91,
+      "metadata": {
+        "componentType": 5126,
+        "count": 552,
+        "type": "VEC3"
+      },
+      "sha256": "d1c64b6742850c316cdc6af79ba3314a1733e88af49bb9850dfc053cff1fc031"
+    },
+    {
+      "mesh": 15,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 319,
+      "packedAccessor": 285,
+      "metadata": {
+        "componentType": 5126,
+        "count": 552,
+        "type": "VEC2"
+      },
+      "sha256": "6b11ddee077786ef0f91326b2d0b6540a9a87310a6f1441ee0704913d371de76"
+    },
+    {
+      "mesh": 16,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 104,
+      "packedAccessor": 95,
+      "metadata": {
+        "componentType": 5123,
+        "count": 144,
+        "type": "SCALAR"
+      },
+      "sha256": "825093f82e180851c860dd2ce8bb12bc7232eedfc131e575a71960cf7dd0ca7c"
+    },
+    {
+      "mesh": 16,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 102,
+      "packedAccessor": 93,
+      "metadata": {
+        "componentType": 5126,
+        "count": 84,
+        "max": [
+          13.59000015258789,
+          9.687999725341797,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          9.48799991607666,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "99eda44f953f09d829de0afcae611d77e16c0a2f0d53a02285a9c185f959ed13"
+    },
+    {
+      "mesh": 16,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 103,
+      "packedAccessor": 94,
+      "metadata": {
+        "componentType": 5126,
+        "count": 84,
+        "type": "VEC3"
+      },
+      "sha256": "d5d3e21d59b1914f33581b652c76295d7079440a56232e095e5f1fcb7d754602"
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 109,
+      "packedAccessor": 100,
+      "metadata": {
+        "componentType": 5123,
+        "count": 8136,
+        "type": "SCALAR"
+      },
+      "sha256": "32e4d79052a851d30dda63e66259b237767be877924004df3ffdd0074ee0556d"
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 105,
+      "packedAccessor": 96,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5448,
+        "max": [
+          37.002296447753906,
+          15.75100040435791,
+          0.20000000298023224
+        ],
+        "min": [
+          -0.6697435975074768,
+          13.727999687194824,
+          -32.52410888671875
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "b5b0df4fdee933efb5d719f580529aa7ddee1146739880f6edb6ce569ea9874b"
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 106,
+      "packedAccessor": 97,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5448,
+        "type": "VEC3"
+      },
+      "sha256": "78b91486db218ed0c2f99c71eb344dceeec5dc513850a4fce0bdd07f29254b99"
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 107,
+      "packedAccessor": 98,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5448,
+        "type": "VEC2"
+      },
+      "sha256": "d6f9afb5bb36d2f41107376835467076aebcc4b6343c8f04ba61c853859b9d99"
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 108,
+      "packedAccessor": 99,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5448,
+        "type": "VEC4"
+      },
+      "sha256": "1bd3485523e4582666d9eadd65898a61ae2c626d58aa89343449b16958eb66bf"
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 115,
+      "packedAccessor": 106,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1548,
+        "type": "SCALAR"
+      },
+      "sha256": "d6db060863d379d135842acb2f545f9b41718e561f8b9e58419be56a1859377c"
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 110,
+      "packedAccessor": 101,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1138,
+        "max": [
+          29.569622039794922,
+          15.977999687194824,
+          0.029999999329447746
+        ],
+        "min": [
+          -11.729037284851074,
+          13.727999687194824,
+          -38.55372619628906
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "e67c9010670e77250d5a31351747d9c3b68450ade3f030188580be973fdce426"
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 111,
+      "packedAccessor": 102,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1138,
+        "type": "VEC3"
+      },
+      "sha256": "c5af5c08b49c3074e56c5161877e3c57cb780b35c97dd57c7357231d01710b6b"
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 112,
+      "packedAccessor": 103,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1138,
+        "type": "VEC2"
+      },
+      "sha256": "a10b47ec200dffb219559b45e334ec0aaaeaed6a7f53f4e79bc1673ab977ece3"
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 113,
+      "packedAccessor": 104,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1138,
+        "type": "VEC4"
+      },
+      "sha256": "634006d5b9e1a1968cd397a2d24300a0f3872c61a7d17a6c2ca43ef7366a1802"
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 114,
+      "packedAccessor": 105,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1138,
+        "type": "VEC3"
+      },
+      "sha256": "04a5db16d872249eaae58ee4d08d7e3faea9abd5228e9e13e575eadd0f62381b"
+    },
+    {
+      "mesh": 19,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 101,
+      "packedAccessor": 92,
+      "metadata": {
+        "componentType": 5123,
+        "count": 828,
+        "type": "SCALAR"
+      },
+      "sha256": "aba2789ee20915ac93904e01082ef31a0eb8bd5689d872453677d3bc3568856a"
+    },
+    {
+      "mesh": 19,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 116,
+      "packedAccessor": 107,
+      "metadata": {
+        "componentType": 5126,
+        "count": 552,
+        "max": [
+          37.8353157043457,
+          16.301000595092773,
+          1
+        ],
+        "min": [
+          -0.30000001192092896,
+          13.607999801635742,
+          0
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "1c8f1c0d3a45f5833f06efac44fba6e5f2c2fca591775c03a799600a92cb31f2"
+    },
+    {
+      "mesh": 19,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 117,
+      "packedAccessor": 108,
+      "metadata": {
+        "componentType": 5126,
+        "count": 552,
+        "type": "VEC3"
+      },
+      "sha256": "d1c64b6742850c316cdc6af79ba3314a1733e88af49bb9850dfc053cff1fc031"
+    },
+    {
+      "mesh": 19,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 320,
+      "packedAccessor": 286,
+      "metadata": {
+        "componentType": 5126,
+        "count": 552,
+        "type": "VEC2"
+      },
+      "sha256": "714fee5fdd10c86114eeb03d4079fc810d472ffb5df1b0cdd283a8123ae80640"
+    },
+    {
+      "mesh": 20,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 123,
+      "packedAccessor": 111,
+      "metadata": {
+        "componentType": 5123,
+        "count": 144,
+        "type": "SCALAR"
+      },
+      "sha256": "8c8db3e20516126998b9223d4c272e363aa24a098bd29c879a2acf271764d629"
+    },
+    {
+      "mesh": 20,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 121,
+      "packedAccessor": 109,
+      "metadata": {
+        "componentType": 5126,
+        "count": 84,
+        "max": [
+          13.59000015258789,
+          12.977999687194824,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          12.777999877929688,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "96be1669931605cb7f6eea99b577e16c3a6053f6753a637240c36eab086e27a8"
+    },
+    {
+      "mesh": 20,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 122,
+      "packedAccessor": 110,
+      "metadata": {
+        "componentType": 5126,
+        "count": 84,
+        "type": "VEC3"
+      },
+      "sha256": "4eba616d0fa02797a749106e40591b678ad25852629085c70c99653d3c62d95b"
+    },
+    {
+      "mesh": 21,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 129,
+      "packedAccessor": 114,
+      "metadata": {
+        "componentType": 5123,
+        "count": 720,
+        "type": "SCALAR"
+      },
+      "sha256": "7860c778df02fcffb2c7b7ecdc88d71d8fe256fba74deff339c8ec02c0655156"
+    },
+    {
+      "mesh": 21,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 124,
+      "packedAccessor": 112,
+      "metadata": {
+        "componentType": 5126,
+        "count": 480,
+        "max": [
+          37.8353157043457,
+          20.0310001373291,
+          0.8999999761581421
+        ],
+        "min": [
+          -0.30000001192092896,
+          16.881000518798828,
+          0
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "c17f0a845a728697fb72e5c70503e66df6c83f8dabf091f13f78330e5502f8fe"
+    },
+    {
+      "mesh": 21,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 125,
+      "packedAccessor": 113,
+      "metadata": {
+        "componentType": 5126,
+        "count": 480,
+        "type": "VEC3"
+      },
+      "sha256": "741ad3ac3abb4f6f1fce2c9b02d4869b2023505d18b6cf2708c0c304e5b261c5"
+    },
+    {
+      "mesh": 21,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 321,
+      "packedAccessor": 287,
+      "metadata": {
+        "componentType": 5126,
+        "count": 480,
+        "type": "VEC2"
+      },
+      "sha256": "2a7ecb2bdfa68259cf5a3c1f16aa301578030c187f8de12b1fc0f6826a6bdc2d"
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 134,
+      "packedAccessor": 119,
+      "metadata": {
+        "componentType": 5123,
+        "count": 6552,
+        "type": "SCALAR"
+      },
+      "sha256": "754d2f3a3f2532620d658261e64648713301f56355852fe7ebf7788b762e3b66"
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 130,
+      "packedAccessor": 115,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4418,
+        "max": [
+          37.002296447753906,
+          18.930999755859375,
+          0.20000000298023224
+        ],
+        "min": [
+          -0.6697435975074768,
+          17.000999450683594,
+          -32.52410888671875
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "3b7a4dd50394f88dfd91615ffc090243c6db21507d0e6902888e2a041f088bba"
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 131,
+      "packedAccessor": 116,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4418,
+        "type": "VEC3"
+      },
+      "sha256": "78bf6b72dd2f564316b355491d29a84791c9ee8e18df17a80ebbd7ac0b8448c3"
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 132,
+      "packedAccessor": 117,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4418,
+        "type": "VEC2"
+      },
+      "sha256": "7caa8d5a76e0e1a5cf963c9941fb0b80a3fdee3f2489199e5b176ac3038091fa"
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 133,
+      "packedAccessor": 118,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4418,
+        "type": "VEC4"
+      },
+      "sha256": "8fdf95cbe64c7e53195ec38cbfd7511c23ceafd78ae46ec62358772c63701c1f"
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 140,
+      "packedAccessor": 125,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1404,
+        "type": "SCALAR"
+      },
+      "sha256": "59129204af9eb300d76e3099faf8f545d8cb6b1830f5f2ba42232e31b4a06e58"
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 135,
+      "packedAccessor": 120,
+      "metadata": {
+        "componentType": 5126,
+        "count": 988,
+        "max": [
+          36.91761779785156,
+          19.301000595092773,
+          0.14000000059604645
+        ],
+        "min": [
+          -0.6178337335586548,
+          17.000999450683594,
+          -32.45261001586914
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "c0b970160c9fdc85ad2cf2b4fb436caa4e78d0bdf2b0658b81cf5295dc5af8de"
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 136,
+      "packedAccessor": 121,
+      "metadata": {
+        "componentType": 5126,
+        "count": 988,
+        "type": "VEC3"
+      },
+      "sha256": "c7f3eeef90673814aa182f1fe5489de3e42a91a3d50bdb79de4a15989b7468cc"
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 137,
+      "packedAccessor": 122,
+      "metadata": {
+        "componentType": 5126,
+        "count": 988,
+        "type": "VEC2"
+      },
+      "sha256": "50db36b5d5bd9517ae04f0fab77ac447375dbf3d0252d43552e226f2580c5a43"
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 138,
+      "packedAccessor": 123,
+      "metadata": {
+        "componentType": 5126,
+        "count": 988,
+        "type": "VEC4"
+      },
+      "sha256": "19789fc955504f915bbb3a0cb7a2cdfb6b2fd672f0d4dd946bf93902f2dd14ea"
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 139,
+      "packedAccessor": 124,
+      "metadata": {
+        "componentType": 5126,
+        "count": 988,
+        "type": "VEC3"
+      },
+      "sha256": "cfbc0a01d44dc52997a3e98c183e832974c051a9c8d20da0c9ebd449c202d551"
+    },
+    {
+      "mesh": 24,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 143,
+      "packedAccessor": 128,
+      "metadata": {
+        "componentType": 5123,
+        "count": 144,
+        "type": "SCALAR"
+      },
+      "sha256": "2a2b7ac6aabee0e987c3d92895c4145218e5fc3a089f987cab52e54acec67370"
+    },
+    {
+      "mesh": 24,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 141,
+      "packedAccessor": 126,
+      "metadata": {
+        "componentType": 5126,
+        "count": 84,
+        "max": [
+          13.59000015258789,
+          16.301000595092773,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          16.10099983215332,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "20028f5339866c07225f0198c7f6a10703e41fa59602b7cbdf15b053d626550f"
+    },
+    {
+      "mesh": 24,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 142,
+      "packedAccessor": 127,
+      "metadata": {
+        "componentType": 5126,
+        "count": 84,
+        "type": "VEC3"
+      },
+      "sha256": "ee3af1104cc18828665b031916c5b97436a4fb4fb6dbb84fc0785516f556f3ee"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 346,
+      "packedAccessor": 312,
+      "metadata": {
+        "componentType": 5125,
+        "count": 105,
+        "type": "SCALAR"
+      },
+      "sha256": "db0fe7ed00691056497410f4cbcbf2b3fed9a324c990d797389071418964413c"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 144,
+      "packedAccessor": 129,
+      "metadata": {
+        "componentType": 5126,
+        "count": 69,
+        "max": [
+          13.59000015258789,
+          19.7810001373291,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          -0.5,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "28358d4792d0d1037798a0ebe5cc2f38576ac6ec28bc4119ae8267ea673ca8c7"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 145,
+      "packedAccessor": 130,
+      "metadata": {
+        "componentType": 5126,
+        "count": 69,
+        "type": "VEC3"
+      },
+      "sha256": "67b7d0671f024d36cd86a9edc5ff9c3f6b15434e28179ae88ab84569b9385191"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 146,
+      "packedAccessor": 131,
+      "metadata": {
+        "componentType": 5126,
+        "count": 69,
+        "type": "VEC2"
+      },
+      "sha256": "f9d368ddb01da6fcbec3abca7abb6e44fbfc4bb4f8ff46d274c90f0833d176e5"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 147,
+      "packedAccessor": 132,
+      "metadata": {
+        "componentType": 5126,
+        "count": 69,
+        "type": "VEC4"
+      },
+      "sha256": "21f6e5bb01b48052932fcd93565734b8a33ae849d631d6e9ddad23c349c238bb"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 148,
+      "packedAccessor": 133,
+      "metadata": {
+        "componentType": 5126,
+        "count": 69,
+        "type": "VEC3"
+      },
+      "sha256": "9e3ec7f7dc477c4d9f300c5fdfbb6b61188a7040adc869f256c2498920e536f4"
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 325,
+      "packedAccessor": 291,
+      "metadata": {
+        "componentType": 5126,
+        "count": 69,
+        "type": "VEC2"
+      },
+      "sha256": "69ca73499fb42ca5280dde38fe29ea87f1da46b733641db6861b0f2057bf3d51"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 155,
+      "packedAccessor": 139,
+      "metadata": {
+        "componentType": 5123,
+        "count": 33,
+        "type": "SCALAR"
+      },
+      "sha256": "39b0daf32cc3ba59ff391dfff5d995e38ea5e019f7e3d0d7470212f53db33978"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 150,
+      "packedAccessor": 134,
+      "metadata": {
+        "componentType": 5126,
+        "count": 15,
+        "max": [
+          13.59000015258789,
+          19.7810001373291,
+          12.9399995803833
+        ],
+        "min": [
+          -24.6200008392334,
+          19.7810001373291,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "737b8248caf557695ee592126cecf2a6fea2b5a0da7388da4453a1d296d82760"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 151,
+      "packedAccessor": 135,
+      "metadata": {
+        "componentType": 5126,
+        "count": 15,
+        "type": "VEC3"
+      },
+      "sha256": "1e8ddb3744917f6c5283fa6d7e42aafe28ca840396f620d3b8b435e35a8b7e60"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 152,
+      "packedAccessor": 136,
+      "metadata": {
+        "componentType": 5126,
+        "count": 15,
+        "type": "VEC2"
+      },
+      "sha256": "933af4eef485367f9fd3c550ea2b23859816fd7670b440425ee37eb4ad82805b"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 153,
+      "packedAccessor": 137,
+      "metadata": {
+        "componentType": 5126,
+        "count": 15,
+        "type": "VEC4"
+      },
+      "sha256": "9ee294c798e9a6e250a71734fd156d47d5270c24ae748eba6ce9b0b835842600"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 154,
+      "packedAccessor": 138,
+      "metadata": {
+        "componentType": 5126,
+        "count": 15,
+        "type": "VEC3"
+      },
+      "sha256": "24cac2760ec887a76fc17cf15f9012f39ea88a28f39e22c9fd50d3e4dd15f94e"
+    },
+    {
+      "mesh": 25,
+      "primitive": 1,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 326,
+      "packedAccessor": 292,
+      "metadata": {
+        "componentType": 5126,
+        "count": 15,
+        "type": "VEC2"
+      },
+      "sha256": "b81fa2b6e10f4e214a11cb2d76fe9c44af6353382bf62a8d18ca6eafccfb574b"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "indices",
+      "sourceAccessor": 161,
+      "packedAccessor": 145,
+      "metadata": {
+        "componentType": 5123,
+        "count": 12,
+        "type": "SCALAR"
+      },
+      "sha256": "668b099db30af4b0b9773a52497c73bca667af4084a84d8ddd703b94890b06fd"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "POSITION",
+      "sourceAccessor": 156,
+      "packedAccessor": 140,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "max": [
+          3.5899999141693115,
+          19.7810001373291,
+          -16.219999313354492
+        ],
+        "min": [
+          -22.75,
+          -0.5,
+          -20.649999618530273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "b248cb0d908d2ebaac983d49a7b3cfecf634e7531cd7756e7ea7184826cfb5ac"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "NORMAL",
+      "sourceAccessor": 157,
+      "packedAccessor": 141,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC3"
+      },
+      "sha256": "919172d185306a5c24818a37008e5fa38394ad74e47aeab57e5fe1f98afc900d"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 158,
+      "packedAccessor": 142,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC2"
+      },
+      "sha256": "b5e2fe5652c527cef8772eaa597399beb135fee564f771d4f696b52249ca53c6"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "TANGENT",
+      "sourceAccessor": 159,
+      "packedAccessor": 143,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC4"
+      },
+      "sha256": "3b6c6a61d532e9fed26f30254e3f658104f1c4cc3bb519f437b3d0375203da53"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 160,
+      "packedAccessor": 144,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC3"
+      },
+      "sha256": "849203e6b4e586413022ab65a115f70a9e41cb0ee678fa1984c90f7d4a5f33ad"
+    },
+    {
+      "mesh": 25,
+      "primitive": 2,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 327,
+      "packedAccessor": 293,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC2"
+      },
+      "sha256": "d9eecd6c810157b8df418850625d71cb42e0bd47e3a1b199956dc1a5d95609cf"
+    },
+    {
+      "mesh": 26,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 167,
+      "packedAccessor": 151,
+      "metadata": {
+        "componentType": 5123,
+        "count": 360,
+        "type": "SCALAR"
+      },
+      "sha256": "5a8bc1c7ace7e57e28728ff030902a87500143c4acb4d018b096f6e783ee27c8"
+    },
+    {
+      "mesh": 26,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 162,
+      "packedAccessor": 146,
+      "metadata": {
+        "componentType": 5126,
+        "count": 232,
+        "max": [
+          20.407657623291016,
+          5.322999954223633,
+          0.7499998807907104
+        ],
+        "min": [
+          17.12765884399414,
+          0,
+          0.2199999988079071
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "9ba8d870dfeb40780a1ab731693a41826345d00176008447cb913f4d5e134930"
+    },
+    {
+      "mesh": 26,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 163,
+      "packedAccessor": 147,
+      "metadata": {
+        "componentType": 5126,
+        "count": 232,
+        "type": "VEC3"
+      },
+      "sha256": "fb9366b596d857c6069bf7796cb318e4d9b192a8909d283bf016a21fa59f1dc9"
+    },
+    {
+      "mesh": 26,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 164,
+      "packedAccessor": 148,
+      "metadata": {
+        "componentType": 5126,
+        "count": 232,
+        "type": "VEC2"
+      },
+      "sha256": "8cb68e11d89fb8712dd8376fd2e2141c634c05c79d31dab2299e9bc6195d30eb"
+    },
+    {
+      "mesh": 26,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 165,
+      "packedAccessor": 149,
+      "metadata": {
+        "componentType": 5126,
+        "count": 232,
+        "type": "VEC4"
+      },
+      "sha256": "d5f53c1a674d03a22c03d37a6a5e8a69288d32ad147fec8170f30bd719f1d4b2"
+    },
+    {
+      "mesh": 26,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 166,
+      "packedAccessor": 150,
+      "metadata": {
+        "componentType": 5126,
+        "count": 232,
+        "type": "VEC3"
+      },
+      "sha256": "ef9ebb9a2f109f95a655542800046c1cd89bb1d9be6e47863d60b7f3a0d18078"
+    },
+    {
+      "mesh": 27,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 170,
+      "packedAccessor": 154,
+      "metadata": {
+        "componentType": 5123,
+        "count": 39,
+        "type": "SCALAR"
+      },
+      "sha256": "069e2d6cce9c41fd6dc77c0f0ae3b5def20764ab5daa36c0006ffaacd1fa5304"
+    },
+    {
+      "mesh": 27,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 168,
+      "packedAccessor": 152,
+      "metadata": {
+        "componentType": 5126,
+        "count": 26,
+        "max": [
+          18.757658004760742,
+          3.4000000953674316,
+          0.10000000149011612
+        ],
+        "min": [
+          17.567657470703125,
+          0,
+          0.019999999552965164
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "19ee4ea0f38628d2aaeb8f882d0a09c0eb5031875db237ae1207e67e52262f21"
+    },
+    {
+      "mesh": 27,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 169,
+      "packedAccessor": 153,
+      "metadata": {
+        "componentType": 5126,
+        "count": 26,
+        "type": "VEC3"
+      },
+      "sha256": "93b828817458c1548ad370fdde4af587f00392c6bb35ae9a3f6d637145755335"
+    },
+    {
+      "mesh": 28,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 173,
+      "packedAccessor": 157,
+      "metadata": {
+        "componentType": 5123,
+        "count": 39,
+        "type": "SCALAR"
+      },
+      "sha256": "6304d0a65a9695bf212adc0d5aea1a8af055a77b7649ec934a67e8e995ca1e19"
+    },
+    {
+      "mesh": 28,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 171,
+      "packedAccessor": 155,
+      "metadata": {
+        "componentType": 5126,
+        "count": 26,
+        "max": [
+          19.96765899658203,
+          3.4000000953674316,
+          0.10000000149011612
+        ],
+        "min": [
+          18.777658462524414,
+          0,
+          0.019999999552965164
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "7acf21863cf5a0b4af6a5025096db1ca35cb5483b6d768ed69695a19b1f0fcdb"
+    },
+    {
+      "mesh": 28,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 172,
+      "packedAccessor": 156,
+      "metadata": {
+        "componentType": 5126,
+        "count": 26,
+        "type": "VEC3"
+      },
+      "sha256": "fbed8d9d6d46fd977e52e62de668f70bb146d70169dba7a0218cecdbf06b8713"
+    },
+    {
+      "mesh": 29,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 178,
+      "packedAccessor": 160,
+      "metadata": {
+        "componentType": 5123,
+        "count": 72,
+        "type": "SCALAR"
+      },
+      "sha256": "01df634a07d7d4b26838a584a5cf90a63e1b9dc4bae15bd181fe7e589e0bf1c9"
+    },
+    {
+      "mesh": 29,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 174,
+      "packedAccessor": 158,
+      "metadata": {
+        "componentType": 5126,
+        "count": 48,
+        "max": [
+          37.78499984741211,
+          6.489999771118164,
+          0.781000018119812
+        ],
+        "min": [
+          -0.24999992549419403,
+          5.800000190734863,
+          0.3499999940395355
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "d1479f7df674c1242390cf1e3b8267813a1a6bca1132d9dbb42fea07042b7465"
+    },
+    {
+      "mesh": 29,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 175,
+      "packedAccessor": 159,
+      "metadata": {
+        "componentType": 5126,
+        "count": 48,
+        "type": "VEC3"
+      },
+      "sha256": "4343f400ff9d965cf7ff5eeb9f51f5ae3507a4997d6c99e2e4ddc4e1fffe624e"
+    },
+    {
+      "mesh": 29,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 323,
+      "packedAccessor": 289,
+      "metadata": {
+        "componentType": 5126,
+        "count": 48,
+        "type": "VEC2"
+      },
+      "sha256": "c470445ba5a3dea8f0c7b28fdfe58bdebb311199ea27cf80d130404fa04cccbc"
+    },
+    {
+      "mesh": 30,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 183,
+      "packedAccessor": 165,
+      "metadata": {
+        "componentType": 5123,
+        "count": 20592,
+        "type": "SCALAR"
+      },
+      "sha256": "89db72cefaa82e49164a324a8169f67013a13697659e1c972ac4378b5549cfa5"
+    },
+    {
+      "mesh": 30,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 179,
+      "packedAccessor": 161,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3527,
+        "max": [
+          17.21392059326172,
+          5.161183834075928,
+          1.592562198638916
+        ],
+        "min": [
+          16.872800827026367,
+          4.688816070556641,
+          1.1100000143051147
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "62fe595f0aec7990c4b28a944f28bc4c9683ef907e8c528de3060e5c2dada575"
+    },
+    {
+      "mesh": 30,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 180,
+      "packedAccessor": 162,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3527,
+        "type": "VEC3"
+      },
+      "sha256": "9383fe52cf053c7f9396f15a00a1ba324e1c806c0b3ff9ba3b1e44544cec2673"
+    },
+    {
+      "mesh": 30,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 181,
+      "packedAccessor": 163,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3527,
+        "type": "VEC2"
+      },
+      "sha256": "a7d91bb0b6a6ba78dd3f400fa10f39fdcaab41bb03dfa520a5d17cfa9dea432a"
+    },
+    {
+      "mesh": 30,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 182,
+      "packedAccessor": 164,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3527,
+        "type": "VEC4"
+      },
+      "sha256": "f8c0ebeeef4c62bf65548ed16803e80f04854c1b949fb694aa9df1d96e489f5a"
+    },
+    {
+      "mesh": 31,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 188,
+      "packedAccessor": 170,
+      "metadata": {
+        "componentType": 5123,
+        "count": 20592,
+        "type": "SCALAR"
+      },
+      "sha256": "fa7e935810e41fc687804ab122c4ba3d90d4863c590f62e92e23cf2b31d71d61"
+    },
+    {
+      "mesh": 31,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 184,
+      "packedAccessor": 166,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3526,
+        "max": [
+          20.66391944885254,
+          5.161183834075928,
+          1.592562198638916
+        ],
+        "min": [
+          20.32280158996582,
+          4.688816070556641,
+          1.1100000143051147
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "0ddf803cc64b53048bbb185e188b0aa7c05c468b4bc8f5580499c29abfeee9a0"
+    },
+    {
+      "mesh": 31,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 185,
+      "packedAccessor": 167,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3526,
+        "type": "VEC3"
+      },
+      "sha256": "63796e43e66eb0dca7f97c66b5469e2ac18035e193f6f2fe1880919ce7d91231"
+    },
+    {
+      "mesh": 31,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 186,
+      "packedAccessor": 168,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3526,
+        "type": "VEC2"
+      },
+      "sha256": "39e7581a7ae4cff2d4d39b54a5d8e094c6fd261cdae60e58815df14f09d3bca1"
+    },
+    {
+      "mesh": 31,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 187,
+      "packedAccessor": 169,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3526,
+        "type": "VEC4"
+      },
+      "sha256": "e923dcf1eb679152a6cf9c33faca87322f1cabdb38d5a7f0ddfcf2d065030eb5"
+    },
+    {
+      "mesh": 32,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 193,
+      "packedAccessor": 175,
+      "metadata": {
+        "componentType": 5123,
+        "count": 60,
+        "type": "SCALAR"
+      },
+      "sha256": "1320098309b99a57fd736ee41045d5c8c9b01da07184ff18964e08f2bc60b605"
+    },
+    {
+      "mesh": 32,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 189,
+      "packedAccessor": 171,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "max": [
+          17.899999618530273,
+          23.930999755859375,
+          -9.550000190734863
+        ],
+        "min": [
+          11.550000190734863,
+          19.7810001373291,
+          -17.55000114440918
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "5f637815e3dcd1feb06ef6ec49fd23e1f1d0182f3b37380e9b2af761400936e6"
+    },
+    {
+      "mesh": 32,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 190,
+      "packedAccessor": 172,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "type": "VEC3"
+      },
+      "sha256": "e4aee48ee1e8d33ec2ecc652a3b14f57694027ad23614e0191f4ce7afbdf9e34"
+    },
+    {
+      "mesh": 32,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 191,
+      "packedAccessor": 173,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "type": "VEC2"
+      },
+      "sha256": "ff754b00893a5d64717a2f345a939b827daa97154b4d6c1a1b2e0d0ba20fb139"
+    },
+    {
+      "mesh": 32,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 192,
+      "packedAccessor": 174,
+      "metadata": {
+        "componentType": 5126,
+        "count": 36,
+        "type": "VEC4"
+      },
+      "sha256": "1f2a631857f967a8d55f1569c9ef96068d10cecf68a068e5465ab48b762f8cea"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 200,
+      "packedAccessor": 182,
+      "metadata": {
+        "componentType": 5123,
+        "count": 906,
+        "type": "SCALAR"
+      },
+      "sha256": "622014b0b23d8789ac22cfd77db91b8c8c8c5af7e622c0843dabd724462c4e3a"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 194,
+      "packedAccessor": 176,
+      "metadata": {
+        "componentType": 5126,
+        "count": 604,
+        "max": [
+          33.5290641784668,
+          6.577415466308594,
+          1.149999976158142
+        ],
+        "min": [
+          4.118856906890869,
+          0,
+          0.4000000059604645
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "ac44e0eeac261b4b930fc7fc56d93eb9f27a7e705a5888ef28865433ef249571"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 195,
+      "packedAccessor": 177,
+      "metadata": {
+        "componentType": 5126,
+        "count": 604,
+        "type": "VEC3"
+      },
+      "sha256": "bb79174d24c983525a76d6e1a474d165201a4ee737d174e2ab80e72892301b76"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 196,
+      "packedAccessor": 178,
+      "metadata": {
+        "componentType": 5126,
+        "count": 604,
+        "type": "VEC2"
+      },
+      "sha256": "a6574df85d6f13ba0ee91af62638588d07e24b8018fa6fb3287db365cc85928a"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 197,
+      "packedAccessor": 179,
+      "metadata": {
+        "componentType": 5126,
+        "count": 604,
+        "type": "VEC2"
+      },
+      "sha256": "6360c7e9955798c9fb07f27697745bba294536f877f325342112950dbe774fae"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 198,
+      "packedAccessor": 180,
+      "metadata": {
+        "componentType": 5126,
+        "count": 604,
+        "type": "VEC4"
+      },
+      "sha256": "f95fb6dbb7f04ccdc33685c0d3673543ec2c93a4e9033ea2fc6fb2f43e89a024"
+    },
+    {
+      "mesh": 33,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 199,
+      "packedAccessor": 181,
+      "metadata": {
+        "componentType": 5126,
+        "count": 604,
+        "type": "VEC3"
+      },
+      "sha256": "1806d3bbe962d418237d24446c5bd110b2973d29fb50d80d1db715559f5c395d"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 207,
+      "packedAccessor": 189,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1146,
+        "type": "SCALAR"
+      },
+      "sha256": "658d925c78485b6cde54e0f692f3d3081ecd4c612fe78d5602e102b8cb3d8a13"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 201,
+      "packedAccessor": 183,
+      "metadata": {
+        "componentType": 5126,
+        "count": 764,
+        "max": [
+          33.5290641784668,
+          6.577415466308594,
+          1.149999976158142
+        ],
+        "min": [
+          4.118856906890869,
+          0,
+          0.4000000059604645
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "51a1cfe602fb387312a2520f80daf0f7cecd314a0a05f2099f012c82540dff0f"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 202,
+      "packedAccessor": 184,
+      "metadata": {
+        "componentType": 5126,
+        "count": 764,
+        "type": "VEC3"
+      },
+      "sha256": "e275ebbc5b72e0cfc1db866822f10f9f7ccd608e449b61b3d3f9ddf0acbc9fc4"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 203,
+      "packedAccessor": 185,
+      "metadata": {
+        "componentType": 5126,
+        "count": 764,
+        "type": "VEC2"
+      },
+      "sha256": "d68f73368ba5afe24adfb01a291f2b26eceec7386d3db4aafc05322bd7a3254b"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 204,
+      "packedAccessor": 186,
+      "metadata": {
+        "componentType": 5126,
+        "count": 764,
+        "type": "VEC2"
+      },
+      "sha256": "b5fbccd0cd4309bba5145f6ec308b8f3e66cc271213857ceba12ae7f53ce6191"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 205,
+      "packedAccessor": 187,
+      "metadata": {
+        "componentType": 5126,
+        "count": 764,
+        "type": "VEC4"
+      },
+      "sha256": "d68a1bd70272d6884232a7df1f39bcc943bfcd92fcb3ef83b0648c195364b2e3"
+    },
+    {
+      "mesh": 33,
+      "primitive": 1,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 206,
+      "packedAccessor": 188,
+      "metadata": {
+        "componentType": 5126,
+        "count": 764,
+        "type": "VEC3"
+      },
+      "sha256": "f536d673c83809357367273f45d6cc63b95cbd191f95296b3d09ef2e4475c487"
+    },
+    {
+      "mesh": 33,
+      "primitive": 2,
+      "semantic": "indices",
+      "sourceAccessor": 317,
+      "packedAccessor": 283,
+      "metadata": {
+        "type": "SCALAR",
+        "componentType": 5123,
+        "count": 30,
+        "min": [
+          0
+        ],
+        "max": [
+          19
+        ]
+      },
+      "sha256": "14487d2e9c074c17573aff8e3a4fe0b83a01793a8535123fdbc4c966ce385918"
+    },
+    {
+      "mesh": 33,
+      "primitive": 2,
+      "semantic": "POSITION",
+      "sourceAccessor": 312,
+      "packedAccessor": 278,
+      "metadata": {
+        "type": "VEC3",
+        "componentType": 5126,
+        "count": 20,
+        "min": [
+          8.356669425964355,
+          4.557304859161377,
+          0.6402434706687927
+        ],
+        "max": [
+          29.21898651123047,
+          5.494582176208496,
+          0.6402501463890076
+        ]
+      },
+      "sha256": "24b108aeaee7f8b902ee6d1a8a9bdbe4e941d797fb3e311d6ef562f17a7fefaf"
+    },
+    {
+      "mesh": 33,
+      "primitive": 2,
+      "semantic": "NORMAL",
+      "sourceAccessor": 313,
+      "packedAccessor": 279,
+      "metadata": {
+        "type": "VEC3",
+        "componentType": 5126,
+        "count": 20,
+        "min": [
+          0.000023963115381775424,
+          0,
+          1
+        ],
+        "max": [
+          0.000023963115381775424,
+          0,
+          1
+        ]
+      },
+      "sha256": "11edfbcbdc8bb5138e0dd98d18d71a3a2b500df6fd129c309ab7a4fbcae8f8f9"
+    },
+    {
+      "mesh": 33,
+      "primitive": 2,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 314,
+      "packedAccessor": 280,
+      "metadata": {
+        "type": "VEC2",
+        "componentType": 5126,
+        "count": 20,
+        "min": [
+          5.571113109588623,
+          -2.663054943084717
+        ],
+        "max": [
+          19.479324340820312,
+          -2.038203239440918
+        ]
+      },
+      "sha256": "d1b4d6ae2fcb94f7fb2177c6760f67dee0cb78e05692e7b1ee9bf940b104b59b"
+    },
+    {
+      "mesh": 33,
+      "primitive": 2,
+      "semantic": "TANGENT",
+      "sourceAccessor": 315,
+      "packedAccessor": 281,
+      "metadata": {
+        "type": "VEC4",
+        "componentType": 5126,
+        "count": 20,
+        "min": [
+          1,
+          0,
+          -0.000023963115381775424,
+          -1
+        ],
+        "max": [
+          1,
+          0,
+          -0.000023963115381775424,
+          -1
+        ]
+      },
+      "sha256": "b789990edc97daed0370c6c51b0f49fbfb042a4811666c70f3de128682ce9c2d"
+    },
+    {
+      "mesh": 33,
+      "primitive": 2,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 316,
+      "packedAccessor": 282,
+      "metadata": {
+        "type": "VEC3",
+        "componentType": 5126,
+        "count": 20,
+        "min": [
+          1,
+          1,
+          1
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ]
+      },
+      "sha256": "bbed51f708d626993f6d4fb055e0af05327c653d7953eb0b81d6968eb6304aea"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 214,
+      "packedAccessor": 195,
+      "metadata": {
+        "componentType": 5123,
+        "count": 168,
+        "type": "SCALAR"
+      },
+      "sha256": "5aa7de33c55e94c5a701c47c375f25b4482944c9e7c3f55a3cc8693cecefffe1"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 208,
+      "packedAccessor": 190,
+      "metadata": {
+        "componentType": 5126,
+        "count": 112,
+        "max": [
+          39.59355163574219,
+          5.763000011444092,
+          5.6783905029296875
+        ],
+        "min": [
+          0,
+          -0.30000001192092896,
+          -33.56943130493164
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "e139cd1d5e194cef823cc2ad331481061b671d3f716565703b896db568625e76"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 209,
+      "packedAccessor": 191,
+      "metadata": {
+        "componentType": 5126,
+        "count": 112,
+        "type": "VEC3"
+      },
+      "sha256": "4bb40bfca7ab3ff46ae236be266107bfe11ff5fd686e09c5e050c382cfd92d30"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 210,
+      "packedAccessor": 192,
+      "metadata": {
+        "componentType": 5126,
+        "count": 112,
+        "type": "VEC2"
+      },
+      "sha256": "c044dbfb04d8267fdeff46a29aa9389a74dfd76b2573120d0a33e9abeda639b9"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 329,
+      "packedAccessor": 295,
+      "metadata": {
+        "componentType": 5126,
+        "count": 112,
+        "type": "VEC2"
+      },
+      "sha256": "034c4892ef4d03305e708cf20446b3a6378ff14577492b118d075141346103f6"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 212,
+      "packedAccessor": 193,
+      "metadata": {
+        "componentType": 5126,
+        "count": 112,
+        "type": "VEC4"
+      },
+      "sha256": "4eb9ed7fb2a93ddcbcb5d696f7f2875aa11b888260944e6bbf9249e226307569"
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 213,
+      "packedAccessor": 194,
+      "metadata": {
+        "componentType": 5126,
+        "count": 112,
+        "type": "VEC3"
+      },
+      "sha256": "6c5764470d16f86725148345f71985ae033d65d6fc726865babc89a5f134262d"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 161,
+      "packedAccessor": 145,
+      "metadata": {
+        "componentType": 5123,
+        "count": 12,
+        "type": "SCALAR"
+      },
+      "sha256": "668b099db30af4b0b9773a52497c73bca667af4084a84d8ddd703b94890b06fd"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 215,
+      "packedAccessor": 196,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "max": [
+          39.59355163574219,
+          5.763000011444092,
+          5.63347864151001
+        ],
+        "min": [
+          31.432783126831055,
+          -0.30000001192092896,
+          -19.791255950927734
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "dbc80ac15a476174a2aa643c220e017d287ab5a295dcd172625bd04e0f4e23c8"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 216,
+      "packedAccessor": 197,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC3"
+      },
+      "sha256": "8c80e42b1c881d85f282a211bcd1225420370332563c769405671709a5264e29"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 217,
+      "packedAccessor": 198,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC2"
+      },
+      "sha256": "d7efe4d701501e3522389a59f5397c47a30354414f43e49865780eaeee90a821"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 328,
+      "packedAccessor": 294,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC2"
+      },
+      "sha256": "201cac8343c5f89f30f9ceaca4011875223fbc8c36055d98fecc409899a27725"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 219,
+      "packedAccessor": 199,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC4"
+      },
+      "sha256": "955b1ca35d99bea6b63f8524a69860b1f426b6f94ed834877819be8b4ba65096"
+    },
+    {
+      "mesh": 34,
+      "primitive": 1,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 220,
+      "packedAccessor": 200,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8,
+        "type": "VEC3"
+      },
+      "sha256": "849203e6b4e586413022ab65a115f70a9e41cb0ee678fa1984c90f7d4a5f33ad"
+    },
+    {
+      "mesh": 35,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 223,
+      "packedAccessor": 203,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1008,
+        "type": "SCALAR"
+      },
+      "sha256": "64f0c1f751439258244402b58d32317dc63336aabd1a16a66b69d028e0a8391b"
+    },
+    {
+      "mesh": 35,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 221,
+      "packedAccessor": 201,
+      "metadata": {
+        "componentType": 5126,
+        "count": 672,
+        "max": [
+          20.61750030517578,
+          5.177999973297119,
+          1.246000051498413
+        ],
+        "min": [
+          16.918500900268555,
+          0.10000000149011612,
+          0.16050000488758087
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "53007c9cf3fe047af8f040170e55a49eb67777eeb508a6fdec226785190f4788"
+    },
+    {
+      "mesh": 35,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 222,
+      "packedAccessor": 202,
+      "metadata": {
+        "componentType": 5126,
+        "count": 672,
+        "type": "VEC3"
+      },
+      "sha256": "cfcf04942e4d4a95c8486afb38842ba4ead8fdc11b9aef0cf302f90ebac41dc3"
+    },
+    {
+      "mesh": 35,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 226,
+      "packedAccessor": 206,
+      "metadata": {
+        "componentType": 5123,
+        "count": 24156,
+        "type": "SCALAR"
+      },
+      "sha256": "6a2141bb4a0a7c556054e3599f17c27e123d20875db7ea87cb3213d61961547c"
+    },
+    {
+      "mesh": 35,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 224,
+      "packedAccessor": 204,
+      "metadata": {
+        "componentType": 5126,
+        "count": 6582,
+        "max": [
+          20.60346794128418,
+          4.727499961853027,
+          1.3536468744277954
+        ],
+        "min": [
+          16.930728912353516,
+          0.10499999672174454,
+          0.642757773399353
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "7bcef92e352c466c32aab58e04e285850538e135e57dbea003c95b05b104e51c"
+    },
+    {
+      "mesh": 35,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 225,
+      "packedAccessor": 205,
+      "metadata": {
+        "componentType": 5126,
+        "count": 6582,
+        "type": "VEC3"
+      },
+      "sha256": "7d5ff39c096022023f46b4f610805fc172430efbff662ff1cd04d2e672fc9324"
+    },
+    {
+      "mesh": 35,
+      "primitive": 2,
+      "semantic": "indices",
+      "sourceAccessor": 229,
+      "packedAccessor": 209,
+      "metadata": {
+        "componentType": 5123,
+        "count": 540,
+        "type": "SCALAR"
+      },
+      "sha256": "f4ef731a1162b12a39302081936517563e248806f3f7b3570ab23fc9301669e2"
+    },
+    {
+      "mesh": 35,
+      "primitive": 2,
+      "semantic": "POSITION",
+      "sourceAccessor": 227,
+      "packedAccessor": 207,
+      "metadata": {
+        "componentType": 5126,
+        "count": 360,
+        "max": [
+          20.402999877929688,
+          1.5729999542236328,
+          1.0750000476837158
+        ],
+        "min": [
+          17.132999420166016,
+          1.5497207961345794e-9,
+          -2.2825000286102295
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "8c0820d015c165b0dce40b3d987176c96439525bf6f3eeb6685963598106452d"
+    },
+    {
+      "mesh": 35,
+      "primitive": 2,
+      "semantic": "NORMAL",
+      "sourceAccessor": 228,
+      "packedAccessor": 208,
+      "metadata": {
+        "componentType": 5126,
+        "count": 360,
+        "type": "VEC3"
+      },
+      "sha256": "3ebe5f94962cef84f5a42677b31904a6dab9c95102f808c5de046917ab5bfbef"
+    },
+    {
+      "mesh": 35,
+      "primitive": 3,
+      "semantic": "indices",
+      "sourceAccessor": 232,
+      "packedAccessor": 212,
+      "metadata": {
+        "componentType": 5123,
+        "count": 900,
+        "type": "SCALAR"
+      },
+      "sha256": "a63cbe483fd4908b82e7b0c294638cb05c3a110b1f535705d7bac20ea0b7e7f0"
+    },
+    {
+      "mesh": 35,
+      "primitive": 3,
+      "semantic": "POSITION",
+      "sourceAccessor": 230,
+      "packedAccessor": 210,
+      "metadata": {
+        "componentType": 5126,
+        "count": 640,
+        "max": [
+          19.81399917602539,
+          4.7820000648498535,
+          0.38449999690055847
+        ],
+        "min": [
+          17.7189998626709,
+          3.7880001068115234,
+          0.35749998688697815
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "ed341bce4c3a080025deb5d67aea05602a590a7f9160b92eef03e4214eb7a9be"
+    },
+    {
+      "mesh": 35,
+      "primitive": 3,
+      "semantic": "NORMAL",
+      "sourceAccessor": 231,
+      "packedAccessor": 211,
+      "metadata": {
+        "componentType": 5126,
+        "count": 640,
+        "type": "VEC3"
+      },
+      "sha256": "29472a2319041da79e8365c5072f14cc8f3e956ee61d136b22940a46ce11b1f5"
+    },
+    {
+      "mesh": 35,
+      "primitive": 4,
+      "semantic": "indices",
+      "sourceAccessor": 178,
+      "packedAccessor": 160,
+      "metadata": {
+        "componentType": 5123,
+        "count": 72,
+        "type": "SCALAR"
+      },
+      "sha256": "01df634a07d7d4b26838a584a5cf90a63e1b9dc4bae15bd181fe7e589e0bf1c9"
+    },
+    {
+      "mesh": 35,
+      "primitive": 4,
+      "semantic": "POSITION",
+      "sourceAccessor": 233,
+      "packedAccessor": 213,
+      "metadata": {
+        "componentType": 5126,
+        "count": 48,
+        "max": [
+          19.902999877929688,
+          3.2899999618530273,
+          0.07999999076128006
+        ],
+        "min": [
+          17.632999420166016,
+          0.030000004917383194,
+          -2.940000057220459
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "d688c4b8b06192858c8206d86fe136324324436dd7c7339a3dceb05541902b90"
+    },
+    {
+      "mesh": 35,
+      "primitive": 4,
+      "semantic": "NORMAL",
+      "sourceAccessor": 234,
+      "packedAccessor": 214,
+      "metadata": {
+        "componentType": 5126,
+        "count": 48,
+        "type": "VEC3"
+      },
+      "sha256": "4343f400ff9d965cf7ff5eeb9f51f5ae3507a4997d6c99e2e4ddc4e1fffe624e"
+    },
+    {
+      "mesh": 35,
+      "primitive": 5,
+      "semantic": "indices",
+      "sourceAccessor": 237,
+      "packedAccessor": 217,
+      "metadata": {
+        "componentType": 5123,
+        "count": 216,
+        "type": "SCALAR"
+      },
+      "sha256": "55f91daead47a0226b2c7f587c6ca6d551023c076f56b369176e77891b04e430"
+    },
+    {
+      "mesh": 35,
+      "primitive": 5,
+      "semantic": "POSITION",
+      "sourceAccessor": 235,
+      "packedAccessor": 215,
+      "metadata": {
+        "componentType": 5126,
+        "count": 144,
+        "max": [
+          19.940000534057617,
+          3.3910000324249268,
+          0.16700004041194916
+        ],
+        "min": [
+          17.59600067138672,
+          -0.06499999761581421,
+          -3.190000057220459
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "57501cfb3e16d6722eefaf4d2b1e12831d6f57589b5a6244cbc792a427341e1b"
+    },
+    {
+      "mesh": 35,
+      "primitive": 5,
+      "semantic": "NORMAL",
+      "sourceAccessor": 236,
+      "packedAccessor": 216,
+      "metadata": {
+        "componentType": 5126,
+        "count": 144,
+        "type": "VEC3"
+      },
+      "sha256": "b86adb6dbc4cdebb6ff854e5cf9f9b52427016ea2044a85a60942aa28e8682d0"
+    },
+    {
+      "mesh": 35,
+      "primitive": 6,
+      "semantic": "indices",
+      "sourceAccessor": 240,
+      "packedAccessor": 220,
+      "metadata": {
+        "componentType": 5123,
+        "count": 360,
+        "type": "SCALAR"
+      },
+      "sha256": "daf5c313c9f0206e7f1254a751e1a1dcc9d770d573dc1dab34a12359aeea5928"
+    },
+    {
+      "mesh": 35,
+      "primitive": 6,
+      "semantic": "POSITION",
+      "sourceAccessor": 238,
+      "packedAccessor": 218,
+      "metadata": {
+        "componentType": 5126,
+        "count": 240,
+        "max": [
+          19.72800064086914,
+          1.5535000562667847,
+          0.038999997079372406
+        ],
+        "min": [
+          17.808000564575195,
+          0.1264999955892563,
+          -2.5250000953674316
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "80c3a6efd45b360bbd4ecfd26a922091a5e08a60e9d614eafe1b0058359e09dd"
+    },
+    {
+      "mesh": 35,
+      "primitive": 6,
+      "semantic": "NORMAL",
+      "sourceAccessor": 239,
+      "packedAccessor": 219,
+      "metadata": {
+        "componentType": 5126,
+        "count": 240,
+        "type": "VEC3"
+      },
+      "sha256": "7975b4be52669506569ad57d669fbc2e662b154cb2d5b61629080073decc77de"
+    },
+    {
+      "mesh": 36,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 246,
+      "packedAccessor": 224,
+      "metadata": {
+        "componentType": 5123,
+        "count": 9912,
+        "type": "SCALAR"
+      },
+      "sha256": "61e68e04123afec3ff118c5f284eae07f181426de12d73b41e92b88c8fa0afe3"
+    },
+    {
+      "mesh": 36,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 241,
+      "packedAccessor": 221,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8640,
+        "max": [
+          -5.520482063293457,
+          9.888473510742188,
+          11.997936248779297
+        ],
+        "min": [
+          -6.25300931930542,
+          9.22793960571289,
+          11.827801704406738
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "316a3d9dda36568b3f5ea996a5f03a9906c3ba7d875d10305bb3e860185e243c"
+    },
+    {
+      "mesh": 36,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 242,
+      "packedAccessor": 222,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8640,
+        "type": "VEC3"
+      },
+      "sha256": "089e0715bbf2c6d3f2dc2b6ff74e4e893ecfde03c35d90920728a881f6d1cd3a"
+    },
+    {
+      "mesh": 36,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 243,
+      "packedAccessor": 223,
+      "metadata": {
+        "componentType": 5126,
+        "count": 8640,
+        "type": "VEC2"
+      },
+      "sha256": "77b4a16499fb644bff690d99fd31a9f10a15eb8f4893f94cb9f932c3cfc7d85a"
+    },
+    {
+      "mesh": 37,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 252,
+      "packedAccessor": 227,
+      "metadata": {
+        "componentType": 5123,
+        "count": 35334,
+        "type": "SCALAR"
+      },
+      "sha256": "84e7829c87dc4ec2b3800ec33972bf9423dcb6dd076b11d03ed1c754e2ef1bff"
+    },
+    {
+      "mesh": 37,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 247,
+      "packedAccessor": 225,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24960,
+        "max": [
+          37.7869987487793,
+          20.150999069213867,
+          1.5800000429153442
+        ],
+        "min": [
+          -0.2529999911785126,
+          -0.2849999964237213,
+          0.05999999865889549
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "58ad64dad5aed4286c70449916d13e16ac8a15e0c6db5128ba3cd594bd0e88cd"
+    },
+    {
+      "mesh": 37,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 248,
+      "packedAccessor": 226,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24960,
+        "type": "VEC3"
+      },
+      "sha256": "8bd4088be56c35e5ef3167f397b3bd53f8c3767e385429f0c2380915de622d34"
+    },
+    {
+      "mesh": 37,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 324,
+      "packedAccessor": 290,
+      "metadata": {
+        "componentType": 5126,
+        "count": 24960,
+        "type": "VEC2"
+      },
+      "sha256": "402fa722ac6f9281d048ffb4c00a78a6557d4f55e16ec4f55331672a54de2e4c"
+    },
+    {
+      "mesh": 37,
+      "primitive": 1,
+      "semantic": "indices",
+      "sourceAccessor": 258,
+      "packedAccessor": 233,
+      "metadata": {
+        "componentType": 5123,
+        "count": 4938,
+        "type": "SCALAR"
+      },
+      "sha256": "3f80610625ab53cec3c927fbd090d0cae817e93e38b8f6caecab12dec0a0023c"
+    },
+    {
+      "mesh": 37,
+      "primitive": 1,
+      "semantic": "POSITION",
+      "sourceAccessor": 253,
+      "packedAccessor": 228,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3843,
+        "max": [
+          37.7869987487793,
+          5.763000011444092,
+          1.5800000429153442
+        ],
+        "min": [
+          -0.2529999911785126,
+          -0.2849999964237213,
+          0.4890725016593933
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "a7f63c70e182ab6ec6ce1ad599b81fcb82d66b213d4c2ff1f1f8418249e5e03d"
+    },
+    {
+      "mesh": 37,
+      "primitive": 1,
+      "semantic": "NORMAL",
+      "sourceAccessor": 254,
+      "packedAccessor": 229,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3843,
+        "type": "VEC3"
+      },
+      "sha256": "4cb31b93288e2a8b73051f24d33fc891f87c5f1b97b3091a7660a1119dd520e8"
+    },
+    {
+      "mesh": 37,
+      "primitive": 1,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 255,
+      "packedAccessor": 230,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3843,
+        "type": "VEC2"
+      },
+      "sha256": "68e169d7d8ff675f0cf165dfa163b96e3659681435a8777e019b9608fa9ef467"
+    },
+    {
+      "mesh": 37,
+      "primitive": 1,
+      "semantic": "TANGENT",
+      "sourceAccessor": 256,
+      "packedAccessor": 231,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3843,
+        "type": "VEC4"
+      },
+      "sha256": "5a05acc1fe9f3095046fc78c89670667c3455540e90549e04600890849fba767"
+    },
+    {
+      "mesh": 37,
+      "primitive": 1,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 257,
+      "packedAccessor": 232,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3843,
+        "type": "VEC3"
+      },
+      "sha256": "6d0a98ee50eaa1f860d0eef89747e23f4135a65f71a5a69e913f15042cf28a05"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 265,
+      "packedAccessor": 240,
+      "metadata": {
+        "componentType": 5123,
+        "count": 432,
+        "type": "SCALAR"
+      },
+      "sha256": "5a2f0b35365024acda22706fa491cc10fd8ed96109ec1178d5a39115aa170f84"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 259,
+      "packedAccessor": 234,
+      "metadata": {
+        "componentType": 5126,
+        "count": 288,
+        "max": [
+          32.27799987792969,
+          3.9000000953674316,
+          0.2800000011920929
+        ],
+        "min": [
+          5.369999885559082,
+          0.6000000238418579,
+          0.10999999940395355
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "d46195b7db583dea07293f9d1a1613085e3aace332e6ef6d5f9f6a4657fc1734"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 260,
+      "packedAccessor": 235,
+      "metadata": {
+        "componentType": 5126,
+        "count": 288,
+        "type": "VEC3"
+      },
+      "sha256": "ffcaaade95b74b6ec62eca609203dc358297ee006247f19491e8ae81c8624bf1"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 261,
+      "packedAccessor": 236,
+      "metadata": {
+        "componentType": 5126,
+        "count": 288,
+        "type": "VEC2"
+      },
+      "sha256": "3bf53d5e2d5f862fdf3412471a705cfffdf368e8a4970aa223339aa10267c3ae"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 262,
+      "packedAccessor": 237,
+      "metadata": {
+        "componentType": 5126,
+        "count": 288,
+        "type": "VEC4"
+      },
+      "sha256": "f55dd1a2d28f7acbcd1e5c89f4b697ede31b7441306fa220d037bc387f3c3824"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 263,
+      "packedAccessor": 238,
+      "metadata": {
+        "componentType": 5121,
+        "count": 288,
+        "normalized": true,
+        "type": "VEC4"
+      },
+      "sha256": "452f63993c530741f89ce8817326182b2bea040c5dd2ba2015b12d96d5a4bd73"
+    },
+    {
+      "mesh": 38,
+      "primitive": 0,
+      "semantic": "COLOR_1",
+      "sourceAccessor": 264,
+      "packedAccessor": 239,
+      "metadata": {
+        "componentType": 5123,
+        "count": 288,
+        "normalized": true,
+        "type": "VEC4"
+      },
+      "sha256": "9c8fedbb447a75d0dd33fe2d63a6c5969aeb5a60d97a9d2f293829602ceef839"
+    },
+    {
+      "mesh": 39,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 269,
+      "packedAccessor": 244,
+      "metadata": {
+        "componentType": 5123,
+        "count": 1152,
+        "type": "SCALAR"
+      },
+      "sha256": "3b75e74d383129e639c8c8d5d7992bea069587812904089028822b92eb643191"
+    },
+    {
+      "mesh": 39,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 266,
+      "packedAccessor": 241,
+      "metadata": {
+        "componentType": 5126,
+        "count": 886,
+        "max": [
+          37.92411804199219,
+          19.95599937438965,
+          0.05402299761772156
+        ],
+        "min": [
+          -0.7834730744361877,
+          19.77050018310547,
+          -32.93202209472656
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "4c6bfa4a7263d38885d467a12aec9706b46d7960dfd813defea05adc30230504"
+    },
+    {
+      "mesh": 39,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 267,
+      "packedAccessor": 242,
+      "metadata": {
+        "componentType": 5126,
+        "count": 886,
+        "type": "VEC3"
+      },
+      "sha256": "c30dce9c4f5e0eddf6c7936d011f441bf0cc1085ccc71785329644de1b0fbd5c"
+    },
+    {
+      "mesh": 39,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 268,
+      "packedAccessor": 243,
+      "metadata": {
+        "componentType": 5126,
+        "count": 886,
+        "type": "VEC3"
+      },
+      "sha256": "91b3e0f07cee19527aaac4ce42347a2db7c9bfd4400531ed5f1343890a493d8d"
+    },
+    {
+      "mesh": 40,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 275,
+      "packedAccessor": 248,
+      "metadata": {
+        "componentType": 5123,
+        "count": 468,
+        "type": "SCALAR"
+      },
+      "sha256": "1e63ff50e797d94bb10e107a30abe697a3b00491190d54c01acd1dc7f2beba68"
+    },
+    {
+      "mesh": 40,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 270,
+      "packedAccessor": 245,
+      "metadata": {
+        "componentType": 5126,
+        "count": 389,
+        "max": [
+          -5.097516059875488,
+          12.704999923706055,
+          12.167679786682129
+        ],
+        "min": [
+          -6.679295539855957,
+          12.442999839782715,
+          11.752379417419434
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "5f00bb6edab9fa2c27bee227dd3e57c2c89f9f98d7f0056a777cc1cefedcdca5"
+    },
+    {
+      "mesh": 40,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 271,
+      "packedAccessor": 246,
+      "metadata": {
+        "componentType": 5126,
+        "count": 389,
+        "type": "VEC3"
+      },
+      "sha256": "719a36803f2d29c1f1c0b7b5bac351f410995747cd3d4b23e5c9f09c047a438f"
+    },
+    {
+      "mesh": 40,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 272,
+      "packedAccessor": 247,
+      "metadata": {
+        "componentType": 5126,
+        "count": 389,
+        "type": "VEC2"
+      },
+      "sha256": "62e27b7028b57d1c3abaf20048b3020eacc8219bc8ac111cd9770bbcd3862b3e"
+    },
+    {
+      "mesh": 41,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 281,
+      "packedAccessor": 252,
+      "metadata": {
+        "componentType": 5123,
+        "count": 14124,
+        "type": "SCALAR"
+      },
+      "sha256": "d875c6dfbc7060456e491116fe651ecd2c3446eda7d5ab6ff1cbfaf1d3a89f40"
+    },
+    {
+      "mesh": 41,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 276,
+      "packedAccessor": 249,
+      "metadata": {
+        "componentType": 5126,
+        "count": 11376,
+        "max": [
+          -6.511902332305908,
+          15.75100040435791,
+          12.02780818939209
+        ],
+        "min": [
+          -6.828750133514404,
+          5.763000011444092,
+          11.759477615356445
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "80dbbb9423447d64e68a0faf736c3e8a2c2db271ad76c45c661791986331d0d3"
+    },
+    {
+      "mesh": 41,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 277,
+      "packedAccessor": 250,
+      "metadata": {
+        "componentType": 5126,
+        "count": 11376,
+        "type": "VEC3"
+      },
+      "sha256": "b8eaedf2105443cab6d6b975445eb19e4a53ee5334907d16751dc5c1aa2375cf"
+    },
+    {
+      "mesh": 41,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 278,
+      "packedAccessor": 251,
+      "metadata": {
+        "componentType": 5126,
+        "count": 11376,
+        "type": "VEC2"
+      },
+      "sha256": "d33bf718949eb9cf03175734db24fceeefb35d8925c80ab920696d58c53e3a9c"
+    },
+    {
+      "mesh": 42,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 287,
+      "packedAccessor": 256,
+      "metadata": {
+        "componentType": 5123,
+        "count": 14124,
+        "type": "SCALAR"
+      },
+      "sha256": "20e1c94f4b2e16fbd7a5101b9af31ec76d65a9ada7a35f73bc554356876a1d73"
+    },
+    {
+      "mesh": 42,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 282,
+      "packedAccessor": 253,
+      "metadata": {
+        "componentType": 5126,
+        "count": 11478,
+        "max": [
+          -4.949713230133057,
+          15.75100040435791,
+          12.148018836975098
+        ],
+        "min": [
+          -5.266561031341553,
+          5.763000011444092,
+          11.882177352905273
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "0ec39a123990f3fdbb464ff980422832d6f2cbe097ff1416dbb4f3fb1c64b213"
+    },
+    {
+      "mesh": 42,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 283,
+      "packedAccessor": 254,
+      "metadata": {
+        "componentType": 5126,
+        "count": 11478,
+        "type": "VEC3"
+      },
+      "sha256": "a5ffba76b12ffa1bc6ed8c496b5139b359115eb24a364f31b85908625bb6ae93"
+    },
+    {
+      "mesh": 42,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 284,
+      "packedAccessor": 255,
+      "metadata": {
+        "componentType": 5126,
+        "count": 11478,
+        "type": "VEC2"
+      },
+      "sha256": "05ed69ba76d25d950b48d8d3424e300ca15e6ecd9dd101d144d04b2c3321da62"
+    },
+    {
+      "mesh": 43,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 292,
+      "packedAccessor": 261,
+      "metadata": {
+        "componentType": 5123,
+        "count": 16752,
+        "type": "SCALAR"
+      },
+      "sha256": "bac9715709e4f7e6005d75f74f8bb14ab6b9f429a6253d00aaa7a3bd5ad9e505"
+    },
+    {
+      "mesh": 43,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 288,
+      "packedAccessor": 257,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3559,
+        "max": [
+          -22.291790008544922,
+          5.211526393890381,
+          10.802809715270996
+        ],
+        "min": [
+          -22.9901180267334,
+          4.198078632354736,
+          10.119812965393066
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "43006d8adc692ad40aee287dc74d9cb31b61c5ce1f219fa97307df07244a38e4"
+    },
+    {
+      "mesh": 43,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 289,
+      "packedAccessor": 258,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3559,
+        "type": "VEC3"
+      },
+      "sha256": "44ed16736496b2e1d35711339c1ea20957de06734b1399c4554fb5e620cf4a66"
+    },
+    {
+      "mesh": 43,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 290,
+      "packedAccessor": 259,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3559,
+        "type": "VEC2"
+      },
+      "sha256": "b3682278b483a5d71a027b844be1cc6dfb74db5ab57ac0694b43e54299580c9f"
+    },
+    {
+      "mesh": 43,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 291,
+      "packedAccessor": 260,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3559,
+        "type": "VEC4"
+      },
+      "sha256": "93a3b4c8851c9ee89913533422b18c9d82296ce5d2e91c263a3e6f560f4e17d6"
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 297,
+      "packedAccessor": 266,
+      "metadata": {
+        "componentType": 5123,
+        "count": 16752,
+        "type": "SCALAR"
+      },
+      "sha256": "a039f67fbd15b83363634901a898a5009ff4aad48c25d323e9a74f2e94c92276"
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 293,
+      "packedAccessor": 262,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3580,
+        "max": [
+          11.08641242980957,
+          5.211526393890381,
+          13.424449920654297
+        ],
+        "min": [
+          10.388082504272461,
+          4.198078632354736,
+          12.741453170776367
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "08bad168f9cd622f2640ccb6e5270150f78a7e5bb76aa6664eab5ccea12cc704"
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 294,
+      "packedAccessor": 263,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3580,
+        "type": "VEC3"
+      },
+      "sha256": "f60f35ca8948cc6c111816d012c8aafbd1d52e76b949ac4363f6a72eac438715"
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 295,
+      "packedAccessor": 264,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3580,
+        "type": "VEC2"
+      },
+      "sha256": "96a34c98b7a597b869294a2038c34bd4631c124fe509fc6477b4ca2ddc66e55a"
+    },
+    {
+      "mesh": 44,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 296,
+      "packedAccessor": 265,
+      "metadata": {
+        "componentType": 5126,
+        "count": 3580,
+        "type": "VEC4"
+      },
+      "sha256": "92a8887ec5c6b05706061bb49d03f12bcb3db5e81d7217e4a3f4f38229bb0138"
+    },
+    {
+      "mesh": 45,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 302,
+      "packedAccessor": 270,
+      "metadata": {
+        "componentType": 5123,
+        "count": 9540,
+        "type": "SCALAR"
+      },
+      "sha256": "cd30511a06b87ee1e6b2f00518da9fb189ccf20315e637ca329170cb161bf1eb"
+    },
+    {
+      "mesh": 45,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 298,
+      "packedAccessor": 267,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1976,
+        "max": [
+          -5.681059837341309,
+          13.27023983001709,
+          11.986946105957031
+        ],
+        "min": [
+          -6.089800834655762,
+          12.90980052947998,
+          11.834545135498047
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "4c0ab8789b01eca00078d897c36ef26e1c683e6fc95ae1cb25c90d905d61a05e"
+    },
+    {
+      "mesh": 45,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 299,
+      "packedAccessor": 268,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1976,
+        "type": "VEC3"
+      },
+      "sha256": "cc04fb91ef3df7058bb603d173a35c9f61393a793ff7884f82b0f1c2f1a0cee7"
+    },
+    {
+      "mesh": 45,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 300,
+      "packedAccessor": 269,
+      "metadata": {
+        "componentType": 5126,
+        "count": 1976,
+        "type": "VEC2"
+      },
+      "sha256": "6851ca1cb99b3e7e8105441cac1e5bc24af9d05426731648b409059225e864c2"
+    },
+    {
+      "mesh": 46,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 307,
+      "packedAccessor": 274,
+      "metadata": {
+        "componentType": 5123,
+        "count": 22140,
+        "type": "SCALAR"
+      },
+      "sha256": "3fbd72538e228f92beb64d798a2db9f3100f91296faebdf4d017e4e0c8711358"
+    },
+    {
+      "mesh": 46,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 303,
+      "packedAccessor": 271,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4584,
+        "max": [
+          -7.14796781539917,
+          13.36580753326416,
+          11.935323715209961
+        ],
+        "min": [
+          -7.752881050109863,
+          12.765060424804688,
+          11.704051971435547
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "d6f382afb88d10a461ac70c2874cb76535808dfdb6b7cdc2c4475b189ace5d30"
+    },
+    {
+      "mesh": 46,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 304,
+      "packedAccessor": 272,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4584,
+        "type": "VEC3"
+      },
+      "sha256": "6e228177cbd69357519095a0dcfecb73036467aeb9d24000bbc4560a139d7547"
+    },
+    {
+      "mesh": 46,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 305,
+      "packedAccessor": 273,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4584,
+        "type": "VEC2"
+      },
+      "sha256": "a46f4bef4c6bbf5b72745e59ed6763a90a524706b03e36d5774f03033eeec66d"
+    },
+    {
+      "mesh": 47,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 307,
+      "packedAccessor": 274,
+      "metadata": {
+        "componentType": 5123,
+        "count": 22140,
+        "type": "SCALAR"
+      },
+      "sha256": "3fbd72538e228f92beb64d798a2db9f3100f91296faebdf4d017e4e0c8711358"
+    },
+    {
+      "mesh": 47,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 308,
+      "packedAccessor": 275,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4584,
+        "max": [
+          -4.023590564727783,
+          13.36580753326416,
+          12.180723190307617
+        ],
+        "min": [
+          -4.628503799438477,
+          12.765060424804688,
+          11.949451446533203
+        ],
+        "type": "VEC3"
+      },
+      "sha256": "6737b3430f50bc8c2f02489fc6ae3f5c26389a565a5ded6329ad5fc192d70f67"
+    },
+    {
+      "mesh": 47,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 309,
+      "packedAccessor": 276,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4584,
+        "type": "VEC3"
+      },
+      "sha256": "863f5a0f732f7747d80015ffad173e619e230692bce9c99e6a2aa92d7e4e8fb4"
+    },
+    {
+      "mesh": 47,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 310,
+      "packedAccessor": 277,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4584,
+        "type": "VEC2"
+      },
+      "sha256": "60192cabf4478aca2e8c9ece459b430b66c22899e302db408248915bdd1b213d"
+    },
+    {
+      "mesh": 48,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 332,
+      "packedAccessor": 298,
+      "metadata": {
+        "componentType": 5125,
+        "count": 9072,
+        "type": "SCALAR"
+      },
+      "sha256": "7789bad49723053b0e87d01b9f3ccbc98c3ae9724235b92aa29e68c312b123c9"
+    },
+    {
+      "mesh": 48,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 330,
+      "packedAccessor": 296,
+      "metadata": {
+        "componentType": 5126,
+        "count": 6048,
+        "type": "VEC3",
+        "min": [
+          -24.575437307354253,
+          6.573000087738037,
+          -20.611214779142017
+        ],
+        "max": [
+          13.289751830799457,
+          19.42100061416626,
+          8.89211705959192
+        ]
+      },
+      "sha256": "27a895e15f52ee7b507579b81a14cfc8f305006244f1cfabe56293ba3f37c925"
+    },
+    {
+      "mesh": 48,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 331,
+      "packedAccessor": 297,
+      "metadata": {
+        "componentType": 5126,
+        "count": 6048,
+        "type": "VEC3"
+      },
+      "sha256": "8dec5106731a1b0d4b2463b2e489a48abd93f015eba503e97db73ea431a612fb"
+    },
+    {
+      "mesh": 49,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 335,
+      "packedAccessor": 301,
+      "metadata": {
+        "componentType": 5125,
+        "count": 28512,
+        "type": "SCALAR"
+      },
+      "sha256": "f35512d3667dd113279dd737374ec457f21c716b4185a1d24d49519fd0420d6c"
+    },
+    {
+      "mesh": 49,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 333,
+      "packedAccessor": 299,
+      "metadata": {
+        "componentType": 5126,
+        "count": 19008,
+        "type": "VEC3",
+        "min": [
+          -24.66564482532909,
+          6.663000106811523,
+          -20.497416203334478
+        ],
+        "max": [
+          13.157324137970098,
+          19.301000595092773,
+          8.86696167851075
+        ]
+      },
+      "sha256": "9b36b5a4d1fdc0a08410b889e4c6379a0fe1b6c5fd20bb39f88041454f513439"
+    },
+    {
+      "mesh": 49,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 334,
+      "packedAccessor": 300,
+      "metadata": {
+        "componentType": 5126,
+        "count": 19008,
+        "type": "VEC3"
+      },
+      "sha256": "814ef9fd996b9ccd4f71b3ff09019aece58c5a66f279470a91cab464a3c8644e"
+    },
+    {
+      "mesh": 50,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 338,
+      "packedAccessor": 304,
+      "metadata": {
+        "componentType": 5125,
+        "count": 6048,
+        "type": "SCALAR"
+      },
+      "sha256": "dbe078b3be139d8b452fd0bc3e495c40b4a5790aa67b35e666219a714e8c59d0"
+    },
+    {
+      "mesh": 50,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 336,
+      "packedAccessor": 302,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4032,
+        "type": "VEC3",
+        "min": [
+          -24.699709503982437,
+          6.534000106066466,
+          -20.730905838664746
+        ],
+        "max": [
+          13.396319351923815,
+          17.193500213697554,
+          8.871751550607826
+        ]
+      },
+      "sha256": "999471e1f1f99a8f57f25aab4ccd18908e5ea734d596ab1a7b86a4a67cb6aed0"
+    },
+    {
+      "mesh": 50,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 337,
+      "packedAccessor": 303,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4032,
+        "type": "VEC3"
+      },
+      "sha256": "de31b7d71b7acb37246ba1d3e545d5bec6a3b43c174a6f9d9c14c42c0a630aed"
+    },
+    {
+      "mesh": 51,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 341,
+      "packedAccessor": 307,
+      "metadata": {
+        "componentType": 5125,
+        "count": 720,
+        "type": "SCALAR"
+      },
+      "sha256": "42fd3cead82fd595bc4a4a2e3e3da7a1ecd93ab7b6b67f80096e72e147dacc2d"
+    },
+    {
+      "mesh": 51,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 339,
+      "packedAccessor": 305,
+      "metadata": {
+        "componentType": 5126,
+        "count": 480,
+        "type": "VEC3",
+        "min": [
+          -24.882760162101757,
+          6.534000106066466,
+          5.661117778266379
+        ],
+        "max": [
+          -24.359564425966596,
+          19.42100061416626,
+          8.9678862427448
+        ]
+      },
+      "sha256": "95b7687f18af40f8f51e8cec80d787e6a3534f852ad82b38027f765f3409ebae"
+    },
+    {
+      "mesh": 51,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 340,
+      "packedAccessor": 306,
+      "metadata": {
+        "componentType": 5126,
+        "count": 480,
+        "type": "VEC3"
+      },
+      "sha256": "921838f7327f546916589e270460e3dc98b821374ad5c5d3b35c1e7967a78462"
+    },
+    {
+      "mesh": 52,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 345,
+      "packedAccessor": 311,
+      "metadata": {
+        "componentType": 5123,
+        "count": 7740,
+        "type": "SCALAR"
+      },
+      "sha256": "2d2c985cc9c1576c952fa162a282fe0386dc318fec5f92e1ac9e25eb3f1cc729"
+    },
+    {
+      "mesh": 52,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 342,
+      "packedAccessor": 308,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5160,
+        "type": "VEC3",
+        "min": [
+          -25.676043579379773,
+          5.880183206419652,
+          -8.857874987561772
+        ],
+        "max": [
+          -23.554882685313405,
+          17.992636131282914,
+          -4.4990507719712785
+        ]
+      },
+      "sha256": "00bf0d0f067e73e99983ea48d2cb9a4e8c49de9e02abbbdf2a060ec8a601a142"
+    },
+    {
+      "mesh": 52,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 343,
+      "packedAccessor": 309,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5160,
+        "type": "VEC3"
+      },
+      "sha256": "86e6a677cc13d2f8b772701d6dbd38d17b390ac9bffee36dd0e765526a5dcdf3"
+    },
+    {
+      "mesh": 52,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 344,
+      "packedAccessor": 310,
+      "metadata": {
+        "componentType": 5126,
+        "count": 5160,
+        "type": "VEC3"
+      },
+      "sha256": "2989e5f6684585ae314dd86e9f608b68b4a6b5f2eb8f534294a2dae4ee0931e8"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 353,
+      "packedAccessor": 319,
+      "metadata": {
+        "componentType": 5125,
+        "count": 636,
+        "type": "SCALAR"
+      },
+      "sha256": "42a8d6f933c8f26644185dddd6b382e5e4bfdfcebfe9938d14a9d000767c341f"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 347,
+      "packedAccessor": 313,
+      "metadata": {
+        "componentType": 5126,
+        "count": 636,
+        "type": "VEC3",
+        "min": [
+          8.619999885559082,
+          -0.5,
+          -1.2200000286102295
+        ],
+        "max": [
+          13.59000015258789,
+          19.7810001373291,
+          1.309999942779541
+        ]
+      },
+      "sha256": "e22f1089f4b3e13ac86acfa5e3ab4c48e5872831e597514176f2e408fc41b303"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 348,
+      "packedAccessor": 314,
+      "metadata": {
+        "componentType": 5126,
+        "count": 636,
+        "type": "VEC3",
+        "min": [
+          0.45208680629730225,
+          0,
+          0.8905336856842041
+        ],
+        "max": [
+          0.45491722226142883,
+          0,
+          0.8919739723205566
+        ]
+      },
+      "sha256": "f926bd7fb01b24c90d03d67601a6de8032b15e07d27c3b07d129032720be9efc"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 349,
+      "packedAccessor": 315,
+      "metadata": {
+        "componentType": 5126,
+        "count": 636,
+        "type": "VEC2"
+      },
+      "sha256": "5e581b040572a72a0a2a5d926ef3453816a8dc6c028e03f1654fd7473b64edcd"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "TANGENT",
+      "sourceAccessor": 350,
+      "packedAccessor": 316,
+      "metadata": {
+        "componentType": 5126,
+        "count": 636,
+        "type": "VEC4"
+      },
+      "sha256": "808e010de3331db7dcf25223b336e1a2de104104b42f05ed375eef7602c0f1d7"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "COLOR_0",
+      "sourceAccessor": 351,
+      "packedAccessor": 317,
+      "metadata": {
+        "componentType": 5126,
+        "count": 636,
+        "type": "VEC3",
+        "min": [
+          0.7758224606513977,
+          0.7529424428939819,
+          0.7379106879234314
+        ],
+        "max": [
+          0.973445475101471,
+          0.973445475101471,
+          0.973445475101471
+        ]
+      },
+      "sha256": "78680bf11a71bdc1dda27cca2fdece2ed670956d31e5832c857ebc9a968ee215"
+    },
+    {
+      "mesh": 53,
+      "primitive": 0,
+      "semantic": "TEXCOORD_1",
+      "sourceAccessor": 352,
+      "packedAccessor": 318,
+      "metadata": {
+        "componentType": 5126,
+        "count": 636,
+        "type": "VEC2"
+      },
+      "sha256": "7123d0ba40044441c717e0d5996c6425a4abaff1b0c7735fff1ffd9f68aa5edc"
+    },
+    {
+      "mesh": 54,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 356,
+      "packedAccessor": 322,
+      "metadata": {
+        "componentType": 5125,
+        "count": 528,
+        "type": "SCALAR"
+      },
+      "sha256": "9f40eb8ac25e4cd17fd36317f9a4c91d9b15dcb3932eef2454ddc5122a281571"
+    },
+    {
+      "mesh": 54,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 354,
+      "packedAccessor": 320,
+      "metadata": {
+        "componentType": 5126,
+        "count": 528,
+        "type": "VEC3",
+        "min": [
+          9.713655471801758,
+          6.663000106811523,
+          -1.0817850828170776
+        ],
+        "max": [
+          13.127705574035645,
+          19.301000595092773,
+          0.7305490374565125
+        ]
+      },
+      "sha256": "06ffcf1880307e1b3b1e8366396a35bf591f6441233f30e3511d6c076a8ee480"
+    },
+    {
+      "mesh": 54,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 355,
+      "packedAccessor": 321,
+      "metadata": {
+        "componentType": 5126,
+        "count": 528,
+        "type": "VEC3",
+        "min": [
+          -0.8919923901557922,
+          -1,
+          -0.4549404978752136
+        ],
+        "max": [
+          0.8919923901557922,
+          1,
+          0.4549404978752136
+        ]
+      },
+      "sha256": "3e625a6ac1e2445ad86c28ddb02847c6920e903b3d88aa7e78c2724357e5dfdf"
+    },
+    {
+      "mesh": 55,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 359,
+      "packedAccessor": 325,
+      "metadata": {
+        "componentType": 5125,
+        "count": 4704,
+        "type": "SCALAR"
+      },
+      "sha256": "afcfd0c7d45852cde8cc16768c3a83c65f5b21f9831d02a5c1d6c3e0fa66cf9f"
+    },
+    {
+      "mesh": 55,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 357,
+      "packedAccessor": 323,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4704,
+        "type": "VEC3",
+        "min": [
+          9.713655471801758,
+          6.663000106811523,
+          -1.0817850828170776
+        ],
+        "max": [
+          13.102683067321777,
+          19.301000595092773,
+          0.6814894676208496
+        ]
+      },
+      "sha256": "31aee8a0020d9ef9f881724b664da8210a9aa44b4663efc56bbe85629e73e80c"
+    },
+    {
+      "mesh": 55,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 358,
+      "packedAccessor": 324,
+      "metadata": {
+        "componentType": 5126,
+        "count": 4704,
+        "type": "VEC3",
+        "min": [
+          -0.8919923901557922,
+          -1,
+          -0.8919925689697266
+        ],
+        "max": [
+          0.8919923901557922,
+          1,
+          0.891992449760437
+        ]
+      },
+      "sha256": "f23bfe5af87c39e6b0d5cafd86d6da93097cec64e319c0e780422c392ef1970c"
+    },
+    {
+      "mesh": 56,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 362,
+      "packedAccessor": 328,
+      "metadata": {
+        "componentType": 5125,
+        "count": 816,
+        "type": "SCALAR"
+      },
+      "sha256": "f087412df274e3123f3303ad286b57effe7653d27f5022f063a55c556d851ea0"
+    },
+    {
+      "mesh": 56,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 360,
+      "packedAccessor": 326,
+      "metadata": {
+        "componentType": 5126,
+        "count": 816,
+        "type": "VEC3",
+        "min": [
+          9.696057319641113,
+          6.5980000495910645,
+          -1.064361810684204
+        ],
+        "max": [
+          13.183798789978027,
+          17.63599967956543,
+          0.7887707352638245
+        ]
+      },
+      "sha256": "fa58ccd8bb7f56208b2949e26d6332a6cae79de595ec1fbb29f8a6a5a45aea64"
+    },
+    {
+      "mesh": 56,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 361,
+      "packedAccessor": 327,
+      "metadata": {
+        "componentType": 5126,
+        "count": 816,
+        "type": "VEC3",
+        "min": [
+          -0.8919923901557922,
+          -1,
+          -0.891992449760437
+        ],
+        "max": [
+          0.8919923901557922,
+          1,
+          0.8919923901557922
+        ]
+      },
+      "sha256": "353ab69135d9381fceacdd967cd988475e10d9f4385e8aa806f819ba61bd02fe"
+    },
+    {
+      "mesh": 57,
+      "primitive": 0,
+      "semantic": "indices",
+      "sourceAccessor": 366,
+      "packedAccessor": 332,
+      "metadata": {
+        "componentType": 5125,
+        "count": 432,
+        "type": "SCALAR"
+      },
+      "sha256": "bdcec10169e718039ce7904f843dd9603726429af14bb90ade14f6fba724609e"
+    },
+    {
+      "mesh": 57,
+      "primitive": 0,
+      "semantic": "POSITION",
+      "sourceAccessor": 363,
+      "packedAccessor": 329,
+      "metadata": {
+        "componentType": 5126,
+        "count": 432,
+        "type": "VEC3",
+        "min": [
+          9.746670722961426,
+          6.698999881744385,
+          -1.0636261701583862
+        ],
+        "max": [
+          13.046512603759766,
+          19.264999389648438,
+          0.6179400682449341
+        ]
+      },
+      "sha256": "487ea1049a51e2fbbe1f2b3d204e2dc32897d2e7f3bb15214766eb3e9808b2f6"
+    },
+    {
+      "mesh": 57,
+      "primitive": 0,
+      "semantic": "NORMAL",
+      "sourceAccessor": 364,
+      "packedAccessor": 330,
+      "metadata": {
+        "componentType": 5126,
+        "count": 432,
+        "type": "VEC3",
+        "min": [
+          0.4520500898361206,
+          -0,
+          0.8905207514762878
+        ],
+        "max": [
+          0.45494264364242554,
+          -0,
+          0.8919925689697266
+        ]
+      },
+      "sha256": "2589ef8e771c4d2f943a04facacc2843b194a2e54c07519528ff17192ae58a68"
+    },
+    {
+      "mesh": 57,
+      "primitive": 0,
+      "semantic": "TEXCOORD_0",
+      "sourceAccessor": 365,
+      "packedAccessor": 331,
+      "metadata": {
+        "componentType": 5126,
+        "count": 432,
+        "type": "VEC2"
+      },
+      "sha256": "186c55ae8c79cfc000e01408d17d9ff747f6e6cb3c6c6903d99e003af1aefd81"
+    }
+  ],
+  "exactResolvedMaterialSlots": 44,
+  "changedMaterialSlot": 17,
+  "targetMeshes": [
+    "EntranceLionMask_left",
+    "EntranceLionMask_right",
+    "HERO_end_RB_cartouche_left",
+    "HERO_end_RB_cartouche_right"
+  ],
+  "oldGeometryMaskOnly": true,
+  "eastProof": {
+    "registration": [
+      "W/F1/31",
+      "W/F1/32",
+      "W/F1/33",
+      "W/F1/34",
+      "W/F1/35",
+      "W/F2/29",
+      "W/F2/30",
+      "W/F2/31",
+      "W/F2/32",
+      "W/F2/33",
+      "W/F3/29",
+      "W/F3/30",
+      "W/F3/31",
+      "W/F3/32",
+      "W/F3/33",
+      "W/F4/27",
+      "W/F4/28",
+      "W/F4/29",
+      "W/F4/30",
+      "W/F4/31"
+    ],
+    "original": {
+      "total": 118858,
+      "collapsed": 12,
+      "degenerateFaces": [
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 0
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 1
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 2
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 3
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 4
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 5
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 6
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 7
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 8
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 9
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 10
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 11
+        }
+      ],
+      "newEast": 0,
+      "eastCollapsed": 0,
+      "eastTiny": 0,
+      "minEast": null
+    },
+    "stats": {
+      "total": 121226,
+      "collapsed": 12,
+      "degenerateFaces": [
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 0
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 1
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 2
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 3
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 4
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 5
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 6
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 7
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 8
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 9
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 10
+        },
+        {
+          "mesh": 6,
+          "primitive": 0,
+          "name": "HERO_glazing_bar.011",
+          "ordinal": 11
+        }
+      ],
+      "newEast": 2372,
+      "eastCollapsed": 0,
+      "eastTiny": 0,
+      "minEast": 0.0007052225175304789
+    }
+  },
+  "noNewCollapsedTriangles": true,
+  "lockedSources": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "localGzip6": {
+    "v4": 13267351,
+    "east": 13309075,
+    "abStage": 13308825,
+    "combined": 12869082
+  },
+  "note": "Raw/estimated gzip bytes only; no actual native Maps load timing or routing tested."
+}
