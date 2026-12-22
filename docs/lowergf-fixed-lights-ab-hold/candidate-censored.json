@@ -1,0 +1,41 @@
+{
+  "commit": "376bbbf6dccbaff8548a11c26174097e4aa5d4a2",
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "startedUtc": "2026-12-22T18:39:49.944Z",
+  "finishedUtc": "2026-12-22T18:40:50.765Z",
+  "protected": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "cache": "HTTP cache cleared+disabled, lights first; trace control not visited",
+  "fatal": "CDP Runtime.evaluate timeout (25s) during settle polling",
+  "trialsCompleted": 0,
+  "run": [
+    {
+      "label": "lights-g13-lounge",
+      "sceneReady": true,
+      "wallMs": 11864,
+      "sceneMarkerMs": 11156.20000000298,
+      "warningCount": 1,
+      "failedCount": 1
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "lights-g13-lounge",
+      "sha256": "a13559e9fc52f3ed7ade46fec84ec249e59573d157c5c2f6f59b10c6cc90b761"
+    },
+    {
+      "name": "lights-early",
+      "sha256": "6cbf0d9ecefe489a2cffeaf38db88b6b9b28d507909bfc0b835f90fc61a2c349"
+    },
+    {
+      "name": "lights-early-after-walk",
+      "sha256": "4be3ade757601c995a3d6f022023ea8d252af48c28818c7b29ccb053a8400dcf"
+    }
+  ],
+  "result": "HOLD incl candidate final appearance/controls/177 settle; no repeat"
+}
