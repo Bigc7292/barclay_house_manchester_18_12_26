@@ -1,3 +1,4 @@
+import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
@@ -757,6 +758,16 @@ function Map3DViewport({
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
+  const [guardInitialProject]=useState(custom);
+  const [projectReady,setProjectReady]=useState(false);
+  const [slowStart,setSlowStart]=useState(false);
+  const markProjectReady=useCallback(()=>setProjectReady(true),[]);
+  useEffect(()=>{
+    if(!custom){setSlowStart(false);return;}
+    if(!guardInitialProject || projectReady)return;
+    const timer=window.setTimeout(()=>setSlowStart(true),MAP_STARTUP_SLOW_MS);
+    return ()=>window.clearTimeout(timer);
+  },[custom,guardInitialProject,projectReady]);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
@@ -956,7 +967,7 @@ function Map3DViewport({
             }
           }}
         >
-          {custom && <NativeBuilding onFailure={revert} />}
+          {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
           <BarclayMapController
             restoreRoute={!!restored} savePose={savePose}
             activePreset={activePreset}
@@ -997,7 +1008,17 @@ function Map3DViewport({
         />
       )}
 
-      {status === APILoadingStatus.LOADING && (
+      {custom && guardInitialProject && !projectReady ? (
+        <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
+          <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
+            <p role="status" aria-live="polite">
+              {slowStart ? 'Barclay House is taking longer to load.' : 'Loading Barclay House in Maps 3D…'}
+            </p>
+            {slowStart && <button type="button" className="mt-3 text-amber-300 underline"
+              onClick={()=>onCustom(false)}>Show Google original instead</button>}
+          </div>
+        </div>
+      ) : status === APILoadingStatus.LOADING && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/70">
           <div className="border border-zinc-800 bg-zinc-950 px-4 py-2 text-xs tracking-wide text-zinc-300">
             Loading Google Maps 3D…
