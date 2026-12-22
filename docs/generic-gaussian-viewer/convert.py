@@ -28,9 +28,10 @@ const cameras="""+json.dumps(cams,separators=(',',':'))+""";
 const values=new Float32Array(Uint8Array.from(atob('"""+base64.b64encode(raw).decode()+"""'), c=>c.charCodeAt(0)).buffer);
 const views=document.getElementById('views'),display=document.getElementById('display'),ctx=display.getContext('2d');
 for(const [i,c] of cameras.entries()){const op=document.createElement('option');op.value=i;op.textContent=c.center_id+' view '+c.view+' ('+c.split+')';views.appendChild(op);}
-views.value=cameras.findIndex(c=>c.split!=='train');
+views.value=cameras.findIndex(c=>c.split==='test');
 function draw(){const c=cameras[Number(views.value)], start=performance.now();const r=renderGaussians(values,c);ctx.putImageData(new ImageData(r.rgba,160,120),0,0);document.getElementById('status').textContent=c.center_id+' '+c.split+' | '+r.visible+' projected | '+(performance.now()-start).toFixed(1)+' ms CPU raster+Canvas';}
 views.onchange=draw;document.getElementById('prev').onclick=()=>{views.selectedIndex=(views.selectedIndex+cameras.length-1)%cameras.length;draw();};document.getElementById('next').onclick=()=>{views.selectedIndex=(views.selectedIndex+1)%cameras.length;draw();};draw();
 </script></html>"""
 (output/'offline-viewer.html').write_text(html,encoding='utf-8')
 print(json.dumps({k:v for k,v in m.items() if k!='cameras'}))
+
