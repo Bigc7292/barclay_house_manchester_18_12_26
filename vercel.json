@@ -2,7 +2,8 @@
   "git": {
     "deploymentEnabled": {
       "review/native-east-windows-2026-12-22": false,
-      "review/native-east-ab-lossless-2026-12-22": false
+      "review/native-east-ab-lossless-2026-12-22": false,
+      "review/native-combined-optin-2026-12-22": false
     }
   }
 }
