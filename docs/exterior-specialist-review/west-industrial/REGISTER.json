@@ -1,0 +1,532 @@
+{
+  "decision": "HOLD full replacement, hold merged prototype; candidatePlaneTriangles is a locator only, not active masks",
+  "modelEdge12": {
+    "origin": [
+      -23.23,
+      -15.55
+    ],
+    "streetEnd": [
+      -24.62,
+      10.0
+    ],
+    "length": 25.587782240749195
+  },
+  "raster": {
+    "scalePixPerM": 33.44,
+    "canalStart": 1516.0,
+    "streetEnd": 2360.0,
+    "dressedBreak": 2197.0,
+    "drawnLength": 25.23923444976077,
+    "endpointGap": 0.3485477909884267,
+    "industrialEndFromCanal": 20.364832535885167
+  },
+  "groups": [
+    {
+      "ref": "W/F1/01",
+      "centerFromCanalAnchor_m": 2.0035885167464116,
+      "centerFromStreetAnchor_m": 2.3521363077348383,
+      "approxCenterY_m": 8.020775119617225,
+      "widthPD_m": 3.097,
+      "heightPD_m": 2.6,
+      "approxRawElevationHeight_m": 2.6016746411483256,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F1/02",
+      "centerFromCanalAnchor_m": 5.248205741626794,
+      "centerFromStreetAnchor_m": 5.5967535326152245,
+      "approxCenterY_m": 8.020775119617225,
+      "widthPD_m": 3.149,
+      "heightPD_m": 2.6,
+      "approxRawElevationHeight_m": 2.6016746411483256,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F1/03",
+      "centerFromCanalAnchor_m": 9.165669856459331,
+      "centerFromStreetAnchor_m": 9.514217647447758,
+      "approxCenterY_m": 8.020775119617225,
+      "widthPD_m": 4.078,
+      "heightPD_m": 2.6,
+      "approxRawElevationHeight_m": 2.6016746411483256,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F1/04",
+      "centerFromCanalAnchor_m": 13.576555023923445,
+      "centerFromStreetAnchor_m": 13.925102814911874,
+      "approxCenterY_m": 8.020775119617225,
+      "widthPD_m": 4.157,
+      "heightPD_m": 2.6,
+      "approxRawElevationHeight_m": 2.6016746411483256,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F1/05",
+      "centerFromCanalAnchor_m": 18.002392344497608,
+      "centerFromStreetAnchor_m": 18.350940135486038,
+      "approxCenterY_m": 8.020775119617225,
+      "widthPD_m": 4.157,
+      "heightPD_m": 2.6,
+      "approxRawElevationHeight_m": 2.6016746411483256,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F2/01",
+      "centerFromCanalAnchor_m": 2.0035885167464116,
+      "centerFromStreetAnchor_m": 2.3521363077348383,
+      "approxCenterY_m": 11.684052631578947,
+      "widthPD_m": 3.097,
+      "heightPD_m": 2.0,
+      "approxRawElevationHeight_m": 2.0334928229665072,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F2/02",
+      "centerFromCanalAnchor_m": 5.248205741626794,
+      "centerFromStreetAnchor_m": 5.5967535326152245,
+      "approxCenterY_m": 11.684052631578947,
+      "widthPD_m": 3.149,
+      "heightPD_m": 2.0,
+      "approxRawElevationHeight_m": 2.0334928229665072,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F2/03",
+      "centerFromCanalAnchor_m": 9.165669856459331,
+      "centerFromStreetAnchor_m": 9.514217647447758,
+      "approxCenterY_m": 11.684052631578947,
+      "widthPD_m": 4.078,
+      "heightPD_m": 2.0,
+      "approxRawElevationHeight_m": 2.0334928229665072,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F2/04",
+      "centerFromCanalAnchor_m": 13.576555023923445,
+      "centerFromStreetAnchor_m": 13.925102814911874,
+      "approxCenterY_m": 11.684052631578947,
+      "widthPD_m": 4.157,
+      "heightPD_m": 2.0,
+      "approxRawElevationHeight_m": 2.0334928229665072,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F2/05",
+      "centerFromCanalAnchor_m": 18.002392344497608,
+      "centerFromStreetAnchor_m": 18.350940135486038,
+      "approxCenterY_m": 11.684052631578947,
+      "widthPD_m": 4.157,
+      "heightPD_m": 2.0,
+      "approxRawElevationHeight_m": 2.0334928229665072,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F3/01",
+      "centerFromCanalAnchor_m": 2.0035885167464116,
+      "centerFromStreetAnchor_m": 2.3521363077348383,
+      "approxCenterY_m": 14.988478468899523,
+      "widthPD_m": 3.097,
+      "heightPD_m": 2.12,
+      "approxRawElevationHeight_m": 2.0933014354066986,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F3/02",
+      "centerFromCanalAnchor_m": 5.248205741626794,
+      "centerFromStreetAnchor_m": 5.5967535326152245,
+      "approxCenterY_m": 14.988478468899523,
+      "widthPD_m": 3.149,
+      "heightPD_m": 2.12,
+      "approxRawElevationHeight_m": 2.0933014354066986,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F3/03",
+      "centerFromCanalAnchor_m": 9.165669856459331,
+      "centerFromStreetAnchor_m": 9.514217647447758,
+      "approxCenterY_m": 14.988478468899523,
+      "widthPD_m": 4.078,
+      "heightPD_m": 2.12,
+      "approxRawElevationHeight_m": 2.0933014354066986,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F3/04",
+      "centerFromCanalAnchor_m": 13.576555023923445,
+      "centerFromStreetAnchor_m": 13.925102814911874,
+      "approxCenterY_m": 14.988478468899523,
+      "widthPD_m": 4.157,
+      "heightPD_m": 2.12,
+      "approxRawElevationHeight_m": 2.0933014354066986,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F3/05",
+      "centerFromCanalAnchor_m": 18.002392344497608,
+      "centerFromStreetAnchor_m": 18.350940135486038,
+      "approxCenterY_m": 14.988478468899523,
+      "widthPD_m": 4.157,
+      "heightPD_m": 2.12,
+      "approxRawElevationHeight_m": 2.0933014354066986,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F4/01",
+      "centerFromCanalAnchor_m": 2.0035885167464116,
+      "centerFromStreetAnchor_m": 2.3521363077348383,
+      "approxCenterY_m": 18.442425837320577,
+      "widthPD_m": null,
+      "heightPD_m": null,
+      "approxRawElevationHeight_m": 1.9138755980861246,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F4/02",
+      "centerFromCanalAnchor_m": 5.248205741626794,
+      "centerFromStreetAnchor_m": 5.5967535326152245,
+      "approxCenterY_m": 18.442425837320577,
+      "widthPD_m": null,
+      "heightPD_m": null,
+      "approxRawElevationHeight_m": 1.9138755980861246,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F4/03",
+      "centerFromCanalAnchor_m": 9.165669856459331,
+      "centerFromStreetAnchor_m": 9.514217647447758,
+      "approxCenterY_m": 18.442425837320577,
+      "widthPD_m": null,
+      "heightPD_m": null,
+      "approxRawElevationHeight_m": 1.9138755980861246,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F4/04",
+      "centerFromCanalAnchor_m": 13.576555023923445,
+      "centerFromStreetAnchor_m": 13.925102814911874,
+      "approxCenterY_m": 18.442425837320577,
+      "widthPD_m": null,
+      "heightPD_m": null,
+      "approxRawElevationHeight_m": 1.9138755980861246,
+      "depthSurveyed": false
+    },
+    {
+      "ref": "W/F4/05",
+      "centerFromCanalAnchor_m": 18.002392344497608,
+      "centerFromStreetAnchor_m": 18.350940135486038,
+      "approxCenterY_m": 18.442425837320577,
+      "widthPD_m": null,
+      "heightPD_m": null,
+      "approxRawElevationHeight_m": 1.9138755980861246,
+      "depthSurveyed": false
+    }
+  ],
+  "stair": {
+    "projectedSMin": 6.700805811784695,
+    "projectedSMax": 11.049214235842292,
+    "depthMin": -0.04950237658913207,
+    "depthMax": 1.8678275513679365,
+    "existingSillBands": [
+      6.56,
+      10.49,
+      13.78,
+      17.1
+    ],
+    "drawingApproxOpeningBottom": [
+      6.719937799043063,
+      10.667306220095693,
+      13.941827751196174,
+      17.485488038277516
+    ],
+    "deltaVsExistingLandings": [
+      0.15994,
+      0.17731,
+      0.16183,
+      0.38549
+    ],
+    "clearance": "HOLD; prior SAT validated old 7-group model, model cannot establish as-built existence"
+  },
+  "candidatePlaneLocators": [
+    {
+      "node": 10,
+      "mesh": 10,
+      "name": "Window_02_frame",
+      "primitive": 0,
+      "expectedTriangles": 2952,
+      "candidatePlaneTriangles": [
+        2872,
+        2873,
+        2884,
+        2885,
+        2896,
+        2897,
+        2908,
+        2909,
+        2920,
+        2921,
+        2932,
+        2933,
+        2944,
+        2945
+      ],
+      "uExtent": [
+        1.0699993062541724,
+        24.517780193973156
+      ],
+      "deltaDepth": [
+        0.08000095114320097,
+        0.08000139359684481
+      ]
+    },
+    {
+      "node": 11,
+      "mesh": 11,
+      "name": "Window_02_glass",
+      "primitive": 0,
+      "expectedTriangles": 540,
+      "candidatePlaneTriangles": [
+        460,
+        461,
+        472,
+        473,
+        484,
+        485,
+        496,
+        497,
+        508,
+        509,
+        520,
+        521,
+        532,
+        533
+      ],
+      "uExtent": [
+        1.1499986847755412,
+        24.437779205077042
+      ],
+      "deltaDepth": [
+        0.030000965694252466,
+        0.03000139782007465
+      ]
+    },
+    {
+      "node": 13,
+      "mesh": 13,
+      "name": "Window_03_frame",
+      "primitive": 0,
+      "expectedTriangles": 2892,
+      "candidatePlaneTriangles": [
+        2620,
+        2621,
+        2632,
+        2633,
+        2644,
+        2645,
+        2656,
+        2657,
+        2668,
+        2669,
+        2680,
+        2681,
+        2692,
+        2693
+      ],
+      "uExtent": [
+        1.0699993062541724,
+        24.517780193973156
+      ],
+      "deltaDepth": [
+        0.08000095114320097,
+        0.08000139359684481
+      ]
+    },
+    {
+      "node": 14,
+      "mesh": 14,
+      "name": "Window_03_glass",
+      "primitive": 0,
+      "expectedTriangles": 540,
+      "candidatePlaneTriangles": [
+        460,
+        461,
+        472,
+        473,
+        484,
+        485,
+        496,
+        497,
+        508,
+        509,
+        520,
+        521,
+        532,
+        533
+      ],
+      "uExtent": [
+        1.1499962323986266,
+        24.437775152602757
+      ],
+      "deltaDepth": [
+        0.029991934071115157,
+        0.029997595531366803
+      ]
+    },
+    {
+      "node": 17,
+      "mesh": 17,
+      "name": "Window_04_frame",
+      "primitive": 0,
+      "expectedTriangles": 2712,
+      "candidatePlaneTriangles": [
+        2632,
+        2633,
+        2644,
+        2645,
+        2656,
+        2657,
+        2668,
+        2669,
+        2680,
+        2681,
+        2692,
+        2693,
+        2704,
+        2705
+      ],
+      "uExtent": [
+        1.0699993062541724,
+        24.517780193973156
+      ],
+      "deltaDepth": [
+        0.08000095114320097,
+        0.08000139359684481
+      ]
+    },
+    {
+      "node": 18,
+      "mesh": 18,
+      "name": "Window_04_glass",
+      "primitive": 0,
+      "expectedTriangles": 516,
+      "candidatePlaneTriangles": [
+        436,
+        437,
+        448,
+        449,
+        460,
+        461,
+        472,
+        473,
+        484,
+        485,
+        496,
+        497,
+        508,
+        509
+      ],
+      "uExtent": [
+        1.1499982658835881,
+        24.437782129751618
+      ],
+      "deltaDepth": [
+        0.03000194792884033,
+        0.03000531404794444
+      ]
+    },
+    {
+      "node": 22,
+      "mesh": 22,
+      "name": "Window_05_frame",
+      "primitive": 0,
+      "expectedTriangles": 2184,
+      "candidatePlaneTriangles": [
+        2104,
+        2105,
+        2116,
+        2117,
+        2128,
+        2129,
+        2140,
+        2141,
+        2152,
+        2153,
+        2164,
+        2165,
+        2176,
+        2177
+      ],
+      "uExtent": [
+        1.0699993062541724,
+        24.517780193973156
+      ],
+      "deltaDepth": [
+        0.08000095114320097,
+        0.08000139359684481
+      ]
+    },
+    {
+      "node": 23,
+      "mesh": 23,
+      "name": "Window_05_glass",
+      "primitive": 0,
+      "expectedTriangles": 468,
+      "candidatePlaneTriangles": [
+        388,
+        389,
+        400,
+        401,
+        412,
+        413,
+        424,
+        425,
+        436,
+        437,
+        448,
+        449,
+        460,
+        461
+      ],
+      "uExtent": [
+        1.1499986847755412,
+        24.437779205077042
+      ],
+      "deltaDepth": [
+        0.030000965694252466,
+        0.03000139782007465
+      ]
+    },
+    {
+      "node": 26,
+      "mesh": 25,
+      "name": "HERO_body",
+      "primitive": 0,
+      "expectedTriangles": 39,
+      "candidatePlaneTriangles": [
+        37,
+        38
+      ],
+      "uExtent": [
+        -2.153202333575548e-07,
+        25.587782286338708
+      ],
+      "deltaDepth": [
+        -4.467264986381602e-07,
+        8.379942075051837e-07
+      ]
+    }
+  ],
+  "lockedHashes": {
+    "REVIEW_CANONICAL_INTEGRATED_2026-12-22\\review\\public\\stage\\plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "REVIEW_CANONICAL_INTEGRATED_2026-12-22\\review\\public\\stage\\plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "REVIEW_CANONICAL_INTEGRATED_2026-12-22\\review\\public\\stage\\plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "REVIEW_COMBINED_E1_G13_2026-12-22\\review\\public\\hybrid\\side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+    "REVIEW_COMBINED_E1_G13_2026-12-22\\review\\public\\hybrid\\project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "REVIEW_EXTERNAL_FIRST_2026-12-22\\westescape\\west-escape-rigid-shift-review.glb": "932a3e6de453ee910939dd51b7543042bbfdb74f14ca8ddd1941c22540efd2ae",
+    "DRAWINGS_LIBRARY\\03_2026_Council_145018\\2026-01-14 - 12982-05-RevA - EXISTING Elevations - source 785191.pdf": "bf99b996e8dae1eaac9d92c1a6c13a6c6bde2b2e6b49b97b88304f7930f4fa84",
+    "DRAWINGS_LIBRARY\\04_Other_Council_Applications\\2020_125928-JO-2020\\02_Elevations_Proposed\\2019-05-21 - 12982-65 Rev D - Proposed west elevation.pdf": "d2397f4256d1e935cf54effa3d9ad56095fd6397a11108a6e517dd82b112ad9e",
+    "DRAWINGS_LIBRARY\\04_Other_Council_Applications\\2018_121381-FO-2018\\03_Floor_Plans_and_Schedule\\2018-02-21 - Window Schedule PD Rev D - 992205.pdf": "8469484e24b9f203dfe8a4c73e75c8786401042816ccbbfe30b1edecc6f79b3e",
+    "DRAWINGS_LIBRARY\\02_Architect_James\\Roof_Plans\\2025-07-30__12982-2017-A__Proposed_5th_floor_roof_plan.pdf": "d007b03150b0639ea5adb9f3a532e3a48c21b52c80e459402d70d1aed4ac268f",
+    "DRAWINGS_LIBRARY\\01_2020-2021_Council_128804\\Existing\\Elevations\\2020-12-04__12982-E06-C__Existing_west_side_elevation__vod0la4p589doki3.pdf": "2de579202b7f75c8ad5f148fb4499759b86e2bd5c3d603cb7c497440e42f309e"
+  }
+}
