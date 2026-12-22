@@ -9,7 +9,7 @@ import {rightsTransform,canFetch,HOLD} from './g13-rights-policy.mjs';
 
 const out = path.resolve(process.argv[2] || '../qa/INT-2026-12-22-002-RIGHTS-VARIANT');
 const mode = process.argv[3] || 'smoke'; // smoke (8), medium (32), dense (168)
-assert.ok(['smoke','medium','dense'].includes(mode),'Mode must be smoke, medium or dense');
+assert.ok(['smoke','medium','dense','depth'].includes(mode),'Mode must be smoke, medium, dense or depth');
 const port = Number(process.env.QA_PORT || 5391);
 const debugPort = port + 1;
 const chromePath = process.env.CHROME_EXE || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -151,10 +151,58 @@ const hook = String.raw`
           if(rejected.length)throw Error('Unapproved texture source '+JSON.stringify(rejected));
           return {textures,slots,rejected,policy:'default deny imported catalogue geometry / local image files / external HTTP; procedural sources audited; all rights still HOLD'};
         };
+        const captureDepth=(view)=>{
+          const w=256,h=171;
+          const target=new THREE.WebGLRenderTarget(w,h,{format:THREE.RGBAFormat,type:THREE.UnsignedByteType,depthBuffer:true,stencilBuffer:false});
+          target.texture.colorSpace=THREE.NoColorSpace;
+          const oldTarget=renderer.getRenderTarget(), oldBg=scene.background, oldClear=renderer.getClearColor(new THREE.Color()).clone(), oldAlpha=renderer.getClearAlpha();
+          const oldAuto=renderer.autoClear, meshes=[], cache=new Map(), invalidMaterials=new Set();
+          const materialFor=m=>{
+            if(cache.has(m))return cache.get(m);
+            // Nearest potentially ambiguous glass/transparent/alpha-cut material writes white invalid depth, not hidden surfaces.
+            const invalid=m.transparent||m.opacity<.999||m.transmission>0||m.alphaTest>0||m.depthWrite===false||m.isShaderMaterial||m.isRawShaderMaterial;
+            if(invalid)invalidMaterials.add(m.uuid);
+            const d=invalid?new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}):new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking});
+            d.side=m.side;d.visible=m.visible;d.depthTest=true;d.depthWrite=true;d.toneMapped=false;
+            d.clippingPlanes=m.clippingPlanes;d.clipIntersection=m.clipIntersection;d.clipShadows=m.clipShadows;
+            cache.set(m,d);return d;
+          };
+          const bytes=new Uint8Array(w*h*4);
+          try {
+            scene.traverse(o=>{if(o.isMesh&&o.material){meshes.push([o,o.material]);o.material=Array.isArray(o.material)?o.material.map(materialFor):materialFor(o.material);}});
+            scene.background=null;renderer.autoClear=true;renderer.setRenderTarget(target);renderer.setClearColor(0xffffff,1);renderer.clear(true,true,true);renderer.render(scene,view);
+            renderer.readRenderTargetPixels(target,0,0,w,h,bytes);
+          }finally{
+            for(const [o,m] of meshes)o.material=m;
+            for(const d of cache.values())d.dispose();
+            scene.background=oldBg;renderer.setRenderTarget(oldTarget);renderer.setClearColor(oldClear,oldAlpha);renderer.autoClear=oldAuto;target.dispose();
+          }
+          // Readback bottom-up. Compare actual valid depths with independent geometric ray intersections.
+          const lookup=(x,y)=>{
+            const i=((h-1-y)*w+x)*4, r=bytes[i],g=bytes[i+1],b=bytes[i+2],a=bytes[i+3];
+            if(r===255&&g===255&&b===255&&a===255)return null;
+            const z=r/256+g/65536+b/16777216+a/(255*16777216);
+            return view.near*view.far/(view.far-z*(view.far-view.near));
+          };
+          const ray=new THREE.Raycaster(),checks=[];
+          const visible=o=>{for(let t=o;t;t=t.parent)if(!t.visible)return false;return true};
+          for(const [x,y] of [[128,85],[64,85],[192,85],[128,43],[128,128]]){
+            const z=lookup(x,y);if(z===null)continue;
+            ray.setFromCamera(new THREE.Vector2(2*(x+.5)/w-1,1-2*(y+.5)/h),view);
+            const hit=ray.intersectObjects(scene.children,true).find(q=>q.object.isMesh&&visible(q.object));
+            if(!hit)continue;
+            const mat=Array.isArray(hit.object.material)?hit.object.material[hit.face?.materialIndex??0]:hit.object.material;
+            if(invalidMaterials.has(mat?.uuid)||mat?.clippingPlanes?.length)continue;
+            const actual=-hit.point.clone().applyMatrix4(view.matrixWorldInverse).z;
+            checks.push({x,y,depthM:z,raycastM:actual,errorM:Math.abs(z-actual)});
+          }
+          let encoded='';for(let i=0;i<bytes.length;i+=16384)encoded+=String.fromCharCode(...bytes.subarray(i,i+16384));
+          return {base64:btoa(encoded),width:w,height:h,packing:'Three RGBADepthPacking; RGBA8 bottom-up, white invalid',checks,materials:cache.size,ambiguousMaterials:invalidMaterials.size};
+        };
         (globalThis as any).__g13DenseQa={
           status:()=>({ready:required.every(assetReady),pending:required.filter(id=>!assetReady(id)),visibleSlots:scene.children.length,timeOfDay:timeOfDayRef.current,preset:currentPreset}),
           posePlan, enableNeutral, restoreNeutral, backdropAudit, sourceAudit,
-          capture:(pose)=>{
+          capture:(pose,withDepth=false)=>{
             const audit=backdropAudit();if(!neutral||audit.remainingStreetPhotoMaterialReferences||audit.entries.some(e=>!e.mapDetached||e.hex!==0xb8c2cc))throw Error('Capture requires verified neutral backdrop');
             const rightsAudit=sourceAudit();
             const view=camera.clone();
@@ -179,7 +227,7 @@ const hook = String.raw`
                 return {world:world.toArray(),pixelFromRendererProjection:projected,pixelFromCvK:analytic,errorPx:Math.hypot(projected[0]-analytic[0],projected[1]-analytic[1])};
               });
               const shaderInfo={toneMapping:renderer.toneMapping,toneMappingExposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace};
-              return {data:renderer.domElement.toDataURL('image/png'),metadata:{pose,position:view.getWorldPosition(new THREE.Vector3()).toArray(),quaternion:view.getWorldQuaternion(new THREE.Quaternion()).toArray(),width:w,height:h,K,near:view.near,far:view.far,projection,c2wOpenGL:glWorld,w2cOpenGL:glCamera,c2wOpenCV:cvC2W,w2cOpenCV:cvW2C,inverseError,probes,timeOfDay:timeOfDayRef.current,preset:currentPreset,lights:lights(),shaderInfo,waterOffset:[.125,.375],backdropAudit:audit,rightsAudit}};
+              const rgbData=renderer.domElement.toDataURL('image/png'); const depth=withDepth?captureDepth(view):null; return {data:rgbData,depth,metadata:{pose,position:view.getWorldPosition(new THREE.Vector3()).toArray(),quaternion:view.getWorldQuaternion(new THREE.Quaternion()).toArray(),width:w,height:h,K,near:view.near,far:view.far,projection,c2wOpenGL:glWorld,w2cOpenGL:glCamera,c2wOpenCV:cvC2W,w2cOpenCV:cvW2C,inverseError,probes,timeOfDay:timeOfDayRef.current,preset:currentPreset,lights:lights(),shaderInfo,waterOffset:[.125,.375],backdropAudit:audit,rightsAudit}};
             } finally {resources.canalNormalTex.offset.copy(old);}
           }
         };
@@ -215,10 +263,11 @@ try {
     console.log('hydrated',preset,tod);
   }
   async function capture(name,pose=null){
-    const r=await evaluate('globalThis.__g13DenseQa.capture('+JSON.stringify(pose)+')');
+    const r=await evaluate('globalThis.__g13DenseQa.capture('+JSON.stringify(pose)+','+(mode==='depth')+')');
     const png=Buffer.from(r.data.split(',')[1],'base64');const m=r.metadata;
     assert.equal(png.readUInt32BE(16),m.width);assert.equal(png.readUInt32BE(20),m.height);
     assert.ok(m.inverseError<1e-8);assert.ok(m.probes.every(p=>p.errorPx<1e-6));
+    if(mode==='depth'){const {base64,...info}=r.depth;const b=Buffer.from(base64,'base64');assert.equal(b.length,info.width*info.height*4);m.depth={...info,file:name+'.depth.rgba',sha256:fileHash(b)};await fs.writeFile(path.join(out,m.depth.file),b);}
     m.file=name+'.png';m.sha256=fileHash(png);await fs.writeFile(path.join(out,m.file),png);frames.push(m);await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({mode,complete:false,frames,elapsedMs:Date.now()-start},null,2));console.log('capture',frames.length,name,m.width,m.height,m.sha256.slice(0,10));return m;
   }
 
@@ -243,8 +292,12 @@ try {
     poses=poses.filter(p=>centers.includes(p.centerId)&&(p.id.endsWith('-a0')||p.id.endsWith('-a2')));
     assert.equal(poses.length,32);assert.equal(poses.filter(p=>p.split==='train').length,24);
   }
+  if(mode==='depth'){
+    const exact=['c00','c06','c09','c12','c15','c19','c23','c26','c29','c33','c37','c40'];
+    poses=poses.filter(p=>exact.includes(p.centerId)&&p.id.endsWith('-a0'));assert.equal(poses.length,12);assert.ok(poses.every(p=>p.split==='train'));
+  }
   for(const pose of poses){assert.ok(Date.now()<deadline,'Bounded smoke time limit');await capture(pose.id,pose);}
-  const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');
+  const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');if(mode==='depth')assert.equal(again.depth.sha256,frames[0].depth.sha256,'Repeat depth differed');
   const sig=JSON.stringify(frames[0].lights);assert.ok(frames.every(f=>JSON.stringify(f.lights)===sig&&f.timeOfDay==='noon'&&f.backdropAudit.remainingStreetPhotoMaterialReferences===0));
   assert.equal(new Set(frames.slice(0,-1).map(f=>f.sha256)).size,poses.length,'duplicate view render');
   const restored=await evaluate('globalThis.__g13DenseQa.restoreNeutral()');assert.ok(restored.entries.every(e=>!e.mapDetached));
