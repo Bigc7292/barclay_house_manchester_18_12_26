@@ -1,0 +1,1684 @@
+{
+  "evidenceProduction": "main252c451 per release record; live endpoint served V4 native project asset (20,245,304 bytes); not V3",
+  "archiveBase": "9ac662089f5e04fe2293faa2e8f64c2cbc09d886",
+  "startUtc": "2026-12-22T18:15:12.681Z",
+  "timeBasis": "snapshot time=performance.now() ms after navigation; UI state ms from post-click poll, not visual frame or causal latency; screenshot elapsed includes CDP dispatch/poll/capture",
+  "hardware": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": "1360x850 desktop; private headless Chrome hardware as detected",
+  "steps": [
+    {
+      "label": "cold Maps3D",
+      "pass": true,
+      "readyProxyMs": 24016
+    },
+    {
+      "label": "01-google-original",
+      "pass": true,
+      "uiStateMs": 16,
+      "elapsedToScreenshot": 808,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "Google original visual settle proxy",
+      "pass": true,
+      "ms": 2
+    },
+    {
+      "label": "02-building",
+      "pass": true,
+      "uiStateMs": 6207,
+      "elapsedToScreenshot": 6719,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "building-front",
+      "pass": true,
+      "uiStateMs": 9,
+      "elapsedToScreenshot": 452,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "building-entrance",
+      "pass": true,
+      "uiStateMs": 4,
+      "elapsedToScreenshot": 856,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "building-roof",
+      "pass": true,
+      "uiStateMs": 3,
+      "elapsedToScreenshot": 596,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "building-canal",
+      "pass": true,
+      "uiStateMs": 5,
+      "elapsedToScreenshot": 549,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "building-overview",
+      "pass": false,
+      "uiStateMs": 5225,
+      "elapsedToScreenshot": 5769,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame",
+      "interpretation": "Visible pass; predicate mismatch preset building, no exact timing."
+    },
+    {
+      "label": "lighting-morning",
+      "pass": true,
+      "uiStateMs": 4,
+      "elapsedToScreenshot": 541,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "lighting-golden",
+      "pass": true,
+      "uiStateMs": 7,
+      "elapsedToScreenshot": 576,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "lighting-night",
+      "pass": true,
+      "uiStateMs": 5,
+      "elapsedToScreenshot": 424,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "lighting-noon",
+      "pass": true,
+      "uiStateMs": 8,
+      "elapsedToScreenshot": 450,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "share-building",
+      "pass": true,
+      "uiStateMs": 259,
+      "elapsedToScreenshot": 725,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "info-building",
+      "pass": false,
+      "uiStateMs": 3109,
+      "elapsedToScreenshot": 3608,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame",
+      "interpretation": "Visible open panel; predicate mismatch, no exact timing."
+    },
+    {
+      "label": "info-close",
+      "pass": true,
+      "uiStateMs": 3,
+      "elapsedToScreenshot": 624,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "03-interiors",
+      "pass": true,
+      "uiStateMs": 1273,
+      "elapsedToScreenshot": 4223,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "interior-g13",
+      "pass": false,
+      "reason": "visible control not found",
+      "interpretation": "Untested/matcher miss; not proven UI failure."
+    },
+    {
+      "label": "interior-walk",
+      "pass": false,
+      "uiStateMs": 8885,
+      "elapsedToScreenshot": 19333,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame",
+      "interpretation": "Visible G13 lounge + Exit Walk; predicate wrong. Screenshot upper bound, not first frame. Long rAF gaps measured independently."
+    },
+    {
+      "label": "interior-zoom-in",
+      "pass": false,
+      "reason": "visible control not found",
+      "interpretation": "Untested/matcher miss; not proven UI failure."
+    },
+    {
+      "label": "interior-zoom-out",
+      "pass": false,
+      "reason": "visible control not found",
+      "interpretation": "Untested/matcher miss; not proven UI failure."
+    },
+    {
+      "label": "interior-orbit",
+      "pass": false,
+      "reason": "visible control not found",
+      "interpretation": "Untested/matcher miss; not proven UI failure."
+    },
+    {
+      "label": "share-interior",
+      "pass": true,
+      "uiStateMs": 1684,
+      "elapsedToScreenshot": 2651,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    },
+    {
+      "label": "browse-spaces",
+      "pass": true,
+      "uiStateMs": 60,
+      "elapsedToScreenshot": 627,
+      "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame"
+    }
+  ],
+  "sampledStates": [
+    {
+      "stage": "00-cold-map",
+      "time": 24228.10000000149,
+      "space": "map3d",
+      "preset": "street",
+      "tod": "noon",
+      "model": "project",
+      "unit": null,
+      "map": true,
+      "guard": null,
+      "canvas": [],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 16.8,
+        "max_ms": 16.9
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        }
+      ]
+    },
+    {
+      "stage": "01-google-original",
+      "time": 25197.29999999702,
+      "space": "map3d",
+      "preset": "street",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": true,
+      "guard": null,
+      "canvas": [],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17,
+        "max_ms": 17
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        }
+      ]
+    },
+    {
+      "stage": "01b-original-settled",
+      "time": 25971.60000000149,
+      "space": "map3d",
+      "preset": "street",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": true,
+      "guard": null,
+      "canvas": [],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.3,
+        "max_ms": 17.5
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        }
+      ]
+    },
+    {
+      "stage": "02-building",
+      "time": 33158.79999999702,
+      "space": "building",
+      "preset": "building",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 133.6,
+        "max_ms": 4149.7
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "building-front",
+      "time": 33686.20000000298,
+      "space": "building",
+      "preset": "front",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.4,
+        "max_ms": 4149.7
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "building-entrance",
+      "time": 34154.5,
+      "space": "building",
+      "preset": "entrance",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.65,
+        "p95_ms": 17.3,
+        "max_ms": 17.5
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "building-roof",
+      "time": 35022.10000000149,
+      "space": "building",
+      "preset": "roof",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.65,
+        "p95_ms": 17.1,
+        "max_ms": 17.7
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "building-canal",
+      "time": 35659.5,
+      "space": "building",
+      "preset": "canal",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 16.9,
+        "max_ms": 17.2
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "building-overview",
+      "time": 41437.39999999851,
+      "space": "building",
+      "preset": "building",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.5,
+        "max_ms": 33.1
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "lighting-morning",
+      "time": 42001.10000000149,
+      "space": "building",
+      "preset": "building",
+      "tod": "morning",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.5,
+        "max_ms": 33.1
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "lighting-golden",
+      "time": 42576.20000000298,
+      "space": "building",
+      "preset": "building",
+      "tod": "golden",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.5,
+        "max_ms": 31.2
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "lighting-night",
+      "time": 43168.79999999702,
+      "space": "building",
+      "preset": "building",
+      "tod": "night",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.1,
+        "max_ms": 31.2
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "lighting-noon",
+      "time": 43613.79999999702,
+      "space": "building",
+      "preset": "building",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.65,
+        "p95_ms": 17.1,
+        "max_ms": 17.3
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "share-building",
+      "time": 44338.10000000149,
+      "space": "building",
+      "preset": "building",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.3,
+        "max_ms": 18
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "info-building",
+      "time": 47934.70000000298,
+      "space": "building",
+      "preset": "building",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 16.9,
+        "max_ms": 21
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "info-close",
+      "time": 48462.10000000149,
+      "space": "building",
+      "preset": "building",
+      "tod": "noon",
+      "model": "google",
+      "unit": null,
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17,
+        "max_ms": 17.6
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "03-interiors",
+      "time": 52044,
+      "space": "lowergf",
+      "preset": "lgf_all",
+      "tod": "noon",
+      "model": "google",
+      "unit": "all",
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 17.4,
+        "max_ms": 682.9
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "interior-walk",
+      "time": 80147.39999999851,
+      "space": "lowergf",
+      "preset": "g13_lounge",
+      "tod": "noon",
+      "model": "google",
+      "unit": "g13",
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.8,
+        "p95_ms": 700,
+        "max_ms": 7667
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "share-interior",
+      "time": 83353.39999999851,
+      "space": "lowergf",
+      "preset": "g13_lounge",
+      "tod": "noon",
+      "model": "google",
+      "unit": "g13",
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 600.1,
+        "max_ms": 9733.3
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    },
+    {
+      "stage": "browse-spaces",
+      "time": 85867.39999999851,
+      "space": "lowergf",
+      "preset": "g13_lounge",
+      "tod": "noon",
+      "model": "google",
+      "unit": "g13",
+      "map": false,
+      "guard": null,
+      "canvas": [
+        {
+          "w": 1360,
+          "h": 801,
+          "visible": true
+        }
+      ],
+      "status": [
+        ""
+      ],
+      "raf60": {
+        "count": 60,
+        "median_ms": 16.7,
+        "p95_ms": 600.1,
+        "max_ms": 9733.3
+      },
+      "mapEvents": [
+        {
+          "event": "gmp-steadychange",
+          "t": 24200,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25177.10000000149,
+          "isSteady": false
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 25197,
+          "isSteady": true
+        },
+        {
+          "event": "gmp-steadychange",
+          "t": 27988.10000000149,
+          "isSteady": false
+        }
+      ]
+    }
+  ],
+  "responseCountsByStage": {
+    "cold": {
+      "barclayhousemanchestergf.vercel.app 200": 6,
+      "fonts.googleapis.com 200": 3,
+      "barclayhousemanchestergf.vercel.app 404": 2,
+      "fonts.gstatic.com 200": 4,
+      "maps.googleapis.com 200": 16,
+      "barclayhousemanchestergf.vercel.app 206": 1,
+      "keyhole-pa.googleapis.com 200": 926,
+      " 200": 1
+    },
+    "02-building": {
+      "barclayhousemanchestergf.vercel.app 200": 7,
+      " 200": 20
+    },
+    "03-interiors": {
+      "barclayhousemanchestergf.vercel.app 200": 33,
+      " 200": 2
+    },
+    "interior-walk": {
+      "barclayhousemanchestergf.vercel.app 200": 65,
+      " 200": 38
+    },
+    "interior-zoom-in": {
+      "barclayhousemanchestergf.vercel.app 200": 2
+    },
+    "interior-zoom-out": {
+      " 200": 3
+    },
+    "share-interior": {
+      "barclayhousemanchestergf.vercel.app 200": 39,
+      " 200": 9
+    },
+    "browse-spaces": {
+      "barclayhousemanchestergf.vercel.app 200": 8
+    }
+  },
+  "assets": [
+    {
+      "stage": "cold",
+      "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+      "status": 206,
+      "length": "131072",
+      "range": "bytes 0-131071/20245304"
+    },
+    {
+      "stage": "cold",
+      "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+      "elapsedMs": 95.25199999916367,
+      "bytes": 131385
+    },
+    {
+      "stage": "cold",
+      "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+      "status": 200,
+      "length": "20245304"
+    },
+    {
+      "stage": "cold",
+      "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+      "elapsedMs": 1479.9029999994673,
+      "bytes": 20125532
+    },
+    {
+      "stage": "02-building",
+      "asset": "barclayhousemanchestergf.vercel.app/stage/plain.glb",
+      "status": 200
+    },
+    {
+      "stage": "02-building",
+      "asset": "barclayhousemanchestergf.vercel.app/stage/plain.ao.bin",
+      "status": 200
+    },
+    {
+      "stage": "02-building",
+      "asset": "barclayhousemanchestergf.vercel.app/stage/plain.ao.bin",
+      "elapsedMs": 176.9189999977243,
+      "bytes": 126362
+    },
+    {
+      "stage": "02-building",
+      "asset": "barclayhousemanchestergf.vercel.app/stage/plain.glb",
+      "elapsedMs": 611.4470000029542,
+      "bytes": 11112016
+    },
+    {
+      "stage": "02-building",
+      "asset": "barclayhousemanchestergf.vercel.app/hybrid/side-rear-geometry-overlay.glb",
+      "status": 200
+    },
+    {
+      "stage": "02-building",
+      "asset": "barclayhousemanchestergf.vercel.app/hybrid/side-rear-geometry-overlay.glb",
+      "elapsedMs": 58.72100000124192,
+      "bytes": 159799
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "elapsedMs": 76.48699999845121,
+      "bytes": 204844
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "elapsedMs": 127.5519999981043,
+      "bytes": 82250
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "elapsedMs": 148.04300000105286,
+      "bytes": 155786
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "status": 200
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "elapsedMs": 132.673000000068,
+      "bytes": 88533
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "elapsedMs": 697.4449999979697,
+      "bytes": 2986562
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "status": 200
+    },
+    {
+      "stage": "03-interiors",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "elapsedMs": 56.03200000041397,
+      "bytes": 230794
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01.bin",
+      "elapsedMs": 101.43799999787007,
+      "bytes": 403789
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01.bin",
+      "elapsedMs": 112.63999999937369,
+      "bytes": 43871
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "elapsedMs": 103.21100000146544,
+      "bytes": 27370
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+      "elapsedMs": 55.8279999968363,
+      "bytes": 46964
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+      "elapsedMs": 89.02600000146776,
+      "bytes": 105912
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+      "elapsedMs": 52.700000000186265,
+      "bytes": 47780
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+      "elapsedMs": 47.829999995883554,
+      "bytes": 24597
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+      "elapsedMs": 45.93600000225706,
+      "bytes": 27386
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+      "elapsedMs": 60.25200000294717,
+      "bytes": 77183
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+      "elapsedMs": 57.10700000054203,
+      "bytes": 20028
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+      "elapsedMs": 57.817000000795815,
+      "bytes": 48146
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+      "elapsedMs": 92.72999999666354,
+      "bytes": 30241
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+      "elapsedMs": 88.67600000667153,
+      "bytes": 33075
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+      "elapsedMs": 74.68599999992875,
+      "bytes": 105045
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+      "elapsedMs": 114.25700000108918,
+      "bytes": 63290
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+      "elapsedMs": 65.44000000576489,
+      "bytes": 184938
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01.bin",
+      "elapsedMs": 76.94199999968987,
+      "bytes": 16835
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01.bin",
+      "elapsedMs": 129.63699999818346,
+      "bytes": 537877
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02.bin",
+      "elapsedMs": 243.28600000444567,
+      "bytes": 1192233
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01.bin",
+      "elapsedMs": 186.87299999874085,
+      "bytes": 295546
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02.bin",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02.bin",
+      "elapsedMs": 131.5139999933308,
+      "bytes": 713390
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+      "elapsedMs": 112.37000000255648,
+      "bytes": 52132
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+      "elapsedMs": 77.06599999801256,
+      "bytes": 69132
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+      "elapsedMs": 114.97700000472832,
+      "bytes": 225439
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+      "elapsedMs": 49.094999994849786,
+      "bytes": 37180
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+      "elapsedMs": 80.25199999974575,
+      "bytes": 533538
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+      "elapsedMs": 91.58600000228034,
+      "bytes": 698830
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+      "status": 200
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01.bin",
+      "elapsedMs": 201.9229999932577,
+      "bytes": 473851
+    },
+    {
+      "stage": "interior-walk",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+      "elapsedMs": 233.2590000005439,
+      "bytes": 519715
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02.bin",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01.bin",
+      "elapsedMs": 95.56300000258489,
+      "bytes": 286779
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02.bin",
+      "elapsedMs": 187.59899999713525,
+      "bytes": 96525
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+      "elapsedMs": 207.37799999915296,
+      "bytes": 7275
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders.bin",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders.bin",
+      "elapsedMs": 301.1480000059237,
+      "bytes": 659729
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+      "elapsedMs": 340.68000000115717,
+      "bytes": 261120
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate.bin",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03.bin",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate.bin",
+      "elapsedMs": 198.3440000039991,
+      "bytes": 44506
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03.bin",
+      "elapsedMs": 196.50600000022678,
+      "bytes": 53355
+    },
+    {
+      "stage": "browse-spaces",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+      "status": 200
+    },
+    {
+      "stage": "share-interior",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+      "elapsedMs": 51.63900000479771,
+      "bytes": 42107
+    },
+    {
+      "stage": "browse-spaces",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+      "status": 200
+    },
+    {
+      "stage": "browse-spaces",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+      "elapsedMs": 45.670999999856576,
+      "bytes": 17368
+    },
+    {
+      "stage": "browse-spaces",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+      "status": 200
+    },
+    {
+      "stage": "browse-spaces",
+      "asset": "barclayhousemanchestergf.vercel.app/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+      "elapsedMs": 188.75399999524234,
+      "bytes": 528892
+    }
+  ],
+  "errors": [
+    {
+      "stage": "cold",
+      "path": "barclayhousemanchestergf.vercel.app/favicon.ico",
+      "status": 404
+    },
+    {
+      "stage": "cold",
+      "path": "barclayhousemanchestergf.vercel.app/favicon.ico",
+      "status": 404
+    }
+  ],
+  "consoleWarningSummary": {
+    "outerCoordinatesDeprecation": 6,
+    "exceptions": 0
+  },
+  "termination": "timeout Runtime.evaluate",
+  "rawOriginalAuditSha256": "10c9e4d2c14cb661f365f6913f53fbc98636b521526954088a14788e544187f9"
+}
