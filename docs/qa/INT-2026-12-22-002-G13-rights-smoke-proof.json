@@ -1,0 +1,170 @@
+{
+  "captureHead": "72ec43e0e29f65870ed55218f71e882609d4fd7a",
+  "rawLocalFolder": "../qa/rights-variant/smoke4",
+  "metadataSha256": "0a92a057998742df6817cb484cedf9c410abebf55d22afda330c3387d65026d4",
+  "validationSha256": "44dff9ac57c11619385e77b28933a4829257eb4d3da530085463e7109131c215",
+  "priorFailedAttempt": "smoke3: chrome CDP available, synchronous asset callback requestRender accessed before initialization; 126.383s, zero frames; corrected via queueMicrotask",
+  "validation": {
+    "mode": "smoke4",
+    "base": "72ec43e0e29f65870ed55218f71e882609d4fd7a",
+    "nativeResolution": [
+      1024,
+      683
+    ],
+    "uniqueFrames": 8,
+    "repeatQAOnly": 1,
+    "repeatSha256": "f60d66f594762c2fbe2a4591ec98dc95476912c5f8b9dba128cbb2c182f5a199",
+    "train": 6,
+    "holdout": 2,
+    "centres": 4,
+    "trainCentres": 3,
+    "holdoutCentres": 1,
+    "heightHistogram": {
+      "0.85": 3,
+      "1.15": 1
+    },
+    "yawQuadrants": {
+      "3": 3,
+      "2": 2,
+      "1": 1,
+      "0": 2
+    },
+    "pitchHistogram": {
+      "-9": 4,
+      "8": 4
+    },
+    "minTrainHoldoutCenterSpacingM": 3.035786553761644,
+    "minBoundaryMarginM": 0.49,
+    "minCentralWallDistanceM": 2.617345205926704,
+    "maxMatrixRoundtrip": 8.881784197001252e-16,
+    "maxRotationError": 4.440892098500626e-16,
+    "maxTargetDirectionError": 2.237726045655905e-16,
+    "maxProjectionErrorPx": 1.1368683772161603e-13,
+    "minImageStd": 29.370474534875015,
+    "minImageRange": 97.33333333333333,
+    "minImageMeanEdge": 3.1854337491917946,
+    "totalRawPngBytes": 5027166,
+    "captureElapsedMs": 32826,
+    "runtimeErrors": 0,
+    "assetResponses": 0,
+    "blockedExternalOrigins": [
+      "https://fonts.googleapis.com"
+    ],
+    "planSha256": "8fbb77da83e889f77bf7067c9117e86a63c6ca6929430f0fc196782403540538",
+    "sourceSha256": "88119953a03f8aaf23eaec35562319da6ee5cb597def34949f086870563a0ff9",
+    "qaScriptSha256": "1d7a1ffae3d9a5679794c81f0c5a79d4c0a78eb6d34344bf32891822e53ab6f3",
+    "neutralAudit": {
+      "entries": [
+        {
+          "mesh": "Canal_Backdrop_Fixed",
+          "mapDetached": true,
+          "hex": 12108492,
+          "toneMapped": false
+        },
+        {
+          "mesh": "Street_Backdrop_Fixed",
+          "mapDetached": true,
+          "hex": 12108492,
+          "toneMapped": false
+        }
+      ],
+      "remainingStreetPhotoMaterialReferences": 0,
+      "photoRefs": [],
+      "neutralColor": "#b8c2cc"
+    },
+    "rawFramesLocalOnly": true,
+    "rightsGate": "HOLD external transfer/training pending source review and explicit authorization"
+  },
+  "audit": {
+    "stableAcrossFrames": true,
+    "textureReferencesByType": {
+      "CanvasTexture": 640,
+      "DataTexture": 577,
+      "RenderTargetTexture": 1
+    },
+    "slotSources": {
+      "original procedural proxy": 174,
+      "existing procedural/fallback slot; rights pending": 3
+    },
+    "dishwasherSoundbar": [
+      {
+        "slot": "AssetSlot_g13_tv_prop_1",
+        "assetKey": "soundbar",
+        "source": "original procedural proxy"
+      },
+      {
+        "slot": "AssetSlot_g12_tv_prop_1",
+        "assetKey": "soundbar",
+        "source": "original procedural proxy"
+      },
+      {
+        "slot": "AssetSlot_g11_tv_prop_1",
+        "assetKey": "soundbar",
+        "source": "original procedural proxy"
+      },
+      {
+        "slot": "AssetSlot_g13_dishwasher",
+        "assetKey": "dishwasher_integrated",
+        "source": "original procedural proxy"
+      },
+      {
+        "slot": "AssetSlot_g12_dishwasher",
+        "assetKey": "dishwasher_integrated",
+        "source": "original procedural proxy"
+      },
+      {
+        "slot": "AssetSlot_g11_dishwasher",
+        "assetKey": "dishwasher_integrated",
+        "source": "original procedural proxy"
+      }
+    ],
+    "rejectedTextureReferences": 0,
+    "unexpectedLocalAssetRequests": [],
+    "modelResponses": 0,
+    "mapSubstitutes": [
+      "RightsVariant_Procedural_oak_n.jpg",
+      "RightsVariant_Procedural_teddy_d.jpg",
+      "RightsVariant_Procedural_teddy_n.jpg",
+      "RightsVariant_Procedural_teddy_r.jpg"
+    ]
+  },
+  "frameHashes": [
+    {
+      "file": "c00-a0.png",
+      "sha256": "f60d66f594762c2fbe2a4591ec98dc95476912c5f8b9dba128cbb2c182f5a199"
+    },
+    {
+      "file": "c00-a2.png",
+      "sha256": "0a9c949fc14725fb6e03b3f34e0a5a0982f92cda08fbdfe08feadb2233b86e10"
+    },
+    {
+      "file": "c02-a0.png",
+      "sha256": "a6cff0f5ded7d148b9124bf76521512643230b1794664bd1c414e6be9aacf5ba"
+    },
+    {
+      "file": "c02-a2.png",
+      "sha256": "67748c5f26d12ae96b16e91fe6fd4d712efa391aef907b28b12bdaef6bb032b7"
+    },
+    {
+      "file": "c22-a0.png",
+      "sha256": "8b7c3544bf90b42619ed8b5c9786e09f81605584aad5548fb5739be85eeca631"
+    },
+    {
+      "file": "c22-a2.png",
+      "sha256": "d47f493b4bc17478f1292b6d17aeeea6c84ebcfef75c4bfe717dac3c9b7a44cc"
+    },
+    {
+      "file": "c40-a0.png",
+      "sha256": "1ad56f61d487fa4399de0d8f2a4825e28f0724cb1378f7640bb7ab20539f50cb"
+    },
+    {
+      "file": "c40-a2.png",
+      "sha256": "b695fc8a211bad0de7b600c500f9f51862da03eea20716a844b6f63bcc0a2729"
+    },
+    {
+      "file": "repeat-c00-a0.png",
+      "sha256": "f60d66f594762c2fbe2a4591ec98dc95476912c5f8b9dba128cbb2c182f5a199"
+    }
+  ],
+  "gate": "PASS local source-denial and camera smoke only; HOLD external transfer/training pending architect-derived geometry, dimensional and procedural-source/dependency rights. No design changes, no training, no uploads."
+}
