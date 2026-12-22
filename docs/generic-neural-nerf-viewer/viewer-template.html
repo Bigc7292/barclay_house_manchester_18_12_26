@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Actual interactive neural-rendering pilot</title>
+<style>body{background:#111827;color:#e5e7eb;font:16px system-ui;max-width:850px;margin:16px auto;padding:12px}canvas{width:min(100%,640px);height:auto;display:block;background:#888;touch-action:none;cursor:grab}button,select{font:inherit;padding:8px;margin:3px;min-height:42px}p{margin:8px 0}.row{display:flex;flex-wrap:wrap;align-items:center}#status{min-height:40px}</style>
+<h1>Actual learned NeRF viewer</h1><p>Generic synthetic room, not Barclay House or SMERF. Every requested view is reconstructed from learned MLP weights by sampling camera rays and compositing densities; no prerecorded-frame playback. Low-resolution CPU preview only.</p>
+<div class="row"><label>Camera <select id="camera"></select></label><button id="reset">Reset pose</button><label>Quality <select id="quality"><option value="40">40 × 30 (faster)</option><option value="80" selected>80 × 60 (reference)</option></select></label></div>
+<div class="row"><button data-move="left">← Left</button><button data-move="forward">↑ Forward</button><button data-move="back">↓ Back</button><button data-move="right">Right →</button><button data-look="-1">Turn left</button><button data-look="1">Turn right</button></div>
+<p>Drag to look. Arrow buttons or arrow keys translate the camera, turn buttons rotate it. Translation is bounded to ±0.65m per world axis around the selected camera; rendering takes CPU time.</p>
+<p id="status" aria-live="polite">Preparing renderer…</p><canvas id="display" width="80" height="60"></canvas>
+<script>
+/*RENDER_ENGINE*/
+const model=/*LEARNED_MODEL*/;
+const select=document.getElementById('camera'),quality=document.getElementById('quality'),cv=document.getElementById('display'),ctx=cv.getContext('2d'),status=document.getElementById('status');
+model.cameras.forEach((c,i)=>{let o=document.createElement('option');o.value=i;o.textContent=c.center_id+' ('+c.split+')';select.appendChild(o)});
+select.value=model.cameras.findIndex(c=>c.split==='test');
+let base,pose,revision=0,running=false,pending=null,worker=null;
+const cp=x=>JSON.parse(JSON.stringify(x)), clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const workerCode=renderNerf.toString()+';let p=null;self.onmessage=e=>{const d=e.data;if(d.init){p=d.init;return;}try{const start=performance.now(),rgba=renderNerf(p,d.pose,d.w,d.h);self.postMessage({id:d.id,w:d.w,h:d.h,ms:performance.now()-start,rgba},[rgba.buffer]);}catch(error){self.postMessage({id:d.id,error:String(error)});}}';
+function deliver(d){running=false;if(d.error){status.textContent='Render failed: '+d.error;return}if(d.id===revision){cv.width=d.w;cv.height=d.h;ctx.putImageData(new ImageData(d.rgba,d.w,d.h),0,0);status.textContent=(pose.novel?'Novel pose':'Recorded '+pose.center_id)+' • '+d.w+'×'+d.h+' • '+d.ms.toFixed(0)+' ms neural CPU render';}if(pending)dispatch();}
+try{worker=new Worker(URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'})));worker.onmessage=e=>deliver(e.data);worker.onerror=e=>{running=false;status.textContent='Worker unavailable: '+e.message;worker.terminate();worker=null;};worker.postMessage({init:model.weights});}catch{}
+function dispatch(){if(running||!pending)return;const d=pending;pending=null;running=true;if(worker)worker.postMessage(d);else setTimeout(()=>{try{const t=performance.now(),rgba=renderNerf(model.weights,d.pose,d.w,d.h);deliver({id:d.id,w:d.w,h:d.h,ms:performance.now()-t,rgba});}catch(e){deliver({id:d.id,error:String(e)});}},20)}
+function request(){const w=Number(quality.value);pending={id:++revision,pose:cp(pose),w,h:w*3/4};status.textContent='Rendering '+(pose.novel?'novel pose':pose.center_id)+' from learned weights…';dispatch();}
+function reset(){base=cp(model.cameras[Number(select.value)]);pose=cp(base);pose.novel=false;request();}
+function move(direction){const m=pose.c2wOpenCV,b=base.c2wOpenCV,vector=direction==='left'||direction==='right'?0:2,directionSign=direction==='left'||direction==='back'?-1:1;for(let k=0;k<3;k++)m[k][3]=clamp(m[k][3]+directionSign*.15*m[k][vector],b[k][3]-.65,b[k][3]+.65);pose.novel=true;request();}
+function rotate(yaw,pitch){const m=pose.c2wOpenCV, old=m.slice(0,3).map(r=>r.slice(0,3)),c=Math.cos(yaw),s=Math.sin(yaw);const rotated=[old[0].map((v,i)=>c*v-s*old[1][i]),old[1].map((v,i)=>s*old[0][i]+c*v),old[2]];const a=Math.cos(pitch),b=Math.sin(pitch);for(let k=0;k<3;k++){m[k][0]=rotated[k][0];m[k][1]=a*rotated[k][1]+b*rotated[k][2];m[k][2]=-b*rotated[k][1]+a*rotated[k][2];}pose.novel=true;request();}
+select.onchange=reset;quality.onchange=request;document.getElementById('reset').onclick=reset;
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>move(b.dataset.move));document.querySelectorAll('[data-look]').forEach(b=>b.onclick=()=>rotate(Number(b.dataset.look)*.12,0));
+const keys={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'forward',ArrowDown:'back'};window.addEventListener('keydown',e=>{if(keys[e.key]&&e.target.tagName!=='SELECT'){e.preventDefault();move(keys[e.key])}});
+let drag=null;cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]});cv.addEventListener('pointerup',e=>{if(!drag)return;const [x,y]=drag;drag=null;rotate(clamp(-(e.clientX-x)*.005,-.45,.45),clamp((e.clientY-y)*.005,-.35,.35))});cv.addEventListener('pointercancel',()=>drag=null);
+reset();
+</script></html>
+
