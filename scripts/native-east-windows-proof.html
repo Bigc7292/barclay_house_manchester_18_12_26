@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Native east window local geometry proof</title>
+<style>html,body{margin:0;background:#ccd4dc;font:16px sans-serif;overflow:hidden}#info{position:absolute;top:12px;left:12px;background:#fff;padding:10px 15px;z-index:2}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<div id="info">Loading local geometry proof…</div>
+<script type="module">
+import * as T from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const params=new URLSearchParams(location.search), mode=params.get('mode')||'native';
+const loader=new GLTFLoader(), scene=new T.Scene();
+scene.background=new T.Color(0xcbd1d8);
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+document.body.appendChild(renderer.domElement);
+const camera=new T.OrthographicCamera(-16,16,11.5,-11.5,.1,180);
+const target=new T.Vector3(10.5,10.2,.4);
+if(params.get('angle')==='street')camera.position.set(32,12,23);else camera.position.set(23.4,14.2,26.4);
+camera.lookAt(target);camera.updateProjectionMatrix();
+scene.add(new T.HemisphereLight(0xf3f6ff,0x8b8174,2.2));
+const sun=new T.DirectionalLight(0xffffff,2.1);sun.position.set(26,40,21);scene.add(sun);
+try {
+ const base=await loader.loadAsync('/assets/'+(mode==='baseline'?'project-side-rear-geometry-v4.glb':mode==='native'?'native-east-windows-review.glb':'plain.glb'));
+ scene.add(base.scene);
+ if(mode==='standalone'){
+   let found=[];base.scene.traverse(o=>{if(!o.isMesh)return;const a=base.parser.associations.get(o);if(a?.meshes===25&&a.primitives===0)found.push(o);});
+   if(found.length!==1)throw Error('Missing exact standalone body primitive');
+   const mesh=found[0],old=mesh.geometry.index.array, keep=[];
+   if(old.length!==117)throw Error('Unexpected original body count');
+   for(let t=0;t<39;t++)if(t<29||t>32)keep.push(old[3*t],old[3*t+1],old[3*t+2]);
+   mesh.geometry=mesh.geometry.clone();mesh.geometry.setIndex(new T.Uint32BufferAttribute(keep,1));mesh.geometry.clearGroups();
+   const overlay=await loader.loadAsync('/assets/side-rear-geometry-overlay.glb');scene.add(overlay.scene);
+   const east=await loader.loadAsync('/assets/native-east-windows-standalone-reference.glb');scene.add(east.scene);
+ }
+ document.getElementById('info').textContent='Local geometry proof • '+mode+' • no Maps • same camera and light';
+ renderer.render(scene,camera);await new Promise(requestAnimationFrame);renderer.render(scene,camera);
+ document.body.dataset.ready='true';
+}catch(e){document.body.dataset.ready='failed';document.getElementById('info').textContent=String(e);console.error(e);}
+</script>

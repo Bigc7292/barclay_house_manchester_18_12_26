@@ -1,0 +1,308 @@
+{
+  "sourceVersion": "252c4517e5b141bf3dd29cc6f89ca5688635904f",
+  "scope": "20 east access south narrow openings, only edges6/7",
+  "evidence": "2018 301-A/302-A scheme, Window Schedule PD Rev D 21 Feb 2018, actual 2026 right_elevation_and_front_corner photo; F4 sizes inferred; current installation not verified elsewhere",
+  "registration": [
+    {
+      "floor": 1,
+      "ref": "W/F1/31",
+      "start": 1.281828073252689,
+      "end": 1.773828073252689,
+      "sill": 6.663,
+      "head": 8.763,
+      "width": 0.492,
+      "height": 2.1,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 1,
+      "ref": "W/F1/32",
+      "start": 2.0749720563933938,
+      "end": 2.572972056393394,
+      "sill": 6.663,
+      "head": 8.763,
+      "width": 0.498,
+      "height": 2.1,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 1,
+      "ref": "W/F1/33",
+      "start": 2.916428240730089,
+      "end": 3.406428240730089,
+      "sill": 6.663,
+      "head": 8.763,
+      "width": 0.49,
+      "height": 2.1,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 1,
+      "ref": "W/F1/34",
+      "start": 3.7331348684069754,
+      "end": 4.226134868406976,
+      "sill": 6.663,
+      "head": 8.763,
+      "width": 0.493,
+      "height": 2.1,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 1,
+      "ref": "W/F1/35",
+      "start": 4.5707779654249885,
+      "end": 5.057777965424989,
+      "sill": 6.663,
+      "head": 8.763,
+      "width": 0.487,
+      "height": 2.1,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 2,
+      "ref": "W/F2/29",
+      "start": 1.281828073252689,
+      "end": 1.773828073252689,
+      "sill": 11.038,
+      "head": 12.688,
+      "width": 0.492,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 2,
+      "ref": "W/F2/30",
+      "start": 2.0749720563933938,
+      "end": 2.572972056393394,
+      "sill": 11.038,
+      "head": 12.688,
+      "width": 0.498,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 2,
+      "ref": "W/F2/31",
+      "start": 2.916428240730089,
+      "end": 3.406428240730089,
+      "sill": 11.038,
+      "head": 12.688,
+      "width": 0.49,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 2,
+      "ref": "W/F2/32",
+      "start": 3.7331348684069754,
+      "end": 4.226134868406976,
+      "sill": 11.038,
+      "head": 12.688,
+      "width": 0.493,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 2,
+      "ref": "W/F2/33",
+      "start": 4.5707779654249885,
+      "end": 5.057777965424989,
+      "sill": 11.038,
+      "head": 12.688,
+      "width": 0.487,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 3,
+      "ref": "W/F3/29",
+      "start": 1.281828073252689,
+      "end": 1.773828073252689,
+      "sill": 14.328,
+      "head": 15.978,
+      "width": 0.492,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 3,
+      "ref": "W/F3/30",
+      "start": 2.0749720563933938,
+      "end": 2.572972056393394,
+      "sill": 14.328,
+      "head": 15.978,
+      "width": 0.498,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 3,
+      "ref": "W/F3/31",
+      "start": 2.916428240730089,
+      "end": 3.406428240730089,
+      "sill": 14.328,
+      "head": 15.978,
+      "width": 0.49,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 3,
+      "ref": "W/F3/32",
+      "start": 3.7331348684069754,
+      "end": 4.226134868406976,
+      "sill": 14.328,
+      "head": 15.978,
+      "width": 0.493,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 3,
+      "ref": "W/F3/33",
+      "start": 4.5707779654249885,
+      "end": 5.057777965424989,
+      "sill": 14.328,
+      "head": 15.978,
+      "width": 0.487,
+      "height": 1.65,
+      "confidence": "registered historical width/height"
+    },
+    {
+      "floor": 4,
+      "ref": "W/F4/27",
+      "start": 1.281828073252689,
+      "end": 1.773828073252689,
+      "sill": 17.651,
+      "head": 19.301,
+      "width": 0.492,
+      "height": 1.65,
+      "confidence": "F4 width/height inferred from lower schedule and plan/photos"
+    },
+    {
+      "floor": 4,
+      "ref": "W/F4/28",
+      "start": 2.0749720563933938,
+      "end": 2.572972056393394,
+      "sill": 17.651,
+      "head": 19.301,
+      "width": 0.498,
+      "height": 1.65,
+      "confidence": "F4 width/height inferred from lower schedule and plan/photos"
+    },
+    {
+      "floor": 4,
+      "ref": "W/F4/29",
+      "start": 2.916428240730089,
+      "end": 3.406428240730089,
+      "sill": 17.651,
+      "head": 19.301,
+      "width": 0.49,
+      "height": 1.65,
+      "confidence": "F4 width/height inferred from lower schedule and plan/photos"
+    },
+    {
+      "floor": 4,
+      "ref": "W/F4/30",
+      "start": 3.7331348684069754,
+      "end": 4.226134868406976,
+      "sill": 17.651,
+      "head": 19.301,
+      "width": 0.493,
+      "height": 1.65,
+      "confidence": "F4 width/height inferred from lower schedule and plan/photos"
+    },
+    {
+      "floor": 4,
+      "ref": "W/F4/31",
+      "start": 4.5707779654249885,
+      "end": 5.057777965424989,
+      "sill": 17.651,
+      "head": 19.301,
+      "width": 0.487,
+      "height": 1.65,
+      "confidence": "F4 width/height inferred from lower schedule and plan/photos"
+    }
+  ],
+  "sourceLocks": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "nativeSourceBytes": 20245304,
+  "nativeDerivativeBytes": 20482420,
+  "nativeDerivativeSha256": "262b60fd6227b57cd65e40cfc3f31183d50869747852ca3e36ed2cd95507144f",
+  "standaloneReferenceSha256": "7dde7ce7f590439ec5b56242bc8453dd62234bd3547fa5878520a609a7aec91f",
+  "deltaBytes": 237116,
+  "mask": {
+    "node": 26,
+    "mesh": 25,
+    "primitive": 0,
+    "expectedTriangles": 39,
+    "ordinals": [
+      29,
+      30,
+      31,
+      32
+    ],
+    "triangleTriples": [
+      [
+        37,
+        38,
+        39
+      ],
+      [
+        37,
+        39,
+        40
+      ],
+      [
+        41,
+        42,
+        43
+      ],
+      [
+        41,
+        43,
+        44
+      ]
+    ]
+  },
+  "retained35TrianglesBitwiseIdentical": true,
+  "binaryPrefixExact": true,
+  "oldNodesMaterialsTexturesImagesAccessorsExact": true,
+  "nativeToStandaloneInputWorldTransformExact": true,
+  "newMeshes": [
+    {
+      "name": "East access south replacement masonry (20 plan-photo supported apertures)",
+      "triangles": 212,
+      "maxPositionDifference": 0.0
+    },
+    {
+      "name": "East access south window reveals",
+      "triangles": 176,
+      "maxPositionDifference": 0.0
+    },
+    {
+      "name": "East access south narrow frames",
+      "triangles": 1568,
+      "maxPositionDifference": 0.0
+    },
+    {
+      "name": "East access south projecting sills",
+      "triangles": 272,
+      "maxPositionDifference": 0.0
+    },
+    {
+      "name": "East access south glazing",
+      "triangles": 144,
+      "maxPositionDifference": 0.0
+    }
+  ],
+  "newTriangles": 2372,
+  "cutoutAreaM2": 17.343,
+  "replacementSurfaceAreaM2": 95.76223096790991,
+  "noExtensions": true
+}

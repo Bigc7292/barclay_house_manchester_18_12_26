@@ -21,3 +21,6 @@ coverage/
 /public/hybrid/project-side-rear-geometry-v4.glb
 /public/hybrid/side-rear-geometry-overlay.glb
 /public/hybrid/side-rear-one-bay.glb
+/public/hybrid/native-east-windows-review.glb
+/public/hybrid/native-east-windows-standalone-reference.glb
+/scripts/__pycache__/
