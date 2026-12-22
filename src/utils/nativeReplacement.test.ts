@@ -401,3 +401,11 @@ test('west rear-wall trial is opt-in and stays south of mapped towpath centrelin
   for(const path of paths)assert.ok(b.children.some(child=>JSON.stringify(child.options)===JSON.stringify({path})));
   da();db();assert.ok(b.children.every(child=>child.removed));
 });
+
+test('native append instrumentation marks constructor and synchronous append without altering element options',()=>{
+ const {map,children,lib}=harness(), events:string[]=[];
+ const detach=attachReplacement(map,lib,'https://example.invalid/model.glb',()=>assert.fail(),null,null,false,false,false,e=>events.push(e));
+ assert.deepEqual(events,['model-constructor-start','model-constructor-end','map-append-start','map-append-end']);
+ assert.deepEqual(children[0].options,{src:'https://example.invalid/model.glb',position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:{heading:0,tilt:270,roll:0},scale:1});
+ assert.deepEqual(children[1].options,{path:footprint});detach();assert.ok(children.every(x=>x.removed));
+});

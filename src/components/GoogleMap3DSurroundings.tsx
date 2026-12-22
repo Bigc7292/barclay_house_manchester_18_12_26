@@ -4,6 +4,7 @@ import { MapStartupScreen } from './MapStartupScreen';
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
+import { createNativeScheduleTrace, nativeScheduleOptions } from '../utils/nativeScheduleTrace';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AltitudeMode,
@@ -793,6 +794,10 @@ function Map3DViewport({
 }: Omit<GoogleMap3DSurroundingsProps, 'apiKey'>) {
   const todPreset = TIME_OF_DAY_PRESETS[timeOfDay];
   const status = useApiLoadingStatus();
+  const scheduleTrace=useMemo(()=>createNativeScheduleTrace(nativeScheduleOptions(location.search).trace),[]);
+  useEffect(()=>{scheduleTrace.mark('api-loading-status',{status:String(status)});},[status,scheduleTrace]);
+  useEffect(()=>{scheduleTrace.mark('viewport-mount');return()=>scheduleTrace.mark('viewport-unmount');},[scheduleTrace]);
+
   const map3dRef = useRef<Map3DRef | null>(null);
   const [restored]=useState(()=>readPose(initialPose));
   const [initialCam]=useState(()=>{
