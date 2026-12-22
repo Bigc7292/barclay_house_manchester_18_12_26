@@ -5,9 +5,9 @@ import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/b
 
 // Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
 export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
-export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-packed.glb';
+export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v2-packed.glb';
 export function canonicalNativeAssetForSearch(search:string){
-  return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22072228,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
+  return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22419144,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
 }
 export const nativeAsset = '/hybrid/heritage-depth.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{

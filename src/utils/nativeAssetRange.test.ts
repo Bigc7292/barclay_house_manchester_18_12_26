@@ -64,3 +64,11 @@ test('canonical native validates one 192 KiB range without eager full fetch',asy
  assert.equal(call.mock.callCount(),1);
  assert.deepEqual(call.mock.calls[0].arguments[1],{signal,headers:{Range:'bytes=0-196607'}});
 });
+test('geometry v2 native validates one 192 KiB range without eager full fetch',async t=>{
+ const packed=readFileSync('public/hybrid/canonical-review/native-scene-v2-packed.glb');
+ const response=new Response(Uint8Array.from(packed.subarray(0,196608)),{status:206,headers:{'Content-Range':'bytes 0-196607/'+packed.length}});
+ const call=t.mock.method(globalThis,'fetch',async()=>response);
+ assert.equal(await preflightNativeAsset('https://example.test/hybrid/canonical-review/native-scene-v2-packed.glb',signal,196608),22419144);
+ assert.equal(call.mock.callCount(),1);
+ assert.deepEqual(call.mock.calls[0].arguments[1],{signal,headers:{Range:'bytes=0-196607'}});
+});

@@ -1,0 +1,135 @@
+{
+  "gate": "isolated geometry only; no current as-built depth/material/installed sash claim, no browser/native release",
+  "mask": {
+    "asset": "upper-registration-e1-review.glb",
+    "sourceSha256": "054b5de6f78b469cb9f4d0312a857a050aa60bad0be76ac3b1765e9338f09b28",
+    "mesh": 38,
+    "primitive": 0,
+    "expectedTriangles": 6,
+    "triangles": [
+      2,
+      3
+    ],
+    "retainedOrdinals": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "originalTriangleTriples": [
+      [
+        6,
+        7,
+        8
+      ],
+      [
+        9,
+        10,
+        11
+      ]
+    ]
+  },
+  "drawingStructuralWidth_m": 1.065,
+  "drawingStructuralHeight_m": 1.75,
+  "wallEndpointsXZ": [
+    [
+      9.931382179260254,
+      -7.53391170501709
+    ],
+    [
+      4.489017486572266,
+      -4.341068744659424
+    ]
+  ],
+  "wallLength_m": 6.309800283505202,
+  "selected": [
+    {
+      "id": "W-F3-34",
+      "fractionFromWingNorth": 0.15,
+      "assetCenterXZ": [
+        9.115027475357056,
+        -7.05498526096344
+      ]
+    },
+    {
+      "id": "W-F3-35",
+      "fractionFromWingNorth": 0.7600000000000001,
+      "assetCenterXZ": [
+        5.795185012817382,
+        -5.107351055145264
+      ]
+    }
+  ],
+  "floorSillHeadApprox_m": [
+    13.880570175438596,
+    15.630570175438596
+  ],
+  "inferredRevealSillProjection_m": [
+    0.11,
+    0.07
+  ],
+  "triangleCount": 202,
+  "stats": {
+    "North wing short return substrate (F3 pair review)": {
+      "triangles": 14,
+      "minArea_m2": 2.2101034046686725,
+      "minUV0Area": 0.24556712806224823
+    },
+    "North wing short return W-F3-34 inferred reveal": {
+      "triangles": 6,
+      "minArea_m2": 0.05857487034586484,
+      "minUV0Area": 0.006508332677185535
+    },
+    "North wing short return W-F3-34 projecting sill": {
+      "triangles": 12,
+      "minArea_m2": 0.006300051265158365,
+      "minUV0Area": 0.000699999975040555
+    },
+    "North wing short return W-F3-34 2x3 drawn replacement frame": {
+      "triangles": 64,
+      "minArea_m2": 0.007543903470786647,
+      "minUV0Area": 0.03017600253224373
+    },
+    "North wing short return W-F3-34 glass bay closed study": {
+      "triangles": 12,
+      "minArea_m2": 0.12290421377498567,
+      "minUV0Area": 0.013656035996973515
+    },
+    "North wing short return W-F3-35 inferred reveal": {
+      "triangles": 6,
+      "minArea_m2": 0.05857487034586484,
+      "minUV0Area": 0.006508332677185535
+    },
+    "North wing short return W-F3-35 projecting sill": {
+      "triangles": 12,
+      "minArea_m2": 0.0063000453151035975,
+      "minUV0Area": 0.000699999975040555
+    },
+    "North wing short return W-F3-35 2x3 drawn replacement frame": {
+      "triangles": 64,
+      "minArea_m2": 0.007543896890320891,
+      "minUV0Area": 0.03017600253224373
+    },
+    "North wing short return W-F3-35 glass bay closed study": {
+      "triangles": 12,
+      "minArea_m2": 0.12290438387843286,
+      "minUV0Area": 0.013656035996973515
+    }
+  },
+  "wallAreaResidual_m2": -7.239828789806779e-07,
+  "wallSamples": 15473,
+  "openingSamples": 684,
+  "assets": {
+    "canal-F3-short-return-pair-overlay.glb": {
+      "sha256": "8e586bf95bcefd4ca8b5caaa75a7ab011c8a3aefb0dc26c13797fd1ff8af4477",
+      "bytes": 4152932
+    },
+    "upper-registration-e1-F3-canal-pair-study.glb": {
+      "sha256": "3defe513772d42af283daf1882e78cf1a120da931c5146f387bb726da3786720",
+      "bytes": 6725404
+    }
+  },
+  "sourceBinaryPrefixExact": true,
+  "otherMeshesExact": true,
+  "originalMaterialsAccessorsExact": true
+}

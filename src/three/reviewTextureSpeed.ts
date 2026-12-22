@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { verifiedAsset, type ReviewAsset, type ReviewManifest } from './externalFirstReview';
 import { exteriorReleaseFiles } from './exteriorRelease';
 import manifest from './reviewTextureSpeedManifest.json';
+import v2Manifest from './reviewTextureSpeedV2Manifest.json';
 
 
 
@@ -61,8 +62,8 @@ export function resolveReviewTextureUri(url:string,origin:string,expected:Readon
 }
 
 export async function createReviewTextureSpeed(bytes:ArrayBuffer,base:ReviewManifest,dispose:(root:T.Object3D)=>void,signal:AbortSignal) {
-  const packed=compactReviewManifest(base);
-  const slices=await verifiedCanonicalSlices(bytes);signal.throwIfAborted();
+  const packed=compactReviewManifest(base,v2Manifest);
+  const slices=await verifiedCanonicalSlices(bytes,v2Manifest);signal.throwIfAborted();
   const blobs=new Map<string,string>();
   try {
     for(const s of slices)blobs.set(s.uri,URL.createObjectURL(new Blob([s.bytes],{type:s.mimeType})));
@@ -71,7 +72,7 @@ export async function createReviewTextureSpeed(bytes:ArrayBuffer,base:ReviewMani
   const close=()=>{if(closed)return;closed=true;for(const url of blobs.values())URL.revokeObjectURL(url);blobs.clear();};
   async function load(asset:ReviewAsset,signal:AbortSignal):Promise<T.Group>{
     if(closed)throw Error('Review-speed session closed');
-    const m=manifest.assets.find(x=>x.derivative.url===asset.url);
+    const m=v2Manifest.assets.find(x=>x.derivative.url===asset.url);
     if(!m)return verifiedAsset(asset,signal);
     if(m.derivative.sha256!==asset.sha256||m.derivative.bytes!==asset.bytes)throw Error('Review-speed derivative mismatch');
     const response=await fetch(asset.url,{signal});

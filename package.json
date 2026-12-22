@@ -4,12 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/prepare-map.mjs && node scripts/verify-canonical-integrated.mjs && vite --port=3000 --host=0.0.0.0",
-    "build": "node scripts/prepare-map.mjs && node scripts/verify-canonical-integrated.mjs && vite build",
+    "dev": "node scripts/prepare-map.mjs && node scripts/verify-canonical-integrated.mjs && node scripts/verify-canonical-geometry-v2.mjs && vite --port=3000 --host=0.0.0.0",
+    "build": "node scripts/prepare-map.mjs && node scripts/verify-canonical-integrated.mjs && node scripts/verify-canonical-geometry-v2.mjs && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "node scripts/prepare-map.mjs && node scripts/verify-canonical-integrated.mjs && node --import tsx --test src/data/*.test.ts src/three/*.test.ts src/utils/*.test.ts"
+    "test": "node scripts/prepare-map.mjs && node scripts/verify-canonical-integrated.mjs && node scripts/verify-canonical-geometry-v2.mjs && node --import tsx --test src/data/*.test.ts src/three/*.test.ts src/utils/*.test.ts"
   },
   "dependencies": {
     "3d-tiles-renderer": "^0.5.4",
