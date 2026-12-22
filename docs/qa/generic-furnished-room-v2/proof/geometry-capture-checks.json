@@ -1,0 +1,67 @@
+{
+  "counts": {
+    "train": 20,
+    "val": 5,
+    "test": 5,
+    "relight-diagnostic": 2
+  },
+  "unique_main_camera_centers": 30,
+  "minimum_held_out_to_train_m": 0.4856840274396556,
+  "image_bytes": 4010363,
+  "verified_images": 32,
+  "image_size": [
+    480,
+    360
+  ],
+  "scene_object_pixel_totals": {
+    "floor": 538267,
+    "ceiling": 415589,
+    "west wall": 459002,
+    "south wall": 628427,
+    "north wall": 522896,
+    "rug": 508587,
+    "sofa base": 123408,
+    "sofa back": 639442,
+    "sofa arm left": 137864,
+    "sofa arm right": 97823,
+    "seat left": 72263,
+    "seat right": 58559,
+    "cushion ochre": 66290,
+    "cushion rust": 35961,
+    "coffee table top": 141701,
+    "table support A": 45810,
+    "table support B": 42171,
+    "closed paper book": 4245,
+    "closed book cover": 14231,
+    "console": 36555,
+    "console cap": 8719,
+    "ceramic": 2926,
+    "console decoration": 904,
+    "lamp stand": 48806,
+    "lamp shade": 224824,
+    "north framed field": 13870,
+    "north abstract panel": 57687,
+    "south shelf": 42463,
+    "shelf object red": 3949,
+    "shelf object blue": 6017,
+    "east wall": 488174,
+    "bench seat": 16450,
+    "bench base": 13763,
+    "lamp foot": 11957
+  },
+  "same_pose_relight": [
+    {
+      "center": "c11",
+      "changed_pixel_fraction": 1.0,
+      "mean_absolute_RGB_8bit": 20.832330246913582
+    },
+    {
+      "center": "c23",
+      "changed_pixel_fraction": 1.0,
+      "mean_absolute_RGB_8bit": 22.651876929012346
+    }
+  ],
+  "manifestSha256": "0d75aa2f44684df5f4933709fa547fe9ec16118ef9c93609ced2d96b44f1ea64",
+  "transformsSha256": "081316543ce0a6b8007f193d2a3fb4c42829ce169a5c5523e9b128c4e0d45516",
+  "qualification": "CPU analytic synthetic dataset only; no training or photorealism result"
+}

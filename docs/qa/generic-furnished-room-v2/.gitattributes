@@ -1,0 +1,4 @@
+generate.py -text whitespace=cr-at-eol,-blank-at-eof
+validate.py -text whitespace=cr-at-eol
+dataset/** -text whitespace=cr-at-eol
+proof/** -text whitespace=cr-at-eol
