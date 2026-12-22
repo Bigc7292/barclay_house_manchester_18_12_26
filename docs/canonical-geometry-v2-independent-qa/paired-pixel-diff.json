@@ -1,0 +1,202 @@
+[
+  {
+    "scene": "front",
+    "tod": "noon",
+    "changed": 5900,
+    "bbox": [
+      452,
+      530,
+      900,
+      604
+    ],
+    "over2": 4339,
+    "max": 55
+  },
+  {
+    "scene": "entrance",
+    "tod": "noon",
+    "changed": 41892,
+    "bbox": [
+      0,
+      263,
+      392,
+      632
+    ],
+    "over2": 34942,
+    "max": 95,
+    "protected_rois": {
+      "left shoulder fleck": {
+        "changed": 0,
+        "max": 0
+      },
+      "right shoulder fleck": {
+        "changed": 0,
+        "max": 0
+      },
+      "portal": {
+        "changed": 0,
+        "max": 0
+      },
+      "WFG10": {
+        "changed": 0,
+        "max": 0
+      }
+    }
+  },
+  {
+    "scene": "east",
+    "tod": "noon",
+    "changed": 1516,
+    "bbox": [
+      1097,
+      280,
+      1194,
+      523
+    ],
+    "over2": 1435,
+    "max": 160
+  },
+  {
+    "scene": "canal",
+    "tod": "noon",
+    "changed": 1452,
+    "bbox": [
+      506,
+      365,
+      708,
+      550
+    ],
+    "over2": 1369,
+    "max": 170
+  },
+  {
+    "scene": "canal-close",
+    "tod": "noon",
+    "changed": 3070,
+    "bbox": [
+      428,
+      306,
+      705,
+      607
+    ],
+    "over2": 2913,
+    "max": 170
+  },
+  {
+    "scene": "notch-close",
+    "tod": "noon",
+    "changed": 9644,
+    "bbox": [
+      363,
+      113,
+      1147,
+      589
+    ],
+    "over2": 9278,
+    "max": 166,
+    "target_changes": 9368,
+    "off_target_changes": 276,
+    "off_target_over2": 19,
+    "off_target_max": 40
+  },
+  {
+    "scene": "front",
+    "tod": "night",
+    "changed": 5484,
+    "bbox": [
+      439,
+      405,
+      900,
+      604
+    ],
+    "over2": 3403,
+    "max": 31
+  },
+  {
+    "scene": "entrance",
+    "tod": "night",
+    "changed": 39324,
+    "bbox": [
+      0,
+      55,
+      1185,
+      632
+    ],
+    "over2": 22354,
+    "max": 44,
+    "protected_rois": {
+      "left shoulder fleck": {
+        "changed": 0,
+        "max": 0
+      },
+      "right shoulder fleck": {
+        "changed": 0,
+        "max": 0
+      },
+      "portal": {
+        "changed": 0,
+        "max": 0
+      },
+      "WFG10": {
+        "changed": 0,
+        "max": 0
+      }
+    }
+  },
+  {
+    "scene": "east",
+    "tod": "night",
+    "changed": 1516,
+    "bbox": [
+      1097,
+      278,
+      1191,
+      522
+    ],
+    "over2": 1434,
+    "max": 75
+  },
+  {
+    "scene": "canal",
+    "tod": "night",
+    "changed": 1491,
+    "bbox": [
+      435,
+      352,
+      943,
+      555
+    ],
+    "over2": 1415,
+    "max": 102
+  },
+  {
+    "scene": "canal-close",
+    "tod": "night",
+    "changed": 3083,
+    "bbox": [
+      332,
+      316,
+      1031,
+      608
+    ],
+    "over2": 2964,
+    "max": 105
+  },
+  {
+    "scene": "notch-close",
+    "tod": "night",
+    "changed": 9887,
+    "bbox": [
+      370,
+      113,
+      1167,
+      587
+    ],
+    "over2": 9572,
+    "max": 106,
+    "target_changes": 9373,
+    "off_target_changes": 514,
+    "off_target_over2": 243,
+    "off_target_max": 23
+  }
+]
