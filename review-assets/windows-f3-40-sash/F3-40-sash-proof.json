@@ -1,0 +1,71 @@
+{
+  "sourceGeometryExact": true,
+  "sourceBinaryPrefixExact": true,
+  "sourceMaterialsImagesExact": true,
+  "originalNodeCount": 61,
+  "addedNodeCount": 5,
+  "projectedOpenSourceHits": 0,
+  "projectedClosedSuffixHits": 15251,
+  "sampleCount": 15251,
+  "newTriangles": 582,
+  "stats": {
+    "East reentrant W-F3-40 drawn 2+1+2 replacement frame": {
+      "triangles": 380,
+      "minArea": 0.0001209882165367021,
+      "minUVArea": 0.0004839999892283231,
+      "minNormalDot": 0.00024197642806744605
+    },
+    "East reentrant W-F3-40 closed lower sash profiles": {
+      "triangles": 96,
+      "minArea": 0.005352442789241814,
+      "minUVArea": 0.021410400047898293,
+      "minNormalDot": 0.010704885712727746
+    },
+    "East reentrant W-F3-40 top vent grille horizontal slats": {
+      "triangles": 64,
+      "minArea": 0.0004179753494781835,
+      "minUVArea": 0.0016719999257475138,
+      "minNormalDot": 0.000835950698956367
+    },
+    "East reentrant W-F3-40 recessed vent backing": {
+      "triangles": 12,
+      "minArea": 0.00941803717308783,
+      "minUVArea": 0.03767260164022446,
+      "minNormalDot": 0.01883607458238861
+    },
+    "East reentrant W-F3-40 glass bay closed study": {
+      "triangles": 30,
+      "minArea": 0.12858416787900198,
+      "minUVArea": 0.12858405709266663,
+      "minNormalDot": 0.25716833898300906
+    }
+  },
+  "localBounds": [
+    [
+      -3.6152649556448396e-07,
+      2.7309555683530107e-07,
+      -0.11000034349615963
+    ],
+    [
+      2.968000850518572,
+      2.079999243127295,
+      -0.05499949097060516
+    ]
+  ],
+  "sourceSha256": "50bcc875a45ae8bc86e4a166af060297bc170c35e81b3ed85e1935f1c497251b",
+  "candidateSha256": "2645af57fbca4b4691005f2b347ddcd1d996bf6eee18449a3219663131206d91",
+  "bytes": 6847084,
+  "openingWidth_m": 2.968,
+  "openingHeight_m": 2.08,
+  "frameFront_m": -0.055,
+  "glassOffset_m": -0.103,
+  "revealBack_m": -0.11,
+  "paneCount": 15,
+  "closedSashGroupCount": 3,
+  "grilleSlots": 6,
+  "frameMajorGroup": "2+1+2",
+  "projectedArea_m2": 6.17344,
+  "drawing67D": "d10d44030a1506b756e6f5ef55fc4e42cdd0be22c3a6939cb471eb9481073198",
+  "schedulePD_D": "8469484e24b9f203dfe8a4c73e75c8786401042816ccbbfe30b1edecc6f79b3e",
+  "phase": "proposed closed design only; exact installation, profile depths and vent function unverified"
+}
