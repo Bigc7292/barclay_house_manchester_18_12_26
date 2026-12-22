@@ -48,6 +48,40 @@ export function northInteriorPath(trial:string|null) {
   const inset=2; // Diagnostic width only; does not describe a measured structure.
   return yardRing([[westX,westZ],[eastX,eastZ],[eastX,eastZ+inset],[westX,westZ+inset]]);
 }
+// Bounded rear seam clearance, separate from the footprint and yard. Tested
+// against the native renderer (192, 180, 166 and 213 degree views). Widths
+// are display offsets, not surveyed boundaries; the towpath is not flattened.
+export function rearSeamPaths(){
+  const paths: ReturnType<typeof yardRing>[]=[];
+  for(const i of [9,10]){
+    const [x,z]=BARCLAY_FOOTPRINT_XZ[i],[xx,zz]=BARCLAY_FOOTPRINT_XZ[i+1];
+    const dx=xx-x,dz=zz-z,len=Math.hypot(dx,dz),tx=dx/len,tz=dz/len,nx=-tz,nz=tx;
+    const p=(s:number,o:number):[number,number]=>[x+s*tx+o*nx,z+s*tz+o*nz];
+    paths.push(yardRing([p(.38,-1.2),p(len-.38,-1.2),p(len-.38,.55),p(.38,.55)]));
+  }
+  for(const i of [9,11,10]){
+    const [x,z]=BARCLAY_FOOTPRINT_XZ[i];
+    paths.push(yardRing(Array.from({length:8},(_,j)=>[x+.48*Math.cos(j*Math.PI/4),z+.48*Math.sin(j*Math.PI/4)])));
+  }
+  // The last 2 m of the east flank meets the rear at vertex 9. Keep this
+  // small terminal strip distinct from the service passage / access recess.
+  const [x,z]=BARCLAY_FOOTPRINT_XZ[8],[xx,zz]=BARCLAY_FOOTPRINT_XZ[9];
+  const dx=xx-x,dz=zz-z,len=Math.hypot(dx,dz),tx=dx/len,tz=dz/len,nx=-tz,nz=tx;
+  const p=(s:number,o:number):[number,number]=>[x+s*tx+o*nx,z+s*tz+o*nz];
+  paths.push(yardRing([p(len-2,-1),p(len,-1),p(len,.55),p(len-2,.55)]));
+  return paths;
+}
+
+// Optional, incomplete western yard rear-wall diagnostic, not a released
+// removal. OSM 100646688 and 449235693 bound this strip: retain a 0.40m
+// margin south of the mapped towpath centreline and >1m from west end.
+export function westRearWallTrialPaths(){
+  const south=(x:number)=>-15.48+(x+23.24)*(-15.8+15.48)/(-36.7+23.24)+.45;
+  const north=(x:number)=>-16.96+(x+22.88)*(-17.24+16.96)/(-35.43+22.88)+.40;
+  return [[-24.2,-28.2],[-28,-31.9],[-31.7,-35.65]].map(([l,r])=>
+    yardRing([[l,south(l)],[r,south(r)],[r,north(r)],[l,north(l)]]));
+}
+
 // Keep clear of the apartment block, canal towpath and street gate.
 export function yardEdges(){
   return yardRing([[-36.15,-14.8],[-32.15,-14.8],[-32.15,5.4],
@@ -78,7 +112,7 @@ function paving(lib:NativeLibrary){
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
@@ -93,6 +127,10 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
     const [x,z]=BARCLAY_FOOTPRINT_XZ[11];
     const [u,v]=BARCLAY_FOOTPRINT_XZ[10];
     rings.push(yardRing([[x,z],[u,v],[u,v+2],[x,z+2]]));
+  }
+  if(rearSeam && northTrial==='full'){
+    rings.push(...rearSeamPaths());
+    if(westRear && trial==='clean')rings.push(...westRearWallTrialPaths());
   }
   // Display clearance only. Follow the two east wall segments separately
   // so the recessed access between them stays outside the masks.
