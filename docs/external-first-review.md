@@ -27,3 +27,12 @@ NO-GO staging PR / final Condition-2 or as-built claims. Await 12982-14 Rev D, M
  
 ## Glazing QA follow-up
 Render shows rear prototype panes overly dark/mottled, and at night near-zero warm windows relative to baseline side. Verified runtime classifier in src/three/refurbishment.ts only adds material names starting "Glass" to exterior lighting pipeline; new names "Rear review E9 glass", "Rear review E10 glass" do not match. This is a concrete implementation discrepancy; repeated glazing texture within panes also warrants visual comparison at newly corrected massing. No adjustment to original shader or maps made in this review. Next pass classify only new rear glazing into the existing day/night pipeline, validate controlled pane variation and avoid repeated specular baked highlights. Fix footprint first; no release of this candidate.
+ 
+## Final actual viewer QA
+- Tested six fixed Front/Entrance/Canal Noon/Night views, all candidate-ready; no shader/runtime errors (favicon 404 only). Existing shoulder flecks remain; no new visible flecks. Front change local to studied arch.
+- Iris Xe hardware ANGLE D3D11 orbit 60.63 rAF FPS vs baseline 60.76. 390x844 emulated two-finger pinch works; physical cellular phone not tested. G13 share roundtrip exact incl externalReview=1.
+- Three repeat visits all 8 assets HTTP 304: 127B header overhead each, 1016B aggregate, zero repeat GLB payload.
+- Candidate scene-ready ms Front Noon 24607 initial, Night 10746; Entrance Noon 4718 Night 5099; Canal Noon 6066 Night 5204. Warm Front 4493/3404/4511 median 4493ms; including settle median 5704ms vs baseline 2686ms. Local dev under concurrent load, NOT production/mobile measurements. Cold/warm load regression needs optimized re-test.
+- Native offline combined rear/east derivative 23,253,544 bytes SHA256 77e243fdab89f306374e04af5a23f6e29516c1a8cd92160ecc24f938a4727da2; live Maps unchanged.
+- GO isolated local visual inspection; NO-GO staging PR. User can open http://127.0.0.1:5368/?space=building&preset=front&tod=noon&model=project&externalReview=1 while local review server is running.
+- Comparison contact sheets: sibling viewergate/FINAL_CONTACT_SHEETS/contact-sheet-noon.png and contact-sheet-night.png. Rear site/roof diagnostic: sibling rearcanal/REAR-SITE-ROOF-REGISTRATION-DIAGNOSTIC.png.
