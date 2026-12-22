@@ -35,7 +35,7 @@ const proxy=String.raw`
   slotGroup.userData.captureSource='original procedural proxy';
   if(opts.proceduralFallback && opts.hideFallbackOnLoad!==false) opts.proceduralFallback.visible=false;
   if(opts.clipPlane) attachClipPlaneToRoot(slotGroup,opts.clipPlane);
-  opts.onLoaded?.(slotGroup,spec,new THREE.Vector3(w,h,d));
+  queueMicrotask(()=>{ if(!opts.isDisposed?.()) opts.onLoaded?.(slotGroup,spec,new THREE.Vector3(w,h,d)); });
   return slotGroup;
 `;
 export function rightsTransform(code,id) {
@@ -65,3 +65,4 @@ export function rightsTransform(code,id) {
   }
   return null;
 }
+
