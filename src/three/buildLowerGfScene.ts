@@ -35,6 +35,8 @@ import {
   createTvAmbientTexture,
 } from './lowerGfTextures';
 
+import { createG13KitchenMaps, G13_SPLASHBACK, kitchenMetricUv, type KitchenFinish } from './g13KitchenFinishes';
+
 import { resolveWindowBackdropSide } from './interactiveProps';
 import {
   applyTvChannelState,
@@ -490,6 +492,33 @@ export function buildLowerGfScene(options: {
       metalness: 0.1,
     })
   );
+
+  // Independent, proposed G.13 kitchen finishes. Keep all shared materials untouched.
+  const makeG13KitchenMat = (finish: KitchenFinish) => {
+    const maps = createG13KitchenMaps(finish, isMobile, maxAnisotropy);
+    const material = track(new THREE.MeshStandardMaterial({
+      map: track(maps.albedo),
+      normalMap: track(maps.normal),
+      roughnessMap: track(maps.roughness),
+      roughness: 1,
+      metalness: 0,
+      normalScale: new THREE.Vector2(0.5, 0.5),
+    }));
+    material.name = `G13_Kitchen_${finish}`;
+    return material;
+  };
+  const g13KitchenCabMat = makeG13KitchenMat('carcass');
+  const g13KitchenDoorMat = makeG13KitchenMat('door');
+  const kitchenSplashbackMat = makeG13KitchenMat('splashback');
+  const g13KitchenGeoCache = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
+  const g13KitchenUv = (geo: THREE.BufferGeometry) => {
+    let mapped = g13KitchenGeoCache.get(geo);
+    if (!mapped) {
+      mapped = track(kitchenMetricUv(track(geo)));
+      g13KitchenGeoCache.set(geo, mapped);
+    }
+    return mapped;
+  };
 
   const quartzCounterMat = track(
     new THREE.MeshStandardMaterial({
@@ -1990,6 +2019,10 @@ export function buildLowerGfScene(options: {
       }
 
       case 'kitchen_counter': {
+        const isG13Kitchen = f.id === 'g13_kitchen' && f.roomId === 'g13_living';
+        const cabinetMat = isG13Kitchen ? g13KitchenCabMat : kitchenCabMat;
+        const doorMat = isG13Kitchen ? g13KitchenDoorMat : kitchenDoorMat;
+        const cabinetGeometry = (geo: THREE.BufferGeometry) => isG13Kitchen ? g13KitchenUv(geo) : geo;
         const len = f.lengthM ?? (f.scale ? f.scale[0] : 1.0);
         const variant = f.variant ?? 'full';
         addShadow(len + 0.08, 0.72);
@@ -2032,8 +2065,8 @@ export function buildLowerGfScene(options: {
           const segHasSink = hasSink && sa <= sinkX - 0.24 && sb >= sinkX + 0.24;
 
           addPart(
-            createBevelBoxGeo(segLen, segHasSink ? 0.6 : 0.76, 0.59, 0.008, 0.004),
-            kitchenCabMat,
+            cabinetGeometry(createBevelBoxGeo(segLen, segHasSink ? 0.6 : 0.76, 0.59, 0.008, 0.004)),
+            cabinetMat,
             segCx,
             segHasSink ? 0.4 : 0.48,
             -0.01,
@@ -2041,7 +2074,7 @@ export function buildLowerGfScene(options: {
           );
           if (segLen >= 0.08) {
             for (const sx of [sa + 0.012, sb - 0.012]) {
-              addPart(new THREE.BoxGeometry(0.022, 0.76, 0.61), kitchenCabMat, sx, 0.48, 0);
+              addPart(cabinetGeometry(new THREE.BoxGeometry(0.022, 0.76, 0.61)), cabinetMat, sx, 0.48, 0);
             }
             addPart(
               new THREE.BoxGeometry(Math.max(0.06, segLen - 0.02), 0.1, 0.54),
@@ -2057,8 +2090,8 @@ export function buildLowerGfScene(options: {
             for (let di = 0; di < doorCount; di++) {
               const dx = sa + 0.015 + (di + 0.5) * ((segLen - 0.03) / doorCount);
               addPart(
-                createBevelBoxGeo(doorW, 0.74, 0.022, 0.005, 0.003),
-                kitchenDoorMat,
+                cabinetGeometry(createBevelBoxGeo(doorW, 0.74, 0.022, 0.005, 0.003)),
+                doorMat,
                 dx,
                 0.48,
                 0.305
@@ -2173,12 +2206,24 @@ export function buildLowerGfScene(options: {
             -0.315
           );
 
+          // G.13 only: neat wall-mounted satin splashback on the existing full-worktop span.
+          // The full-height cooker slot has already been removed from topSpans.
+          if (isG13Kitchen && hasSink && topLen >= 0.48) {
+            const { bottom, top, backZ, depth, endInset } = G13_SPLASHBACK;
+            const panel = addPart(
+              g13KitchenUv(new THREE.BoxGeometry(topLen - endInset * 2, top - bottom, depth)),
+              kitchenSplashbackMat, topCx, (bottom + top) / 2, backZ + depth / 2
+            );
+            panel.name = 'G13_Kitchen_Splashback';
+            panel.castShadow = false;
+          }
+
           // Upper wall cabinets + under-cabinet LED task strip along sink run (clear of tall cooker hood bay)
           if (hasSink && topLen >= 0.48) {
             const cabLen = Math.max(0.42, topLen - 0.04);
             addPart(
-              createBevelBoxGeo(cabLen, 0.56, 0.3, 0.008, 0.004),
-              kitchenCabMat,
+              cabinetGeometry(createBevelBoxGeo(cabLen, 0.56, 0.3, 0.008, 0.004)),
+              cabinetMat,
               topCx,
               1.72,
               -0.155
