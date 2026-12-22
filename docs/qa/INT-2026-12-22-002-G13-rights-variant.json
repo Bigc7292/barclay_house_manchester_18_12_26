@@ -56,7 +56,7 @@
     },
     {
       "path": "scripts/qa/g13-rights-capture.mjs",
-      "sha256": "55b3697a27de4a3b73111d89f17a9b9ebf29e44af9a88545893b9cc81bf5acae",
+      "sha256": "1d7a1ffae3d9a5679794c81f0c5a79d4c0a78eb6d34344bf32891822e53ab6f3",
       "status": "local synthetic capture, neutral backdrop and default-deny import policy"
     }
   ],

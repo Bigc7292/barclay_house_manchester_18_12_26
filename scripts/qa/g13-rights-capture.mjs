@@ -21,6 +21,7 @@ const qaScriptSha256 = fileHash(await fs.readFile('scripts/qa/g13-rights-capture
 await fs.mkdir(out, { recursive:true });
 assert.ok(!(await fs.readdir(out)).some(f=>f.endsWith('.png')||f==='journal.json'||f==='capture-metadata.json'),'Output already contains dataset evidence; choose a fresh folder');
 const start=Date.now();
+const deadline=start+115000;
 
 // Insert only in dev server transform, never in source or production-built application.
 const marker = 'renderer.render(scene, camera);';
@@ -195,21 +196,21 @@ const server = await createServer({
   }}],
 });
 await server.listen();
-const chrome = spawn(chromePath,[ '--headless=new', '--remote-debugging-port='+debugPort, '--user-data-dir='+path.join(out,'browser-profile-'+Date.now()), '--no-first-run','--disable-extensions','--disable-background-networking','--disable-crashpad-for-testing','--enable-unsafe-swiftshader','--use-angle=swiftshader','--window-size=1024,768','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','about:blank'],{windowsHide:true,stdio:'inherit'});
+const chrome = spawn(chromePath,[ '--headless=new', '--remote-debugging-port='+debugPort, '--user-data-dir='+path.join(out,'browser-profile-'+Date.now()), '--no-first-run','--disable-extensions','--disable-background-networking','--disable-default-apps','--disable-crashpad-for-testing','--enable-unsafe-swiftshader','--use-angle=swiftshader','--window-size=1024,768','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','about:blank'],{windowsHide:true,stdio:'inherit'});
 const errors=[], assets=[], frames=[], blockedExternalOrigins=[], deniedLocalRequests=[];
 let plan=null, completed=false;
 try {
-  let targets;for(let i=0;i<100;i++){try{targets=await(await fetch('http://127.0.0.1:'+debugPort+'/json/list')).json();if(targets.some(t=>t.type==='page'))break;}catch{} await sleep(250);}
+  let targets;for(let i=0;i<100&&Date.now()<deadline;i++){try{targets=await(await fetch('http://127.0.0.1:'+debugPort+'/json/list')).json();if(targets.some(t=>t.type==='page'))break;}catch{} await sleep(250);}
   assert.ok(targets?.length,'Chrome debugging unavailable');
   const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
   let id=0;const requests=new Map();let lastAssetAt=Date.now();
   ws.onmessage=e=>{const v=JSON.parse(e.data);if(v.id){requests.get(v.id)?.(v);requests.delete(v.id);} else if(v.method==='Fetch.requestPaused'){const req=v.params.request;const local=canFetch(req.url,port);if(!local){try{const u=new URL(req.url);if(u.origin==='http://127.0.0.1:'+port)deniedLocalRequests.push(u.pathname);else blockedExternalOrigins.push(u.origin);}catch{} }ws.send(JSON.stringify({id:++id,method:local?'Fetch.continueRequest':'Fetch.failRequest',params:local?{requestId:v.params.requestId}:{requestId:v.params.requestId,errorReason:'BlockedByClient'}}));}else if(v.method==='Runtime.exceptionThrown')errors.push(v.params.exceptionDetails);else if(v.method==='Network.responseReceived'&&/\.(glb|gltf)(?:\?|$)/i.test(v.params.response.url)){assets.push({status:v.params.response.status,url:v.params.response.url});lastAssetAt=Date.now();}};
-  const call=(method,params={})=>new Promise((r,j)=>{const i=++id;const timeout=setTimeout(()=>{requests.delete(i);j(Error('CDP timeout: '+method));},180000);requests.set(i,v=>{clearTimeout(timeout);v.error?j(v.error):r(v.result);});ws.send(JSON.stringify({id:i,method,params}));});
+  const call=(method,params={})=>new Promise((r,j)=>{const i=++id;const timeout=setTimeout(()=>{requests.delete(i);j(Error('CDP timeout: '+method));},Math.max(1,Math.min(30000,deadline-Date.now())));requests.set(i,v=>{clearTimeout(timeout);v.error?j(v.error):r(v.result);});ws.send(JSON.stringify({id:i,method,params}));});
   const evaluate=async expression=>{const res=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(res.exceptionDetails)throw Error(JSON.stringify(res.exceptionDetails));return res.result.value;};
   await call('Runtime.enable');await call('Page.enable');await call('Network.enable');await call('Fetch.enable',{patterns:[{urlPattern:'http*://*',requestStage:'Request'}]});await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});
   async function navigate(unit,preset,tod){
     await call('Page.navigate',{url:`http://127.0.0.1:${port}/?space=lowergf&preset=${preset}&tod=${tod}&model=project&unit=${unit}&walk=1`});
-    let status;for(let i=0;i<100;i++){try{status=await evaluate('globalThis.__g13DenseQa?.status()');if(status?.ready&&status.preset===preset&&status.timeOfDay===tod&&Date.now()-lastAssetAt>5000)break;}catch{} await sleep(1200);}
+    let status;for(let i=0;i<75&&Date.now()<deadline;i++){try{status=await evaluate('globalThis.__g13DenseQa?.status()');if(status?.ready&&status.preset===preset&&status.timeOfDay===tod&&Date.now()-lastAssetAt>5000)break;}catch{} await sleep(1200);}
     assert.ok(transformed&&status?.ready&&status.preset===preset&&status.timeOfDay===tod,'Hydration failed: '+JSON.stringify(status));
     console.log('hydrated',preset,tod);
   }
@@ -234,7 +235,7 @@ try {
     const centers=[train[0],train[Math.floor(train.length/2)],train.at(-1),hold[0]];
     poses=poses.filter(p=>centers.includes(p.centerId)&&(p.id.endsWith('-a0')||p.id.endsWith('-a2')));assert.equal(poses.length,8);
   }
-  for(const pose of poses)await capture(pose.id,pose);
+  for(const pose of poses){assert.ok(Date.now()<deadline,'Bounded smoke time limit');await capture(pose.id,pose);}
   const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');
   const sig=JSON.stringify(frames[0].lights);assert.ok(frames.every(f=>JSON.stringify(f.lights)===sig&&f.timeOfDay==='noon'&&f.backdropAudit.remainingStreetPhotoMaterialReferences===0));
   assert.equal(new Set(frames.slice(0,-1).map(f=>f.sha256)).size,poses.length,'duplicate view render');
@@ -247,3 +248,4 @@ try {
   await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({complete:true,frames:frames.length,elapsedMs:Date.now()-start},null,2));
   ws.close();
 }finally{if(!completed){await fs.writeFile(path.join(out,'failed-metadata.json'),JSON.stringify({mode,complete:false,elapsedMs:Date.now()-start,frames,errors,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));}chrome.kill();await server.close();}
+
