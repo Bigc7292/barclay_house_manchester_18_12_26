@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';import path from 'node:path';import {spawn} from 'node:child_process';import {Gate,find,safePath,networkFailure,compileGate} from './gate-core.mjs';
 const args=Object.fromEntries(process.argv.slice(2).map(x=>x.replace(/^--/,'').split(/=(.*)/s).slice(0,2)));
 if(args['run-approved']!=='yes'||!/^([a-f0-9]{40})$/.test(args.commit??'')||!/^dpl_[a-zA-Z0-9]+$/.test(args.deployment??'')||!['desktop','mobile'].includes(args.mode)||!args.out)throw Error('PREPARED ONLY. Requires explicit approved exact production deployment, --run-approved=yes --commit=<40hex> --deployment=dpl_... --mode=desktop|mobile --out=<new directory>. Confirm public alias separately.');
-const mobile=args.mode==='mobile',w=mobile?390:1360,h=mobile?844:850,origin='https://barclayhousemanchestergf.vercel.app/',host=new URL(origin).hostname,port=mobile?9532:9531,out=path.resolve(args.out);
+const baseline=args.baseline==='yes';if(baseline&&(args.commit!=='252c4517e5b141bf3dd29cc6f89ca5688635904f'||args.deployment!=='dpl_17tied8YjVM15ppHXdiWiNR5QTn4'))throw Error('Baseline identity mismatch');const mobile=args.mode==='mobile',w=mobile?390:1360,h=mobile?844:850,origin='https://barclayhousemanchestergf.vercel.app/',host=new URL(origin).hostname,port=mobile?9532:9531,out=path.resolve(args.out);
 await fs.mkdir(out,{recursive:false}); // unique directory, refuse reuse
-const g=new Gate(), start=Date.now(), deadline=start+120000, stats={deployment:args.deployment,commit:args.commit,mode:args.mode,viewport:[w,h],epochUtc:new Date(start).toISOString(),responses:{},assetRequests:[],errors:[],steps:[],shots:[],outcome:'HOLD'};
+const g=new Gate(), start=Date.now(), deadline=start+120000, stats={deployment:args.deployment,commit:args.commit,mode:args.mode,baseline,viewport:[w,h],epochUtc:new Date(start).toISOString(),responses:{},assetRequests:[],errors:[],steps:[],shots:[],outcome:'HOLD'};
 let browser,ws,seq=0,stage='startup',reqs=new Map(),pending=new Map(),closing=false;
 const left=()=>Math.max(0,deadline-Date.now()),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const write=async()=>{stats.elapsedMs=Date.now()-start;stats.events=g.events;await fs.writeFile(path.join(out,'sanitized-qa.json'),JSON.stringify(stats,null,2));};
@@ -19,7 +19,7 @@ const awaitEvent=(kind,after,p,label,ms=55000)=>g.wait(es=>find(es,kind,after,p)
 // This function runs in the app document. No full DOM dumps, no request URLs or secrets.
 function pageObserver(){
  const send=(kind,data={})=>{try{window.__bhqa(JSON.stringify({kind,t:performance.now(),...data}));}catch{}};
- let currentMap=null,scheduled=false,lastState='',lastFrame=performance.now(),lastGapEmit=0;
+ let currentMap=null,scheduled=false,lastState='',prevReady=false,lastFrame=performance.now(),lastGapEmit=0;
  function rf(t){const dt=t-lastFrame;lastFrame=t;if(dt>250&&t-lastGapEmit>500){lastGapEmit=t;send('raf-gap',{duration:dt})}requestAnimationFrame(rf)};requestAnimationFrame(rf);
  try{new PerformanceObserver(list=>{for(const e of list.getEntries()){if(e.name.startsWith('bh-exterior:'))send('mark',{name:e.name,ms:e.startTime,detail:e.detail})}}).observe({type:'mark',buffered:true})}catch{}
  try{new PerformanceObserver(list=>{for(const e of list.getEntries())if(e.duration>=100)send('longtask',{duration:e.duration,start:e.startTime})}).observe({type:'longtask',buffered:true})}catch{}
@@ -31,7 +31,7 @@ function pageObserver(){
   const statuses=Array.from(document.querySelectorAll('[role=status]')).map(e=>e.innerText??'');
   const bad=statuses.some(t=>/could not load|3d unavailable|failed|error/i.test(t));
   const statusLoading=statuses.some(t=>/preparing|loading/i.test(t));
-  const value={space:q.get('space'),model:q.get('model'),preset:q.get('preset'),tod:q.get('tod'),map:!!m,canvas,guard,bad,statusLoading,width:innerWidth,coarse:matchMedia('(pointer:coarse)').matches,memory:navigator.deviceMemory??null};
+  const ready=!!document.querySelector('[data-scene-ready="true"]')&&q.get('space')==='building'&&canvas;if(ready&&!prevReady){requestAnimationFrame(()=>requestAnimationFrame(()=>send('baseline-ready-two-raf')))}prevReady=ready;const value={ready,space:q.get('space'),model:q.get('model'),preset:q.get('preset'),tod:q.get('tod'),map:!!m,canvas,guard,bad,statusLoading,width:innerWidth,coarse:matchMedia('(pointer:coarse)').matches,memory:navigator.deviceMemory??null};
   const st=JSON.stringify(value);if(st!==lastState){lastState=st;send('state',value)}
  }
  function schedule(){if(!scheduled){scheduled=true;setTimeout(scan,80)}}
@@ -65,11 +65,10 @@ try{
  if(initialSignal.kind==='tile-milestone'&&!find(g.events,'steady',nav.n,e=>e.steady)){try{await shot('00-streaming-sample',12000)}catch(err){stats.errors.push({stage,kind:'early-compositor-sample-unavailable',reason:String(err.message).slice(0,100)});if(g.fatal)throw err}}
  const steady=await awaitEvent('steady',nav.n,e=>e.steady,'initial native steady',70000);step('cold-bare-project-steady',nav,steady);await shot('01-bare-project');
  // Only now add tracing to same document and same hostname; no model override and no second navigation.
- const trace=await evaluate("(()=>{const u=new URL(location.href);u.searchParams.set('exteriorPerf','1');history.replaceState(history.state,'',u);return true})()");if(trace!==true)throw Error('HARNESS_TRACE_NOT_SET');
+ if(!baseline){const trace=await evaluate("(()=>{const u=new URL(location.href);u.searchParams.set('exteriorPerf','1');history.replaceState(history.state,'',u);return true})()");if(trace!==true)throw Error('HARNESS_TRACE_NOT_SET');}
  if(!mobile){const c=await click('google-original',['Show Google original']);const e=await awaitEvent('state',c.n,e=>e.model==='google'&&e.map,'original UI',10000);step('google-original-ui',c,e);await sleep(500);await shot('02-google-original');}
  const c=await click('building',['Building']);const ack=await awaitEvent('state',c.n,e=>e.space==='building'&&e.canvas,'building canvas',30000);step('building-canvas',c,ack);
- const two=await awaitEvent('mark',c.n,e=>e.name.endsWith('first-model-post-two-raf'),'actual Building submission',35000);step('building-first-model-post-two-raf',c,two,{markMs:two.ms});
- const cg=compileGate(g.events,c.n,mobile);if(!cg)throw Error('COMPILE_GATE_UNEXPECTED');stats.compile=cg;await shot('03-building');
+ if(baseline){const two=await awaitEvent('baseline-ready-two-raf',c.n,()=>true,'baseline Building ready + two RAF',35000);step('building-ready-marker-post-two-raf',c,two);stats.compile='NOT_APPLICABLE_BASELINE';}else{const two=await awaitEvent('mark',c.n,e=>e.name.endsWith('first-model-post-two-raf'),'actual Building submission',35000);step('building-first-model-post-two-raf',c,two,{markMs:two.ms});const cg=compileGate(g.events,c.n,mobile);if(!cg)throw Error('COMPILE_GATE_UNEXPECTED');stats.compile=cg;}await shot('03-building');
  if(mobile){
   const a=await click('entrance',['Entrance']);const st=await awaitEvent('state',a.n,e=>e.preset==='entrance'&&e.canvas,'entrance',8000);step('entrance-ui',a,st);await sleep(600);await shot('04-entrance');
   const pos=await evaluate('(()=>{const c=document.querySelector("canvas"),r=c.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2}})()');
@@ -80,6 +79,8 @@ try{
  stats.outcome='PENDING_VISUAL_REVIEW'; // no claim automatic screenshot equals valid actual image
 }catch(error){stats.outcome='HOLD';stats.failure=String(error.message).replace(/https?:\/\/\S+/g,'[URL]').slice(0,160);process.exitCode=1}
 finally{clearInterval(operatorWatch);clearTimeout(watchdog);closing=true;try{ws?.close()}catch{}browser?.kill();await write();console.log(JSON.stringify({outcome:stats.outcome,failure:stats.failure,elapsedMs:stats.elapsedMs,steps:stats.steps,shots:stats.shots.map(x=>x.label)}));setTimeout(()=>process.exit(process.exitCode??0),2000).unref();}
+
+
 
 
 

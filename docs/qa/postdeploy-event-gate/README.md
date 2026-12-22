@@ -27,3 +27,6 @@ node .\postdeploy-event-gate.mjs --run-approved=yes --commit=<VERIFIED_40_HEX> -
 
 Do not invoke current runner to test CLI against public production. Test script uses fake events only; five assertions cover native steady arrival while streaming, independent timeout, immediate auth/quota halt, URL sanitization, and device-specific compile gate. Static JS syntax checked. A genuine host runtime overload could still cause missing observer binding events/screenshots; this is HOLD, not presumed app regression. Capture whatever network milestones exist and report gap; stop and let root determine rollback. No new public tests performed and no deployment authorization inferred from this preparation.
 
+
+### Baseline-only calibration
+Explicit --baseline=yes is allowed solely with verified 252c4517e5b141bf3dd29cc6f89ca5688635904f / dpl_17tied8YjVM15ppHXdiWiNR5QTn4. Baseline never appends exteriorPerf or expects compile markers; uses data-scene-ready and two RAF as non-equivalent baseline scheduling proxy. Actual controlled desktop/mobile baseline trial completed successfully under 120s cap; see adjacent event-baseline-trial-2026-12-22. Candidate proof still requires separate approved live run.
