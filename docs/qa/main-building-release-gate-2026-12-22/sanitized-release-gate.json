@@ -1,0 +1,597 @@
+{
+  "candidate": "db492560a80f46a956ac6672b60e29d32bb9ea05",
+  "liveBaseline": "252c451",
+  "mobile": [
+    {
+      "run": "run-2026-12-22T19-18-53-914Z",
+      "label": "initial cold gate",
+      "device": {
+        "width": 390,
+        "memory": 16,
+        "coarse": true,
+        "saveData": false,
+        "visible": true
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "phases": [
+        {
+          "name": "cold",
+          "t": 0,
+          "pass": true,
+          "wallMs": 12409,
+          "space": "building",
+          "preset": "front",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 390,
+              "h": 765,
+              "dataset": {}
+            }
+          ],
+          "routeAck": null,
+          "firstSubmission": 12838.59999999404,
+          "postTwoRaf": 12855.69999999553,
+          "marks": [
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 1160.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 1201,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 2557.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:model-load-start",
+              "ms": 2570.2999999970198,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:assets-ready",
+              "ms": 3565.0999999940395,
+              "detail": {
+                "verified": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:compile-capability",
+              "ms": 3602.0999999940395,
+              "detail": {
+                "desktop": false,
+                "extension": false,
+                "enabled": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 3603.1999999955297,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 12838.59999999404,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 12855.69999999553,
+              "detail": null
+            }
+          ],
+          "longTasks": [
+            {
+              "start": 700.6999999955297,
+              "duration": 88
+            },
+            {
+              "start": 793.6999999955297,
+              "duration": 53
+            },
+            {
+              "start": 847.0999999940395,
+              "duration": 55
+            },
+            {
+              "start": 1157.2999999970198,
+              "duration": 1420
+            },
+            {
+              "start": 2578.0999999940395,
+              "duration": 127
+            },
+            {
+              "start": 2900.89999999851,
+              "duration": 119
+            },
+            {
+              "start": 3020.7999999970198,
+              "duration": 241
+            },
+            {
+              "start": 3603.0999999940395,
+              "duration": 9236
+            }
+          ],
+          "maxRAF": 9266.5,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 1,
+              "t": 2577.5999999940395
+            }
+          ],
+          "screenshotAfterMs": 13454.29999999702
+        }
+      ],
+      "tests": [],
+      "resources": [
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "encodedBytes": 138411,
+          "ms": 16.547999999602325
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "encodedBytes": 1988,
+          "ms": 16.600999995716847
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "encodedBytes": 17150179,
+          "ms": 324.69899999705376
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "encodedBytes": 1093514,
+          "ms": 22.63200000015786
+        }
+      ],
+      "responseCounts": {
+        "cold": {
+          "200": 31,
+          "404": 2
+        }
+      },
+      "blockedFont": 1,
+      "favicon404": 2,
+      "harnessIssue": "Malformed selector expression; not app failure"
+    },
+    {
+      "run": "run-2026-12-22T19-21-37-320Z",
+      "label": "reused profile corrected touch test",
+      "device": {
+        "width": 390,
+        "memory": 16,
+        "coarse": true,
+        "saveData": false,
+        "visible": true
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "phases": [
+        {
+          "name": "cold",
+          "t": 0,
+          "pass": true,
+          "wallMs": 2973,
+          "space": "building",
+          "preset": "front",
+          "flag": null,
+          "original": null,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 390,
+              "h": 765,
+              "dataset": {}
+            }
+          ],
+          "routeAck": null,
+          "firstSubmission": 3010.10000000149,
+          "postTwoRaf": 3028.89999999851,
+          "marks": [
+            {
+              "name": "bh-exterior:building:mount",
+              "ms": 860.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-created",
+              "ms": 931.8999999985099,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:renderer-setup-ready",
+              "ms": 1121.3999999985099,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:model-load-start",
+              "ms": 1133.5,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:assets-ready",
+              "ms": 1860,
+              "detail": {
+                "verified": true
+              }
+            },
+            {
+              "name": "bh-exterior:building:compile-capability",
+              "ms": 1890.1000000014901,
+              "detail": {
+                "desktop": false,
+                "extension": false,
+                "enabled": false
+              }
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-start",
+              "ms": 1892.3000000044703,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-render-submitted",
+              "ms": 3010.10000000149,
+              "detail": null
+            },
+            {
+              "name": "bh-exterior:building:first-model-post-two-raf",
+              "ms": 3028.89999999851,
+              "detail": null
+            }
+          ],
+          "longTasks": [
+            {
+              "start": 315.8999999985099,
+              "duration": 88
+            },
+            {
+              "start": 420.70000000298023,
+              "duration": 59
+            },
+            {
+              "start": 480.70000000298023,
+              "duration": 55
+            },
+            {
+              "start": 782.5,
+              "duration": 73
+            },
+            {
+              "start": 856.3000000044703,
+              "duration": 284
+            },
+            {
+              "start": 1177.1000000014901,
+              "duration": 65
+            },
+            {
+              "start": 1247,
+              "duration": 106
+            },
+            {
+              "start": 1355.8999999985099,
+              "duration": 228
+            },
+            {
+              "start": 1892.2000000029802,
+              "duration": 1120
+            }
+          ],
+          "maxRAF": 1150.3999999999999,
+          "canvasEvents": [
+            {
+              "type": "attached",
+              "id": 1,
+              "t": 1140.7000000029802
+            }
+          ],
+          "screenshotAfterMs": 3654.89999999851
+        }
+      ],
+      "tests": [
+        {
+          "name": "warm-entrance",
+          "pass": true,
+          "ackMs": 56,
+          "screenshotMs": 1235.1000000014901,
+          "maxRAF": 18.800000000000182,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 390,
+              "h": 765,
+              "dataset": {}
+            }
+          ]
+        },
+        {
+          "name": "warm-night",
+          "pass": true,
+          "screenshotMs": 1557.9000000059605,
+          "maxRAF": 17.5,
+          "canvas": [
+            {
+              "id": 1,
+              "w": 390,
+              "h": 765,
+              "dataset": {}
+            }
+          ],
+          "tod": "night"
+        },
+        {
+          "name": "touch gestures dispatched",
+          "ms": 2506.39999999851
+        }
+      ],
+      "resources": [
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.bin",
+          "encodedBytes": 105,
+          "ms": 21.24500000354601
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.ao.json",
+          "encodedBytes": 105,
+          "ms": 19.444999998086132
+        },
+        {
+          "stage": "cold",
+          "path": "/stage/plain.glb",
+          "encodedBytes": 105,
+          "ms": 101.5899999983958
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "diskCache": false,
+          "serviceWorker": false
+        },
+        {
+          "stage": "cold",
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "encodedBytes": 105,
+          "ms": 16.57300000078976
+        }
+      ],
+      "responseCounts": {
+        "cold": {
+          "200": 31,
+          "404": 2
+        }
+      },
+      "blockedFont": 1,
+      "favicon404": 2,
+      "harnessIssue": null
+    }
+  ],
+  "production": {
+    "run": "2026-12-22T19:19:46.987Z",
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": "1360x850 desktop; private headless Chrome hardware as detected",
+    "steps": [
+      {
+        "label": "cold Maps3D",
+        "pass": true,
+        "readyProxyMs": 36953
+      },
+      {
+        "label": "01-google-original",
+        "control": "Show Google original",
+        "uiStateMs": 36,
+        "elapsedToScreenshot": 1532,
+        "pass": true,
+        "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame",
+        "after": {
+          "space": "map3d",
+          "preset": "street",
+          "tod": "noon",
+          "model": "google",
+          "guard": null,
+          "canvas": [],
+          "status": []
+        }
+      },
+      {
+        "label": "Google original visual settle proxy",
+        "pass": true,
+        "ms": 4
+      },
+      {
+        "label": "02-building",
+        "control": "Building",
+        "uiStateMs": 12542,
+        "elapsedToScreenshot": 13386,
+        "pass": true,
+        "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame",
+        "after": {
+          "space": "building",
+          "preset": "building",
+          "tod": "noon",
+          "model": "google",
+          "guard": null,
+          "canvas": [
+            {
+              "w": 1360,
+              "h": 801,
+              "visible": true
+            }
+          ],
+          "status": []
+        }
+      },
+      {
+        "label": "03-return-map",
+        "control": "Maps 3D",
+        "uiStateMs": 12,
+        "elapsedToScreenshot": 389,
+        "pass": true,
+        "condition": "DOM/route/guard; screenshot is captured visual proof, not exact first painted frame",
+        "after": {
+          "space": "map3d",
+          "preset": "street",
+          "tod": "noon",
+          "model": "google",
+          "guard": null,
+          "canvas": [],
+          "status": []
+        }
+      },
+      {
+        "label": "return Maps3D visual settle proxy",
+        "pass": true,
+        "ms": 15329
+      }
+    ],
+    "responseCounts": {
+      "cold": {
+        "barclayhousemanchestergf.vercel.app 200": 6,
+        "fonts.googleapis.com 200": 3,
+        "barclayhousemanchestergf.vercel.app 404": 2,
+        "fonts.gstatic.com 200": 4,
+        "maps.googleapis.com 200": 16,
+        "barclayhousemanchestergf.vercel.app 206": 1,
+        "keyhole-pa.googleapis.com 200": 925,
+        " 200": 1
+      },
+      "02-building": {
+        "barclayhousemanchestergf.vercel.app 200": 7,
+        " 200": 20
+      },
+      "03-return-map": {
+        "maps.googleapis.com 200": 4,
+        "keyhole-pa.googleapis.com 200": 929
+      }
+    },
+    "assetMetrics": [
+      {
+        "stage": "cold",
+        "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+        "status": 206,
+        "length": "131072",
+        "range": "bytes 0-131071/20245304"
+      },
+      {
+        "stage": "cold",
+        "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+        "elapsedMs": 82.20100000471575,
+        "bytes": 131394
+      },
+      {
+        "stage": "cold",
+        "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+        "status": 200,
+        "length": "20245304"
+      },
+      {
+        "stage": "cold",
+        "asset": "barclayhousemanchestergf.vercel.app/hybrid/project-side-rear-geometry-v4.glb",
+        "elapsedMs": 2536.883000000671,
+        "bytes": 20125514
+      },
+      {
+        "stage": "02-building",
+        "asset": "barclayhousemanchestergf.vercel.app/stage/plain.ao.bin",
+        "status": 200
+      },
+      {
+        "stage": "02-building",
+        "asset": "barclayhousemanchestergf.vercel.app/stage/plain.glb",
+        "status": 200
+      },
+      {
+        "stage": "02-building",
+        "asset": "barclayhousemanchestergf.vercel.app/stage/plain.ao.bin",
+        "elapsedMs": 55.49800000153482,
+        "bytes": 126254
+      },
+      {
+        "stage": "02-building",
+        "asset": "barclayhousemanchestergf.vercel.app/stage/plain.glb",
+        "elapsedMs": 730.4689999946277,
+        "bytes": 11112016
+      },
+      {
+        "stage": "02-building",
+        "asset": "barclayhousemanchestergf.vercel.app/hybrid/side-rear-geometry-overlay.glb",
+        "status": 200
+      },
+      {
+        "stage": "02-building",
+        "asset": "barclayhousemanchestergf.vercel.app/hybrid/side-rear-geometry-overlay.glb",
+        "elapsedMs": 115.54899999464396,
+        "bytes": 159798
+      }
+    ],
+    "favicon404": 2,
+    "polygonDeprecations": 6,
+    "unexpectedErrors": []
+  }
+}
