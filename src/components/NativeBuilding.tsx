@@ -1,7 +1,8 @@
-import { projectSceneReady } from '../utils/nativeStartup';
+import { createNativeReadinessGate, type MapStartupStep } from '../utils/nativeStartup';
+import {createNativeScheduleTrace,nativeTraceEnabled} from '../utils/nativeScheduleTrace';
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { attachReplacement, nativeProjectAsset, preflightNativeAsset } from '../utils/nativeReplacement';
+import { attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset } from '../utils/nativeReplacement';
 
 // Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
@@ -9,48 +10,70 @@ const requestedNorth=new URLSearchParams(location.search).get('north')??'full';
 const yardTrial=requestedYard==='off'?null:
   requestedYard==='middle'||requestedYard==='corner'?requestedYard:'clean';
 
-export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:()=>void}){
+export function NativeBuilding({onFailure,onReady,onStep}:{onFailure:()=>void;onReady:()=>void;onStep:(step:MapStartupStep)=>void}){
   const map=useMap3D();
   useEffect(()=>{
     if(!map)return;
     const request=new AbortController();
     let detach:(()=>void)|undefined;
-    const url=new URL(nativeProjectAsset,location.origin).href;
-    let installedAt=Infinity;
+    const selected=canonicalNativeAssetForSearch(location.search);
+    const url=new URL(selected.path,location.origin).href;
+    const trace=createNativeScheduleTrace(nativeTraceEnabled(location.search));
+    trace.mark('map-effect-start');
+    let gate:ReturnType<typeof createNativeReadinessGate>|undefined;
     let revealed=false;
     let frame=0;
-    let nativeTransfer:PerformanceResourceTiming|undefined;
+    let transferReported=false;
+    onStep('checking');
+    function reportTransfer(){
+      if(!request.signal.aborted&&!transferReported&&gate?.hasTransfer()){transferReported=true;trace.mark('full-transfer-accepted');onStep('waiting-city');}
+    }
+    const reveal=()=>{
+      if(revealed||frame||request.signal.aborted||!gate?.ready())return;
+      trace.mark('reveal-queued');
+      frame=requestAnimationFrame(()=>{
+        frame=0;
+        if(!request.signal.aborted&&gate?.ready()){revealed=true;trace.mark('on-ready');onReady();}
+      });
+    };
     const observe = typeof PerformanceObserver !== 'undefined' ? new PerformanceObserver(list=>{
-      for(const entry of list.getEntries()){
-        const timing=entry as PerformanceResourceTiming;
-        if(projectSceneReady(timing,url,installedAt,Infinity))nativeTransfer=timing;
-      }
+      for(const entry of list.getEntries()){const timing=entry as PerformanceResourceTiming;trace.resource(timing,url);gate?.observeTransfer(timing);}
+      reportTransfer();
+      reveal();
     }) : undefined;
     observe?.observe({type:'resource'});
     const onSteady=(event:Event)=>{
-      if(revealed || request.signal.aborted || !(event as google.maps.maps3d.SteadyChangeEvent).isSteady) return;
-      const now=performance.now();
-      const downloaded=(nativeTransfer && projectSceneReady(nativeTransfer,url,installedAt,now)) ||
-        performance.getEntriesByName(url,'resource').some(entry=>
-        projectSceneReady(entry as PerformanceResourceTiming,url,installedAt,now));
-      if(!downloaded) return;
-      revealed=true;
-      frame=requestAnimationFrame(()=>{if(!request.signal.aborted)onReady();});
+      if(revealed||request.signal.aborted||!gate)return;
+      const isSteady=(event as google.maps.maps3d.SteadyChangeEvent).isSteady;
+      trace.mark('steady-change',{isSteady:Boolean(isSteady),gateInstalled:true});
+      gate.observeSteady(Boolean(isSteady),performance.now());
+      if(!isSteady)return;
+      for(const entry of performance.getEntriesByName(url,'resource')){const timing=entry as PerformanceResourceTiming;trace.resource(timing,url);gate.observeTransfer(timing);}
+      reportTransfer();
+      reveal();
     };
     map.addEventListener('gmp-steadychange',onSteady);
     async function place(host:HTMLElement){
       try{
-        // The native renderer needs a plain .glb URL. Use a file revision, not a query parameter.
-        await preflightNativeAsset(url, request.signal);
+        // Native renderer requires a plain .glb URL. Preflight returns validated exact full size.
+        trace.mark('preflight-start');
+        const bytes=await preflightNativeAsset(url, request.signal, selected.rangeBytes);
+        if(bytes!==selected.bytes)throw Error('Native candidate length mismatch');
+        trace.mark('preflight-end');
+        request.signal.throwIfAborted();
+        trace.mark('sdk-import-start');
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
+        trace.mark('sdk-import-end');
         if(!request.signal.aborted){
-          installedAt=performance.now();
-          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
+          gate=createNativeReadinessGate(url,performance.now(),bytes);
+          trace.mark('readiness-gate-installed');
+          onStep('loading-scene');
+          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial',trace.mark);
         }
-      }catch{if(!request.signal.aborted)onFailure();}
+      }catch{trace.mark('prepare-failed',{aborted:request.signal.aborted});if(!request.signal.aborted)onFailure();}
     }
     void place(map);
-    return ()=>{request.abort();observe?.disconnect();cancelAnimationFrame(frame);map.removeEventListener('gmp-steadychange',onSteady);detach?.();};
-  },[map,onFailure,onReady]);
+    return ()=>{trace.mark('cleanup');request.abort();observe?.disconnect();cancelAnimationFrame(frame);map.removeEventListener('gmp-steadychange',onSteady);detach?.();};
+  },[map,onFailure,onReady,onStep]);
   return null;
 }

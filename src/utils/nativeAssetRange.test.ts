@@ -19,7 +19,7 @@ function plain(bytes:Buffer){
 test('Maps validates one bounded 206 and leaves full transfer to the native renderer', async t=>{
   const response=partial(source);
   const call=t.mock.method(globalThis,'fetch',async (_url:unknown,_options:unknown)=>response);
-  await preflightNativeAsset(url,signal);
+  assert.equal(await preflightNativeAsset(url,signal),source.length);
   assert.equal(call.mock.callCount(),1);
   assert.deepEqual(call.mock.calls[0].arguments,[url,{signal,headers:{Range:'bytes=0-131071'}}]);
   assert.equal(response.bodyUsed,true);
@@ -27,7 +27,7 @@ test('Maps validates one bounded 206 and leaves full transfer to the native rend
 
 test('range-ignorant server full response is checked without another fetch', async t=>{
   const call=t.mock.method(globalThis,'fetch',async()=>plain(source));
-  await preflightNativeAsset(url,signal);
+  assert.equal(await preflightNativeAsset(url,signal),source.length);
   assert.equal(call.mock.callCount(),1);
 });
 
@@ -42,7 +42,7 @@ test('206 with oversized JSON, inconsistent metadata or invalid core falls back 
     const bytes=partialResponse.headers.get('Content-Range')?.endsWith('/'+large.length)?large:source;
     const call=t.mock.method(globalThis,'fetch',async (_url:unknown, options?:RequestInit)=>
       options?.headers?partialResponse:plain(bytes));
-    await preflightNativeAsset(url,signal);
+    assert.equal(await preflightNativeAsset(url,signal),bytes.length);
     assert.equal(call.mock.callCount(),2);
     assert.deepEqual(call.mock.calls[1].arguments,[url,{signal,cache:'reload'}]);
     call.mock.restore();
@@ -54,4 +54,13 @@ test('206 with oversized JSON, inconsistent metadata or invalid core falls back 
     options?.headers?partial(bad):plain(bad));
   await assert.rejects(preflightNativeAsset(url,signal),/Invalid GLB/);
   assert.equal(call.mock.callCount(),2);
+});
+
+test('canonical native validates one 192 KiB range without eager full fetch',async t=>{
+ const packed=readFileSync('public/hybrid/canonical-review/native-scene-packed.glb');
+ const response=new Response(Uint8Array.from(packed.subarray(0,196608)),{status:206,headers:{'Content-Range':'bytes 0-196607/'+packed.length}});
+ const call=t.mock.method(globalThis,'fetch',async()=>response);
+ assert.equal(await preflightNativeAsset('https://example.test/hybrid/canonical-review/native-scene-packed.glb',signal,196608),22072228);
+ assert.equal(call.mock.callCount(),1);
+ assert.deepEqual(call.mock.calls[0].arguments[1],{signal,headers:{Range:'bytes=0-196607'}});
 });

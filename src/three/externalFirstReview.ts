@@ -1,3 +1,4 @@
+import {useCanonicalExterior} from '../utils/canonicalRoute';
 import * as T from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -14,7 +15,11 @@ export type ReviewManifest = {
 };
 
 export function reviewRequested(search:string) {
-  return new URLSearchParams(search).get('externalReview') === '1';
+  return useCanonicalExterior(search);
+}
+
+export function reviewTextureSpeedRequested(search:string):boolean {
+  return useCanonicalExterior(search);
 }
 
 // Private comparison switch for the isolated review only; baseline unaffected.
@@ -69,7 +74,7 @@ export function prepareMasks(gltf:GLTF, masks:ReviewMask[]) {
   }catch(e){prepared.forEach(p=>p.geometry.dispose());throw e;}
 }
 
-async function verifiedAsset(asset: ReviewAsset, signal:AbortSignal) {
+export async function verifiedAsset(asset: ReviewAsset, signal:AbortSignal) {
   const response=await fetch(asset.url,{signal});
   if(!response.ok)throw Error('Candidate asset unavailable '+asset.url);
   const bytes=await response.arrayBuffer();
@@ -101,14 +106,14 @@ export async function loadReviewAssets<TAsset,TResult>(
 
 export async function applyExternalFirstReview(
   gltf:GLTF, overlayGLTF:GLTF, manifest:ReviewManifest, signal:AbortSignal,
-  dispose:(root:T.Object3D)=>void, batchSize:1|2=2,
+  dispose:(root:T.Object3D)=>void, batchSize:1|2=2, loadAsset:typeof verifiedAsset=verifiedAsset,
 ) {
   // All candidate downloads are local same-origin application assets; no external references.
   const baselineOverlay=overlayGLTF.scene;
   let loaded:T.Group[]=[];
   let masks:{mesh:T.Mesh;geometry:T.BufferGeometry}[]=[];
   try{
-    loaded=await loadReviewAssets([...(manifest.retainedOverlay?[manifest.retainedOverlay]:[]),...manifest.add],signal,verifiedAsset,dispose,batchSize);
+    loaded=await loadReviewAssets([...(manifest.retainedOverlay?[manifest.retainedOverlay]:[]),...manifest.add],signal,loadAsset,dispose,batchSize);
     masks=prepareMasks(gltf,manifest.canonicalMasks);
     masks.push(...prepareMasks(overlayGLTF,manifest.overlayMasks??[]));
     const hide=manifest.hideOverlayNames.map(n=>{
@@ -128,4 +133,3 @@ export async function applyExternalFirstReview(
     throw e;
   }
 }
-

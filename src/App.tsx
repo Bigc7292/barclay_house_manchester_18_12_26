@@ -1,3 +1,4 @@
+import { startMapStartupDeadline, type MapStartupPhase } from './utils/nativeStartup';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
@@ -37,6 +38,7 @@ import {
   TrainFront,
   X,
 } from 'lucide-react';
+import { MapStartupScreen } from './components/MapStartupScreen';
 import { ExploreFloatingPads } from './components/ExploreFloatingPads';
 import {
   type Map3DCameraStats,
@@ -585,6 +587,40 @@ export default function App() {
     }
   }, []);
 
+  // App-level deadline also covers a lazy Maps module/API import that never mounts.
+  // A timed-out custom map is never unmasked: switch to the standalone Building instead.
+  const mapAttempt = useMemo(() => ({}), [viewMode, exterior, custom]);
+  const activeMapAttempt = useRef(mapAttempt);
+  activeMapAttempt.current = mapAttempt;
+  const readyMapAttempt = useRef<object | null>(null);
+  const mapDeadline = useRef<{attempt:object; cancel:()=>void} | null>(null);
+  const [mapStartup, setMapStartup] = useState<{attempt:object; phase:MapStartupPhase}>({attempt:mapAttempt, phase:'loading'});
+  const mapStartupPhase = mapStartup.attempt === mapAttempt ? mapStartup.phase : 'loading';
+  const openBuildingFromMap = useCallback(() => switchMode('map3d',true),[switchMode]);
+  const markMapStartupReady = useCallback(() => {
+    if(activeMapAttempt.current!==mapAttempt) return;
+    readyMapAttempt.current=mapAttempt;
+    if(mapDeadline.current?.attempt===mapAttempt)mapDeadline.current.cancel();
+    setMapStartup({attempt:mapAttempt,phase:'ready'});
+  },[mapAttempt]);
+  const markMapStartupFailed = useCallback(() => {
+    if(activeMapAttempt.current!==mapAttempt||readyMapAttempt.current===mapAttempt)return;
+    setMapStartup({attempt:mapAttempt,phase:'failed'});
+  },[mapAttempt]);
+  useEffect(()=>{
+    if(viewMode!=='map3d'||exterior||readyMapAttempt.current===mapAttempt)return;
+    const deadline=startMapStartupDeadline(()=>{
+      if(activeMapAttempt.current!==mapAttempt)return;
+      setMapStartup(prev=>prev.attempt===mapAttempt && prev.phase==='failed'?prev:{attempt:mapAttempt,phase:'slow'});
+    },()=>{
+      if(activeMapAttempt.current!==mapAttempt||readyMapAttempt.current===mapAttempt)return;
+      openBuildingFromMap();
+    });
+    mapDeadline.current={attempt:mapAttempt,cancel:deadline.cancel};
+    return ()=>{deadline.cancel();if(mapDeadline.current?.attempt===mapAttempt)mapDeadline.current=null;};
+  },[mapAttempt,viewMode,exterior,openBuildingFromMap]);
+  useEffect(()=>{if(viewMode==='map3d'&&!exterior&&(authFailed||quotaExceeded))markMapStartupFailed();},[viewMode,exterior,authFailed,quotaExceeded,markMapStartupFailed]);
+
   const handleSelectTwoBedFromDrawer = useCallback((presetKey: InteriorPresetKey) => {
     setOrbitActive(false);
     setBirdsEyeFlyPlaying(false);
@@ -849,6 +885,7 @@ export default function App() {
             </a>{' '}
             for instructions to update your account.
           </span>
+          <button className="ml-2 underline" onClick={openBuildingFromMap}>Open Building instead</button>
         </div>
       )}
 
@@ -1060,7 +1097,7 @@ export default function App() {
       {/* Main 3D Viewport */}
       <main className="relative min-h-0 flex-1 overflow-hidden">
         <section className={tourActive?'absolute inset-0 [&_canvas]:pointer-events-none [&_div[data-scene-ready=true]>:not(:first-child)]:hidden':'absolute inset-0'}>
-        <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
+        <Suspense fallback={viewMode==='map3d'&&!exterior? <MapStartupScreen custom={custom} phase={mapStartupPhase} step="connecting" onOpenBuilding={openBuildingFromMap} onShowOriginal={()=>setCustom(false)} />:<div role="status" className="grid h-full place-items-center text-sm"><div className="p-4 text-center">Barclay House · Preparing view…</div></div>}>
         {exterior ? (
           <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
             enter={()=>setSpacesDrawerOpen(true)} touring={tourActive}/>
@@ -1089,6 +1126,10 @@ export default function App() {
             onBirdsEyeFlyStepChange={setBirdsEyeFlyStep}
             onBirdsEyeFlyPlayingChange={setBirdsEyeFlyPlaying}
             onEnterInterior={() => switchMode('interior')}
+            startupPhase={mapStartupPhase}
+            onStartupReady={markMapStartupReady}
+            onStartupFailure={markMapStartupFailed}
+            onOpenBuilding={openBuildingFromMap}
           />
         ) : viewMode === 'interior' ? (
           <ThreeBarclayViewer

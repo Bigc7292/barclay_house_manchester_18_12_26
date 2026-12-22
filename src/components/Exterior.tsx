@@ -1,4 +1,4 @@
-import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency } from '../three/externalFirstReview';
+import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import manifest from '../three/externalFirstManifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
@@ -51,6 +51,7 @@ export function Exterior({
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
+  const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
   const toggleWater = () => {
@@ -242,11 +243,16 @@ export function Exterior({
     resize();
     const load = new AbortController();
     let verifiedCanonical = true;
-    loadExteriorRelease(load.signal, release)
+    const useTextureSpeed = reviewTextureSpeedRequested(location.search);
+    setReviewFallback(false);
+    if(!reviewRequested(location.search))renderer.domElement.dataset.externalReview='original';
+    let verifiedModelBytes: ArrayBuffer | undefined;
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
       .catch((error: unknown) => {
         if (disposed) throw error;
         load.abort();
         verifiedCanonical = false;
+        if(reviewRequested(location.search)) { renderer.domElement.dataset.externalReview='failed';setReviewFallback(true); }
         console.warn('Barclay House: loading the previous standalone exterior.');
         return new GLTFLoader().loadAsync(nativeAsset);
       })
@@ -277,18 +283,29 @@ export function Exterior({
           if(reviewRequested(location.search)){
             try {
               const reviewConcurrency=reviewLoadConcurrency(location.search);
-              await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
+              if(useTextureSpeed){
+                if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
+                const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
+                const speed=await createReviewTextureSpeed(verifiedModelBytes,manifest,release,load.signal);
+                verifiedModelBytes=undefined;
+                try {await applyExternalFirstReview(gltf,detail,speed.manifest,load.signal,release,reviewConcurrency,speed.load);}
+                finally{speed.close();}
+                renderer.domElement.dataset.reviewSpeed='ready';
+              }else await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
               renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
             } catch (error) {
               if (disposed) return;
               renderer.domElement.dataset.externalReview='failed';
+              setReviewFallback(true);
+              if(useTextureSpeed)renderer.domElement.dataset.reviewSpeed='failed';
               console.warn('Isolated candidate rejected; baseline retained.',error);
             }
             if(disposed)return;
           }
 
         }
+        verifiedModelBytes=undefined;
         windows = refurbish(model);
         applyExteriorPatina(model);
         masonry = captureExteriorMasonry(model);
@@ -375,6 +392,7 @@ export function Exterior({
           <p className="mt-1 text-xs">Project model · Roof heights provisional</p>
         </div>
       )}
+      {reviewFallback&&!status&&<div role="status" className="absolute left-1/2 top-24 z-10 w-max max-w-[90vw] -translate-x-1/2 rounded bg-zinc-950/95 px-3 py-2 text-xs text-amber-200">Updated exterior unavailable; showing the previous model. <button className="underline" onClick={()=>{setStatus('Loading Barclay House.');setRetry(r=>r+1);}}>Retry</button></div>}
       {status && (
         <div
           role="status"

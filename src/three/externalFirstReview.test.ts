@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {filteredIndices, prepareMasks, reviewRequested, reviewLoadConcurrency, loadReviewAssets, type ReviewMask} from './externalFirstReview';
 import type {GLTF} from 'three/addons/loaders/GLTFLoader.js';
-test('review is explicitly opt-in',()=>{
+test('canonical exterior is default; explicit rollback restores original',()=>{
   assert.equal(reviewRequested('?space=building&externalReview=1'),true);
-  assert.equal(reviewRequested('?space=building'),false);
-  assert.equal(reviewRequested('?externalReview=0'),false);
+  assert.equal(reviewRequested('?space=building'),true);
+  assert.equal(reviewRequested('?externalReview=0'),true);
+  assert.equal(reviewRequested('?canonicalOriginal=1'),false);
+  assert.equal(reviewRequested('?canonicalOriginal=1&canonicalOriginal=1'),false);
 });
 test('triangle filter preserves order and source bytes; fully masked primitive valid',()=>{
   const source = new Uint16Array([0,1,2,1,2,3,3,4,5]);
