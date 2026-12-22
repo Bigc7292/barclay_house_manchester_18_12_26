@@ -1,0 +1,365 @@
+{
+  "schema": "barclay-canonical-scene-v1",
+  "revision": "182ed2bd8b810e4699055f8c73ca4381747b130d",
+  "sourceManifest": {
+    "path": "src/three/externalFirstManifest.json",
+    "sha256": "3e6d38e4af55ad93fc3fe8044ddf590f137571b219c07b7a306a7beceec9cd47"
+  },
+  "protected": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "canonicalBase": "stage/plain.glb",
+  "baselineOverlay": "hybrid/side-rear-geometry-overlay.glb",
+  "nativeAppearanceSource": "hybrid/project-side-rear-geometry-v4.glb",
+  "nativeEastAppearanceSource": {
+    "sha256": "262b60fd6227b57cd65e40cfc3f31183d50869747852ca3e36ed2cd95507144f",
+    "geometryAuthority": false
+  },
+  "nativeCombinedComparison": {
+    "sha256": "a0b3dda10cbd9c6175358a56c8f2d3679c261f40352efc955045a3253101e15c",
+    "revision": "f5611ca",
+    "scope": "east20 + four AB only; not full review geometry"
+  },
+  "coordinates": {
+    "units": "metres",
+    "axis": "X east, Y up, Z south",
+    "intrinsicOriginTranslation": [
+      -5.677028656005859,
+      0,
+      -3.3740439414978027
+    ],
+    "overlayRoots": "Attach as top-level scene nodes. Never under origin wrapper. Standalone UI applies inverse-origin translation to whole model only for camera framing. Native uses intrinsic origin and existing orientation."
+  },
+  "maskOwnership": [
+    {
+      "target": "canonical",
+      "mesh": 6,
+      "primitive": 0,
+      "sourceTriangles": 12,
+      "removed": 2,
+      "owner": "front WFG10 only"
+    },
+    {
+      "target": "canonical",
+      "mesh": 6,
+      "primitive": 1,
+      "sourceTriangles": 1164,
+      "removed": 114,
+      "owner": "front WFG10 only"
+    },
+    {
+      "target": "canonical",
+      "mesh": 25,
+      "primitive": 0,
+      "sourceTriangles": 39,
+      "removed": 6,
+      "owner": "east20 ordinals29-32 + upper/rear ordinals33-34"
+    },
+    {
+      "target": "canonical",
+      "mesh": 1,
+      "primitive": 0,
+      "sourceTriangles": 48,
+      "removed": 6,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 8,
+      "primitive": 0,
+      "sourceTriangles": 64,
+      "removed": 6,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 10,
+      "primitive": 0,
+      "sourceTriangles": 2952,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 11,
+      "primitive": 0,
+      "sourceTriangles": 540,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 12,
+      "primitive": 0,
+      "sourceTriangles": 48,
+      "removed": 6,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 13,
+      "primitive": 0,
+      "sourceTriangles": 2892,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 14,
+      "primitive": 0,
+      "sourceTriangles": 540,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 16,
+      "primitive": 0,
+      "sourceTriangles": 48,
+      "removed": 12,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 17,
+      "primitive": 0,
+      "sourceTriangles": 2712,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 18,
+      "primitive": 0,
+      "sourceTriangles": 516,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 20,
+      "primitive": 0,
+      "sourceTriangles": 48,
+      "removed": 12,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 22,
+      "primitive": 0,
+      "sourceTriangles": 2184,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 23,
+      "primitive": 0,
+      "sourceTriangles": 468,
+      "removed": 156,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 24,
+      "primitive": 0,
+      "sourceTriangles": 48,
+      "removed": 12,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 25,
+      "primitive": 1,
+      "sourceTriangles": 11,
+      "removed": 3,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 25,
+      "primitive": 2,
+      "sourceTriangles": 4,
+      "removed": 4,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "canonical",
+      "mesh": 39,
+      "primitive": 0,
+      "sourceTriangles": 384,
+      "removed": 64,
+      "owner": "upper corrected coping"
+    },
+    {
+      "target": "canonical",
+      "mesh": 35,
+      "primitive": 1,
+      "sourceTriangles": 8052,
+      "removed": 6264,
+      "owner": "entrance pillar V3"
+    },
+    {
+      "target": "baselineOverlay",
+      "mesh": 0,
+      "primitive": 0,
+      "sourceTriangles": 3024,
+      "removed": 1872,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "baselineOverlay",
+      "mesh": 1,
+      "primitive": 0,
+      "sourceTriangles": 9504,
+      "removed": 5616,
+      "owner": "upper/rear registration"
+    },
+    {
+      "target": "baselineOverlay",
+      "mesh": 2,
+      "primitive": 0,
+      "sourceTriangles": 2016,
+      "removed": 1248,
+      "owner": "upper/rear registration"
+    }
+  ],
+  "hiddenBaselineNodes": [
+    "BarclayWestFireEscape"
+  ],
+  "retainedOverlay": null,
+  "addOrder": [
+    {
+      "url": "/review-external-first/frontarch-wfg10-review-overlay.glb",
+      "sha256": "19e16598cc66d4a4f5ea5364963c743de197ea141023777d568a7efbfc931aaa",
+      "bytes": 2312452
+    },
+    {
+      "url": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "sha256": "932a3e6de453ee910939dd51b7543042bbfdb74f14ca8ddd1941c22540efd2ae",
+      "bytes": 202508
+    },
+    {
+      "url": "/review-external-first/east-return-overlay.glb",
+      "sha256": "7dde7ce7f590439ec5b56242bc8453dd62234bd3547fa5878520a609a7aec91f",
+      "bytes": 350696
+    },
+    {
+      "url": "/review-external-first/upper-registration-e1-review.glb",
+      "sha256": "054b5de6f78b469cb9f4d0312a857a050aa60bad0be76ac3b1765e9338f09b28",
+      "bytes": 6687656
+    },
+    {
+      "url": "/review-external-first/upper-coping-registration-addon.glb",
+      "sha256": "c272cfdbaec1ce1c745bac737c969b2feb5a0c107234340977d43a891b475b19",
+      "bytes": 15028
+    },
+    {
+      "url": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "sha256": "13af0a9c6848aa6f6b1a3288bbb12f84fecaffce11ef082553ec16dea569a0b3",
+      "bytes": 1218420
+    }
+  ],
+  "features": {
+    "eastNarrowReturn": {
+      "groups": 20,
+      "floors": {
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5
+      },
+      "caveat": "F4 dimensions inferred; group positions evidence reviewed",
+      "openingRefs": [
+        "W/F1/31",
+        "W/F1/32",
+        "W/F1/33",
+        "W/F1/34",
+        "W/F1/35",
+        "W/F2/29",
+        "W/F2/30",
+        "W/F2/31",
+        "W/F2/32",
+        "W/F2/33",
+        "W/F3/29",
+        "W/F3/30",
+        "W/F3/31",
+        "W/F3/32",
+        "W/F3/33",
+        "W/F4/27",
+        "W/F4/28",
+        "W/F4/29",
+        "W/F4/30",
+        "W/F4/31"
+      ]
+    },
+    "rearUpper": {
+      "groups": 24,
+      "floors": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4": 6
+      },
+      "bayWidths": "2 broad + 4 narrow",
+      "caveat": "rear day/night shader and as-built installation pending"
+    },
+    "E1": {
+      "groups": 1,
+      "floor": 3,
+      "caveat": "one prototype only",
+      "openingRef": "W/F3/37"
+    },
+    "frontArchWFG10": {
+      "groups": 1,
+      "caveat": "one arch glazing prototype, other five not replicated"
+    },
+    "entranceV3": {
+      "scope": "one two-pillar relief replacement",
+      "triangleCount": 31696
+    },
+    "westEscape": {
+      "flights": 6,
+      "scope": "historical visual proxy, current installation unverified; no older rear stair"
+    },
+    "upperCoping": {
+      "triangleCount": 112,
+      "scope": "registered corrected coping only"
+    }
+  },
+  "appearanceExceptions": {
+    "nativeV4Inherited": "exact existing locked native PBR adaptation incl seven projected UV0 bindings, named TANGENT/COLOR_0 removal, five glass bank bindings and UV1 weather; all original stage bytes untouched",
+    "AB": "only mat17 four owned carved reliefs; same albedo/MR image aliases, no normal binding",
+    "east20": "use verified native east wall UV1 and native wall/glass material references, source original UV0 retained",
+    "entranceV3": "native factor from mat22/21 and duplicated identical UV0 texture binding",
+    "upperRear": "core glTF source PBR retained, custom Three day/night rear glazing and patina not reproduced; appearance HOLD",
+    "standaloneAO": "original sidecar + layout remain authoritative; merged proof does not re-bake AO or substitute runtime loader",
+    "packing": "optional separately verified lossless packing; no active image or geometry changes",
+    "nativeV4InheritedUVs": {
+      "projectedUV0": [
+        "9:0",
+        "9:1",
+        "15:0",
+        "19:0",
+        "21:0",
+        "29:0",
+        "37:0"
+      ],
+      "projectedUV1": [
+        "34:0",
+        "34:1"
+      ],
+      "additionalUV1": [
+        "25:0",
+        "25:1",
+        "25:2 (fully masked in review)"
+      ],
+      "note": "exact existing adapter referenced; per-primitive final hashes in parity report"
+    }
+  },
+  "gate": "Geometry proof only, current condition and native visual parity HOLD; no production routing or flattener changes."
+}
