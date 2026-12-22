@@ -1,4 +1,4 @@
-import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
+import { MAP_STARTUP_SLOW_MS,nativeProjectPhase,recordNativeProjectPhase,type NativeProjectStartup } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
@@ -794,17 +794,28 @@ function Map3DViewport({
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
-  const [guardInitialProject]=useState(custom);
-  const [projectReady,setProjectReady]=useState(false);
-  const [slowStart,setSlowStart]=useState(false);
-  const markProjectReady=useCallback(()=>setProjectReady(true),[]);
+  // A fresh project attachment owns its own ready/slow state. The Google map
+  // component itself remains mounted; only its optional replacement is swapped.
+  const projectAttempt=useMemo(()=>custom?{}:null,[custom]);
+  const activeProjectAttempt=useRef(projectAttempt);
+  activeProjectAttempt.current=projectAttempt;
+  const [projectStartup,setProjectStartup]=useState<NativeProjectStartup>(null);
+  const phase=nativeProjectPhase(projectStartup,projectAttempt);
+  const projectReady=phase==='ready';
+  const slowStart=phase==='slow';
+  const markProjectReady=useCallback(()=>{
+    setProjectStartup(prev=>recordNativeProjectPhase(prev,activeProjectAttempt.current,projectAttempt,'ready'));
+  },[projectAttempt]);
   useEffect(()=>{
-    if(!custom){setSlowStart(false);return;}
-    if(!guardInitialProject || projectReady)return;
-    const timer=window.setTimeout(()=>setSlowStart(true),MAP_STARTUP_SLOW_MS);
+    if(!projectAttempt||projectReady)return;
+    const timer=window.setTimeout(()=>setProjectStartup(prev=>
+      recordNativeProjectPhase(prev,activeProjectAttempt.current,projectAttempt,'slow')),MAP_STARTUP_SLOW_MS);
     return ()=>window.clearTimeout(timer);
-  },[custom,guardInitialProject,projectReady]);
-  const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
+  },[projectAttempt,projectReady]);
+  const revert=useCallback(()=>{
+    if(!projectAttempt||activeProjectAttempt.current!==projectAttempt)return;
+    onCustom(false);setNativeError(true);
+  },[onCustom,projectAttempt]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
   const routeCacheRef = useRef<Record<string, ResolvedWalkingRoute>>({});
@@ -1044,14 +1055,14 @@ function Map3DViewport({
         />
       )}
 
-      {custom && guardInitialProject && !projectReady ? (
+      {custom && !projectReady ? (
         <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
           <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
             <p role="status" aria-live="polite">
               {slowStart ? 'Barclay House is taking longer to load.' : 'Loading Barclay House in Maps 3D…'}
             </p>
-            {slowStart && <button type="button" className="mt-3 text-amber-300 underline"
-              onClick={()=>onCustom(false)}>Show Google original instead</button>}
+            <button type="button" className="mt-3 text-amber-300 underline"
+              onClick={()=>onCustom(false)}>Show Google original instead</button>
           </div>
         </div>
       ) : status === APILoadingStatus.LOADING && (
