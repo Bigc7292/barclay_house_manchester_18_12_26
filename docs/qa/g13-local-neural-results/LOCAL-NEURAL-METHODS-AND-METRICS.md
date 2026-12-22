@@ -1,0 +1,22 @@
+# G.13 local neural methods and outcome — technical metrics only
+
+This is a redacted methodology/metric record, not a data export. User-directed local proof using source-denied procedural G.13 depiction; no imported source model or photo pixels. Architectural design provenance, catalogue proxy bounding boxes and existing generated material/code rights remain unresolved for external training, transfer or production. No external rights clearance or survey accuracy claim. Original procedural mesh stays default. Raw inputs, model weights, camera poses, per-view files, HTML, capture geometry and local file paths remain private on the owner's computer.
+
+## Camera and evaluation contract
+32 unique calibrated 1024x683 RGB frames; a hash-identical repeat excluded. 24 training, 4 validation, 4 final test frames (12/2/2 complete disjoint camera centers). Fixed lighting, known metre camera transforms, positive isotropic normalization with exact inverse. No tuning on test. Low-resolution heldout targets 80x53, same image resize and uniform RGB 7x7 valid-window SSIM. No LPIPS measurement. This is a constrained user-directed local experiment, not a commercial release, real-property capture or matched comparison of full NeRF vs full gsplat.
+
+## Actual NumPy NeRF
+Single low-priority CPU thread. Two 32-wide ReLU layers, positional encoding (5/2 frequencies), density softplus, view-conditioned sigmoid RGB, ray-volume alpha compositing and analytical backpropagation with Adam. 32 samples/ray, 128 selected training rays per step; no geometry prior beyond declared volume bounds. 2,301 optimization steps, 61.115s training, 83.823s internal/84.868s external, within 88s. Gradient finite difference 24 samples, maximum absolute error 3.065e-12; exact checkpoint reload. Held-out PSNR 14.698→17.735 dB, SSIM .2434→.4053; validation PSNR 15.805→18.722 dB, SSIM .2819→.4306.
+
+Learned field visually blurry, inadequate for recognizable detail at release quality. Local actual JS ray-rendering proof (not playback) reproduced one untouched heldout Python PNG with zero RGB differences; translated novel pose yielded different pixels. No physical browser FPS result or verified collision/walk/navigation claim.
+
+## Actual fixed-depth Gaussian RGB-only fit
+Depth-derived point seed from exact train centers only, full 60,000 anisotropic initializer untouched. Deterministic coarser subset 11,006 original points selected by nearest sample to .10m voxel center; fixed isotropic sigma .045m, fixed alpha .85. Sparse perspective projection, front-to-back alpha compositing, optimize RGB only with analytic gradient and mild seed regularization; no position, covariance, opacity or SH learning. One CPU thread, 20 iterations, 4.969 seconds. Heldout test PSNR 19.040→19.769 dB and SSIM .61949→.67183; validation PSNR 19.380→19.714 dB, SSIM .60531→.60296 (slight decline). Mean absolute RGB change .05860. Independent all eight heldout PNG checks passed within .15 dB of reported float PSNR; exact transformed positions, sigma and opacity preserved. No full gsplat/Nerfstudio or trained full-detail model claim.
+
+Visually more recognizable than the low-resolution NeRF, with furniture/window silhouettes and modest color improvements. Gray holes, missing window/door context, and soft sparse edges remain. Full initializer is distinct from the learned coarse RGB subset.
+
+## Full-detail local depth-initialized Gaussian viewer (not trained)
+Actual Three.js r187 Gaussian PLY loader, forced-WebGL WebGPURenderer path on local preview, no downloaded dependency or external server. CPU parser all 60,000 positions and packed color/alpha exactly match, covariance max error 2.91e-11, positive determinants, calibrated camera basis error 2.50e-16 across 32 cameras. Local Chrome rendered heldout at 512x342, forward camera control visibly changed view and reset restored it. First render call 299.2ms, subsequent 2.2/1.0ms measured call return only, not steady-state FPS or independently identified GPU. Recognizable geometry but substantial missing coverage gray holes and jagged trim; HOLD release. Arbitrary-surface depth raycast validation was unresolved, known plane alignment is not full scene verification.
+
+## Result
+GO local user-directed review of the separate actual learned NeRF and provisional depth preview; NO-GO external training, transfer, production or replacing the original mesh. No new paid GPU job. No private input/model/camera/HTML included in this repository record.
