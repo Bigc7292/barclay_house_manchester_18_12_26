@@ -1,0 +1,72 @@
+[
+  {
+    "prior": "hosted-front-noon.png",
+    "current": "canonical-front-noon.png",
+    "crop": [
+      330,
+      225,
+      1130,
+      665
+    ],
+    "exact_pixels": 1.0,
+    "within_2": 1.0,
+    "mean_abs": 0.0,
+    "max": 0
+  },
+  {
+    "prior": "combined-east-oblique-noon.png",
+    "current": "canonical-east-oblique-noon.png",
+    "crop": [
+      330,
+      225,
+      1130,
+      665
+    ],
+    "exact_pixels": 1.0,
+    "within_2": 1.0,
+    "mean_abs": 0.0,
+    "max": 0
+  },
+  {
+    "prior": "hosted-canal-close-noon.png",
+    "current": "canonical-canal-close-noon.png",
+    "crop": [
+      330,
+      225,
+      1130,
+      665
+    ],
+    "exact_pixels": 0.04940909090909091,
+    "within_2": 0.2799034090909091,
+    "mean_abs": 32.312341856060605,
+    "max": 196
+  },
+  {
+    "prior": "combined-g13-kitchen-noon.png",
+    "current": "canonical-g13-kitchen-noon.png",
+    "crop": [
+      330,
+      225,
+      1130,
+      665
+    ],
+    "exact_pixels": 0.9999034090909091,
+    "within_2": 0.9999034090909091,
+    "mean_abs": 0.001149621212121212,
+    "max": 26
+  },
+  {
+    "prior": "hosted-canal-noon.png",
+    "current": "canonical-canal-noon.png",
+    "crop": [
+      330,
+      225,
+      1130,
+      665
+    ],
+    "exact_pixels": 1.0,
+    "within_2": 1.0,
+    "mean_abs": 0.0,
+    "max": 0
+  }
+]
