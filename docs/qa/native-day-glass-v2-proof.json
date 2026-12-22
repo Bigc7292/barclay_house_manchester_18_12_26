@@ -1,0 +1,47 @@
+{
+  "canonicalSHA256": "506ae9fc193d41ab931308013da118b4b33d45f4fdb7a509c08d8f783c71dece",
+  "nativeSHA256": "14d9dde36f0815a13ab9ef4ae02cc51bcc958b178c6322079234d3157e29354a",
+  "candidateSHA256": "14ed5011e3c10f78c8d7786584be79ea195f4bc4e6ed774d3c066e2fe464dc5f",
+  "bytes": 22419140,
+  "binSHA256": "e12b4f75ce7075dca41dc05eceaec325c4adf0b5daf590456da238de490c85cb",
+  "material9ImageSHA256": "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+  "changes": [
+    {
+      "node": 7,
+      "name": "Window_01_glass",
+      "oldMaterial": 34,
+      "newMaterial": 9,
+      "attributesAndIndicesMatchCanonical": true
+    },
+    {
+      "node": 11,
+      "name": "Window_02_glass",
+      "oldMaterial": 35,
+      "newMaterial": 9,
+      "attributesAndIndicesMatchCanonical": true
+    },
+    {
+      "node": 14,
+      "name": "Window_03_glass",
+      "oldMaterial": 33,
+      "newMaterial": 9,
+      "attributesAndIndicesMatchCanonical": true
+    },
+    {
+      "node": 18,
+      "name": "Window_04_glass",
+      "oldMaterial": 34,
+      "newMaterial": 9,
+      "attributesAndIndicesMatchCanonical": true
+    },
+    {
+      "node": 23,
+      "name": "Window_05_glass",
+      "oldMaterial": 35,
+      "newMaterial": 9,
+      "attributesAndIndicesMatchCanonical": true
+    }
+  ],
+  "allOtherJSONBytesAndBINIdentical": true,
+  "scope": "v2 offline daytime diagnostic only; not a replacement for night-banked native asset"
+}
