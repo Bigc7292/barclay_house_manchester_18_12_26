@@ -8,8 +8,8 @@ import assert from 'node:assert/strict';
 import {rightsTransform,canFetch,HOLD} from './g13-rights-policy.mjs';
 
 const out = path.resolve(process.argv[2] || '../qa/INT-2026-12-22-002-RIGHTS-VARIANT');
-const mode = process.argv[3] || 'smoke'; // smoke (8 poses) or dense (168 poses)
-assert.ok(['smoke','dense'].includes(mode),'Mode must be smoke or dense');
+const mode = process.argv[3] || 'smoke'; // smoke (8), medium (32), dense (168)
+assert.ok(['smoke','medium','dense'].includes(mode),'Mode must be smoke, medium or dense');
 const port = Number(process.env.QA_PORT || 5391);
 const debugPort = port + 1;
 const chromePath = process.env.CHROME_EXE || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -234,6 +234,14 @@ try {
     const train=[...new Set(poses.filter(p=>p.split==='train').map(p=>p.centerId))],hold=[...new Set(poses.filter(p=>p.split==='holdout').map(p=>p.centerId))];
     const centers=[train[0],train[Math.floor(train.length/2)],train.at(-1),hold[0]];
     poses=poses.filter(p=>centers.includes(p.centerId)&&(p.id.endsWith('-a0')||p.id.endsWith('-a2')));assert.equal(poses.length,8);
+  }
+  if(mode==='medium'){
+    const train=[...new Set(poses.filter(p=>p.split==='train').map(p=>p.centerId))],hold=[...new Set(poses.filter(p=>p.split==='holdout').map(p=>p.centerId))];
+    // Select evenly through the existing deterministic farthest-point centre order.
+    const sample=(ids,n)=>Array.from({length:n},(_,i)=>ids[Math.round(i*(ids.length-1)/(n-1))]);
+    const centers=[...sample(train,12),...sample(hold,4)];
+    poses=poses.filter(p=>centers.includes(p.centerId)&&(p.id.endsWith('-a0')||p.id.endsWith('-a2')));
+    assert.equal(poses.length,32);assert.equal(poses.filter(p=>p.split==='train').length,24);
   }
   for(const pose of poses){assert.ok(Date.now()<deadline,'Bounded smoke time limit');await capture(pose.id,pose);}
   const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');
