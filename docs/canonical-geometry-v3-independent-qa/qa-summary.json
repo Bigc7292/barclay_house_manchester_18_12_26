@@ -1,0 +1,641 @@
+{
+  "candidate": "dc2726bc3adfd25a71cf6f236c7fd1f2968d7f47",
+  "prior": "84e62e7b1c61557b5ee015cef10c9c559176ae9f",
+  "startedUtc": "2026-12-22T18:10:25.561Z",
+  "finishedUtc": "2026-12-22T18:12:53.347Z",
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "scope": "Loopback only, 1360x850 hardware Chrome, sequential; external requests blocked",
+  "runs": [
+    {
+      "label": "prior-front-noon",
+      "sceneReady": true,
+      "sceneMarkerMs": 9508.10000000149,
+      "wallMs": 18298,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 17150179
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 138411
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 1988
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 1093514
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 162053
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 202713
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 232445
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-f2-f3.glb",
+          "status": 200,
+          "encodedDataLength": 2641342
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 1218626
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 15232
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 804169
+        }
+      ]
+    },
+    {
+      "label": "prior-canal-noon",
+      "sceneReady": true,
+      "sceneMarkerMs": 1196,
+      "wallMs": 3508,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-f2-f3.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        }
+      ]
+    },
+    {
+      "label": "v3-front-noon",
+      "sceneReady": true,
+      "sceneMarkerMs": 1545.8999999985099,
+      "wallMs": 3946,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 17150179
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 138411
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 1988
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 1093514
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 162053
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 202713
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 232445
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+          "status": 200,
+          "encodedDataLength": 2768450
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 15232
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 1218626
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 804169
+        }
+      ]
+    },
+    {
+      "label": "v3-canal-noon",
+      "sceneReady": true,
+      "sceneMarkerMs": 1665.7000000029802,
+      "wallMs": 9837,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        }
+      ]
+    },
+    {
+      "label": "prior-front-night",
+      "sceneReady": true,
+      "sceneMarkerMs": 1349.5999999940395,
+      "wallMs": 3816,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-f2-f3.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        }
+      ]
+    },
+    {
+      "label": "prior-canal-night",
+      "sceneReady": true,
+      "sceneMarkerMs": 1480,
+      "wallMs": 5165,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-f2-f3.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        }
+      ]
+    },
+    {
+      "label": "v3-front-night",
+      "sceneReady": true,
+      "sceneMarkerMs": 7418.89999999851,
+      "wallMs": 23569,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        }
+      ]
+    },
+    {
+      "label": "v3-canal-night",
+      "sceneReady": true,
+      "sceneMarkerMs": 3820,
+      "wallMs": 5197,
+      "externalReview": "ready",
+      "seeded": "ready",
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 105
+        },
+        {
+          "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/east-return-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/upper-coping-registration-addon.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/review-speed/addons/frontarch-five-arches.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        }
+      ]
+    },
+    {
+      "label": "v3-rollback-front-noon",
+      "sceneReady": true,
+      "sceneMarkerMs": 1210.5,
+      "wallMs": 3583,
+      "externalReview": "original",
+      "seeded": null,
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/stage/plain.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.bin",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/stage/plain.ao.json",
+          "status": 200,
+          "encodedDataLength": 0
+        },
+        {
+          "path": "/hybrid/side-rear-geometry-overlay.glb",
+          "status": 200,
+          "encodedDataLength": 0
+        }
+      ]
+    },
+    {
+      "label": "v3-g13-kitchen-noon",
+      "sceneReady": true,
+      "sceneMarkerMs": 3947.10000000149,
+      "wallMs": 9882,
+      "externalReview": null,
+      "seeded": null,
+      "navigationError": null,
+      "assetResponses": [
+        {
+          "path": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+          "status": 200,
+          "encodedDataLength": 111469
+        },
+        {
+          "path": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+          "status": 200,
+          "encodedDataLength": 395125
+        },
+        {
+          "path": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+          "status": 200,
+          "encodedDataLength": 221793
+        },
+        {
+          "path": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+          "status": 200,
+          "encodedDataLength": 5345394
+        },
+        {
+          "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+          "status": 200,
+          "encodedDataLength": null
+        }
+      ]
+    }
+  ],
+  "protected": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "native": {
+    "kind": "native",
+    "inputSha256": "2183008ca222d317fdc84662b4f41bc36321729aeefbd99ced6c07c5912dfa4a",
+    "sha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+    "inputBytes": 34347344,
+    "bytes": 22511836,
+    "savedBytes": 11835508,
+    "inputAccessors": 820,
+    "accessors": 749,
+    "inputBufferViews": 866,
+    "bufferViews": 619,
+    "allImageObjectsPreserved": 46,
+    "allTextureObjectsPreserved": 64,
+    "allSamplersPreserved": 18,
+    "allMaterialSlotsPreserved": 64,
+    "unreferencedViewBytes": 2455604,
+    "dedupExactPayloadBytes": 9358403,
+    "dedupImagePayloadBytes": 8535611,
+    "allRetainedViewBytesExact": true,
+    "allMaterialTextureSamplerIndicesStable": true,
+    "imageMetadataAndPayloadExact": true,
+    "signedZeroDescriptorExact": true
+  },
+  "triangles": 155053,
+  "nativeMaps": "NOT TESTED",
+  "physicalPhone": "NOT TESTED",
+  "softwareRenderer": "NOT TESTED",
+  "share": "Not retested, prior V2 share QA retained",
+  "warnings": "favicon 404 and intentionally blocked font stylesheet only"
+}

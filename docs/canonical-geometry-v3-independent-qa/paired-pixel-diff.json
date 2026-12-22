@@ -1,0 +1,167 @@
+[
+  {
+    "tod": "noon",
+    "scene": "front",
+    "changed": 0,
+    "bbox": null,
+    "over2": 0,
+    "max": 0
+  },
+  {
+    "tod": "noon",
+    "scene": "east",
+    "changed": 1287,
+    "bbox": [
+      1154,
+      284,
+      1192,
+      496
+    ],
+    "over2": 1270,
+    "max": 167
+  },
+  {
+    "tod": "noon",
+    "scene": "canal",
+    "changed": 1504,
+    "bbox": [
+      435,
+      352,
+      943,
+      557
+    ],
+    "over2": 1447,
+    "max": 171
+  },
+  {
+    "tod": "noon",
+    "scene": "canal-close",
+    "changed": 3202,
+    "bbox": [
+      332,
+      339,
+      1031,
+      629
+    ],
+    "over2": 3143,
+    "max": 172
+  },
+  {
+    "tod": "noon",
+    "scene": "notch-close",
+    "changed": 10369,
+    "bbox": [
+      370,
+      109,
+      1167,
+      592
+    ],
+    "over2": 10099,
+    "max": 163,
+    "target": 9913,
+    "offtarget": 456,
+    "offtarget_over2": 226,
+    "protected": {
+      "prior_f3_narrow_pair": {
+        "changed": 0,
+        "over2": 0,
+        "max": 0
+      },
+      "prior_E1": {
+        "changed": 0,
+        "over2": 0,
+        "max": 0
+      },
+      "prior_F2_broad": {
+        "changed": 4,
+        "over2": 0,
+        "max": 1
+      }
+    }
+  },
+  {
+    "tod": "night",
+    "scene": "front",
+    "changed": 101,
+    "bbox": [
+      439,
+      405,
+      864,
+      539
+    ],
+    "over2": 101,
+    "max": 24
+  },
+  {
+    "tod": "night",
+    "scene": "east",
+    "changed": 1283,
+    "bbox": [
+      1155,
+      284,
+      1192,
+      459
+    ],
+    "over2": 1272,
+    "max": 82
+  },
+  {
+    "tod": "night",
+    "scene": "canal",
+    "changed": 1479,
+    "bbox": [
+      435,
+      352,
+      708,
+      555
+    ],
+    "over2": 1460,
+    "max": 81
+  },
+  {
+    "tod": "night",
+    "scene": "canal-close",
+    "changed": 3174,
+    "bbox": [
+      332,
+      339,
+      723,
+      627
+    ],
+    "over2": 3135,
+    "max": 82
+  },
+  {
+    "tod": "night",
+    "scene": "notch-close",
+    "changed": 10160,
+    "bbox": [
+      370,
+      113,
+      1147,
+      595
+    ],
+    "over2": 9877,
+    "max": 80,
+    "target": 9913,
+    "offtarget": 247,
+    "offtarget_over2": 2,
+    "protected": {
+      "prior_f3_narrow_pair": {
+        "changed": 0,
+        "over2": 0,
+        "max": 0
+      },
+      "prior_E1": {
+        "changed": 0,
+        "over2": 0,
+        "max": 0
+      },
+      "prior_F2_broad": {
+        "changed": 8,
+        "over2": 0,
+        "max": 1
+      }
+    }
+  }
+]
