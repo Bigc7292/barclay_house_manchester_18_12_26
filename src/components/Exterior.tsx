@@ -1,5 +1,5 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
-import manifest from '../three/externalGeometryV2Manifest.json';
+import manifest from '../three/externalGeometryV3Manifest.json';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';

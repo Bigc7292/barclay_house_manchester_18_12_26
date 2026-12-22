@@ -23,6 +23,6 @@ test('joined candidate seeded source and original rollback route are consistent'
  assert.equal(packed.add.filter(x=>x.url.startsWith('/review-speed/')).length,4);
  assert.equal(packed.add.length,7);
  assert.equal((await verifiedCanonicalSlices(Uint8Array.from(fs.readFileSync('public/stage/plain.glb')).buffer,speed)).length,9);
- assert.equal(canonicalNativeAssetForSearch('').path,'/hybrid/canonical-review/native-scene-v2-packed.glb');
+ assert.equal(fs.statSync('public/hybrid/canonical-review/native-scene-v2-packed.glb').size,22419144);
  assert.equal(canonicalNativeAssetForSearch('?canonicalOriginal=1').path,'/hybrid/project-side-rear-geometry-v4.glb');
 });

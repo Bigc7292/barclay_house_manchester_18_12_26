@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const pub=path.join(root,'public'), addDir=path.join(pub,'review-speed','addons');
-const v2=process.argv.includes('--geometry-v2');
-const srcManifest=JSON.parse(fs.readFileSync(path.join(root,v2?'src/three/externalGeometryV2Manifest.json':'src/three/externalFirstManifest.json'),'utf8'));
+const v2=process.argv.includes('--geometry-v2'),v3=process.argv.includes('--geometry-v3');assert.ok(!(v2&&v3));
+const srcManifest=JSON.parse(fs.readFileSync(path.join(root,v3?'src/three/externalGeometryV3Manifest.json':v2?'src/three/externalGeometryV2Manifest.json':'src/three/externalFirstManifest.json'),'utf8'));
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const canonicalHash='bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4';
 const layoutHash='a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415';
@@ -71,7 +71,7 @@ for(const asset of srcManifest.add){
  const name=path.basename(asset.url);const target=path.join(addDir,name);if(fs.existsSync(target)){assert.ok(fs.readFileSync(target).equals(result),'refusing to overwrite different derivative '+target);}else fs.writeFileSync(target,result);
  assets.push({original:asset,derivative:{url:'/review-speed/addons/'+name,sha256:sha(result),bytes:result.length},sharedUris:[...new Set([...remove.values()].map(x=>x.uri))].sort()});
 }
-assert.equal(assets.length,v2?4:3);assert.equal(Object.keys(shared).length,9);
-const out={canonicalHash,layoutHash,assets,shared};const output=JSON.stringify(out,null,2)+'\n';fs.writeFileSync(path.join(root,v2?'src/three/reviewTextureSpeedV2Manifest.json':'src/three/reviewTextureSpeedManifest.json'),output);
+assert.equal(assets.length,(v2||v3)?4:3);assert.equal(Object.keys(shared).length,9);
+const out={canonicalHash,layoutHash,assets,shared};const output=JSON.stringify(out,null,2)+'\n';fs.writeFileSync(path.join(root,v3?'src/three/reviewTextureSpeedV3Manifest.json':v2?'src/three/reviewTextureSpeedV2Manifest.json':'src/three/reviewTextureSpeedManifest.json'),output);
 console.log('Verified and generated compact review-speed addon candidates:',assets.map(a=>[a.original.bytes,a.derivative.bytes,a.derivative.sha256]));
 
