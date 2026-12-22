@@ -1,6 +1,20 @@
 export const MAP_STARTUP_SLOW_MS = 30_000;
 export const MAP_STARTUP_HARD_MS = 60_000;
 export type MapStartupPhase = 'loading' | 'slow' | 'failed' | 'ready';
+export type MapStartupStep = 'connecting' | 'checking' | 'loading-scene' | 'waiting-city';
+
+/** Progress claims correspond to observed milestones only, never inferred percentages. */
+export function mapStartupMessage(phase:MapStartupPhase,step:MapStartupStep,custom:boolean){
+  if(phase==='failed')return 'Google Maps 3D is unavailable right now.';
+  if(phase==='slow')return 'Barclay House is taking longer to load.';
+  if(!custom)return 'Connecting to Google Maps 3D…';
+  switch(step){
+    case 'checking':return 'Checking the Barclay House 3D model…';
+    case 'loading-scene':return 'Loading the project model and Manchester city…';
+    case 'waiting-city':return 'Project model received. Waiting for the city view to settle…';
+    default:return 'Connecting to Google Maps 3D…';
+  }
+}
 
 type TimerClock = { setTimeout: (fn:()=>void,ms:number)=>unknown; clearTimeout:(id:unknown)=>void };
 /** One attempt owns its deadlines. Late callbacks after ready/unmount cannot switch a newer view. */
@@ -33,6 +47,7 @@ export function createNativeReadinessGate(modelUrl:string,installedAt:number,exp
       return ready();
     },
     observeSteady(isSteady:boolean,at:number){steadyAt=isSteady?at:-Infinity;return ready();},
+    hasTransfer:()=>Boolean(transfer),
     ready,
   };
 }

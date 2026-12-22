@@ -20,6 +20,19 @@
         true
       );
     </script>
+    <style>
+      /* Pre-React first paint, exclusively for initial custom Maps links. */
+      body { margin: 0; }
+      #map-boot[hidden] { display: none !important; }
+      #map-boot { min-height: 100dvh; box-sizing: border-box; display: grid; place-items: center; background: #09090b; color: #e4e4e7; font: 14px system-ui, sans-serif; padding: 16px; text-align: center; }
+      #map-boot-card { width: min(100%, 672px); box-sizing: border-box; padding: 16px; border: 1px solid #27272a; border-radius: 12px; background: #18181b; }
+      #map-boot img { display: block; width: 100%; height: auto; max-height: 42dvh; object-fit: contain; border-radius: 8px; }
+      #map-boot figure { margin: 0; }
+      #map-boot figcaption { color: #a1a1aa; font-size: 11px; margin: 6px 0 14px; }
+      #map-boot nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      #map-boot a { padding: 9px 14px; border: 1px solid #52525b; border-radius: 8px; text-decoration: none; color: #fafafa; }
+      #map-boot a:first-child { background: #fbbf24; color: #09090b; border-color: #fbbf24; font-weight: 600; }
+    </style>
     <title>Barclay House 3D — Manchester</title>
     <meta
       name="description"
@@ -40,7 +53,36 @@
     />
   </head>
   <body class="bg-zinc-950 text-zinc-100 antialiased selection:bg-amber-500/30 selection:text-amber-100">
-    <div id="root"></div>
+    <div id="root">
+      <section id="map-boot" hidden>
+        <div id="map-boot-card">
+          <figure>
+            <img id="map-boot-poster" width="800" height="440" alt="Front elevation of the reconstructed Barclay House project model" fetchpriority="high" decoding="async" />
+            <figcaption>Project model preview · still image · Noon</figcaption>
+          </figure>
+          <p role="status">Preparing Barclay House Maps 3D…</p>
+          <nav aria-label="Choose a view while Maps starts">
+            <a id="map-boot-building" href="?space=building">Open Building instead</a>
+            <a id="map-boot-original" href="?space=map3d&amp;model=google">Show Google original instead</a>
+          </nav>
+        </div>
+      </section>
+    </div>
+    <script>
+      // Keep this first-paint check consistent with initialStandaloneBuilding and the default Maps route.
+      const initial = new URL(location.href);
+      const q = initial.searchParams;
+      const space = q.get('space');
+      const standalone = space === 'building' || (space === 'map3d' && !q.has('camera') && !q.has('destination') && ['entrance','facade','canal'].includes(q.get('preset')));
+      if (!standalone && space !== 'interior' && space !== 'lowergf' && q.get('model') !== 'google') {
+        const building = new URL(initial); building.searchParams.set('space','building');
+        const google = new URL(initial); google.searchParams.set('space','map3d'); google.searchParams.set('model','google');
+        document.getElementById('map-boot-building').href = building.href;
+        document.getElementById('map-boot-original').href = google.href;
+        document.getElementById('map-boot-poster').src = '/startup/barclay-v3-front.webp';
+        document.getElementById('map-boot').hidden = false;
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

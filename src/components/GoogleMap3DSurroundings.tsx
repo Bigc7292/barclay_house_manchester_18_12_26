@@ -1,4 +1,5 @@
-import type { MapStartupPhase } from '../utils/nativeStartup';
+import type { MapStartupPhase, MapStartupStep } from '../utils/nativeStartup';
+import { MapStartupScreen } from './MapStartupScreen';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
@@ -799,6 +800,7 @@ function Map3DViewport({
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
+  const [nativeStep,setNativeStep]=useState<MapStartupStep>('connecting');
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
@@ -1002,7 +1004,7 @@ function Map3DViewport({
             }
           }}
         >
-          {custom && <NativeBuilding onFailure={revert} onReady={onStartupReady} />}
+          {custom && <NativeBuilding onFailure={revert} onReady={onStartupReady} onStep={setNativeStep} />}
           <BarclayMapController
             restoreRoute={!!restored} savePose={savePose}
             activePreset={activePreset}
@@ -1044,18 +1046,7 @@ function Map3DViewport({
       )}
 
       {((custom && startupPhase!=='ready') || (!custom && status===APILoadingStatus.LOADING)) && (
-        <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
-          <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
-            <p role="status" aria-live="polite">
-              {startupPhase==='failed' ? 'Google Maps 3D is unavailable right now.' : startupPhase==='slow' ? 'Barclay House is taking longer to load.' : custom ? 'Loading Barclay House in Maps 3D…' : 'Loading Google Maps 3D…'}
-            </p>
-            <div className="mt-3 flex flex-wrap justify-center gap-3 text-amber-300">
-              <button type="button" className="underline" onClick={onOpenBuilding}>Open Building instead</button>
-              {custom && <button type="button" className="underline" onClick={()=>onCustom(false)}>Show Google original instead</button>}
-            </div>
-            {startupPhase==='slow' && <p className="mt-2 text-xs text-zinc-400">If Maps cannot finish, the standalone Building will open automatically.</p>}
-          </div>
-        </div>
+        <MapStartupScreen custom={custom} phase={startupPhase} step={status===APILoadingStatus.LOADED&&custom?nativeStep:'connecting'} onOpenBuilding={onOpenBuilding} onShowOriginal={()=>onCustom(false)} />
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import { createNativeReadinessGate } from '../utils/nativeStartup';
+import { createNativeReadinessGate, type MapStartupStep } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
 import { attachReplacement, nativeProjectAsset, preflightNativeAsset } from '../utils/nativeReplacement';
@@ -9,7 +9,7 @@ const requestedNorth=new URLSearchParams(location.search).get('north')??'full';
 const yardTrial=requestedYard==='off'?null:
   requestedYard==='middle'||requestedYard==='corner'?requestedYard:'clean';
 
-export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:()=>void}){
+export function NativeBuilding({onFailure,onReady,onStep}:{onFailure:()=>void;onReady:()=>void;onStep:(step:MapStartupStep)=>void}){
   const map=useMap3D();
   useEffect(()=>{
     if(!map)return;
@@ -19,6 +19,11 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     let gate:ReturnType<typeof createNativeReadinessGate>|undefined;
     let revealed=false;
     let frame=0;
+    let transferReported=false;
+    onStep('checking');
+    function reportTransfer(){
+      if(!request.signal.aborted&&!transferReported&&gate?.hasTransfer()){transferReported=true;onStep('waiting-city');}
+    }
     const reveal=()=>{
       if(revealed||frame||request.signal.aborted||!gate?.ready())return;
       frame=requestAnimationFrame(()=>{
@@ -28,6 +33,7 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     };
     const observe = typeof PerformanceObserver !== 'undefined' ? new PerformanceObserver(list=>{
       for(const entry of list.getEntries())gate?.observeTransfer(entry as PerformanceResourceTiming);
+      reportTransfer();
       reveal();
     }) : undefined;
     observe?.observe({type:'resource'});
@@ -37,6 +43,7 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
       gate.observeSteady(Boolean(isSteady),performance.now());
       if(!isSteady)return;
       for(const entry of performance.getEntriesByName(url,'resource'))gate.observeTransfer(entry as PerformanceResourceTiming);
+      reportTransfer();
       reveal();
     };
     map.addEventListener('gmp-steadychange',onSteady);
@@ -48,12 +55,13 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted){
           gate=createNativeReadinessGate(url,performance.now(),bytes);
+          onStep('loading-scene');
           detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
         }
       }catch{if(!request.signal.aborted)onFailure();}
     }
     void place(map);
     return ()=>{request.abort();observe?.disconnect();cancelAnimationFrame(frame);map.removeEventListener('gmp-steadychange',onSteady);detach?.();};
-  },[map,onFailure,onReady]);
+  },[map,onFailure,onReady,onStep]);
   return null;
 }

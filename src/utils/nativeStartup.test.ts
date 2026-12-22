@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { createNativeReadinessGate, projectSceneReady, startMapStartupDeadline, MAP_STARTUP_SLOW_MS, MAP_STARTUP_HARD_MS } from './nativeStartup';
+import { createNativeReadinessGate, mapStartupMessage, projectSceneReady, startMapStartupDeadline, MAP_STARTUP_SLOW_MS, MAP_STARTUP_HARD_MS } from './nativeStartup';
 
 const url='https://example.com/project.glb';
 const size=20245304;
@@ -74,4 +74,27 @@ test('normal success and stale cancelled attempt timers never redirect a newer m
   assert.equal(gate.observeSteady(true,24500),true);second.cancel();
   // Force delivery of stale callbacks even after a clearTimeout to exercise generation cancellation.
   clock.advance(100000,true);assert.deepEqual(events,[]);
+});
+
+test('progress never treats range preflight or old bytes as a completed native model',()=>{
+  const gate=createNativeReadinessGate(url,1500,size);
+  assert.equal(gate.hasTransfer(),false);
+  gate.observeTransfer({...asset,responseStatus:206,decodedBodySize:131072});
+  gate.observeTransfer({...asset,decodedBodySize:size-1});
+  assert.equal(gate.hasTransfer(),false);
+  gate.observeTransfer(asset);
+  assert.equal(gate.hasTransfer(),true);
+  assert.equal(gate.ready(),false);
+  gate.observeSteady(true,24500);
+  assert.equal(gate.ready(),true);
+});
+
+test('startup copy is observed-stage specific; failure and slow override all stages',()=>{
+  assert.match(mapStartupMessage('loading','connecting',true),/Connecting/);
+  assert.match(mapStartupMessage('loading','checking',true),/Checking/);
+  assert.match(mapStartupMessage('loading','loading-scene',true),/Loading the project model/);
+  assert.match(mapStartupMessage('loading','waiting-city',true),/model received/);
+  assert.match(mapStartupMessage('loading','waiting-city',false),/Connecting to Google/);
+  assert.match(mapStartupMessage('failed','waiting-city',true),/unavailable/);
+  assert.match(mapStartupMessage('slow','waiting-city',true),/longer/);
 });

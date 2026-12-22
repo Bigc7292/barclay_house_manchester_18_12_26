@@ -38,6 +38,7 @@ import {
   TrainFront,
   X,
 } from 'lucide-react';
+import { MapStartupScreen } from './components/MapStartupScreen';
 import { ExploreFloatingPads } from './components/ExploreFloatingPads';
 import {
   type Map3DCameraStats,
@@ -1096,7 +1097,7 @@ export default function App() {
       {/* Main 3D Viewport */}
       <main className="relative min-h-0 flex-1 overflow-hidden">
         <section className={tourActive?'absolute inset-0 [&_canvas]:pointer-events-none [&_div[data-scene-ready=true]>:not(:first-child)]:hidden':'absolute inset-0'}>
-        <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm"><div className="p-4 text-center">Barclay House · Preparing view…{viewMode==='map3d'&&!exterior&&<button type="button" className="block mx-auto mt-3 text-amber-300 underline" onClick={openBuildingFromMap}>Open Building instead</button>}</div></div>}>
+        <Suspense fallback={viewMode==='map3d'&&!exterior? <MapStartupScreen custom={custom} phase={mapStartupPhase} step="connecting" onOpenBuilding={openBuildingFromMap} onShowOriginal={()=>setCustom(false)} />:<div role="status" className="grid h-full place-items-center text-sm"><div className="p-4 text-center">Barclay House · Preparing view…</div></div>}>
         {exterior ? (
           <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
             enter={()=>setSpacesDrawerOpen(true)} touring={tourActive}/>
