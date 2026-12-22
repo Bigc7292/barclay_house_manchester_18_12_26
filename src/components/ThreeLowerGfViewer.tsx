@@ -1,4 +1,5 @@
 import { createSceneTapTracker } from '../three/sceneTap';
+import { lowerGfPerfMode, createLowerGfPerfTrace, visibleWalkColliders } from '../three/lowerGfPerf';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -192,6 +193,13 @@ export function ThreeLowerGfViewer({
     if (!host) return;
 
     setReady(false);
+    const perfMode = lowerGfPerfMode(window.location.search);
+    const perf = perfMode ? createLowerGfPerfTrace(perfMode) : null;
+    // Local opt-in QA snapshot only; no logging, uploads or default global.
+    if (perf) {
+      (window as Window & { __bhLowerGfPerf?: typeof perf }).__bhLowerGfPerf = perf;
+      perf.event('mount');
+    }
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -199,6 +207,7 @@ export function ThreeLowerGfViewer({
     const initScene = () => {
       if (disposed) return;
 
+      perf?.event('renderer-probe-start');
       const probe = (() => {
         try {
           const c = document.createElement('canvas');
@@ -227,6 +236,7 @@ export function ThreeLowerGfViewer({
       }
 
       const isSoftwareGl = probe.isSoftwareGl;
+      perf?.event('renderer-probe-end', isSoftwareGl);
 
       let renderer: THREE.WebGLRenderer;
       try {
@@ -243,6 +253,7 @@ export function ThreeLowerGfViewer({
         return;
       }
 
+      perf?.event('renderer-created');
       let flying = false;
       let fp = false;
       let yaw = 0;
@@ -294,11 +305,13 @@ export function ThreeLowerGfViewer({
       const fog = new THREE.FogExp2(0x18181b, 0.011);
       scene.fog = fog;
 
+      perf?.event('pmrem-start');
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envTarget.texture;
       scene.environmentIntensity = 0.28;
       pmrem.dispose();
+      perf?.event('pmrem-end');
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.03, 180);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -334,16 +347,18 @@ export function ThreeLowerGfViewer({
     fillLight.castShadow = false;
     scene.add(fillLight);
 
+    perf?.event('scene-build-start');
     const resources: LowerGfSceneResources = buildLowerGfScene({
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: () => { perf?.event('texture-loaded'); requestRender(); },
+      onAsyncAssetLoaded: () => { perf?.event('asset-inserted'); requestRender(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
+    perf?.event('scene-build-end', resources.collidableMeshes.length);
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
 
@@ -401,6 +416,9 @@ export function ThreeLowerGfViewer({
     let velZ = 0;
     let loopActive = false;
     let prevTime = performance.now();
+    let visibleCollidersForTick: THREE.Object3D[] | null = null;
+    let perfCollisionMs = 0, perfRayQueries = 0, perfRenderMs = 0, perfTestedColliders = 0;
+    let perfFirstDraw = true;
     let lastReportedDatum: '0.000' | '-0.700' = '-0.700';
 
     const updateDatumBadge = () => {
@@ -423,6 +441,11 @@ export function ThreeLowerGfViewer({
           : 0.05;
       loopActive = true;
       let keepLooping = false;
+      if (perf) {
+        perfCollisionMs = perfRayQueries = perfRenderMs = 0;
+        perfTestedColliders = resources.collidableMeshes.length;
+      }
+      visibleCollidersForTick = null;
 
       if (!flying) {
         if (fp) {
@@ -464,6 +487,13 @@ export function ThreeLowerGfViewer({
 
           const speedSq = velX * velX + velZ * velZ;
           if (rawMag >= 0.03 || speedSq > 0.0004) {
+            const collisionStart = perf?.now() ?? 0;
+            // Snapshot this synchronous moving tick only. AGLTF/fallback visibility
+            // can change between ticks; never retain a stale ray target list.
+            if (perfMode === 'visible') {
+              visibleCollidersForTick = visibleWalkColliders(resources.collidableMeshes);
+              perfTestedColliders = visibleCollidersForTick.length;
+            }
             const stepX = velX * dt;
             const stepZ = velZ * dt;
             if (!blocked(stepX, 0)) {
@@ -482,6 +512,8 @@ export function ThreeLowerGfViewer({
             } else {
               velZ = 0;
             }
+            visibleCollidersForTick = null;
+            if (perf) perfCollisionMs = perf.now() - collisionStart;
             keepLooping = true;
           } else {
             velX = 0;
@@ -535,7 +567,15 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
+      const drawStart = perf?.now() ?? 0;
       renderer.render(scene, camera);
+      if (perf) {
+        perfRenderMs = perf.now() - drawStart;
+        if (perfFirstDraw) {
+          perfFirstDraw = false;
+          perf.event('first-render-returned');
+        }
+      }
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -569,6 +609,7 @@ export function ThreeLowerGfViewer({
       if (!continuing && !loopActive) {
         prevTime = performance.now();
       }
+      const scheduledAt = perf?.now() ?? 0;
       rafId = requestAnimationFrame((now) => {
         rafId = 0;
         if (disposed) {
@@ -578,7 +619,17 @@ export function ThreeLowerGfViewer({
         }
         let needMore = false;
         try {
+          const tickStart = perf?.now() ?? 0;
           needMore = tickFrame(now);
+          if (perf) perf.frame({
+            at: tickStart, scheduledWaitMs: tickStart - scheduledAt,
+            walk: fp, flying, cpuTickMs: perf.now() - tickStart,
+            cpuRenderMs: perfRenderMs, cpuCollisionMs: perfCollisionMs,
+            colliders: resources.collidableMeshes.length, testedColliders: perfTestedColliders,
+            rayQueries: perfRayQueries, drawCallsLastCounter: renderer.info.render.calls,
+            trianglesLastCounter: renderer.info.render.triangles, textures: renderer.info.memory.textures,
+            geometries: renderer.info.memory.geometries, programs: renderer.info.programs?.length ?? 0,
+          });
         } catch (err) {
           renderBusy = false;
           loopActive = false;
@@ -771,6 +822,7 @@ export function ThreeLowerGfViewer({
     ) => {
       cancelAnimationFrame(animFrameFly);
       flying = true;
+      perf?.event('fly-start', dur);
       controls.enabled = false;
       const p0 = camera.position.clone();
       const t0 = controls.target.clone();
@@ -794,6 +846,7 @@ export function ThreeLowerGfViewer({
           animFrameFly = requestAnimationFrame(step);
         } else {
           flying = false;
+          perf?.event('fly-end');
           requestRender();
           done?.();
         }
@@ -809,6 +862,7 @@ export function ThreeLowerGfViewer({
 
     const enterFP = (notify = false) => {
       fp = true;
+      perf?.event('walk-enter');
       controls.enabled = false;
       const targetEyeY = lowerGfFloorYAt(camera.position.x, camera.position.z) + EYE_OFFSET_M;
       camera.position.y = Math.min(camera.position.y, targetEyeY);
@@ -821,6 +875,7 @@ export function ThreeLowerGfViewer({
 
     const exitFP = (notify = false) => {
       fp = false;
+      perf?.event('walk-exit');
       controls.enabled = true;
       if (notify) callbacksRef.current.onWalkModeChange(false);
       requestRender();
@@ -828,6 +883,7 @@ export function ThreeLowerGfViewer({
 
     const applyPreset = (k: LowerGfPresetKey) => {
       currentPreset = k;
+      perf?.event('preset', k);
       syncInteractiveUi();
       const v = LOWER_GF_PRESETS[k];
       if (!v) return;
@@ -865,6 +921,7 @@ export function ThreeLowerGfViewer({
     };
 
     const setWalkModeImperative = (wantWalk: boolean) => {
+      perf?.event('walk-request', wantWalk);
       const isOverview =
         currentPreset === 'lgf_all' ||
         currentPreset === 'g13_overview' ||
@@ -1103,7 +1160,8 @@ export function ThreeLowerGfViewer({
         rayOrigin.set(camera.position.x - side*rayDir.z, floorY + relH, camera.position.z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
         colRay.far = len + (side===0 ? 0.25 : 0.18);
-        if (hasVisibleHit(colRay.intersectObjects(resources.collidableMeshes, false))) return true;
+        if (perf) perfRayQueries++;
+        if (hasVisibleHit(colRay.intersectObjects(visibleCollidersForTick ?? resources.collidableMeshes, false))) return true;
         if (
           closedDoorCache.length > 0 &&
           hasVisibleHit(colRay.intersectObjects(closedDoorCache, false))
@@ -1372,6 +1430,7 @@ export function ThreeLowerGfViewer({
 
     const cleanupScene = () => {
       if (cleaned) return;
+      perf?.event('cleanup');
       cleaned = true;
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
@@ -1410,7 +1469,9 @@ export function ThreeLowerGfViewer({
 
     if (!isSoftwareGl) {
       try {
+        perf?.event('compile-start');
         renderer.compile(scene, camera);
+        perf?.event('compile-end');
       } catch {
         // Non-fatal: first render will compile visible materials
       }
@@ -1422,6 +1483,7 @@ export function ThreeLowerGfViewer({
     }
 
     sceneReady = true;
+    perf?.event('ready-requested');
     setReady(true);
     requestRender();
     };
