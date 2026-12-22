@@ -1,7 +1,7 @@
 import { projectSceneReady } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { attachReplacement, nativeProjectAsset, preflightNativeAsset } from '../utils/nativeReplacement';
+import { attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset } from '../utils/nativeReplacement';
 
 // Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
@@ -15,7 +15,10 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     if(!map)return;
     const request=new AbortController();
     let detach:(()=>void)|undefined;
-    const url=new URL(nativeProjectAsset,location.origin).href;
+    const selected=canonicalNativeAssetForSearch(location.search);
+    const url=new URL(selected.path,location.origin).href;
+    // Legacy rollback retains its established readiness semantics.
+    const canonicalBytes=selected.rangeBytes===196608?selected.bytes:undefined;
     let installedAt=Infinity;
     let revealed=false;
     let frame=0;
@@ -23,16 +26,16 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     const observe = typeof PerformanceObserver !== 'undefined' ? new PerformanceObserver(list=>{
       for(const entry of list.getEntries()){
         const timing=entry as PerformanceResourceTiming;
-        if(projectSceneReady(timing,url,installedAt,Infinity))nativeTransfer=timing;
+        if(projectSceneReady(timing,url,installedAt,Infinity,canonicalBytes))nativeTransfer=timing;
       }
     }) : undefined;
     observe?.observe({type:'resource'});
     const onSteady=(event:Event)=>{
       if(revealed || request.signal.aborted || !(event as google.maps.maps3d.SteadyChangeEvent).isSteady) return;
       const now=performance.now();
-      const downloaded=(nativeTransfer && projectSceneReady(nativeTransfer,url,installedAt,now)) ||
+      const downloaded=(nativeTransfer && projectSceneReady(nativeTransfer,url,installedAt,now,canonicalBytes)) ||
         performance.getEntriesByName(url,'resource').some(entry=>
-        projectSceneReady(entry as PerformanceResourceTiming,url,installedAt,now));
+        projectSceneReady(entry as PerformanceResourceTiming,url,installedAt,now,canonicalBytes));
       if(!downloaded) return;
       revealed=true;
       frame=requestAnimationFrame(()=>{if(!request.signal.aborted)onReady();});
@@ -41,7 +44,8 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     async function place(host:HTMLElement){
       try{
         // The native renderer needs a plain .glb URL. Use a file revision, not a query parameter.
-        await preflightNativeAsset(url, request.signal);
+        const bytes=await preflightNativeAsset(url, request.signal, selected.rangeBytes);
+        if(canonicalBytes!==undefined&&bytes!==canonicalBytes)throw Error('Native candidate length mismatch');
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted){
           installedAt=performance.now();

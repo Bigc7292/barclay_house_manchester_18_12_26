@@ -1,0 +1,153 @@
+{
+  "canonicalHash": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "layoutHash": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+  "assets": [
+    {
+      "original": {
+        "url": "/review-external-first/frontarch-wfg10-review-overlay.glb",
+        "sha256": "19e16598cc66d4a4f5ea5364963c743de197ea141023777d568a7efbfc931aaa",
+        "bytes": 2312452
+      },
+      "derivative": {
+        "url": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+        "sha256": "077375ce5210b4a0e2b69d19fe3943fa1c00e22d33a0d8878fae87df329df745",
+        "bytes": 161848
+      },
+      "sharedUris": [
+        "/review-speed/shared/3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb.png",
+        "/review-speed/shared/925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694.jpg",
+        "/review-speed/shared/a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8.png"
+      ]
+    },
+    {
+      "original": {
+        "url": "/review-external-first/east-return-overlay.glb",
+        "sha256": "7dde7ce7f590439ec5b56242bc8453dd62234bd3547fa5878520a609a7aec91f",
+        "bytes": 350696
+      },
+      "derivative": {
+        "url": "/review-speed/addons/east-return-overlay.glb",
+        "sha256": "b646e2d23d30edc5f5a4f2fe3d47918c783b127e6ba896fbe2649e585da8240c",
+        "bytes": 232240
+      },
+      "sharedUris": [
+        "/review-speed/shared/112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44.jpg",
+        "/review-speed/shared/7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f.jpg"
+      ]
+    },
+    {
+      "original": {
+        "url": "/review-geometry-v3/upper-registration-e1-v3.glb",
+        "sha256": "eb9cce673aa2963101d8bc6ef834627ef1951264636134410f9c5811366944a9",
+        "bytes": 6884160
+      },
+      "derivative": {
+        "url": "/review-speed/addons/upper-registration-e1-v3.glb",
+        "sha256": "4333d8053d65ed65b59eea008bc47eb9a25235ef69fd41dc64f6442a1f6ae144",
+        "bytes": 2768244
+      },
+      "sharedUris": [
+        "/review-speed/shared/0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c.png",
+        "/review-speed/shared/112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44.jpg",
+        "/review-speed/shared/14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb.png",
+        "/review-speed/shared/3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb.png",
+        "/review-speed/shared/4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09.jpg",
+        "/review-speed/shared/7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f.jpg",
+        "/review-speed/shared/925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694.jpg",
+        "/review-speed/shared/a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8.png",
+        "/review-speed/shared/b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644.png"
+      ]
+    },
+    {
+      "original": {
+        "url": "/review-frontarch-five/frontarch-five-arches.glb",
+        "sha256": "12aa007066798303b2555b08b0cf3ad79cdb87c3bc94384f9fab74f7f066b17b",
+        "bytes": 2954592
+      },
+      "derivative": {
+        "url": "/review-speed/addons/frontarch-five-arches.glb",
+        "sha256": "57b352f42316b5fca65b0b28de4004888a7fab5d1e7279fb7ab037b93f203cb5",
+        "bytes": 803964
+      },
+      "sharedUris": [
+        "/review-speed/shared/3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb.png",
+        "/review-speed/shared/925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694.jpg",
+        "/review-speed/shared/a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8.png"
+      ]
+    }
+  ],
+  "shared": {
+    "/review-speed/shared/3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb.png": {
+      "imageIndex": 6,
+      "bufferView": 56,
+      "binOffset": 2922112,
+      "length": 1185301,
+      "mimeType": "image/png",
+      "sha256": "3a9b974455f6bc799b0a44f231a8ebf9f33763b83b2549375d7d3efc295196cb"
+    },
+    "/review-speed/shared/925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694.jpg": {
+      "imageIndex": 7,
+      "bufferView": 57,
+      "binOffset": 4107416,
+      "length": 30835,
+      "mimeType": "image/jpeg",
+      "sha256": "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694"
+    },
+    "/review-speed/shared/a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8.png": {
+      "imageIndex": 8,
+      "bufferView": 58,
+      "binOffset": 4138252,
+      "length": 934542,
+      "mimeType": "image/png",
+      "sha256": "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8"
+    },
+    "/review-speed/shared/112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44.jpg": {
+      "imageIndex": 11,
+      "bufferView": 161,
+      "binOffset": 6956804,
+      "length": 25280,
+      "mimeType": "image/jpeg",
+      "sha256": "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44"
+    },
+    "/review-speed/shared/7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f.jpg": {
+      "imageIndex": 9,
+      "bufferView": 65,
+      "binOffset": 5086404,
+      "length": 93209,
+      "mimeType": "image/jpeg",
+      "sha256": "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f"
+    },
+    "/review-speed/shared/0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c.png": {
+      "imageIndex": 13,
+      "bufferView": 175,
+      "binOffset": 6986864,
+      "length": 1182646,
+      "mimeType": "image/png",
+      "sha256": "0d31beac9f6c73a02917cc6050389809f5c95de67ba1f3d632fe53d72ffc6a7c"
+    },
+    "/review-speed/shared/4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09.jpg": {
+      "imageIndex": 14,
+      "bufferView": 176,
+      "binOffset": 8169512,
+      "length": 68991,
+      "mimeType": "image/jpeg",
+      "sha256": "4b4a1e3a379e30c181ddf058605c8168ab2ed31e36473baa1589f6087eb1ed09"
+    },
+    "/review-speed/shared/14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb.png": {
+      "imageIndex": 15,
+      "bufferView": 177,
+      "binOffset": 8238504,
+      "length": 591655,
+      "mimeType": "image/png",
+      "sha256": "14073a9c66c27041a88977242f09d674485aca150c194c7f9ad0953b929aa8bb"
+    },
+    "/review-speed/shared/b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644.png": {
+      "imageIndex": 12,
+      "bufferView": 168,
+      "binOffset": 6983052,
+      "length": 3307,
+      "mimeType": "image/png",
+      "sha256": "b2045714ae76c320a982e3b41b51b81a3fdc92b64238d1a6ea0cab3572152644"
+    }
+  }
+}

@@ -10,7 +10,15 @@ export function projectSceneReady(
   modelUrl: string,
   installedAt: number,
   steadyAt: number,
+  expectedCanonicalBytes?: number,
 ) {
+  if(expectedCanonicalBytes!==undefined){
+    // The canonical GLB needs an exact complete transfer, not a prefix probe.
+    return entry.name===modelUrl && (entry.initiatorType==='xmlhttprequest'||entry.initiatorType==='fetch') &&
+      (entry.responseStatus===200 || entry.responseStatus===0 || entry.responseStatus===undefined) &&
+      Number.isSafeInteger(expectedCanonicalBytes) && expectedCanonicalBytes>196_608 &&
+      entry.decodedBodySize===expectedCanonicalBytes && entry.responseEnd>=installedAt && steadyAt>=entry.responseEnd;
+  }
   return entry.name === modelUrl && entry.initiatorType === 'xmlhttprequest' &&
     entry.responseStatus !== 206 && entry.decodedBodySize > 131_072 &&
     entry.responseEnd >= installedAt && steadyAt >= entry.responseEnd;

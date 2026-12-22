@@ -84,7 +84,7 @@ async function fetchVerified([url, hash]: readonly [string, string], signal: Abo
 
 export async function loadExteriorRelease(
   signal: AbortSignal,
-  dispose: (scene: T.Object3D) => void,
+  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void,
 ) {
   const [model, ao, metadata] = await Promise.all([
     fetchVerified(exteriorReleaseFiles.model, signal),
@@ -97,6 +97,7 @@ export async function loadExteriorRelease(
   try {
     signal.throwIfAborted();
     applyExteriorReleaseAO(gltf.scene, layout, new Uint8Array(ao));
+    onVerifiedModel?.(model);
     return gltf;
   } catch (error) {
     dispose(gltf.scene);
