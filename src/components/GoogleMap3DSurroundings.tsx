@@ -393,6 +393,11 @@ function BarclayMapController({
     onBirdsEyeFlyPlayingChange,
   ]);
 
+  // Street-level framing is a wider field of view, not a closer aerial zoom.
+  useEffect(()=>{
+    if(map3d) (map3d as google.maps.maps3d.Map3DElement).fov=activePreset==='eye'?65:35;
+  },[map3d,activePreset]);
+
   // Execute manual 3D navigation actions (rotate, tilt, zoom, 360 orbit, reset)
   useEffect(() => {
     if (!navCommand || !map3d || !map3dRef.current) return;
@@ -433,6 +438,17 @@ function BarclayMapController({
 
     onOrbitStateChange?.(false);
 
+    if(activePreset==='eye' && navCommand.type==='rotate' && el.cameraPosition) {
+      map3dRef.current.stopCameraAnimation();
+      const eye=el.cameraPosition;
+      el.heading=(((curHeading + navCommand.delta)%360)+360)%360;
+      el.cameraPosition=eye;
+      return;
+    }
+    if (navCommand.type === 'zoom' && activePreset==='eye') {
+      el.fov=Math.max(35,Math.min(80,(el.fov??65)*navCommand.factor));
+      return;
+    }
     if (navCommand.type === 'zoom') {
       // Changing only native range preserves the settled geographic centre,
       // unlike a flyCameraTo animation, which can emit a transient zero range.
@@ -464,12 +480,12 @@ function BarclayMapController({
     if (navCommand.type === 'rotate') {
       nextHeading = (((curHeading + navCommand.delta) % 360) + 360) % 360;
     } else if (navCommand.type === 'tilt') {
-      nextTilt = Math.max(15, Math.min(84, curTilt + navCommand.delta));
+      nextTilt = Math.max(15, Math.min(activePreset==='eye'?90:84, curTilt + navCommand.delta));
     } else if (navCommand.type === 'birdseye') {
       nextTilt = 32;
       nextRange = Math.min(1100, Math.max(360, curRange * 1.45));
     } else if (navCommand.type === 'pan') {
-      const stepMeters = Math.max(30, Math.min(400, curRange * 0.45));
+      const stepMeters = activePreset==='eye'?1.7:Math.max(30, Math.min(400, curRange * 0.45));
       const rad = (curHeading * Math.PI) / 180;
       const northMeters =
         stepMeters * (navCommand.forward * Math.cos(rad) - navCommand.right * Math.sin(rad));
@@ -493,7 +509,7 @@ function BarclayMapController({
       },
       durationMillis: navCommand.type === 'birdseye' ? 750 : 420,
     });
-  }, [navCommand, map3d, map3dRef, onOrbitStateChange]);
+  }, [navCommand, map3d, map3dRef, onOrbitStateChange, activePreset]);
 
   // Continuous 60fps camera glide driven by single-finger Touchpad / Virtual Joystick
   useEffect(() => {
@@ -511,15 +527,20 @@ function BarclayMapController({
       const v = motionVectorRef.current;
       if (v.dHeading !== 0) {
         const curH = el.heading ?? 10;
+        const eye=activePreset==='eye'?el.cameraPosition:undefined;
         el.heading = (((curH + v.dHeading * dt) % 360) + 360) % 360;
+        if(eye)el.cameraPosition=eye;
       }
       if (v.dTilt !== 0) {
         const curT = el.tilt ?? 62;
-        el.tilt = Math.max(8, Math.min(86, curT + v.dTilt * dt));
+        const eye=activePreset==='eye'?el.cameraPosition:undefined;
+        el.tilt = Math.max(8, Math.min(activePreset==='eye'?90:86, curT + v.dTilt * dt));
+        if(eye)el.cameraPosition=eye;
       }
       if (v.zoomRate !== 0) {
         const curR = el.range ?? 122;
-        el.range = Math.max(15, Math.min(1800, curR * Math.exp(v.zoomRate * dt)));
+        if(activePreset==='eye') el.fov=Math.max(35,Math.min(80,(el.fov??65)*Math.exp(v.zoomRate*dt)));
+        else el.range = Math.max(15, Math.min(1800, curR * Math.exp(v.zoomRate * dt)));
       }
       if (v.panForward !== 0 || v.panRight !== 0) {
         const curCenter: google.maps.LatLngAltitudeLiteral = el.center
@@ -528,7 +549,7 @@ function BarclayMapController({
             : (el.center as unknown as google.maps.LatLngAltitudeLiteral)
           : MAP3D_CAMERA_PRESETS.street.center;
         const headingRad = ((el.heading ?? 10) * Math.PI) / 180;
-        const speedMps = Math.max(32, Math.min(520, (el.range ?? 122) * 0.92));
+        const speedMps = activePreset==='eye'?1.7:Math.max(32, Math.min(520, (el.range ?? 122) * 0.92));
         const northMeters =
           speedMps * dt * (v.panForward * Math.cos(headingRad) - v.panRight * Math.sin(headingRad));
         const eastMeters =
@@ -550,7 +571,7 @@ function BarclayMapController({
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange]);
+  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange, activePreset]);
 
   const routePath = useMemo(() => {
     if (!selectedLandmark || resolvedRoute?.landmarkId !== selectedLandmark.id || resolvedRoute.travelMode !== routeTravelMode) return [];
