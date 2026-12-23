@@ -1,9 +1,10 @@
 import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
+import { resolveMapHistoryCamera } from '../utils/mapHistoryRestore';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AltitudeMode,
   APIProvider,
@@ -66,6 +67,7 @@ interface GoogleMap3DSurroundingsProps {
   custom: boolean;
   onCustom: (value:boolean)=>void;
   initialPose: string|null;
+  historyRestoreEpoch: number;
   savePose: (value:string)=>void;
   apiKey: string;
   activePreset: ExteriorPresetKey;
@@ -94,6 +96,8 @@ interface GoogleMap3DSurroundingsProps {
 
 interface BarclayMapControllerProps {
   restoreRoute: boolean;
+  historyRestoreEpoch: number;
+  historyPose: string|null;
   savePose: (value:string)=>void;
   activePreset: ExteriorPresetKey;
   presetNonce: number;
@@ -128,7 +132,7 @@ function latLngToLiteral(p: google.maps.LatLng | google.maps.LatLngAltitude): {
 }
 
 function BarclayMapController({
-  restoreRoute,savePose,
+  restoreRoute,historyRestoreEpoch,historyPose,savePose,
   activePreset,
   presetNonce,
   navCommand,
@@ -258,13 +262,34 @@ function BarclayMapController({
     };
   }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange]);
 
+  const restoredRoute=useRef(restoreRoute ? selectedLandmark?.id+':'+routeTravelMode : null);
+  const lastFrameRef = useRef<{ key: string; span: number } | null>(null);
+
+  const consumedHistoryEpoch=useRef(historyRestoreEpoch);
+  const restoringHistory=consumedHistoryEpoch.current!==historyRestoreEpoch;
+  // Restore a browser Back/Forward entry once on the current SDK instance.
+  // Do not remount a map or native model solely because its camera changed.
+  useEffect(()=>{
+    if(!map3d || !restoringHistory)return;
+    consumedHistoryEpoch.current=historyRestoreEpoch;
+    map3dRef.current?.stopCameraAnimation();
+    onOrbitStateChange?.(false);setOpenPopoverId(null);
+    const saved=readPose(historyPose);
+    const choice=resolveMapHistoryCamera(saved,!!selectedLandmark,viewportMapPreset(activePreset,window.innerWidth,window.innerHeight));
+    lastFrameRef.current=null;
+    restoredRoute.current=choice.kind==='saved'&&selectedLandmark?selectedLandmark.id+':'+routeTravelMode:null;
+    if(choice.kind==='route')return; // ordinary route frame owns unsaved destinations
+    const el=map3d as google.maps.maps3d.Map3DElement,target=choice.camera;
+    el.center=target.center;el.heading=target.heading;el.range=target.range;el.tilt=target.tilt;el.roll=target.roll;
+    el.fov=activePreset==='eye'?65:35;
+  },[map3d,restoringHistory,historyRestoreEpoch,historyPose,selectedLandmark,routeTravelMode,activePreset,map3dRef,onOrbitStateChange]);
   // Fly to selected exterior camera preset (when no route is being framed)
   useEffect(() => {
     if (!didMountFlyRef.current) {
       didMountFlyRef.current = true;
       return;
     }
-    if (birdsEyeFlyActive) return;
+    if (birdsEyeFlyActive || restoringHistory) return;
     const target = viewportMapPreset(activePreset, window.innerWidth, window.innerHeight);
     if (!target || !map3dRef.current) return;
 
@@ -283,6 +308,7 @@ function BarclayMapController({
       return;
     }
 
+    map3dRef.current.stopCameraAnimation();
     onOrbitStateChange?.(false);
     map3dRef.current.flyCameraTo({
       endCamera: {
@@ -294,10 +320,7 @@ function BarclayMapController({
       },
       durationMillis: 900,
     });
-  }, [activePreset, presetNonce, birdsEyeFlyActive, map3dRef, onOrbitStateChange]);
-
-  const restoredRoute=useRef(restoreRoute ? selectedLandmark?.id+':'+routeTravelMode : null);
-  const lastFrameRef = useRef<{ key: string; span: number } | null>(null);
+  }, [activePreset, presetNonce, birdsEyeFlyActive, historyRestoreEpoch, map3dRef, onOrbitStateChange]);
 
   // Frame the full Walk or Drive route from a crisp Bird's-Eye View above Manchester
   useEffect(() => {
@@ -361,7 +384,6 @@ function BarclayMapController({
     const clampedIdx = Math.max(0, Math.min(flyWaypoints.length - 1, birdsEyeFlyStep));
     const wp = flyWaypoints[clampedIdx];
     if (!wp) return;
-
     onOrbitStateChange?.(false);
     map3dRef.current.flyCameraTo({
       endCamera: {
@@ -761,7 +783,7 @@ function routeCamera(landmark:StudentLandmark, points:readonly {lat:number;lng:n
 }
 
 function Map3DViewport({
-  custom,onCustom,initialPose,savePose,
+  custom,onCustom,initialPose,historyRestoreEpoch,savePose,
   activePreset,
   presetNonce,
   navCommand,
@@ -794,16 +816,18 @@ function Map3DViewport({
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
-  const [guardInitialProject]=useState(custom);
   const [projectReady,setProjectReady]=useState(false);
   const [slowStart,setSlowStart]=useState(false);
   const markProjectReady=useCallback(()=>setProjectReady(true),[]);
+  // Each mounted project attempt needs its own full/steady proof. Original mode
+  // resets readiness before a later custom attempt is mounted.
+  useLayoutEffect(()=>{if(!custom){setProjectReady(false);setSlowStart(false);}},[custom]);
   useEffect(()=>{
     if(!custom){setSlowStart(false);return;}
-    if(!guardInitialProject || projectReady)return;
+    if(projectReady)return;
     const timer=window.setTimeout(()=>setSlowStart(true),MAP_STARTUP_SLOW_MS);
     return ()=>window.clearTimeout(timer);
-  },[custom,guardInitialProject,projectReady]);
+  },[custom,projectReady]);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
@@ -1005,7 +1029,7 @@ function Map3DViewport({
         >
           {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
           <BarclayMapController
-            restoreRoute={!!restored} savePose={savePose}
+            restoreRoute={!!restored} historyRestoreEpoch={historyRestoreEpoch} historyPose={initialPose} savePose={savePose}
             activePreset={activePreset}
             presetNonce={presetNonce}
             navCommand={navCommand}
@@ -1044,7 +1068,7 @@ function Map3DViewport({
         />
       )}
 
-      {custom && guardInitialProject && !projectReady ? (
+      {custom && !projectReady ? (
         <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
           <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
             <p role="status" aria-live="polite">
@@ -1103,7 +1127,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
         }}
       >
         <Map3DViewport
-          custom={props.custom} onCustom={props.onCustom} initialPose={props.initialPose} savePose={props.savePose}
+          custom={props.custom} onCustom={props.onCustom} initialPose={props.initialPose} historyRestoreEpoch={props.historyRestoreEpoch} savePose={props.savePose}
           activePreset={props.activePreset}
           presetNonce={props.presetNonce}
           navCommand={props.navCommand}

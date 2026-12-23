@@ -1,4 +1,4 @@
-import { projectSceneReady } from '../utils/nativeStartup';
+import { createNativeStartupGate, nativeSteadyTime } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
 import { attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset } from '../utils/nativeReplacement';
@@ -19,26 +19,26 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
     const url=new URL(selected.path,location.origin).href;
     // Legacy rollback retains its established readiness semantics.
     const canonicalBytes=selected.rangeBytes===196608?selected.bytes:undefined;
-    let installedAt=Infinity;
-    let revealed=false;
-    let frame=0;
-    let nativeTransfer:PerformanceResourceTiming|undefined;
+    const gate=createNativeStartupGate({
+      modelUrl:url,expectedCanonicalBytes:canonicalBytes,
+      requestFrame: callback=>requestAnimationFrame(callback),
+      cancelFrame: handle=>cancelAnimationFrame(handle),
+      onReady:()=>{if(!request.signal.aborted)onReady();},
+    });
+    const failCurrent=()=>{gate.cancel();if(!request.signal.aborted)onFailure();};
     const observe = typeof PerformanceObserver !== 'undefined' ? new PerformanceObserver(list=>{
-      for(const entry of list.getEntries()){
-        const timing=entry as PerformanceResourceTiming;
-        if(projectSceneReady(timing,url,installedAt,Infinity,canonicalBytes))nativeTransfer=timing;
-      }
+      for(const entry of list.getEntries())gate.resource(entry as PerformanceResourceTiming);
     }) : undefined;
     observe?.observe({type:'resource'});
     const onSteady=(event:Event)=>{
-      if(revealed || request.signal.aborted || !(event as google.maps.maps3d.SteadyChangeEvent).isSteady) return;
+      if(request.signal.aborted)return;
+      const isSteady=(event as google.maps.maps3d.SteadyChangeEvent).isSteady===true;
       const now=performance.now();
-      const downloaded=(nativeTransfer && projectSceneReady(nativeTransfer,url,installedAt,now,canonicalBytes)) ||
-        performance.getEntriesByName(url,'resource').some(entry=>
-        projectSceneReady(entry as PerformanceResourceTiming,url,installedAt,now,canonicalBytes));
-      if(!downloaded) return;
-      revealed=true;
-      frame=requestAnimationFrame(()=>{if(!request.signal.aborted)onReady();});
+      // Native events and ResourceTiming share this document's monotonic time
+      // origin. Use the event time when available instead of delayed delivery.
+      const at=nativeSteadyTime(event.timeStamp,now,performance.timeOrigin);
+      gate.steady(isSteady,at,isSteady ?
+        performance.getEntriesByName(url,'resource') as PerformanceResourceTiming[] : []);
     };
     map.addEventListener('gmp-steadychange',onSteady);
     async function place(host:HTMLElement){
@@ -48,13 +48,13 @@ export function NativeBuilding({onFailure,onReady}:{onFailure:()=>void;onReady:(
         if(canonicalBytes!==undefined&&bytes!==canonicalBytes)throw Error('Native candidate length mismatch');
         const lib=await google.maps.importLibrary('maps3d') as google.maps.Maps3DLibrary;
         if(!request.signal.aborted){
-          installedAt=performance.now();
-          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
+          gate.install(performance.now());
+          detach=attachReplacement(host,lib,url,failCurrent,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
         }
-      }catch{if(!request.signal.aborted)onFailure();}
+      }catch{failCurrent();}
     }
     void place(map);
-    return ()=>{request.abort();observe?.disconnect();cancelAnimationFrame(frame);map.removeEventListener('gmp-steadychange',onSteady);detach?.();};
+    return ()=>{request.abort();gate.cancel();observe?.disconnect();map.removeEventListener('gmp-steadychange',onSteady);detach?.();};
   },[map,onFailure,onReady]);
   return null;
 }
