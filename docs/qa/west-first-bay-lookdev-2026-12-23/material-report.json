@@ -1,0 +1,50 @@
+{
+  "sourceSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "candidateSHA": "8843e82435d315ab4f143b04a273c1ee48d151bc1e9c30be82a0fa6ff57df7b6",
+  "candidateBytes": 22739084,
+  "prefixBytes": 196388,
+  "seamS": 20.63,
+  "reviewOnly": true,
+  "rows": [
+    {
+      "mesh": 25,
+      "sourceOrdinals": [
+        31,
+        32
+      ],
+      "originalArea": 518.9458204300928,
+      "partitionArea": 518.9458204300928,
+      "retainedTriangles": 5,
+      "coloredTriangles": 3,
+      "coloredArea": 69.49799802406685,
+      "coloredSRange": [
+        20.63,
+        25.58776500332991
+      ],
+      "textureSHA": "664b00b97054a90e808f02c33b39efde2a01e81f7197954d35503269c22ef577",
+      "textureBytes": 173841,
+      "normalRoughnessAOAndUV0SourceUnchanged": true
+    },
+    {
+      "mesh": 34,
+      "sourceOrdinals": [
+        48,
+        49
+      ],
+      "originalArea": 155.13872961849006,
+      "partitionArea": 155.13872961849006,
+      "retainedTriangles": 3,
+      "coloredTriangles": 3,
+      "coloredArea": 30.058956593703808,
+      "coloredSRange": [
+        20.63,
+        25.587766228159246
+      ],
+      "textureSHA": "3ea8d6b537a3e719142f33a5a4d79275740beea91830b12e3e1d4bdd0cd62144",
+      "textureBytes": 43538,
+      "normalRoughnessAOAndUV0SourceUnchanged": true
+    }
+  ],
+  "originalBinaryPrefixAndSourceDescriptorsExact": true,
+  "allNonTargetMeshesExact": true
+}

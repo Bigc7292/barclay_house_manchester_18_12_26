@@ -1,0 +1,14 @@
+[
+  {
+    "mesh": 25,
+    "randomPlaneSamples": 10000,
+    "exactlyOneTriangleEach": true,
+    "maxAttributeResidual": 5.868442265466456e-07
+  },
+  {
+    "mesh": 34,
+    "randomPlaneSamples": 10000,
+    "exactlyOneTriangleEach": true,
+    "maxAttributeResidual": 1.8283937031071673e-07
+  }
+]
