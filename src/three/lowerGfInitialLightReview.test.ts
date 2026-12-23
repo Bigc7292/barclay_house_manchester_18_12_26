@@ -91,3 +91,9 @@ test('actual procedural non-model slot emits skipped once; observer error cannot
 });test('periodic latest actual render is a read-only copy and never invents a render',()=>{
  const {c}=setup(false);assert.equal(c.latestRender(),null);c.asset();c.recordRender({t:4,ms:3,points:5,programs:2,calls:9,triangles:10,textures:1});const r=c.latestRender()!;assert.equal(r.assets,1);r.points=99;assert.equal(c.latestRender()?.points,5);assert.equal(c.progress().renderTotal,1);
 });
+test('hosted readiness counters stay private; diagnostic events/render trace absent, all lights restored',()=>{
+ const c=createInitialLightReview({enabled:true,onRelease:()=>{},diagnostics:false,trackAssetCompletion:true});
+ for(const fixture of plan){const l=add(c,fixture.id);assert.equal(l.intensity,0);}
+ parents(c);for(let i=0;i<177;i++)c.asset();c.texture();c.recordRender({t:1,ms:2,points:20,programs:1,calls:1,triangles:1,textures:1});
+ const snap=c.snapshot();assert.equal(snap.assets,177);assert.equal(snap.allTerminal,true);assert.equal(snap.slots.length,15);assert.ok(snap.slots.every(x=>x.visible&&x.terminal==='loaded'));assert.equal(snap.events.length,0);assert.equal(snap.renders.length,0);assert.equal(snap.textureCallbacks,0);
+});

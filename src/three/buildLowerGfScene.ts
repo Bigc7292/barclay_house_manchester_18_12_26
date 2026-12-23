@@ -87,6 +87,7 @@ export function buildLowerGfScene(options: {
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   initialLightReview?: InitialLightReview | null;
+  onHostedAssetFailure?: () => void;
   isDisposed?: () => boolean;
 }): LowerGfSceneResources {
   const {
@@ -97,6 +98,7 @@ export function buildLowerGfScene(options: {
     onTextureLoad: requestTextureRender,
     onAsyncAssetLoaded: requestAssetRender,
     initialLightReview,
+    onHostedAssetFailure,
     isDisposed,
   } = options;
   // Keep the P0 guarded viewer callbacks unchanged. Trace counts here before invoking
@@ -107,13 +109,18 @@ export function buildLowerGfScene(options: {
   root.name = 'LowerGroundFloor_CAD';
 
   const mountObserved = (role: 'parent' | 'light' | undefined, opts: PlaceAssetOptions) => {
-    if (!initialLightReview || !role) return mountFurnishingSlot(opts);
+    if (!initialLightReview || !role) {
+      if (!onHostedAssetFailure) return mountFurnishingSlot(opts);
+      const observeFailure=(status:FixtureTerminal)=>{if(status==='failed')onHostedAssetFailure();};
+      try{return mountFurnishingSlot({...opts,onTerminal:observeFailure});}catch(err){observeFailure('failed');throw err;}
+    }
     if (role === 'light') initialLightReview.start(opts.slotId);
     const observe = (status: FixtureTerminal) => {
       try {
         if (role === 'light') initialLightReview.terminal(opts.slotId, status);
         else initialLightReview.parentTerminal(opts.slotId, status);
       } catch { initialLightReview.fail('terminal-observer-exception'); }
+      if(status==='failed')onHostedAssetFailure?.();
     };
     try { return mountFurnishingSlot({ ...opts, onTerminal: observe }); }
     catch (err) { observe('failed'); throw err; }
@@ -137,7 +144,7 @@ export function buildLowerGfScene(options: {
   const texLoader = new THREE.TextureLoader();
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
-    const t = track(texLoader.load(url, onTextureLoad));
+    const t = track(onHostedAssetFailure?texLoader.load(url,onTextureLoad,undefined,()=>onHostedAssetFailure()):texLoader.load(url,onTextureLoad));
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.anisotropy = isMobile ? 1 : Math.min(8, maxAnisotropy);
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.LinearSRGBColorSpace;
@@ -3194,7 +3201,7 @@ export function buildLowerGfScene(options: {
     const fallbackGroup =
       towpathLampFallbackById.get(ext.id) ?? bollardFallbackById.get(ext.id) ?? null;
 
-    mountFurnishingSlot({
+    mountObserved(undefined,{
       slotId: ext.id,
       assetKey: ext.assetKey,
       parent: parentTarget,

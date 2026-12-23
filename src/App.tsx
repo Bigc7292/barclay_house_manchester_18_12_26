@@ -1,3 +1,4 @@
+import {captureHostedG13InitialEntry} from './utils/g13HostedSpeedReview';
 import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
@@ -75,6 +76,9 @@ import {
   getTwoBedViewpoints,
   type InteriorSpaceId,
 } from './data/interiorSpaces';
+
+// Capture raw entry before App's URL canonicalization can hide duplicate/encoded keys.
+if(typeof window!=='undefined')captureHostedG13InitialEntry(window.location.href);
 
 const Exterior = lazy(() => import('./components/Exterior').then(m => ({default:m.Exterior})));
 const ThreeBarclayViewer = lazy(() => import('./components/ThreeBarclayViewer').then(m => ({default:m.ThreeBarclayViewer})));
@@ -1148,6 +1152,7 @@ export default function App() {
             onSolarHourChange={setSolarHour}
             onActivePresetChange={setLgfPreset}
             onOpenFloorPlan={() => setLgfPlanOpen(true)}
+            hostedSpeedScopeActive={lgfUnit==='g13'&&lgfPreset==='g13_lounge'&&lgfWalkMode&&custom&&timeOfDay==='noon'&&!tourActive&&!professional&&!measureMode&&!inspectMode&&!sectionPanelOpen&&sectionHeightM===null&&solarHour===null&&!showWallTypes}
           />
         )}
 

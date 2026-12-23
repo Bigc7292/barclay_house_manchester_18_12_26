@@ -150,6 +150,17 @@ _sharedLoadingManager.addHandler(
   new RetryingGltfTextureLoader(_sharedLoadingManager)
 );
 
+// A protected review can fail open on an actual shared-loader error, including a texture
+// error internally swallowed by GLTFLoader. Default path never installs this observer.
+export function observeLoadingManagerFailure(manager:THREE.LoadingManager,onFailure:()=>void):()=>void {
+  const previous=manager.onError;
+  let active=true;
+  const handler=(url:string)=>{try{previous?.call(manager,url);}finally{if(active)try{onFailure();}catch{/* review only */}}};
+  manager.onError=handler;
+  return ()=>{active=false;if(manager.onError===handler)manager.onError=previous;};
+}
+export function observeFurnishingLoadFailure(onFailure:()=>void){return observeLoadingManagerFailure(_sharedLoadingManager,onFailure);}
+
 const _sharedLoader = new GLTFLoader(_sharedLoadingManager);
 _sharedLoader.setMeshoptDecoder(MeshoptDecoder);
 

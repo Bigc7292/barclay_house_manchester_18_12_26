@@ -3,9 +3,11 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {hostedReviewBuildHost} from './src/utils/g13HostedSpeedReview';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
+    define: {__BH_G13_HOSTED_REVIEW_HOST__:JSON.stringify(command==='build'?hostedReviewBuildHost(process.env):'')},
     plugins: [
       react(),
       tailwindcss(),

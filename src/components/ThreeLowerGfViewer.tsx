@@ -1,9 +1,11 @@
+import {claimHostedG13Entry} from '../utils/g13HostedSpeedReview';
+import {observeFurnishingLoadFailure} from '../three/barclayAssetLoader';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { createLowerGfPoseReview, poseReviewRequested } from '../three/lowerGfPoseReview';
 import { createInitialLightReview, initialLightReviewFlags, initialLightExchangeRequested, type InitialLightReview } from '../three/lowerGfInitialLightReview';
 import { createEarlyExteriorSlotExchange } from '../three/lowerGfEarlyLightSlotExchange';
 import { createSceneTapTracker } from '../three/sceneTap';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
@@ -74,6 +76,7 @@ interface ThreeLowerGfViewerProps {
   onSolarHourChange: (hour: number | null) => void;
   onActivePresetChange?: (preset: LowerGfPresetKey) => void;
   onOpenFloorPlan?: () => void;
+  hostedSpeedScopeActive?: boolean;
 }
 
 const EYE_OFFSET_M = 1.55;
@@ -98,6 +101,7 @@ export function ThreeLowerGfViewer({
   onSolarHourChange,
   onActivePresetChange,
   onOpenFloorPlan,
+  hostedSpeedScopeActive,
 }: ThreeLowerGfViewerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const joyRingRef = useRef<HTMLDivElement | null>(null);
@@ -150,6 +154,10 @@ export function ThreeLowerGfViewer({
   sectionHeightRef.current = sectionHeightM;
   const showWallTypesRef = useRef<boolean>(showWallTypes);
   showWallTypesRef.current = showWallTypes;
+  const hostedScopeRef=useRef(hostedSpeedScopeActive===true);
+  hostedScopeRef.current=hostedSpeedScopeActive===true;
+  const hostedStopRef=useRef<(()=>void)|null>(null);
+  useLayoutEffect(()=>{if(!hostedScopeRef.current)hostedStopRef.current?.();},[hostedSpeedScopeActive]);
   const activePresetRef = useRef<LowerGfPresetKey>(activePreset);
   activePresetRef.current = activePreset;
   const walkModeRef = useRef<boolean>(walkMode);
@@ -202,6 +210,23 @@ export function ThreeLowerGfViewer({
     const lightExchangeRequested = initialLightExchangeRequested(import.meta.env.DEV, window.location.hostname, window.location.search);
     let lightReview: InitialLightReview | null = null;
     let coalescedReleaseRender = () => {};
+    const hostedLease=claimHostedG13Entry(window.location.href,hostedScopeRef.current);
+    let hostedActive=false;
+    let hostedCanvas:HTMLCanvasElement|null=null;
+    let stopSharedFailure=()=>{};
+    const hostedCancelRequest=()=>stopHosted(true,true);
+    function stopHosted(restore:boolean,rerender:boolean,terminalDraw=false){
+      if(!hostedLease)return;
+      hostedLease.revoke();
+      if(!hostedActive)return;
+      hostedActive=false;
+      stopSharedFailure();
+      window.removeEventListener('popstate',hostedCancelRequest);
+      if(hostedStopRef.current===hostedCancelRequest)hostedStopRef.current=null;
+      if(restore)lightReview?.cancel();
+      if(hostedCanvas)hostedCanvas.dataset.g13SpeedReview=terminalDraw?'terminal-drawn':'restored';
+      if(rerender)coalescedReleaseRender();
+    }
     setReady(false);
     let disposed = false;
     let initRafId = 0;
@@ -287,7 +312,14 @@ export function ThreeLowerGfViewer({
         lightReview = createInitialLightReview({ enabled: lightReviewFlags.enabled, onRelease: () => coalescedReleaseRender() });
         Object.defineProperty(renderer.domElement, '__bhInitialLightReview', { value: lightReview });
         if (poseReview) Object.defineProperty(renderer.domElement, '__bhLowerGfPoseReview', { value: poseReview });
-      }
+      } else if(hostedLease&&!isSoftwareGl&&hostedLease.check(window.location.href,hostedScopeRef.current)) {
+        // No DEV trace/pose object or render telemetry on this protected-preview path.
+        hostedActive=true;hostedCanvas=renderer.domElement;
+        lightReview=createInitialLightReview({enabled:true,diagnostics:false,trackAssetCompletion:true,onRelease:()=>coalescedReleaseRender()});
+        hostedStopRef.current=hostedCancelRequest;
+        window.addEventListener('popstate',hostedCancelRequest);
+        stopSharedFailure=observeFurnishingLoadFailure(hostedCancelRequest);
+      } else hostedLease?.revoke();
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -295,6 +327,7 @@ export function ThreeLowerGfViewer({
       host.appendChild(renderer.domElement);
 
       const onContextLost = (e: Event) => {
+        stopHosted(true,false);
         lightReview?.cancel();
         e.preventDefault();
         if (!disposed) {
@@ -363,10 +396,21 @@ export function ThreeLowerGfViewer({
       onTextureLoad: requestRenderWhenReady,
       onAsyncAssetLoaded: requestRenderWhenReady,
       initialLightReview: lightReview,
+      onHostedAssetFailure: hostedActive?hostedCancelRequest:undefined,
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
-    if (lightReview && lightExchangeRequested) lightReview.configureExchange(createEarlyExteriorSlotExchange({scene,camera,root:resources.root,exterior:resources.exteriorLights,interior:resources.pointLights}));
+    if(lightReview&&(lightExchangeRequested||hostedActive)){
+      const exchange=createEarlyExteriorSlotExchange({scene,camera,root:resources.root,exterior:resources.exteriorLights,interior:resources.pointLights,diagnostics:!hostedActive});
+      if(hostedActive&&!exchange.configured)stopHosted(true,false);
+      else {
+        lightReview.configureExchange(exchange);
+        if(hostedActive){
+          if(!lightReview.progress().active)stopHosted(true,false);
+          else renderer.domElement.dataset.g13SpeedReview='armed';
+        }
+      }
+    }
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
 
@@ -558,14 +602,31 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
-      if (lightReview) {
-        lightReview.beforeRender();
+      if(hostedActive&&!hostedLease?.check(window.location.href,hostedScopeRef.current&&currentPreset==='g13_lounge'&&fp))stopHosted(true,false);
+      lightReview?.beforeRender();
+      if(hostedActive&&lightReview){
+        const status=lightReview.progress();
+        if(status.assets>177||status.failReason||status.cancelled||(!status.active&&!status.allTerminal))stopHosted(true,false);
+        else if(status.active&&status.exchange?.disabledReason)stopHosted(true,false); // no unmeasured donor-less optimization
+        else if(status.allTerminal&&hostedCanvas)hostedCanvas.dataset.g13SpeedReview='restored';
+      }
+      if (lightReview && lightReviewFlags.trace) {
         let points = 0;
         scene.traverseVisible(o => { if ((o as THREE.PointLight).isPointLight && o.layers.test(camera.layers)) points++; });
         const t = performance.now();
         renderer.render(scene, camera);
         lightReview.recordRender({ t, ms: performance.now()-t, points, programs:renderer.info.programs?.length??0, calls:renderer.info.render.calls, triangles:renderer.info.render.triangles, textures:renderer.info.memory.textures });
       } else renderer.render(scene, camera);
+      // Protected preview exposes only this non-sensitive completion state after a real render.
+      // Never treat the readiness marker as a screenshot or GPU render timing.
+      if(hostedActive&&lightReview){
+        const status=lightReview.progress();
+        if(status.assets>177)stopHosted(true,false);
+        else if(status.assets===177&&status.allTerminal&&status.terminal===15&&status.registered===15&&status.held===0&&!status.failReason&&status.exchange?.donor?.visible&&status.exchange.donor.intensity===0&&!status.exchange.borrowed&&lightReview.snapshot().slots.every(s=>s.visible&&s.terminal==='loaded')){
+          let points=0;scene.traverseVisible(o=>{if((o as THREE.PointLight).isPointLight&&o.layers.test(camera.layers))points++;});
+          stopHosted(points!==20,false,points===20);
+        }
+      }
       if (lightReview && poseReview) poseReview.record(camera, controls.target, fp, flying, currentPreset, performance.now());
       measureTool.syncLabelPositions(
         camera,
@@ -1471,6 +1532,7 @@ export function ThreeLowerGfViewer({
       try {
         initScene();
       } catch (err) {
+        stopHosted(true,false);
         lightReview?.cancel();
         if (!disposed) {
           setWebglError(
@@ -1482,6 +1544,7 @@ export function ThreeLowerGfViewer({
 
     return () => {
       disposed = true;
+      stopHosted(true,false);
       lightReview?.cancel();
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();

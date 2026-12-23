@@ -22,11 +22,11 @@ function replaceOnly(before:LightEntry[],after:LightEntry[],from:THREE.PointLigh
   return !before.some(x=>x.object===to)&&!after.some(x=>x.object===from)&&
     before.filter(x=>x.object!==from).every(x=>after.some(y=>y.object===x.object&&y.type===x.type&&y.shadow===x.shadow&&y.layers===x.layers));
 }
-export function createEarlyExteriorSlotExchange({scene,camera,root,exterior,interior,clock=()=>performance.now()}:
- {scene:THREE.Scene;camera:THREE.Camera;root:THREE.Group;exterior:readonly THREE.PointLight[];interior:readonly THREE.PointLight[];clock?:()=>number}) {
+export function createEarlyExteriorSlotExchange({scene,camera,root,exterior,interior,clock=()=>performance.now(),diagnostics=true}:
+ {scene:THREE.Scene;camera:THREE.Camera;root:THREE.Group;exterior:readonly THREE.PointLight[];interior:readonly THREE.PointLight[];clock?:()=>number;diagnostics?:boolean}) {
   const donor=exterior[0],east=exterior[1],base=[...interior,...exterior],events:ExchangeEvent[]=[];
   let borrowed:THREE.PointLight|null=null,borrowedSignature:LightEntry[]|null=null,tod:string|null=null,disabledReason:string|null=null,borrows=0,returns=0,restores=0;
-  const event=(kind:string,reason?:string,before?:number,after?:number,target?:THREE.PointLight)=>{if(events.length<128)events.push({t:clock(),kind,reason,before,after,donorIntensity:configured?donor.intensity:undefined,donorVisible:configured?donor.visible:undefined,targetIntensity:target?.intensity,targetVisible:target?.visible});};
+  const event=(kind:string,reason?:string,before?:number,after?:number,target?:THREE.PointLight)=>{if(diagnostics&&events.length<128)events.push({t:clock(),kind,reason,before,after,donorIntensity:configured?donor.intensity:undefined,donorVisible:configured?donor.visible:undefined,targetIntensity:target?.intensity,targetVisible:target?.visible});};
   // Exact a4 source identities: two original exterior points, central towpath
   // (not the procedural structure child later hidden by its model) and east;
   // three clustered interior points. Never discover/choose an arbitrary light.
@@ -51,7 +51,7 @@ export function createEarlyExteriorSlotExchange({scene,camera,root,exterior,inte
   }
   function restore(reason:string):boolean {
     let changed=false;
-    if(borrowed){if(!donor.visible||!borrowed.visible)changed=true;donor.visible=true;borrowed.visible=true;borrowed=null;borrowedSignature=null;restores++;event('restore',reason);}
+    if(borrowed){if(!donor.visible||!borrowed.visible)changed=true;donor.visible=true;borrowed.visible=true;borrowed=null;borrowedSignature=null;if(diagnostics)restores++;event('restore',reason);}
     if(disabledReason===null)disabledReason=reason;
     return changed;
   }
@@ -72,7 +72,7 @@ export function createEarlyExteriorSlotExchange({scene,camera,root,exterior,inte
     if(!replaceOnly(before,after,donor,light)||!sameSet(pointSet(after),expected)){
       donor.visible=true;light.visible=true;restore('shader-count-or-shadow-state');return false;
     }
-    borrowed=light;borrowedSignature=after;borrows++;event('borrow',undefined,pointSet(before).length,pointSet(after).length,light);return true;
+    borrowed=light;borrowedSignature=after;if(diagnostics)borrows++;event('borrow',undefined,pointSet(before).length,pointSet(after).length,light);return true;
   }
   function returnSlot(light:THREE.PointLight):boolean{
     if(borrowed!==light)return false;
@@ -84,7 +84,7 @@ export function createEarlyExteriorSlotExchange({scene,camera,root,exterior,inte
     if(!replaceOnly(before,after,light,donor)||!sameSet(pointSet(after),base)){
       light.visible=true;donor.visible=true;restore('return-shader-count-or-shadow-state');return false;
     }
-    borrowed=null;borrowedSignature=null;returns++;event('return',undefined,pointSet(before).length,pointSet(after).length,light);return true;
+    borrowed=null;borrowedSignature=null;if(diagnostics)returns++;event('return',undefined,pointSet(before).length,pointSet(after).length,light);return true;
   }
   const sameBorrowedSignature=(actual:LightEntry[])=>!!borrowedSignature&&actual.length===borrowedSignature.length&&borrowedSignature.every(x=>actual.some(y=>x.object===y.object&&x.type===y.type&&x.shadow===y.shadow&&x.layers===y.layers));
   function validate(){

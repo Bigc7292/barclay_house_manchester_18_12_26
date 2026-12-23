@@ -48,8 +48,8 @@ type RecordState = {fixture:Fixture;started:boolean;terminal?:Terminal;light?:Po
 type Event = {t:number;kind:string;id?:string;status?:Terminal;held:number};
 type RenderRecord = {t:number;ms:number;points:number;programs:number;calls:number;triangles:number;textures:number;assets:number;textureCallbacks:number;terminal:number;held:number;released:boolean;exchangeBorrowed:boolean};
 
-export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan(),onRelease,clock=()=>performance.now()}:
-  {enabled:boolean;plan?:readonly Fixture[];onRelease:()=>void;clock?:()=>number}) {
+export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan(),onRelease,clock=()=>performance.now(),diagnostics=true,trackAssetCompletion=false}:
+  {enabled:boolean;plan?:readonly Fixture[];onRelease:()=>void;clock?:()=>number;diagnostics?:boolean;trackAssetCompletion?:boolean}) {
   const valid=exactLgfDynamicLightPlan(plan);
   let active=enabled&&valid,finished=!valid,cancelled=false,allTerminal=false,released=!valid,failReason=valid?null:'plan-mismatch';
   let assets=0,textureCallbacks=0,renderTotal=0;
@@ -60,7 +60,7 @@ export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan
   const heldCount=()=>[...states.values()].filter(x=>x.held).length;
   const terminalCount=()=>[...states.values()].filter(x=>x.terminal!==undefined).length;
   function event(kind:string,id?:string,status?:Terminal) {
-    if(events.length<256)events.push({t:clock(),kind,id,status,held:heldCount()});
+    if(diagnostics&&events.length<256)events.push({t:clock(),kind,id,status,held:heldCount()});
   }
   function notifyRelease() {try{onRelease();}catch{/* diagnostic observer cannot break existing rendering */}}
   function releaseAll(reason:string,requestRender:boolean,endTracking:boolean) {
@@ -157,8 +157,9 @@ export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan
   return {start,register,sync,beforeRender,terminal,parentTerminal,cancel,fail,
     configureExchange(value:EarlyExteriorSlotExchange){if(active&&!finished&&!cancelled&&!exchange)exchange=value;else value.restore('review-inactive');},
     setExchangeTimeOfDay(key:string){exchange?.setTimeOfDay(key);},
-    asset(){assets++;},texture(){textureCallbacks++;},
+    asset(){if(diagnostics||trackAssetCompletion)assets++;},texture(){if(diagnostics)textureCallbacks++;},
     recordRender(row:Omit<RenderRecord,'assets'|'textureCallbacks'|'terminal'|'held'|'released'|'exchangeBorrowed'>){
+      if(!diagnostics)return;
       renderTotal++;
       if(renders.length===512)renders.shift();
       renders.push({...row,assets,textureCallbacks,terminal:terminalCount(),held:heldCount(),released,exchangeBorrowed:exchange?.snapshot().borrowed??false});

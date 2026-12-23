@@ -83,3 +83,10 @@ test('cancel, actual fixture failure, and unknown target restore donor and stop 
 });
 
  test('same-daylight lighting update while borrowed fails open before render',()=>{const x=sceneSetup(),e=x.makeExchange();e.setTimeOfDay('noon');const t=x.tv();t.visible=false;t.intensity=1.75;assert.ok(e.borrow(t));e.setTimeOfDay('noon');assert.equal(x.donor.visible,true);assert.equal(t.visible,true);assert.equal(e.snapshot().disabledReason,'lighting-update-during-exchange');});
+test('hosted no-diagnostics exchange still borrows real 5, cancels to exact20 without trace or rearm',()=>{
+ const x=sceneSetup(),e=createEarlyExteriorSlotExchange({scene:x.scene,camera:x.camera,root:x.root,exterior:x.ext,interior:x.interior,diagnostics:false});
+ const c=createInitialLightReview({enabled:true,diagnostics:false,trackAssetCompletion:true,onRelease:()=>{}});c.configureExchange(e);c.setExchangeTimeOfDay('noon');
+ const tv=x.tv();for(const f of plan){const l=f.id===tvId?tv:new THREE.PointLight(0xffffff,0,3.2,2);if(f.id!==tvId)x.root.add(l);c.start(f.id);c.register(f.id,l);}
+ assert.equal(x.visible().length,5);tv.intensity=1.75;c.sync(tvId,tv);c.beforeRender();assert.equal(x.visible().length,5);assert.ok(tv.visible);assert.equal(x.donor.visible,false);
+ c.cancel();assert.equal(x.visible().length,20);assert.ok(x.donor.visible);assert.ok(tv.visible);assert.equal(tv.intensity,1.75);tv.intensity=0;c.sync(tvId,tv);c.beforeRender();assert.equal(x.visible().length,20);assert.deepEqual(e.snapshot().events,[]);assert.equal(e.snapshot().borrows,0);assert.deepEqual(c.snapshot().renders,[]);
+});
