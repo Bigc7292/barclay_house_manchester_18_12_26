@@ -218,16 +218,19 @@ export default function App() {
 
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
   const [params] = useState(() => new URLSearchParams(location.search));
+  const historyRestoringRef=useRef(false);
+  const [historyRestoreEpoch,setHistoryRestoreEpoch]=useState(0);
+  const historyEpochRef=useRef(0);
   const [custom,setCustom] = useState(params.get('model') !== 'google');
   const [clear, setClear] = useState(false);
   const [trips,setTrips] = useState(5);
   const pose = useRef(params.get('camera'));
   const [poseVersion, refreshPose] = useState(0);
   const savePose = useCallback((value:string)=>{
-    if (!readPose(value) || pose.current===value) return;
+    if (historyEpochRef.current!==historyRestoreEpoch || !readPose(value) || pose.current===value) return;
     pose.current=value;
     refreshPose(n=>n+1);
-  },[]);
+  },[historyRestoreEpoch]);
   useEffect(()=>{
     if (!clear) return;
     const exit=(e:KeyboardEvent)=>{if(e.key==='Escape'){setClear(false);setDockOpen(true)}};
@@ -355,6 +358,42 @@ export default function App() {
     setRouteCardOpen(false);
   }, []);
 
+  // Back/Forward restores app state from the browser entry, not from the
+  // first mount's captured params. Invalidate callbacks from the old epoch.
+  useEffect(()=>{
+    const restore=()=>{
+      const q=new URLSearchParams(window.location.search);
+      const parsed=parseInitialUrlState();
+      historyRestoringRef.current=true;
+      const epoch=++historyEpochRef.current;
+      pose.current=readPose(q.get('camera')) ? q.get('camera') : null;
+      setNavCommand(null);setOrbitActive(false);
+      motionVectorRef.current={panForward:0,panRight:0,dHeading:0,dTilt:0,zoomRate:0};setMotionActive(false);
+      setBirdsEyeFlyActive(false);setBirdsEyeFlyPlaying(false);setBirdsEyeFlyStep(0);
+      setTourActive(false);setTourPlaying(false);setClear(false);
+      setMeasureMode(false);setInspectMode(false);
+      setCustom(q.get('model')!=='google');setShowBuilding(initialStandaloneBuilding(q));
+      setBuildingPreset(buildingView(q.get('preset')==='facade'?'front':q.get('preset')));
+      setViewMode(parsed.viewMode);setTimeOfDay(parsed.timeOfDay);setExtPreset(parsed.extPreset);
+      if(parsed.viewMode!=='map3d')setLastInteriorSpace(parsed.viewMode);
+      setIntPreset(parsed.intPreset);setWalkMode(parsed.walkMode);
+      setLgfUnit(parsed.lgfUnit);setLgfPreset(parsed.lgfPreset);setLgfWalkMode(parsed.lgfWalkMode);
+      if(parsed.viewMode==='interior')setPresetNonce(n=>n+1);
+      if(parsed.viewMode==='lowergf')setLgfPresetNonce(n=>n+1);
+      setShowWallTypes(parsed.showWallTypes);setSectionHeightM(parsed.sectionHeightM);setSolarHour(parsed.solarHour);
+      setSectionPanelOpen(parsed.sectionHeightM!==null||parsed.solarHour!==null);
+      setProfessional(q.get('mode')==='pro'||parsed.showWallTypes||parsed.sectionHeightM!==null||parsed.solarHour!==null);
+      setMapStyleMode(q.get('labels')==='1'?'hybrid':'satellite');setShowBarclayPin(q.get('pin')!=='0');
+      const destination=STUDENT_LANDMARKS.find(l=>l.id===q.get('destination'))?.id??null;
+      setSelectedLandmarkId(parsed.viewMode==='map3d'&&q.get('space')!=='building'?destination:null);
+      setRouteTravelMode(q.get('travel')==='drive'?'DRIVING':'WALKING');
+      setResolvedRoute(null);setRouteLoading(false);setGuideOpen(false);setRouteCardOpen(false);
+      setLookOpen(false);setMoveOpen(false);setDockOpen(false);setInfoOpen(false);setSpacesDrawerOpen(false);
+      setHistoryRestoreEpoch(epoch);
+    };
+    window.addEventListener('popstate',restore);
+    return ()=>window.removeEventListener('popstate',restore);
+  },[]);
   const selectExteriorPreset = useCallback((k: ExteriorPresetKey) => {
     pose.current=null;
     setNavCommand(null);
@@ -1074,7 +1113,7 @@ export default function App() {
         ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}
-            custom={custom} onCustom={setCustom} initialPose={pose.current} savePose={savePose}
+            custom={custom} onCustom={setCustom} initialPose={pose.current} savePose={savePose} historyRestoreEpoch={historyRestoreEpoch}
             activePreset={extPreset}
             presetNonce={presetNonce}
             navCommand={navCommand}
