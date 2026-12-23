@@ -1,0 +1,88 @@
+{
+  "priorFixtureSHA": "cd587b8236cd044dba4a670abbdc1f87df298b23a58e8c4e0cb16266b9deca9f",
+  "candidateLocalSHA": "1c96783c1f7035c3c9b38c5e405b2710080af49bdcdd0d3cfac3aca9df46ad56",
+  "blueReferenceOwnerDotTopWorldY": 18.02595,
+  "upperTargetAndObservedRGB": {
+    "F1": {
+      "reference": [
+        140,
+        133,
+        118
+      ],
+      "observed": [
+        115,
+        108,
+        94
+      ],
+      "source": "193 planar front samples, mesh9 p1"
+    },
+    "F2": {
+      "reference": [
+        138,
+        131,
+        116
+      ],
+      "observed": [
+        120,
+        112,
+        98
+      ],
+      "source": "same model y11.6 planar and median mesh9 face samples"
+    },
+    "F3": {
+      "reference": [
+        131,
+        124,
+        110
+      ],
+      "observed": [
+        122,
+        116,
+        100
+      ],
+      "source": "same model y14.9 stable flat samples"
+    },
+    "F4": {
+      "reference": [
+        148,
+        141,
+        126
+      ],
+      "observed": [
+        122,
+        115,
+        101
+      ],
+      "source": "owner blue top marked flat; same model y18.026 side samples"
+    }
+  },
+  "gainProfile": {
+    "y7.5": [
+      1.413,
+      1.419,
+      1.42
+    ],
+    "y11.6": [
+      1.282,
+      1.303,
+      1.299
+    ],
+    "y14.9": [
+      1.132,
+      1.118,
+      1.158
+    ],
+    "y18.026": [
+      1.43,
+      1.433,
+      1.428
+    ]
+  },
+  "maxCombinedUpperNoonDiffuse": 0.5165965,
+  "lowerUnchanged": true,
+  "raisedTrimSeparate": true,
+  "nightUnchanged": true,
+  "frontNoChange": true,
+  "fixtureOnly": true,
+  "actualGatePending": true
+}
