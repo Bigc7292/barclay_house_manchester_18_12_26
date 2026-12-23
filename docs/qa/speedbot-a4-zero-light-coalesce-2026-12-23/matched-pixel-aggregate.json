@@ -1,0 +1,460 @@
+[
+  {
+    "name": "bath-door-aim-closed.png",
+    "changed": 79167,
+    "total": 1156000,
+    "max": 32,
+    "mean": 0.04390657439446367,
+    "gt2": 1217,
+    "gt10": 645,
+    "bounds": [
+      50,
+      49,
+      1240,
+      849
+    ],
+    "central_changed": 36866,
+    "central_total": 426600,
+    "central_max": 3
+  },
+  {
+    "name": "bath-door-aim-open.png",
+    "changed": 0,
+    "total": 1156000,
+    "max": 0,
+    "mean": 0.0,
+    "gt2": 0,
+    "gt10": 0,
+    "bounds": null,
+    "central_changed": 0,
+    "central_total": 426600,
+    "central_max": 0
+  },
+  {
+    "name": "bathroom-mirror.png",
+    "changed": 844749,
+    "total": 1156000,
+    "max": 237,
+    "mean": 7.572720588235294,
+    "gt2": 322091,
+    "gt10": 145934,
+    "bounds": [
+      0,
+      49,
+      1359,
+      849
+    ],
+    "central_changed": 385067,
+    "central_total": 426600,
+    "central_max": 237
+  },
+  {
+    "name": "curtains-close.png",
+    "changed": 0,
+    "total": 1156000,
+    "max": 0,
+    "mean": 0.0,
+    "gt2": 0,
+    "gt10": 0,
+    "bounds": null,
+    "central_changed": 0,
+    "central_total": 426600,
+    "central_max": 0
+  },
+  {
+    "name": "curtains-open.png",
+    "changed": 25723,
+    "total": 1156000,
+    "max": 79,
+    "mean": 0.04973356401384083,
+    "gt2": 10102,
+    "gt10": 645,
+    "bounds": [
+      485,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13688,
+    "central_total": 426600,
+    "central_max": 13
+  },
+  {
+    "name": "door-close.png",
+    "changed": 1345,
+    "total": 1156000,
+    "max": 1,
+    "mean": 0.00040570934256055363,
+    "gt2": 0,
+    "gt10": 0,
+    "bounds": [
+      1297,
+      49,
+      1359,
+      848
+    ],
+    "central_changed": 0,
+    "central_total": 426600,
+    "central_max": 0
+  },
+  {
+    "name": "door-open.png",
+    "changed": 5014,
+    "total": 1156000,
+    "max": 2,
+    "mean": 0.0016271626297577856,
+    "gt2": 0,
+    "gt10": 0,
+    "bounds": [
+      0,
+      49,
+      91,
+      849
+    ],
+    "central_changed": 0,
+    "central_total": 426600,
+    "central_max": 0
+  },
+  {
+    "name": "early-tv-off.png",
+    "changed": 18542,
+    "total": 1156000,
+    "max": 23,
+    "mean": 0.03318137254901961,
+    "gt2": 7799,
+    "gt10": 175,
+    "bounds": [
+      34,
+      81,
+      1359,
+      488
+    ],
+    "central_changed": 643,
+    "central_total": 426600,
+    "central_max": 9
+  },
+  {
+    "name": "early-tv-on.png",
+    "changed": 18525,
+    "total": 1156000,
+    "max": 103,
+    "mean": 0.028190599769319494,
+    "gt2": 5923,
+    "gt10": 29,
+    "bounds": [
+      34,
+      19,
+      1359,
+      488
+    ],
+    "central_changed": 655,
+    "central_total": 426600,
+    "central_max": 7
+  },
+  {
+    "name": "early-walk-look.png",
+    "changed": 20183,
+    "total": 1156000,
+    "max": 75,
+    "mean": 0.04155017301038062,
+    "gt2": 8112,
+    "gt10": 663,
+    "bounds": [
+      254,
+      108,
+      1359,
+      488
+    ],
+    "central_changed": 619,
+    "central_total": 426600,
+    "central_max": 11
+  },
+  {
+    "name": "exit-walk.png",
+    "changed": 135934,
+    "total": 1156000,
+    "max": 227,
+    "mean": 1.1943465974625145,
+    "gt2": 72450,
+    "gt10": 22542,
+    "bounds": [
+      0,
+      49,
+      1359,
+      588
+    ],
+    "central_changed": 32348,
+    "central_total": 426600,
+    "central_max": 227
+  },
+  {
+    "name": "lounge-reset.png",
+    "changed": 25863,
+    "total": 1156000,
+    "max": 105,
+    "mean": 0.05296914648212226,
+    "gt2": 10630,
+    "gt10": 659,
+    "bounds": [
+      485,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13776,
+    "central_total": 426600,
+    "central_max": 13
+  },
+  {
+    "name": "night.png",
+    "changed": 23975,
+    "total": 1156000,
+    "max": 197,
+    "mean": 0.1476159169550173,
+    "gt2": 6894,
+    "gt10": 2773,
+    "bounds": [
+      486,
+      363,
+      1255,
+      476
+    ],
+    "central_changed": 13271,
+    "central_total": 426600,
+    "central_max": 197
+  },
+  {
+    "name": "noon.png",
+    "changed": 25542,
+    "total": 1156000,
+    "max": 95,
+    "mean": 0.05670818915801615,
+    "gt2": 9998,
+    "gt10": 1015,
+    "bounds": [
+      485,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13615,
+    "central_total": 426600,
+    "central_max": 14
+  },
+  {
+    "name": "overview-orbit.png",
+    "changed": 566071,
+    "total": 1156000,
+    "max": 231,
+    "mean": 2.85767416378316,
+    "gt2": 169552,
+    "gt10": 68952,
+    "bounds": [
+      0,
+      49,
+      1359,
+      849
+    ],
+    "central_changed": 287522,
+    "central_total": 426600,
+    "central_max": 132
+  },
+  {
+    "name": "overview-reset.png",
+    "changed": 135169,
+    "total": 1156000,
+    "max": 225,
+    "mean": 1.1144264705882352,
+    "gt2": 55305,
+    "gt10": 21390,
+    "bounds": [
+      0,
+      49,
+      1359,
+      849
+    ],
+    "central_changed": 32641,
+    "central_total": 426600,
+    "central_max": 225
+  },
+  {
+    "name": "section-reset.png",
+    "changed": 90917,
+    "total": 1156000,
+    "max": 223,
+    "mean": 0.9476280276816609,
+    "gt2": 36562,
+    "gt10": 20150,
+    "bounds": [
+      0,
+      53,
+      1359,
+      849
+    ],
+    "central_changed": 27893,
+    "central_total": 426600,
+    "central_max": 223
+  },
+  {
+    "name": "section.png",
+    "changed": 136863,
+    "total": 1156000,
+    "max": 226,
+    "mean": 1.6493451557093426,
+    "gt2": 62899,
+    "gt10": 37485,
+    "bounds": [
+      0,
+      53,
+      1359,
+      848
+    ],
+    "central_changed": 51791,
+    "central_total": 426600,
+    "central_max": 226
+  },
+  {
+    "name": "settled-fixed-lounge.png",
+    "changed": 25517,
+    "total": 1156000,
+    "max": 31,
+    "mean": 0.04253517877739331,
+    "gt2": 9519,
+    "gt10": 522,
+    "bounds": [
+      485,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13614,
+    "central_total": 426600,
+    "central_max": 14
+  },
+  {
+    "name": "settled-lamp-off.png",
+    "changed": 25776,
+    "total": 1156000,
+    "max": 105,
+    "mean": 0.047288350634371396,
+    "gt2": 9815,
+    "gt10": 515,
+    "bounds": [
+      485,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13740,
+    "central_total": 426600,
+    "central_max": 13
+  },
+  {
+    "name": "settled-lamp-on.png",
+    "changed": 25902,
+    "total": 1156000,
+    "max": 128,
+    "mean": 0.05067445213379469,
+    "gt2": 10506,
+    "gt10": 651,
+    "bounds": [
+      487,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13830,
+    "central_total": 426600,
+    "central_max": 14
+  },
+  {
+    "name": "settled-lounge.png",
+    "changed": 18502,
+    "total": 1156000,
+    "max": 23,
+    "mean": 0.03316983852364475,
+    "gt2": 7799,
+    "gt10": 175,
+    "bounds": [
+      254,
+      108,
+      1359,
+      488
+    ],
+    "central_changed": 643,
+    "central_total": 426600,
+    "central_max": 9
+  },
+  {
+    "name": "settled-tv-off.png",
+    "changed": 25906,
+    "total": 1156000,
+    "max": 125,
+    "mean": 0.051659746251441756,
+    "gt2": 10693,
+    "gt10": 745,
+    "bounds": [
+      485,
+      363,
+      1254,
+      477
+    ],
+    "central_changed": 13802,
+    "central_total": 426600,
+    "central_max": 13
+  },
+  {
+    "name": "settled-tv-on.png",
+    "changed": 25740,
+    "total": 1156000,
+    "max": 127,
+    "mean": 0.05304527104959631,
+    "gt2": 10791,
+    "gt10": 748,
+    "bounds": [
+      485,
+      363,
+      1255,
+      477
+    ],
+    "central_changed": 13775,
+    "central_total": 426600,
+    "central_max": 14
+  },
+  {
+    "name": "walk-look.png",
+    "changed": 10682,
+    "total": 1156000,
+    "max": 13,
+    "mean": 0.020682525951557094,
+    "gt2": 5096,
+    "gt10": 74,
+    "bounds": [
+      811,
+      377,
+      1359,
+      479
+    ],
+    "central_changed": 694,
+    "central_total": 426600,
+    "central_max": 7
+  },
+  {
+    "name": "walk-move-release.png",
+    "changed": 216659,
+    "total": 1156000,
+    "max": 85,
+    "mean": 0.25193166089965396,
+    "gt2": 30301,
+    "gt10": 4268,
+    "bounds": [
+      0,
+      49,
+      1359,
+      849
+    ],
+    "central_changed": 87596,
+    "central_total": 426600,
+    "central_max": 65
+  }
+]
