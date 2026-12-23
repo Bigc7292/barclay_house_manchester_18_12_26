@@ -1,0 +1,737 @@
+[
+  {
+    "role": "roof",
+    "asset": "west-corner-safe-raised-trim.glb",
+    "mesh": 0,
+    "primitive": 0,
+    "material": "Burmantofts white glazed faience west first-bay raised trim REVIEW",
+    "normal": [
+      -0.999,
+      -0.0,
+      -0.054
+    ],
+    "node": "Roof main fascia west outer",
+    "sampleCount": 21,
+    "ordinals": [
+      0,
+      1
+    ],
+    "priorMedian": [
+      121,
+      114,
+      100
+    ],
+    "newMedian": [
+      143,
+      137,
+      121
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "roof",
+    "asset": "plain.glb",
+    "mesh": 21,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.997,
+      0.0,
+      -0.078
+    ],
+    "node": "HERO_cornice_drip_002",
+    "sampleCount": 5,
+    "ordinals": [
+      226,
+      227
+    ],
+    "priorMedian": [
+      118,
+      110,
+      96
+    ],
+    "newMedian": [
+      143,
+      136,
+      121
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "roof",
+    "asset": "plain.glb",
+    "mesh": 21,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_cornice_drip_002",
+    "sampleCount": 1,
+    "ordinals": [
+      221
+    ],
+    "priorMedian": [
+      150,
+      143,
+      128
+    ],
+    "newMedian": [
+      150,
+      143,
+      128
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "upper",
+    "asset": "plain.glb",
+    "mesh": 9,
+    "primitive": 1,
+    "material": "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_RB_cartouche",
+    "sampleCount": 20,
+    "ordinals": [
+      184,
+      444,
+      447
+    ],
+    "priorMedian": [
+      123.5,
+      117.0,
+      103.0
+    ],
+    "newMedian": [
+      138.0,
+      130.0,
+      115.0
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "upper",
+    "asset": "plain.glb",
+    "mesh": 9,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.997,
+      0.0,
+      -0.078
+    ],
+    "node": "HERO_RB_cartouche",
+    "sampleCount": 1,
+    "ordinals": [
+      8
+    ],
+    "priorMedian": [
+      116,
+      112,
+      103
+    ],
+    "newMedian": [
+      116,
+      112,
+      103
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "strings",
+    "asset": "plain.glb",
+    "mesh": 9,
+    "primitive": 1,
+    "material": "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_RB_cartouche",
+    "sampleCount": 30,
+    "ordinals": [
+      185,
+      186,
+      188,
+      309,
+      310,
+      311,
+      314,
+      443,
+      445,
+      447,
+      450
+    ],
+    "priorMedian": [
+      123.0,
+      116.5,
+      103.0
+    ],
+    "newMedian": [
+      130.5,
+      123.0,
+      108.0
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "corner",
+    "asset": "plain.glb",
+    "mesh": 19,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.997,
+      0.0,
+      -0.078
+    ],
+    "node": "Window_04_sill",
+    "sampleCount": 5,
+    "ordinals": [
+      262
+    ],
+    "priorMedian": [
+      115,
+      108,
+      93
+    ],
+    "newMedian": [
+      147,
+      140,
+      124
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "corner",
+    "asset": "plain.glb",
+    "mesh": 19,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "Window_04_sill",
+    "sampleCount": 1,
+    "ordinals": [
+      257
+    ],
+    "priorMedian": [
+      146,
+      139,
+      125
+    ],
+    "newMedian": [
+      146,
+      139,
+      125
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "corner",
+    "asset": "plain.glb",
+    "mesh": 9,
+    "primitive": 1,
+    "material": "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_RB_cartouche",
+    "sampleCount": 42,
+    "ordinals": [
+      447,
+      448,
+      449,
+      450,
+      451,
+      452
+    ],
+    "priorMedian": [
+      122.5,
+      116.0,
+      102.5
+    ],
+    "newMedian": [
+      137.5,
+      129.5,
+      114.5
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "dot",
+    "asset": "west-first-bay-wall-apertures-fixture.glb",
+    "mesh": 0,
+    "primitive": 1,
+    "material": "Burmantofts white glazed faience west first-bay REVIEW",
+    "normal": [
+      -0.999,
+      -0.0,
+      -0.054
+    ],
+    "node": "HERO_body",
+    "sampleCount": 3,
+    "ordinals": [
+      9
+    ],
+    "priorMedian": [
+      134,
+      128,
+      115
+    ],
+    "newMedian": [
+      134,
+      128,
+      115
+    ],
+    "exactSampleCount": 3
+  },
+  {
+    "role": "plinth",
+    "asset": "plain.glb",
+    "mesh": 2,
+    "primitive": 0,
+    "material": "Portland_stone.001",
+    "normal": [
+      -0.997,
+      0.0,
+      -0.078
+    ],
+    "node": "HERO_cornice",
+    "sampleCount": 18,
+    "ordinals": [
+      32,
+      33
+    ],
+    "priorMedian": [
+      79.5,
+      73.0,
+      61.5
+    ],
+    "newMedian": [
+      152.0,
+      145.0,
+      129.5
+    ],
+    "exactSampleCount": 0
+  },
+  {
+    "role": "plinth",
+    "asset": "plain.glb",
+    "mesh": 2,
+    "primitive": 1,
+    "material": "MAT_Facade_Limestone",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_cornice",
+    "sampleCount": 1,
+    "ordinals": [
+      59
+    ],
+    "priorMedian": [
+      152,
+      147,
+      131
+    ],
+    "newMedian": [
+      152,
+      147,
+      131
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "plinth",
+    "asset": "plain.glb",
+    "mesh": 37,
+    "primitive": 1,
+    "material": "MAT_Facade_Limestone",
+    "normal": [
+      -0.76,
+      0.0,
+      0.65
+    ],
+    "node": "Heritage Dressed stone courses",
+    "sampleCount": 1,
+    "ordinals": [
+      789
+    ],
+    "priorMedian": [
+      168,
+      162,
+      145
+    ],
+    "newMedian": [
+      168,
+      162,
+      145
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "plinth",
+    "asset": "plain.glb",
+    "mesh": 37,
+    "primitive": 0,
+    "material": "Dressed stone courses.001",
+    "normal": [
+      -0.997,
+      0.0,
+      -0.078
+    ],
+    "node": "Heritage Dressed stone courses",
+    "sampleCount": 1,
+    "ordinals": [
+      639
+    ],
+    "priorMedian": [
+      157,
+      151,
+      136
+    ],
+    "newMedian": [
+      157,
+      151,
+      136
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 9,
+    "primitive": 1,
+    "material": "Burmantofts_white_glazed_faience.001 / indicative ashlar joints",
+    "normal": [
+      -0.078,
+      -0.0,
+      0.997
+    ],
+    "node": "HERO_RB_cartouche",
+    "sampleCount": 10,
+    "ordinals": [
+      184,
+      308,
+      309,
+      314,
+      445,
+      448,
+      449,
+      450
+    ],
+    "priorMedian": [
+      122.0,
+      115.5,
+      103.0
+    ],
+    "newMedian": [
+      131.5,
+      123.5,
+      108.0
+    ],
+    "exactSampleCount": 4
+  },
+  {
+    "role": "ref",
+    "asset": "west-first-bay-wall-apertures-fixture.glb",
+    "mesh": 0,
+    "primitive": 1,
+    "material": "Burmantofts white glazed faience west first-bay REVIEW",
+    "normal": [
+      -0.999,
+      0.0,
+      -0.054
+    ],
+    "node": "HERO_body",
+    "sampleCount": 6,
+    "ordinals": [
+      1,
+      2,
+      5,
+      22,
+      31,
+      32
+    ],
+    "priorMedian": [
+      138.0,
+      131.0,
+      116.5
+    ],
+    "newMedian": [
+      138.0,
+      131.0,
+      116.5
+    ],
+    "exactSampleCount": 6
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 37,
+    "primitive": 0,
+    "material": "Dressed stone courses.001",
+    "normal": [
+      -0.055,
+      -0.707,
+      0.705
+    ],
+    "node": "Heritage Dressed stone courses",
+    "sampleCount": 1,
+    "ordinals": [
+      9461
+    ],
+    "priorMedian": [
+      75,
+      69,
+      58
+    ],
+    "newMedian": [
+      75,
+      69,
+      58
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 19,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "Window_04_sill",
+    "sampleCount": 3,
+    "ordinals": [
+      257,
+      269
+    ],
+    "priorMedian": [
+      147,
+      140,
+      125
+    ],
+    "newMedian": [
+      147,
+      140,
+      125
+    ],
+    "exactSampleCount": 3
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 9,
+    "primitive": 0,
+    "material": "Burmantofts_white_glazed_faience.001",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_RB_cartouche",
+    "sampleCount": 3,
+    "ordinals": [
+      968,
+      969
+    ],
+    "priorMedian": [
+      126,
+      119,
+      105
+    ],
+    "newMedian": [
+      126,
+      119,
+      105
+    ],
+    "exactSampleCount": 3
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 14,
+    "primitive": 0,
+    "material": "Glass_dark",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "Window_03_glass",
+    "sampleCount": 1,
+    "ordinals": [
+      245
+    ],
+    "priorMedian": [
+      141,
+      157,
+      169
+    ],
+    "newMedian": [
+      141,
+      157,
+      169
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 29,
+    "primitive": 0,
+    "material": "Dressed stone courses",
+    "normal": [
+      0.0,
+      1.0,
+      -0.0
+    ],
+    "node": "Entrance arch ledge (four marked tips)",
+    "sampleCount": 1,
+    "ordinals": [
+      16
+    ],
+    "priorMedian": [
+      167,
+      163,
+      152
+    ],
+    "newMedian": [
+      167,
+      163,
+      152
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 29,
+    "primitive": 0,
+    "material": "Dressed stone courses",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "Entrance arch ledge (four marked tips)",
+    "sampleCount": 1,
+    "ordinals": [
+      8
+    ],
+    "priorMedian": [
+      160,
+      154,
+      140
+    ],
+    "newMedian": [
+      160,
+      154,
+      140
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 2,
+    "primitive": 1,
+    "material": "MAT_Facade_Limestone",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "HERO_cornice",
+    "sampleCount": 1,
+    "ordinals": [
+      64
+    ],
+    "priorMedian": [
+      144,
+      139,
+      124
+    ],
+    "newMedian": [
+      144,
+      139,
+      124
+    ],
+    "exactSampleCount": 1
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 37,
+    "primitive": 1,
+    "material": "MAT_Facade_Limestone",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "Heritage Dressed stone courses",
+    "sampleCount": 2,
+    "ordinals": [
+      630,
+      781
+    ],
+    "priorMedian": [
+      166.5,
+      160.5,
+      144.5
+    ],
+    "newMedian": [
+      166.5,
+      160.5,
+      144.5
+    ],
+    "exactSampleCount": 2
+  },
+  {
+    "role": "ref",
+    "asset": "plain.glb",
+    "mesh": 7,
+    "primitive": 0,
+    "material": "Glass_dark",
+    "normal": [
+      -0.078,
+      0.0,
+      0.997
+    ],
+    "node": "Window_01_glass",
+    "sampleCount": 1,
+    "ordinals": [
+      89
+    ],
+    "priorMedian": [
+      102,
+      119,
+      127
+    ],
+    "newMedian": [
+      102,
+      119,
+      127
+    ],
+    "exactSampleCount": 1
+  }
+]

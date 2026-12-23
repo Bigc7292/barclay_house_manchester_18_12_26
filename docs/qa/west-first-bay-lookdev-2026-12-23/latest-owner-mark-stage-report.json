@@ -1,0 +1,78 @@
+{
+  "fixtureOnly": true,
+  "priorMasonry": "26fb72f0cc2b02fadcf7342f9b00073fa098f08437d860c494908b31d3cdebc3",
+  "newMasonry": "2e9a0ca69db276f63de546d90fd99046c26ff0818f159c95f7a35bdaefb24885",
+  "newHelper": "4e1e57f62cef3a1f8dc3edc58a1147c1e6600e98e0022da6275c7d193172da88",
+  "oldRedIndexHelperUnchanged": "7e8f699a65e0a672d0f531748cfc794efe9e5cb6a6e5705998b0ca51b3492d00",
+  "manifestUnchanged": "07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159",
+  "newTargetOrdinals": {
+    "roofFasciaAddin0": [
+      0,
+      1
+    ],
+    "nativePlain21p0": [
+      226,
+      227
+    ],
+    "plain19p0": [
+      262,
+      263
+    ],
+    "plain2p0": [
+      32,
+      33
+    ],
+    "plain9p1": [
+      184,
+      185,
+      186,
+      188,
+      190,
+      191,
+      193,
+      194,
+      195,
+      196,
+      307,
+      308,
+      309,
+      310,
+      311,
+      314,
+      442,
+      443,
+      444,
+      445,
+      446,
+      447,
+      448,
+      449,
+      450,
+      451,
+      452
+    ]
+  },
+  "frontLocalRegions": [
+    [
+      0,
+      1.177,
+      6.35,
+      19.62
+    ],
+    [
+      0,
+      4.15,
+      16.35,
+      16.8
+    ],
+    [
+      0,
+      4.15,
+      16.98,
+      17.44
+    ]
+  ],
+  "noGeometryOrGlobalChange": true,
+  "dotUnchangedMatching": true,
+  "actualRenderPending": false
+}
