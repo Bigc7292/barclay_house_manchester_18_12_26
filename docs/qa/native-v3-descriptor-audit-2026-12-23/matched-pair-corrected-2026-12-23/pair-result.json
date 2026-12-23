@@ -1,0 +1,167 @@
+{
+  "pairId": "cf911c96-bb06-45b7-b2a1-b10a20d1f800",
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "status": "MATCHED_DIAGNOSTIC_COMPLETE_RELEASE_HOLD",
+  "arms": [
+    {
+      "variant": "baseline",
+      "orderIndex": 0,
+      "started": "2026-12-23T14:53:59.766Z",
+      "finished": "2026-12-23T14:54:37.145Z",
+      "exit": 0,
+      "signal": null,
+      "gate": "PASS",
+      "metrics": {
+        "primary": {
+          "responseEndMs": 21531.39999999851,
+          "trueSteadyMs": 31805,
+          "windowMs": 10273.60000000149,
+          "longTasks": {
+            "count": 3,
+            "sumMs": 5959,
+            "unionMs": 5959,
+            "maxMs": 3224,
+            "p95Ms": 2590,
+            "above250": 2
+          },
+          "raf": {
+            "count": 142,
+            "sumMs": 10273.60000000149,
+            "unionMs": 10273.60000000149,
+            "maxMs": 5816.700000000001,
+            "p95Ms": 83.19999999999709,
+            "above250": 1
+          },
+          "rafCoverage": 1
+        },
+        "secondary": {
+          "appendMs": 1684.3999999985099,
+          "prefixEndMs": 1616.5,
+          "fullRequestStartMs": 20447.199999999255,
+          "appendToRequestMs": 18762.800000000745,
+          "transferMs": 1084.199999999255,
+          "observerLagMs": 6300.60000000149,
+          "authorizingSteadyEventMs": 31805,
+          "authorizingSteadyDeliveryMs": 31805.299999998882,
+          "authorizingSteadyExternalDeliveryMs": 31805.5,
+          "readyRequestMs": 31805.39999999851,
+          "readyCallbackMs": 31807.099999999627,
+          "guardObservedMs": 32714.5,
+          "genuineSteadyEventDeliveryMs": 31805.299999998882,
+          "navToSteadyObservedMs": 31806,
+          "navToGuardObservedWallMs": 31827,
+          "wholeDocumentFrames": {
+            "n": 743,
+            "p95": 83.40000000000146,
+            "max": 5816.700000000001,
+            "above250": 11
+          },
+          "googleResponses": {
+            "barclayhousemanchestergf.vercel.app 200": 6,
+            "fonts.googleapis.com 200": 3,
+            "fonts.gstatic.com 200": 4,
+            "maps.googleapis.com 200": 15,
+            "barclayhousemanchestergf.vercel.app 206": 1,
+            "keyhole-pa.googleapis.com 200": 901
+          },
+          "tileHost200": 901,
+          "steadyDeliverySkewMs": 0.2000000011175871,
+          "nativeMounts": 1,
+          "screenshotSha": "45202690a278cfab434f54f96f559d368ad150b5426652fd5747807bf73aad9b",
+          "fulfilledWallDurationsMs": [
+            14,
+            1052
+          ]
+        }
+      }
+    },
+    {
+      "variant": "candidate",
+      "orderIndex": 1,
+      "started": "2026-12-23T14:54:37.161Z",
+      "finished": "2026-12-23T14:55:15.674Z",
+      "exit": 0,
+      "signal": null,
+      "gate": "PASS",
+      "metrics": {
+        "primary": {
+          "responseEndMs": 21181.5,
+          "trueSteadyMs": 32090.5,
+          "windowMs": 10909,
+          "longTasks": {
+            "count": 8,
+            "sumMs": 5534,
+            "unionMs": 5534,
+            "maxMs": 3249,
+            "p95Ms": 1705,
+            "above250": 2
+          },
+          "raf": {
+            "count": 164,
+            "sumMs": 10909,
+            "unionMs": 10909,
+            "maxMs": 4966.799999999999,
+            "p95Ms": 83.40000000000146,
+            "above250": 1
+          },
+          "rafCoverage": 1
+        },
+        "secondary": {
+          "appendMs": 1635.300000000745,
+          "prefixEndMs": 1577.800000000745,
+          "fullRequestStartMs": 20100,
+          "appendToRequestMs": 18464.699999999255,
+          "transferMs": 1081.5,
+          "observerLagMs": 698.8000000007451,
+          "authorizingSteadyEventMs": 32090.5,
+          "authorizingSteadyDeliveryMs": 32091,
+          "authorizingSteadyExternalDeliveryMs": 32091.199999999255,
+          "readyRequestMs": 32091,
+          "readyCallbackMs": 32092.400000000373,
+          "guardObservedMs": 33424.09999999963,
+          "genuineSteadyEventDeliveryMs": 32091,
+          "navToSteadyObservedMs": 32091,
+          "navToGuardObservedWallMs": 32275,
+          "wholeDocumentFrames": {
+            "n": 777,
+            "p95": 116.60000000000036,
+            "max": 4966.799999999999,
+            "above250": 10
+          },
+          "googleResponses": {
+            "barclayhousemanchestergf.vercel.app 200": 6,
+            "fonts.googleapis.com 200": 3,
+            "fonts.gstatic.com 200": 4,
+            "maps.googleapis.com 200": 15,
+            "barclayhousemanchestergf.vercel.app 206": 1,
+            "keyhole-pa.googleapis.com 200": 897
+          },
+          "tileHost200": 897,
+          "steadyDeliverySkewMs": 0.19999999925494194,
+          "nativeMounts": 1,
+          "screenshotSha": "45202690a278cfab434f54f96f559d368ad150b5426652fd5747807bf73aad9b",
+          "fulfilledWallDurationsMs": [
+            10,
+            977
+          ]
+        }
+      }
+    }
+  ],
+  "reason": null,
+  "compare": {
+    "windowMs": 635.3999999985099,
+    "longTaskUnionMs": -425,
+    "longTaskMaxMs": 25,
+    "rafP95Ms": 0.20000000000436557,
+    "rafMaxMs": -849.9000000000015,
+    "wholeRafP95Ms": 33.19999999999891,
+    "appendToRequestMs": -298.1000000014901,
+    "transferMs": -2.699999999254942
+  },
+  "encouraging": false,
+  "interpretation": "One ordered local-transport pair; SDK scheduling remains variable, no causal or hosted speed claim."
+}

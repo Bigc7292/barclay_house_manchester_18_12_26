@@ -1,0 +1,46 @@
+{
+  "docs/qa/native-v3-descriptor-audit-2026-12-23/matched-pair-corrected-2026-12-23/baseline-sanitized.json": {
+    "responseEndMs": 21531.39999999851,
+    "trueSteadyMs": 31805,
+    "windowMs": 10273.60000000149,
+    "longTasks": {
+      "count": 3,
+      "sumMs": 5959.0,
+      "unionMs": 5959.0,
+      "maxMs": 3224.0,
+      "p95Ms": 2590.0,
+      "above250": 2
+    },
+    "raf": {
+      "count": 142,
+      "sumMs": 10273.60000000149,
+      "unionMs": 10273.60000000149,
+      "maxMs": 5816.700000000001,
+      "p95Ms": 83.19999999999709,
+      "above250": 1
+    },
+    "rafCoverage": 1.0
+  },
+  "docs/qa/native-v3-descriptor-audit-2026-12-23/matched-pair-corrected-2026-12-23/candidate-sanitized.json": {
+    "responseEndMs": 21181.5,
+    "trueSteadyMs": 32090.5,
+    "windowMs": 10909.0,
+    "longTasks": {
+      "count": 8,
+      "sumMs": 5534.0,
+      "unionMs": 5534.0,
+      "maxMs": 3249,
+      "p95Ms": 1705.0,
+      "above250": 2
+    },
+    "raf": {
+      "count": 164,
+      "sumMs": 10909.0,
+      "unionMs": 10909.0,
+      "maxMs": 4966.799999999999,
+      "p95Ms": 83.40000000000146,
+      "above250": 1
+    },
+    "rafCoverage": 1.0
+  }
+}
