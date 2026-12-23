@@ -1,0 +1,95 @@
+{
+  "schema": "speedbot-full-release-qa-action-v1",
+  "result": "NOT_RUN",
+  "case_id": null,
+  "identity": {
+    "candidate_commit": null,
+    "deployment_id": null,
+    "origin_label": null,
+    "renderer_mode": null,
+    "asset_path_sanitized": null,
+    "asset_sha256": null,
+    "expected_bytes": null,
+    "verified_protected_locks": null
+  },
+  "run": {
+    "id": null,
+    "utc": null,
+    "device_scope": null,
+    "physical_device_verified": null,
+    "hardware_renderer": null,
+    "browser_version": null,
+    "viewport": null,
+    "touch": null,
+    "external_budget": null,
+    "historical_reference": null
+  },
+  "action": {
+    "id": null,
+    "control_label_or_testid": null,
+    "visible": null,
+    "disabled": null,
+    "hit_rect": null,
+    "trusted": null,
+    "input_wall_ms": null,
+    "input_document_ms": null,
+    "route_before": null,
+    "route_after": null,
+    "pose_before": null,
+    "pose_after": null,
+    "visible_state": null
+  },
+  "ready": {
+    "feedback_ms": null,
+    "usable_ms": null,
+    "settled_ms": null,
+    "native_instance": null,
+    "native_true_event_ms": null,
+    "native_ready_authorizing_event_ms": null,
+    "native_latest_event_ms": null,
+    "guard_clear_ms": null,
+    "real_canvas_screenshot_ok": null,
+    "screenshot_timeout_reason": null
+  },
+  "resources": {
+    "app_attach_ms": null,
+    "sdk_request_start_ms": null,
+    "prefix206_bytes": null,
+    "full200_bytes": null,
+    "full_response_end_ms": null,
+    "model_request_count": null,
+    "keyhole_tile_http200_count": null,
+    "cancelled_count": null
+  },
+  "performance": {
+    "raf_count": null,
+    "raf_p95_ms": null,
+    "raf_max_ms": null,
+    "raf_gaps_gt250": null,
+    "longtask_count": null,
+    "longtask_max_ms": null,
+    "longtask_sum_ms": null,
+    "renderer_cpu_return_ms": null
+  },
+  "errors": {
+    "page_errors": null,
+    "console_errors_redacted": null,
+    "sdk_errors": null,
+    "http_faults_sanitized": null
+  },
+  "visual": {
+    "screenshot_refs": [],
+    "screenshot_sha256": [],
+    "reviewed_actual": null,
+    "protected_reference": null,
+    "occlusion_or_crop": null,
+    "edge_raster_only": null
+  },
+  "disposition": {
+    "severity": null,
+    "owner": null,
+    "observed_reason": null,
+    "next_fix_or_blocker": null,
+    "alias_evidence_reference": null
+  }
+}
