@@ -22,6 +22,7 @@ import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
 
+import { configureEntranceOrbit, constrainEntrancePose, entranceOrbitRequested } from '../three/entranceOrbit';
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
@@ -239,8 +240,11 @@ export function Exterior({
         if (!disposed && version===waterVersion) setWaterUnavailable(true);
       });
     };
+    const entranceOptIn = entranceOrbitRequested(search);
+    let entranceVerified = false, entranceActive = false;
     const aim = (v: BuildingView) => {
       selected = v;
+      if (entranceOptIn) entranceActive = configureEntranceOrbit(controls,v,entranceVerified);
       const preset = views[v];
       controls.target.fromArray(preset.target);
       if (v==='canal' && waterRequested) controls.target.set(0,4,-11);
@@ -276,7 +280,7 @@ export function Exterior({
     reduce.addEventListener('change',syncWater);
     touch.addEventListener('change',syncWater);
     document.addEventListener('visibilitychange',syncWaterClock);
-    controls.addEventListener('change', render);
+    controls.addEventListener('change', () => { if (entranceActive) constrainEntrancePose(camera,controls.target); render(); });
     const resize = () => {
       if(disposed)return;
       if(compiling){pendingResize=true;return;}
@@ -387,6 +391,7 @@ export function Exterior({
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
+        if (entranceOptIn && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
         const extension=desktop&&renderer.extensions.has('KHR_parallel_shader_compile');
