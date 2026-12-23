@@ -1,4 +1,5 @@
 import { createLowerGfPointerOwner } from '../utils/lowerGfPointerOwner';
+import { createLowerGfTrace } from '../three/lowerGfTrace';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -99,6 +100,7 @@ export function ThreeLowerGfViewer({
   const joyKnobRef = useRef<HTMLDivElement | null>(null);
   const labelDomMapRef = useRef<Map<string, HTMLElement>>(new Map());
   const miniMapMarkerRef = useRef<SVGGElement | null>(null);
+  const traceRef = useRef<ReturnType<typeof createLowerGfTrace> | null>(null);
 
   const [ready, setReady] = useState(false);
   const [webglError, setWebglError] = useState<string | null>(null);
@@ -192,6 +194,11 @@ export function ThreeLowerGfViewer({
     const host = containerRef.current;
     if (!host) return;
 
+    // Diagnostic-only review: no trace on a hosted page or production build.
+    const trace = import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(window.location.hostname) &&
+      new URLSearchParams(window.location.search).get('lgfTrace') === '1' ? createLowerGfTrace(4096) : null;
+    traceRef.current = trace;
+    trace?.event('init-scheduled', { preset: activePresetRef.current, walk: walkModeRef.current });
     setReady(false);
     let disposed = false;
     let initRafId = 0;
@@ -200,6 +207,7 @@ export function ThreeLowerGfViewer({
     const initScene = () => {
       if (disposed) return;
 
+      trace?.event('init-start');
       const probe = (() => {
         try {
           const c = document.createElement('canvas');
@@ -217,6 +225,7 @@ export function ThreeLowerGfViewer({
           return { hasWebGL: false, isSoftwareGl: false };
         }
       })();
+      trace?.event('webgl-probe-return', { hasWebGL: probe.hasWebGL, software: probe.isSoftwareGl });
 
       if (!probe.hasWebGL) {
         if (!disposed) {
@@ -231,10 +240,12 @@ export function ThreeLowerGfViewer({
 
       let renderer: THREE.WebGLRenderer;
       try {
+        trace?.event('renderer-create-start');
         renderer = new THREE.WebGLRenderer({
           antialias: !isMobile && !isSoftwareGl,
           powerPreference: 'high-performance',
         });
+        trace?.event('renderer-create-return');
       } catch (e) {
         if (!disposed) {
           setWebglError(
@@ -273,15 +284,19 @@ export function ThreeLowerGfViewer({
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
       renderer.domElement.style.touchAction = 'none';
+      if (trace) Object.defineProperty(renderer.domElement, '__bhLowerGfTrace', { value: trace });
       host.appendChild(renderer.domElement);
+      trace?.event('canvas-mounted');
 
       const onContextLost = (e: Event) => {
         e.preventDefault();
+        trace?.event('context-lost');
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
         }
       };
       const onContextRestored = () => {
+        trace?.event('context-restored');
         if (!disposed) {
           setWebglError(null);
           requestRender();
@@ -295,11 +310,13 @@ export function ThreeLowerGfViewer({
       const fog = new THREE.FogExp2(0x18181b, 0.011);
       scene.fog = fog;
 
+      trace?.event('pmrem-start');
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envTarget.texture;
       scene.environmentIntensity = 0.28;
       pmrem.dispose();
+      trace?.event('pmrem-return');
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.03, 180);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -335,18 +352,20 @@ export function ThreeLowerGfViewer({
     fillLight.castShadow = false;
     scene.add(fillLight);
 
+    trace?.event('scene-build-start');
     const resources: LowerGfSceneResources = buildLowerGfScene({
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: () => { trace?.event('texture-callback'); requestRender(); },
+      onAsyncAssetLoaded: () => { trace?.event('async-asset-callback'); requestRender(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
+    trace?.event('scene-build-return', { collidableCount: resources.collidableMeshes.length });
 
     let hydrationComplete = false;
     const measureTool = new MeasureTool3D({
@@ -400,6 +419,7 @@ export function ThreeLowerGfViewer({
     const mapDir = new THREE.Vector3();
     let velX = 0;
     let velZ = 0;
+    let traceFrameId = 0;
     let loopActive = false;
     let prevTime = performance.now();
     let lastReportedDatum: '0.000' | '-0.700' = '-0.700';
@@ -413,7 +433,7 @@ export function ThreeLowerGfViewer({
       }
     };
 
-    const tickFrame = (now: number): boolean => {
+    const tickFrame = (now: number, frameId: number): boolean => {
       const rawDt = (now - prevTime) / 1000;
       prevTime = now;
       const dt = loopActive ? Math.min(0.14, Math.max(0.004, rawDt)) : 0.016;
@@ -422,6 +442,11 @@ export function ThreeLowerGfViewer({
         : isSoftwareGl
           ? 0.45
           : 0.05;
+      trace?.event('tick-start', {
+        frameId, rafTs: now, rawDtMs: rawDt * 1000, dtMs: dt * 1000, cosmeticDtMs: cosmeticDt * 1000,
+        loopActive, fp, flying, preset: currentPreset, x: camera.position.x, y: camera.position.y,
+        z: camera.position.z, velX, velZ,
+      });
       loopActive = true;
       let keepLooping = false;
 
@@ -460,10 +485,17 @@ export function ThreeLowerGfViewer({
           }
 
           const accelLambda = rawMag >= 0.03 ? 22 : 16;
+          trace?.event('motion-input', {
+            frameId, rawMag, joyX: j.x, joyY: j.y, turnRate: turnRateRef.current,
+            keyForward: !!(keys.KeyW || keys.ArrowUp), keyBack: !!(keys.KeyS || keys.ArrowDown),
+            keyRight: !!(keys.KeyD || keys.ArrowRight), keyLeft: !!(keys.KeyA || keys.ArrowLeft),
+            targetVx, targetVz, accelLambda, velX, velZ,
+          });
           velX = THREE.MathUtils.damp(velX, targetVx, accelLambda, dt);
           velZ = THREE.MathUtils.damp(velZ, targetVz, accelLambda, dt);
 
           const speedSq = velX * velX + velZ * velZ;
+          trace?.event('motion-damped', { frameId, velX, velZ, speedSq });
           if (rawMag >= 0.03 || speedSq > 0.0004) {
             const stepX = velX * dt;
             const stepZ = velZ * dt;
@@ -498,6 +530,8 @@ export function ThreeLowerGfViewer({
             camera.position.y = targetEyeY;
           }
           updateDatumBadge();
+          trace?.event('motion-return', { frameId, velX, velZ, x: camera.position.x, y: camera.position.y,
+            z: camera.position.z, keepLooping });
         } else if (controls.enabled && controls.enableDamping) {
           velX = 0;
           velZ = 0;
@@ -536,7 +570,11 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
+      trace?.event('render-call', { frameId });
       renderer.render(scene, camera);
+      trace?.event('render-return', { frameId, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
+        geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures,
+        programs: renderer.info.programs?.length ?? 0 });
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -557,10 +595,12 @@ export function ThreeLowerGfViewer({
         );
       }
 
+      trace?.event('tick-return', { frameId, keepLooping, x: camera.position.x, y: camera.position.y, z: camera.position.z });
       return keepLooping;
     };
 
     const scheduleRenderFrame = (continuing: boolean) => {
+      trace?.event('raf-request', { continuing, renderBusy, renderDirty, sceneReady, disposed });
       if (disposed || !sceneReady) return;
       if (renderBusy) {
         renderDirty = true;
@@ -572,6 +612,8 @@ export function ThreeLowerGfViewer({
       }
       rafId = requestAnimationFrame((now) => {
         rafId = 0;
+        const frameId = trace ? ++traceFrameId : 0;
+        trace?.event('raf-start', { frameId, rafTs: now });
         if (disposed) {
           renderBusy = false;
           loopActive = false;
@@ -579,7 +621,7 @@ export function ThreeLowerGfViewer({
         }
         let needMore = false;
         try {
-          needMore = tickFrame(now);
+          needMore = tickFrame(now, frameId);
         } catch (err) {
           renderBusy = false;
           loopActive = false;
@@ -591,6 +633,7 @@ export function ThreeLowerGfViewer({
           return;
         }
         const done = () => {
+          trace?.event('draw-complete', { frameId, stage: isSoftwareGl ? 'existing-software-fence' : 'cpu-return', needMore, renderDirty });
           renderBusy = false;
           if (needMore || renderDirty) {
             const keepGoing = needMore;
@@ -772,6 +815,7 @@ export function ThreeLowerGfViewer({
     ) => {
       cancelAnimationFrame(animFrameFly);
       flying = true;
+      trace?.event('flight-start', { preset: currentPreset, durationMs: dur, toX: v.p[0], toY: v.p[1], toZ: v.p[2] });
       controls.enabled = false;
       const p0 = camera.position.clone();
       const t0 = controls.target.clone();
@@ -795,6 +839,7 @@ export function ThreeLowerGfViewer({
           animFrameFly = requestAnimationFrame(step);
         } else {
           flying = false;
+          trace?.event('flight-end', { preset: currentPreset, x: camera.position.x, y: camera.position.y, z: camera.position.z });
           requestRender();
           done?.();
         }
@@ -810,6 +855,7 @@ export function ThreeLowerGfViewer({
 
     const enterFP = (notify = false) => {
       fp = true;
+      trace?.event('enter-fp', { preset: currentPreset, notify });
       controls.enabled = false;
       const targetEyeY = lowerGfFloorYAt(camera.position.x, camera.position.z) + EYE_OFFSET_M;
       camera.position.y = Math.min(camera.position.y, targetEyeY);
@@ -822,6 +868,7 @@ export function ThreeLowerGfViewer({
 
     const exitFP = (notify = false) => {
       fp = false;
+      trace?.event('exit-fp', { preset: currentPreset, notify });
       controls.enabled = true;
       if (notify) callbacksRef.current.onWalkModeChange(false);
       requestRender();
@@ -829,6 +876,7 @@ export function ThreeLowerGfViewer({
 
     const applyPreset = (k: LowerGfPresetKey) => {
       currentPreset = k;
+      trace?.event('apply-preset', { preset: k, fp, flying });
       syncInteractiveUi();
       const v = LOWER_GF_PRESETS[k];
       if (!v) return;
@@ -866,6 +914,7 @@ export function ThreeLowerGfViewer({
     };
 
     const setWalkModeImperative = (wantWalk: boolean) => {
+      trace?.event('set-walk-imperative', { wantWalk, fp, flying, preset: currentPreset });
       const isOverview =
         currentPreset === 'lgf_all' ||
         currentPreset === 'g13_overview' ||
@@ -1121,6 +1170,9 @@ export function ThreeLowerGfViewer({
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       keys[e.code] = true;
+      if (trace && /^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(e.code)) {
+        trace.event('movement-keydown', { code: e.code, trusted: e.isTrusted, eventTs: e.timeStamp });
+      }
       if (e.code === 'KeyE' && fp && !measureModeRef.current && !inspectModeRef.current) {
         interactAt(0, 0, 3.2, false);
       } else if (e.code === 'KeyM') {
@@ -1142,9 +1194,13 @@ export function ThreeLowerGfViewer({
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keys[e.code] = false;
+      if (trace && /^(Key[WASD]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(e.code)) {
+        trace.event('movement-keyup', { code: e.code, trusted: e.isTrusted, eventTs: e.timeStamp });
+      }
     };
     const tapTracker = createSceneTapTracker();
     const onWindowBlur = () => {
+      trace?.event('window-motion-clear', { joyX: joyVectorRef.current.x, joyY: joyVectorRef.current.y, velX, velZ });
       tapTracker.reset();
       fpPts.clear();
       pinch0 = 0;
@@ -1411,8 +1467,11 @@ export function ThreeLowerGfViewer({
 
     if (!isSoftwareGl) {
       try {
+        trace?.event('compile-start');
         renderer.compile(scene, camera);
+        trace?.event('compile-return');
       } catch {
+        trace?.event('compile-failed');
         // Non-fatal: first render will compile visible materials
       }
     }
@@ -1424,11 +1483,13 @@ export function ThreeLowerGfViewer({
 
     sceneReady = true;
     setReady(true);
+    trace?.event('ready-flag', { preset: currentPreset, fp, flying });
     requestRender();
     };
 
-    initRafId = requestAnimationFrame(() => {
+    initRafId = requestAnimationFrame((now) => {
       try {
+        trace?.event('init-raf', { rafTs: now });
         initScene();
       } catch (err) {
         if (!disposed) {
@@ -1443,6 +1504,8 @@ export function ThreeLowerGfViewer({
       disposed = true;
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
+      trace?.event('viewer-disposed');
+      if (traceRef.current === trace) traceRef.current = null;
     };
   }, [isMobile, retryNonce]);
 
@@ -1453,6 +1516,7 @@ export function ThreeLowerGfViewer({
       return;
     }
     sceneApiRef.current?.applyPreset(activePreset);
+    traceRef.current?.event('preset-effect', { preset: activePreset, nonce: presetNonce });
   }, [activePreset, presetNonce]);
 
   const didMountWalkRef = useRef(false);
@@ -1462,6 +1526,7 @@ export function ThreeLowerGfViewer({
       return;
     }
     sceneApiRef.current?.setWalkMode(walkMode);
+    traceRef.current?.event('walk-effect', { walk: walkMode });
   }, [walkMode]);
 
   useEffect(() => {
@@ -1528,12 +1593,25 @@ export function ThreeLowerGfViewer({
         x: (rawDx * normScale) / activeRadius,
         y: (rawDy * normScale) / activeRadius,
       };
+      traceRef.current?.event('joystick-input', {
+        pointerId: e.pointerId, trusted: e.isTrusted, eventTs: e.timeStamp,
+        captured: ring.hasPointerCapture(e.pointerId), joyX: joyVectorRef.current.x, joyY: joyVectorRef.current.y,
+      });
       knob.style.transform = `translate(${rawDx * visScale}px, ${rawDy * visScale}px)`;
       sceneApiRef.current?.pokeWalk();
     };
 
-    const resetStick = () => {
+    const resetStick = (reason: string | Event = 'cleanup', inputEvent?: Event) => {
       const activeId = owner.reset();
+      if (traceRef.current) {
+        const e = typeof reason === 'string' ? inputEvent : reason;
+        traceRef.current.event('joystick-reset', {
+          reason: typeof reason === 'string' ? reason : reason.type,
+          pointerId: activeId, trusted: e?.isTrusted ?? null, eventTs: e?.timeStamp ?? null,
+          captured: activeId === null ? null : ring.hasPointerCapture(activeId),
+          joyBeforeX: joyVectorRef.current.x, joyBeforeY: joyVectorRef.current.y,
+        });
+      }
       // Clear the ownership first: releasing capture can dispatch lostpointercapture.
       joyVectorRef.current = { x: 0, y: 0 };
       knob.style.transform = 'translate(0px, 0px)';
@@ -1546,15 +1624,17 @@ export function ThreeLowerGfViewer({
     const onDown = (e: PointerEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      if (e.button !== 0 || !owner.claim(e.pointerId)) return;
+      const accepted = e.button === 0 && owner.claim(e.pointerId);
+      traceRef.current?.event('joystick-down', { pointerId: e.pointerId, trusted: e.isTrusted, eventTs: e.timeStamp, accepted });
+      if (!accepted) return;
       try {
         ring.setPointerCapture(e.pointerId);
       } catch {
-        resetStick();
+        resetStick('capture-throw', e);
         return;
       }
       if (!ring.hasPointerCapture(e.pointerId)) {
-        resetStick();
+        resetStick('capture-absent', e);
         return;
       }
       updateStick(e);
@@ -1562,19 +1642,19 @@ export function ThreeLowerGfViewer({
 
     const onMove = (e: PointerEvent) => {
       const action = owner.motion(e.pointerId, ring.hasPointerCapture(e.pointerId));
-      if (action === 'reset') resetStick();
+      if (action === 'reset') resetStick('ring-move-no-capture', e);
       else if (action === 'move') updateStick(e);
     };
     // If capture disappeared, subsequent movement may be delivered outside the
     // ring and lostpointercapture may be delayed or absent. Stop, never recapture.
     const onWindowMove = (e: PointerEvent) => {
-      if (owner.motion(e.pointerId, ring.hasPointerCapture(e.pointerId)) === 'reset') resetStick();
+      if (owner.motion(e.pointerId, ring.hasPointerCapture(e.pointerId)) === 'reset') resetStick('window-move-no-capture', e);
     };
 
     const onUp = (e: PointerEvent) => {
-      if (owner.owns(e.pointerId)) resetStick();
+      if (owner.owns(e.pointerId)) resetStick(e);
     };
-    const onVisibilityChange = () => { if (document.hidden) resetStick(); };
+    const onVisibilityChange = (e: Event) => { if (document.hidden) resetStick('visibility-hidden', e); };
 
     ring.addEventListener('pointerdown', onDown);
     ring.addEventListener('pointermove', onMove);
