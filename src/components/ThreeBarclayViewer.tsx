@@ -1,3 +1,4 @@
+import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -1981,6 +1982,14 @@ export function ThreeBarclayViewer({
       knob.style.transform = `translate(${rawDx * visScale}px, ${rawDy * visScale}px)`;
       sceneApiRef.current?.pokeWalk();
     };
+
+    if (interiorPointerOwnerRequested(window.location.search)) {
+      return bindInteriorPointerOwner(ring, updateStick, () => {
+        joyVectorRef.current = { x: 0, y: 0 };
+        knob.style.transform = 'translate(0px, 0px)';
+        sceneApiRef.current?.pokeWalk();
+      });
+    }
 
     const onDown = (e: PointerEvent) => {
       e.preventDefault();
