@@ -3,7 +3,8 @@ import {splitMarkIndex} from './latestOwnerMarkReview';
 export const jambProfileOrdinals=[72,73,80,81,84,85,92,93,96,97,104,105,218,219,224,225,230,231,236,237,242,243,248,249] as const;
 export const jambInwardOrdinals=[11197,11198,11331,11332,11457,11458,11601,11602] as const;
 export const jambY=[.1,3.38] as const;
-export function graniteJambReviewRequested(search:string,variant:0|1|2){const f=new URLSearchParams(search).getAll('entranceGraniteJambReview');return variant===2&&f.length===1&&f[0]==='1';}
+// Default sides only with verified approved V2. Original/V1 and all malformed or duplicate flags fail closed.
+export function graniteJambReviewRequested(search:string,variant:0|1|2){if(variant!==2)return false;const f=new URLSearchParams(search).getAll('entranceGraniteJambReview');return f.length===0||(f.length===1&&f[0]==='1');}
 type Ix=Uint8Array|Uint16Array|Uint32Array;
 function find(root:Object3D,material:string,vertices:number,indices:number,node:string){const candidates:Mesh[]=[];root.traverse(o=>{if(o instanceof Mesh&&o.material instanceof MeshStandardMaterial&&o.material.name===material&&o.geometry.getAttribute('position')?.count===vertices&&o.geometry.getIndex()?.count===indices&&(o.name===node||o.parent?.name===node))candidates.push(o);});if(candidates.length!==1)throw Error('Granite jamb exact source mismatch '+node);return candidates[0];}
 function sourceIndex(g:BufferGeometry){const ix=g.getIndex();if(!ix||ix.normalized||g.groups.length||Object.keys(g.morphAttributes).length||g.drawRange.start!==0||(g.drawRange.count!==Infinity&&g.drawRange.count!==ix.count)||!(ix.array instanceof Uint8Array||ix.array instanceof Uint16Array||ix.array instanceof Uint32Array))throw Error('Granite jamb source layout');return ix.array;}
