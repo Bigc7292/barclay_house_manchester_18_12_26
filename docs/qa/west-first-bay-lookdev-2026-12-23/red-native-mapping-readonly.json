@@ -1,0 +1,691 @@
+{
+  "status": "READ_ONLY_NATIVE_MAPPING_PASS_SCOPE_AND_APPEARANCE_HOLD",
+  "canonicalStandaloneSHA": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "standaloneAO_SHA": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+  "nativeSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "nativeByteLength": 22511836,
+  "nativeJSONBINPrefixBytes": 190568,
+  "nativeRangeBytes": 196608,
+  "nativePrefixMargin": 6040,
+  "nativeMeshes": 142,
+  "nativePrimitives": 158,
+  "nativeWorldTrianglesGloballyChecked": 155053,
+  "signatureQuantizationMeters": 1e-06,
+  "all12UniqueExactWorldMatches": true,
+  "all12NativeTriangleOrdinalAndWindingExactSource": true,
+  "rows": [
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 8,
+      "triangleLocalVertexIds": [
+        16,
+        17,
+        18
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 8,
+          "ids": [
+            16,
+            17,
+            18
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295038,
+            0.0,
+            -0.07832621160172809
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 9,
+      "triangleLocalVertexIds": [
+        16,
+        18,
+        19
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 9,
+          "ids": [
+            16,
+            18,
+            19
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295038,
+            0.0,
+            -0.07832621160172809
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 974,
+      "triangleLocalVertexIds": [
+        1934,
+        1935,
+        1936
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 974,
+          "ids": [
+            1934,
+            1935,
+            1936
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295036,
+            0.0,
+            -0.07832621160172958
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 975,
+      "triangleLocalVertexIds": [
+        1934,
+        1936,
+        1937
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 975,
+          "ids": [
+            1934,
+            1936,
+            1937
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295036,
+            0.0,
+            -0.07832621160172958
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 1022,
+      "triangleLocalVertexIds": [
+        2030,
+        2031,
+        2032
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 1022,
+          "ids": [
+            2030,
+            2031,
+            2032
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295032,
+            0.0,
+            -0.07832621160173353
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 1023,
+      "triangleLocalVertexIds": [
+        2030,
+        2032,
+        2033
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 1023,
+          "ids": [
+            2030,
+            2032,
+            2033
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295032,
+            0.0,
+            -0.07832621160173353
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 167,
+      "triangleLocalVertexIds": [
+        333,
+        334,
+        335
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 167,
+          "ids": [
+            333,
+            334,
+            335
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295045,
+            0.0,
+            -0.07832621160171972
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 168,
+      "triangleLocalVertexIds": [
+        333,
+        335,
+        336
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 168,
+          "ids": [
+            333,
+            335,
+            336
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295045,
+            -0.0,
+            -0.07832621160171972
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 183,
+      "triangleLocalVertexIds": [
+        365,
+        366,
+        367
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 183,
+          "ids": [
+            365,
+            366,
+            367
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295037,
+            0.0,
+            -0.07832621160173014
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 9,
+      "sourceMesh": 9,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 184,
+      "triangleLocalVertexIds": [
+        365,
+        367,
+        368
+      ],
+      "matches": [
+        {
+          "node": 9,
+          "mesh": 9,
+          "primitive": 0,
+          "ordinal": 184,
+          "ids": [
+            365,
+            367,
+            368
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277830295037,
+            -0.0,
+            -0.07832621160173014
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 30,
+      "sourceMesh": 29,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 2,
+      "triangleLocalVertexIds": [
+        4,
+        6,
+        5
+      ],
+      "matches": [
+        {
+          "node": 30,
+          "mesh": 29,
+          "primitive": 0,
+          "ordinal": 2,
+          "ids": [
+            4,
+            6,
+            5
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277824445847,
+            -0.0,
+            -0.07832621904651682
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNode": 30,
+      "sourceMesh": 29,
+      "sourcePrimitive": 0,
+      "sourceOrdinal": 3,
+      "triangleLocalVertexIds": [
+        6,
+        7,
+        5
+      ],
+      "matches": [
+        {
+          "node": 30,
+          "mesh": 29,
+          "primitive": 0,
+          "ordinal": 3,
+          "ids": [
+            6,
+            7,
+            5
+          ],
+          "positionMaxErrorDirect": 0.0,
+          "positionMaxErrorMinPermutation": 0.0,
+          "worldNormal": [
+            -0.9969277824445847,
+            0.0,
+            -0.07832621904651682
+          ]
+        }
+      ]
+    }
+  ],
+  "attributeParity": [
+    {
+      "mesh": 9,
+      "primitive": 0,
+      "sourceTriangles": 1244,
+      "retainedNativeTriangles": 1234,
+      "selectedNativeTriangles": 10,
+      "nativeIndexValuesExactSource": true,
+      "reconstructedNativeIndexExact": true,
+      "commonAttributes": {
+        "TEXCOORD_0": {
+          "sameValues": false,
+          "source": {
+            "count": 2478,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "ed59c5c82c1d911cbcf8df88b7359872c39d63e0f97760a3ef57a4e644c7a8a8"
+          },
+          "native": {
+            "count": 2478,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "5ae537263407ca50c6ea7c6bd69ffd188594d9e867ca6c474609ece563501dbd"
+          }
+        },
+        "NORMAL": {
+          "sameValues": true,
+          "source": {
+            "count": 2478,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "aa6153934710858be3db160ad8e95dc9702be55cee3b3413914353482e712cfd"
+          },
+          "native": {
+            "count": 2478,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "aa6153934710858be3db160ad8e95dc9702be55cee3b3413914353482e712cfd"
+          }
+        },
+        "POSITION": {
+          "sameValues": true,
+          "source": {
+            "count": 2478,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "998f1937e2db1f4bb6408d1a32992d683bc6085514783b9e66dc6efcad20803e"
+          },
+          "native": {
+            "count": 2478,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "998f1937e2db1f4bb6408d1a32992d683bc6085514783b9e66dc6efcad20803e"
+          }
+        }
+      },
+      "sourceOnlyAttributes": [
+        "COLOR_0",
+        "TANGENT"
+      ],
+      "nativeOnlyAttributes": [],
+      "sourceMaterial": {
+        "doubleSided": true,
+        "name": "Burmantofts_white_glazed_faience.001",
+        "normalTexture": {
+          "index": 10,
+          "scale": 0.10999999940395355
+        },
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 11
+          },
+          "metallicFactor": 0,
+          "metallicRoughnessTexture": {
+            "index": 12
+          },
+          "roughnessFactor": 0.5899999737739563
+        }
+      },
+      "nativeMaterial": {
+        "doubleSided": true,
+        "name": "Burmantofts_white_glazed_faience.001",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.77,
+            0.746,
+            0.7,
+            1
+          ],
+          "roughnessFactor": 0.71,
+          "metallicFactor": 0,
+          "baseColorTexture": {
+            "index": 38
+          }
+        }
+      },
+      "nativeMaterialIndex": 10
+    },
+    {
+      "mesh": 29,
+      "primitive": 0,
+      "sourceTriangles": 24,
+      "retainedNativeTriangles": 22,
+      "selectedNativeTriangles": 2,
+      "nativeIndexValuesExactSource": true,
+      "reconstructedNativeIndexExact": true,
+      "commonAttributes": {
+        "TEXCOORD_0": {
+          "sameValues": false,
+          "source": {
+            "count": 48,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "b9daa2e73287949c21bfa941a036e9cc9ab4584202291d7d0ca94a32fdd7943b"
+          },
+          "native": {
+            "count": 48,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "c470445ba5a3dea8f0c7b28fdfe58bdebb311199ea27cf80d130404fa04cccbc"
+          }
+        },
+        "NORMAL": {
+          "sameValues": true,
+          "source": {
+            "count": 48,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "4343f400ff9d965cf7ff5eeb9f51f5ae3507a4997d6c99e2e4ddc4e1fffe624e"
+          },
+          "native": {
+            "count": 48,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "4343f400ff9d965cf7ff5eeb9f51f5ae3507a4997d6c99e2e4ddc4e1fffe624e"
+          }
+        },
+        "POSITION": {
+          "sameValues": true,
+          "source": {
+            "count": 48,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "d1479f7df674c1242390cf1e3b8267813a1a6bca1132d9dbb42fea07042b7465"
+          },
+          "native": {
+            "count": 48,
+            "componentType": 5126,
+            "normalized": false,
+            "packedValuesSHA": "d1479f7df674c1242390cf1e3b8267813a1a6bca1132d9dbb42fea07042b7465"
+          }
+        }
+      },
+      "sourceOnlyAttributes": [
+        "TANGENT"
+      ],
+      "nativeOnlyAttributes": [],
+      "sourceMaterial": {
+        "doubleSided": true,
+        "name": "Dressed stone courses",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 21
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.800000011920929
+        }
+      },
+      "nativeMaterial": {
+        "doubleSided": true,
+        "name": "Dressed stone courses",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 38
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.800000011920929,
+          "baseColorFactor": [
+            0.74,
+            0.713,
+            0.656,
+            1
+          ]
+        }
+      },
+      "nativeMaterialIndex": 16
+    }
+  ],
+  "westStandaloneAddins": [
+    {
+      "url": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+      "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576
+    },
+    {
+      "url": "/review-west-corner/west-slab-coincident-side-correction.glb",
+      "sha256": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "bytes": 2488
+    },
+    {
+      "url": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+      "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812
+    },
+    {
+      "url": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+      "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832
+    },
+    {
+      "url": "/review-west-corner/west-corner-safe-raised-trim.glb",
+      "sha256": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "bytes": 233500
+    }
+  ],
+  "nativeWestReviewNamesFound": [],
+  "nativeWestOriginalWallTargets": [
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "sourceOrdinals": [
+        31,
+        32
+      ],
+      "nativeMaterialIndex": 12,
+      "nativeMaterialName": "Concrete_block",
+      "nativeMaterial": {
+        "doubleSided": true,
+        "name": "Concrete_block",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 39,
+            "texCoord": 1
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.8399999737739563
+        }
+      }
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "sourceOrdinals": [
+        48,
+        49
+      ],
+      "nativeMaterialIndex": 20,
+      "nativeMaterialName": "Concrete_block.001",
+      "nativeMaterial": {
+        "doubleSided": true,
+        "name": "Concrete_block.001",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.8299999833106995,
+            0.8399999737739563,
+            0.8500000238418579,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 42,
+            "texCoord": 1
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.8399999737739563
+        }
+      }
+    }
+  ],
+  "westAddinWorldTriangleOverlap": {
+    "west-first-bay-wall-apertures-fixture.glb": {
+      "fixtureTriangles": 167,
+      "nativeExactSignatureMatches": 0
+    },
+    "west-slab-coincident-side-correction.glb": {
+      "fixtureTriangles": 9,
+      "nativeExactSignatureMatches": 0
+    },
+    "west-corner-retained-fixture-fragments-capped.glb": {
+      "fixtureTriangles": 684,
+      "nativeExactSignatureMatches": 0
+    },
+    "west-corner-registered-fixture-glazing.glb": {
+      "fixtureTriangles": 510,
+      "nativeExactSignatureMatches": 0
+    },
+    "west-corner-safe-raised-trim.glb": {
+      "fixtureTriangles": 39,
+      "nativeExactSignatureMatches": 0
+    }
+  },
+  "nativeDescriptorTriangleTotal": 157633,
+  "nativeUnreferencedMeshes": [
+    {
+      "mesh": 52,
+      "name": "BarclayWestFireEscape",
+      "triangles": 2580
+    }
+  ],
+  "westReviewAlreadyInNative": false,
+  "nativeAppearanceEquivalentStandalone": false,
+  "nextGate": "Separate red-only native derivative after approval: index partition native existing primitives, exact native attrs and texture descriptors unchanged, native-specific bounded albedo calibration and transport exact bytes; separate west combined geometry/appearance derivative required, no silent mix. No Maps or production."
+}
