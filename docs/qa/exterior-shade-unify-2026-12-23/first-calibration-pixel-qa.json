@@ -1,0 +1,344 @@
+{
+  "desktop-front-noon": {
+    "changed": 8076,
+    "gt3": 8075,
+    "bboxYX": [
+      [
+        529,
+        362
+      ],
+      [
+        621,
+        988
+      ]
+    ],
+    "max": 29,
+    "ground": {
+      "medianPriorCandidate": [
+        [
+          167.0,
+          162.0,
+          146.0
+        ],
+        [
+          167.0,
+          162.0,
+          146.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        15.795130474255485,
+        15.795130474255485
+      ]
+    },
+    "F1": {
+      "medianPriorCandidate": [
+        [
+          136.0,
+          130.0,
+          117.0
+        ],
+        [
+          136.0,
+          130.0,
+          117.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        4.894184525207851,
+        4.894184525207851
+      ]
+    },
+    "F2": {
+      "medianPriorCandidate": [
+        [
+          139.0,
+          133.0,
+          121.0
+        ],
+        [
+          139.0,
+          133.0,
+          121.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        4.9848639487857636,
+        4.9848639487857636
+      ]
+    },
+    "F3": {
+      "medianPriorCandidate": [
+        [
+          144.0,
+          138.5,
+          126.5
+        ],
+        [
+          144.0,
+          138.5,
+          126.5
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        2.0493476194111926,
+        2.0493476194111926
+      ]
+    },
+    "attic": {
+      "medianPriorCandidate": [
+        [
+          157.0,
+          151.0,
+          140.0
+        ],
+        [
+          157.0,
+          151.0,
+          140.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        3.1734627526057393,
+        3.1734627526057393
+      ]
+    }
+  },
+  "desktop-front-night": {
+    "changed": 8075,
+    "gt3": 8062,
+    "bboxYX": [
+      [
+        529,
+        362
+      ],
+      [
+        621,
+        988
+      ]
+    ],
+    "max": 31,
+    "ground": {
+      "medianPriorCandidate": [
+        [
+          130.0,
+          129.0,
+          120.0
+        ],
+        [
+          130.0,
+          129.0,
+          120.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        18.209549765663926,
+        18.209549765663926
+      ]
+    },
+    "F1": {
+      "medianPriorCandidate": [
+        [
+          89.0,
+          86.0,
+          80.0
+        ],
+        [
+          89.0,
+          86.0,
+          80.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        3.4467793397175903,
+        3.4467793397175903
+      ]
+    },
+    "F2": {
+      "medianPriorCandidate": [
+        [
+          91.0,
+          88.0,
+          82.0
+        ],
+        [
+          91.0,
+          88.0,
+          82.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        3.028331859690413,
+        3.028331859690413
+      ]
+    },
+    "F3": {
+      "medianPriorCandidate": [
+        [
+          94.0,
+          91.5,
+          86.0
+        ],
+        [
+          94.0,
+          91.5,
+          86.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        1.88955022947128,
+        1.88955022947128
+      ]
+    },
+    "attic": {
+      "medianPriorCandidate": [
+        [
+          106.0,
+          105.0,
+          99.0
+        ],
+        [
+          106.0,
+          105.0,
+          99.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        3.3159374160559785,
+        3.3159374160559785
+      ]
+    }
+  },
+  "desktop-west-noon": {
+    "changed": 3768,
+    "gt3": 3767,
+    "bboxYX": [
+      [
+        519,
+        521
+      ],
+      [
+        667,
+        957
+      ]
+    ],
+    "max": 35,
+    "westLower": {
+      "medianPriorCandidate": [
+        [
+          162.5,
+          157.5,
+          140.0
+        ],
+        [
+          143.5,
+          139.0,
+          122.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        7.221021833610871,
+        6.422233645098333
+      ]
+    },
+    "westUpper": {
+      "medianPriorCandidate": [
+        [
+          142.0,
+          135.5,
+          121.0
+        ],
+        [
+          142.0,
+          135.5,
+          121.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        11.354085287347205,
+        11.354085287347205
+      ]
+    }
+  },
+  "desktop-west-night": {
+    "changed": 3768,
+    "gt3": 3753,
+    "bboxYX": [
+      [
+        519,
+        521
+      ],
+      [
+        667,
+        957
+      ]
+    ],
+    "max": 30,
+    "westLower": {
+      "medianPriorCandidate": [
+        [
+          65.5,
+          66.0,
+          61.5
+        ],
+        [
+          53.0,
+          53.5,
+          51.5
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        4.527144650967129,
+        3.389794186926795
+      ]
+    },
+    "westUpper": {
+      "medianPriorCandidate": [
+        [
+          70.0,
+          69.5,
+          67.0
+        ],
+        [
+          70.0,
+          69.5,
+          67.0
+        ]
+      ],
+      "localLumaStdPriorCandidate": [
+        20.101880983203586,
+        20.101880983203586
+      ]
+    }
+  },
+  "mobile-front-noon": {
+    "changed": 2201,
+    "gt3": 2201,
+    "bboxYX": [
+      [
+        499,
+        49
+      ],
+      [
+        541,
+        336
+      ]
+    ],
+    "max": 29
+  },
+  "mobile-front-night": {
+    "changed": 2201,
+    "gt3": 2199,
+    "bboxYX": [
+      [
+        499,
+        49
+      ],
+      [
+        541,
+        336
+      ]
+    ],
+    "max": 31
+  }
+}
