@@ -4,18 +4,33 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-def run(root,prior,out):
+def run(root,prior,out,new_plan=None):
     m=json.loads((root/'capture-metadata.json').read_text()); old=json.loads((prior/'capture-metadata.json').read_text())
-    assert m['mode']=='depth' and m['uniqueFrames']==12 and len(m['frames'])==13
+    requested=json.loads(new_plan.read_text()) if new_plan else None
+    expected_count=16 if requested else 12
+    assert m['mode']=='depth' and m['uniqueFrames']==expected_count and len(m['frames'])==expected_count+1
+    assert m['source']==old['source'] and m['sceneSha256']==old['sceneSha256'] and m['planSha256']==old['planSha256']
+    if requested:
+        assert m['planSha256']==requested['source_pose_plan_sha256']
+        assert {f['pose']['id'] for f in m['frames'][:-1]}=={r['id'] for r in requested['phase2_new_train_only_rgb_depth']}
+        excluded=set(requested['original_train_centres']+requested['longitudinal_holdout_centres']+requested['unused_reserved_holdout_centres'])
+        assert len({f['pose']['centerId'] for f in m['frames'][:-1]})==8 and not {f['pose']['centerId'] for f in m['frames'][:-1]}&excluded
     assert not m['errors'] and not m['assets'] and not m['deniedLocalRequests']
     assert m['frames'][0]['sha256']==m['frames'][-1]['sha256'] and m['frames'][0]['depth']['sha256']==m['frames'][-1]['depth']['sha256']
     oldframes={f['pose']['id']:f for f in old['frames'][:-1]}
     X=[];C=[];NN=[];rows=[];checks=[];rgbmatches=[];reprojection=0.;plane_errors=[];plane_support={'floor':0,'ceiling':0}
     for f in m['frames'][:-1]:
-        assert f['pose']['split']=='train' and f['pose']['id'] in oldframes
-        oldf=oldframes[f['pose']['id']];assert f['c2wOpenCV']==oldf['c2wOpenCV'] and f['K']==oldf['K']
+        assert f['pose']['split']=='train'
+        if requested:
+            assert f['pose']['id'] not in oldframes
+            assert f['pose']==next(r for r in requested['phase2_new_train_only_rgb_depth'] if r['id']==f['pose']['id'])
+            assert f['K']==old['frames'][0]['K'] and (f['width'],f['height'])==(old['frames'][0]['width'],old['frames'][0]['height'])
+        else:
+            assert f['pose']['id'] in oldframes
+            oldf=oldframes[f['pose']['id']];assert f['c2wOpenCV']==oldf['c2wOpenCV'] and f['K']==oldf['K']
         assert not f['rightsAudit']['rejected'] and not f['backdropAudit']['remainingStreetPhotoMaterialReferences']
-        assert sha(root/f['file'])==f['sha256'];rgbmatches.append(f['sha256']==oldf['sha256'])
+        assert f['rightsAudit']==old['frames'][0]['rightsAudit']
+        assert sha(root/f['file'])==f['sha256'];rgbmatches.append(None if requested else f['sha256']==oldf['sha256'])
         d=f['depth'];p=root/d['file'];assert sha(p)==d['sha256'];w,h=d['width'],d['height']
         a=np.frombuffer(p.read_bytes(),dtype=np.uint8).reshape(h,w,4)[::-1].copy()
         valid=~np.all(a==255,axis=-1)
@@ -72,8 +87,8 @@ def run(root,prior,out):
     out.mkdir(exist_ok=False)
     np.savez_compressed(out/'geometry-derived-initializer.npz',means=xyz[indices].astype(np.float32),rgb=rgb[indices],normals=nrm[indices].astype(np.float32),sample_counts=counts)
     npz=out/'geometry-derived-initializer.npz'
-    result={'status':'LOCAL_DEPTH_GEOMETRY_ONLY','method':'opaque depth render, calibrated unprojection and 4cm voxel pooling; no training or Gaussian optimization','frames':12,'all_train_centres':True,'raw_samples':len(xyz),'unique_voxels':len(indices),'voxels_seen_multiple_samples':int((counts>1).sum()),'max_reprojection_px':reprojection,'raycast_checks':len(errors),'raycast_median_error_m':float(np.median(errors)) if len(errors) else None,'raycast_p95_error_m':float(np.percentile(errors,95)) if len(errors) else None,'raycast_max_error_m':float(errors.max()) if len(errors) else None,'raycast_within_25mm':float(good.mean()) if len(errors) else None,'known_plane_support':plane_support,'known_plane_median_error_m':float(np.median(plane)),'known_plane_p95_error_m':float(np.percentile(plane,95)),'independent_all_surface_validation':'HOLD if raycast checks unavailable due clipping planes; known horizontal plane consistency only','rgb_exact_previous':sum(rgbmatches),'initializer_sha256':sha(npz),'initializer_bytes':npz.stat().st_size,'rows':rows,'scope':'local only; geometry-derived initializer; no training, no photorealism, possible depth ambiguity at clipping/transparency and occlusions'}
+    result={'status':'LOCAL_DEPTH_GEOMETRY_ONLY','method':'opaque depth render, calibrated unprojection and 4cm voxel pooling; no training or Gaussian optimization','frames':expected_count,'all_train_centres':True,'raw_samples':len(xyz),'unique_voxels':len(indices),'voxels_seen_multiple_samples':int((counts>1).sum()),'max_reprojection_px':reprojection,'raycast_checks':len(errors),'raycast_median_error_m':float(np.median(errors)) if len(errors) else None,'raycast_p95_error_m':float(np.percentile(errors,95)) if len(errors) else None,'raycast_max_error_m':float(errors.max()) if len(errors) else None,'raycast_within_25mm':float(good.mean()) if len(errors) else None,'known_plane_support':plane_support,'known_plane_median_error_m':float(np.median(plane)),'known_plane_p95_error_m':float(np.percentile(plane,95)),'independent_all_surface_validation':'HOLD if raycast checks unavailable due clipping planes; known horizontal plane consistency only','rgb_exact_previous':None if requested else sum(rgbmatches),'new_train_only_views':expected_count if requested else 0,'initializer_sha256':sha(npz),'initializer_bytes':npz.stat().st_size,'rows':rows,'scope':'local only; geometry-derived initializer; no training, no photorealism, possible depth ambiguity at clipping/transparency and occlusions'}
     (out/'depth-validation.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('capture',type=Path);a.add_argument('prior',type=Path);a.add_argument('output',type=Path);r=a.parse_args();run(r.capture,r.prior,r.output)
+    a=argparse.ArgumentParser();a.add_argument('capture',type=Path);a.add_argument('prior',type=Path);a.add_argument('output',type=Path);a.add_argument('--new-plan',type=Path);r=a.parse_args();run(r.capture,r.prior,r.output,r.new_plan)
