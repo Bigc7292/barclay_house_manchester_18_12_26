@@ -30,6 +30,7 @@ import './Exterior.css';
 import { configureEntranceOrbit, constrainEntrancePose, entranceOrbitRequested } from '../three/entranceOrbit';
 import { buildingTiltMaxPolar, buildingTiltRequested, constrainBuildingTilt, validTiltBounds } from '../three/buildingTilt';
 import { explicitTiltRequested, shouldResetExteriorViewport, stepExteriorLook, type VerticalLook } from '../three/exteriorTiltControls';
+import { createCanvasDoubleTap, explicitZoomRequested, stepExteriorZoom, type ExteriorZoom } from '../three/exteriorZoomControls';
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
@@ -65,6 +66,9 @@ export function Exterior({
   const [retry, setRetry] = useState(0);
   const [tiltUiEnabled] = useState(() => explicitTiltRequested(location.search));
   const [tiltAvailable, setTiltAvailable] = useState(false);
+  const [zoomUiEnabled] = useState(() => explicitZoomRequested(location.search));
+  const [zoomAvailable,setZoomAvailable] = useState(false);
+  const touringRef = useRef(touring); touringRef.current = touring;
   const [tiltFeedback, setTiltFeedback] = useState('');
   const westRejected = useRef(false);
   const [reviewFallback,setReviewFallback]=useState(false);
@@ -79,6 +83,7 @@ export function Exterior({
   const api = useRef<{
     aim: (v: BuildingView) => void;
     look: (direction: VerticalLook) => void;
+    zoom: (direction: ExteriorZoom) => void;
     light: (t: TimeOfDayKey) => void;
     water: (enabled: boolean) => void;
   } | null>(null);
@@ -255,15 +260,20 @@ export function Exterior({
     let entranceVerified = false, entranceActive = false;
     const tiltRequested = buildingTiltRequested(search);
     let tiltBounds: T.Box3 | null = null, tiltActive = false;
+    let zoomBounds: T.Box3 | null = null;
+    let clearDoubleTap = () => {};
     const aim = (v: BuildingView) => {
       selected = v;
+      clearDoubleTap();
       const wantsEntrance = entranceRequested && entranceVerified && v === 'entrance';
       if (wantsEntrance || entranceActive) entranceActive = configureEntranceOrbit(controls,v,wantsEntrance);
       const wantsTilt = tiltRequested && !!tiltBounds && v!=='entrance';
       if (wantsTilt) controls.maxPolarAngle = buildingTiltMaxPolar;
       else if (tiltActive && !entranceActive) controls.maxPolarAngle = Math.PI/2;
       tiltActive = wantsTilt;
-      if (tiltUiEnabled) { setTiltAvailable(entranceActive || tiltActive); setTiltFeedback(''); }
+      if (tiltUiEnabled) setTiltAvailable(entranceActive || tiltActive);
+      if (zoomUiEnabled) setZoomAvailable(!!zoomBounds);
+      if (tiltUiEnabled || zoomUiEnabled) setTiltFeedback('');
       const preset = views[v];
       controls.target.fromArray(preset.target);
       if (v==='canal' && waterRequested) controls.target.set(0,4,-11);
@@ -304,11 +314,36 @@ export function Exterior({
       if (result==='moved') { controls.update(); setTiltFeedback(''); render(); }
       else setTiltFeedback(direction==='up' && camera.position.y<=.650001 ? 'At ground-level limit. Zoom closer to look higher.' : 'At safe tilt limit. Zoom out or change direction.');
     };
-    api.current = { aim, look, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
+    const zoom = (direction: ExteriorZoom) => {
+      if (!zoomUiEnabled || !zoomBounds || compiling || disposed || touringRef.current) return;
+      clearDoubleTap();
+      const result = stepExteriorZoom(camera,controls.target,direction,controls.minDistance,controls.maxDistance,()=>{
+        if (entranceActive) constrainEntrancePose(camera,controls.target);
+        else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds);
+      },entranceActive ? undefined : zoomBounds);
+      if (result==='moved') { controls.update(); setTiltFeedback(''); render(); }
+      else setTiltFeedback(direction==='in'?'At closest safe zoom. Rotate or look up for more detail.':(camera.position.distanceTo(controls.target)>=controls.maxDistance-1e-6?'At furthest zoom. Reset the view to start again.':'At safe zoom limit. Reset the view.'));
+    };
+    const doubleTap = createCanvasDoubleTap(()=>zoom('in'));
+    clearDoubleTap = () => doubleTap.cancel();
+    const contact = (e:PointerEvent) => ({id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp});
+    const onTapDown = (e:PointerEvent) => { if(e.isTrusted&&e.pointerType==='touch') doubleTap.down(contact(e)); };
+    const onTapMove = (e:PointerEvent) => { if(e.isTrusted&&e.pointerType==='touch') doubleTap.move(contact(e)); };
+    const onTapUp = (e:PointerEvent) => { if(e.isTrusted&&e.pointerType==='touch') doubleTap.up(contact(e)); };
+    const onOutsideTapDown = (e:PointerEvent) => { if(e.isTrusted&&e.pointerType==='touch'&&e.target!==renderer.domElement)clearDoubleTap(); };
+    if (zoomUiEnabled) {
+      renderer.domElement.addEventListener('pointerdown',onTapDown);
+      renderer.domElement.addEventListener('pointermove',onTapMove);
+      renderer.domElement.addEventListener('pointerup',onTapUp);
+      renderer.domElement.addEventListener('pointercancel',clearDoubleTap);
+      window.addEventListener('blur',clearDoubleTap);
+      window.addEventListener('pointerdown',onOutsideTapDown,true);
+    }
+    api.current = { aim, look, zoom, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
     reduce.addEventListener('change',syncWater);
     touch.addEventListener('change',syncWater);
     document.addEventListener('visibilitychange',syncWaterClock);
-    if (tiltUiEnabled) controls.addEventListener('start', () => setTiltFeedback(''));
+    if (tiltUiEnabled || zoomUiEnabled) controls.addEventListener('start', () => setTiltFeedback(''));
     controls.addEventListener('change', () => { if (entranceActive) constrainEntrancePose(camera,controls.target); else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds); render(); });
     let previousPortrait: boolean | null = null;
     const resize = () => {
@@ -316,6 +351,7 @@ export function Exterior({
       if(compiling){pendingResize=true;return;}
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
+      if (zoomUiEnabled) clearDoubleTap();
       renderer.setSize(el.clientWidth, el.clientHeight);
       const portrait = matchMedia('(orientation: portrait)').matches;
       const reset = !tiltUiEnabled || (!entranceActive && !tiltActive) || shouldResetExteriorViewport(previousPortrait,portrait);
@@ -441,7 +477,7 @@ export function Exterior({
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
-        if (tiltRequested && verifiedCanonical && westReady) { const verifiedBounds = new T.Box3().setFromObject(model); if (validTiltBounds(verifiedBounds)) { tiltBounds=verifiedBounds; if(selected!=='entrance') aim(selected); } }
+        if ((tiltRequested || zoomUiEnabled) && verifiedCanonical && westReady) { const verifiedBounds = new T.Box3().setFromObject(model); if (validTiltBounds(verifiedBounds)) { if(tiltRequested)tiltBounds=verifiedBounds; if(zoomUiEnabled)zoomBounds=verifiedBounds; if(selected!=='entrance') aim(selected); else if(zoomUiEnabled && !entranceRequested)setZoomAvailable(!!zoomBounds); } }
         if (entranceRequested && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
@@ -489,6 +525,11 @@ export function Exterior({
       load.abort();
       compileAttempt.abort();
       renderer.domElement.removeEventListener('webglcontextlost',onContextLost);
+      renderer.domElement.removeEventListener('pointerdown',onTapDown);
+      renderer.domElement.removeEventListener('pointermove',onTapMove);
+      renderer.domElement.removeEventListener('pointerup',onTapUp);
+      renderer.domElement.removeEventListener('pointercancel',clearDoubleTap);
+      window.removeEventListener('blur',clearDoubleTap); window.removeEventListener('pointerdown',onOutsideTapDown,true); clearDoubleTap();
       api.current = null;
       observer.disconnect();
       reduce.removeEventListener('change',syncWater);
@@ -577,11 +618,12 @@ export function Exterior({
             'exterior-orbit-hint text-xs ' + (tiltUiEnabled ? 'pointer-events-none ' : '') + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
-          {tiltUiEnabled && tiltAvailable ? 'Drag up to look up · Pinch or scroll to zoom' : 'Drag to rotate · Scroll or pinch to zoom'}
+          {zoomUiEnabled && zoomAvailable ? (tiltUiEnabled && tiltAvailable ? 'Drag up to look up · Pinch or tap + to zoom' : 'Drag to rotate · Pinch or tap + to zoom') : (tiltUiEnabled && tiltAvailable ? 'Drag up to look up · Pinch or scroll to zoom' : 'Drag to rotate · Scroll or pinch to zoom')}
         </p>
-        {tiltUiEnabled && tiltAvailable && !status && <div className="exterior-tilt-controls pointer-events-auto flex flex-wrap items-center justify-center gap-1 rounded-lg bg-zinc-950/95 p-1 text-xs font-medium text-white">
-          <button type="button" className="flex min-h-11 items-center gap-1 rounded px-3 hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.look('up')}><ChevronUp size={16} aria-hidden="true" />Look up</button>
-          <button type="button" className="flex min-h-11 items-center gap-1 rounded px-3 hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.look('down')}><ChevronDown size={16} aria-hidden="true" />Look down</button>
+        {((tiltUiEnabled && tiltAvailable) || (zoomUiEnabled && zoomAvailable)) && !status && <div className="exterior-tilt-controls pointer-events-auto flex flex-wrap items-center justify-center gap-1 rounded-lg bg-zinc-950/95 p-1 text-xs font-medium text-white">
+          {tiltUiEnabled && tiltAvailable && <><button type="button" className="flex min-h-11 items-center gap-1 rounded px-3 hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.look('up')}><ChevronUp size={16} aria-hidden="true" />Look up</button>
+          <button type="button" className="flex min-h-11 items-center gap-1 rounded px-3 hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.look('down')}><ChevronDown size={16} aria-hidden="true" />Look down</button></>}
+          {zoomUiEnabled && zoomAvailable && <div className="flex items-center gap-1" aria-label="Zoom controls"><button type="button" aria-label="Zoom out" title="Zoom out" className="min-h-11 min-w-11 rounded text-lg hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.zoom('out')}>−</button><span aria-hidden="true">Zoom</span><button type="button" aria-label="Zoom in" title="Zoom in" className="min-h-11 min-w-11 rounded text-lg hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.zoom('in')}>+</button></div>}
           {tiltFeedback && <span role="status" className="basis-full whitespace-normal px-2 py-1 text-center text-amber-200">{tiltFeedback}</span>}
         </div>}
         {view==='canal' && !status && <div className="exterior-water-control pointer-events-auto flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
