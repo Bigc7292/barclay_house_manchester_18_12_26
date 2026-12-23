@@ -1,0 +1,454 @@
+{
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "commit": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "mode": "desktop",
+  "baseline": false,
+  "viewport": [
+    1360,
+    850
+  ],
+  "epochUtc": "2026-12-23T12:04:51.101Z",
+  "responses": {
+    "bare-default": {
+      "barclayhousemanchestergf.vercel.app 200": 6,
+      "fonts.googleapis.com 200": 3,
+      "fonts.gstatic.com 200": 4,
+      "barclayhousemanchestergf.vercel.app 404": 2,
+      "maps.googleapis.com 200": 16,
+      "barclayhousemanchestergf.vercel.app 206": 1,
+      "keyhole-pa.googleapis.com 200": 905,
+      " 200": 1
+    }
+  },
+  "assetRequests": [
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "status": 206,
+      "contentLength": 196608,
+      "contentRange": "bytes 0-196607/22511836"
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "transferMs": 427.7389999999741,
+      "encodedBytes": 196954
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "status": 200,
+      "contentLength": 22511836,
+      "contentRange": ""
+    },
+    {
+      "stage": "bare-default",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "transferMs": 11848.517000000014,
+      "encodedBytes": 22327734
+    }
+  ],
+  "errors": [],
+  "steps": [],
+  "shots": [],
+  "outcome": "HOLD",
+  "failure": "GATE_TIMEOUT initial native steady",
+  "elapsedMs": 75238,
+  "events": [
+    {
+      "kind": "navigate-bare",
+      "n": 1,
+      "observedMs": 1798027493491
+    },
+    {
+      "kind": "state",
+      "t": 1183.1000000000931,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 1360,
+      "coarse": false,
+      "memory": 16,
+      "n": 2,
+      "observedMs": 1798027494688
+    },
+    {
+      "kind": "raf-gap",
+      "t": 1884.8000000000466,
+      "duration": 687.1999999999534,
+      "n": 3,
+      "observedMs": 1798027495392
+    },
+    {
+      "kind": "document-load",
+      "n": 4,
+      "observedMs": 1798027495398
+    },
+    {
+      "kind": "longtask",
+      "t": 2361.5,
+      "duration": 103,
+      "start": 1780.8000000000466,
+      "n": 5,
+      "observedMs": 1798027495882
+    },
+    {
+      "kind": "longtask",
+      "t": 2361.70000000007,
+      "duration": 461,
+      "start": 1890.4000000000233,
+      "n": 6,
+      "observedMs": 1798027495883
+    },
+    {
+      "kind": "raf-gap",
+      "t": 2587.5,
+      "duration": 466.8000000000002,
+      "n": 7,
+      "observedMs": 1798027496094
+    },
+    {
+      "kind": "state",
+      "t": 2594.100000000093,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": true,
+      "width": 1360,
+      "coarse": false,
+      "memory": 16,
+      "n": 8,
+      "observedMs": 1798027496102
+    },
+    {
+      "kind": "map-mount",
+      "t": 2823.70000000007,
+      "n": 9,
+      "observedMs": 1798027496329
+    },
+    {
+      "kind": "state",
+      "t": 2824.4000000000233,
+      "marker": {},
+      "pose": {
+        "heading": 0,
+        "tilt": 0,
+        "range": 0
+      },
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": true,
+      "bad": false,
+      "statusLoading": true,
+      "width": 1360,
+      "coarse": false,
+      "memory": 16,
+      "n": 10,
+      "observedMs": 1798027496329
+    },
+    {
+      "kind": "longtask",
+      "t": 4653.20000000007,
+      "duration": 112,
+      "start": 4527.70000000007,
+      "n": 11,
+      "observedMs": 1798027498160
+    },
+    {
+      "kind": "state",
+      "t": 98.90000000002328,
+      "marker": {},
+      "pose": null,
+      "ready": false,
+      "space": null,
+      "model": null,
+      "preset": null,
+      "tod": null,
+      "map": false,
+      "canvas": false,
+      "guard": false,
+      "bad": false,
+      "statusLoading": false,
+      "width": 1360,
+      "coarse": false,
+      "memory": 16,
+      "n": 12,
+      "observedMs": 1798027498244
+    },
+    {
+      "kind": "longtask",
+      "t": 6584,
+      "duration": 218,
+      "start": 6106.70000000007,
+      "n": 13,
+      "observedMs": 1798027500092
+    },
+    {
+      "kind": "longtask",
+      "t": 1981.5,
+      "duration": 218,
+      "start": 1503.9000000000233,
+      "n": 14,
+      "observedMs": 1798027500093
+    },
+    {
+      "kind": "raf-gap",
+      "t": 6595.70000000007,
+      "duration": 433.39999999999964,
+      "n": 15,
+      "observedMs": 1798027500104
+    },
+    {
+      "kind": "raf-gap",
+      "t": 2006.1999999999534,
+      "duration": 433.20000000000005,
+      "n": 16,
+      "observedMs": 1798027500116
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 1,
+      "n": 17,
+      "observedMs": 1798027501038
+    },
+    {
+      "kind": "raf-gap",
+      "t": 10968,
+      "duration": 2183.300000000001,
+      "n": 18,
+      "observedMs": 1798027504518
+    },
+    {
+      "kind": "raf-gap",
+      "t": 6542.5,
+      "duration": 2183.3,
+      "n": 19,
+      "observedMs": 1798027504781
+    },
+    {
+      "kind": "raf-gap",
+      "t": 13055,
+      "duration": 950,
+      "n": 20,
+      "observedMs": 1798027507162
+    },
+    {
+      "kind": "raf-gap",
+      "t": 8461.900000000023,
+      "duration": 950,
+      "n": 21,
+      "observedMs": 1798027507171
+    },
+    {
+      "kind": "raf-gap",
+      "t": 14828.70000000007,
+      "duration": 433.39999999999964,
+      "n": 22,
+      "observedMs": 1798027509212
+    },
+    {
+      "kind": "raf-gap",
+      "t": 10585.400000000023,
+      "duration": 433.39999999999964,
+      "n": 23,
+      "observedMs": 1798027509213
+    },
+    {
+      "kind": "longtask",
+      "t": 10589.400000000023,
+      "duration": 128,
+      "start": 10096.599999999977,
+      "n": 24,
+      "observedMs": 1798027509213
+    },
+    {
+      "kind": "longtask",
+      "t": 15861.900000000023,
+      "duration": 128,
+      "start": 14699.400000000023,
+      "n": 25,
+      "observedMs": 1798027509518
+    },
+    {
+      "kind": "longtask",
+      "t": 15862.100000000093,
+      "duration": 198,
+      "start": 15231.400000000023,
+      "n": 26,
+      "observedMs": 1798027509518
+    },
+    {
+      "kind": "raf-gap",
+      "t": 15978.900000000023,
+      "duration": 666.6000000000004,
+      "n": 27,
+      "observedMs": 1798027509520
+    },
+    {
+      "kind": "raf-gap",
+      "t": 12083.900000000023,
+      "duration": 666.7000000000007,
+      "n": 28,
+      "observedMs": 1798027510193
+    },
+    {
+      "kind": "longtask",
+      "t": 12089.599999999977,
+      "duration": 198,
+      "start": 10628.599999999977,
+      "n": 29,
+      "observedMs": 1798027510197
+    },
+    {
+      "kind": "longtask",
+      "t": 12089.599999999977,
+      "duration": 116,
+      "start": 11259.400000000023,
+      "n": 30,
+      "observedMs": 1798027510197
+    },
+    {
+      "kind": "longtask",
+      "t": 16774.100000000093,
+      "duration": 116,
+      "start": 15862.20000000007,
+      "n": 31,
+      "observedMs": 1798027510281
+    },
+    {
+      "kind": "raf-gap",
+      "t": 16808.300000000047,
+      "duration": 833.3999999999996,
+      "n": 32,
+      "observedMs": 1798027510313
+    },
+    {
+      "kind": "raf-gap",
+      "t": 12222.400000000023,
+      "duration": 833.2999999999993,
+      "n": 33,
+      "observedMs": 1798027510330
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 100,
+      "n": 34,
+      "observedMs": 1798027510340
+    },
+    {
+      "kind": "longtask",
+      "t": 12396,
+      "duration": 123,
+      "start": 12246.199999999953,
+      "n": 35,
+      "observedMs": 1798027510507
+    },
+    {
+      "kind": "longtask",
+      "t": 17000.20000000007,
+      "duration": 123,
+      "start": 16849,
+      "n": 36,
+      "observedMs": 1798027510508
+    },
+    {
+      "kind": "state",
+      "t": 32848,
+      "marker": {},
+      "pose": {
+        "heading": 0,
+        "tilt": 0,
+        "range": 0
+      },
+      "ready": false,
+      "space": "map3d",
+      "model": "project",
+      "preset": "street",
+      "tod": "noon",
+      "map": true,
+      "canvas": false,
+      "guard": true,
+      "bad": false,
+      "statusLoading": false,
+      "width": 1360,
+      "coarse": false,
+      "memory": 16,
+      "n": 37,
+      "observedMs": 1798027526356
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 300,
+      "n": 38,
+      "observedMs": 1798027532259
+    },
+    {
+      "kind": "tile-milestone",
+      "stage": "bare-default",
+      "count": 600,
+      "n": 39,
+      "observedMs": 1798027542200
+    },
+    {
+      "kind": "raf-gap",
+      "t": 54060.70000000007,
+      "duration": 1050.0999999999985,
+      "n": 40,
+      "observedMs": 1798027547571
+    },
+    {
+      "kind": "raf-gap",
+      "t": 49787,
+      "duration": 1050.0999999999985,
+      "n": 41,
+      "observedMs": 1798027547894
+    },
+    {
+      "kind": "raf-gap",
+      "t": 54957.70000000007,
+      "duration": 400,
+      "n": 42,
+      "observedMs": 1798027548485
+    },
+    {
+      "kind": "raf-gap",
+      "t": 50371.69999999995,
+      "duration": 400,
+      "n": 43,
+      "observedMs": 1798027548487
+    },
+    {
+      "kind": "longtask",
+      "t": 65957.40000000002,
+      "duration": 118,
+      "start": 65837.5,
+      "n": 44,
+      "observedMs": 1798027559465
+    }
+  ]
+}
