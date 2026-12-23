@@ -1,0 +1,88 @@
+{
+  "source": "e0c1da3",
+  "oldVerifiedFixtureManifest": "55268ebd71b9b5b8c9d6e55edbf38f9f5a33b2e2f63142824bacabc8444093af",
+  "newCombinedManifest": "6e9939b554ec305932be96af434c8213a8e56ed87a4f35a7f6eebc9a82ab5d79",
+  "assetEntries": [
+    {
+      "url": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+      "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576
+    },
+    {
+      "url": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+      "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812
+    },
+    {
+      "url": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+      "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832
+    }
+  ],
+  "extraGeometryMaskOrdinals": 1224,
+  "maskRoles": [
+    {
+      "kind": "canonicalMasks",
+      "mesh": 10,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 11,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 13,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 14,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 17,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 18,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 22,
+      "new": 22
+    },
+    {
+      "kind": "canonicalMasks",
+      "mesh": 23,
+      "new": 22
+    },
+    {
+      "kind": "overlayMasks",
+      "mesh": 0,
+      "new": 88
+    },
+    {
+      "kind": "overlayMasks",
+      "mesh": 1,
+      "new": 640
+    },
+    {
+      "kind": "overlayMasks",
+      "mesh": 2,
+      "new": 80
+    },
+    {
+      "kind": "overlayMasks",
+      "mesh": 3,
+      "new": 240
+    }
+  ],
+  "materialCalibrationSHA": "ebc684720c6fcd159a1608cd70d33f7be4dbf0556faaa2ac6f09316266de31f8",
+  "fixtureOnly": true,
+  "actualBrowserPending": true
+}

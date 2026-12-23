@@ -1,0 +1,114 @@
+{
+  "sourceFrontMesh": 37,
+  "sourcePrimitive": 1,
+  "frontBlockRows": [
+    {
+      "yRange": [
+        0.541,
+        1.259
+      ],
+      "phase": 0.0,
+      "rhythm": 1.6,
+      "jointWidthMedian": 0.071,
+      "observedFrontJoints": [
+        3.2,
+        4.8,
+        16.0,
+        33.6,
+        36.8
+      ]
+    },
+    {
+      "yRange": [
+        1.341,
+        2.059
+      ],
+      "phase": 0.8,
+      "rhythm": 1.6,
+      "jointWidthMedian": 0.071,
+      "observedFrontJoints": [
+        4.0,
+        12.0,
+        21.6,
+        32.8,
+        34.4
+      ]
+    },
+    {
+      "yRange": [
+        2.141,
+        2.859
+      ],
+      "phase": 0.0,
+      "rhythm": 1.6,
+      "jointWidthMedian": 0.071,
+      "observedFrontJoints": [
+        3.2,
+        4.8,
+        16.0,
+        33.6,
+        36.8
+      ]
+    },
+    {
+      "yRange": [
+        2.941,
+        3.659
+      ],
+      "phase": 0.8,
+      "rhythm": 1.6,
+      "jointWidthMedian": 0.07,
+      "observedFrontJoints": [
+        2.4,
+        4.0,
+        12.0,
+        21.6,
+        32.8,
+        34.4,
+        36.0
+      ]
+    },
+    {
+      "yRange": [
+        3.741,
+        4.459
+      ],
+      "phase": 0.0,
+      "rhythm": 1.6,
+      "jointWidthMedian": 0.071,
+      "observedFrontJoints": [
+        1.599,
+        3.2,
+        4.8,
+        16.0,
+        33.6,
+        35.2,
+        36.8
+      ]
+    }
+  ],
+  "lowerChangedTexels": 8918,
+  "texturePixels": 327680,
+  "lowerOldImageSHA": "3ea8d6b537a3e719142f33a5a4d79275740beea91830b12e3e1d4bdd0cd62144",
+  "newImageSHA": "7982b157a238c4b1014a12ae10d05f1b1c0f5791582e5811ab95e6e4f28ddc3f",
+  "newImageBytes": 204427,
+  "onlyJointTexelsModified": true,
+  "allOtherDecodedPixelsExact": true,
+  "upperFrontJointMapUnchanged": true,
+  "allOtherGeometryMaterialAndSourceBinaryExact": true,
+  "products": [
+    {
+      "name": "west-wall-coursed-fixture.glb",
+      "sourceSHA": "ec2390e48815c83f8d06b93c9aebcaeee9b579daccaa635520312cd8074bf07e",
+      "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576
+    },
+    {
+      "name": "west-registered-coursed-fixtures.glb",
+      "sourceSHA": "96a576acb9816f2d74baf2e9f168a9ea44f7f826981267df0d4c5b9a95cf8e1f",
+      "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832
+    }
+  ],
+  "fixtureOnly": true
+}

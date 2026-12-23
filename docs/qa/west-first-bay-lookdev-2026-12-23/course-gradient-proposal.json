@@ -1,0 +1,42 @@
+{
+  "priorFixtureSHA": "ebc684720c6fcd159a1608cd70d33f7be4dbf0556faaa2ac6f09316266de31f8",
+  "candidateLocalSHA": "cd587b8236cd044dba4a670abbdc1f87df298b23a58e8c4e0cb16266b9deca9f",
+  "calibrationProfile": {
+    "y0.9": [
+      1.169,
+      1.199,
+      1.212
+    ],
+    "y1.7": [
+      1.153,
+      1.166,
+      1.195
+    ],
+    "y2.5": [
+      1.106,
+      1.12,
+      1.147
+    ],
+    "y3.3": [
+      1.06,
+      1.058,
+      1.086
+    ],
+    "y4.1": [
+      1.044,
+      1.044,
+      1.071
+    ],
+    "y5.0": [
+      1,
+      1,
+      1
+    ]
+  },
+  "maxCombinedNoonDiffuse": 0.6725388000000001,
+  "nightUnchanged": true,
+  "frontNoChange": true,
+  "sourceAssetAOAndUVUntouched": true,
+  "fixtureOnly": true,
+  "actualGatePending": true
+}
