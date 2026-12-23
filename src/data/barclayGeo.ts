@@ -132,7 +132,7 @@ export const INTERIOR_PRESETS: Record<InteriorPresetKey, ThreeCameraPreset> = {
   i_bed1: { p: [-2.29, 1.3, -0.71], t: [-2.29, 0.8, -3.12], f: 70, label: 'Bedroom 1' },
   i_bed2: { p: [1.64, 1.48, -1.50], t: [0.52, 0.9, -3.48], f: 70, label: 'Bedroom 2' },
   i_bath: { p: [-1.81, 1.55, 2.85], t: [-3.18, 1.25, 4.01], f: 80, label: 'Bathroom' },
-  i_hall: { p: [-0.8, 1.5, 4.34], t: [0.24, 1.0, 2.14], f: 70, label: 'Entrance hall' },
+  i_hall: { p: [-0.75, 1.5, 3.95], t: [0.1, 1.0, 2.2], f: 70, label: 'Entrance hall' },
   i_store: { p: [-1.75, 1.5, 1.84], t: [-3.54, 1.0, 1.49], f: 70, label: 'Storage' },
 };
 

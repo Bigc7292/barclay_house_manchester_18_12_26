@@ -94,11 +94,11 @@ test('typical fridge clears the original kitchen shell and shifted sofa', () => 
 
 test('hall and Bed1 art flush, floor furniture collidable, stools clear peninsula', () => {
   const hall = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_hall_art')!;
-  const bed1 = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed1_art_2')!;
-  assert.equal(hall.assetKey, 'wall_art_primary');
-  assert.ok(Math.abs(hall.position[0]) < 0.06);
-  assert.equal(bed1.assetKey, 'wall_art_primary');
-  assert.ok(bed1.position[0] > -0.45);
+  const bed1 = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed1_art')!;
+  assert.equal(hall.assetKey, 'wall_art_secondary');
+  assert.equal(hall.position[0], 0.42);
+  assert.equal(bed1.assetKey, 'wall_art_secondary');
+  assert.equal(bed1.position[0], -3.42);
   for (const p of TWOBED_FURNISHING_PLACEMENTS.filter(p => p.position[1] === 0)) {
     assert.equal(p.collidable, true, `${p.id} must block Walk camera`);
   }
@@ -106,4 +106,16 @@ test('hall and Bed1 art flush, floor furniture collidable, stools clear peninsul
     const stool = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === id)!;
     assert.ok(stool.position[2] + 0.22 < 1.446, `${id} intersects peninsula`);
   }
+});
+
+test('hall and Bed1 art are small, flush to real walls, no duplicate floating art', () => {
+  const hall = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_hall_art')!;
+  const bed1 = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed1_art')!;
+  const console_ = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_hall_console')!;
+  assert.equal(TWOBED_FURNISHING_PLACEMENTS.some(p => p.id === 'tb_bed1_art_2'), false);
+  assert.deepEqual(hall.position, [0.42, 1.52, 3.45]);
+  assert.deepEqual(hall.targetDimsOverride, [0.58, 0.72, 0.04]);
+  assert.deepEqual(bed1.position, [-3.42, 1.52, -2.06]);
+  assert.deepEqual(bed1.targetDimsOverride, [0.58, 0.72, 0.04]);
+  assert.equal(console_.position[0], 0.24);
 });

@@ -1,6 +1,7 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { createSceneTapTracker } from '../three/sceneTap';
+import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -11,6 +12,7 @@ import {
 } from '../data/barclayGeo';
 import {
   LOWER_GF_PRESETS,
+  LOWER_GF_WALLS,
   WALL_TYPE_SPECS,
   lowerGfFloorYAt,
   type LowerGfPresetKey,
@@ -1097,7 +1099,56 @@ export function ThreeLowerGfViewer({
       }
       return false;
     };
+    // Analytic wall volumes: door openings split, window openings solid
+    // (glass/curtain), so proximity clipping cannot cross the facade.
+    const wallBoxes: WalkCollisionBox[] = [];
+    for (const w of LOWER_GF_WALLS) {
+      const doors = (w.openings ?? []).filter((o) => o.kind === 'door').sort((a, b) => a.t0 - b.t0);
+      let cursor = 0;
+      const spans: Array<[number, number]> = [];
+      for (const d of doors) { if (d.t0 > cursor) spans.push([cursor, d.t0]); cursor = Math.max(cursor, d.t1); }
+      if (cursor < 1) spans.push([cursor, 1]);
+      for (const [t0, t1] of spans) {
+        wallBoxes.push(segmentCollisionBox(
+          `${w.id}-${t0.toFixed(2)}`,
+          w.start[0] + (w.end[0] - w.start[0]) * t0,
+          w.start[1] + (w.end[1] - w.start[1]) * t0,
+          w.start[0] + (w.end[0] - w.start[0]) * t1,
+          w.start[1] + (w.end[1] - w.start[1]) * t1,
+          (w.thicknessM ?? 0.132) + 0.06,
+        ));
+      }
+    }
+    let furnitureBoxes: WalkCollisionBox[] = [];
+    let furnitureBoxSourceCount = -1;
+    const refreshFurnitureBoxes = () => {
+      if (resources.collidableMeshes.length === furnitureBoxSourceCount) return;
+      furnitureBoxSourceCount = resources.collidableMeshes.length;
+      const boxes: WalkCollisionBox[] = [];
+      const bb = new THREE.Box3();
+      const size = new THREE.Vector3();
+      const centre = new THREE.Vector3();
+      for (const obj of resources.collidableMeshes) {
+        let cur: THREE.Object3D | null = obj;
+        let isFurniture = false;
+        while (cur) {
+          if (/^(Furn_|AssetSlot_)/.test(cur.name)) { isFurniture = true; break; }
+          cur = cur.parent;
+        }
+        if (!isFurniture || !isObjectVisible(obj)) continue;
+        bb.setFromObject(obj);
+        if (bb.isEmpty()) continue;
+        bb.getSize(size); bb.getCenter(centre);
+        if (size.x > 4 || size.z > 4 || size.y > 3) continue;
+        boxes.push({ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
+      }
+      furnitureBoxes = boxes;
+    };
     const blocked = (dx: number, dz: number): boolean => {
+      refreshFurnitureBoxes();
+      const floorY0 = lowerGfFloorYAt(camera.position.x, camera.position.z);
+      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, wallBoxes, 0.36, floorY0)) return true;
+      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, furnitureBoxes, 0.34, floorY0)) return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);

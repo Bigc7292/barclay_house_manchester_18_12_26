@@ -1,5 +1,6 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createSceneTapTracker } from '../three/sceneTap';
+import { placementCollisionBox, segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -379,6 +380,42 @@ export function ThreeBarclayViewer({
 
     const carvedDoors: CarvedDoor[] = [];
     const collidableWalls: THREE.Object3D[] = [];
+    // Analytic collision volumes (93a975d raycast missed single-sided
+    // partition/furniture faces and the Living->Bed2 east gap).
+    const walkBoxes: WalkCollisionBox[] = [
+      // Bed2 south partition incl. sealed east window/partition gap; door gap x -0.36..0.47 stays open
+      segmentCollisionBox('bed2-south-stub', -0.51, -1.13, -0.36, -1.13, 0.18),
+      segmentCollisionBox('bed2-south', 0.47, -1.36, 2.3, -1.36, 0.18),
+      segmentCollisionBox('bed2-south-east-seal', 2.3, -1.36, 3.58, -1.02, 0.22),
+      // Bed1/Bed2 + Bed1 south (door gap -1.49..-0.72)
+      segmentCollisionBox('bed1-bed2', -0.78, -4.25, -0.46, -1.11, 0.2),
+      segmentCollisionBox('bed1-south', -3.52, -0.82, -1.49, -0.14, 0.18),
+      segmentCollisionBox('bed1-south-stub', -0.72, -1.09, -0.46, -1.09, 0.18),
+      // Exterior envelope / windows solid
+      segmentCollisionBox('ext-north-west', -3.69, -3.86, -1.32, -4.08, 0.24),
+      segmentCollisionBox('ext-north-mid', -1.32, -4.08, -0.02, -4.5, 0.24),
+      segmentCollisionBox('ext-north-bed2', -0.02, -4.68, 2.69, -4.88, 0.24),
+      segmentCollisionBox('ext-east-bed2', 2.69, -4.88, 3.63, -0.82, 0.24),
+      segmentCollisionBox('ext-east', 3.68, -0.82, 3.68, 4.56, 0.24),
+      segmentCollisionBox('ext-south', -3.5, 4.56, 3.68, 4.56, 0.24),
+      segmentCollisionBox('ext-west-south', -3.5, 4.56, -3.5, -0.15, 0.24),
+      segmentCollisionBox('ext-west-bed1', -3.59, -0.15, -3.69, -3.86, 0.24),
+      // Bath/storage partitions with door gaps
+      segmentCollisionBox('bath-east-a', -1.5, 2.35, -1.5, 3.25, 0.16),
+      segmentCollisionBox('bath-east-b', -1.5, 4.1, -1.5, 4.56, 0.16),
+      segmentCollisionBox('bath-north', -3.5, 2.35, -1.38, 2.35, 0.16),
+      segmentCollisionBox('storage-east-a', -1.38, 0.29, -1.38, 0.9, 0.16),
+      segmentCollisionBox('storage-east-b', -1.38, 1.75, -1.38, 2.35, 0.16),
+      segmentCollisionBox('storage-north', -3.5, 0.29, -1.38, 0.29, 0.16),
+      // Hall/kitchen wall (art/console flush on hall face x=0.45)
+      segmentCollisionBox('hall-kitchen', 0.45, 2.65, 0.45, 4.75, 0.16),
+      // Kitchen peninsula + east counter run
+      placementCollisionBox('peninsula', [2.12, 0, 1.77], [1.84, 0.93, 0.64], 0),
+      placementCollisionBox('kitchen-counter', [3.31, 0, 3.0], [0.62, 0.9, 3.0], 0),
+      ...TWOBED_FURNISHING_PLACEMENTS.filter((pl) => pl.collidable).map((pl) =>
+        placementCollisionBox(pl.id, pl.position, pl.targetDimsOverride ?? MASTER_ASSET_CATALOG[pl.assetKey].targetDimsM, pl.rotY),
+      ),
+    ];
     const ceilingPendantSlots: THREE.Object3D[] = [];
     const interactiveMeshes: THREE.Object3D[] = [];
     const tvHandles: InteractiveTvHandle[] = [];
@@ -941,6 +978,20 @@ export function ThreeBarclayViewer({
         softGroup.add(cSlot);
       }
 
+      const createArtFallback = (dims: readonly [number, number, number]) => {
+        const g = new THREE.Group();
+        const frame = new THREE.Mesh(
+          trackExtra(new THREE.BoxGeometry(dims[0], dims[1], 0.035)),
+          trackExtra(new THREE.MeshStandardMaterial({ color: 0x8a6a34, roughness: 0.45, metalness: 0.35 })),
+        );
+        const canvas = new THREE.Mesh(
+          trackExtra(new THREE.PlaneGeometry(dims[0] * 0.86, dims[1] * 0.86)),
+          trackExtra(new THREE.MeshStandardMaterial({ color: 0x9db3a8, roughness: 0.9 })),
+        );
+        canvas.position.z = 0.021;
+        g.add(frame, canvas);
+        return g;
+      };
       // Mount all Two Bed GLB/GLTF refurbishment placements via single-flight normalized loader
       const maxAniso = isMobile || isSoftwareGl ? 1 : 4;
       for (const p of TWOBED_FURNISHING_PLACEMENTS) {
@@ -951,7 +1002,9 @@ export function ThreeBarclayViewer({
         // a pot-only alternate if the foliage-bearing model fails to load.
         const plantFallback = isTypicalPlantVariant(p.assetKey)
           ? createTwoBedPlantFallback(p.assetKey, p.targetDimsOverride ?? spec.targetDimsM)
-          : null;
+          : p.assetKey === 'wall_art_primary' || p.assetKey === 'wall_art_secondary'
+            ? createArtFallback(p.targetDimsOverride ?? spec.targetDimsM)
+            : null;
         if (plantFallback) {
           plantFallback.traverse((obj) => {
             obj.userData.assetKey = p.assetKey;
@@ -1399,6 +1452,7 @@ export function ThreeBarclayViewer({
       return false;
     };
     const blocked = (dx: number, dz: number): boolean => {
+      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, walkBoxes, 0.34, 0)) return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);
