@@ -8,8 +8,9 @@ const env={G13_LOCAL_NEURAL_DIR:path.join(home,'bh-g13-local-nerf-proof','actual
 const variants=[
 ['G13_LOCAL_GAUSSIAN','bh-g13-gaussian-local-preview','export','/__g13-local-gaussian/',4080415],
 ['G13_LOCAL_GAUSSIAN_UNION','bh-g13-gaussian-union-preview','export-union','/__g13-local-gaussian-union/',4779727],
-['G13_LOCAL_GAUSSIAN_PHASE2','bh-g13-gaussian-phase2-preview','export-phase2-union','/__g13-local-gaussian-phase2/',5097559]];
-for(const [prefix,dir,folder] of variants){env[prefix+'_DIR']=path.join(home,dir);env[prefix+'_PLY']=path.join(home,'bh-g13-depth-proof',folder,'g13-geometry-initializer.ply')}
+['G13_LOCAL_GAUSSIAN_PHASE2','bh-g13-gaussian-phase2-preview','export-phase2-union','/__g13-local-gaussian-phase2/',5097559],
+['G13_LOCAL_GAUSSIAN_FITTED','bh-g13-gaussian-fitted-preview','phase2-fit-001','/__g13-local-gaussian-fitted/',5097559]];
+for(const [prefix,dir,folder] of variants){env[prefix+'_DIR']=path.join(home,dir);env[prefix+'_PLY']=prefix.endsWith('_FITTED')?path.join(home,'bh-g13-gaussian-phase2-preview',folder,'learned-color-opacity.ply'):path.join(home,'bh-g13-depth-proof',folder,'g13-geometry-initializer.ply')}
 Object.assign(process.env,env);
 process.chdir(path.join(home,'bh-g13-neural-local-app'));
 function mockSetup(){let cb;localG13NeuralServe().configureServer({middlewares:{use(fn){cb=fn}}});return cb;}
@@ -28,4 +29,4 @@ assert.equal(req(cb,'/__g13-local-neural/learned-nerf.npz').statusCode,404);
 assert.equal(req(cb,'/__g13-local-neural/interactive-nerf.html').statusCode,200);
 process.env.G13_LOCAL_GAUSSIAN_PHASE2_PLY=env.G13_LOCAL_GAUSSIAN_UNION_PLY;
 cb=mockSetup();assert.equal(req(cb,variants[2][3]+'initializer.ply').statusCode,404);assert.equal(req(cb,variants[1][3]+'initializer.ply').statusCode,200);
-console.log('PASS 3 independent exact SHA/length modes, rebased assets, no NPZ/POST/remote host, mismatch fail closed, old modes unchanged');
+console.log('PASS 4 independent exact SHA/length modes, rebased assets, no NPZ/POST/remote host, mismatch fail closed, old modes unchanged');

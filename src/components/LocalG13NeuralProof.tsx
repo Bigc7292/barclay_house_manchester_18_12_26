@@ -1,10 +1,11 @@
 import {useState} from 'react';
-type LocalProofMode='nerf'|'gaussian'|'union'|'phase2';
+type LocalProofMode='nerf'|'gaussian'|'union'|'phase2'|'fitted';
 const proofModes = {
   nerf:{src:'/__g13-local-neural/interactive-nerf.html',label:'Learned NeRF (low-res)'},
   gaussian:{src:'/__g13-local-gaussian/index.html',label:'60k depth splats (untrained)'},
   union:{src:'/__g13-local-gaussian-union/index.html',label:'70,284 depth splats (untrained)'},
   phase2:{src:'/__g13-local-gaussian-phase2/index.html',label:'74,958 targeted depth splats (untrained)'},
+  fitted:{src:'/__g13-local-gaussian-fitted/index.html',label:'74,958 fitted RGB + opacity (fixed geometry)'},
 } as const;
 export function LocalG13NeuralProof({onReturn}:{onReturn:()=>void}){
 const [mode,setMode]=useState<LocalProofMode>('nerf');

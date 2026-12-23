@@ -6,9 +6,11 @@ const scope = '/__g13-local-neural/';
 const splatScope = '/__g13-local-gaussian/';
 const unionScope = '/__g13-local-gaussian-union/';
 const phase2Scope = '/__g13-local-gaussian-phase2/';
+const fittedScope = '/__g13-local-gaussian-fitted/';
 const plySha='0f57e94da3dba75060fb5ab77d493e240e97e8bed567a738b4ca77e822b51909';
 const unionSha='7f232697db151fff193f546d6ce7964ea5307efd78aeef7dae535c3d344c151b';
 const phase2Sha='48a959c04e650464580dad7a39944263bbc266a558cdcd581e38ff0742b69955';
+const fittedSha='bf2fe9e32ce593a6a405e24bfeb27dc3277d583fc9fdfc8c1902a64250f1d876';
 const csp="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; object-src 'none'";
 export function localG13NeuralServe():Plugin {
   return {
@@ -31,11 +33,12 @@ export function localG13NeuralServe():Plugin {
           return {scope,base,ply};
         }catch{return null;}
       };
-      const scopes=[splatScope,unionScope,phase2Scope];
+      const scopes=[splatScope,unionScope,phase2Scope,fittedScope];
       const variants=[
         makeVariant(splatScope,'G13_LOCAL_GAUSSIAN',plySha),
         makeVariant(unionScope,'G13_LOCAL_GAUSSIAN_UNION',unionSha),
         makeVariant(phase2Scope,'G13_LOCAL_GAUSSIAN_PHASE2',phase2Sha),
+        makeVariant(fittedScope,'G13_LOCAL_GAUSSIAN_FITTED',fittedSha),
       ];
       server.middlewares.use((req,res,next)=>{
         const host=String(req.headers.host??'').split(':')[0];
