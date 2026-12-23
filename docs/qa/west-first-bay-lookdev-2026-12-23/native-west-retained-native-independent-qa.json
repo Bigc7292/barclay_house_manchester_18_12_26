@@ -1,0 +1,205 @@
+{
+  "status": "PASS_NATIVE_WEST_493_RETAINED_ATTR_MATERIAL_POSITION_TUPLES_ONLY_APPEARANCE_HOLD",
+  "nativeSourceSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "structuralInputSHA": "31150af11612af068789346de1ab6ca314edafe75520a1f2402d4b1ae6c0edd0",
+  "candidateSHA": "188295a45c7cb5ee32010835877cfb4001655b93788cdbf6110dd7893f5812e5",
+  "candidateBytes": 28644600,
+  "candidatePrefix": 310816,
+  "oldRangeMargin": -114208,
+  "nextBoundedRange64KiB": 327680,
+  "nativeAndStructuralOriginalBinPrefixesExact": true,
+  "allOriginalDescriptorsExcept14RetainedPrimitiveAttributeIndexMaterialRefsExact": true,
+  "allSourceAndCandidateNodeWorldTransformsExact": true,
+  "all158046DescriptorTrianglePositionTupleBytesExact": true,
+  "155226ActiveTrianglesExact": true,
+  "retargeted493FragmentsExact": 493,
+  "retargetedPrimitiveRoles": 14,
+  "protectedOtherDescriptorTrianglesExact": 157553,
+  "all252JambCapsUnchanged": true,
+  "allOtherNewTargetGeometryUnchanged": true,
+  "sourceMaterialCounts": {
+    "12": 30,
+    "20": 22,
+    "2": 9,
+    "8": 48,
+    "35": 24,
+    "33": 12,
+    "34": 12,
+    "36": 48,
+    "37": 192,
+    "38": 96
+  },
+  "constantAuthoredNormalAndTangentBitsExact": true,
+  "independentNativeAffineAttrMaxError": {
+    "TEXCOORD_0": 3.990009780352466e-07,
+    "COLOR_0": 2.956975397871986e-08,
+    "TEXCOORD_1": 2.9362106745978167e-08
+  },
+  "samePositionSeamPairChecks": 962,
+  "seamDifferenceVersusOriginalNativeAffineMaxError": {
+    "TEXCOORD_0": 3.9900098158796027e-07,
+    "TEXCOORD_1": 4.440892098500626e-16,
+    "COLOR_0": 3.041183660457136e-08,
+    "NORMAL": 0.0,
+    "TANGENT": 0.0
+  },
+  "minimumRetainedFragmentArea": 0.005311489918312873,
+  "roleQA": [
+    {
+      "mesh": 142,
+      "primitive": 0,
+      "triangles": 30,
+      "originalNativeMaterial": 12,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 1.9400113604461922e-07,
+        "COLOR_0": 2.956975397871986e-08,
+        "TEXCOORD_1": 2.9362106745978167e-08
+      }
+    },
+    {
+      "mesh": 143,
+      "primitive": 0,
+      "triangles": 22,
+      "originalNativeMaterial": 20,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 2.2678335920289783e-07,
+        "TEXCOORD_1": 2.8569042798132216e-08,
+        "COLOR_0": 2.8640492755194202e-08
+      }
+    },
+    {
+      "mesh": 144,
+      "primitive": 0,
+      "triangles": 9,
+      "originalNativeMaterial": 2,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {}
+    },
+    {
+      "mesh": 145,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 8,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 3.990009780352466e-07
+      }
+    },
+    {
+      "mesh": 146,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 35,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 2.055554737534493e-08,
+        "COLOR_0": 2.4837832235391488e-08
+      }
+    },
+    {
+      "mesh": 147,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 8,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 3.990009780352466e-07
+      }
+    },
+    {
+      "mesh": 148,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 33,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 2.6346623882567144e-08,
+        "COLOR_0": 2.452205494218873e-08
+      }
+    },
+    {
+      "mesh": 149,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 8,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 3.990009780352466e-07
+      }
+    },
+    {
+      "mesh": 150,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 34,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 2.65103703434022e-08,
+        "COLOR_0": 2.6800353380984632e-08
+      }
+    },
+    {
+      "mesh": 151,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 8,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 3.990009780352466e-07
+      }
+    },
+    {
+      "mesh": 152,
+      "primitive": 0,
+      "triangles": 12,
+      "originalNativeMaterial": 35,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {
+        "TEXCOORD_0": 1.1471324667944316e-08,
+        "COLOR_0": 2.688609357370808e-08
+      }
+    },
+    {
+      "mesh": 153,
+      "primitive": 0,
+      "triangles": 48,
+      "originalNativeMaterial": 36,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {}
+    },
+    {
+      "mesh": 154,
+      "primitive": 0,
+      "triangles": 192,
+      "originalNativeMaterial": 37,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {}
+    },
+    {
+      "mesh": 155,
+      "primitive": 0,
+      "triangles": 96,
+      "originalNativeMaterial": 38,
+      "exactPositionTupleBytes": true,
+      "sourceWorldTransformExact": true,
+      "maximumIndependentAttrError": {}
+    }
+  ],
+  "nativeVisualSDKParityNotProved": true,
+  "noGainNoRedNoRouteNoProduction": true
+}

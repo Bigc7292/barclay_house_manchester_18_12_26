@@ -1,0 +1,832 @@
+{
+  "nativeSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "records": [
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9997095465660095,
+          0.0,
+          0.024100229144096375
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9997095465660095,
+          0.0,
+          -0.024100229144096375
+        ]
+      ],
+      "minimumLength": 0.9999999992700072,
+      "maximumLength": 1.0,
+      "maxUnitError": 7.299928439508108e-10,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 10,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          -0.02410000003874302,
+          0.0,
+          -0.9997000098228455,
+          1.0
+        ],
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          1.0
+        ],
+        [
+          0.9969000220298767,
+          0.0,
+          -0.07829999923706055,
+          1.0
+        ]
+      ],
+      "minimumLength": 0.9999702714599531,
+      "maximumLength": 0.9999904597753244,
+      "maxUnitError": 2.972854004690273e-05,
+      "over1e5Ordinals": [
+        2772,
+        2773,
+        2774,
+        2775
+      ],
+      "over1e5Lengths": [
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531
+      ]
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "material": 35,
+      "materialName": "Glass_dark / map night bank 2",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9997095465660095,
+          0.0,
+          0.024100229144096375
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9997095465660095,
+          0.0,
+          -0.024100229144096375
+        ]
+      ],
+      "minimumLength": 0.9999999992700072,
+      "maximumLength": 1.0,
+      "maxUnitError": 7.299928439508108e-10,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 11,
+      "primitive": 0,
+      "material": 35,
+      "materialName": "Glass_dark / map night bank 2",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          -1.0
+        ],
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "minimumLength": 0.9999904597753244,
+      "maximumLength": 1.0,
+      "maxUnitError": 9.540224675586018e-06,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9997095465660095,
+          0.0,
+          0.024100229144096375
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9997095465660095,
+          0.0,
+          -0.024100229144096375
+        ]
+      ],
+      "minimumLength": 0.9999999992700072,
+      "maximumLength": 1.0,
+      "maxUnitError": 7.299928439508108e-10,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 13,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          -0.02410000003874302,
+          0.0,
+          -0.9997000098228455,
+          1.0
+        ],
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          1.0
+        ],
+        [
+          0.9969000220298767,
+          0.0,
+          -0.07829999923706055,
+          1.0
+        ]
+      ],
+      "minimumLength": 0.9999702714599531,
+      "maximumLength": 0.9999904597753244,
+      "maxUnitError": 2.972854004690273e-05,
+      "over1e5Ordinals": [
+        2520,
+        2521,
+        2522,
+        2523
+      ],
+      "over1e5Lengths": [
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531
+      ]
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "material": 33,
+      "materialName": "Glass_dark / map night bank 0",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.5069021582603455,
+          0.0,
+          0.8620036244392395
+        ],
+        [
+          -9.999999747378752e-05,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.5069021582603455,
+          0.0,
+          -0.8620036244392395
+        ]
+      ],
+      "minimumLength": 1.0,
+      "maximumLength": 1.0000000232976907,
+      "maxUnitError": 2.329769066555798e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 14,
+      "primitive": 0,
+      "material": 33,
+      "materialName": "Glass_dark / map night bank 0",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          -0.8619999885559082,
+          0.0,
+          -0.5069000124931335,
+          -1.0
+        ],
+        [
+          -0.8619999885559082,
+          0.0,
+          -0.5069000124931335,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "minimumLength": 0.9999958014591486,
+      "maximumLength": 1.0,
+      "maxUnitError": 4.1985408514300104e-06,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 16,
+      "primitive": 0,
+      "material": 2,
+      "materialName": "Floor_slab.001",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985246062278748,
+          0.0,
+          -0.054301340132951736
+        ]
+      ],
+      "minimumLength": 1.0000000123913835,
+      "maximumLength": 1.0000000123913835,
+      "maxUnitError": 1.239138347486346e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9997095465660095,
+          0.0,
+          0.024100229144096375
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9997095465660095,
+          0.0,
+          -0.024100229144096375
+        ]
+      ],
+      "minimumLength": 0.9999999992700072,
+      "maximumLength": 1.0,
+      "maxUnitError": 7.299928439508108e-10,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 17,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          -0.02410000003874302,
+          0.0,
+          -0.9997000098228455,
+          1.0
+        ],
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          1.0
+        ],
+        [
+          0.9969000220298767,
+          0.0,
+          -0.07829999923706055,
+          1.0
+        ]
+      ],
+      "minimumLength": 0.9999702714599531,
+      "maximumLength": 0.9999904597753244,
+      "maxUnitError": 2.972854004690273e-05,
+      "over1e5Ordinals": [
+        2532,
+        2533,
+        2534,
+        2535
+      ],
+      "over1e5Lengths": [
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531
+      ]
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "material": 34,
+      "materialName": "Glass_dark / map night bank 1",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.5052010416984558,
+          0.0,
+          0.8630016446113586
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.5052010416984558,
+          0.0,
+          -0.8630016446113586
+        ]
+      ],
+      "minimumLength": 0.9999999655675568,
+      "maximumLength": 1.0,
+      "maxUnitError": 3.44324432299814e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 18,
+      "primitive": 0,
+      "material": 34,
+      "materialName": "Glass_dark / map night bank 1",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          -0.8629999756813049,
+          0.0,
+          -0.5052000284194946,
+          -1.0
+        ],
+        [
+          -0.8629999756813049,
+          0.0,
+          -0.5052000284194946,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "minimumLength": 0.9999980133685222,
+      "maximumLength": 1.0,
+      "maxUnitError": 1.9866314777683414e-06,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 20,
+      "primitive": 0,
+      "material": 2,
+      "materialName": "Floor_slab.001",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985246062278748,
+          0.0,
+          -0.054301340132951736
+        ]
+      ],
+      "minimumLength": 1.0000000123913835,
+      "maximumLength": 1.0000000123913835,
+      "maxUnitError": 1.239138347486346e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9997095465660095,
+          0.0,
+          0.024100229144096375
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9997095465660095,
+          0.0,
+          -0.024100229144096375
+        ]
+      ],
+      "minimumLength": 0.9999999992700072,
+      "maximumLength": 1.0,
+      "maxUnitError": 7.299928439508108e-10,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 22,
+      "primitive": 0,
+      "material": 8,
+      "materialName": "MAT_Mullions_DarkSteel",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          -0.02410000003874302,
+          0.0,
+          -0.9997000098228455,
+          1.0
+        ],
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          1.0
+        ],
+        [
+          0.9969000220298767,
+          0.0,
+          -0.07829999923706055,
+          1.0
+        ]
+      ],
+      "minimumLength": 0.9999702714599531,
+      "maximumLength": 0.9999904597753244,
+      "maxUnitError": 2.972854004690273e-05,
+      "over1e5Ordinals": [
+        2004,
+        2005,
+        2006,
+        2007
+      ],
+      "over1e5Lengths": [
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531,
+        0.9999702714599531
+      ]
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "material": 35,
+      "materialName": "Glass_dark / map night bank 2",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9997095465660095,
+          0.0,
+          0.024100229144096375
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9997095465660095,
+          0.0,
+          -0.024100229144096375
+        ]
+      ],
+      "minimumLength": 0.9999999992700072,
+      "maximumLength": 1.0,
+      "maxUnitError": 7.299928439508108e-10,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 23,
+      "primitive": 0,
+      "material": 35,
+      "materialName": "Glass_dark / map night bank 2",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          -1.0
+        ],
+        [
+          0.02410000003874302,
+          0.0,
+          0.9997000098228455,
+          1.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "minimumLength": 0.9999904597753244,
+      "maximumLength": 1.0,
+      "maxUnitError": 9.540224675586018e-06,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 24,
+      "primitive": 0,
+      "material": 2,
+      "materialName": "Floor_slab.001",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985246062278748,
+          0.0,
+          -0.054301340132951736
+        ]
+      ],
+      "minimumLength": 1.0000000123913835,
+      "maximumLength": 1.0000000123913835,
+      "maxUnitError": 1.239138347486346e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "material": 12,
+      "materialName": "Concrete_block",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985246062278748,
+          0.0,
+          -0.054301340132951736
+        ]
+      ],
+      "minimumLength": 1.0000000123913835,
+      "maximumLength": 1.0000000123913835,
+      "maxUnitError": 1.239138347486346e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "material": 12,
+      "materialName": "Concrete_block",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          0.05429999902844429,
+          0.0,
+          -0.9984999895095825,
+          1.0
+        ]
+      ],
+      "minimumLength": 0.9999753591689774,
+      "maximumLength": 0.9999753591689774,
+      "maxUnitError": 2.464083102260428e-05,
+      "over1e5Ordinals": [
+        31,
+        32
+      ],
+      "over1e5Lengths": [
+        0.9999753591689774,
+        0.9999753591689774
+      ]
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "material": 20,
+      "materialName": "Concrete_block.001",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.5069021582603455,
+          0.0,
+          0.8620036244392395
+        ],
+        [
+          0.5069021582603455,
+          0.0,
+          -0.8620036244392395
+        ]
+      ],
+      "minimumLength": 1.0000000232976907,
+      "maximumLength": 1.0000000232976907,
+      "maxUnitError": 2.329769066555798e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "material": 20,
+      "materialName": "Concrete_block.001",
+      "attribute": "TANGENT",
+      "uniqueVectors": [
+        [
+          0.8619999885559082,
+          0.0,
+          0.5069000124931335,
+          -1.0
+        ],
+        [
+          0.8619999885559082,
+          0.0,
+          0.5069000124931335,
+          1.0
+        ]
+      ],
+      "minimumLength": 0.9999958014591486,
+      "maximumLength": 0.9999958014591486,
+      "maxUnitError": 4.1985408514300104e-06,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 48,
+      "primitive": 0,
+      "material": 36,
+      "materialName": "Inferred painted masonry reveal",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985234141349792,
+          0.0,
+          -0.054322801530361176
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9985234141349792,
+          0.0,
+          0.054322801530361176
+        ]
+      ],
+      "minimumLength": 0.999999987670941,
+      "maximumLength": 1.0,
+      "maxUnitError": 1.232905899595238e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 49,
+      "primitive": 0,
+      "material": 37,
+      "materialName": "Inferred dark satin industrial frame",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985234141349792,
+          0.0,
+          -0.054322801530361176
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9985234141349792,
+          0.0,
+          0.054322801530361176
+        ]
+      ],
+      "minimumLength": 0.999999987670941,
+      "maximumLength": 1.0,
+      "maxUnitError": 1.232905899595238e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    },
+    {
+      "mesh": 50,
+      "primitive": 0,
+      "material": 38,
+      "materialName": "Inferred aged sill stone",
+      "attribute": "NORMAL",
+      "uniqueVectors": [
+        [
+          -0.9985234141349792,
+          0.0,
+          -0.054322801530361176
+        ],
+        [
+          -0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.9985234141349792,
+          0.0,
+          0.054322801530361176
+        ]
+      ],
+      "minimumLength": 0.999999987670941,
+      "maximumLength": 1.0,
+      "maxUnitError": 1.232905899595238e-08,
+      "over1e5Ordinals": [],
+      "over1e5Lengths": []
+    }
+  ]
+}
