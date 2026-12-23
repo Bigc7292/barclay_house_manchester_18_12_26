@@ -1,0 +1,194 @@
+{
+  "fixtureFilesExact": {
+    "public/stage/plain.glb": {
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "same": true
+    },
+    "public/stage/plain.ao.bin": {
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "same": true
+    },
+    "public/stage/plain.ao.json": {
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "same": true
+    },
+    "public/hybrid/side-rear-geometry-overlay.glb": {
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "same": true
+    },
+    "src/three/exteriorLighting.ts": {
+      "sha": "e8aa6a55eb47cccf5f1fa0b9fd1134b20ee266d82c73abf5e220dbafb4403eb8",
+      "same": true
+    },
+    "src/three/exteriorPatina.ts": {
+      "sha": "632882e36d639951fe4f2b97c90a5bcbc78fc9ac541b5cbd0dc069763ba25d3c",
+      "same": true
+    },
+    "src/components/Exterior.tsx": {
+      "sha": "87237b93ec66f81251dea7092120ac0fa136219fbc3dab1794e013086d8d4d91",
+      "same": true
+    },
+    "src/data/buildingViews.ts": {
+      "sha": "fdfb29fb6881437f5fd40b7a0600be3b01519781ea0e6939902b0c3c506d5578",
+      "same": true
+    },
+    "src/three/exteriorRelease.ts": {
+      "sha": "9d091dfe40784104292b14d326cb561f7269a4b5065f8f7d73acbd7b2779584d",
+      "same": true
+    }
+  },
+  "frontOriginalMeshAndMaterialHashes": {
+    "2": {
+      "mesh": "c65aad6d79fa350c5b924577b46d0e74ffddd93477ecc46d6a9ddccf7effaf68",
+      "materials": [
+        "2e131e29bcc5b67a0bdb845bbf3008e6ffc0e60920b804b39c2d5b542ee72fbd",
+        "2798ac2e531c3513853244c1123314c0008ef29fc3a4f942843c23ccffdf637e"
+      ]
+    },
+    "5": {
+      "mesh": "920aaa0731c5d7273a0cabd4943ab4aaa23fac7ca7b2423e1cb2f29326cafa4c",
+      "materials": [
+        "e8e50f5e2a8cb313f774f37145c923ce9dee7d0b8c111df7c5ae03aae6021cff",
+        "21e119aa72605e33e965494ff63fe95fe78b3f9ac6aee070a3d686dea12496ce"
+      ]
+    },
+    "9": {
+      "mesh": "4e2b82bbb5508a85211939005399be671d7d96f4a5a0ba476814f3707a6fdc5f",
+      "materials": [
+        "6efa0fca226d09157d5154920a67a2a564686e7883be063b746b0d8878eb639c",
+        "2228fbb188807892f52fada84e6d6e826827bb47f1f5ae3d84f59ecff50c63f3"
+      ]
+    },
+    "15": {
+      "mesh": "877759b4d5b70b5ef0389f0018c4c0284ed9fd475ab3ba5aa063aaacfb7b19e0",
+      "materials": [
+        "6efa0fca226d09157d5154920a67a2a564686e7883be063b746b0d8878eb639c"
+      ]
+    },
+    "19": {
+      "mesh": "33aa0cda1bf11bd75bd60099f488babac35ed62713cee83a03a9f9ab169138eb",
+      "materials": [
+        "6efa0fca226d09157d5154920a67a2a564686e7883be063b746b0d8878eb639c"
+      ]
+    },
+    "21": {
+      "mesh": "31dd63e6bae96ddb27b07b2214c2130d2a933a1dc5928c44fada8c4ae79d8a80",
+      "materials": [
+        "6efa0fca226d09157d5154920a67a2a564686e7883be063b746b0d8878eb639c"
+      ]
+    },
+    "29": {
+      "mesh": "bf50ebde9ef78324cd615abb8f81ac8f8747c7d1f53d443daa2b3cc8f88ed0e1",
+      "materials": [
+        "fc3a22b3672e03acb8c248f8dcc1fb55338493bd5b4a652fbdd573399acaf891"
+      ]
+    },
+    "33": {
+      "mesh": "bcc3a0fc4aa6809d1104fc41821367a29b314327336e3d7a1175661db0e67003",
+      "materials": [
+        "2e131e29bcc5b67a0bdb845bbf3008e6ffc0e60920b804b39c2d5b542ee72fbd",
+        "e3f17412a199b0c2b0ced019252daae0c51553a318b2ca6edc6b1d24ab721fe6",
+        "e3f17412a199b0c2b0ced019252daae0c51553a318b2ca6edc6b1d24ab721fe6"
+      ]
+    },
+    "35": {
+      "mesh": "cf0aa389d33da2c11acd4775eea5933d5b836694d4def2e77bc9fbedef4a7675",
+      "materials": [
+        "435263d12a876a878abd8a00b8e311bef159f4ec3e83c408c577afc8339b2562",
+        "724443c5a32ba9ddc7538c23d2e1d380b619e26911f8e907d8189da91d5ac80d",
+        "504c9dd5ebcd66aca37bccacd97548bbedd8eedabfcc7659f205dd8ba20eee89",
+        "28185c76acdfa896ff992b18f032f5df8c0dc71c35ab843753ae7f3a84b3153a",
+        "98554d465d309736eb8822b72652aa728e027b1e8fa198fbb3044ba5202eb06a",
+        "f6f14d69b652f704ec94e0c96d5a073b2002f5c9ed6c0c9cf25ef42f0ecd0c9d",
+        "a8f2755b8a5ee3ca1302d8bfa3e6feb4c541581ae8272674ca28255f79748b4f"
+      ]
+    },
+    "36": {
+      "mesh": "9e9c33d373fd9aa7b657c8c99d0771ef34f1d3240b6e757ef2a394d7ef7a7241",
+      "materials": [
+        "183ce16665071492b20196ad399c36b71213c96b58c96aab2b6daec4116fe0f8"
+      ]
+    },
+    "37": {
+      "mesh": "792ede7b75bdacf8b9d8a75b2a55bce1ab643bb1227404959b20c6100c6d91d2",
+      "materials": [
+        "ddc7aab5577b94e3db819bc0b6ac232933b4fa02164a64ecfe7fe6ee3b61f6d2",
+        "2798ac2e531c3513853244c1123314c0008ef29fc3a4f942843c23ccffdf637e"
+      ]
+    },
+    "40": {
+      "mesh": "dc174deb7f99c8399dddf06a6ae46a81bf010e8c0def48f72656ddbb0577d0cd",
+      "materials": [
+        "048fb7e39d43bb332f357a46ec3f14139540874c7d04bb077ad98cdf9fd6a027"
+      ]
+    },
+    "41": {
+      "mesh": "c5776782a655253976aaeb066da1d28eba677bcf50695beeffc6ca00d01c3bcd",
+      "materials": [
+        "048fb7e39d43bb332f357a46ec3f14139540874c7d04bb077ad98cdf9fd6a027"
+      ]
+    },
+    "42": {
+      "mesh": "be9e2364b08f2aa352e55b1eb01ab24afdabdb5cd6eee78da3aff1dc2d040bf4",
+      "materials": [
+        "048fb7e39d43bb332f357a46ec3f14139540874c7d04bb077ad98cdf9fd6a027"
+      ]
+    },
+    "43": {
+      "mesh": "21154380d2b34e1f1eee637e03158fa40742aefb6fc11221f6b52f94a73c35c6",
+      "materials": [
+        "1d7652c6e955f1d2a45faa4a261f315e26e587bba76fbfcab5d611a90dceed91"
+      ]
+    },
+    "44": {
+      "mesh": "ab6b3f29fff65c5a2dbede17e6abfc3614c93adbfda92e8dde367766c06fcc08",
+      "materials": [
+        "1d7652c6e955f1d2a45faa4a261f315e26e587bba76fbfcab5d611a90dceed91"
+      ]
+    },
+    "45": {
+      "mesh": "95fdf8f4fac6460edd0e30f4178e8c2386abbcaf2d990ed418cdacc0eb9b8784",
+      "materials": [
+        "9fdc67bf049d449c38ae6c307fe9c7375c116ffa1af72d58a94cfafd0b1e4e19"
+      ]
+    },
+    "46": {
+      "mesh": "3c4d5453270fbfa0ea527927ecbbb8ee8bac78abf969658344167088c7c767ce",
+      "materials": [
+        "9fdc67bf049d449c38ae6c307fe9c7375c116ffa1af72d58a94cfafd0b1e4e19"
+      ]
+    },
+    "47": {
+      "mesh": "0b073413e94aa61371abd124359aee260f36863be8ded810d27a21f601f2218b",
+      "materials": [
+        "9fdc67bf049d449c38ae6c307fe9c7375c116ffa1af72d58a94cfafd0b1e4e19"
+      ]
+    }
+  },
+  "frontMaskOrdinalsUnchanged": true,
+  "frontOriginalGLBBytesExact": true,
+  "visualEdgeAssociation": {
+    "03-front-noon": {
+      "changedGE3": 102,
+      "nearLocalEdgeGradientGE20Within2px": 102,
+      "bbox": [
+        440,
+        405,
+        865,
+        519
+      ],
+      "measure": "association only; does not establish render variance causality"
+    },
+    "05-full-night": {
+      "changedGE3": 108,
+      "nearLocalEdgeGradientGE20Within2px": 108,
+      "bbox": [
+        959,
+        159,
+        1358,
+        557
+      ],
+      "measure": "association only; does not establish render variance causality"
+    }
+  }
+}
