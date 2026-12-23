@@ -1,3 +1,4 @@
+import {routeViewUrl, routeHistoryAction, scopeRouteQuery, type RouteSpace} from './utils/routeQueryState';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
@@ -95,7 +96,7 @@ interface InitialUrlState {
   solarHour: number | null;
 }
 
-function parseInitialUrlState(): InitialUrlState {
+function parseInitialUrlState(search?:string): InitialUrlState {
   const defaults: InitialUrlState = {
     viewMode: 'map3d',
     timeOfDay: 'noon',
@@ -109,9 +110,12 @@ function parseInitialUrlState(): InitialUrlState {
     sectionHeightM: null,
     solarHour: null,
   };
-  if (typeof window === 'undefined') return defaults;
+  if (search===undefined && typeof window === 'undefined') return defaults;
   try {
-    const q = new URLSearchParams(window.location.search);
+    const raw=new URLSearchParams(search??window.location.search);
+    const rawSpace=raw.get('space');
+    const effective:RouteSpace=initialStandaloneBuilding(raw)?'building':rawSpace==='interior'||rawSpace==='lowergf'?rawSpace:'map3d';
+    const q=scopeRouteQuery(raw.toString(),effective);
     const space = q.get('space');
     if (space === 'map3d' || space === 'lowergf' || space === 'interior') {
       defaults.viewMode = space;
@@ -137,8 +141,9 @@ function parseInitialUrlState(): InitialUrlState {
         pKey !== 'g11_overview';
     }
     const unit = q.get('unit') as LowerGfUnitId | null;
-    if (unit && (unit === 'all' || unit === 'g13' || unit === 'g12' || unit === 'g11')) {
+    if (defaults.viewMode==='lowergf' && unit && (unit === 'all' || unit === 'g13' || unit === 'g12' || unit === 'g11') && !(preset && Object.hasOwn(LOWER_GF_PRESETS,preset))) {
       defaults.lgfUnit = unit;
+      defaults.lgfPreset=unit==='all'?'lgf_all':`${unit}_overview`;
     }
     const walk = q.get('walk');
     if (walk === '1' || walk === '0') {
@@ -217,9 +222,10 @@ export default function App() {
   }, []);
 
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
-  const [params] = useState(() => new URLSearchParams(location.search));
+  const [params] = useState(() => {const raw=new URLSearchParams(location.search);const space=raw.get('space');return scopeRouteQuery(raw.toString(),initialStandaloneBuilding(raw)?'building':space==='interior'||space==='lowergf'?space:'map3d');});
   const historyRestoringRef=useRef(false);
   const [historyRestoreEpoch,setHistoryRestoreEpoch]=useState(0);
+  const historyWriteRef=useRef({initial:true,touring:false});
   const historyEpochRef=useRef(0);
   const [custom,setCustom] = useState(params.get('model') !== 'google');
   const [clear, setClear] = useState(false);
@@ -275,15 +281,15 @@ export default function App() {
   const experience = viewModeFor(tourActive,professional);
   const tourFullscreen = useRef(false);
   useEffect(()=>{
-    if (!tourActive && (inspectMode || measureMode || sectionPanelOpen || showWallTypes)) setProfessional(true);
-  },[tourActive,inspectMode,measureMode,sectionPanelOpen,showWallTypes]);
+    if (!tourActive && viewMode!=='map3d' && (inspectMode || measureMode || sectionPanelOpen || (viewMode==='lowergf'&&showWallTypes))) setProfessional(true);
+  },[tourActive,viewMode,inspectMode,measureMode,sectionPanelOpen,showWallTypes]);
   const [tourPlaying, setTourPlaying] = useState(false);
   const [tourStepIdx, setTourStepIdx] = useState(0);
   const [shareCopied, setShareCopied] = useState(false);
 
   // Google Maps 3D state & Bird's-Eye Student Routes (Walk Mode / Drive Mode)
-  const [mapStyleMode, setMapStyleMode] = useState<'hybrid' | 'satellite'>('satellite');
-  const [showBarclayPin, setShowBarclayPin] = useState(true);
+  const [mapStyleMode, setMapStyleMode] = useState<'hybrid' | 'satellite'>(()=>params.get('labels')==='1'?'hybrid':'satellite');
+  const [showBarclayPin, setShowBarclayPin] = useState(()=>params.get('pin')!=='0');
 
   const [guideOpen, setGuideOpen] = useState(false);
   const [selectedLandmarkId, setSelectedLandmarkId] = useState<string | null>(()=>STUDENT_LANDMARKS.find(l=>l.id===params.get('destination'))?.id ?? null);
@@ -731,6 +737,7 @@ export default function App() {
   }, []);
 
   const present = () => {
+    setProfessional(false);
     setSectionPanelOpen(false);
     setSectionHeightM(null);
     setSolarHour(null);
@@ -792,67 +799,26 @@ export default function App() {
     return () => {observer.disconnect(); window.clearTimeout(timer)};
   }, [tourActive, tourPlaying, tourStepIdx, applyTourStop]);
 
-  const getCurrentViewUrl = useCallback(() => {
-    const url = new URL(window.location.href);
-    const q = url.searchParams;
-    q.set('model',custom?'project':'google');
-    if(professional) q.set('mode','pro'); else q.delete('mode');
-    for(const key of ['destination','travel','camera']) q.delete(key);
-    if(!exterior && viewMode==='map3d'){
-      if(selectedLandmarkId){
-        q.set('destination',selectedLandmarkId);
-        q.set('travel',routeTravelMode==='DRIVING'?'drive':'walk');
-      }
-      if(pose.current && readPose(pose.current)) q.set('camera',pose.current);
-    }
-    q.set('space', exterior ? 'building' : viewMode);
-    q.set('tod', timeOfDay);
-    if (viewMode === 'map3d') {
-      q.set('preset', exterior ? buildingPreset : extPreset);
-      q.delete('unit');
-      q.delete('walk');
-      q.delete('walls');
-      q.delete('cut');
-      q.delete('sun');
-    } else if (viewMode === 'interior') {
-      q.set('preset', intPreset);
-      q.set('walk', walkMode ? '1' : '0');
-      q.delete('unit');
-      q.delete('walls');
-    } else {
-      q.set('unit', lgfUnit);
-      q.set('preset', lgfPreset);
-      q.set('walk', lgfWalkMode ? '1' : '0');
-      if (showWallTypes) q.set('walls', '1');
-      else q.delete('walls');
-    }
-    if (viewMode !== 'map3d') {
-      if (sectionHeightM !== null) q.set('cut', sectionHeightM.toFixed(2));
-      else q.delete('cut');
-      if (solarHour !== null) q.set('sun', solarHour.toFixed(2));
-      else q.delete('sun');
-    }
-    return url.toString();
-  }, [
-    viewMode, exterior, buildingPreset, custom, professional, selectedLandmarkId, routeTravelMode, poseVersion,
-    timeOfDay,
-    extPreset,
-    intPreset,
-    walkMode,
-    lgfUnit,
-    lgfPreset,
-    lgfWalkMode,
-    showWallTypes,
-    sectionHeightM,
-    solarHour,
-  ]);
+  const getCurrentViewUrl = useCallback(() => routeViewUrl(window.location.href,{
+    space:exterior?'building':viewMode,custom,professional,touring:tourActive,tod:timeOfDay,
+    preset:viewMode==='map3d'?(exterior?buildingPreset:extPreset):viewMode==='interior'?intPreset:lgfPreset,
+    unit:lgfUnit,walk:viewMode==='interior'?walkMode:lgfWalkMode,walls:showWallTypes,cut:sectionHeightM,sun:solarHour,
+    destination:selectedLandmarkId,travel:routeTravelMode==='DRIVING'?'drive':'walk',
+    camera:pose.current&&readPose(pose.current)?pose.current:null,labels:mapStyleMode==='hybrid',pin:showBarclayPin,
+  }),[viewMode,exterior,buildingPreset,custom,professional,tourActive,selectedLandmarkId,routeTravelMode,poseVersion,
+    timeOfDay,extPreset,intPreset,walkMode,lgfUnit,lgfPreset,lgfWalkMode,showWallTypes,sectionHeightM,solarHour,mapStyleMode,showBarclayPin]);
 
   useEffect(() => {
-    const url = getCurrentViewUrl();
-    if (url !== window.location.href) {
-      window.history.replaceState(window.history.state, '', url);
-    }
-  }, [getCurrentViewUrl]);
+    const before=window.location.href,url=getCurrentViewUrl();
+    const {initial,touring:wasTouring}=historyWriteRef.current;
+    const restoring=historyRestoringRef.current;
+    historyWriteRef.current={initial:false,touring:tourActive};
+    historyRestoringRef.current=false;
+    if(url===before)return;
+    const action=routeHistoryAction(before,url,initial,restoring,tourActive,wasTouring);
+    if(action==='push')window.history.pushState(window.history.state,'',url);
+    else window.history.replaceState(window.history.state,'',url);
+  }, [getCurrentViewUrl,historyRestoreEpoch,tourActive]);
 
   const handleCopyShareLink = useCallback(() => {
     const url = getCurrentViewUrl();
