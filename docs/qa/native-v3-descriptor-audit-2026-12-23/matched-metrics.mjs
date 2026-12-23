@@ -122,18 +122,32 @@ export function validateArm(report,expected){
  const rfull=only(e.filter(x=>x.kind==='native-resource'&&x.status===200&&x.decodedBytes===BYTES&&x.initiator==='xmlhttprequest'),'FULL_RESOURCE_COUNT');
  const rrange=only(e.filter(x=>x.kind==='native-resource'&&x.status===206&&x.decodedBytes===PREFIX&&x.initiator==='fetch'),'PREFIX_RESOURCE_COUNT');
  assert(near(full.start,rfull.start)&&near(full.end,rfull.end)&&near(range.start,rrange.start)&&near(range.end,rrange.end),'INDEPENDENT_RESOURCE_CLOCK_MISMATCH');
- const latest=a.filter(x=>x.kind==='steady-event').at(-1);
- const latestExternal=e.filter(x=>x.kind==='steady').at(-1);
- assert(latest?.steady===true&&latestExternal?.steady===true&&finite(latest.eventAt),'NO_CURRENT_TRUE_STEADY');
- assert(near(latest.eventAt,latestExternal.eventAt)&&latest.t>=latest.eventAt&&latestExternal.t>=latestExternal.eventAt,'STEADY_EVENT_CROSSCHECK');
+ // The authorizing true event and final current true event may differ. A
+ // legitimate same-instance steady→not-steady→steady sequence AFTER the
+ // ready callback does not invalidate the already observed ready frame.
+ const steadyEvents=a.filter(x=>x.kind==='steady-event'),externalSteady=e.filter(x=>x.kind==='steady');
+ assert(steadyEvents.every(x=>finite(x.eventAt)&&x.t>=x.eventAt)&&externalSteady.every(x=>finite(x.eventAt)&&finite(x.t)&&x.t>=x.eventAt),'STEADY_CLOCK_INVALID');
+ const latest=steadyEvents.at(-1),latestExternal=externalSteady.at(-1);
+ assert(latest?.steady===true&&latestExternal?.steady===true,'NO_CURRENT_TRUE_STEADY');
+ assert(near(latest.eventAt,latestExternal.eventAt),'STEADY_EVENT_CROSSCHECK');
  const lateReady=only(a.filter(x=>x.kind==='ready-frame-callback'),'READY_CALLBACK_COUNT');
  const requested=only(a.filter(x=>x.kind==='ready-frame-requested'),'READY_REQUEST_COUNT');
- assert(full.start>=attach.t&&full.end>=full.start&&latest.eventAt>=full.end&&requested.t>=latest.eventAt&&lateReady.t>=requested.t&&s.after.t>=lateReady.t,'READINESS_ORDER_INVALID');
- assert.equal(attach.instance,full.instance);assert.equal(attach.instance,range.instance);assert.equal(full.instance,latest.instance);assert.equal(latest.instance,requested.instance);assert.equal(latest.instance,lateReady.instance);
+ const requestIndex=a.indexOf(requested),callbackIndex=a.indexOf(lateReady);
+ assert(requestIndex>=0&&callbackIndex>requestIndex,'READY_MARK_SEQUENCE');
+ const authorizing=a.slice(0,requestIndex).filter(x=>x.kind==='steady-event').at(-1);
+ assert(authorizing?.steady===true,'NO_AUTHORIZING_TRUE_STEADY');
+ const authorizingExternal=only(externalSteady.filter(x=>x.steady===true&&near(x.eventAt,authorizing.eventAt)),'AUTHORIZING_STEADY_CROSSCHECK');
+ // Reject an actual false in either independent record before the ready
+ // callback, even if another true followed it. Post-callback transient
+ // activity is allowed only if both independent final records are true.
+ assert(!a.slice(a.indexOf(authorizing)+1,callbackIndex).some(x=>x.kind==='steady-event'&&x.steady===false),'NATIVE_FALSE_BEFORE_READY_CALLBACK');
+ assert(!externalSteady.some(x=>x.steady===false&&x.eventAt>=authorizing.eventAt&&x.eventAt<=lateReady.t),'EXTERNAL_FALSE_BEFORE_READY_CALLBACK');
+ assert(full.start>=attach.t&&full.end>=full.start&&authorizing.eventAt>=full.end&&latest.eventAt>=authorizing.eventAt&&requested.t>=authorizing.t&&lateReady.t>=requested.t&&s.after.t>=Math.max(lateReady.t,latest.t,latestExternal.t),'READINESS_ORDER_INVALID');
+ assert.equal(attach.instance,full.instance);assert.equal(attach.instance,range.instance);assert.equal(full.instance,latest.instance);assert.equal(latest.instance,requested.instance);assert.equal(latest.instance,lateReady.instance);assert.equal(latest.instance,authorizing.instance);
  const primary=overlapMetrics(full.end,latest.eventAt,e.filter(x=>x.kind==='longtask'),tr.frameIntervals);
  return {primary,secondary:{appendMs:attach.t,prefixEndMs:range.end,fullRequestStartMs:full.start,
   appendToRequestMs:full.start-attach.t,transferMs:full.end-full.start,observerLagMs:full.t-full.end,
-  readyCallbackMs:lateReady.t,guardObservedMs:s.after.t,genuineSteadyEventDeliveryMs:latest.t,
+  authorizingSteadyEventMs:authorizing.eventAt,authorizingSteadyDeliveryMs:authorizing.t,authorizingSteadyExternalDeliveryMs:authorizingExternal.t,readyRequestMs:requested.t,readyCallbackMs:lateReady.t,guardObservedMs:s.after.t,genuineSteadyEventDeliveryMs:latest.t,
   navToSteadyObservedMs:s.timing.navToSteady,navToGuardObservedWallMs:s.timing.navToReleased,
   wholeDocumentFrames:tr.frames,googleResponses:report.responses,tileHost200:tile200,steadyDeliverySkewMs:latestExternal.t-latest.t,nativeMounts:s.after.nativeMounts,
   screenshotSha:report.screenshotSha,fulfilledWallDurationsMs:req.map(x=>x.fulfilledWall-x.observedWall)}}

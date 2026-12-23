@@ -68,3 +68,60 @@ test('predeclared plan binds both arms and exact single attempt',()=>{
  assert.doesNotThrow(()=>validatePlan(plan,expected));assert.throws(()=>validatePlan(plan,{...expected,orderIndex:1}));
  plan.attemptsPerArm=2;assert.throws(()=>validatePlan(plan,expected))
 });
+function addPostReadyTransient(r){
+ const tr=r.stages[0].trace;
+ tr.nativeAttach.events.push({kind:'steady-event',instance:1,steady:false,eventAt:210,t:210.1},{kind:'steady-event',instance:1,steady:true,eventAt:215,t:215.1});
+ tr.events.push({kind:'steady',steady:false,eventAt:210,t:210.2},{kind:'steady',steady:true,eventAt:215,t:215.2});
+ return r
+}
+test('legitimate same-instance true→ready→false→true authorizes original callback and measures latest true',()=>{
+ const m=validateArm(addPostReadyTransient(fixture()),expected);
+ assert.equal(m.secondary.authorizingSteadyEventMs,200);assert.equal(m.secondary.readyRequestMs,202);assert.equal(m.secondary.readyCallbackMs,205);
+ assert.equal(m.primary.trueSteadyMs,215);assert.equal(m.primary.windowMs,115)
+});
+test('false after authorizing true but BEFORE ready callback is rejected even if final true',()=>{
+ const r=addPostReadyTransient(fixture()),tr=r.stages[0].trace;
+ const i=tr.nativeAttach.events.findIndex(x=>x.kind==='ready-frame-callback');
+ tr.nativeAttach.events.splice(i,0,{kind:'steady-event',instance:1,steady:false,eventAt:203,t:203.1});
+ tr.events.push({kind:'steady',steady:false,eventAt:203,t:203.2});
+ tr.events.sort((a,b)=>a.t-b.t);
+ assert.throws(()=>validateArm(r,expected),/NATIVE_FALSE_BEFORE_READY_CALLBACK/)
+});
+test('independently observed false before ready callback rejects missing native counterpart',()=>{
+ const r=addPostReadyTransient(fixture()),tr=r.stages[0].trace;
+ tr.events.push({kind:'steady',steady:false,eventAt:203,t:203.2});tr.events.sort((a,b)=>a.t-b.t);
+ assert.throws(()=>validateArm(r,expected),/EXTERNAL_FALSE_BEFORE_READY_CALLBACK/)
+});
+test('stale authorizing true before full responseEnd cannot authorize ready despite later valid true',()=>{
+ const r=addPostReadyTransient(fixture()),tr=r.stages[0].trace;
+ const old=tr.nativeAttach.events.find(x=>x.kind==='steady-event');old.eventAt=80;
+ tr.events.find(x=>x.kind==='steady').eventAt=80;
+ assert.throws(()=>validateArm(r,expected),/READINESS_ORDER_INVALID/)
+});
+test('false before request cannot authorize readiness even if later final true',()=>{
+ const r=addPostReadyTransient(fixture()),tr=r.stages[0].trace;
+ const i=tr.nativeAttach.events.findIndex(x=>x.kind==='ready-frame-requested');
+ tr.nativeAttach.events.splice(i,0,{kind:'steady-event',instance:1,steady:false,eventAt:201.5,t:201.6});
+ tr.events.push({kind:'steady',steady:false,eventAt:201.5,t:201.7});tr.events.sort((a,b)=>a.t-b.t);
+ assert.throws(()=>validateArm(r,expected),/NO_AUTHORIZING_TRUE_STEADY/)
+});
+test('initial authorizing event must match independent original event timestamp, not only final event',()=>{
+ const r=addPostReadyTransient(fixture());r.stages[0].trace.events.find(x=>x.kind==='steady').eventAt=190;
+ assert.throws(()=>validateArm(r,expected),/AUTHORIZING_STEADY_CROSSCHECK/)
+});
+test('transient latest false remains HOLD',()=>{
+ const r=addPostReadyTransient(fixture()),tr=r.stages[0].trace;tr.nativeAttach.events.pop();tr.events.pop();
+ assert.throws(()=>validateArm(r,expected),/NO_CURRENT_TRUE_STEADY/)
+});
+test('post-ready replacement instance still rejects even if later true',()=>{
+ const r=addPostReadyTransient(fixture());r.stages[0].trace.nativeAttach.events.at(-1).instance=2;
+ assert.throws(()=>validateArm(r,expected),/STALE_OR_INVALID_NATIVE_TRACE_INSTANCE/)
+});
+test('transient later true requires final observed guard still cleared',()=>{
+ const r=addPostReadyTransient(fixture());r.stages[0].after.guard=true;
+ assert.throws(()=>validateArm(r,expected))
+});
+test('final snapshot must follow latest current true, not stale guard snapshot',()=>{
+ const r=addPostReadyTransient(fixture());r.stages[0].after.t=212;
+ assert.throws(()=>validateArm(r,expected),/READINESS_ORDER_INVALID/)
+});
