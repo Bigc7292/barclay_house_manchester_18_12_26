@@ -1,0 +1,294 @@
+{
+  "scope": "Synthetic QA measure only; fresh isolated local browser context; never owner storage; all network blocked except loopback",
+  "sourceBaseline": "81eb3b8801bf8b0866d8d76cabf8c685b2ee6d34",
+  "sourceFixed": "4205448870d0ae2e782d2c1cc539617e2c669d06",
+  "fix": "376f1fa445a426cb28364ae9be9c2640671523f9",
+  "seedSha256": "73bd33495cfe47135f700c02bf47b961ec0fbbf9d3f1b335218dd9cc346fa27b",
+  "seed": {
+    "segments": [
+      {
+        "a": [
+          0,
+          1,
+          0
+        ],
+        "b": [
+          1,
+          1,
+          0
+        ],
+        "lockMode": "free"
+      }
+    ],
+    "areas": []
+  },
+  "arms": [
+    {
+      "name": "baseline",
+      "source": "81eb3b8801bf8b0866d8d76cabf8c685b2ee6d34",
+      "errors": [
+        {
+          "kind": "console-error",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "kind": "pageerror",
+          "message": "ReferenceError: Cannot access 'q' before initialization"
+        },
+        {
+          "kind": "pageerror",
+          "message": "ReferenceError: Cannot access 'q' before initialization"
+        },
+        {
+          "kind": "pageerror",
+          "message": "ReferenceError: Cannot access 'q' before initialization"
+        },
+        {
+          "kind": "pageerror",
+          "message": "ReferenceError: Cannot access 'q' before initialization"
+        },
+        {
+          "kind": "pageerror",
+          "message": "ReferenceError: Cannot access 'q' before initialization"
+        }
+      ],
+      "caughtExceptions": [
+        {
+          "description": "ReferenceError: Cannot access 'q' before initialization\n    at sc.onRequestRender ([URL]\n    at sc.clearAll ([URL]\n    at sc.importState ([URL]\n    at o ([URL]\n    at [URL]",
+          "reason": "exception",
+          "frames": [
+            {
+              "functionName": "onRequestRender",
+              "scriptId": "23",
+              "line": 0,
+              "column": 50083
+            },
+            {
+              "functionName": "clearAll",
+              "scriptId": "24",
+              "line": 0,
+              "column": 134339
+            },
+            {
+              "functionName": "importState",
+              "scriptId": "24",
+              "line": 0,
+              "column": 134743
+            },
+            {
+              "functionName": "o",
+              "scriptId": "23",
+              "line": 0,
+              "column": 50211
+            },
+            {
+              "functionName": "",
+              "scriptId": "23",
+              "line": 0,
+              "column": 64748
+            }
+          ]
+        },
+        {
+          "description": "ReferenceError: Cannot access 'q' before initialization\n    at onTextureLoad ([URL]\n    at [URL]\n    at HTMLImageElement.s ([URL]",
+          "reason": "exception",
+          "frames": [
+            {
+              "functionName": "onTextureLoad",
+              "scriptId": "23",
+              "line": 0,
+              "column": 49884
+            },
+            {
+              "functionName": "",
+              "scriptId": "26",
+              "line": 4,
+              "column": 30922
+            },
+            {
+              "functionName": "s",
+              "scriptId": "26",
+              "line": 4,
+              "column": 29997
+            }
+          ]
+        },
+        {
+          "description": "ReferenceError: Cannot access 'q' before initialization\n    at onTextureLoad ([URL]\n    at [URL]\n    at HTMLImageElement.s ([URL]",
+          "reason": "exception",
+          "frames": [
+            {
+              "functionName": "onTextureLoad",
+              "scriptId": "23",
+              "line": 0,
+              "column": 49884
+            },
+            {
+              "functionName": "",
+              "scriptId": "26",
+              "line": 4,
+              "column": 30922
+            },
+            {
+              "functionName": "s",
+              "scriptId": "26",
+              "line": 4,
+              "column": 29997
+            }
+          ]
+        }
+      ],
+      "localResponses": {
+        "index.html": 1,
+        "assets/index-DTP92Wrz.js": 1,
+        "assets/index-D74xGR6v.css": 1,
+        "assets/ThreeLowerGfViewer-DLUAA2ys.js": 1,
+        "assets/SectionSunPanel-CInDXrWu.js": 1,
+        "assets/Reflector-BebA6_sL.js": 1,
+        "assets/RoomEnvironment-BYp6qRR6.js": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf": 1,
+        "tex/oak_n.jpg": 1,
+        "tex/teddy_d.jpg": 1,
+        "tex/teddy_n.jpg": 1,
+        "tex/teddy_r.jpg": 1,
+        "tex/whitworth.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_diff_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_arm_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_nor_gl_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_diff_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_arm_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_nor_gl_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_arm_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_diff_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_nor_gl_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg": 1
+      },
+      "blockedRemote": [
+        "fonts.googleapis.com"
+      ],
+      "status": "BASELINE_TDZ_REPRODUCED",
+      "indexSha": "80d21a185485908e58e87f3f61e6bec2c5f57a177854d38f90d87862d7844247",
+      "viewerChunk": {
+        "file": "ThreeLowerGfViewer-DLUAA2ys.js",
+        "sha256": "d2459c0716a3d64f279e14bb14a5aca3208d3a2971553ac54d8b39da7f049699"
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "health": "PASS",
+      "state": {
+        "space": "lowergf",
+        "unit": "all",
+        "preset": "lgf_all",
+        "walk": "0",
+        "ready": false,
+        "native": false,
+        "canvas": true,
+        "seeded": true,
+        "qaMeasure": "{\"segments\":[{\"a\":[0,1,0],\"b\":[1,1,0],\"lockMode\":\"free\"}],\"areas\":[]}",
+        "webglError": "WebGL UnavailableCould not initialize Lower Ground Floor 3D scene (Cannot access 'q' before initialization).Retry 3D View",
+        "t": 6717.0999999996275
+      },
+      "routeFeedbackMs": 8805,
+      "screenshotSha": "0f6a90feea1be8e661ae25476af63481fcbe1789696a10351e4b356f6d1ae7b9",
+      "contextClosed": true,
+      "browserClosed": true,
+      "elapsed": 10977
+    },
+    {
+      "name": "fixed",
+      "source": "4205448870d0ae2e782d2c1cc539617e2c669d06",
+      "errors": [
+        {
+          "kind": "console-error",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "caughtExceptions": [],
+      "localResponses": {
+        "index.html": 1,
+        "assets/index-p0ippnMg.js": 1,
+        "assets/index-x87x2kKR.css": 1,
+        "assets/ThreeLowerGfViewer-BSd4TQWM.js": 1,
+        "assets/SectionSunPanel-0tlOllxh.js": 1,
+        "assets/Reflector-BebA6_sL.js": 1,
+        "assets/RoomEnvironment-BYp6qRR6.js": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01_1k.gltf": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01_1k.gltf": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01_1k.gltf": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01_1k.gltf": 1,
+        "tex/oak_n.jpg": 1,
+        "tex/teddy_n.jpg": 1,
+        "tex/teddy_d.jpg": 1,
+        "tex/teddy_r.jpg": 1,
+        "tex/whitworth.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_diff_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_arm_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/Sofa_01/textures/Sofa_01_nor_gl_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_diff_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_arm_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/CoffeeTable_01/textures/CoffeeTable_01_nor_gl_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_diff_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_arm_1k.jpg": 1,
+        "models/barclay-house/living-dining/polyhaven/ClassicConsole_01/textures/ClassicConsole_01_nor_gl_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_rough_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_nor_gl_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_pot_diff_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_diff_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_rough_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/textures/potted_plant_01_leaves_nor_gl_1k.jpg": 1,
+        "models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin": 1,
+        "models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb": 1,
+        "models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01_1k.gltf": 1,
+        "models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01_1k.gltf": 1,
+        "models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb": 1,
+        "models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb": 1
+      },
+      "blockedRemote": [
+        "fonts.googleapis.com"
+      ],
+      "status": "FIXED_TDZ_VISUAL_PASS",
+      "indexSha": "0978ea97e9b2a57f4c75e3503523c1db6fc544e63f4b5e0328ce7357f89b3ec2",
+      "viewerChunk": {
+        "file": "ThreeLowerGfViewer-BSd4TQWM.js",
+        "sha256": "e1cd7cea0e50327d5650f67405a53ea51b266d9180831c43183e66ce2a4d96ba"
+      },
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "health": "PASS",
+      "state": {
+        "space": "lowergf",
+        "unit": "all",
+        "preset": "lgf_all",
+        "walk": "0",
+        "ready": true,
+        "native": false,
+        "canvas": true,
+        "marker": "translate(0, 0) rotate(0)",
+        "seeded": true,
+        "qaMeasure": "{\"segments\":[{\"a\":[0,1,0],\"b\":[1,1,0],\"lockMode\":\"free\"}],\"areas\":[]}",
+        "webglError": null,
+        "t": 9766.400000000373
+      },
+      "routeFeedbackMs": 12975,
+      "rafUsableMs": 13734,
+      "screenshotSha": "324de4162d44f40843904cf3401fb5dfce260143f5b83e737af01ff4c3996c26",
+      "contextClosed": true,
+      "browserClosed": true,
+      "elapsed": 31894
+    }
+  ],
+  "status": "ACTUAL_TARGETED_TDZ_FIX_PASS_RELEASE_HOLD"
+}
