@@ -1,0 +1,225 @@
+{
+  "scope": "offline candidate only; inferred strength; no live/runtime/as-built claim",
+  "protectedLocksExact": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "pairedNativeStandaloneTargetGeometryAndTextureExact": true,
+  "results": {
+    "standalone": {
+      "source": "public\\review-geometry-v3\\upper-registration-e1-v3.glb",
+      "sourceSHA256": "eb9cce673aa2963101d8bc6ef834627ef1951264636134410f9c5811366944a9",
+      "candidateSHA256": "dd80141c6bc10646ddac151dc834ee0f8c31bda86f48e85bd9b21f7d932bd95e",
+      "sourceBytes": 6884160,
+      "candidateBytes": 6971348,
+      "byteDelta": 87188,
+      "newPrimitives": 2,
+      "originalBinaryPrefixExact": true,
+      "allSourceDescriptorsPreserved": true,
+      "nonTargetMeshesExact": true,
+      "targetGeometrySignatures": [
+        "b2f74b3b0ce7a942cf3052ab0e70a7989504eaa2e3a716e7a2fafaff72c8ee68",
+        "26e3499124d707d0e34bdd33a678266c33b175c7e4961f0244af16aa4a758b46"
+      ],
+      "targets": [
+        {
+          "mesh": 2,
+          "name": "Rear E9 sill profiles",
+          "sourceTriangles": 192,
+          "unchangedTriangles": 184,
+          "C01Triangles": 8,
+          "lowestSillGroups": 2,
+          "C01OrientedOrdinals": [
+            14,
+            15,
+            22,
+            23,
+            38,
+            39,
+            46,
+            47
+          ],
+          "sourceUV1ReprojectionMaxAbs": 0.0,
+          "baseColorOnly": true,
+          "texture": {
+            "size": [
+              1024,
+              64
+            ],
+            "sourceImageSHA256": "28be64176926266dddefff502c3379c0b93d7bad2bfac8ba072cdcfb48814c4d",
+            "derivedImageSHA256": "9ec0511e030f30f3d994468a54b8c3721fd9bdf1a8eefa49a8a8815d52fa95ae",
+            "sourcePixelRows": [
+              1408,
+              1472
+            ],
+            "maskNonidenticalPixels": 8995,
+            "maxSRGBReduction8bit": 8,
+            "meanSRGBReductionOfModifiedPixels": 2.8280896794515473,
+            "maxLinearAttenuation": 0.07972407875483964,
+            "uv1YSourceSampleRange": [
+              0.935796856880188,
+              0.937366247177124
+            ]
+          }
+        },
+        {
+          "mesh": 14,
+          "name": "Rear E10 sill profiles",
+          "sourceTriangles": 384,
+          "unchangedTriangles": 368,
+          "C01Triangles": 16,
+          "lowestSillGroups": 4,
+          "C01OrientedOrdinals": [
+            14,
+            15,
+            22,
+            23,
+            38,
+            39,
+            46,
+            47,
+            62,
+            63,
+            70,
+            71,
+            86,
+            87,
+            94,
+            95
+          ],
+          "sourceUV1ReprojectionMaxAbs": 0.0,
+          "baseColorOnly": true,
+          "texture": {
+            "size": [
+              1024,
+              64
+            ],
+            "sourceImageSHA256": "4ae180cb5b9fe4403537202bb2fafc755966fbe0f36eefc1f74b2054a28a3d55",
+            "derivedImageSHA256": "204961bb007af8488475834a530f847805b0eef753305011051c61ea8dee190b",
+            "sourcePixelRows": [
+              1408,
+              1472
+            ],
+            "maskNonidenticalPixels": 8980,
+            "maxSRGBReduction8bit": 8,
+            "meanSRGBReductionOfModifiedPixels": 2.8124350408314776,
+            "maxLinearAttenuation": 0.07958140633358467,
+            "uv1YSourceSampleRange": [
+              0.935796856880188,
+              0.937366247177124
+            ]
+          }
+        }
+      ]
+    },
+    "native": {
+      "source": "public\\hybrid\\canonical-review\\native-scene-v3-packed.glb",
+      "sourceSHA256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "candidateSHA256": "1ddb93e1e391361d8979c791e608b913dca8b705a3b51e06c8c1fe9e58c64aa2",
+      "sourceBytes": 22511836,
+      "candidateBytes": 22599060,
+      "byteDelta": 87224,
+      "newPrimitives": 2,
+      "originalBinaryPrefixExact": true,
+      "allSourceDescriptorsPreserved": true,
+      "nonTargetMeshesExact": true,
+      "targetGeometrySignatures": [
+        "b2f74b3b0ce7a942cf3052ab0e70a7989504eaa2e3a716e7a2fafaff72c8ee68",
+        "26e3499124d707d0e34bdd33a678266c33b175c7e4961f0244af16aa4a758b46"
+      ],
+      "targets": [
+        {
+          "mesh": 62,
+          "name": "Rear E9 sill profiles",
+          "sourceTriangles": 192,
+          "unchangedTriangles": 184,
+          "C01Triangles": 8,
+          "lowestSillGroups": 2,
+          "C01OrientedOrdinals": [
+            14,
+            15,
+            22,
+            23,
+            38,
+            39,
+            46,
+            47
+          ],
+          "sourceUV1ReprojectionMaxAbs": 0.0,
+          "baseColorOnly": true,
+          "texture": {
+            "size": [
+              1024,
+              64
+            ],
+            "sourceImageSHA256": "28be64176926266dddefff502c3379c0b93d7bad2bfac8ba072cdcfb48814c4d",
+            "derivedImageSHA256": "9ec0511e030f30f3d994468a54b8c3721fd9bdf1a8eefa49a8a8815d52fa95ae",
+            "sourcePixelRows": [
+              1408,
+              1472
+            ],
+            "maskNonidenticalPixels": 8995,
+            "maxSRGBReduction8bit": 8,
+            "meanSRGBReductionOfModifiedPixels": 2.8280896794515473,
+            "maxLinearAttenuation": 0.07972407875483964,
+            "uv1YSourceSampleRange": [
+              0.935796856880188,
+              0.937366247177124
+            ]
+          }
+        },
+        {
+          "mesh": 74,
+          "name": "Rear E10 sill profiles",
+          "sourceTriangles": 384,
+          "unchangedTriangles": 368,
+          "C01Triangles": 16,
+          "lowestSillGroups": 4,
+          "C01OrientedOrdinals": [
+            14,
+            15,
+            22,
+            23,
+            38,
+            39,
+            46,
+            47,
+            62,
+            63,
+            70,
+            71,
+            86,
+            87,
+            94,
+            95
+          ],
+          "sourceUV1ReprojectionMaxAbs": 0.0,
+          "baseColorOnly": true,
+          "texture": {
+            "size": [
+              1024,
+              64
+            ],
+            "sourceImageSHA256": "4ae180cb5b9fe4403537202bb2fafc755966fbe0f36eefc1f74b2054a28a3d55",
+            "derivedImageSHA256": "204961bb007af8488475834a530f847805b0eef753305011051c61ea8dee190b",
+            "sourcePixelRows": [
+              1408,
+              1472
+            ],
+            "maskNonidenticalPixels": 8980,
+            "maxSRGBReduction8bit": 8,
+            "meanSRGBReductionOfModifiedPixels": 2.8124350408314776,
+            "maxLinearAttenuation": 0.07958140633358467,
+            "uv1YSourceSampleRange": [
+              0.935796856880188,
+              0.937366247177124
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
