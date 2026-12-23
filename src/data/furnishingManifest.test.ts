@@ -72,3 +72,22 @@ test('G.11 wardrobe sits flush in NW corner and mirror clears both wardrobe and 
   assert.ok(mirrorAlong - 0.28 > wardrobeAlong + 0.50 + 0.15, 'mirror overlaps wardrobe');
   assert.ok(mirrorAlong + 0.28 < stubNorthFaceAlong - 0.25, 'mirror clips doorway stub');
 });
+
+// Read-only GLB normalization audit: rotated source donor X/Z extents, not
+// surveyed installed furniture dimensions. Conservative box clearances (m).
+test('typical fridge clears the original kitchen shell and shifted sofa', () => {
+  const fridge = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_fridge_freezer')!;
+  const sofa = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_sofa')!;
+  assert.deepEqual(fridge.position, [3.27, 0, 1.10]);
+  assert.deepEqual(sofa.position, [2.98, 0, -0.08]);
+  assert.equal(fridge.rotY, -Math.PI / 2);
+  assert.equal(sofa.rotY, -Math.PI / 2);
+  const fridgeMinZ = fridge.position[2] - 0.634561 / 2;
+  const fridgeMaxZ = fridge.position[2] + 0.634561 / 2;
+  const fridgeMaxX = fridge.position[0] + 0.64 / 2;
+  const sofaMaxZ = sofa.position[2] + 1.657261 / 2;
+  assert.ok(fridgeMinZ - sofaMaxZ > 0.03);
+  assert.ok(1.446 - fridgeMaxZ > 0.025); // peninsula quartz
+  assert.ok(1.504 - fridgeMaxZ > 0.08); // continuous worktop
+  assert.ok(3.607 - fridgeMaxX > 0.015); // wall skirting
+});
