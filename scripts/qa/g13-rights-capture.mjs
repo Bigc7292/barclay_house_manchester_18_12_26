@@ -30,6 +30,25 @@ const fileHash = b => createHash('sha256').update(b).digest('hex');
 const gitHead = execFileSync('git', ['rev-parse','HEAD'], {encoding:'utf8'}).trim();
 const sceneSha256 = fileHash(await fs.readFile('src/three/buildLowerGfScene.ts'));
 const qaScriptSha256 = fileHash(await fs.readFile('scripts/qa/g13-rights-capture.mjs'));
+// Explicit one-time Phase3 continuation only: preserve original partial; require exact overlap and missing IDs.
+const continuationDir=process.env.QA_DEPTH_PHASE3_CONTINUATION;
+let continuation=null;
+if(continuationDir){
+  assert.ok(mode==='depth'&&newRows&&newPlan.scope==='PHASE3_PROPOSED_NEW_TRAIN_ONLY_RGB_DEPTH_LOCAL_ONLY_NOT_RUN');
+  assert.notEqual(path.resolve(continuationDir),out);assert.equal(fileHash(await fs.readFile(newPlanPath)),'7e27f8891d81246fdcce1709984445679c56ecf810c135414768617ecc2089d8');
+  const raw=await fs.readFile(path.join(continuationDir,'failed-metadata.json')),journalRaw=await fs.readFile(path.join(continuationDir,'journal.json'));
+  assert.equal(fileHash(raw),'65944f8425bc81ac3e8ec65c7bac4134962220a0c4393144c6287dc969419858');
+  assert.equal(fileHash(journalRaw),'9312b5fdc6ff7f8db5730b74e42faf2335c1a895fde387cfc011b6e33678e85f');
+  const partial=JSON.parse(raw), journal=JSON.parse(journalRaw);
+  assert.equal(partial.complete,false);assert.equal(journal.complete,false);assert.equal(partial.frames.length,14);assert.deepEqual(partial.frames,journal.frames);assert.equal(partial.errors.length,0);
+  assert.equal(fileHash(await fs.readFile(path.join(continuationDir,'pose-plan.json'))),newPlan.source_pose_plan_sha256);
+  const seen=new Set(partial.frames.map(f=>f.pose.id));assert.equal(seen.size,14);
+  for(const f of partial.frames){assert.deepEqual(f.pose,newRows.find(r=>r.id===f.pose.id));assert.equal(f.pose.split,'train');assert.equal(fileHash(await fs.readFile(path.join(continuationDir,f.file))),f.sha256);assert.equal(fileHash(await fs.readFile(path.join(continuationDir,f.depth.file))),f.depth.sha256);assert.equal(f.rightsAudit.rejected.length??f.rightsAudit.rejected,0);assert.equal(f.backdropAudit.remainingStreetPhotoMaterialReferences,0);}
+  const missing=newRows.filter(r=>!seen.has(r.id)).map(r=>r.id).sort();assert.deepEqual(missing,['c39-a2','c39-a3']);
+  assert.equal(partial.frames[0].pose.id,'c08-a1');
+  continuation={partial,partialMetadataSha256:fileHash(raw),partialJournalSha256:fileHash(journalRaw),missing,overlap:partial.frames[0]};
+}
+
 await fs.mkdir(out, { recursive:true });
 assert.ok(!(await fs.readdir(out)).some(f=>f.endsWith('.png')||f==='journal.json'||f==='capture-metadata.json'),'Output already contains dataset evidence; choose a fresh folder');
 const start=Date.now();
@@ -313,6 +332,7 @@ try {
       assert.equal(poses.length,16);assert.equal(new Set(poses.map(p=>p.centerId)).size,8);
       assert.ok(poses.every(p=>p.split==='train'&&!excluded.has(p.centerId)));
       for(const pose of poses)assert.deepEqual(pose,newRows.find(r=>r.id===pose.id));
+      if(continuation){ const requested=[continuation.overlap.pose.id,...continuation.missing];poses=requested.map(id=>poses.find(p=>p.id===id));assert.deepEqual(poses.map(p=>p.id),requested); }
     }else{
       poses=poses.filter(p=>exact.includes(p.centerId)&&p.id.endsWith(alternateRows?'-a2':'-a0'));assert.equal(poses.length,12);assert.ok(poses.every(p=>p.split==='train'));
     }
@@ -321,7 +341,7 @@ try {
       for(const pose of poses){const {prior_rgb_sha256,...expected}=alternateRows.find(r=>r.id===pose.id);assert.deepEqual(pose,expected);assert.match(prior_rgb_sha256,/^[a-f0-9]{64}$/);}
     }
   }
-  for(const pose of poses){assert.ok(Date.now()<deadline,'Bounded smoke time limit');await capture(pose.id,pose);}
+  for(const pose of poses){assert.ok(Date.now()<deadline,'Bounded smoke time limit');const f=await capture(pose.id,pose);if(continuation&&pose.id===continuation.overlap.pose.id){const old=continuation.overlap;assert.equal(f.sha256,old.sha256,'Cross-session overlap RGB differs');assert.equal(f.depth.sha256,old.depth.sha256,'Cross-session overlap depth differs');for(const k of ['pose','K','c2wOpenCV','w2cOpenCV','c2wOpenGL','w2cOpenGL','projection','lights','shaderInfo','rightsAudit','backdropAudit','near','far','timeOfDay','preset'])assert.deepEqual(f[k],old[k],`Cross-session overlap ${k} differs`);}}
   const again=await capture('repeat-'+poses[0].id,poses[0]);assert.equal(again.sha256,frames[0].sha256,'Repeat capture differed');if(mode==='depth')assert.equal(again.depth.sha256,frames[0].depth.sha256,'Repeat depth differed');
   const sig=JSON.stringify(frames[0].lights);assert.ok(frames.every(f=>JSON.stringify(f.lights)===sig&&f.timeOfDay==='noon'&&f.backdropAudit.remainingStreetPhotoMaterialReferences===0));
   assert.equal(new Set(frames.slice(0,-1).map(f=>f.sha256)).size,poses.length,'duplicate view render');
@@ -330,8 +350,8 @@ try {
   assert.equal(assets.length,0,'Imported model response received');
   assert.equal(deniedLocalRequests.length,0,'Unexpected local asset request; review sources: '+JSON.stringify(deniedLocalRequests));
   completed=true;
-  await fs.writeFile(path.join(out,'capture-metadata.json'),JSON.stringify({version:3,rightsGate:HOLD,deniedLocalRequests,head:gitHead,sceneSha256,qaScriptSha256,mode,planSha256,neutralAudit,restoredBackdropAudit:restored,elapsedMs:Date.now()-start,uniqueFrames:poses.length,training:poses.filter(p=>p.split==='train').length,heldOut:poses.filter(p=>p.split==='holdout').length,repeatQAOnly:1,convention:'row-major matrices; Three/OpenGL -Z forward,+Y up; OpenCV +Z forward,+Y down; right-handed model world metres; pixels measured from top-left image edges, no distortion',source:'native existing WebGL draw buffer PNG at native size; no UI screenshot/rescale; QA-only original proxy furniture, generated solid maps, neutral backdrop, fixed Noon; scene rights HOLD',frames,errors,assets,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));
+  await fs.writeFile(path.join(out,'capture-metadata.json'),JSON.stringify({version:3,rightsGate:HOLD,deniedLocalRequests,head:gitHead,sceneSha256,qaScriptSha256,mode,planSha256,continuation:continuation?{partialMetadataSha256:continuation.partialMetadataSha256,partialJournalSha256:continuation.partialJournalSha256,missing:continuation.missing,overlapId:continuation.overlap.pose.id,overlapRgbSha256:continuation.overlap.sha256,overlapDepthSha256:continuation.overlap.depth.sha256,crossSessionOverlapExact:true}:null,neutralAudit,restoredBackdropAudit:restored,elapsedMs:Date.now()-start,uniqueFrames:poses.length,training:poses.filter(p=>p.split==='train').length,heldOut:poses.filter(p=>p.split==='holdout').length,repeatQAOnly:1,convention:'row-major matrices; Three/OpenGL -Z forward,+Y up; OpenCV +Z forward,+Y down; right-handed model world metres; pixels measured from top-left image edges, no distortion',source:'native existing WebGL draw buffer PNG at native size; no UI screenshot/rescale; QA-only original proxy furniture, generated solid maps, neutral backdrop, fixed Noon; scene rights HOLD',frames,errors,assets,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));
   await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({complete:true,frames:frames.length,elapsedMs:Date.now()-start},null,2));
   ws.close();
-}finally{if(!completed){await fs.writeFile(path.join(out,'failed-metadata.json'),JSON.stringify({mode,complete:false,elapsedMs:Date.now()-start,frames,errors,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));}chrome.kill();await server.close();}
+}finally{if(!completed){await fs.writeFile(path.join(out,'failed-metadata.json'),JSON.stringify({mode,complete:false,elapsedMs:Date.now()-start,frames,errors,assets,deniedLocalRequests,sceneSha256,qaScriptSha256,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));}chrome.kill();await server.close();}
 
