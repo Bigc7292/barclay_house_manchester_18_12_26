@@ -1,3 +1,4 @@
+import { createInitialLightReview, initialLightReviewFlags, type InitialLightReview } from '../three/lowerGfInitialLightReview';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -191,6 +192,9 @@ export function ThreeLowerGfViewer({
     const host = containerRef.current;
     if (!host) return;
 
+    const lightReviewFlags = initialLightReviewFlags(import.meta.env.DEV, window.location.hostname, window.location.search);
+    let lightReview: InitialLightReview | null = null;
+    let coalescedReleaseRender = () => {};
     setReady(false);
     let disposed = false;
     let initRafId = 0;
@@ -268,6 +272,10 @@ export function ThreeLowerGfViewer({
       );
       renderer.shadowMap.enabled = !isSoftwareGl;
       renderer.shadowMap.type = THREE.PCFShadowMap;
+      if (lightReviewFlags.trace && !isSoftwareGl) {
+        lightReview = createInitialLightReview({ enabled: lightReviewFlags.enabled, onRelease: () => coalescedReleaseRender() });
+        Object.defineProperty(renderer.domElement, '__bhInitialLightReview', { value: lightReview });
+      }
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -275,6 +283,7 @@ export function ThreeLowerGfViewer({
       host.appendChild(renderer.domElement);
 
       const onContextLost = (e: Event) => {
+        lightReview?.cancel();
         e.preventDefault();
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
@@ -339,8 +348,9 @@ export function ThreeLowerGfViewer({
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: () => { lightReview?.texture(); requestRender(); },
+      onAsyncAssetLoaded: () => { lightReview?.asset(); requestRender(); },
+      initialLightReview: lightReview,
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
@@ -535,7 +545,14 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
-      renderer.render(scene, camera);
+      if (lightReview) {
+        lightReview.beforeRender();
+        let points = 0;
+        scene.traverseVisible(o => { if ((o as THREE.PointLight).isPointLight && o.layers.test(camera.layers)) points++; });
+        const t = performance.now();
+        renderer.render(scene, camera);
+        lightReview.recordRender({ t, ms: performance.now()-t, points, programs:renderer.info.programs?.length??0, calls:renderer.info.render.calls, triangles:renderer.info.render.triangles, textures:renderer.info.memory.textures });
+      } else renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -606,6 +623,15 @@ export function ThreeLowerGfViewer({
 
     const requestRender = () => {
       scheduleRenderFrame(false);
+    };
+    coalescedReleaseRender = () => { if (!disposed && sceneReady) requestRender(); };
+    const applyReviewedLampState = (...args: Parameters<typeof applyLampState>) => {
+      applyLampState(...args);
+      lightReview?.sync(args[0].id, args[0].light);
+    };
+    const applyReviewedTvState = (...args: Parameters<typeof applyTvChannelState>) => {
+      applyTvChannelState(...args);
+      lightReview?.sync(args[0].id, args[0].bounceLight);
     };
 
     controls.addEventListener('change', requestRender);
@@ -755,7 +781,7 @@ export function ThreeLowerGfViewer({
       const lampsDefaultOn = effectiveKey === 'golden' || effectiveKey === 'night';
       for (const lh of resources.lampHandles) {
         if (!lh.manualOverride) {
-          applyLampState(lh, lampsDefaultOn);
+          applyReviewedLampState(lh, lampsDefaultOn);
         }
       }
       syncInteractiveUi();
@@ -961,7 +987,7 @@ export function ThreeLowerGfViewer({
       const targets = tvs.length ? tvs : resources.tvHandles;
       if (!targets.length) return;
       const nextCh = nextTvChannel(targets[0].channel);
-      for (const t of targets) applyTvChannelState(t, nextCh);
+      for (const t of targets) applyReviewedTvState(t, nextCh);
       setTvChannel(nextCh);
       requestRender();
       showHint(`TV · ${TV_CHANNEL_LABELS[nextCh]}`);
@@ -981,7 +1007,7 @@ export function ThreeLowerGfViewer({
       const nextOn = !targets.some((l) => l.on);
       for (const l of targets) {
         l.manualOverride = true;
-        applyLampState(l, nextOn);
+        applyReviewedLampState(l, nextOn);
       }
       setLampsOn(nextOn);
       requestRender();
@@ -1048,7 +1074,7 @@ export function ThreeLowerGfViewer({
           resources.tvHandles[0];
         if (tv) {
           const nextCh = nextTvChannel(tv.channel);
-          applyTvChannelState(tv, nextCh);
+          applyReviewedTvState(tv, nextCh);
           syncInteractiveUi();
           requestRender();
           showHint(`${tv.label} · ${TV_CHANNEL_LABELS[nextCh]}`);
@@ -1058,7 +1084,7 @@ export function ThreeLowerGfViewer({
         const lamp = resources.lampHandles.find((l) => l.id === resolved.interactiveId);
         if (lamp) {
           lamp.manualOverride = true;
-          applyLampState(lamp, !lamp.on);
+          applyReviewedLampState(lamp, !lamp.on);
           syncInteractiveUi();
           requestRender();
           showHint(`${lamp.label} turned ${lamp.on ? 'on' : 'off'}`);
@@ -1430,6 +1456,7 @@ export function ThreeLowerGfViewer({
       try {
         initScene();
       } catch (err) {
+        lightReview?.cancel();
         if (!disposed) {
           setWebglError(
             `Could not initialize Lower Ground Floor 3D scene (${err instanceof Error ? err.message : 'unknown error'}).`
@@ -1440,6 +1467,7 @@ export function ThreeLowerGfViewer({
 
     return () => {
       disposed = true;
+      lightReview?.cancel();
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
     };
