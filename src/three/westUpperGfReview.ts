@@ -1,8 +1,9 @@
 import type { ReviewAsset, ReviewManifest } from './externalFirstReview';
-// Detached existing-drawing review only, never implicit/default or native.
+// Scoped existing-drawing correction only in the verified standalone west route.
+// Default on after approval; explicit zero and malformed/duplicate values revert to prior, never Maps/native.
 export function westUpperGfReviewRequested(search:string,westReady:boolean){
  const f=new URLSearchParams(search).getAll('westUpperGfReview');
- return westReady&&f.length===1&&f[0]==='1';
+ return westReady&&(f.length===0||(f.length===1&&f[0]==='1'));
 }
 export const oldWall:ReviewAsset={url:'/review-west-corner/west-first-bay-wall-apertures-fixture.glb',bytes:519576,sha256:'82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa'};
 export const reviewWall:ReviewAsset={url:'/review-west-upper-gf/west-three-upper-gf-wall-v2.glb',bytes:570112,sha256:'9f11a472d0d11275d7a9b22f2adc0c0db4d634f5053d677dc736b1948727db78'};
