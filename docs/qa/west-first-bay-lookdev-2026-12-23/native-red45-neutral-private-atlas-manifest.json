@@ -1,0 +1,56 @@
+{
+  "status": "NEUTRAL_PRIVATE_ATLAS_DECODED_COPY_ONLY_NO_GAIN",
+  "neutralInputSHA": "b05c66e0167a4ebd0d0a167373c2d6829dee8cc3bbca0f466a40266b26252f67",
+  "neutralInputBytes": 22535028,
+  "neutralInputPrefix": 196096,
+  "candidateFilename": "native-scene-v3-red45-neutral-private-atlas-r1-619e5a00ba63.glb",
+  "candidateSHA": "619e5a00ba630ddd7a909dc8b2853f31e332cd5ac4e7e3b19405363b356a115f",
+  "candidateBytes": 23463032,
+  "candidatePrefix": 196220,
+  "remainingMarginAt196608": 388,
+  "exactRangeCeiling64KiB": 196608,
+  "inputBinPrefixBytes": 22338932,
+  "inputBinPrefixSHA": "fbb576e5e2cc47a382504e647bc7961de6fdb6d85ba3f9526be61dc7abe7eae0",
+  "p1SelectedMesh": 9,
+  "p1SelectedPrimitive": 7,
+  "p1SelectedMaterialClone": 73,
+  "p1SelectedTriangleCount": 27,
+  "sourceAtlasTexture": 38,
+  "sourceAtlasImage": 20,
+  "sourceAtlasSHA": "3057a7df5d1514bc0ea3ecdbcb07d1810881ad05ef5171031cc8261034f3d690",
+  "sourceJPEGBytes": 278154,
+  "newPrivateTexture": 64,
+  "newPrivateImage": 46,
+  "newPrivateImageSHA": "2f83ad88ea044f9abf043ed6aee7dbada650c8c690a715fffe7fa21057844673",
+  "newPrivatePNGBytes": 927879,
+  "newPrivateBufferView": 635,
+  "dimensions": [
+    2048,
+    1024
+  ],
+  "decodedRGBPixelSHA": "29de39fca4efe879540f22d2322739c2e276c735c87ad07642f5ff9c3d676d92",
+  "RGBMode": true,
+  "JPEGColorMetadata": {
+    "JFIF_only": true,
+    "ICC": false,
+    "EXIF": false,
+    "gamma": false
+  },
+  "PNGColorMetadata": {
+    "ICC": false,
+    "sRGBChunk": false,
+    "gamma": false,
+    "chromaticities": false
+  },
+  "effectiveCoreGltfBaseColorTransfer": "sRGB by baseColorTexture semantic; actual native SDK decoder parity not tested",
+  "effectiveSamplerIndex": 1,
+  "effectiveSampler": {
+    "wrapS": 33071,
+    "wrapT": 33071,
+    "magFilter": 9729,
+    "minFilter": 9987
+  },
+  "colorGainApplied": false,
+  "maskEmbedded": false,
+  "noRouteOrWestChanges": true
+}

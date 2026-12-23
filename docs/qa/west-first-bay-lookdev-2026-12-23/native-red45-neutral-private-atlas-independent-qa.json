@@ -1,0 +1,49 @@
+{
+  "status": "PASS_NEUTRAL_PRIVATE_ATLAS_CORE_DECODED_PIXELS_ONLY_NATIVE_SDK_APPEARANCE_HOLD",
+  "candidateSHA": "619e5a00ba630ddd7a909dc8b2853f31e332cd5ac4e7e3b19405363b356a115f",
+  "candidateBytes": 23463032,
+  "candidatePrefix": 196220,
+  "remainingPrefixMargin": 388,
+  "unchangedNeutralBinPrefix": true,
+  "allMeshGeometryTupleDescriptorsExact": 157633,
+  "allActiveTrianglesExact": 155053,
+  "allOriginalProtectedMaterialsImagesTexturesSamplersExact": true,
+  "onlySelectedP1Material73NewTextureRef": true,
+  "privateTexture64OnlySelectedP1": [
+    [
+      9,
+      7,
+      27
+    ]
+  ],
+  "independentPNGRawDecodeCRCAndFilterProof": true,
+  "JPEGReferencePillowDecoderRGB_SHA": "29de39fca4efe879540f22d2322739c2e276c735c87ad07642f5ff9c3d676d92",
+  "privatePNGRGB_SHA": "29de39fca4efe879540f22d2322739c2e276c735c87ad07642f5ff9c3d676d92",
+  "pixelDiffMax": 0,
+  "pixelCount": 2097152,
+  "PNGChunks": [
+    [
+      "IHDR",
+      1
+    ],
+    [
+      "IDAT",
+      15
+    ],
+    [
+      "IEND",
+      1
+    ]
+  ],
+  "sourceJPEGMetadataKeys": [
+    "jfif",
+    "jfif_version",
+    "jfif_unit",
+    "jfif_density"
+  ],
+  "colorProfileParityCoreGltfSemantic": true,
+  "effectiveSamplerExact": true,
+  "actualNativeSDKDecodeVisualParityNotProved": true,
+  "noMaskOrGainApplied": true,
+  "noWestOrRouteChanges": true
+}

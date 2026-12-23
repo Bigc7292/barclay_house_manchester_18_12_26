@@ -1,0 +1,452 @@
+{
+  "status": "FINITE_LOCAL_MASK_SOURCE_PROOF_PASS_MIP_LEAKAGE_HOLD_NO_GAIN_APPLIED",
+  "candidateSHA": "619e5a00ba630ddd7a909dc8b2853f31e332cd5ac4e7e3b19405363b356a115f",
+  "p1SelectedMaterial": 73,
+  "sourceTriangleCount": 27,
+  "maskDimensions": [
+    2048,
+    1024
+  ],
+  "sourceRectangles": [
+    [
+      0,
+      1.177,
+      6.35,
+      19.62
+    ],
+    [
+      0,
+      4.15,
+      16.35,
+      16.8
+    ],
+    [
+      0,
+      4.15,
+      16.98,
+      17.44
+    ]
+  ],
+  "verticalAndHorizontalFeathersExactFd45": true,
+  "sourceLocalZPlane": 0.4,
+  "noMaskEmbeddedInGLB": true,
+  "grayscaleMaskArtifactsLocalOnly": {
+    "vertical": {
+      "sha256": "d37b4b0349fb0e9c345473b3a94b0d42ac54249d77693405b593e464e0cda69d",
+      "bytes": 7246,
+      "nonzeroTexels": 39904,
+      "max16": 65535
+    },
+    "horizontal": {
+      "sha256": "a7e3549efb382d37d69aae87173330133c3d4d7b545b728057c2b71fb8e34fc4",
+      "bytes": 5570,
+      "nonzeroTexels": 9763,
+      "max16": 65535
+    },
+    "union": {
+      "sha256": "66339e8869cef448d02a1a99800a2b5d0a1ebc545e24815cff5cbd6e91ec634d",
+      "bytes": 8742,
+      "nonzeroTexels": 46877,
+      "max16": 65535
+    }
+  },
+  "selectedTriangleCenterSamples": 112275,
+  "selectedMarkedTriangleCenterSamples": 46879,
+  "uniqueSelectedCenterTexels": 112275,
+  "uniqueMarkedCenterTexels": 46879,
+  "outsideSelectedCenterTexelsNonzero": 0,
+  "directTexelConflictCount": 0,
+  "directMaxConflict": 0.0,
+  "perTriangleCoverage": [
+    {
+      "ordinal": 184,
+      "trianglePixelCenters": 3775,
+      "analyticMarkedCenters": 1597,
+      "analyticUnmarkedCenters": 2178
+    },
+    {
+      "ordinal": 185,
+      "trianglePixelCenters": 1508,
+      "analyticMarkedCenters": 923,
+      "analyticUnmarkedCenters": 585
+    },
+    {
+      "ordinal": 186,
+      "trianglePixelCenters": 1289,
+      "analyticMarkedCenters": 485,
+      "analyticUnmarkedCenters": 804
+    },
+    {
+      "ordinal": 188,
+      "trianglePixelCenters": 358,
+      "analyticMarkedCenters": 70,
+      "analyticUnmarkedCenters": 288
+    },
+    {
+      "ordinal": 190,
+      "trianglePixelCenters": 2848,
+      "analyticMarkedCenters": 0,
+      "analyticUnmarkedCenters": 2848
+    },
+    {
+      "ordinal": 191,
+      "trianglePixelCenters": 230,
+      "analyticMarkedCenters": 16,
+      "analyticUnmarkedCenters": 214
+    },
+    {
+      "ordinal": 193,
+      "trianglePixelCenters": 351,
+      "analyticMarkedCenters": 8,
+      "analyticUnmarkedCenters": 343
+    },
+    {
+      "ordinal": 194,
+      "trianglePixelCenters": 232,
+      "analyticMarkedCenters": 9,
+      "analyticUnmarkedCenters": 223
+    },
+    {
+      "ordinal": 195,
+      "trianglePixelCenters": 1647,
+      "analyticMarkedCenters": 52,
+      "analyticUnmarkedCenters": 1595
+    },
+    {
+      "ordinal": 196,
+      "trianglePixelCenters": 465,
+      "analyticMarkedCenters": 5,
+      "analyticUnmarkedCenters": 460
+    },
+    {
+      "ordinal": 307,
+      "trianglePixelCenters": 1331,
+      "analyticMarkedCenters": 0,
+      "analyticUnmarkedCenters": 1331
+    },
+    {
+      "ordinal": 308,
+      "trianglePixelCenters": 7955,
+      "analyticMarkedCenters": 431,
+      "analyticUnmarkedCenters": 7524
+    },
+    {
+      "ordinal": 309,
+      "trianglePixelCenters": 10991,
+      "analyticMarkedCenters": 400,
+      "analyticUnmarkedCenters": 10591
+    },
+    {
+      "ordinal": 310,
+      "trianglePixelCenters": 1631,
+      "analyticMarkedCenters": 613,
+      "analyticUnmarkedCenters": 1018
+    },
+    {
+      "ordinal": 311,
+      "trianglePixelCenters": 4783,
+      "analyticMarkedCenters": 836,
+      "analyticUnmarkedCenters": 3947
+    },
+    {
+      "ordinal": 314,
+      "trianglePixelCenters": 26796,
+      "analyticMarkedCenters": 806,
+      "analyticUnmarkedCenters": 25990
+    },
+    {
+      "ordinal": 442,
+      "trianglePixelCenters": 1890,
+      "analyticMarkedCenters": 0,
+      "analyticUnmarkedCenters": 1890
+    },
+    {
+      "ordinal": 443,
+      "trianglePixelCenters": 2759,
+      "analyticMarkedCenters": 1033,
+      "analyticUnmarkedCenters": 1726
+    },
+    {
+      "ordinal": 444,
+      "trianglePixelCenters": 916,
+      "analyticMarkedCenters": 908,
+      "analyticUnmarkedCenters": 8
+    },
+    {
+      "ordinal": 445,
+      "trianglePixelCenters": 3238,
+      "analyticMarkedCenters": 2136,
+      "analyticUnmarkedCenters": 1102
+    },
+    {
+      "ordinal": 446,
+      "trianglePixelCenters": 399,
+      "analyticMarkedCenters": 399,
+      "analyticUnmarkedCenters": 0
+    },
+    {
+      "ordinal": 447,
+      "trianglePixelCenters": 18660,
+      "analyticMarkedCenters": 18589,
+      "analyticUnmarkedCenters": 71
+    },
+    {
+      "ordinal": 448,
+      "trianglePixelCenters": 3957,
+      "analyticMarkedCenters": 3414,
+      "analyticUnmarkedCenters": 543
+    },
+    {
+      "ordinal": 449,
+      "trianglePixelCenters": 1960,
+      "analyticMarkedCenters": 1917,
+      "analyticUnmarkedCenters": 43
+    },
+    {
+      "ordinal": 450,
+      "trianglePixelCenters": 7344,
+      "analyticMarkedCenters": 7317,
+      "analyticUnmarkedCenters": 27
+    },
+    {
+      "ordinal": 451,
+      "trianglePixelCenters": 3002,
+      "analyticMarkedCenters": 2967,
+      "analyticUnmarkedCenters": 35
+    },
+    {
+      "ordinal": 452,
+      "trianglePixelCenters": 1960,
+      "analyticMarkedCenters": 1948,
+      "analyticUnmarkedCenters": 12
+    }
+  ],
+  "maskApproximationMaxQuantizationError": 7.6293503409319285e-06,
+  "sampleGrid": "selected triangle base texel centers plus four quarter-texel offsets; outside analytic feather support only; overlapping triangle samples counted by triangle, no SDK sampling claim",
+  "unmarkedSamplePoints": 327442,
+  "unmarkedPointsByOffset": {
+    "0.0,0.0": 65396,
+    "-0.25,-0.25": 65380,
+    "0.25,-0.25": 65440,
+    "-0.25,0.25": 65582,
+    "0.25,0.25": 65644
+  },
+  "mipFilterModel": "box 2x2 averaged mip levels, GL clamp linear samples at finite points; half-level trilinear estimate from max channels conservative, not actual driver",
+  "levels": [
+    {
+      "level": 0,
+      "size": [
+        2048,
+        1024
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 2216,
+        "maxMask": 0.0019073777370870527,
+        "meanMask": 4.561432444364336e-06
+      }
+    },
+    {
+      "level": 1,
+      "size": [
+        1024,
+        512
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 6924,
+        "maxMask": 0.026050965133134964,
+        "meanMask": 0.00013373283552322703
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 6894,
+        "maxMask": 0.013025482566567482,
+        "meanMask": 6.914713398379568e-05
+      }
+    },
+    {
+      "level": 2,
+      "size": [
+        512,
+        256
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 19977,
+        "maxMask": 0.10333314259555963,
+        "meanMask": 0.0006643343103527773
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 19880,
+        "maxMask": 0.0646920538643473,
+        "meanMask": 0.00039903357293800214
+      }
+    },
+    {
+      "level": 3,
+      "size": [
+        256,
+        128
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 32644,
+        "maxMask": 0.25900103475242237,
+        "meanMask": 0.005508022885196711
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 32470,
+        "maxMask": 0.181167088673991,
+        "meanMask": 0.003086178597774744
+      }
+    },
+    {
+      "level": 4,
+      "size": [
+        128,
+        64
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 55530,
+        "maxMask": 0.5505648818379493,
+        "meanMask": 0.024382031949217134
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 55009,
+        "maxMask": 0.39440902881094075,
+        "meanMask": 0.014945027417206921
+      }
+    },
+    {
+      "level": 5,
+      "size": [
+        64,
+        32
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 114678,
+        "maxMask": 0.5094841601219767,
+        "meanMask": 0.03678450898596517
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 114460,
+        "maxMask": 0.5181275112565089,
+        "meanMask": 0.03058327046759115
+      }
+    },
+    {
+      "level": 6,
+      "size": [
+        32,
+        16
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 171664,
+        "maxMask": 0.4720250504635525,
+        "meanMask": 0.06317253346635689
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 171308,
+        "maxMask": 0.4887707866599553,
+        "meanMask": 0.049978521226161025
+      }
+    },
+    {
+      "level": 7,
+      "size": [
+        16,
+        8
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 225786,
+        "maxMask": 0.2929364468164227,
+        "meanMask": 0.06019051387510854
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 224654,
+        "maxMask": 0.3824807486399876,
+        "meanMask": 0.06168152367073271
+      }
+    },
+    {
+      "level": 8,
+      "size": [
+        8,
+        4
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.21859120394069054,
+        "meanMask": 0.11582864042383469
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.2557638253785566,
+        "meanMask": 0.08800957714947162
+      }
+    },
+    {
+      "level": 9,
+      "size": [
+        4,
+        2
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.09816128937487037,
+        "meanMask": 0.08575789317283444
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.150556704274994,
+        "meanMask": 0.10079326679833457
+      }
+    },
+    {
+      "level": 10,
+      "size": [
+        2,
+        1
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.03341095505930734,
+        "meanMask": 0.03341095505930735
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.06578612221708885,
+        "meanMask": 0.05958442411607089
+      }
+    },
+    {
+      "level": 11,
+      "size": [
+        1,
+        1
+      ],
+      "unmarkedSamplePoints": 327442,
+      "bilinearLeakage": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.01670547752965367,
+        "meanMask": 0.016705477529653675
+      },
+      "trilinearHalfFromPrevious": {
+        "nonzeroAbove1LSB": 327442,
+        "maxMask": 0.025058216294480507,
+        "meanMask": 0.025058216294480518
+      }
+    }
+  ],
+  "strictUnmarkedMipScopePASS": false,
+  "gainApplied": false,
+  "sourceOriginalAtlasUntouched": true,
+  "actualNativeSDKMipGenerationNotVerified": true
+}
