@@ -1,0 +1,677 @@
+{
+  "source": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+  "docs": "9e241651e0242aad1eb23a19aa73aea91d81afa7",
+  "indexSha": "d34ec613b6e14b8b90828c4a08dad2e371d23f8f9afd2c9a53b3fe0d649d5ed7",
+  "scope": "Local no-Google exact standalone Building only. No production, no native/G13 changes",
+  "assetLocks": {
+    "stage/plain.glb": {
+      "bytes": 17149972,
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4"
+    },
+    "stage/plain.ao.bin": {
+      "bytes": 138206,
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde"
+    },
+    "stage/plain.ao.json": {
+      "bytes": 1793,
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415"
+    },
+    "hybrid/project-side-rear-geometry-v4.glb": {
+      "bytes": 20245304,
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80"
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "bytes": 1093308,
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "bytes": 22511836,
+      "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03"
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "bytes": 2827832,
+      "sha": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636"
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "bytes": 2346812,
+      "sha": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe"
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "bytes": 233500,
+      "sha": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e"
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "bytes": 519576,
+      "sha": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa"
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "bytes": 2488,
+      "sha": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a"
+    }
+  },
+  "arms": [
+    {
+      "mode": "mobile",
+      "viewport": [
+        390,
+        844
+      ],
+      "status": "ACTUAL_SCOPE_PASS",
+      "steps": [
+        {
+          "id": "targeted-front-golden",
+          "status": "PASS",
+          "start": 1059,
+          "afterReady": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "golden",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 21716.299999998882
+          },
+          "feedbackMs": 21740,
+          "usableMs": 22305,
+          "patchStable": true,
+          "settledMs": 22984,
+          "screenshotSha": "28bc3c9fd9f07899e8860bcc78cf53db318838626f633433e798544c894f0eee",
+          "end": 25248,
+          "after": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "golden",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 24175.799999998882
+          }
+        },
+        {
+          "id": "front-night",
+          "status": "PASS",
+          "start": 25274,
+          "before": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "golden",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 24202.5
+          },
+          "afterReady": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "night",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 24499
+          },
+          "feedbackMs": 295,
+          "usableMs": 333,
+          "patchStable": true,
+          "settledMs": 813,
+          "trusted": true,
+          "screenshotSha": "1d53ee25db40ea2946d06aa02d57893c4f0634cc3ffacb81a8ef007c23bfd793",
+          "end": 26326,
+          "after": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "night",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 25253.599999999627
+          }
+        },
+        {
+          "id": "lighting-morning",
+          "status": "PASS",
+          "start": 26345,
+          "before": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "night",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 25273.599999999627
+          },
+          "afterReady": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "morning",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 25400.199999999255
+          },
+          "feedbackMs": 127,
+          "usableMs": 212,
+          "patchStable": true,
+          "settledMs": 1358,
+          "trusted": true,
+          "screenshotSha": "ae9e6bef55a1eea78e1d25dc1cf74d08bee2b421db945122dc4738b71c490940",
+          "end": 27980,
+          "after": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "morning",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 26907.39999999851
+          }
+        },
+        {
+          "id": "front-noon",
+          "status": "PASS",
+          "start": 28000,
+          "before": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "morning",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 26927.599999999627
+          },
+          "afterReady": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "noon",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 27025.199999999255
+          },
+          "feedbackMs": 98,
+          "usableMs": 110,
+          "patchStable": true,
+          "settledMs": 507,
+          "trusted": true,
+          "screenshotSha": "e2dd2511acd45161f84063217154d412dbbb5d7c0cac2127f65abe20a8dc88bf",
+          "end": 28780,
+          "after": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "noon",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 27708.299999998882
+          }
+        },
+        {
+          "id": "west-orbit",
+          "status": "PASS",
+          "start": 28801,
+          "before": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "noon",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 27789.599999999627
+          },
+          "feedbackMs": 250,
+          "visualChanged": true,
+          "trusted": true,
+          "usableMs": 335,
+          "patchStable": true,
+          "settledMs": 739,
+          "screenshotSha": "278447e13889fe6eb608fda48012e51511c8f88e4aa35b049e192b1d224a6680",
+          "end": 29996,
+          "after": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "noon",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 28925.39999999851
+          }
+        },
+        {
+          "id": "pinch-zoom",
+          "status": "PASS",
+          "start": 30019,
+          "before": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "noon",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 28991.699999999255
+          },
+          "feedbackMs": 236,
+          "visualChanged": true,
+          "trusted": true,
+          "usableMs": 319,
+          "patchStable": true,
+          "settledMs": 732,
+          "screenshotSha": "29a78f334962f1246ecf87d2ee85fd5cec673a92e62533641fb70c954553cf28",
+          "end": 31145,
+          "after": {
+            "space": "building",
+            "model": "project",
+            "preset": "front",
+            "tod": "noon",
+            "westFlag": null,
+            "canonicalOriginal": false,
+            "west": "ready",
+            "review": "ready",
+            "speed": "ready",
+            "ready": true,
+            "canvas": 1,
+            "native": false,
+            "rect": [
+              0,
+              79.5,
+              390,
+              765
+            ],
+            "fallback": false,
+            "bodyW": 390,
+            "viewW": 390,
+            "t": 30073.199999999255
+          }
+        }
+      ],
+      "requests": [
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/index-Di3QFHgG.js",
+          "bytes": 368578,
+          "sha256": "3fdcc28286e76d2ff0c8e276faaed0a1537db42cff9655942992ce096d60caa2",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/Exterior-D8f2U8Kh.js",
+          "bytes": 113490,
+          "sha256": "d721b4a623c7a4c8780246985255ca8fd311be38dbdf9101244174192a7defa8",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/nativeReplacement-B7YMGhvv.js",
+          "bytes": 5241,
+          "sha256": "6588b3a1f5df47263148fd45cedf7a54c6ce9a7857c9d67ad195d1204c12db8d",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/RoomEnvironment-UQPtuB_O.js",
+          "bytes": 683461,
+          "sha256": "cee9efd4488f296d1f995a24ad2a0df0f01786b461461b8561899e48549d37da",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "stage/plain.ao.bin",
+          "bytes": 138206,
+          "sha256": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "stage/plain.ao.json",
+          "bytes": 1793,
+          "sha256": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "stage/plain.glb",
+          "bytes": 17149972,
+          "sha256": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "hybrid/side-rear-geometry-overlay.glb",
+          "bytes": 1093308,
+          "sha256": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/westCornerReviewManifest-0V7LLWpJ.js",
+          "bytes": 90330,
+          "sha256": "ef852131d792798c164e93525b8c470643e8fc46563cd4286b867a85187aaea8",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/reviewTextureSpeed-Bhhhb8HQ.js",
+          "bytes": 9058,
+          "sha256": "e0dc3603f3c1b0a2179df897571abc4d9f6341d6c34436ebb4882b2d78e4eadb",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-speed/addons/frontarch-wfg10-review-overlay.glb",
+          "bytes": 161848,
+          "sha256": "077375ce5210b4a0e2b69d19fe3943fa1c00e22d33a0d8878fae87df329df745",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-external-first/west-escape-rigid-shift-review.glb",
+          "bytes": 202508,
+          "sha256": "932a3e6de453ee910939dd51b7543042bbfdb74f14ca8ddd1941c22540efd2ae",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-speed/addons/east-return-overlay.glb",
+          "bytes": 232240,
+          "sha256": "b646e2d23d30edc5f5a4f2fe3d47918c783b127e6ba896fbe2649e585da8240c",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-speed/addons/upper-registration-e1-v3.glb",
+          "bytes": 2768244,
+          "sha256": "4333d8053d65ed65b59eea008bc47eb9a25235ef69fd41dc64f6442a1f6ae144",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-external-first/upper-coping-registration-addon.glb",
+          "bytes": 15028,
+          "sha256": "c272cfdbaec1ce1c745bac737c969b2feb5a0c107234340977d43a891b475b19",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-external-first/entrance-pillars-review-overlay.glb",
+          "bytes": 1218420,
+          "sha256": "13af0a9c6848aa6f6b1a3288bbb12f84fecaffce11ef082553ec16dea569a0b3",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-speed/addons/frontarch-five-arches.glb",
+          "bytes": 803964,
+          "sha256": "57b352f42316b5fca65b0b28de4004888a7fab5d1e7279fb7ab037b93f203cb5",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+          "bytes": 519576,
+          "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-west-corner/west-slab-coincident-side-correction.glb",
+          "bytes": 2488,
+          "sha256": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+          "bytes": 2346812,
+          "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-west-corner/west-corner-safe-raised-trim.glb",
+          "bytes": 233500,
+          "sha256": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "review-west-corner/west-corner-registered-fixture-glazing.glb",
+          "bytes": 2827832,
+          "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+          "status": 200
+        },
+        {
+          "phase": "targeted-front-golden",
+          "path": "assets/westCornerMasonryReview-DpIsUir2.js",
+          "bytes": 10790,
+          "sha256": "a7759374aa408bd184976decf0e692cde467866ebc873c605c50b23b27d86156",
+          "status": 200
+        }
+      ],
+      "errors": [
+        {
+          "phase": "targeted-front-golden",
+          "kind": "console-error",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "blockedExternal": [
+        "fonts.googleapis.com"
+      ],
+      "nativeTraffic": 0,
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "health": "PASS",
+      "contextClosed": true,
+      "browserClosed": true,
+      "elapsed": 32695
+    }
+  ],
+  "status": "TARGETED_MOBILE_PHASE_PASS_PENDING_VISUAL_QA"
+}
