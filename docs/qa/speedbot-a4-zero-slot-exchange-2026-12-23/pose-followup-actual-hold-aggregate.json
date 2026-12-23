@@ -1,0 +1,614 @@
+{
+  "status": "HOLD_BOTH_BASELINES_STOPPED_NO_CANDIDATE",
+  "runtime": "685c0b439ed1100b9cd70d36d099c1cd13aedfe2",
+  "devices": {
+    "desktop": {
+      "status": "HOLD",
+      "reason": "page.evaluate: Target page, context or browser has been closed",
+      "elapsed": 240867,
+      "readyWall": 16929,
+      "firstUsableNavigationMs": 75638,
+      "fullDrawNavigationMs": 133369,
+      "terminalWall": 133296,
+      "terminalDraw": {
+        "t": 86747.80000000075,
+        "ms": 36616.599999997765,
+        "points": 20,
+        "programs": 115,
+        "calls": 980,
+        "triangles": 2266645,
+        "textures": 121,
+        "assets": 177,
+        "textureCallbacks": 5,
+        "terminal": 15,
+        "held": 0,
+        "released": true,
+        "exchangeBorrowed": false
+      },
+      "early": {
+        "look": {
+          "outcome": "observed"
+        },
+        "tv": {
+          "outcome": "observed",
+          "at": 76862.60000000149,
+          "assets": 120,
+          "executed": true,
+          "inputEvent": {
+            "name": "click",
+            "t": 81015,
+            "trusted": true
+          }
+        },
+        "return": {
+          "outcome": "observed",
+          "offClick": 86658,
+          "terminal": 86747.19999999925,
+          "exchange": null
+        },
+        "lamp": {
+          "outcome": "censored",
+          "reason": "all fixtures terminal before this opportunity",
+          "at": 127815.80000000075,
+          "assets": 177
+        }
+      },
+      "errors": [
+        {
+          "phase": "startup",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "runtime": "685c0b439ed1100b9cd70d36d099c1cd13aedfe2",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "candidateSkipped": "Original did not meet strict full-scope readiness/actions; no automatic exploratory retry.",
+      "raw_sha256": "153a3fb0d0f210996f74117ad69c6c3fc4a603662e34d46b936907e46c00ae70",
+      "raw_bytes": 990470,
+      "screens": [
+        {
+          "id": "early-walk-look",
+          "sha": "459fe9a6fd9ca42719a82a47980a0273573bcb7e29822d3f39db753b80efec7d",
+          "bytes": 991473
+        },
+        {
+          "id": "early-tv-off",
+          "sha": "cdf7ead805a884cdf848b612f731de750d88fb3085c43439bceaaf243c0b2911",
+          "bytes": 1004190
+        },
+        {
+          "id": "settled-lounge",
+          "sha": "223a251512289b870f6bc7502e62eecf446d3c58b1b50ec659b46a8a8cea64c6",
+          "bytes": 1002559
+        },
+        {
+          "id": "settled-fixed-lounge",
+          "sha": "08aa65716977b200c8aba9df8db228fbf2be572f90b5dde3ca9217f63497ce8d",
+          "bytes": 1073061
+        },
+        {
+          "id": "walk-look",
+          "sha": "ad54552e9a0c68ad052fe8f4ead6912ac37942ab19db5926574592a976efc43c",
+          "bytes": 966636
+        },
+        {
+          "id": "walk-move-release",
+          "sha": "b1d5ff2d8a3f3c67159f9624abcd8e7ce99738ba05ec65c3a37874857bd2b3a8",
+          "bytes": 831874
+        },
+        {
+          "id": "lounge-reset",
+          "sha": "cf29c8b0b82c42cb1c3a74176592bd67c2b6531ad7bb881219c167e4fbbcf0f0",
+          "bytes": 1073066
+        },
+        {
+          "id": "settled-tv-on",
+          "sha": "8337a952f3de5b342bf6f765e4245e67e3696ad4177670a6765bce1448375fe0",
+          "bytes": 1087180
+        },
+        {
+          "id": "settled-tv-off",
+          "sha": "b6032d3dc1c88a4f71f602b1e8bb16a86d4e77aac0a0e8583c39e474f33c1d44",
+          "bytes": 1073266
+        },
+        {
+          "id": "settled-lamp-on",
+          "sha": "9ed5dd1a7f233ab9f1917d3ea5467e20521da7ffb7620ce27203162a4eb40696",
+          "bytes": 1096693
+        },
+        {
+          "id": "settled-lamp-off",
+          "sha": "9369d61b4a71340672e236774edf7c1cb5beeae35eaef501b1aa6ddc80f8a018",
+          "bytes": 1072573
+        },
+        {
+          "id": "curtains-close",
+          "sha": "d6c100773556220d1584f1e026b4ab05ea4190220024846e8244badb01418d6e",
+          "bytes": 1028180
+        },
+        {
+          "id": "curtains-open",
+          "sha": "354a884d97f3feaee90164f65ca97db308f4fab6e8e0f7c8a0d269c81ec3acb8",
+          "bytes": 1072800
+        },
+        {
+          "id": "night",
+          "sha": "6c46c2dd527f84dff27fc0c3dfbde4879fb6031e36d9edc2d2e5050c3d6c564b",
+          "bytes": 931394
+        },
+        {
+          "id": "noon",
+          "sha": "412cbbc8547feba37ace828ed9394958a63ac23bfb061b5a978d53ae38ce2fe3",
+          "bytes": 1073391
+        },
+        {
+          "id": "bathroom-mirror",
+          "sha": "e74a656152290123b047556b7e3aa0c39e441e363bb49d43b3972532cdba72a4",
+          "bytes": 785877
+        },
+        {
+          "id": "bath-door-aim-open",
+          "sha": "cfef5d4b79010ee892b519c7455dc68c573ec28104eac414cec58e4d89f132e9",
+          "bytes": 573666
+        },
+        {
+          "id": "door-close",
+          "sha": "a4f685ae57bd243d7090b25d68000a7e5f1139d3f2588ff69740a70d64fb7d6f",
+          "bytes": 565321
+        },
+        {
+          "id": "bath-door-aim-closed",
+          "sha": "ee5d61d92d9baf78ab2fd5b0c9b068910ed2071ac785f8d78aa89ff82e132754",
+          "bytes": 348152
+        },
+        {
+          "id": "door-open",
+          "sha": "aac24eb9e611aea2ef14561531ef1b8b4709a31cbc81124b69d20ca144a48a23",
+          "bytes": 495393
+        }
+      ],
+      "asset_identity_count": 144,
+      "actions": [
+        {
+          "id": "early-walk-look",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 55841,
+          "captureWall": 76407,
+          "trustedInputs": 3,
+          "screenshotSha": "459fe9a6fd9ca42719a82a47980a0273573bcb7e29822d3f39db753b80efec7d",
+          "stable_pose_observed": false,
+          "before_pose_seq": 8,
+          "after_pose_seq": 39,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "early-tv-on",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 2650,
+          "captureWall": 83830,
+          "trustedInputs": 3,
+          "screenshotSha": null,
+          "stable_pose_observed": false,
+          "before_pose_seq": 50,
+          "after_pose_seq": 57,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "early-tv-off",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 43513,
+          "captureWall": 128562,
+          "trustedInputs": 9,
+          "screenshotSha": "cdf7ead805a884cdf848b612f731de750d88fb3085c43439bceaaf243c0b2911",
+          "stable_pose_observed": false,
+          "before_pose_seq": 57,
+          "after_pose_seq": 65,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "settled-fixed-lounge",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 2384,
+          "captureWall": 138901,
+          "trustedInputs": 3,
+          "screenshotSha": "08aa65716977b200c8aba9df8db228fbf2be572f90b5dde3ca9217f63497ce8d",
+          "stable_pose_observed": true,
+          "before_pose_seq": 65,
+          "after_pose_seq": 82,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "walk-look",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1045,
+          "captureWall": 142197,
+          "trustedInputs": 3,
+          "screenshotSha": "ad54552e9a0c68ad052fe8f4ead6912ac37942ab19db5926574592a976efc43c",
+          "stable_pose_observed": true,
+          "before_pose_seq": 82,
+          "after_pose_seq": 94,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "walk-move-release",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1976,
+          "captureWall": 146167,
+          "trustedInputs": 2,
+          "screenshotSha": "b1d5ff2d8a3f3c67159f9624abcd8e7ce99738ba05ec65c3a37874857bd2b3a8",
+          "stable_pose_observed": true,
+          "before_pose_seq": 94,
+          "after_pose_seq": 121,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "lounge-reset",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1214,
+          "captureWall": 149658,
+          "trustedInputs": 3,
+          "screenshotSha": "cf29c8b0b82c42cb1c3a74176592bd67c2b6531ad7bb881219c167e4fbbcf0f0",
+          "stable_pose_observed": true,
+          "before_pose_seq": 121,
+          "after_pose_seq": 146,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "settled-tv-on",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 183,
+          "captureWall": 152044,
+          "trustedInputs": 3,
+          "screenshotSha": "8337a952f3de5b342bf6f765e4245e67e3696ad4177670a6765bce1448375fe0",
+          "stable_pose_observed": true,
+          "before_pose_seq": 146,
+          "after_pose_seq": 147,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "settled-tv-off",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 577,
+          "captureWall": 154932,
+          "trustedInputs": 9,
+          "screenshotSha": "b6032d3dc1c88a4f71f602b1e8bb16a86d4e77aac0a0e8583c39e474f33c1d44",
+          "stable_pose_observed": true,
+          "before_pose_seq": 147,
+          "after_pose_seq": 150,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "settled-lamp-on",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 243,
+          "captureWall": 157540,
+          "trustedInputs": 3,
+          "screenshotSha": "9ed5dd1a7f233ab9f1917d3ea5467e20521da7ffb7620ce27203162a4eb40696",
+          "stable_pose_observed": true,
+          "before_pose_seq": 150,
+          "after_pose_seq": 151,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "settled-lamp-off",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 223,
+          "captureWall": 160180,
+          "trustedInputs": 3,
+          "screenshotSha": "9369d61b4a71340672e236774edf7c1cb5beeae35eaef501b1aa6ddc80f8a018",
+          "stable_pose_observed": true,
+          "before_pose_seq": 151,
+          "after_pose_seq": 152,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "curtains-close",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1699,
+          "captureWall": 164480,
+          "trustedInputs": 3,
+          "screenshotSha": "d6c100773556220d1584f1e026b4ab05ea4190220024846e8244badb01418d6e",
+          "stable_pose_observed": true,
+          "before_pose_seq": 152,
+          "after_pose_seq": 163,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "curtains-open",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1659,
+          "captureWall": 168645,
+          "trustedInputs": 3,
+          "screenshotSha": "354a884d97f3feaee90164f65ca97db308f4fab6e8e0f7c8a0d269c81ec3acb8",
+          "stable_pose_observed": true,
+          "before_pose_seq": 163,
+          "after_pose_seq": 173,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "night",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 486,
+          "captureWall": 171552,
+          "trustedInputs": 3,
+          "screenshotSha": "6c46c2dd527f84dff27fc0c3dfbde4879fb6031e36d9edc2d2e5050c3d6c564b",
+          "stable_pose_observed": true,
+          "before_pose_seq": 173,
+          "after_pose_seq": 174,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "noon",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 370,
+          "captureWall": 174452,
+          "trustedInputs": 3,
+          "screenshotSha": "412cbbc8547feba37ace828ed9394958a63ac23bfb061b5a978d53ae38ce2fe3",
+          "stable_pose_observed": true,
+          "before_pose_seq": 174,
+          "after_pose_seq": 175,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "bathroom-mirror",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 33763,
+          "captureWall": 211114,
+          "trustedInputs": 3,
+          "screenshotSha": "e74a656152290123b047556b7e3aa0c39e441e363bb49d43b3972532cdba72a4",
+          "stable_pose_observed": true,
+          "before_pose_seq": 175,
+          "after_pose_seq": 189,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "bath-door-aim-open",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 8775,
+          "captureWall": 222003,
+          "trustedInputs": 3,
+          "screenshotSha": "cfef5d4b79010ee892b519c7455dc68c573ec28104eac414cec58e4d89f132e9",
+          "stable_pose_observed": true,
+          "before_pose_seq": 189,
+          "after_pose_seq": 201,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "door-close",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1720,
+          "captureWall": 225927,
+          "trustedInputs": 3,
+          "screenshotSha": "a4f685ae57bd243d7090b25d68000a7e5f1139d3f2588ff69740a70d64fb7d6f",
+          "stable_pose_observed": true,
+          "before_pose_seq": 201,
+          "after_pose_seq": 219,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "bath-door-aim-closed",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1053,
+          "captureWall": 229095,
+          "trustedInputs": 3,
+          "screenshotSha": "ee5d61d92d9baf78ab2fd5b0c9b068910ed2071ac785f8d78aa89ff82e132754",
+          "stable_pose_observed": true,
+          "before_pose_seq": 219,
+          "after_pose_seq": 231,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "door-open",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 1767,
+          "captureWall": 233225,
+          "trustedInputs": 3,
+          "screenshotSha": "aac24eb9e611aea2ef14561531ef1b8b4709a31cbc81124b69d20ca144a48a23",
+          "stable_pose_observed": true,
+          "before_pose_seq": 231,
+          "after_pose_seq": 246,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "exit-walk",
+          "status": "HOLD",
+          "elapsed": null,
+          "captureWall": null,
+          "trustedInputs": null,
+          "screenshotSha": null,
+          "stable_pose_observed": false,
+          "before_pose_seq": 246,
+          "after_pose_seq": null,
+          "after_fp": null,
+          "after_flying": null
+        }
+      ]
+    },
+    "mobile": {
+      "status": "HOLD",
+      "reason": "STATE_HOLD settled-fixed-lounge",
+      "elapsed": 132807,
+      "readyWall": 20895,
+      "firstUsableNavigationMs": 41509,
+      "fullDrawNavigationMs": 84848,
+      "terminalWall": 85299,
+      "terminalDraw": {
+        "t": 47986.099999997765,
+        "ms": 28426.800000000745,
+        "points": 20,
+        "programs": 89,
+        "calls": 906,
+        "triangles": 2127459,
+        "textures": 102,
+        "assets": 177,
+        "textureCallbacks": 5,
+        "terminal": 15,
+        "held": 0,
+        "released": true,
+        "exchangeBorrowed": false
+      },
+      "early": {
+        "look": {
+          "outcome": "observed"
+        },
+        "tv": {
+          "outcome": "observed",
+          "at": 41532.699999999255,
+          "assets": 106,
+          "executed": true,
+          "inputEvent": {
+            "name": "click",
+            "t": 42240.599999997765,
+            "trusted": true
+          }
+        },
+        "return": {
+          "outcome": "censored-terminal-or-return-window",
+          "offClick": 76488.5,
+          "terminal": 47984.89999999851,
+          "exchange": null
+        },
+        "lamp": {
+          "outcome": "censored",
+          "reason": "all fixtures terminal before this opportunity",
+          "at": 80328.09999999776,
+          "assets": 177
+        }
+      },
+      "errors": [
+        {
+          "phase": "startup",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "runtime": "685c0b439ed1100b9cd70d36d099c1cd13aedfe2",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "candidateSkipped": "Original did not meet strict full-scope readiness/actions; no automatic exploratory retry.",
+      "raw_sha256": "e87d7a0fe07b07d49ae6f55e4af0b48b380a6c1c067111126297144ee7c44d26",
+      "raw_bytes": 866752,
+      "screens": [
+        {
+          "id": "early-walk-look",
+          "sha": "48488d0792a1bb273ab6b8ba642e231eca172655f9655b77f4401d1ab1a4a16d",
+          "bytes": 287664
+        },
+        {
+          "id": "early-tv-off",
+          "sha": "d748c019cd7df16a8740563756f47ed40eb53282e6f22ee331b8539775e38af5",
+          "bytes": 291378
+        },
+        {
+          "id": "settled-lounge",
+          "sha": "b962fc08ea28c5d4456e9794b009e178a4a9e4db53f8cb864bd1016c66353d00",
+          "bytes": 289963
+        }
+      ],
+      "asset_identity_count": 144,
+      "actions": [
+        {
+          "id": "early-walk-look",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 20310,
+          "captureWall": 42305,
+          "trustedInputs": 2,
+          "screenshotSha": "48488d0792a1bb273ab6b8ba642e231eca172655f9655b77f4401d1ab1a4a16d",
+          "stable_pose_observed": false,
+          "before_pose_seq": 13,
+          "after_pose_seq": 36,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "early-tv-on",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 3099,
+          "captureWall": 48283,
+          "trustedInputs": 3,
+          "screenshotSha": null,
+          "stable_pose_observed": false,
+          "before_pose_seq": 45,
+          "after_pose_seq": 60,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "early-tv-off",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 32300,
+          "captureWall": 81113,
+          "trustedInputs": 9,
+          "screenshotSha": "d748c019cd7df16a8740563756f47ed40eb53282e6f22ee331b8539775e38af5",
+          "stable_pose_observed": false,
+          "before_pose_seq": 63,
+          "after_pose_seq": 75,
+          "after_fp": true,
+          "after_flying": false
+        },
+        {
+          "id": "settled-fixed-lounge",
+          "status": "HOLD",
+          "elapsed": null,
+          "captureWall": null,
+          "trustedInputs": null,
+          "screenshotSha": null,
+          "stable_pose_observed": false,
+          "before_pose_seq": 75,
+          "after_pose_seq": null,
+          "after_fp": null,
+          "after_flying": null
+        }
+      ],
+      "last_returned_pose_seq": 75,
+      "last_returned_pose_t": 79661,
+      "last_trusted_input": {
+        "name": "click",
+        "t": 85205.59999999776,
+        "trusted": true
+      },
+      "last_returned_draw": {
+        "t": 77292.39999999851,
+        "ms": 2368.60000000149,
+        "points": 20,
+        "programs": 92,
+        "calls": 906,
+        "triangles": 2127459,
+        "textures": 104,
+        "assets": 177,
+        "textureCallbacks": 5,
+        "terminal": 15,
+        "held": 0,
+        "released": true,
+        "exchangeBorrowed": false
+      }
+    }
+  }
+}
