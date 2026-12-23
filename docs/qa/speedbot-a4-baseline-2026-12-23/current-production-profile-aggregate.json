@@ -1,0 +1,961 @@
+{
+  "status": "SIX_COLD_ACTUAL_SCENES_VISIBLE_BUILDING_WARM_PASS_INTERIOR_WARM_HOLD",
+  "commit": "c60fee6afbae6f871fb98ad945a7d87b94148cb9",
+  "deployment": "dpl_Bvz8sKBb7HckG8rgmbkgFyYbfetg",
+  "shell_sha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+  "alias_verified_before_after": true,
+  "arms": [
+    {
+      "kind": "building",
+      "device": "desktop",
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "status": "OBSERVED_PENDING_VISUAL",
+      "reason": null,
+      "elapsedWall": 12750,
+      "readyWall": 7520,
+      "firstCaptureWall": 7963,
+      "shellSha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "blockedExternal": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "cold",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "metricsReason": null,
+      "closed": true,
+      "readyState": {
+        "t": 7513.300000000745,
+        "space": "building",
+        "preset": "front",
+        "walk": null,
+        "model": "project",
+        "unit": null,
+        "tod": "noon",
+        "native": false,
+        "canvas": 1,
+        "canvasSize": [
+          1360,
+          801
+        ],
+        "ready": true,
+        "readySeen": 7356.199999999255,
+        "rafCount": 230,
+        "inputs": 0
+      },
+      "screens": [
+        {
+          "id": "cold-drawable",
+          "sha": "7bb343b6c0036003bdf30d6aa785ca9a55ddc30dd3c8d473819fc1caff38a732",
+          "bytes": 580026,
+          "width": 1360,
+          "height": 801,
+          "wall": 9621
+        },
+        {
+          "id": "warm-roof",
+          "sha": "1da5fd874862add8283bf393e028ceecfa9fb224e32816be4c87c9fca2f43260",
+          "bytes": 542970,
+          "width": 1360,
+          "height": 801,
+          "wall": 10181
+        },
+        {
+          "id": "warm-front-return",
+          "sha": "7bb343b6c0036003bdf30d6aa785ca9a55ddc30dd3c8d473819fc1caff38a732",
+          "bytes": 580026,
+          "width": 1360,
+          "height": 801,
+          "wall": 10584
+        },
+        {
+          "id": "explicit-zoom-in",
+          "sha": "4b5df23a0da867d838a05500169e4e365b99dd9859fb0d4334653f29dddf3203",
+          "bytes": 712200,
+          "width": 1360,
+          "height": 801,
+          "wall": 11294
+        },
+        {
+          "id": "explicit-zoom-out",
+          "sha": "0a957baddbff838327404c54e16ada0ca9e5d6162cdb38e4af089239e625d48b",
+          "bytes": 579938,
+          "width": 1360,
+          "height": 801,
+          "wall": 11701
+        }
+      ],
+      "raw_report_sha": "b044894b22ce3bedc76c1da4bc0ba312171e27b9468c33fedd121d9f88a3d856",
+      "raw_report_bytes": 45703,
+      "response_count": 27,
+      "cold_capture_visual_observed": true,
+      "actions": [
+        {
+          "id": "warm-roof",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 16.800000000745058,
+          "clickToTwoRafMs": 52,
+          "clickToCaptureUpperMs": 549,
+          "click": 8041.39999999851,
+          "capture": {
+            "id": "warm-roof",
+            "sha": "1da5fd874862add8283bf393e028ceecfa9fb224e32816be4c87c9fca2f43260",
+            "bytes": 542970,
+            "width": 1360,
+            "height": 801,
+            "wall": 10181
+          },
+          "actual_route_preset": "roof",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "warm-front-return",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 19.100000001490116,
+          "clickToTwoRafMs": 42,
+          "clickToCaptureUpperMs": 396,
+          "click": 8568.199999999255,
+          "capture": {
+            "id": "warm-front-return",
+            "sha": "7bb343b6c0036003bdf30d6aa785ca9a55ddc30dd3c8d473819fc1caff38a732",
+            "bytes": 580026,
+            "width": 1360,
+            "height": 801,
+            "wall": 10584
+          },
+          "actual_route_preset": "front",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "explicit-zoom-in",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 3.699999999254942,
+          "clickToTwoRafMs": 26.800000000745058,
+          "clickToCaptureUpperMs": 702,
+          "click": 8983.5,
+          "capture": {
+            "id": "explicit-zoom-in",
+            "sha": "4b5df23a0da867d838a05500169e4e365b99dd9859fb0d4334653f29dddf3203",
+            "bytes": 712200,
+            "width": 1360,
+            "height": 801,
+            "wall": 11294
+          },
+          "actual_route_preset": "front",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "explicit-zoom-out",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 4.200000002980232,
+          "clickToTwoRafMs": 27.900000002235174,
+          "clickToCaptureUpperMs": 396,
+          "click": 9698.89999999851,
+          "capture": {
+            "id": "explicit-zoom-out",
+            "sha": "0a957baddbff838327404c54e16ada0ca9e5d6162cdb38e4af089239e625d48b",
+            "bytes": 579938,
+            "width": 1360,
+            "height": 801,
+            "wall": 11701
+          },
+          "actual_route_preset": "front",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": [
+            {
+              "name": "pointerdown",
+              "t": 9698.300000000745,
+              "trusted": true
+            },
+            {
+              "name": "pointerup",
+              "t": 9698.89999999851,
+              "trusted": true
+            },
+            {
+              "name": "click",
+              "t": 9698.89999999851,
+              "trusted": true
+            }
+          ]
+        }
+      ],
+      "cold_stats": {
+        "raf_samples": 254,
+        "raf_p95": 33.30000000000018,
+        "raf_max": 1050,
+        "longtask_count": 9,
+        "longtask_sum": 2926,
+        "longtask_max": 1061
+      },
+      "whole_stats": {
+        "raf_samples": 380,
+        "raf_p95": 17.100000000000364,
+        "raf_max": 1050,
+        "longtask_count": 9,
+        "longtask_sum": 2926,
+        "longtask_max": 1061
+      },
+      "resources": {
+        "count": 29,
+        "transfer": 22328707,
+        "encoded": 22320907,
+        "decoded": 34023472
+      },
+      "observer_errors": [],
+      "last_response_wall_after_start": 6456
+    },
+    {
+      "kind": "g13",
+      "device": "desktop",
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "status": "HOLD",
+      "reason": "locator.click: Timeout 10000ms exceeded.",
+      "elapsedWall": 30284,
+      "readyWall": 3810,
+      "firstCaptureWall": 12584,
+      "shellSha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "blockedExternal": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "cold",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "metricsReason": "FINAL_METRICS_UNAVAILABLE",
+      "closed": true,
+      "readyState": {
+        "t": 3800.300000000745,
+        "space": "lowergf",
+        "preset": "g13_lounge",
+        "walk": "1",
+        "model": "project",
+        "unit": "g13",
+        "tod": "noon",
+        "native": false,
+        "canvas": 1,
+        "canvasSize": [
+          1360,
+          801
+        ],
+        "ready": true,
+        "readySeen": 2018.5,
+        "rafCount": 14,
+        "inputs": 0
+      },
+      "screens": [
+        {
+          "id": "cold-drawable",
+          "sha": "6d8a230eca7d56940f0ff1b6540b9116cb156238c32863d7284fe34f4e71de71",
+          "bytes": 1002476,
+          "width": 1360,
+          "height": 801,
+          "wall": 14306
+        },
+        {
+          "id": "warm-next-viewpoint",
+          "sha": "97c18c11725910bc31f236b802a5f71df636cadcd34d6714e95804b3dc4c632e",
+          "bytes": 933602,
+          "width": 1360,
+          "height": 801,
+          "wall": 15111
+        },
+        {
+          "id": "warm-return-viewpoint",
+          "sha": "42246417d1d7ac0f544d0774d6a13d75b4a941f2e150f2bdc432fb4bb0fe23e2",
+          "bytes": 946619,
+          "width": 1360,
+          "height": 801,
+          "wall": 15989
+        }
+      ],
+      "raw_report_sha": "bf799ab3ac1b964c883e4a6e3aaecf9125f901b790dee04464af57ab154075a0",
+      "raw_report_bytes": 23391,
+      "response_count": 83,
+      "cold_capture_visual_observed": true,
+      "actions": [
+        {
+          "id": "warm-next-viewpoint",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 17.100000001490116,
+          "clickToTwoRafMs": 61.600000001490116,
+          "clickToCaptureUpperMs": 780,
+          "click": 12776.89999999851,
+          "capture": {
+            "id": "warm-next-viewpoint",
+            "sha": "97c18c11725910bc31f236b802a5f71df636cadcd34d6714e95804b3dc4c632e",
+            "bytes": 933602,
+            "width": 1360,
+            "height": 801,
+            "wall": 15111
+          },
+          "actual_route_preset": "g13_kitchen",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "warm-return-viewpoint",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 20.700000002980232,
+          "clickToTwoRafMs": 82.70000000298023,
+          "clickToCaptureUpperMs": 856,
+          "click": 13635.599999997765,
+          "capture": {
+            "id": "warm-return-viewpoint",
+            "sha": "42246417d1d7ac0f544d0774d6a13d75b4a941f2e150f2bdc432fb4bb0fe23e2",
+            "bytes": 946619,
+            "width": 1360,
+            "height": 801,
+            "wall": 15989
+          },
+          "actual_route_preset": "g13_lounge",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "exit-walk",
+          "status": "HOLD",
+          "reason": "locator.click: Timeout 10000ms exceeded.",
+          "routeFeedbackMs": null,
+          "clickToTwoRafMs": null,
+          "clickToCaptureUpperMs": null,
+          "click": null,
+          "capture": null,
+          "actual_route_preset": null,
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        }
+      ],
+      "cold_stats": null,
+      "whole_stats": null,
+      "resources": null,
+      "last_response_wall_after_start": 24594
+    },
+    {
+      "kind": "typical",
+      "device": "desktop",
+      "viewport": {
+        "width": 1360,
+        "height": 850
+      },
+      "status": "HOLD",
+      "reason": "locator.click: Timeout 10000ms exceeded.",
+      "elapsedWall": 39855,
+      "readyWall": 7870,
+      "firstCaptureWall": 16013,
+      "shellSha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "blockedExternal": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "cold",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "metricsReason": null,
+      "closed": true,
+      "readyState": {
+        "t": 7859.300000000745,
+        "space": "interior",
+        "preset": "i_living",
+        "walk": "1",
+        "model": "project",
+        "unit": null,
+        "tod": "noon",
+        "native": false,
+        "canvas": 1,
+        "canvasSize": [
+          1360,
+          801
+        ],
+        "ready": true,
+        "readySeen": 7828,
+        "rafCount": 58,
+        "inputs": 0
+      },
+      "screens": [
+        {
+          "id": "cold-drawable",
+          "sha": "b96b82831908abd4e40cd6e6ab81f1ed815796cb35b9e9b376a1678a23e4ef05",
+          "bytes": 582829,
+          "width": 1360,
+          "height": 801,
+          "wall": 17577
+        },
+        {
+          "id": "warm-next-viewpoint",
+          "sha": "b27d4489af6776be16e09edf9f171ef02a87bdd226ac3c48ccd1ee94a0707a1b",
+          "bytes": 439128,
+          "width": 1360,
+          "height": 801,
+          "wall": 28394
+        },
+        {
+          "id": "warm-return-viewpoint",
+          "sha": "603ebf89e25c29d715737493e2d45f3eb3cc986f212b12e6abadcc29c2ef3c2f",
+          "bytes": 660112,
+          "width": 1360,
+          "height": 801,
+          "wall": 29089
+        }
+      ],
+      "raw_report_sha": "f16b6be5b47354b6b9bba0b9193df28d6437fd349df46bf69429b1f33817ea83",
+      "raw_report_bytes": 84247,
+      "response_count": 123,
+      "cold_capture_visual_observed": true,
+      "actions": [
+        {
+          "id": "warm-next-viewpoint",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 8547,
+          "clickToTwoRafMs": 9572.89999999851,
+          "clickToCaptureUpperMs": 10751,
+          "click": 16935.400000002235,
+          "capture": {
+            "id": "warm-next-viewpoint",
+            "sha": "b27d4489af6776be16e09edf9f171ef02a87bdd226ac3c48ccd1ee94a0707a1b",
+            "bytes": 439128,
+            "width": 1360,
+            "height": 801,
+            "wall": 28394
+          },
+          "actual_route_preset": "i_kitchen",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "warm-return-viewpoint",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 35.600000001490116,
+          "clickToTwoRafMs": 79.60000000149012,
+          "clickToCaptureUpperMs": 683,
+          "click": 26911.300000000745,
+          "capture": {
+            "id": "warm-return-viewpoint",
+            "sha": "603ebf89e25c29d715737493e2d45f3eb3cc986f212b12e6abadcc29c2ef3c2f",
+            "bytes": 660112,
+            "width": 1360,
+            "height": 801,
+            "wall": 29089
+          },
+          "actual_route_preset": "i_living",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "exit-walk",
+          "status": "HOLD",
+          "reason": "locator.click: Timeout 10000ms exceeded.",
+          "routeFeedbackMs": null,
+          "clickToTwoRafMs": null,
+          "clickToCaptureUpperMs": null,
+          "click": null,
+          "capture": null,
+          "actual_route_preset": null,
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": []
+        }
+      ],
+      "cold_stats": {
+        "raf_samples": 76,
+        "raf_p95": 383.2000000000007,
+        "raf_max": 7066.799999999999,
+        "longtask_count": 9,
+        "longtask_sum": 14235,
+        "longtask_max": 7037
+      },
+      "whole_stats": {
+        "raf_samples": 153,
+        "raf_p95": 350.10000000000036,
+        "raf_max": 8500.2,
+        "longtask_count": 13,
+        "longtask_sum": 24263,
+        "longtask_max": 8488
+      },
+      "resources": {
+        "count": 123,
+        "transfer": 31331808,
+        "encoded": 31295808,
+        "decoded": 39195757
+      },
+      "observer_errors": [],
+      "last_response_wall_after_start": 39351
+    },
+    {
+      "kind": "building",
+      "device": "portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "OBSERVED_PENDING_VISUAL",
+      "reason": null,
+      "elapsedWall": 20178,
+      "readyWall": 15857,
+      "firstCaptureWall": 16150,
+      "shellSha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "blockedExternal": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "cold",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "metricsReason": null,
+      "closed": true,
+      "readyState": {
+        "t": 15849,
+        "space": "building",
+        "preset": "front",
+        "walk": null,
+        "model": "project",
+        "unit": null,
+        "tod": "noon",
+        "native": false,
+        "canvas": 1,
+        "canvasSize": [
+          390,
+          765
+        ],
+        "ready": true,
+        "readySeen": 15701.5,
+        "rafCount": 190,
+        "inputs": 0
+      },
+      "screens": [
+        {
+          "id": "cold-drawable",
+          "sha": "dc72ed7ffab23e2889535013295156053ee74c1316e758f3f1405e5d67fd580e",
+          "bytes": 193518,
+          "width": 390,
+          "height": 766,
+          "wall": 18119
+        },
+        {
+          "id": "warm-roof",
+          "sha": "18053f2b01622d61ce8e43db03c24c8e9585a6f78eeec43b9ac0ac99e05c845a",
+          "bytes": 187543,
+          "width": 390,
+          "height": 766,
+          "wall": 18471
+        },
+        {
+          "id": "warm-front-return",
+          "sha": "27690b1f4bd810043cf7419e35b030412f1b0c83a7580a9db8b4b74982c6ef8d",
+          "bytes": 193514,
+          "width": 390,
+          "height": 766,
+          "wall": 18752
+        },
+        {
+          "id": "explicit-zoom-in",
+          "sha": "e36cc7786cc5b62d2c9037caa1cf937c2513da95b6a99bb06950f1b491897908",
+          "bytes": 215984,
+          "width": 390,
+          "height": 766,
+          "wall": 19142
+        },
+        {
+          "id": "explicit-zoom-out",
+          "sha": "27690b1f4bd810043cf7419e35b030412f1b0c83a7580a9db8b4b74982c6ef8d",
+          "bytes": 193514,
+          "width": 390,
+          "height": 766,
+          "wall": 19539
+        }
+      ],
+      "raw_report_sha": "c29ec025eacdefb21c5a085164e0d2a5095b290f507d551320742e47a367a562",
+      "raw_report_bytes": 40470,
+      "response_count": 27,
+      "cold_capture_visual_observed": true,
+      "actions": [
+        {
+          "id": "warm-roof",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 25.600000001490116,
+          "clickToTwoRafMs": 56.5,
+          "clickToCaptureUpperMs": 336,
+          "click": 16254.60000000149,
+          "capture": {
+            "id": "warm-roof",
+            "sha": "18053f2b01622d61ce8e43db03c24c8e9585a6f78eeec43b9ac0ac99e05c845a",
+            "bytes": 187543,
+            "width": 390,
+            "height": 766,
+            "wall": 18471
+          },
+          "actual_route_preset": "roof",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "warm-front-return",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 19.900000002235174,
+          "clickToTwoRafMs": 47.100000001490116,
+          "clickToCaptureUpperMs": 272,
+          "click": 16564,
+          "capture": {
+            "id": "warm-front-return",
+            "sha": "27690b1f4bd810043cf7419e35b030412f1b0c83a7580a9db8b4b74982c6ef8d",
+            "bytes": 193514,
+            "width": 390,
+            "height": 766,
+            "wall": 18752
+          },
+          "actual_route_preset": "front",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "explicit-zoom-in",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 4.899999998509884,
+          "clickToTwoRafMs": 31.5,
+          "clickToCaptureUpperMs": 383,
+          "click": 16846.20000000298,
+          "capture": {
+            "id": "explicit-zoom-in",
+            "sha": "e36cc7786cc5b62d2c9037caa1cf937c2513da95b6a99bb06950f1b491897908",
+            "bytes": 215984,
+            "width": 390,
+            "height": 766,
+            "wall": 19142
+          },
+          "actual_route_preset": "front",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "explicit-zoom-out",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 5,
+          "clickToTwoRafMs": 31,
+          "clickToCaptureUpperMs": 384,
+          "click": 17246.900000002235,
+          "capture": {
+            "id": "explicit-zoom-out",
+            "sha": "27690b1f4bd810043cf7419e35b030412f1b0c83a7580a9db8b4b74982c6ef8d",
+            "bytes": 193514,
+            "width": 390,
+            "height": 766,
+            "wall": 19539
+          },
+          "actual_route_preset": "front",
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": [
+            {
+              "name": "pointerdown",
+              "t": 17245.10000000149,
+              "trusted": true
+            },
+            {
+              "name": "pointerup",
+              "t": 17245.300000000745,
+              "trusted": true
+            },
+            {
+              "name": "click",
+              "t": 17246.900000002235,
+              "trusted": true
+            }
+          ]
+        }
+      ],
+      "cold_stats": {
+        "raf_samples": 206,
+        "raf_p95": 50,
+        "raf_max": 10466.7,
+        "longtask_count": 9,
+        "longtask_sum": 12136,
+        "longtask_max": 10351
+      },
+      "whole_stats": {
+        "raf_samples": 291,
+        "raf_p95": 17.199999999999818,
+        "raf_max": 10466.7,
+        "longtask_count": 9,
+        "longtask_sum": 12136,
+        "longtask_max": 10351
+      },
+      "resources": {
+        "count": 29,
+        "transfer": 22328707,
+        "encoded": 22320907,
+        "decoded": 34023472
+      },
+      "observer_errors": [],
+      "last_response_wall_after_start": 7194
+    },
+    {
+      "kind": "g13",
+      "device": "portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "HOLD",
+      "reason": "locator.screenshot: Timeout 11964.04ms exceeded.",
+      "elapsedWall": 27931,
+      "readyWall": 3196,
+      "firstCaptureWall": 9856,
+      "shellSha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "blockedExternal": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "cold",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "metricsReason": "FINAL_METRICS_UNAVAILABLE",
+      "closed": true,
+      "readyState": {
+        "t": 3182.300000000745,
+        "space": "lowergf",
+        "preset": "g13_lounge",
+        "walk": "1",
+        "model": "project",
+        "unit": "g13",
+        "tod": "noon",
+        "native": false,
+        "canvas": 1,
+        "canvasSize": [
+          390,
+          765
+        ],
+        "ready": true,
+        "readySeen": 1478.800000000745,
+        "rafCount": 24,
+        "inputs": 0
+      },
+      "screens": [
+        {
+          "id": "cold-drawable",
+          "sha": "83dd55635dbb3d5a3993de6a8e2d393c16bdfe52506a7f211dce57eb9562a1fa",
+          "bytes": 296759,
+          "width": 390,
+          "height": 766,
+          "wall": 11489
+        }
+      ],
+      "raw_report_sha": "400992a988255cf94de1dfd91e19ab6a7467e4dcbd6e9af15d51fd3e3ca64e35",
+      "raw_report_bytes": 20816,
+      "response_count": 83,
+      "cold_capture_visual_observed": true,
+      "actions": [
+        {
+          "id": "warm-next-viewpoint",
+          "status": "HOLD",
+          "reason": "locator.screenshot: Timeout 11964.04ms exceeded.",
+          "routeFeedbackMs": 34.600000001490116,
+          "clickToTwoRafMs": 97.60000000149012,
+          "clickToCaptureUpperMs": null,
+          "click": 10077.199999999255,
+          "capture": null,
+          "actual_route_preset": "g13_kitchen",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        }
+      ],
+      "cold_stats": null,
+      "whole_stats": null,
+      "resources": null,
+      "last_response_wall_after_start": 19288
+    },
+    {
+      "kind": "typical",
+      "device": "portrait",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "status": "HOLD",
+      "reason": "locator.tap: Timeout 10000ms exceeded.",
+      "elapsedWall": 39925,
+      "readyWall": 7080,
+      "firstCaptureWall": 7470,
+      "shellSha": "977ed09271879abf4dbba0a149f6ad08297d4d4b03ad04eeffcd3c9c53432271",
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "blockedExternal": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "cold",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "metricsReason": null,
+      "closed": true,
+      "readyState": {
+        "t": 7070.199999999255,
+        "space": "interior",
+        "preset": "i_living",
+        "walk": "1",
+        "model": "project",
+        "unit": null,
+        "tod": "noon",
+        "native": false,
+        "canvas": 1,
+        "canvasSize": [
+          390,
+          765
+        ],
+        "ready": true,
+        "readySeen": 7033.800000000745,
+        "rafCount": 47,
+        "inputs": 0
+      },
+      "screens": [
+        {
+          "id": "cold-drawable",
+          "sha": "c47f6d638100cd91b8be51f2cd5d3fd8f5e92e60ce0e56e8f18b390d044a1ef6",
+          "bytes": 207367,
+          "width": 390,
+          "height": 766,
+          "wall": 9464
+        },
+        {
+          "id": "warm-next-viewpoint",
+          "sha": "b73e2f3fee92688cae23f55a5033b8eb9a7221d745d6951fcfbfddd4073c5d9e",
+          "bytes": 173682,
+          "width": 390,
+          "height": 766,
+          "wall": 19501
+        },
+        {
+          "id": "warm-return-viewpoint",
+          "sha": "399df44165a9dd5a6ab77492c059976a7d848e47f16aa67f88b048a5e72e2a7c",
+          "bytes": 223834,
+          "width": 390,
+          "height": 766,
+          "wall": 28425
+        }
+      ],
+      "raw_report_sha": "b6d9ef348c062d09feed3b9f3d770b33e0f3b7b3d42d162f07f4047c18506a95",
+      "raw_report_bytes": 78185,
+      "response_count": 121,
+      "cold_capture_visual_observed": true,
+      "actions": [
+        {
+          "id": "warm-next-viewpoint",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 97.5,
+          "clickToTwoRafMs": 159,
+          "clickToCaptureUpperMs": 10019,
+          "click": 17035.199999999255,
+          "capture": {
+            "id": "warm-next-viewpoint",
+            "sha": "b73e2f3fee92688cae23f55a5033b8eb9a7221d745d6951fcfbfddd4073c5d9e",
+            "bytes": 173682,
+            "width": 390,
+            "height": 766,
+            "wall": 19501
+          },
+          "actual_route_preset": "i_kitchen",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "warm-return-viewpoint",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "reason": null,
+          "routeFeedbackMs": 36.79999999701977,
+          "clickToTwoRafMs": 80.59999999776483,
+          "clickToCaptureUpperMs": 8642,
+          "click": 21145.800000000745,
+          "capture": {
+            "id": "warm-return-viewpoint",
+            "sha": "399df44165a9dd5a6ab77492c059976a7d848e47f16aa67f88b048a5e72e2a7c",
+            "bytes": 223834,
+            "width": 390,
+            "height": 766,
+            "wall": 28425
+          },
+          "actual_route_preset": "i_living",
+          "actual_route_walk": "1",
+          "trusted_inputs_after_start_if_metrics": null
+        },
+        {
+          "id": "exit-walk",
+          "status": "HOLD",
+          "reason": "locator.tap: Timeout 10000ms exceeded.",
+          "routeFeedbackMs": null,
+          "clickToTwoRafMs": null,
+          "clickToCaptureUpperMs": null,
+          "click": null,
+          "capture": null,
+          "actual_route_preset": null,
+          "actual_route_walk": null,
+          "trusted_inputs_after_start_if_metrics": []
+        }
+      ],
+      "cold_stats": {
+        "raf_samples": 67,
+        "raf_p95": 83.30000000000018,
+        "raf_max": 4766.799999999999,
+        "longtask_count": 6,
+        "longtask_sum": 5916,
+        "longtask_max": 4707
+      },
+      "whole_stats": {
+        "raf_samples": 144,
+        "raf_p95": 433.2999999999993,
+        "raf_max": 7583.6,
+        "longtask_count": 15,
+        "longtask_sum": 23716,
+        "longtask_max": 7590
+      },
+      "resources": {
+        "count": 108,
+        "transfer": 26252750,
+        "encoded": 26221250,
+        "decoded": 33338031
+      },
+      "observer_errors": [],
+      "last_response_wall_after_start": 39400
+    }
+  ]
+}
