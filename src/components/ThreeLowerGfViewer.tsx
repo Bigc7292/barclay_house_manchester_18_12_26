@@ -1,3 +1,4 @@
+import { createWarmSunShadowReview, warmSunReviewFlags } from '../three/lowerGfWarmSunShadow';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -191,6 +192,7 @@ export function ThreeLowerGfViewer({
     const host = containerRef.current;
     if (!host) return;
 
+    const warmShadowFlags = warmSunReviewFlags(import.meta.env.DEV, window.location.hostname, window.location.search);
     setReady(false);
     let disposed = false;
     let initRafId = 0;
@@ -274,13 +276,16 @@ export function ThreeLowerGfViewer({
       renderer.domElement.style.touchAction = 'none';
       host.appendChild(renderer.domElement);
 
+      let shadowReview: ReturnType<typeof createWarmSunShadowReview> | null = null;
       const onContextLost = (e: Event) => {
+        shadowReview?.reset();
         e.preventDefault();
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
         }
       };
       const onContextRestored = () => {
+        shadowReview?.reset();
         if (!disposed) {
           setWebglError(null);
           requestRender();
@@ -328,6 +333,10 @@ export function ThreeLowerGfViewer({
     sunLight.shadow.normalBias = 0.02;
     sunLight.shadow.radius = 2.0;
     scene.add(sunLight);
+    if (warmShadowFlags.trace && !isSoftwareGl) {
+      shadowReview = createWarmSunShadowReview(renderer, scene, camera, sunLight, warmShadowFlags.cache);
+      Object.defineProperty(renderer.domElement, '__bhWarmSunShadow', { value: shadowReview });
+    }
 
     const fillLight = new THREE.DirectionalLight(0xdcebff, 0.28);
     fillLight.position.set(-4, 7, -14);
@@ -339,8 +348,8 @@ export function ThreeLowerGfViewer({
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: () => { shadowReview?.texture(); requestRender(); },
+      onAsyncAssetLoaded: () => { shadowReview?.asset(); requestRender(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
@@ -513,10 +522,13 @@ export function ThreeLowerGfViewer({
         if (Math.abs(diff) > 0.002) {
           door.curRotY += diff * Math.min(1, cosmeticDt * 7);
           door.pivot.rotation.y = door.curRotY;
+          shadowReview?.invalidate();
           keepLooping = true;
         }
       }
 
+      // Final snap also changes shadow geometry even if animateCurtains returns false.
+      if (shadowReview && resources.curtainHandles.some(h => h.panels.some(p => p.curFactor !== (h.open ? 1 : 0)))) shadowReview.invalidate();
       if (animateCurtains(resources.curtainHandles, cosmeticDt)) {
         keepLooping = true;
       }
@@ -529,13 +541,16 @@ export function ThreeLowerGfViewer({
         currentPreset === 'g13_overview' ||
         currentPreset === 'g12_overview' ||
         currentPreset === 'g11_overview';
-      resources.ceilingMesh.visible = !(
+      const ceilingVisible = !(
         isOverview ||
         camera.position.y >= 2.05 ||
         sectionHeightRef.current !== null
       );
+      if (resources.ceilingMesh.visible !== ceilingVisible) shadowReview?.invalidate();
+      resources.ceilingMesh.visible = ceilingVisible;
 
-      renderer.render(scene, camera);
+      if(shadowReview) shadowReview.draw(() => renderer.render(scene, camera));
+      else renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -605,10 +620,12 @@ export function ThreeLowerGfViewer({
     };
 
     const requestRender = () => {
+      shadowReview?.invalidate();
       scheduleRenderFrame(false);
     };
+    const requestCameraRender = () => scheduleRenderFrame(false);
 
-    controls.addEventListener('change', requestRender);
+    controls.addEventListener('change', requestCameraRender);
 
     const lgfLightingProfiles: Record<
       TimeOfDayKey,
@@ -1200,7 +1217,7 @@ export function ThreeLowerGfViewer({
         yaw += (e.clientX - prev[0]) * s;
         pitch = Math.max(-1.32, Math.min(1.32, pitch + (e.clientY - prev[1]) * s));
         camera.rotation.set(pitch, yaw, 0, 'YXZ');
-        requestRender();
+        requestCameraRender();
       }
       fpPts.set(e.pointerId, [e.clientX, e.clientY]);
       if (fpPts.size === 2 && pinch0 > 0) {
@@ -1208,7 +1225,7 @@ export function ThreeLowerGfViewer({
         const d = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
         camera.fov = Math.max(30, Math.min(95, (fov0 * pinch0) / d));
         camera.updateProjectionMatrix();
-        requestRender();
+        requestCameraRender();
       }
     };
 
@@ -1258,7 +1275,7 @@ export function ThreeLowerGfViewer({
       e.preventDefault();
       camera.fov = Math.max(30, Math.min(95, camera.fov * (1 + Math.sign(e.deltaY) * 0.08)));
       camera.updateProjectionMatrix();
-      requestRender();
+      requestCameraRender();
     };
 
     renderer.domElement.addEventListener('pointerdown', onPointerDown);
@@ -1321,7 +1338,7 @@ export function ThreeLowerGfViewer({
         if (!fp) return;
         yaw += yawDeltaRad;
         camera.rotation.set(pitch, yaw, 0, 'YXZ');
-        requestRender();
+        requestCameraRender();
       },
       toggleNearestDoor: () => {
         if (fp) interactAt(0, 0, 3.2, true);
@@ -1331,7 +1348,7 @@ export function ThreeLowerGfViewer({
       toggleMainLights,
       toggleCurtains,
       pokeWalk: () => {
-        if (fp) requestRender();
+        if (fp) requestCameraRender();
       },
       setMeasureEnabled: (on: boolean) => {
         measureTool.setEnabled(on);
@@ -1376,7 +1393,7 @@ export function ThreeLowerGfViewer({
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
-      controls.removeEventListener('change', requestRender);
+      controls.removeEventListener('change', requestCameraRender);
       ro.disconnect();
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
