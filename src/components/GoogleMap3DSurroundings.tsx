@@ -1,6 +1,6 @@
 import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
-import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
+import {applyOrderedEyeCamera, createColdEyeCalibration, matchesColdEyeIntent, readPose, shouldCalibrateInitialEye, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -94,6 +94,7 @@ interface GoogleMap3DSurroundingsProps {
 
 interface BarclayMapControllerProps {
   restoreRoute: boolean;
+  initialEyeDirect: boolean;
   savePose: (value:string)=>void;
   activePreset: ExteriorPresetKey;
   presetNonce: number;
@@ -128,7 +129,7 @@ function latLngToLiteral(p: google.maps.LatLng | google.maps.LatLngAltitude): {
 }
 
 function BarclayMapController({
-  restoreRoute,savePose,
+  restoreRoute,initialEyeDirect,savePose,
   activePreset,
   presetNonce,
   navCommand,
@@ -154,6 +155,11 @@ function BarclayMapController({
 }: BarclayMapControllerProps) {
   const map3d = useMap3D();
   const didMountFlyRef = useRef(false);
+  const [coldEyeCalibration] = useState(() => createColdEyeCalibration(initialEyeDirect));
+  const initialEyeNonceRef = useRef(presetNonce);
+  const initialEyeMapRef = useRef(map3d);
+  const latestEyeIntentRef = useRef({ map3d, activePreset, presetNonce, navCommand, motionActive, selectedLandmark, birdsEyeFlyActive });
+  latestEyeIntentRef.current = { map3d, activePreset, presetNonce, navCommand, motionActive, selectedLandmark, birdsEyeFlyActive };
   const lastStatsRef = useRef<Map3DCameraStats>(viewportMapPreset('street', window.innerWidth, window.innerHeight));
 
   const [openPopoverId, setOpenPopoverId] = useState<string | null>(null);
@@ -210,6 +216,11 @@ function BarclayMapController({
 
     let sync=0;
     const capture=()=>{
+      // A bare eye deep-link is not a shared camera yet. Suppress transient
+      // wrapper-initialization poses until its one-shot correction or real
+      // user takeover; otherwise history may turn a wrong cold view into
+      // an explicit camera on reload.
+      if (coldEyeCalibration.isPending()) return;
       const c=el.center;
       if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
     };
@@ -256,7 +267,7 @@ function BarclayMapController({
       for (const ev of events) el.removeEventListener(ev, queueStats);
       el.removeEventListener('gmp-animationend', onAnimEnd);
     };
-  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange]);
+  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange, coldEyeCalibration]);
 
   // Fly to selected exterior camera preset (when no route is being framed)
   useEffect(() => {
@@ -274,12 +285,7 @@ function BarclayMapController({
       map3dRef.current.stopCameraAnimation();
       onOrbitStateChange?.(false);
       const el=map3d as google.maps.maps3d.Map3DElement;
-      el.center=target.center;
-      el.heading=target.heading;
-      el.range=target.range;
-      el.tilt=target.tilt;
-      el.roll=target.roll;
-      el.fov=65;
+      applyOrderedEyeCamera(el,target);
       return;
     }
 
@@ -295,6 +301,50 @@ function BarclayMapController({
       durationMillis: 900,
     });
   }, [activePreset, presetNonce, birdsEyeFlyActive, map3dRef, onOrbitStateChange]);
+
+  // Wrapper defaults are assigned by its parent passive effect, with tilt
+  // before range. A clean cold eye link previously skipped the trusted
+  // ordered-eye path. Apply that same calibrated path once on the actual
+  // element in the next frame, after the parent's initialization effects.
+  // Explicit shared camera and route restoration never enter this path.
+  useEffect(() => {
+    if (!map3d || !coldEyeCalibration.isPending()) return;
+    if (!matchesColdEyeIntent(initialEyeMapRef.current, initialEyeNonceRef.current, latestEyeIntentRef.current)) {
+      coldEyeCalibration.cancel();
+      return;
+    }
+    const el = map3d as google.maps.maps3d.Map3DElement;
+    const sameIntent = () => {
+      const intent=latestEyeIntentRef.current;
+      return map3dRef.current?.map3d===map3d &&
+        matchesColdEyeIntent(initialEyeMapRef.current, initialEyeNonceRef.current, intent);
+    };
+    // The React wrapper may initialize the imperative ref after the child;
+    // test the actual instance/ref again in the scheduled frame, not here.
+    const removeInputListeners=()=>{
+      el.removeEventListener('pointerdown',cancelForUser,true);
+      el.removeEventListener('wheel',cancelForUser,true);
+      el.removeEventListener('keydown',cancelForUser,true);
+    };
+    const cancelForUser=(event:Event)=>{
+      if(!event.isTrusted) return;
+      coldEyeCalibration.cancel();
+      removeInputListeners();
+    };
+    for (const ev of ['pointerdown','wheel','keydown'] as const)
+      el.addEventListener(ev,cancelForUser,{capture:true,passive:true});
+    const cleanup=coldEyeCalibration.schedule(
+      callback=>window.requestAnimationFrame(callback),
+      id=>window.cancelAnimationFrame(id),
+      ()=>{removeInputListeners();return sameIntent();},
+      ()=>{
+        map3dRef.current?.stopCameraAnimation();
+        onOrbitStateChange?.(false);
+        applyOrderedEyeCamera(el,viewportMapPreset('eye',window.innerWidth,window.innerHeight));
+      }
+    );
+    return ()=>{cleanup();removeInputListeners();};
+  }, [map3d,map3dRef,onOrbitStateChange,coldEyeCalibration,activePreset,presetNonce,navCommand,motionActive,selectedLandmark,birdsEyeFlyActive]);
 
   const restoredRoute=useRef(restoreRoute ? selectedLandmark?.id+':'+routeTravelMode : null);
   const lastFrameRef = useRef<{ key: string; span: number } | null>(null);
@@ -793,6 +843,7 @@ function Map3DViewport({
     const landmark=STUDENT_LANDMARKS.find(l=>l.id===selectedLandmarkId);
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
+  const [initialEyeDirect]=useState(()=>shouldCalibrateInitialEye(activePreset,!!restored,STUDENT_LANDMARKS.some(l=>l.id===selectedLandmarkId)));
   const [nativeError,setNativeError]=useState(false);
   const [guardInitialProject]=useState(custom);
   const [projectReady,setProjectReady]=useState(false);
@@ -1005,7 +1056,7 @@ function Map3DViewport({
         >
           {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
           <BarclayMapController
-            restoreRoute={!!restored} savePose={savePose}
+            restoreRoute={!!restored} initialEyeDirect={initialEyeDirect} savePose={savePose}
             activePreset={activePreset}
             presetNonce={presetNonce}
             navCommand={navCommand}

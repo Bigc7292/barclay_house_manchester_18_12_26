@@ -28,3 +28,78 @@ export function stepMapZoomRange(nativeRange: number | null | undefined, lastRan
   const multiplier = Number.isFinite(factor) && factor > 0 ? factor : 1;
   return Math.max(15, Math.min(1800, range * multiplier));
 }
+
+// Cold eye deep-links use the same calibrated native property-write order as
+// the trusted Street level button. Never overwrite a valid explicit camera
+// or a selected route restore just because its preset flag is eye.
+export function shouldCalibrateInitialEye(preset: ExteriorPresetKey, hasRestoredPose: boolean, hasRouteDestination: boolean) {
+  return preset === 'eye' && !hasRestoredPose && !hasRouteDestination;
+}
+
+export function applyOrderedEyeCamera(
+  native: google.maps.maps3d.Map3DElement,
+  target: ReturnType<typeof viewportMapPreset>
+) {
+  native.center = target.center;
+  native.heading = target.heading;
+  native.range = target.range;
+  native.tilt = target.tilt;
+  native.roll = target.roll;
+  native.fov = 65;
+}
+
+export interface ColdEyeIntent {
+  map3d: unknown;
+  activePreset: ExteriorPresetKey;
+  presetNonce: number;
+  navCommand: unknown;
+  motionActive?: boolean;
+  selectedLandmark: unknown;
+  birdsEyeFlyActive: boolean;
+}
+
+export function matchesColdEyeIntent(initialMap: unknown, initialNonce: number, intent: ColdEyeIntent) {
+  return !!initialMap && intent.map3d === initialMap && intent.activePreset === 'eye' &&
+    intent.presetNonce === initialNonce && !intent.navCommand && !intent.motionActive &&
+    !intent.selectedLandmark && !intent.birdsEyeFlyActive;
+}
+
+/** One cancellable post-initialization frame. No readiness/asset dependency or retry.
+ * Effect cleanup cancels a scheduled frame; a real new user intent consumes
+ * the pending correction, so late callbacks cannot overwrite user motion.
+ */
+export function createColdEyeCalibration(enabled: boolean) {
+  let pending = enabled;
+  let cancelScheduled: (() => void) | undefined;
+  return {
+    isPending: () => pending,
+    cancel() {
+      pending = false;
+      cancelScheduled?.();
+    },
+    schedule(
+      requestFrame: (callback: () => void) => number,
+      cancelFrame: (id: number) => void,
+      stillCurrent: () => boolean,
+      apply: () => void
+    ) {
+      cancelScheduled?.();
+      if (!pending) return () => {};
+      let live = true;
+      const frame = requestFrame(() => {
+        if (!live) return;
+        live = false;
+        cancelScheduled = undefined;
+        if (!pending) return;
+        pending = false;
+        if (stillCurrent()) apply();
+      });
+      const cleanup = () => {
+        if (live) { live = false; cancelFrame(frame); }
+        if (cancelScheduled === cleanup) cancelScheduled = undefined;
+      };
+      cancelScheduled = cleanup;
+      return cleanup;
+    },
+  };
+}
