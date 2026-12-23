@@ -1,4 +1,5 @@
 import { createLowerGfFeedback, type LowerGfInteractionStatus } from '../utils/lowerGfFeedback';
+import { configureLowerGfSunShadow, lowerGfCurtainFrameMoves } from '../three/lowerGfSunShadow';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -340,6 +341,27 @@ export function ThreeLowerGfViewer({
     sunLight.shadow.bias = -0.0005;
     sunLight.shadow.normalBias = 0.02;
     sunLight.shadow.radius = 2.0;
+    // The orthographic sun shadow camera is fixed in world space. Camera-only
+    // orbit/walk frames reuse its exact depth texture; mutations below refresh it.
+    // A loopback development-only diagnostic disables caching for matched A/B.
+    const shadowQaParams = import.meta.env.DEV &&
+      ['localhost', '127.0.0.1'].includes(window.location.hostname)
+      ? new URLSearchParams(window.location.search) : null;
+    const shadowCacheBaseline = shadowQaParams?.has('lgfShadowCacheOff');
+    const invalidateSunShadow = configureLowerGfSunShadow(sunLight.shadow, !isSoftwareGl && !shadowCacheBaseline);
+    const shadowBench = shadowQaParams?.has('lgfShadowBench') ? {
+      baseline: !!shadowCacheBaseline, isSoftwareGl, shadowPasses: 0,
+      frames: [] as { at: number; ms: number; shadowPasses: number; preset: LowerGfPresetKey; flying: boolean }[],
+    } : null;
+    if (shadowBench) {
+      // Count actual Three directional-shadow matrix updates, not just invalidation requests.
+      const originalUpdate = sunLight.shadow.updateMatrices;
+      sunLight.shadow.updateMatrices = function (...args) {
+        shadowBench.shadowPasses++;
+        return Reflect.apply(originalUpdate, this, args);
+      };
+      Object.defineProperty(renderer.domElement, '__lgfShadowBench', { value: shadowBench });
+    }
     scene.add(sunLight);
 
     const fillLight = new THREE.DirectionalLight(0xdcebff, 0.28);
@@ -352,8 +374,8 @@ export function ThreeLowerGfViewer({
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: () => { invalidateSunShadow(); requestRender(); },
+      onAsyncAssetLoaded: () => { invalidateSunShadow(); requestRender(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
@@ -526,10 +548,12 @@ export function ThreeLowerGfViewer({
         if (Math.abs(diff) > 0.002) {
           door.curRotY += diff * Math.min(1, cosmeticDt * 7);
           door.pivot.rotation.y = door.curRotY;
+          invalidateSunShadow();
           keepLooping = true;
         }
       }
 
+      if (!isSoftwareGl && lowerGfCurtainFrameMoves(resources.curtainHandles)) invalidateSunShadow();
       if (animateCurtains(resources.curtainHandles, cosmeticDt)) {
         keepLooping = true;
       }
@@ -542,13 +566,25 @@ export function ThreeLowerGfViewer({
         currentPreset === 'g13_overview' ||
         currentPreset === 'g12_overview' ||
         currentPreset === 'g11_overview';
-      resources.ceilingMesh.visible = !(
+      const ceilingVisible = !(
         isOverview ||
         camera.position.y >= 2.05 ||
         sectionHeightRef.current !== null
       );
+      if (resources.ceilingMesh.visible !== ceilingVisible) {
+        resources.ceilingMesh.visible = ceilingVisible;
+        invalidateSunShadow();
+      }
 
-      renderer.render(scene, camera);
+      if (shadowBench) {
+        const at = performance.now();
+        const passes = shadowBench.shadowPasses;
+        renderer.render(scene, camera);
+        if (shadowBench.frames.length < 4096) shadowBench.frames.push({
+          at, ms: performance.now() - at, shadowPasses: shadowBench.shadowPasses - passes,
+          preset: currentPreset, flying,
+        });
+      } else renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -711,6 +747,7 @@ export function ThreeLowerGfViewer({
     let currentMainLightsOn = true;
 
     const applyTimeOfDay = (todKey: TimeOfDayKey, customHour: number | null) => {
+      invalidateSunShadow();
       const { effectiveKey, elevDeg, azimDeg } = resolveSolarAngleAndKey(todKey, customHour);
       const tod = TIME_OF_DAY_PRESETS[effectiveKey];
       const profile = lgfLightingProfiles[effectiveKey];
@@ -984,6 +1021,7 @@ export function ThreeLowerGfViewer({
       const nextCh = nextTvChannel(targets[0].channel);
       for (const t of targets) applyTvChannelState(t, nextCh);
       setTvChannel(nextCh);
+      invalidateSunShadow();
       requestRender();
       showHint(`TV · ${TV_CHANNEL_LABELS[nextCh]}`);
     };
@@ -1005,6 +1043,7 @@ export function ThreeLowerGfViewer({
         applyLampState(l, nextOn);
       }
       setLampsOn(nextOn);
+      invalidateSunShadow();
       requestRender();
       const scopeLabel = activeUnit === 'all' ? 'All Lower GF lamps' : `${activeUnit.toUpperCase()} lamps`;
       showHint(`${scopeLabel} turned ${nextOn ? 'on' : 'off'}`);
@@ -1030,6 +1069,7 @@ export function ThreeLowerGfViewer({
       const nextOpen = !targets.some((c) => c.open);
       for (const c of targets) applyCurtainState(c, nextOpen);
       setCurtainsOpen(nextOpen);
+      invalidateSunShadow();
       requestRender();
       const scopeLabel =
         activeUnit === 'all' ? 'All curtains' : `${activeUnit.toUpperCase()} curtains`;
@@ -1054,6 +1094,7 @@ export function ThreeLowerGfViewer({
         const door = resources.doors[resolved.doorIdx];
         if (door) {
           door.open = !door.open;
+          invalidateSunShadow();
           requestRender();
           showHint(`${door.def.label} door ${door.open ? 'opened' : 'closed'}`);
           return true;
@@ -1071,6 +1112,7 @@ export function ThreeLowerGfViewer({
           const nextCh = nextTvChannel(tv.channel);
           applyTvChannelState(tv, nextCh);
           syncInteractiveUi();
+          invalidateSunShadow();
           requestRender();
           showHint(`${tv.label} · ${TV_CHANNEL_LABELS[nextCh]}`);
           return true;
@@ -1081,6 +1123,7 @@ export function ThreeLowerGfViewer({
           lamp.manualOverride = true;
           applyLampState(lamp, !lamp.on);
           syncInteractiveUi();
+          invalidateSunShadow();
           requestRender();
           showHint(`${lamp.label} turned ${lamp.on ? 'on' : 'off'}`);
           return true;
@@ -1090,6 +1133,7 @@ export function ThreeLowerGfViewer({
         if (curtain) {
           applyCurtainState(curtain, !curtain.open);
           syncInteractiveUi();
+          invalidateSunShadow();
           requestRender();
           showHint(`Window curtains ${curtain.open ? 'drawn open' : 'completely closed'}`);
           return true;
@@ -1332,10 +1376,12 @@ export function ThreeLowerGfViewer({
       applyTimeOfDay,
       setSectionHeight: (heightM: number | null) => {
         clipPlane.constant = heightM ?? 20;
+        invalidateSunShadow();
         requestRender();
       },
       setWallTypes: (on: boolean) => {
         resources.setWallTypeOverlay(on);
+        invalidateSunShadow();
         requestRender();
       },
       turnBy: (yawDeltaRad: number) => {
