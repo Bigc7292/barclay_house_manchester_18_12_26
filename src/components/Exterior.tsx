@@ -2,6 +2,7 @@ import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, revie
 import manifest from '../three/externalGeometryV3Manifest.json';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
 import { entranceGraniteReviewVariant, installGraniteLintelReview } from '../three/entranceGraniteReview';
+import { graniteJambReviewRequested, installGraniteJambReview } from '../three/entranceGraniteJambReview';
 import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
@@ -373,7 +374,7 @@ export function Exterior({
         applyExteriorPatina(model);
         if(westReady){
           const graniteVariant=entranceGraniteReviewVariant(location.search,westReady);
-          if(graniteVariant){installGraniteLintelReview(model,graniteVariant);renderer.domElement.dataset.entranceGraniteReview='ready';renderer.domElement.dataset.entranceGraniteVariant=String(graniteVariant);}
+          if(graniteVariant){const granite=installGraniteLintelReview(model,graniteVariant);if(graniteJambReviewRequested(location.search,graniteVariant)){installGraniteJambReview(model,granite);renderer.domElement.dataset.entranceGraniteJambReview='ready';}renderer.domElement.dataset.entranceGraniteReview='ready';renderer.domElement.dataset.entranceGraniteVariant=String(graniteVariant);}
           const review=await import('../three/westCornerMasonryReview');
           if(disposed)return;
           if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
