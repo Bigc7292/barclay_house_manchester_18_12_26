@@ -368,8 +368,9 @@ export default function App() {
   // first mount's captured params. Invalidate callbacks from the old epoch.
   useEffect(()=>{
     const restore=()=>{
-      const q=new URLSearchParams(window.location.search);
-      const parsed=parseInitialUrlState();
+      const raw=new URLSearchParams(window.location.search),space=raw.get('space');
+      const q=scopeRouteQuery(raw.toString(),initialStandaloneBuilding(raw)?'building':space==='interior'||space==='lowergf'?space:'map3d');
+      const parsed=parseInitialUrlState(q.toString());
       historyRestoringRef.current=true;
       const epoch=++historyEpochRef.current;
       pose.current=readPose(q.get('camera')) ? q.get('camera') : null;
@@ -391,9 +392,11 @@ export default function App() {
       setProfessional(q.get('mode')==='pro'||parsed.showWallTypes||parsed.sectionHeightM!==null||parsed.solarHour!==null);
       setMapStyleMode(q.get('labels')==='1'?'hybrid':'satellite');setShowBarclayPin(q.get('pin')!=='0');
       const destination=STUDENT_LANDMARKS.find(l=>l.id===q.get('destination'))?.id??null;
+      const travel=q.get('travel')==='drive'?'DRIVING':'WALKING';
       setSelectedLandmarkId(parsed.viewMode==='map3d'&&q.get('space')!=='building'?destination:null);
-      setRouteTravelMode(q.get('travel')==='drive'?'DRIVING':'WALKING');
-      setResolvedRoute(null);setRouteLoading(false);setGuideOpen(false);setRouteCardOpen(false);
+      setRouteTravelMode(travel);
+      setResolvedRoute(r=>r&&r.landmarkId===destination&&r.travelMode===travel?r:null);
+      if(!destination)setRouteLoading(false);setGuideOpen(false);setRouteCardOpen(false);
       setLookOpen(false);setMoveOpen(false);setDockOpen(false);setInfoOpen(false);setSpacesDrawerOpen(false);
       setHistoryRestoreEpoch(epoch);
     };
