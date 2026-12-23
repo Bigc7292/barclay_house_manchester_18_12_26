@@ -72,3 +72,15 @@ test('actual viewer setup routes early callbacks through gate and retains explic
   assert(before.includes('if (savedMeasures) measureTool.importState(savedMeasures)'));
   assert(/sceneReady = true;\s*setReady\(true\);\s*requestRender\(\);/.test(s));
 });
+
+test('failed 3D distinguishes disabled WebGL from other errors and keeps the plan available', () => {
+  const viewer = readFileSync(new URL('../components/ThreeLowerGfViewer.tsx',import.meta.url),'utf8');
+  const app = readFileSync(new URL('../App.tsx',import.meta.url),'utf8');
+  const error = viewer.slice(viewer.indexOf('if (webglError) {'));
+  assert(error.includes('does not have WebGL enabled'));
+  assert(error.includes('3D View Unavailable'));
+  assert(error.includes('Retry 3D View'));
+  assert(error.includes('onClick={onOpenFloorPlan}'));
+  assert(error.includes('Open 2D Plan &amp; CAD'));
+  assert(app.includes('onOpenFloorPlan={() => setLgfPlanOpen(true)}'));
+});

@@ -70,6 +70,7 @@ interface ThreeLowerGfViewerProps {
   onSectionHeightChange: (heightM: number | null) => void;
   onSolarHourChange: (hour: number | null) => void;
   onActivePresetChange?: (preset: LowerGfPresetKey) => void;
+  onOpenFloorPlan?: () => void;
 }
 
 const EYE_OFFSET_M = 1.55;
@@ -93,6 +94,7 @@ export function ThreeLowerGfViewer({
   onSectionHeightChange,
   onSolarHourChange,
   onActivePresetChange,
+  onOpenFloorPlan,
 }: ThreeLowerGfViewerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const joyRingRef = useRef<HTMLDivElement | null>(null);
@@ -1576,7 +1578,7 @@ export function ThreeLowerGfViewer({
     return (
       <div className="flex h-full w-full items-center justify-center bg-zinc-950 p-6 text-center">
         <div className="max-w-md border border-zinc-800 bg-zinc-900 p-5 text-sm text-zinc-200">
-          <div className="font-semibold text-red-400">WebGL Unavailable</div>
+          <div className="font-semibold text-red-400" role="alert">{webglError.includes("does not have WebGL enabled") ? "WebGL Unavailable" : "3D View Unavailable"}</div>
           <p className="mt-2 text-xs text-zinc-400">{webglError}</p>
           <button
             type="button"
@@ -1589,6 +1591,15 @@ export function ThreeLowerGfViewer({
           >
             Retry 3D View
           </button>
+          {onOpenFloorPlan && (
+            <button
+              type="button"
+              onClick={onOpenFloorPlan}
+              className="mt-2 ml-2 border border-zinc-600 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-amber-400"
+            >
+              Open 2D Plan &amp; CAD
+            </button>
+          )}
         </div>
       </div>
     );

@@ -1130,6 +1130,7 @@ export default function App() {
             onSectionHeightChange={setSectionHeightM}
             onSolarHourChange={setSolarHour}
             onActivePresetChange={setLgfPreset}
+            onOpenFloorPlan={() => setLgfPlanOpen(true)}
           />
         )}
 
