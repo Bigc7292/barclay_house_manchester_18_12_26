@@ -4,7 +4,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-def run(root,prior,out,new_plan=None):
+def run(root,prior,out,new_plan=None,diagnostic_only=False,phase3_source_plane_validation=False):
+    assert not (diagnostic_only and phase3_source_plane_validation)
+    classify=diagnostic_only or phase3_source_plane_validation
+    if phase3_source_plane_validation:
+        assert new_plan and sha(new_plan)=='7e27f8891d81246fdcce1709984445679c56ecf810c135414768617ecc2089d8'
+        assert sha(Path('src/three/buildLowerGfScene.ts'))=='88119953a03f8aaf23eaec35562319da6ee5cb597def34949f086870563a0ff9'
+        assert sha(Path('src/data/lowerGfPlan.ts'))=='7e57d0bc79d65c9a1474f2092597f8cf4e76127258ae74f838aa795314b31f91'
     m=json.loads((root/'capture-metadata.json').read_text()); old=json.loads((prior/'capture-metadata.json').read_text())
     requested=json.loads(new_plan.read_text()) if new_plan else None
     expected_count=16 if requested else 12
@@ -15,10 +21,15 @@ def run(root,prior,out,new_plan=None):
         assert {f['pose']['id'] for f in m['frames'][:-1]}=={r['id'] for r in requested['phase2_new_train_only_rgb_depth']}
         excluded=set(requested['original_train_centres']+requested['longitudinal_holdout_centres']+requested['unused_reserved_holdout_centres'])
         assert len({f['pose']['centerId'] for f in m['frames'][:-1]})==8 and not {f['pose']['centerId'] for f in m['frames'][:-1]}&excluded
-    assert not m['errors'] and not m['assets'] and not m['deniedLocalRequests']
+    if phase3_source_plane_validation: assert m.get('assembledFromPartial') and m['assemblyProvenance']['overlapExact']
+    if m.get('assembledFromPartial'):
+        assert m['assets'] is None and m['deniedLocalRequests'] is None and not m['errors'] and m['partial_request_ledger'].startswith('HOLD_UNSERIALIZED_')
+        assert m['assemblyProvenance']['overlapExact'] and m['assemblyProvenance']['repeatExact'] and m['assemblyProvenance']['noPriorMutation']
+        assert all(not v for v in m['continuationRequestLedger'].values())
+    else: assert not m['errors'] and not m['assets'] and not m['deniedLocalRequests']
     assert m['frames'][0]['sha256']==m['frames'][-1]['sha256'] and m['frames'][0]['depth']['sha256']==m['frames'][-1]['depth']['sha256']
     oldframes={f['pose']['id']:f for f in old['frames'][:-1]}
-    X=[];C=[];NN=[];rows=[];checks=[];rgbmatches=[];reprojection=0.;plane_errors=[];plane_support={'floor':0,'ceiling':0}
+    X=[];C=[];NN=[];rows=[];checks=[];rgbmatches=[];reprojection=0.;plane_errors=[];plane_support={'floor':0,'ceiling':0};diag_rows=[];diag_groups={k:[] for k in ('floor_all','floor_bare','floor_rug','rug_inner_top','ceiling_all','ceiling_bare','ceiling_fixture','fixture_source_datum')}
     for f in m['frames'][:-1]:
         assert f['pose']['split']=='train'
         if requested:
@@ -64,10 +75,31 @@ def run(root,prior,out,new_plan=None):
         xyz=world[1:-1,1:-1];toCam=mat[:3,3]-xyz
         # Dominant horizontal patches falling within 5 cm of the exact source floor/ceiling planes.
         # This is independent known-plane consistency, not independent all-surface raycast proof.
+        # Diagnostic classification from pinned model source geometry, not fitted residuals or evaluation images.
+        # G13 rug at (-8.65,-.7,-.55), +atan(.270053) Y rotation and 1.85 x 1.45 scale.
+        # Bevel-box h=.014 centered local Y=.008 -> nominal visible top -0.685.
+        if classify:
+            yaw=math.atan(.270053); dxr=xyz[...,0]+8.65; dzr=xyz[...,2]+.55
+            lx=math.cos(yaw)*dxr-math.sin(yaw)*dzr;lz=math.sin(yaw)*dxr+math.cos(yaw)*dzr
+            rug_bbox=(abs(lx)<=.925)&(abs(lz)<=.725);rug_inner=(abs(lx)<=.925-1.85*.03)&(abs(lz)<=.725-1.45*.03)
+            # Source exact downlight bezel radius=.085 and pendant canopy radius=.06; mask bounds only, not by Y residual.
+            fixture=np.zeros(rug_bbox.shape,bool);fixture_y=np.zeros(rug_bbox.shape,float)
+            for xx,zz in [(-8.2,-.4),(-5.2,-.7)]:
+                radius_sq=(xyz[...,0]-xx)**2+(xyz[...,2]-zz)**2;mask=radius_sq<=.085**2;fixture|=mask;fixture_y[mask]=2.4375;fixture_y[radius_sq<=.062**2]=2.433
+            canopy=(xyz[...,0]+6.35)**2+(xyz[...,2]+.45)**2<=.06**2;fixture|=canopy;fixture_y[canopy]=2.4225
+            diag_view={'id':f['pose']['id']}
         for label,height in [('floor',-.7),('ceiling',2.45)]:
             err=abs(xyz[...,1]-height)
             plane_mask=smooth&(abs(normal[...,1])>.99)&(err<.05)
             plane_support[label]+=int(plane_mask.sum());plane_errors.extend(err[plane_mask].tolist())
+            if classify:
+                cls=rug_bbox if label=='floor' else fixture
+                groups={label+'_all':err[plane_mask],label+'_bare':err[plane_mask&~cls],label+('_rug' if label=='floor' else '_fixture'):err[plane_mask&cls]}
+                if label=='floor':groups['rug_inner_top']=abs(xyz[...,1]+.685)[plane_mask&rug_inner]
+                if label=='ceiling':groups['fixture_source_datum']=abs(xyz[...,1]-fixture_y)[plane_mask&fixture]
+                for k,vals in groups.items():
+                    diag_groups[k].extend(vals.tolist());diag_view[k]={'n':len(vals),'p95_mm':float(1000*np.percentile(vals,95)) if len(vals) else None,'over_10mm':int((vals>.01).sum())}
+        if classify:diag_rows.append(diag_view)
         normal=np.where((normal*toCam).sum(-1,keepdims=True)<0,-normal,normal)
         # RGB source is identical projection; original raster pixel nearest to depth pixel centre.
         rgb=np.array(Image.open(root/f['file']).convert('RGB'))
@@ -79,7 +111,21 @@ def run(root,prior,out,new_plan=None):
     # Independent geometric comparison gate: report statistics; fail if large discrepancy.
     errors=np.asarray(checks);good=errors<.025
     if len(errors)>=8: assert good.mean()>=.8 and np.median(errors)<.005,(len(errors),float(good.mean()),float(np.median(errors)))
-    plane=np.array(plane_errors);assert np.median(plane)<.005 and np.percentile(plane,95)<.01,(float(np.median(plane)),float(np.percentile(plane,95)))
+    plane=np.array(plane_errors)
+    source_plane_proof=None
+    if classify:
+        stat=lambda v:{'n':len(v),'median_mm':float(1000*np.median(v)) if len(v) else None,'p95_mm':float(1000*np.percentile(v,95)) if len(v) else None,'over_10mm':int((np.array(v)>.01).sum())}
+        result={'status':'DIAGNOSTIC_ONLY_NO_INITIALIZER_OR_GATE_CHANGE','legacy_combined':stat(plane),'groups':{k:stat(v) for k,v in diag_groups.items()},'bare_floor_ceiling_combined':stat(diag_groups['floor_bare']+diag_groups['ceiling_bare']),'views':diag_rows,'raycast_checks':len(errors),'diagnostic_masks':'source rug bounding rect and exact downlight/canopy circles, residual-independent, no views removed'}
+        if diagnostic_only:
+            with out.open('x') as stream:json.dump(result,stream,indent=2)
+            print(json.dumps({k:v for k,v in result.items() if k!='views'},indent=2));return
+        # Same original tolerances, all 16 views retained. Source geometry footprint categorization applies
+        # ONLY to the accuracy checks, never to accepted depth samples/initializer XYZ/RGB/normals.
+        groups=result['groups'];bare=result['bare_floor_ceiling_combined'];assert groups['floor_bare']['n']>1000 and groups['ceiling_bare']['n']>1000 and groups['rug_inner_top']['n']>1000 and groups['fixture_source_datum']['n']>0
+        for g in (bare,groups['floor_bare'],groups['ceiling_bare'],groups['rug_inner_top'],groups['fixture_source_datum']):
+            assert g['median_mm']<5 and g['p95_mm']<10,g
+        source_plane_proof=dict(result);source_plane_proof['status']='SOURCE_AWARE_DATUM_PASS_LEGACY_COMBINED_FAIL';source_plane_proof['original_thresholds_unchanged']=True
+    else: assert np.median(plane)<.005 and np.percentile(plane,95)<.01,(float(np.median(plane)),float(np.percentile(plane,95)))
     xyz=np.concatenate(X);rgb=np.concatenate(C);nrm=np.concatenate(NN)
     assert len(xyz)>10000
     # Deterministic voxel pooling; 4cm grid, choose first representative (not invented color).
@@ -87,8 +133,8 @@ def run(root,prior,out,new_plan=None):
     out.mkdir(exist_ok=False)
     np.savez_compressed(out/'geometry-derived-initializer.npz',means=xyz[indices].astype(np.float32),rgb=rgb[indices],normals=nrm[indices].astype(np.float32),sample_counts=counts)
     npz=out/'geometry-derived-initializer.npz'
-    result={'status':'LOCAL_DEPTH_GEOMETRY_ONLY','method':'opaque depth render, calibrated unprojection and 4cm voxel pooling; no training or Gaussian optimization','frames':expected_count,'all_train_centres':True,'raw_samples':len(xyz),'unique_voxels':len(indices),'voxels_seen_multiple_samples':int((counts>1).sum()),'max_reprojection_px':reprojection,'raycast_checks':len(errors),'raycast_median_error_m':float(np.median(errors)) if len(errors) else None,'raycast_p95_error_m':float(np.percentile(errors,95)) if len(errors) else None,'raycast_max_error_m':float(errors.max()) if len(errors) else None,'raycast_within_25mm':float(good.mean()) if len(errors) else None,'known_plane_support':plane_support,'known_plane_median_error_m':float(np.median(plane)),'known_plane_p95_error_m':float(np.percentile(plane,95)),'independent_all_surface_validation':'HOLD if raycast checks unavailable due clipping planes; known horizontal plane consistency only','rgb_exact_previous':None if requested else sum(rgbmatches),'new_train_only_views':expected_count if requested else 0,'initializer_sha256':sha(npz),'initializer_bytes':npz.stat().st_size,'rows':rows,'scope':'local only; geometry-derived initializer; no training, no photorealism, possible depth ambiguity at clipping/transparency and occlusions'}
+    result={'status':'LOCAL_DEPTH_GEOMETRY_ONLY','method':'opaque depth render, calibrated unprojection and 4cm voxel pooling; no training or Gaussian optimization','frames':expected_count,'all_train_centres':True,'raw_samples':len(xyz),'unique_voxels':len(indices),'voxels_seen_multiple_samples':int((counts>1).sum()),'max_reprojection_px':reprojection,'raycast_checks':len(errors),'raycast_median_error_m':float(np.median(errors)) if len(errors) else None,'raycast_p95_error_m':float(np.percentile(errors,95)) if len(errors) else None,'raycast_max_error_m':float(errors.max()) if len(errors) else None,'raycast_within_25mm':float(good.mean()) if len(errors) else None,'known_plane_support':plane_support,'known_plane_median_error_m':float(np.median(plane)),'known_plane_p95_error_m':float(np.percentile(plane,95)),'source_aware_plane_proof':source_plane_proof,'independent_all_surface_validation':'HOLD if raycast checks unavailable due clipping planes; known horizontal plane consistency only','rgb_exact_previous':None if requested else sum(rgbmatches),'new_train_only_views':expected_count if requested else 0,'source_request_ledger':m.get('partial_request_ledger','PASS_CAPTURE_LOGS'),'initializer_sha256':sha(npz),'initializer_bytes':npz.stat().st_size,'rows':rows,'scope':'local only; geometry-derived initializer; no training, no photorealism, possible depth ambiguity at clipping/transparency and occlusions'}
     (out/'depth-validation.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('capture',type=Path);a.add_argument('prior',type=Path);a.add_argument('output',type=Path);a.add_argument('--new-plan',type=Path);r=a.parse_args();run(r.capture,r.prior,r.output,r.new_plan)
+    a=argparse.ArgumentParser();a.add_argument('capture',type=Path);a.add_argument('prior',type=Path);a.add_argument('output',type=Path);a.add_argument('--new-plan',type=Path);a.add_argument('--diagnostic-only',action='store_true');a.add_argument('--phase3-source-plane-validation',action='store_true');r=a.parse_args();run(r.capture,r.prior,r.output,r.new_plan,r.diagnostic_only,r.phase3_source_plane_validation)
