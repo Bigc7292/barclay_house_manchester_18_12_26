@@ -1,0 +1,5 @@
+# Typical two-bedroom mobile Walk dock release — 24 December 2026
+
+Scope: typical two-bedroom Walk controls, responsive dock only; no Lower Ground Floor, G.13 P0, exterior, native Maps, asset or camera logic change. Review `706b477ff1db1fee99050d76fe2d0d05daee3043` passed 125 tests, typecheck and protected asset checks. Independent actual hosted portrait and short landscape verified expanded dock no longer covers joystick or turn controls; compact dock fits 390px viewport. Trusted touch holds and release moved the view and returned joystick to center; desktop candidate/rollback control geometry was identical. `interiorDock=0` restores previous layout. Physical-device validation remains pending. Dollhouse camera fit, Maps and broader performance are unrelated and held.
+
+Previous stable commit `c60fee6afbae6f871fb98ad945a7d87b94148cb9` and deployment `dpl_Bvz8sKBb7HckG8rgmbkgFyYbfetg` are preserved rollback anchors. Fast-forward only; verify stable alias READY, then scoped stable smoke and independent Muse browser confirmation. No fresh paid Maps tests.
