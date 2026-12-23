@@ -483,6 +483,7 @@ function BarclayMapController({
       return;
     }
     if (navCommand.type === 'zoom' && activePreset==='eye') {
+      map3dRef.current.stopCameraAnimation();
       el.fov=Math.max(35,Math.min(80,(el.fov??65)*navCommand.factor));
       return;
     }

@@ -9,6 +9,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { startMapZoomPress, isMapZoomKeyboardClick } from '../utils/mapZoomPress';
 import type { Map3DCameraStats, Map3DMotionVector, Map3DNavCommand } from './GoogleMap3DSurroundings';
 
 interface Pos {
@@ -218,7 +219,6 @@ export function ExploreFloatingPads({
   const lookStickIdRef = useRef<number | null>(null);
   const moveStickIdRef = useRef<number | null>(null);
   const zoomIdRef = useRef<number | null>(null);
-  const zoomDirectionRef = useRef(0);
   const taps = useRef(Array.from({length:3},()=>({start:0,timer:0})));
   const stopChannel = useCallback((channel: number, updatePuck = true) => {
     window.clearTimeout(taps.current[channel].timer);
@@ -297,20 +297,16 @@ export function ExploreFloatingPads({
     zoomIdRef.current = e.pointerId;
     begin(0);
     e.currentTarget.setPointerCapture(e.pointerId);
-    zoomDirectionRef.current = rate;
-    taps.current[0].timer = window.setTimeout(() => {
-      motionVectorRef.current.zoomRate = rate;
-      onMotionActiveChange(true);
-    }, 110);
+    const pointer = e.pointerId;
+    startMapZoomPress(rate, () => zoomIdRef.current === pointer,
+      factor => onDispatchNav({type:'zoom',factor}),
+      callback => { taps.current[0].timer = window.setTimeout(callback, 110); },
+      heldRate => { motionVectorRef.current.zoomRate = heldRate; onMotionActiveChange(true); });
   };
   const endZoomHold = (e: React.PointerEvent<HTMLButtonElement>) => {
     if (zoomIdRef.current !== e.pointerId) return;
-    const rate = zoomDirectionRef.current;
-    const quickTap = e.type === 'pointerup' && motionVectorRef.current.zoomRate === 0;
-    stopChannel(0);
-    if (quickTap) onDispatchNav({type:'zoom',factor:rate < 0 ? .86 : 1.16});
+    stopChannel(0); // The accepted press already dispatched exactly one first step.
   };
-
   // Unused Map3DNavCommand type reference guard is clean
   const _fireBirdseye = () => {
     const cmd: Extract<Map3DNavCommand, { type: 'birdseye' }> = { type: 'birdseye', nonce: 0 };
@@ -383,10 +379,10 @@ export function ExploreFloatingPads({
                 onPointerUp={endZoomHold}
                 onPointerCancel={endZoomHold}
                 onLostPointerCapture={endZoomHold}
-                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:0.86}); }}
+                onClick={(e) => { if (isMapZoomKeyboardClick(e.detail, (e.nativeEvent as PointerEvent).pointerType)) onDispatchNav({type:'zoom',factor:0.86}); }}
                 title="Hold to zoom in"
                 aria-label="Zoom in"
-                className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
+                className="flex min-h-11 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
               >
                 <ZoomIn className="h-3.5 w-3.5" />
                 <span>In</span>
@@ -397,10 +393,10 @@ export function ExploreFloatingPads({
                 onPointerUp={endZoomHold}
                 onPointerCancel={endZoomHold}
                 onLostPointerCapture={endZoomHold}
-                onClick={(e) => { if (e.detail === 0) onDispatchNav({type:'zoom',factor:1.16}); }}
+                onClick={(e) => { if (isMapZoomKeyboardClick(e.detail, (e.nativeEvent as PointerEvent).pointerType)) onDispatchNav({type:'zoom',factor:1.16}); }}
                 title="Hold to zoom out"
                 aria-label="Zoom out"
-                className="flex h-8 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
+                className="flex min-h-11 touch-none items-center justify-center gap-1 border border-zinc-800 bg-zinc-900 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white"
               >
                 <ZoomOut className="h-3.5 w-3.5" />
                 <span>Out</span>
