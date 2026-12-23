@@ -1,0 +1,53 @@
+{
+  "scope": "offline exact-size transport proof only; no runtime or production change",
+  "liveV3SHA256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "inputC01SHA256": "1ddb93e1e391361d8979c791e608b913dca8b705a3b51e06c8c1fe9e58c64aa2",
+  "outputSHA256": "8fe805630dc9c09d7dceb21d72b4f776ace0b169907450f56ae4d66de7281a08",
+  "inputBytes": 22599060,
+  "outputBytes": 22511836,
+  "unpaddedBytes": 22365864,
+  "requiredPrefixBytes": 193060,
+  "maximumNativeRangePrefixBytes": 196608,
+  "legalUnreferencedZeroTailBytes": 145972,
+  "changedPhysicalImageCount": 1,
+  "physicalView": 51,
+  "imageObjectAliases": [
+    8,
+    28,
+    37,
+    45
+  ],
+  "imageRole": "metallicRoughness texture for dark steel/mullions; filtered and decoded bytes exact, no roughness/metallic values changed",
+  "png": {
+    "sourceSha256": "a51ea7018c2816e500cf8b2d6f191d2575e6c873a95735efe403d76db24da0e8",
+    "outputSha256": "5d6c04a512d2f7bbbf500743d7a10656ab5429f90664aa5c105446df2a146997",
+    "sourceBytes": 934542,
+    "outputBytes": 701343,
+    "decodedSamplesSHA256": "8f99db4d7aade78df3c8cc659792daa52e09f28cb93110782606bde9fb4a7c59",
+    "filteredScanlinesSHA256": "9d7b2f55d61d0cd90aaaa20b599b6639eb7424e6452cc3e87eef7da0962618c8",
+    "allNonIDATChunksExact": true,
+    "allFilteredScanlinesExact": true,
+    "allDecodedSamplesAndMetadataExact": true,
+    "mode": "RGB",
+    "dimensions": [
+      1024,
+      1024
+    ]
+  },
+  "inputViewCount": 627,
+  "exactOtherPhysicalViews": 626,
+  "exactAccessorViews": 596,
+  "originalLiveGeometryTriangles": 157633,
+  "allLiveOrientedTriangleMultisetsExact": true,
+  "allOriginalLiveAccessorsExact": true,
+  "allOriginalLiveNonTargetMeshesExact": true,
+  "allC01DescriptorsExceptOffsetsAndBufferSizeExact": true,
+  "protectedLocksExact": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "deterministicReencodeAndRepack": true
+}
