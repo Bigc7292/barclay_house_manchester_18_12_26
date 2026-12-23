@@ -1,0 +1,98 @@
+{
+  "status": "ANALYTIC_ONLY_NOT_RENDERED",
+  "target": {
+    "sourceMesh": 29,
+    "primitive": 0,
+    "triangles": [
+      2,
+      3
+    ],
+    "material": 16,
+    "referenceFrontTriangles": [
+      8,
+      9
+    ],
+    "noLowerPlinth": true
+  },
+  "sameTextureSource": 21,
+  "sourceUV0SampleMedians": {
+    "side": [
+      206,
+      197,
+      178
+    ],
+    "front": [
+      206.5,
+      197,
+      178
+    ]
+  },
+  "sourceAOValues": {
+    "side": [
+      255,
+      235,
+      254,
+      235,
+      249,
+      254
+    ],
+    "front": [
+      254,
+      230,
+      254,
+      230,
+      213,
+      254
+    ]
+  },
+  "currentRGB": [
+    136,
+    129,
+    117
+  ],
+  "referenceRGB": [
+    158,
+    151,
+    137
+  ],
+  "currentPreACES": [
+    0.20440856664766888,
+    0.18408841093970246,
+    0.15288568879873662
+  ],
+  "referencePreACES": [
+    0.27555321058753496,
+    0.247887895386898,
+    0.1997811268827253
+  ],
+  "neededPreACESRadiance": [
+    0.07114464393986608,
+    0.06379948444719555,
+    0.04689543808398869
+  ],
+  "percentCurrentRadiance": 33.5879919622998,
+  "diffuseCap": 0.9765,
+  "idealAdditionalIrradiance": [
+    0.3708423292661009,
+    0.3676171375094626,
+    0.3388846529590759
+  ],
+  "indicativeIrradianceAt95PercentWeatherAO": [
+    0.3903603465958957,
+    0.3869654079046975,
+    0.35672068732534307
+  ],
+  "suggestedBoundedTest": {
+    "cloneOnly": true,
+    "NightZero": true,
+    "irradiance": [
+      0.39,
+      0.39,
+      0.36
+    ],
+    "maximumChannel": 0.42,
+    "emissive": false,
+    "globalLights": false,
+    "notes": "Noon-only local indirect diffuse approximation, not surveyed bounce; existing texture, patina, vertex AO and BRDF remain. Target two-triangle clone only, new actual pixel/source gate required. No staging or render performed."
+  }
+}
