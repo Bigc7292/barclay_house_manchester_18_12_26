@@ -1,3 +1,4 @@
+import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {twoBedDockLayoutRequested,twoBedDockClearance} from './utils/twoBedDockLayout';
@@ -757,6 +758,7 @@ export default function App() {
     return () => {observer.disconnect(); window.clearTimeout(timer)};
   }, [tourActive, tourPlaying, tourStepIdx, applyTourStop]);
 
+  const standaloneTourActive = (exterior || viewMode !== 'map3d') && tourActive;
   const getCurrentViewUrl = useCallback(() => {
     const url = new URL(window.location.href);
     const q = url.searchParams;
@@ -797,9 +799,13 @@ export default function App() {
       if (solarHour !== null) q.set('sun', solarHour.toFixed(2));
       else q.delete('sun');
     }
+    // Only the standalone views own water/walk/tool share fields; native Maps serialization is unchanged.
+    if (exterior || viewMode !== 'map3d') {
+      url.search=standaloneQueryHygiene(q,exterior?'building':viewMode as 'lowergf'|'interior',standaloneTourActive).toString();
+    }
     return url.toString();
   }, [
-    viewMode, exterior, buildingPreset, custom, professional, selectedLandmarkId, routeTravelMode, poseVersion,
+    viewMode, exterior, buildingPreset, custom, professional, standaloneTourActive, selectedLandmarkId, routeTravelMode, poseVersion,
     timeOfDay,
     extPreset,
     intPreset,
