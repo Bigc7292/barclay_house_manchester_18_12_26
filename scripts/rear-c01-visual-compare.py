@@ -97,4 +97,3 @@ def main():
     report,above=compare(a,r,b,mask,meta['case']);report.update({'time':meta['time'],'size':a.size,'baselineSHA256':sha(args.baseline),'repeatSHA256':sha(args.repeat),'candidateSHA256':sha(args.candidate),'metadataSHA256':sha(args.meta),'thresholds':'predeclared 3/255 max channel; 100 ROI pixels, 25 >=3 signal in close view; outside zero pixels >=3 over repeat; no automatic visual release'})
     mask.save(out/'conservative-projected-target-mask.png');above.save(out/'max-channel-difference-above-baseline-repeat.png');(out/'pixel-report.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()
-
