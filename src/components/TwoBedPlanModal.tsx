@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { FileImage, MapPin, X } from 'lucide-react';
 import type { InteriorPresetKey } from '../data/barclayGeo';
 import { TWO_BED_ROOMS } from '../data/twoBedPlan';
+import { selectTwoBedPlanRoom } from '../utils/twoBedPlanSelection';
 
 interface TwoBedPlanModalProps {
   activePreset: InteriorPresetKey;
+  threeDUnavailable?: boolean;
   onSelectRoom: (preset: InteriorPresetKey) => void;
   onClose: () => void;
 }
@@ -15,10 +17,14 @@ function pointsAttr(poly: ReadonlyArray<readonly [number, number]>): string {
 
 export function TwoBedPlanModal({
   activePreset,
+  threeDUnavailable = false,
   onSelectRoom,
   onClose,
 }: TwoBedPlanModalProps) {
   const [tab, setTab] = useState<'interactive' | 'marketing'>('interactive');
+  const [highlightedRoom,setHighlightedRoom] = useState(activePreset);
+  const selectedPreset = threeDUnavailable ? highlightedRoom : activePreset;
+  const chooseRoom = (preset:InteriorPresetKey) => selectTwoBedPlanRoom(threeDUnavailable,preset,setHighlightedRoom,onSelectRoom,onClose);
 
   return (
     <div
@@ -34,7 +40,7 @@ export function TwoBedPlanModal({
               Barclay House — Two Bed Apartment (Apt 02 / 03)
             </h2>
             <p className="font-mono text-[10px] text-zinc-400 tabular-nums sm:text-[11px]">
-              2B3P · 63.0 m² NIA · 3.663 m Floor-to-Floor · Howard &amp; Seddon E05
+              2B3P · 63.0 m² NIA · 3.663 m Floor-to-Floor · Approximate model / marketing plan
             </p>
           </div>
 
@@ -50,7 +56,7 @@ export function TwoBedPlanModal({
                 }`}
               >
                 <MapPin className="h-3.5 w-3.5" />
-                <span>Interactive CAD</span>
+                <span>Room Schematic</span>
               </button>
               <button
                 type="button"
@@ -82,21 +88,18 @@ export function TwoBedPlanModal({
             <div className="grid gap-4 lg:grid-cols-[1fr_290px]">
               <div className="flex flex-col border border-zinc-800 bg-zinc-900/70 p-3">
                 <div className="mb-2 text-[11px] text-zinc-300">
-                  Click any room zone below to step directly inside in 3D Walk Mode.
+                  {threeDUnavailable ? '3D is unavailable on this device. Select a room to highlight it in the 2D schematic and schedule.' : 'Click any room zone below to step directly inside in 3D Walk Mode.'}
                 </div>
                 <svg
                   viewBox="-4.5 -5.3 9.2 10.6"
                   className="mx-auto max-h-[58vh] w-full bg-zinc-950 p-2"
                 >
                   {TWO_BED_ROOMS.map((room) => {
-                    const isActive = activePreset === room.presetKey;
+                    const isActive = selectedPreset === room.presetKey;
                     return (
                       <g
                         key={room.id}
-                        onClick={() => {
-                          onSelectRoom(room.presetKey);
-                          onClose();
-                        }}
+                        onClick={() => chooseRoom(room.presetKey)}
                         className="cursor-pointer"
                       >
                         <polygon
@@ -138,15 +141,12 @@ export function TwoBedPlanModal({
                   <div className="font-semibold text-white">Room Area Schedule</div>
                   <div className="mt-2 divide-y divide-zinc-800/80 font-mono text-[11px] tabular-nums">
                     {TWO_BED_ROOMS.map((room) => {
-                      const active = activePreset === room.presetKey;
+                      const active = selectedPreset === room.presetKey;
                       return (
                         <button
                           key={room.id}
                           type="button"
-                          onClick={() => {
-                            onSelectRoom(room.presetKey);
-                            onClose();
-                          }}
+                          onClick={() => chooseRoom(room.presetKey)}
                           className={`flex w-full items-center justify-between py-1.5 text-left transition hover:text-amber-200 ${
                             active ? 'text-amber-300' : 'text-zinc-200'
                           }`}
@@ -165,7 +165,7 @@ export function TwoBedPlanModal({
 
                 <div className="border border-zinc-800 bg-zinc-900/70 p-3 text-[11px] leading-relaxed text-zinc-400">
                   Ceiling clear height 2.75 m · Dual-aspect north/east glazing · Hinged interior
-                  doors interactive in Walk and Dollhouse modes.
+                  doors {threeDUnavailable ? "shown in the model; 3D controls are unavailable." : "interactive in Walk and Dollhouse modes."}
                 </div>
               </div>
             </div>

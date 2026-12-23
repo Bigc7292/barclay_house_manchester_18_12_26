@@ -1,5 +1,5 @@
 import { createSceneTapTracker } from '../three/sceneTap';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -80,6 +80,8 @@ interface ThreeBarclayViewerProps {
   onSectionHeightChange: (heightM: number | null) => void;
   onSolarHourChange: (hour: number | null) => void;
   onActivePresetChange?: (preset: InteriorPresetKey) => void;
+  on3dUnavailableChange?: (unavailable: boolean) => void;
+  onOpenFloorPlan?: () => void;
 }
 
 interface CarvedDoor {
@@ -109,6 +111,8 @@ export function ThreeBarclayViewer({
   onSectionHeightChange,
   onSolarHourChange,
   onActivePresetChange,
+  on3dUnavailableChange,
+  onOpenFloorPlan,
 }: ThreeBarclayViewerProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const joyRingRef = useRef<HTMLDivElement | null>(null);
@@ -120,6 +124,10 @@ export function ThreeBarclayViewer({
   const [loadPct, setLoadPct] = useState<number>(0);
   const [modelsReady, setModelsReady] = useState<boolean>(false);
   const [webglError, setWebglError] = useState<string | null>(null);
+  useLayoutEffect(() => {
+    on3dUnavailableChange?.(webglError !== null);
+    return () => on3dUnavailableChange?.(false);
+  }, [webglError, on3dUnavailableChange]);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const [lampsOn, setLampsOn] = useState<boolean>(false);
@@ -2022,8 +2030,13 @@ export function ThreeBarclayViewer({
     return (
       <div className="flex h-full w-full items-center justify-center bg-zinc-950 p-6 text-center">
         <div className="max-w-md border border-zinc-800 bg-zinc-900 p-5 text-sm text-zinc-200">
-          <div className="font-semibold text-red-400">WebGL Unavailable</div>
+          <div className="font-semibold text-red-400" role="alert">{webglError.includes("does not have WebGL enabled") ? "WebGL Unavailable" : "3D View Unavailable"}</div>
           <p className="mt-2 text-xs text-zinc-400">{webglError}</p>
+          <p className="mt-2 text-xs text-zinc-300">The 2D room plan and marketing plan are still available.</p>
+          {onOpenFloorPlan && <button type="button" onClick={onOpenFloorPlan}
+            className="mt-4 min-h-[44px] border border-amber-500/60 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-200">
+            Open 2D Plan &amp; Schedule
+          </button>}
         </div>
       </div>
     );

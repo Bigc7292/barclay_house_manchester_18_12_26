@@ -267,6 +267,7 @@ export default function App() {
   const [showWallTypes, setShowWallTypes] = useState(initialUrlState.showWallTypes);
   const [lgfPlanOpen, setLgfPlanOpen] = useState(false);
   const [twoBedPlanOpen, setTwoBedPlanOpen] = useState(false);
+  const [twoBed3dUnavailable, setTwoBed3dUnavailable] = useState(false);
 
   // Guided Building Tour & Share Toast state
   const [tourActive, setTourActive] = useState(false);
@@ -1126,6 +1127,8 @@ export default function App() {
             onSectionHeightChange={setSectionHeightM}
             onSolarHourChange={setSolarHour}
             onActivePresetChange={setIntPreset}
+            on3dUnavailableChange={setTwoBed3dUnavailable}
+            onOpenFloorPlan={() => setTwoBedPlanOpen(true)}
           />
         ) : (
           <ThreeLowerGfViewer
@@ -1593,16 +1596,15 @@ export default function App() {
             ) : (
               <div className="mt-3 space-y-2.5">
                 <p>
-                  <strong className="text-white">Walk Mode:</strong> Click <em>Walk</em> or pick any
-                  room below to step inside at eye height. Drag to look around, move with{' '}
-                  <code className="font-mono">WASD</code> / Arrow keys or the on-screen joystick,
-                  and click any door (or press <code className="font-mono">E</code>) to swing it
-                  open or closed.
+                  {twoBed3dUnavailable ? (
+                    <><strong className="text-white">2D fallback:</strong> 3D is unavailable. Open the room schematic or marketing plan below.</>
+                  ) : (
+                    <><strong className="text-white">Walk Mode:</strong> Click <em>Walk</em> or pick any room below to step inside at eye height. Drag to look around, move with{' '}
+                    <code className="font-mono">WASD</code> / Arrow keys or the on-screen joystick, and click any door (or press <code className="font-mono">E</code>) to swing it open or closed.</>
+                  )}
                 </p>
                 <p>
-                  <strong className="text-white">Sourced:</strong> 63 m² average, ground floor, 2
-                  bedrooms + separate living. Floor-to-floor GF→1st 3.663 m (Howard &amp; Seddon
-                  E05, 128804/FO/2020).
+                  <strong className="text-white">Model reference:</strong> 63 m² average, ground floor, 2 bedrooms + separate living. Model floor-to-floor 3.663 m; apartment floor-plan attribution is unverified.
                 </p>
                 <p className="text-zinc-400">
                   Layout scaled from Rightmove Apt 02/03 marketing floor plan (approximate, no
@@ -1610,7 +1612,7 @@ export default function App() {
                 </p>
                 <div className="pt-1">
                   <div className="mb-1.5 text-[11px] font-medium text-zinc-400">
-                    Floor Plan (Click to Open Interactive CAD Sheet)
+                    Floor Plan (Click to Open Room Schematic)
                   </div>
                   <button
                     type="button"
@@ -1661,6 +1663,7 @@ export default function App() {
         {viewMode === 'interior' && twoBedPlanOpen && (
           <TwoBedPlanModal
             activePreset={intPreset}
+            threeDUnavailable={twoBed3dUnavailable}
             onSelectRoom={(presetKey) => selectInteriorPreset(presetKey)}
             onClose={() => setTwoBedPlanOpen(false)}
           />
