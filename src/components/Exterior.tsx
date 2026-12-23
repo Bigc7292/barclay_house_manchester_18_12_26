@@ -291,7 +291,7 @@ export function Exterior({
     let verifiedCanonical = true;
     perf('model-load-start');
     const useTextureSpeed = reviewTextureSpeedRequested(location.search);
-    const westRequested = westCornerReviewRequested(location.search) && !westRejected.current;
+    const westRequested = westCornerReviewRequested(location.search, true) && !westRejected.current;
     let westReady = false;
     setReviewFallback(westRejected.current);
     if(westRequested)renderer.domElement.dataset.westCornerReview='loading';

@@ -1,11 +1,15 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { useCanonicalExterior } from '../utils/canonicalRoute';
 
-// Building-only: exact opt-in once, never on malformed/duplicate flags or rollback.
-export function westCornerReviewRequested(search:string):boolean {
-  const q=new URLSearchParams(search);
-  const flags=q.getAll('westCornerReview');
-  return useCanonicalExterior(search) && flags.length===1 && flags[0]==='1';
+// Default only inside the actually mounted standalone Building component.
+// Do not infer component context from `space`: navigation into Building mounts
+// the child before the parent's URL-sync effect can replace a stale Maps query.
+// Exact =0 is the previous canonical V3 Building; malformed/duplicate fail
+// closed. canonicalOriginal always takes precedence (existing rollback route).
+export function westCornerReviewRequested(search:string, standaloneBuilding:boolean):boolean {
+  if(!standaloneBuilding || !useCanonicalExterior(search))return false;
+  const flags=new URLSearchParams(search).getAll('westCornerReview');
+  return flags.length===0 || (flags.length===1 && flags[0]==='1');
 }
 export const westOverlayAsset={url:'/hybrid/side-rear-geometry-overlay.glb',bytes:1093308,sha256:'e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806'} as const;
 export async function verifyWestOverlayBytes(bytes:ArrayBuffer) {

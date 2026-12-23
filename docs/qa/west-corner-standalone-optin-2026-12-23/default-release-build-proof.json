@@ -1,0 +1,129 @@
+{
+  "assets": {
+    "stage/plain.glb": {
+      "bytes": 17149972,
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "sameAsVerifiedPackage": true
+    },
+    "stage/plain.ao.bin": {
+      "bytes": 138206,
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "sameAsVerifiedPackage": true
+    },
+    "stage/plain.ao.json": {
+      "bytes": 1793,
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "sameAsVerifiedPackage": true
+    },
+    "hybrid/project-side-rear-geometry-v4.glb": {
+      "bytes": 20245304,
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "sameAsVerifiedPackage": true
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "bytes": 1093308,
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "sameAsVerifiedPackage": true
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "bytes": 22511836,
+      "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "sameAsVerifiedPackage": true
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "bytes": 2827832,
+      "sha": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "sameAsVerifiedPackage": true
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "bytes": 2346812,
+      "sha": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "sameAsVerifiedPackage": true
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "bytes": 233500,
+      "sha": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "sameAsVerifiedPackage": true
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "bytes": 519576,
+      "sha": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "sameAsVerifiedPackage": true
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "bytes": 2488,
+      "sha": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "sameAsVerifiedPackage": true
+    }
+  },
+  "chunks": {
+    "nativeReplacement": {
+      "old": "nativeReplacement-LtUdgjH_.js",
+      "new": "nativeReplacement-B7YMGhvv.js",
+      "sameBytes": false,
+      "oldSHA": "479c6cb0ca86c59333e2574472d90b8b34c6ed5697ddaabe3d23271d4a72a6dd",
+      "newSHA": "6588b3a1f5df47263148fd45cedf7a54c6ce9a7857c9d67ad195d1204c12db8d",
+      "sameAfterNormalizingOnlyHashedChunkImportNames": true
+    },
+    "GoogleMap3DSurroundings": {
+      "old": "GoogleMap3DSurroundings-BErt8eUW.js",
+      "new": "GoogleMap3DSurroundings-C-L1dSDR.js",
+      "sameBytes": false,
+      "oldSHA": "8427431bbae117690eef0cdfe01116853069f42570862b6ccc3f394cc5afed60",
+      "newSHA": "0941369f367c8ef91b73662746ca95f6bf1b3e815fb03766d47cc03b390716d3",
+      "sameAfterNormalizingOnlyHashedChunkImportNames": true
+    },
+    "ThreeLowerGfViewer": {
+      "old": "ThreeLowerGfViewer-Ca3jNjyz.js",
+      "new": "ThreeLowerGfViewer-DbgWxObv.js",
+      "sameBytes": false,
+      "oldSHA": "5dcc7b529de3687a1daca635f08e9746278be51d40711e8d9cbf256dda4e9ea6",
+      "newSHA": "2f14afc787893e9fc6899311eb94d12144abbae4cac8367204c36fbb97d68143",
+      "sameAfterNormalizingOnlyHashedChunkImportNames": true
+    },
+    "ThreeBarclayViewer": {
+      "old": "ThreeBarclayViewer-Bwenmr8h.js",
+      "new": "ThreeBarclayViewer-Bd6XRE3a.js",
+      "sameBytes": false,
+      "oldSHA": "3868d242ada65d87707b99a6c6b241e0728e1f620a1299a10ff13cd8f7ea5fe5",
+      "newSHA": "3f849c0e061d0289c5c00e70046304b783bfadcd04868d74a3918c8e5c1a30af",
+      "sameAfterNormalizingOnlyHashedChunkImportNames": true
+    },
+    "westCornerMasonryReview": {
+      "old": "westCornerMasonryReview-DpIsUir2.js",
+      "new": "westCornerMasonryReview-DpIsUir2.js",
+      "sameBytes": true,
+      "oldSHA": "a7759374aa408bd184976decf0e692cde467866ebc873c605c50b23b27d86156",
+      "newSHA": "a7759374aa408bd184976decf0e692cde467866ebc873c605c50b23b27d86156"
+    },
+    "westCornerReviewManifest": {
+      "old": "westCornerReviewManifest-0V7LLWpJ.js",
+      "new": "westCornerReviewManifest-0V7LLWpJ.js",
+      "sameBytes": true,
+      "oldSHA": "ef852131d792798c164e93525b8c470643e8fc46563cd4286b867a85187aaea8",
+      "newSHA": "ef852131d792798c164e93525b8c470643e8fc46563cd4286b867a85187aaea8"
+    },
+    "reviewTextureSpeed": {
+      "old": "reviewTextureSpeed-BybS4JaH.js",
+      "new": "reviewTextureSpeed-Bhhhb8HQ.js",
+      "sameBytes": false,
+      "oldSHA": "9f3c752f870533502d3e212c887046770356ab06564f4ae8139fd9ac62015cca",
+      "newSHA": "e0dc3603f3c1b0a2179df897571abc4d9f6341d6c34436ebb4882b2d78e4eadb",
+      "sameAfterNormalizingOnlyHashedChunkImportNames": true
+    },
+    "Exterior": {
+      "old": "Exterior-C7e6jv1e.js",
+      "new": "Exterior-D8f2U8Kh.js",
+      "sameBytes": false,
+      "oldSHA": "c6d8b8c3ad229091b7e15a5c8e17f8f64f74484b89bc55a331137c16eee26a0b",
+      "newSHA": "d721b4a623c7a4c8780246985255ca8fd311be38dbdf9101244174192a7defa8"
+    },
+    "index": {
+      "old": "index-tzuWzqOu.js",
+      "new": "index-Di3QFHgG.js",
+      "sameBytes": false,
+      "oldSHA": "64e2d444a9640af7b4fd62be60e8c87d0e5d4a79a5cbce29ac804d0725cfbe9d",
+      "newSHA": "3fdcc28286e76d2ff0c8e276faaed0a1537db42cff9655942992ce096d60caa2"
+    }
+  }
+}

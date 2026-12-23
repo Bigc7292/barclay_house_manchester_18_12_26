@@ -10,10 +10,20 @@ import { canonicalNativeAssetForSearch } from '../utils/nativeReplacement';
 import { partitionRedIndices } from './redCornerIndexReview';
 import { splitMarkIndex } from './latestOwnerMarkReview';
 const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
-test('west review is exact standalone opt-in and rollback/malformed opt-ins fail closed',()=>{
-  assert.equal(westCornerReviewRequested('?westCornerReview=1'),true);
-  for(const q of ['', '?westCornerReview', '?westCornerReview=0', '?westCornerReview=1&westCornerReview=1','?westCornerReview=1&westCornerReview=0','?westCornerReview=true','?westCornerReview=1&canonicalOriginal']) assert.equal(westCornerReviewRequested(q),false,q);
-  assert.deepEqual(canonicalNativeAssetForSearch('?westCornerReview=1'),canonicalNativeAssetForSearch(''));
+test('west review defaults only on mounted standalone Building; explicit prior and rollback fail closed',()=>{
+  // Direct Building and stale Maps/interior query when the actual Building
+  // component mounts before App URL replacement. Context is authoritative.
+  for(const q of ['', '?space=building', '?space=map3d', '?space=lowergf', '?westCornerReview=1', '?space=building&westCornerReview=1']){
+    assert.equal(westCornerReviewRequested(q,true),true,q);
+    assert.equal(westCornerReviewRequested(q,false),false,q);
+  }
+  for(const q of ['?westCornerReview', '?westCornerReview=0', '?space=building&westCornerReview=0', '?westCornerReview=1&westCornerReview=1','?westCornerReview=1&westCornerReview=0','?westCornerReview=true','?canonicalOriginal','?canonicalOriginal=0','?westCornerReview=1&canonicalOriginal']){
+    assert.equal(westCornerReviewRequested(q,true),false,q);
+    assert.equal(westCornerReviewRequested(q,false),false,q);
+  }
+  // Maps native asset selection is entirely independent of Building default.
+  for(const q of ['', '?space=map3d', '?westCornerReview=1','?westCornerReview=0','?westCornerReview=1&westCornerReview=0'])assert.deepEqual(canonicalNativeAssetForSearch(q),canonicalNativeAssetForSearch(''),q);
+  assert.deepEqual(canonicalNativeAssetForSearch('?canonicalOriginal&westCornerReview=1'),canonicalNativeAssetForSearch('?canonicalOriginal'));
 });
 test('exact fd45 reviewed package reuses seven existing assets and adds only five authorized west add-ins',()=>{
   assert.deepEqual(west.add.slice(0,base.add.length),base.add);
