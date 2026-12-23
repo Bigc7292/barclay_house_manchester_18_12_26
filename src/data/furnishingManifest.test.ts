@@ -91,3 +91,26 @@ test('typical fridge clears the original kitchen shell and shifted sofa', () => 
   assert.ok(1.504 - fridgeMaxZ > 0.08); // continuous worktop
   assert.ok(3.607 - fridgeMaxX > 0.015); // wall skirting
 });
+
+test('typical stools retain intended footprint and height without peninsula overlap', () => {
+  const stools = TWOBED_FURNISHING_PLACEMENTS.filter(p => p.assetKey === 'bar_stool');
+  assert.equal(stools.length, 2);
+  for (const s of stools) {
+    assert.deepEqual(s.scale, [0.675, 1, 0.648]);
+    assert.equal(s.position[2], 1.20);
+    assert.ok(s.position[2] + 0.4195 / 2 < 1.446 - 0.035);
+  }
+  assert.ok(stools[1].position[0] - stools[0].position[0] - 0.4202 > .15);
+});
+
+test('typical Bedroom 2 bed, nightstand and lamp retain matched orientation and support', () => {
+  const bed = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed2')!;
+  const ns = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed2_ns_1')!;
+  const lamp = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed2_lamp_1')!;
+  assert.deepEqual(bed.position, [1.71, 0, -3.42]);
+  assert.deepEqual(ns.position, [2.83, 0, -2.56]);
+  assert.deepEqual(lamp.position, [2.83, .551, -2.56]);
+  assert.equal(bed.rotY, -Math.PI / 2 - .18);
+  assert.equal(ns.rotY, bed.rotY);
+  assert.equal(lamp.rotY, ns.rotY);
+});

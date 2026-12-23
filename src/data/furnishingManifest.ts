@@ -1666,8 +1666,9 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Kitchen',
     assetKey: 'bar_stool',
-    position: [1.76, 0, 1.24],
+    position: [1.76, 0, 1.20],
     rotY: 0,
+    scale: [0.675, 1, 0.648],
     collidable: true,
   },
   {
@@ -1675,8 +1676,9 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Kitchen',
     assetKey: 'bar_stool',
-    position: [2.34, 0, 1.24],
+    position: [2.34, 0, 1.20],
     rotY: 0,
+    scale: [0.675, 1, 0.648],
     collidable: true,
   },
 
@@ -1821,7 +1823,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Bedroom 2',
     assetKey: 'double_bed',
-    position: [1.85, 0, -3.42],
+    position: [1.71, 0, -3.42],
     rotY: -Math.PI / 2 - 0.18,
     collidable: true,
     replacesTwoBedNodes: [
@@ -1877,7 +1879,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Bedroom 2',
     assetKey: 'bedside_nightstand',
-    position: [2.96, 0, -2.56],
+    position: [2.83, 0, -2.56],
     rotY: -Math.PI / 2 - 0.18,
     replacesTwoBedNodes: [
       'Bedside_oak_body.003',
@@ -1902,7 +1904,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Bedroom 2',
     assetKey: 'bedside_lamp',
-    position: [2.96, 0.551, -2.56],
+    position: [2.83, 0.551, -2.56],
     rotY: -Math.PI / 2 - 0.18,
     replacesTwoBedNodes: ['Lamp_mushroom_opal.003', 'Lamp_stem_black.003'],
   },
