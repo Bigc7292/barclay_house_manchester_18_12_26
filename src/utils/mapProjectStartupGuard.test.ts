@@ -55,6 +55,6 @@ test('the guard action reuses the mutually exclusive Building route while native
   assert.match(viewport, /\{custom && guardInitialProject && !projectReady \? \([\s\S]*?<MapProjectStartupGuard slowStart=\{slowStart\} onOpenBuilding=\{onOpenBuilding\}/);
   assert.match(viewport, /<NativeBuilding onFailure=\{revert\} onReady=\{markProjectReady\}/);
   assert.match(viewport, /onOpenBuilding=\{props\.onOpenBuilding\}/);
-  assert.match(native, /request\.abort\(\);observe\?\.disconnect\(\);cancelAnimationFrame\(frame\);map\.removeEventListener\('gmp-steadychange',onSteady\);detach\?\.\(\)/);
+  assert.match(native, /request\.abort\(\);gate\.cancel\(\);observe\?\.disconnect\(\);map\.removeEventListener\('gmp-steadychange',onSteady\);detach\?\.\(\)/);
   assert.match(native, /if\(!request\.signal\.aborted\)onReady\(\)/);
 });
