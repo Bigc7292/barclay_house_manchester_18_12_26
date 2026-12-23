@@ -74,6 +74,7 @@ const results=[];
 const roomPresets=Object.values(LOWER_GF_PRESETS).filter(p=>!p.key.endsWith('_overview')&&p.key!=='lgf_all');
 // Camera-only trial point, not a source edit or a measured building dimension.
 roomPresets.push({...LOWER_GF_PRESETS.g13_kitchen,key:'review_g13_kitchen_recenter',p:[-5.7,.85,.9]});
+roomPresets.push({...LOWER_GF_PRESETS.g13_kitchen,key:'frozen_original_g13_kitchen',p:[-6.4,.85,-.4]});
 for(const p of roomPresets){
   const floor=lowerGfFloorYAt(p.p[0],p.p[2]);const eye=new THREE.Vector3(p.p[0],floor+1.55,p.p[2]);
   const positions=[['ankle/knee',new THREE.Vector3(eye.x,floor+.38,eye.z)],['chest',new THREE.Vector3(eye.x,floor+1.38,eye.z)],['eye',eye]];

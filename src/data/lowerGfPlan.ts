@@ -162,7 +162,8 @@ export const LOWER_GF_PRESETS: Record<LowerGfPresetKey, LowerGfPreset> = {
     unit: 'g13',
     label: 'G.13 Kitchen',
     shortLabel: 'Kitchen',
-    p: [-6.4, 0.85, -0.4],
+    // Walk spawn clear of the dining tabletop; preserve the existing kitchen aim.
+    p: [-5.7, 0.85, 0.9],
     t: [-4.7, 0.2, -1.2],
     f: 70,
     floorLevel: '-0.700',
