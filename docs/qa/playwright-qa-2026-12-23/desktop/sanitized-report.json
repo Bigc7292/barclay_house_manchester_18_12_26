@@ -1,0 +1,4406 @@
+{
+  "mode": "desktop",
+  "commit": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "candidateCommit": null,
+  "playwright": "1.64.0",
+  "viewport": [
+    1360,
+    850
+  ],
+  "epoch": "2026-12-23T12:29:10.009Z",
+  "steps": [
+    {
+      "id": "maps-native-startup",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 2302,
+      "retest": null,
+      "guard": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": true,
+        "guard": true,
+        "ready": false,
+        "canvas": 0,
+        "pose": null,
+        "t": 1383.2000000001863,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": [
+          "Loading Barclay House in Maps 3D…"
+        ]
+      },
+      "steady": {
+        "event": {
+          "id": 20,
+          "kind": "native-steady",
+          "t": 34078.10000000009,
+          "steady": true
+        },
+        "state": {
+          "space": "map3d",
+          "model": "project",
+          "preset": "street",
+          "tod": "noon",
+          "walk": null,
+          "unit": null,
+          "native": true,
+          "wrapper": true,
+          "guard": false,
+          "ready": false,
+          "canvas": 0,
+          "pose": {
+            "heading": 10,
+            "tilt": 68,
+            "range": 86
+          },
+          "t": 34211.80000000028,
+          "bodyW": 1360,
+          "viewportW": 1360,
+          "status": []
+        }
+      },
+      "usableMs": 35832,
+      "endWall": 36964
+    },
+    {
+      "id": "map3d-lighting-golden",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 36987,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 35371.200000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 195.609375,
+        "y": 60,
+        "w": 73.28125,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 37209,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "golden",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 35733.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 145,
+      "trusted": true,
+      "usableMs": 225,
+      "trace": {
+        "events": [
+          {
+            "id": 21,
+            "kind": "pointerdown",
+            "t": 35675.60000000009,
+            "trusted": true,
+            "kindLabel": "Golden"
+          },
+          {
+            "id": 22,
+            "kind": "click",
+            "t": 35678.200000000186,
+            "trusted": true,
+            "label": "Golden",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 89,
+          "p95": 16.89999999999418,
+          "max": 66.60000000000582,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "golden",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 36925.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 38549
+    },
+    {
+      "id": "map3d-lighting-night",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 38573,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "golden",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 36957.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 263.609375,
+        "y": 60,
+        "w": 62.71875,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 38687,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 37167.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 100,
+      "trusted": true,
+      "usableMs": 162,
+      "trace": {
+        "events": [
+          {
+            "id": 23,
+            "kind": "pointerdown",
+            "t": 37124.200000000186,
+            "trusted": true,
+            "kindLabel": "Night"
+          },
+          {
+            "id": 24,
+            "kind": "click",
+            "t": 37126,
+            "trusted": true,
+            "label": "Night",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 81,
+          "p95": 16.80000000000291,
+          "max": 50.099999999998545,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 38395.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 40015
+    },
+    {
+      "id": "map3d-lighting-morning",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 40034,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 38418.200000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 57.5390625,
+        "y": 60,
+        "w": 77.078125,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 40122,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "morning",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 38598.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 97,
+      "trusted": true,
+      "usableMs": 139,
+      "trace": {
+        "events": [
+          {
+            "id": 25,
+            "kind": "pointerdown",
+            "t": 38554.700000000186,
+            "trusted": true,
+            "kindLabel": "Morning"
+          },
+          {
+            "id": 26,
+            "kind": "click",
+            "t": 38556.10000000009,
+            "trusted": true,
+            "label": "Morning",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 80,
+          "p95": 16.80000000000291,
+          "max": 17.799999999995634,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "morning",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 39753.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 41375
+    },
+    {
+      "id": "map3d-lighting-noon",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 41399,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "morning",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 39784.60000000009,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 127.5234375,
+        "y": 60,
+        "w": 62.890625,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 41501,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 39984.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 104,
+      "trusted": true,
+      "usableMs": 143,
+      "trace": {
+        "events": [
+          {
+            "id": 27,
+            "kind": "pointerdown",
+            "t": 39938.10000000009,
+            "trusted": true,
+            "kindLabel": "Noon"
+          },
+          {
+            "id": 28,
+            "kind": "click",
+            "t": 39939.200000000186,
+            "trusted": true,
+            "label": "Noon",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 73,
+          "p95": 16.80000000000291,
+          "max": 16.900000000001455,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 41003.10000000009,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 42623
+    },
+    {
+      "id": "maps-street-level",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 42639,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 41023.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 57.4296875,
+        "y": 114,
+        "w": 90.859375,
+        "h": 34,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 42745,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "eye",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 4,
+          "tilt": 90,
+          "range": 21
+        },
+        "t": 41370.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 249,
+      "trusted": true,
+      "steady": {
+        "event": {
+          "id": 32,
+          "kind": "native-steady",
+          "t": 47107.30000000028,
+          "steady": true
+        },
+        "state": {
+          "space": "map3d",
+          "model": "project",
+          "preset": "eye",
+          "tod": "noon",
+          "walk": null,
+          "unit": null,
+          "native": true,
+          "wrapper": true,
+          "guard": false,
+          "ready": false,
+          "canvas": 0,
+          "pose": {
+            "heading": 4,
+            "tilt": 90,
+            "range": 21
+          },
+          "t": 47211.39999999991,
+          "bodyW": 1360,
+          "viewportW": 1360,
+          "status": []
+        }
+      },
+      "usableMs": 6086,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 49362
+          }
+        ],
+        "wall": 49363
+      },
+      "settledMs": 6618,
+      "trace": {
+        "events": [
+          {
+            "id": 29,
+            "kind": "pointerdown",
+            "t": 41172.700000000186,
+            "trusted": true,
+            "kindLabel": "Street level"
+          },
+          {
+            "id": 30,
+            "kind": "click",
+            "t": 41173.80000000028,
+            "trusted": true,
+            "label": "Street level",
+            "aria": null
+          },
+          {
+            "id": 31,
+            "kind": "native-steady",
+            "t": 41251.700000000186,
+            "steady": false
+          },
+          {
+            "id": 32,
+            "kind": "native-steady",
+            "t": 47107.30000000028,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "count": 223,
+          "p95": 99.89999999999418,
+          "max": 150,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "eye",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 4,
+          "tilt": 90,
+          "range": 21
+        },
+        "t": 48675.89999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 50296
+    },
+    {
+      "id": "maps-back-overview",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 50311,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "eye",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 4,
+          "tilt": 90,
+          "range": 21
+        },
+        "t": 48696.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 73.90625,
+        "y": 114,
+        "w": 123.8125,
+        "h": 34,
+        "hit": true,
+        "disabled": false,
+        "pressed": "true"
+      },
+      "inputWall": 50399,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 90,
+          "range": 46
+        },
+        "t": 49076.700000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 298,
+      "trusted": true,
+      "steady": {
+        "event": {
+          "id": 36,
+          "kind": "native-steady",
+          "t": 51096.80000000028,
+          "steady": true
+        },
+        "state": {
+          "space": "map3d",
+          "model": "project",
+          "preset": "street",
+          "tod": "noon",
+          "walk": null,
+          "unit": null,
+          "native": true,
+          "wrapper": true,
+          "guard": false,
+          "ready": false,
+          "canvas": 0,
+          "pose": {
+            "heading": 10,
+            "tilt": 68,
+            "range": 106
+          },
+          "t": 51164.39999999991,
+          "bodyW": 1360,
+          "viewportW": 1360,
+          "status": []
+        }
+      },
+      "usableMs": 2386,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 53330
+          }
+        ],
+        "wall": 53330
+      },
+      "settledMs": 2931,
+      "trace": {
+        "events": [
+          {
+            "id": 33,
+            "kind": "pointerdown",
+            "t": 48821,
+            "trusted": true,
+            "kindLabel": "Back to overview"
+          },
+          {
+            "id": 34,
+            "kind": "click",
+            "t": 48821.80000000028,
+            "trusted": true,
+            "label": "Back to overview",
+            "aria": null
+          },
+          {
+            "id": 35,
+            "kind": "native-steady",
+            "t": 48864.700000000186,
+            "steady": false
+          },
+          {
+            "id": 36,
+            "kind": "native-steady",
+            "t": 51096.80000000028,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "count": 171,
+          "p95": 50.19999999999709,
+          "max": 133.20000000000437,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 106
+        },
+        "t": 52854.39999999991,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 54475
+    },
+    {
+      "id": "maps-aerial-roof",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 54513,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 106
+        },
+        "t": 52898.700000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 579.6640625,
+        "y": 794,
+        "w": 53.984375,
+        "h": 26,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "inputWall": 54619,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 4,
+          "tilt": 68,
+          "range": 45
+        },
+        "t": 53300.700000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 302,
+      "trusted": true,
+      "steady": {
+        "event": {
+          "id": 41,
+          "kind": "native-steady",
+          "t": 59920,
+          "steady": true
+        },
+        "state": {
+          "space": "map3d",
+          "model": "project",
+          "preset": "aerial",
+          "tod": "noon",
+          "walk": null,
+          "unit": null,
+          "native": true,
+          "wrapper": true,
+          "guard": false,
+          "ready": false,
+          "canvas": 0,
+          "pose": {
+            "heading": 348,
+            "tilt": 52,
+            "range": 232
+          },
+          "t": 60031.10000000009,
+          "bodyW": 1360,
+          "viewportW": 1360,
+          "status": []
+        }
+      },
+      "usableMs": 7032,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 62188
+          }
+        ],
+        "wall": 62188
+      },
+      "settledMs": 7569,
+      "trace": {
+        "events": [
+          {
+            "id": 37,
+            "kind": "pointerdown",
+            "t": 53056.10000000009,
+            "trusted": true,
+            "kindLabel": "Aerial"
+          },
+          {
+            "id": 38,
+            "kind": "click",
+            "t": 53058.10000000009,
+            "trusted": true,
+            "label": "Aerial",
+            "aria": null
+          },
+          {
+            "id": 39,
+            "kind": "native-steady",
+            "t": 53094.80000000028,
+            "steady": false
+          },
+          {
+            "id": 40,
+            "kind": "longtask",
+            "t": 54260.80000000028,
+            "duration": 385,
+            "at": 53838.60000000009
+          },
+          {
+            "id": 41,
+            "kind": "native-steady",
+            "t": 59920,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "count": 248,
+          "p95": 83.5,
+          "max": 450,
+          "over250": 1
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 348,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 61582.200000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 63203
+    },
+    {
+      "id": "maps-look-open",
+      "owner": "ViewerGate",
+      "result": "FAIL",
+      "startWall": 63222,
+      "retest": "Re-run exact control after blocker/owner fix; no automatic repeated native load.",
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 348,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 61607.10000000009,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 1291.2109375,
+        "y": 110.25,
+        "w": 130.421875,
+        "h": 28.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "inputWall": 63334,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 348,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 61857.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 145,
+      "trusted": false,
+      "reason": "NO_TRUSTED_CLICK_RECORDED",
+      "trace": {
+        "events": [
+          {
+            "id": 42,
+            "kind": "pointerdown",
+            "t": 61773.5,
+            "trusted": true,
+            "kindLabel": "Expand Look controls (drag to move)"
+          }
+        ],
+        "frames": {
+          "count": 13,
+          "p95": 16.80000000000291,
+          "max": 66.5,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 348,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 61874.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 63495
+    },
+    {
+      "id": "maps-west-target",
+      "owner": "ViewerGate",
+      "result": "HOLD",
+      "startWall": 63545,
+      "retest": "Check actual touch/gesture and camera response; no guessed cardinal elevation.",
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 348,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 61929.700000000186,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "inputWall": 63657,
+      "feedbackMs": 2766,
+      "steady": {
+        "event": {
+          "id": 45,
+          "kind": "native-steady",
+          "t": 67798.5,
+          "steady": true
+        },
+        "state": {
+          "space": "map3d",
+          "model": "project",
+          "preset": "aerial",
+          "tod": "noon",
+          "walk": null,
+          "unit": null,
+          "native": true,
+          "wrapper": true,
+          "guard": false,
+          "ready": false,
+          "canvas": 0,
+          "pose": {
+            "heading": 128,
+            "tilt": 52,
+            "range": 232
+          },
+          "t": 67901.30000000028,
+          "bodyW": 1360,
+          "viewportW": 1360,
+          "status": []
+        }
+      },
+      "reason": "NATIVE_CAMERA_TARGET_NOT_REACHED",
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 128,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 67906.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 69527
+    },
+    {
+      "id": "maps-east-target",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 69553,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 128,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 67937.70000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "inputWall": 69672,
+      "feedbackMs": 2971,
+      "steady": {
+        "event": {
+          "id": 49,
+          "kind": "native-steady",
+          "t": 72706.30000000028,
+          "steady": true
+        },
+        "state": {
+          "space": "map3d",
+          "model": "project",
+          "preset": "aerial",
+          "tod": "noon",
+          "walk": null,
+          "unit": null,
+          "native": true,
+          "wrapper": true,
+          "guard": false,
+          "ready": false,
+          "canvas": 0,
+          "pose": {
+            "heading": 297,
+            "tilt": 52,
+            "range": 232
+          },
+          "t": 72946.1000000001,
+          "bodyW": 1360,
+          "viewportW": 1360,
+          "status": []
+        }
+      },
+      "visualDelta": {
+        "mean": 68.00572916666667,
+        "changedAbove2": 0.9675208333333334
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 46,
+            "kind": "pointerdown",
+            "t": 68062.80000000028,
+            "trusted": true,
+            "kindLabel": "One-finger look and tilt pad"
+          },
+          {
+            "id": 47,
+            "kind": "native-steady",
+            "t": 68129.30000000028,
+            "steady": false
+          },
+          {
+            "id": 48,
+            "kind": "longtask",
+            "t": 69290.30000000028,
+            "duration": 195,
+            "at": 69088.5
+          },
+          {
+            "id": 49,
+            "kind": "native-steady",
+            "t": 72706.30000000028,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "count": 133,
+          "p95": 83.59999999999127,
+          "max": 233.3000000000029,
+          "over250": 0
+        }
+      },
+      "usableMs": 5194,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 75722
+          }
+        ],
+        "wall": 75722
+      },
+      "settledMs": 6050,
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 75236.6000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 76857
+    },
+    {
+      "id": "maps-look-retract",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 76900,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 75305.1000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 1333,
+        "y": 115,
+        "w": 20,
+        "h": 20,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "inputWall": 77335,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 75990.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 276,
+      "trusted": true,
+      "usableMs": 371,
+      "trace": {
+        "events": [
+          {
+            "id": 50,
+            "kind": "pointerdown",
+            "t": 75910.20000000019,
+            "trusted": true,
+            "kindLabel": "Retract Look controls"
+          },
+          {
+            "id": 51,
+            "kind": "click",
+            "t": 75911.80000000028,
+            "trusted": true,
+            "label": "",
+            "aria": "Retract Look controls"
+          }
+        ],
+        "frames": {
+          "count": 33,
+          "p95": 33.40000000000873,
+          "max": 49.59999999999127,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 76135.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 77756
+    },
+    {
+      "id": "maps-google-original",
+      "owner": "ViewerGate",
+      "result": "HOLD",
+      "startWall": 77779,
+      "retest": "Re-run exact control after blocker/owner fix; no automatic repeated native load.",
+      "before": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 76182.1000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 528.53125,
+        "y": 60,
+        "w": 138.5,
+        "h": 24,
+        "hit": true,
+        "disabled": false,
+        "pressed": "true"
+      },
+      "inputWall": 78230,
+      "afterFeedback": {
+        "space": "map3d",
+        "model": "google",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 77147.3999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 538,
+      "trusted": true,
+      "reason": "NATIVE_STEADY_TIMEOUT",
+      "trace": {
+        "events": [
+          {
+            "id": 52,
+            "kind": "pointerdown",
+            "t": 76806.20000000019,
+            "trusted": true,
+            "kindLabel": "Show Google original"
+          },
+          {
+            "id": 53,
+            "kind": "click",
+            "t": 76807.1000000001,
+            "trusted": true,
+            "label": "Show Google original",
+            "aria": null
+          },
+          {
+            "id": 54,
+            "kind": "longtask",
+            "t": 77128.1000000001,
+            "duration": 278,
+            "at": 76826.5
+          }
+        ],
+        "frames": {
+          "count": 754,
+          "p95": 16.90000000000873,
+          "max": 300,
+          "over250": 1
+        }
+      },
+      "after": {
+        "space": "map3d",
+        "model": "google",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 89357.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 90978
+    },
+    {
+      "id": "maps-project-model",
+      "owner": "ViewerGate",
+      "result": "HOLD",
+      "startWall": 91006,
+      "retest": "Dedicated exact UI retest after current blocker.",
+      "reason": "One native load per device; reattach project model is a separate measured retest.",
+      "endWall": 91006
+    },
+    {
+      "id": "maps-close-route",
+      "owner": "ViewerGate",
+      "result": "HOLD",
+      "startWall": 91030,
+      "retest": "Dedicated exact UI retest after current blocker.",
+      "reason": "Custom Close/Entrance/Canal route standalone; actual Building corresponding buttons tested below. No second native load.",
+      "endWall": 91030
+    },
+    {
+      "id": "maps-to-building",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 91061,
+      "retest": null,
+      "before": {
+        "space": "map3d",
+        "model": "google",
+        "preset": "aerial",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 89456.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 338.3203125,
+        "y": 60,
+        "w": 62.703125,
+        "h": 24,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 91277,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 297,
+          "tilt": 52,
+          "range": 232
+        },
+        "t": 89895.1000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": [
+          "Barclay House · Preparing view…"
+        ]
+      },
+      "feedbackMs": 240,
+      "trusted": true,
+      "usableMs": 9052,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 100864
+          }
+        ],
+        "wall": 100864
+      },
+      "settledMs": 9587,
+      "trace": {
+        "events": [
+          {
+            "id": 55,
+            "kind": "pointerdown",
+            "t": 89775.3999999999,
+            "trusted": true,
+            "kindLabel": "Building"
+          },
+          {
+            "id": 56,
+            "kind": "click",
+            "t": 89778,
+            "trusted": true,
+            "label": "Building",
+            "aria": null
+          },
+          {
+            "id": 57,
+            "kind": "native-unmount",
+            "t": 90099.20000000019
+          },
+          {
+            "id": 58,
+            "kind": "longtask",
+            "t": 91972.70000000019,
+            "duration": 1390,
+            "at": 90099.6000000001
+          },
+          {
+            "id": 59,
+            "kind": "longtask",
+            "t": 91972.70000000019,
+            "duration": 148,
+            "at": 91489.6000000001
+          },
+          {
+            "id": 60,
+            "kind": "longtask",
+            "t": 91972.70000000019,
+            "duration": 330,
+            "at": 91639.8999999999
+          },
+          {
+            "id": 61,
+            "kind": "longtask",
+            "t": 92555.8999999999,
+            "duration": 105,
+            "at": 92256.1000000001
+          },
+          {
+            "id": 62,
+            "kind": "longtask",
+            "t": 92555.8999999999,
+            "duration": 191,
+            "at": 92361.80000000028
+          },
+          {
+            "id": 63,
+            "kind": "longtask",
+            "t": 93077,
+            "duration": 106,
+            "at": 92968.80000000028
+          },
+          {
+            "id": 64,
+            "kind": "longtask",
+            "t": 94416.5,
+            "duration": 376,
+            "at": 94029.3999999999
+          },
+          {
+            "id": 65,
+            "kind": "longtask",
+            "t": 98383.30000000028,
+            "duration": 1666,
+            "at": 96712.6000000001
+          }
+        ],
+        "frames": {
+          "count": 298,
+          "p95": 17.40000000000873,
+          "max": 1650.0999999999913,
+          "over250": 6
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 99897.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 101518
+    },
+    {
+      "id": "building-front",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 101548,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 99933.3999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 527.9921875,
+        "y": 800,
+        "w": 62.40625,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 101639,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 100124.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 109,
+      "trusted": true,
+      "usableMs": 145,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 102309
+          }
+        ],
+        "wall": 102309
+      },
+      "settledMs": 670,
+      "trace": {
+        "events": [
+          {
+            "id": 66,
+            "kind": "pointerdown",
+            "t": 100071.80000000028,
+            "trusted": true,
+            "kindLabel": "Front"
+          },
+          {
+            "id": 67,
+            "kind": "click",
+            "t": 100073.30000000028,
+            "trusted": true,
+            "label": "Front",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 79,
+          "p95": 16.80000000000291,
+          "max": 33.30000000000291,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 101282.1000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 102902
+    },
+    {
+      "id": "building-entrance",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 102930,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 101315.70000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 601.0234375,
+        "y": 800,
+        "w": 83.65625,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 103035,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "entrance",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 101501.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 86,
+      "trusted": true,
+      "usableMs": 130,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 103698
+          }
+        ],
+        "wall": 103698
+      },
+      "settledMs": 663,
+      "trace": {
+        "events": [
+          {
+            "id": 68,
+            "kind": "pointerdown",
+            "t": 101470.3999999999,
+            "trusted": true,
+            "kindLabel": "Entrance"
+          },
+          {
+            "id": 69,
+            "kind": "click",
+            "t": 101471.8999999999,
+            "trusted": true,
+            "label": "Entrance",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 110,
+          "p95": 16.80000000000291,
+          "max": 17.19999999999709,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "entrance",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 103167,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 104786
+    },
+    {
+      "id": "building-roof",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 104821,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "entrance",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 103206.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 672.6875,
+        "y": 800,
+        "w": 59.671875,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 104932,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "roof",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 103386.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 74,
+      "trusted": true,
+      "usableMs": 113,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 105565
+          }
+        ],
+        "wall": 105565
+      },
+      "settledMs": 633,
+      "trace": {
+        "events": [
+          {
+            "id": 70,
+            "kind": "pointerdown",
+            "t": 103354.8999999999,
+            "trusted": true,
+            "kindLabel": "Roof"
+          },
+          {
+            "id": 71,
+            "kind": "click",
+            "t": 103356,
+            "trusted": true,
+            "label": "Roof",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 78,
+          "p95": 16.80000000000291,
+          "max": 36.5,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "roof",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 104529.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 106149
+    },
+    {
+      "id": "building-canal",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 106170,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "roof",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 104554.6000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 734.9453125,
+        "y": 800,
+        "w": 64.84375,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 106249,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "canal",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 104715.70000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 87,
+      "trusted": true,
+      "usableMs": 129,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 106900
+          }
+        ],
+        "wall": 106900
+      },
+      "settledMs": 651,
+      "trace": {
+        "events": [
+          {
+            "id": 72,
+            "kind": "pointerdown",
+            "t": 104686.30000000028,
+            "trusted": true,
+            "kindLabel": "Canal"
+          },
+          {
+            "id": 73,
+            "kind": "click",
+            "t": 104687.20000000019,
+            "trusted": true,
+            "label": "Canal",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 85,
+          "p95": 16.80000000000291,
+          "max": 16.90000000000873,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "canal",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 105980.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 107600
+    },
+    {
+      "id": "building-building",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 107621,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "canal",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 106005.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 453.3359375,
+        "y": 800,
+        "w": 86.90625,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 107700,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 106168.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 89,
+      "trusted": true,
+      "usableMs": 128,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 108349
+          }
+        ],
+        "wall": 108349
+      },
+      "settledMs": 649,
+      "trace": {
+        "events": [
+          {
+            "id": 74,
+            "kind": "pointerdown",
+            "t": 106137.30000000028,
+            "trusted": true,
+            "kindLabel": "Overview"
+          },
+          {
+            "id": 75,
+            "kind": "click",
+            "t": 106138.5,
+            "trusted": true,
+            "label": "Overview",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 83,
+          "p95": 16.80000000000291,
+          "max": 16.89999999999418,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 107385,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 109005
+    },
+    {
+      "id": "building-lighting-golden",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 109036,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 107421.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 672.265625,
+        "y": 24,
+        "w": 73.28125,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 109116,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "golden",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 107588.8999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 93,
+      "trusted": true,
+      "usableMs": 128,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 109789
+          }
+        ],
+        "wall": 109789
+      },
+      "settledMs": 673,
+      "trace": {
+        "events": [
+          {
+            "id": 76,
+            "kind": "pointerdown",
+            "t": 107557,
+            "trusted": true,
+            "kindLabel": "Golden"
+          },
+          {
+            "id": 77,
+            "kind": "click",
+            "t": 107558.20000000019,
+            "trusted": true,
+            "label": "Golden",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 87,
+          "p95": 16.80000000000291,
+          "max": 18.60000000000582,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "golden",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 108871.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 110491
+    },
+    {
+      "id": "building-lighting-night",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 110519,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "golden",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 108904.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 740.265625,
+        "y": 24,
+        "w": 62.71875,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 110601,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 109085.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 104,
+      "trusted": true,
+      "usableMs": 146,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 111302
+          }
+        ],
+        "wall": 111302
+      },
+      "settledMs": 701,
+      "trace": {
+        "events": [
+          {
+            "id": 78,
+            "kind": "pointerdown",
+            "t": 109038.5,
+            "trusted": true,
+            "kindLabel": "Night"
+          },
+          {
+            "id": 79,
+            "kind": "click",
+            "t": 109039.6000000001,
+            "trusted": true,
+            "label": "Night",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 85,
+          "p95": 16.80000000000291,
+          "max": 33.39999999999418,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 110342.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 111966
+    },
+    {
+      "id": "building-lighting-morning",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 111993,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 110377.6000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 534.1953125,
+        "y": 24,
+        "w": 77.078125,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 112080,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "morning",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 110554.3999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 95,
+      "trusted": true,
+      "usableMs": 132,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 112756
+          }
+        ],
+        "wall": 112756
+      },
+      "settledMs": 676,
+      "trace": {
+        "events": [
+          {
+            "id": 80,
+            "kind": "pointerdown",
+            "t": 110522.20000000019,
+            "trusted": true,
+            "kindLabel": "Morning"
+          },
+          {
+            "id": 81,
+            "kind": "click",
+            "t": 110523.80000000028,
+            "trusted": true,
+            "label": "Morning",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 88,
+          "p95": 16.80000000000291,
+          "max": 17.19999999999709,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "morning",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 111860.70000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 113480
+    },
+    {
+      "id": "building-lighting-noon",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 113512,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "morning",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 111896,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 604.1796875,
+        "y": 24,
+        "w": 62.890625,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 113608,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 112138.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 151,
+      "trusted": true,
+      "usableMs": 207,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 114374
+          }
+        ],
+        "wall": 114374
+      },
+      "settledMs": 766,
+      "trace": {
+        "events": [
+          {
+            "id": 82,
+            "kind": "pointerdown",
+            "t": 112039.5,
+            "trusted": true,
+            "kindLabel": "Noon"
+          },
+          {
+            "id": 83,
+            "kind": "click",
+            "t": 112040.70000000019,
+            "trusted": true,
+            "label": "Noon",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 82,
+          "p95": 16.90000000000873,
+          "max": 36,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 113313.70000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 114933
+    },
+    {
+      "id": "building-front-for-orbit",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 114957,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 113342.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 527.9921875,
+        "y": 800,
+        "w": 62.40625,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 115034,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 113500.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 86,
+      "trusted": true,
+      "usableMs": 131,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 115683
+          }
+        ],
+        "wall": 115683
+      },
+      "settledMs": 649,
+      "trace": {
+        "events": [
+          {
+            "id": 84,
+            "kind": "pointerdown",
+            "t": 113470.8999999999,
+            "trusted": true,
+            "kindLabel": "Front"
+          },
+          {
+            "id": 85,
+            "kind": "click",
+            "t": 113472.1000000001,
+            "trusted": true,
+            "label": "Front",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 43,
+          "p95": 16.80000000000291,
+          "max": 16.90000000000873,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 114072.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 115692
+    },
+    {
+      "id": "building-side-orbit-a",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 115743,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 114127.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "inputWall": 115863,
+      "feedbackMs": 249,
+      "visualDelta": {
+        "mean": 69.32554166666667,
+        "changedAbove2": 0.9843125
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 86,
+            "kind": "pointerdown",
+            "t": 114262.8999999999,
+            "trusted": true,
+            "kindLabel": "Barclay House 3D model"
+          }
+        ],
+        "frames": {
+          "count": 27,
+          "p95": 16.80000000000291,
+          "max": 17.09999999999127,
+          "over250": 0
+        }
+      },
+      "usableMs": 339,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 116717
+          }
+        ],
+        "wall": 116717
+      },
+      "settledMs": 854,
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 115765.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 117385
+    },
+    {
+      "id": "building-front-reset-a",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 117421,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 115806.8999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 527.9921875,
+        "y": 800,
+        "w": 62.40625,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "true"
+      },
+      "inputWall": 117523,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 115955.80000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 52,
+      "trusted": true,
+      "usableMs": 277,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 118342
+          }
+        ],
+        "wall": 118342
+      },
+      "settledMs": 819,
+      "trace": {
+        "events": [
+          {
+            "id": 87,
+            "kind": "pointerdown",
+            "t": 115950.70000000019,
+            "trusted": true,
+            "kindLabel": "Front"
+          },
+          {
+            "id": 88,
+            "kind": "click",
+            "t": 115951.1000000001,
+            "trusted": true,
+            "label": "Front",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 45,
+          "p95": 17,
+          "max": 201.39999999999418,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 116742.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 118371
+    },
+    {
+      "id": "building-side-orbit-b",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 118471,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 116855.20000000019,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "inputWall": 118711,
+      "feedbackMs": 434,
+      "visualDelta": {
+        "mean": 67.6380625,
+        "changedAbove2": 0.989125
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 89,
+            "kind": "pointerdown",
+            "t": 117124.1000000001,
+            "trusted": true,
+            "kindLabel": "Barclay House 3D model"
+          }
+        ],
+        "frames": {
+          "count": 47,
+          "p95": 16.80000000000291,
+          "max": 17,
+          "over250": 0
+        }
+      },
+      "usableMs": 555,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 119828
+          }
+        ],
+        "wall": 119828
+      },
+      "settledMs": 1117,
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 118866.30000000028,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 120486
+    },
+    {
+      "id": "building-reset-overview",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 120513,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 118897.3999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 782.8671875,
+        "y": 800,
+        "w": 31,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "inputWall": 120574,
+      "afterFeedback": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 119034,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 79,
+      "trusted": true,
+      "usableMs": 125,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 121241
+          }
+        ],
+        "wall": 121241
+      },
+      "settledMs": 667,
+      "trace": {
+        "events": [
+          {
+            "id": 90,
+            "kind": "pointerdown",
+            "t": 118998.30000000028,
+            "trusted": true,
+            "kindLabel": "Reset to overview"
+          },
+          {
+            "id": 91,
+            "kind": "click",
+            "t": 118999.3999999999,
+            "trusted": true,
+            "label": "",
+            "aria": "Reset to overview"
+          }
+        ],
+        "frames": {
+          "count": 81,
+          "p95": 16.80000000000291,
+          "max": 17.69999999999709,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 120254.8999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 121875
+    },
+    {
+      "id": "building-to-lowergf",
+      "owner": "WalkControls",
+      "result": "HOLD",
+      "startWall": 121904,
+      "retest": "Re-run exact control after blocker/owner fix; no automatic repeated native load.",
+      "before": {
+        "space": "building",
+        "model": "google",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 120290.6000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 1010.7578125,
+        "y": 24,
+        "w": 149.640625,
+        "h": 24,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "inputWall": 121984,
+      "afterFeedback": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "lgf_all",
+        "tod": "noon",
+        "walk": "0",
+        "unit": "all",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 0,
+        "pose": null,
+        "t": 120474.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": [
+          "Barclay House · Preparing view…"
+        ]
+      },
+      "feedbackMs": 111,
+      "trusted": true,
+      "usableMs": 7303,
+      "reason": "page.screenshot: Timeout 8000ms exceeded.",
+      "trace": {
+        "events": [
+          {
+            "id": 92,
+            "kind": "pointerdown",
+            "t": 120424.5,
+            "trusted": true,
+            "kindLabel": "Lower GFInteriors · Lower GF"
+          },
+          {
+            "id": 93,
+            "kind": "click",
+            "t": 120426.3999999999,
+            "trusted": true,
+            "label": "Lower GFInteriors · Lower GF",
+            "aria": null
+          },
+          {
+            "id": 94,
+            "kind": "longtask",
+            "t": 124556.3999999999,
+            "duration": 1996,
+            "at": 120869.30000000028
+          },
+          {
+            "id": 95,
+            "kind": "longtask",
+            "t": 124556.3999999999,
+            "duration": 1682,
+            "at": 122865.5
+          },
+          {
+            "id": 96,
+            "kind": "longtask",
+            "t": 127367.8999999999,
+            "duration": 2615,
+            "at": 124602.70000000019
+          },
+          {
+            "id": 97,
+            "kind": "longtask",
+            "t": 127368,
+            "duration": 125,
+            "at": 127241
+          },
+          {
+            "id": 98,
+            "kind": "longtask",
+            "t": 127668.80000000028,
+            "duration": 231,
+            "at": 127400.30000000028
+          },
+          {
+            "id": 99,
+            "kind": "longtask",
+            "t": 129171.5,
+            "duration": 683,
+            "at": 127822.3999999999
+          },
+          {
+            "id": 100,
+            "kind": "longtask",
+            "t": 129171.5,
+            "duration": 641,
+            "at": 128529.30000000028
+          }
+        ],
+        "frames": {
+          "count": 52,
+          "p95": 666.8000000000029,
+          "max": 3650,
+          "over250": 5
+        }
+      },
+      "after": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "lgf_all",
+        "tod": "noon",
+        "walk": "0",
+        "unit": "all",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 141997.8999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 143618
+    },
+    {
+      "id": "lowergf-unit-g13",
+      "owner": "WalkControls",
+      "result": "HOLD",
+      "startWall": 144627,
+      "retest": "Dedicated exact UI retest after current blocker.",
+      "reason": "Unit strip unavailable; Walk all-unit default enters G13 per source.",
+      "endWall": 144627
+    },
+    {
+      "id": "lowergf-walk",
+      "owner": "WalkControls",
+      "result": "HOLD",
+      "startWall": 144653,
+      "retest": "Re-run exact control after blocker/owner fix; no automatic repeated native load.",
+      "before": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "lgf_all",
+        "tod": "noon",
+        "walk": "0",
+        "unit": "all",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 143078.1000000001,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 758.9296875,
+        "y": 797.75,
+        "w": 67.953125,
+        "h": 30.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "inputWall": 145221,
+      "afterFeedback": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "g13_lounge",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 143852.3999999999,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 251,
+      "trusted": true,
+      "usableMs": 410,
+      "reason": "page.screenshot: Timeout 8000ms exceeded.",
+      "trace": {
+        "events": [
+          {
+            "id": 103,
+            "kind": "pointerdown",
+            "t": 143753,
+            "trusted": true,
+            "kindLabel": "Walk"
+          },
+          {
+            "id": 104,
+            "kind": "click",
+            "t": 143754.80000000028,
+            "trusted": true,
+            "label": "Walk",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 29,
+          "p95": 100,
+          "max": 133.30000000001746,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "g13_lounge",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 157128.7000000002,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 158750
+    },
+    {
+      "id": "lowergf-walk-joystick",
+      "owner": "WalkControls",
+      "result": "PASS",
+      "startWall": 179439,
+      "retest": null,
+      "before": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "g13_lounge",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 177833,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "inputWall": 179742,
+      "feedbackMs": 1604,
+      "visualDelta": {
+        "mean": 22.757416666666668,
+        "changedAbove2": 0.7165
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 107,
+            "kind": "pointerdown",
+            "t": 178152.1000000001,
+            "trusted": true,
+            "kindLabel": "Walk joystick"
+          },
+          {
+            "id": 108,
+            "kind": "longtask",
+            "t": 178796.7000000002,
+            "duration": 112,
+            "at": 178655.7000000002
+          }
+        ],
+        "frames": {
+          "count": 57,
+          "p95": 66.69999999998254,
+          "max": 150.20000000001164,
+          "over250": 0
+        }
+      },
+      "usableMs": 1749,
+      "settle": {
+        "stable": true,
+        "samples": [
+          {
+            "mean": 0,
+            "changedAbove2": 0,
+            "wall": 183600
+          }
+        ],
+        "wall": 183600
+      },
+      "settledMs": 3858,
+      "after": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "g13_lounge",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 183147.2000000002,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 184767
+    },
+    {
+      "id": "lowergf-exit-walk",
+      "owner": "WalkControls",
+      "result": "HOLD",
+      "startWall": 184818,
+      "retest": "Re-run exact control after blocker/owner fix; no automatic repeated native load.",
+      "before": {
+        "space": "lowergf",
+        "model": "google",
+        "preset": "g13_lounge",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 183221,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 752.4140625,
+        "y": 797.75,
+        "w": 89.515625,
+        "h": 30.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": null
+      },
+      "reason": "locator.click: Timeout 5000ms exceeded.",
+      "endWall": 205106
+    }
+  ],
+  "network": {
+    "barclayhousemanchestergf.vercel.app 200": 168,
+    "fonts.googleapis.com 200": 3,
+    "fonts.gstatic.com 200": 4,
+    "maps.googleapis.com 200": 15,
+    "barclayhousemanchestergf.vercel.app 206": 1,
+    "keyhole-pa.googleapis.com 200": 1789,
+    " 200": 92
+  },
+  "errors": [
+    {
+      "stage": "maps-native-startup",
+      "kind": "console-error",
+      "authOrQuota": false
+    },
+    {
+      "stage": "maps-native-startup",
+      "kind": "console-error",
+      "authOrQuota": false
+    },
+    {
+      "stage": "maps-native-startup",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-native-startup",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-native-startup",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-street-level",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-back-overview",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-aerial-roof",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-aerial-roof",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-west-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-east-target",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    }
+  ],
+  "assetResponses": [
+    {
+      "stage": "maps-native-startup",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "code": 206
+    },
+    {
+      "stage": "maps-native-startup",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/stage/plain.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/stage/plain.ao.bin",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "code": 200
+    },
+    {
+      "stage": "maps-to-building",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "code": 200
+    },
+    {
+      "stage": "building-to-lowergf",
+      "path": "/models/barclay-house/bedrooms-storage/polyhaven/ClassicNightstand_01/ClassicNightstand_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/vanity-basin.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/fridge-freezer.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/washing-machine.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/range-cooker.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cooker-hood.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/toaster.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/electric-kettle.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/3dassets/dishwasher_integrated_600_070297f1/model.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/microwave.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/floor-lamp.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/Chandelier_01/Chandelier_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/cutting-board.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/kitchen-appliances/vinish-kitchen/kitchen/espresso-machine.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_01/fancy_picture_frame_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/plants/polyhaven/potted_plant_02/potted_plant_02.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/mirrors/polyhaven/ornate_mirror_01/ornate_mirror_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-desk.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/fancy_picture_frame_02/fancy_picture_frame_02.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/office-chair.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/towel-rail.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/exterior/vinish-street/street/street-bollard.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/exterior/polyhaven/street_lamp_01/street_lamp_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/exterior/vinish-trees/trees/birch-tree.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/exterior/vinish-trees/trees/oak-tree.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/exterior/vinish-trees/trees/weeping-willow.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_01/wooden_bowl_01.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/living-dining/3dassets/soundbar_speaker_f9ab7963/model.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/wooden_bowl_02/wooden_bowl_02.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/brass_candleholders/brass_candleholders.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-chair.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-walk-joystick",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/brass_vase_03/brass_vase_03.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-exit-walk",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/carved_wooden_plate/carved_wooden_plate.bin",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-exit-walk",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/soap-set.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-exit-walk",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/toilet-roll-holder.glb",
+      "code": 200
+    },
+    {
+      "stage": "lowergf-exit-walk",
+      "path": "/models/barclay-house/lighting-art-decor/polyhaven/desk_lamp_arm_01/desk_lamp_arm_01.bin",
+      "code": 200
+    }
+  ],
+  "intercepts": [],
+  "nativeVisits": 1,
+  "status": "HOLD",
+  "failure": "page.evaluate: Target page, context or browser has been closed",
+  "elapsed": 205236
+}

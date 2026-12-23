@@ -1,0 +1,81 @@
+mode,control,raw,disposition,owner,input_to_feedback_ms,input_to_usable_ms,input_to_settled_ms,trusted,raf_p95_ms,raf_max_ms,visual,reason,retest
+desktop,maps-native-startup,PASS,PASS,ViewerGate,,35832,,,,,Actual custom front screenshot; visible pale edge/stitch artifacts and surrounding photogrammetry context. Native realism gate separate.,,
+desktop,map3d-lighting-golden,PASS,PASS,ViewerGate,145,225,,True,16.89999999999418,66.60000000000582,Screenshot present,,
+desktop,map3d-lighting-night,PASS,PASS,ViewerGate,100,162,,True,16.80000000000291,50.099999999998545,Screenshot present,,
+desktop,map3d-lighting-morning,PASS,PASS,ViewerGate,97,139,,True,16.80000000000291,17.799999999995634,Screenshot present,,
+desktop,map3d-lighting-noon,PASS,PASS,ViewerGate,104,143,,True,16.80000000000291,16.900000000001455,Screenshot present,,
+desktop,maps-street-level,PASS,PASS,ViewerGate,249,6086,6618,True,99.89999999999418,150,Screenshot present,,
+desktop,maps-back-overview,PASS,PASS,ViewerGate,298,2386,2931,True,50.19999999999709,133.20000000000437,Screenshot present,,
+desktop,maps-aerial-roof,PASS,PASS,ViewerGate,302,7032,7569,True,83.5,450,Partial native elevation/roof screenshot; actual neighboring architecture occludes some facade. Full elevation HOLD.,,
+desktop,maps-look-open,FAIL,PASS,ViewerGate,145,,,False,16.80000000000291,66.5,No full screenshot,Raw v1 false FAIL: trusted pointerdown on draggable Look control and subsequent actual pad use. v2 mobile confirmed panel expansion explicitly.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+desktop,maps-west-target,HOLD,HOLD,ViewerGate,2766,,,,,,No full screenshot; native cardinal coverage HOLD.,NATIVE_CAMERA_TARGET_NOT_REACHED,Check actual touch/gesture and camera response; no guessed cardinal elevation.
+desktop,maps-east-target,PASS,PASS,ViewerGate,2971,5194,6050,,83.59999999999127,233.3000000000029,Partial native elevation/roof screenshot; actual neighboring architecture occludes some facade. Full elevation HOLD.,,
+desktop,maps-look-retract,PASS,PASS,ViewerGate,276,371,,True,33.40000000000873,49.59999999999127,No full screenshot,,
+desktop,maps-google-original,HOLD,HOLD,ViewerGate,538,,,True,16.90000000000873,300,No full screenshot,NATIVE_STEADY_TIMEOUT,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+desktop,maps-project-model,HOLD,HOLD,ViewerGate,,,,,,,No full screenshot,One native load per device; reattach project model is a separate measured retest.,Dedicated exact UI retest after current blocker.
+desktop,maps-close-route,HOLD,HOLD,ViewerGate,,,,,,,No full screenshot,Custom Close/Entrance/Canal route standalone; actual Building corresponding buttons tested below. No second native load.,Dedicated exact UI retest after current blocker.
+desktop,maps-to-building,PASS,PASS,ViewerGate,240,9052,9587,True,17.40000000000873,1650.0999999999913,Screenshot present,,
+desktop,building-front,PASS,PASS,ViewerGate,109,145,670,True,16.80000000000291,33.30000000000291,Screenshot present,,
+desktop,building-entrance,PASS,PASS,ViewerGate,86,130,663,True,16.80000000000291,17.19999999999709,Screenshot present,,
+desktop,building-roof,PASS,PASS,ViewerGate,74,113,633,True,16.80000000000291,36.5,Screenshot present,,
+desktop,building-canal,PASS,PASS,ViewerGate,87,129,651,True,16.80000000000291,16.90000000000873,Screenshot present,,
+desktop,building-building,PASS,PASS,ViewerGate,89,128,649,True,16.80000000000291,16.89999999999418,Screenshot present,,
+desktop,building-lighting-golden,PASS,PASS,ViewerGate,93,128,673,True,16.80000000000291,18.60000000000582,Screenshot present,,
+desktop,building-lighting-night,PASS,PASS,ViewerGate,104,146,701,True,16.80000000000291,33.39999999999418,Screenshot present,,
+desktop,building-lighting-morning,PASS,PASS,ViewerGate,95,132,676,True,16.80000000000291,17.19999999999709,Screenshot present,,
+desktop,building-lighting-noon,PASS,PASS,ViewerGate,151,207,766,True,16.90000000000873,36,Screenshot present,,
+desktop,building-front-for-orbit,PASS,PASS,ViewerGate,86,131,649,True,16.80000000000291,16.90000000000873,No full screenshot,,
+desktop,building-side-orbit-a,PASS,PASS,ViewerGate,249,339,854,,16.80000000000291,17.09999999999127,"West elevation, historical staircase proxy visible; as-built correspondence unverified.",,
+desktop,building-front-reset-a,PASS,PASS,ViewerGate,52,277,819,True,17,201.39999999999418,No full screenshot,,
+desktop,building-side-orbit-b,PASS,PASS,ViewerGate,434,555,1117,,16.80000000000291,17,East return/recess visible; as-built correspondence unverified.,,
+desktop,building-reset-overview,PASS,PASS,ViewerGate,79,125,667,True,16.80000000000291,17.69999999999709,Screenshot present,,
+desktop,building-to-lowergf,HOLD,HOLD,WalkControls,111,7303,,True,666.8000000000029,3650,No full screenshot,page.screenshot: Timeout 8000ms exceeded.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+desktop,lowergf-unit-g13,HOLD,HOLD,WalkControls,,,,,,,No full screenshot,Unit strip unavailable; Walk all-unit default enters G13 per source.,Dedicated exact UI retest after current blocker.
+desktop,lowergf-walk,HOLD,HOLD,WalkControls,251,410,,True,100,133.30000000001746,No full screenshot,page.screenshot: Timeout 8000ms exceeded.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+desktop,lowergf-walk-joystick,PASS,HOLD,WalkControls,1604,1749,3858,,66.69999999998254,150.20000000001164,Screenshot present,Actual trusted joystick and changed settled screenshot verified; endpoint fills view with close curved fabric/lamp and adjacent wall. Not proof of collision penetration or comfortable navigation.,"WalkControls: verify initial eye pose, collision/furniture clearance, movement delta and Exit without late renderer stalls."
+desktop,lowergf-exit-walk,HOLD,HOLD,WalkControls,,,,,,,No full screenshot,locator.click: Timeout 5000ms exceeded.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+desktop,lowergf-walk-wheel,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+desktop,lowergf-unit-g12,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+desktop,lowergf-unit-g11,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+desktop,lowergf-return-maps,NOT_RUN,HOLD,ViewerGate,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+mobile,maps-native-startup,PASS,PASS,ViewerGate,,31757,,,,,Actual custom front screenshot; visible pale edge/stitch artifacts and surrounding photogrammetry context. Native realism gate separate.,,
+mobile,map3d-lighting-golden,PASS,PASS,ViewerGate,138,188,,True,16.80000000000291,50,Screenshot present,,
+mobile,map3d-lighting-night,PASS,PASS,ViewerGate,96,159,,True,16.80000000000291,49.80000000000291,Screenshot present,,
+mobile,map3d-lighting-morning,PASS,PASS,ViewerGate,90,127,,True,16.799999999999272,16.799999999999272,Screenshot present,,
+mobile,map3d-lighting-noon,PASS,PASS,ViewerGate,98,126,,True,16.799999999999272,16.799999999999272,Screenshot present,,
+mobile,maps-street-level,PASS,PASS,ViewerGate,192,2650,3191,True,33.400000000001455,166.59999999999854,Screenshot present,,
+mobile,maps-back-overview,PASS,PASS,ViewerGate,179,2119,2638,True,50,116.79999999999563,Screenshot present,,
+mobile,maps-controls-open,PASS,PASS,ViewerGate,85,131,,True,16.799999999995634,16.80000000000291,No full screenshot,,
+mobile,maps-aerial-roof,PASS,PASS,ViewerGate,252,3763,4291,True,50.099999999998545,300,Partial native elevation/roof screenshot; actual neighboring architecture occludes some facade. Full elevation HOLD.,,
+mobile,maps-look-open,PASS,PASS,ViewerGate,128,182,,True,33.299999999995634,50,No full screenshot,,
+mobile,maps-west-target,PASS,PASS,ViewerGate,1666,4262,4881,,50.099999999998545,100,Partial native elevation/roof screenshot; actual neighboring architecture occludes some facade. Full elevation HOLD.,,
+mobile,maps-east-target,PASS,PASS,ViewerGate,2427,4354,4969,,50,100,Partial native elevation/roof screenshot; actual neighboring architecture occludes some facade. Full elevation HOLD.,,
+mobile,maps-look-retract,PASS,PASS,ViewerGate,248,315,,True,16.900000000001455,33.30000000000291,No full screenshot,,
+mobile,maps-google-original,HOLD,HOLD,ViewerGate,478,,,True,16.80000000000291,266.59999999999854,No full screenshot,NATIVE_STEADY_TIMEOUT,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+mobile,maps-project-model,HOLD,HOLD,ViewerGate,,,,,,,No full screenshot,One native load per device; reattach project model is a separate measured retest.,Dedicated exact UI retest after current blocker.
+mobile,maps-close-route,HOLD,HOLD,ViewerGate,,,,,,,No full screenshot,Custom Close/Entrance/Canal route standalone; actual Building corresponding buttons tested below. No second native load.,Dedicated exact UI retest after current blocker.
+mobile,maps-to-building,PASS,PASS,ViewerGate,146,17233,17752,True,33.30000000000291,12999.700000000012,Screenshot present,,
+mobile,building-front,PASS,PASS,ViewerGate,92,135,636,True,16.70000000001164,16.80000000000291,Screenshot present,,
+mobile,building-entrance,PASS,PASS,ViewerGate,101,146,673,True,16.80000000000291,33.30000000000291,"Entrance actual; heading overlay crosses model/window background, low-contrast note.",,
+mobile,building-roof,PASS,PASS,ViewerGate,83,130,658,True,16.80000000000291,16.80000000000291,Screenshot present,,
+mobile,building-canal,PASS,PASS,ViewerGate,85,130,653,True,16.80000000000291,16.80000000000291,Screenshot present,,
+mobile,building-building,PASS,PASS,ViewerGate,82,113,631,True,16.80000000000291,16.89999999999418,Screenshot present,,
+mobile,building-lighting-golden,PASS,PASS,ViewerGate,95,129,646,True,16.80000000000291,16.90000000000873,Screenshot present,,
+mobile,building-lighting-night,PASS,PASS,ViewerGate,84,113,631,True,16.89999999999418,17.29999999998836,Screenshot present,,
+mobile,building-lighting-morning,PASS,PASS,ViewerGate,90,134,652,True,16.80000000000291,16.89999999999418,Screenshot present,,
+mobile,building-lighting-noon,PASS,PASS,ViewerGate,98,181,698,True,16.80000000000291,33.30000000000291,Screenshot present,,
+mobile,building-front-for-orbit,PASS,PASS,ViewerGate,104,144,667,True,16.80000000000291,16.80000000000291,No full screenshot,,
+mobile,building-side-orbit-a,PASS,PASS,ViewerGate,211,293,819,,16.70000000001164,16.80000000000291,Screenshot present,,
+mobile,building-front-reset-a,PASS,PASS,ViewerGate,69,123,656,True,16.70000000001164,16.80000000000291,No full screenshot,,
+mobile,building-side-orbit-b,PASS,PASS,ViewerGate,211,279,803,,16.79999999998836,16.80000000000291,Screenshot present,,
+mobile,building-reset-overview,PASS,PASS,ViewerGate,81,113,638,True,16.80000000000291,16.89999999999418,Screenshot present,,
+mobile,building-to-lowergf,HOLD,HOLD,WalkControls,96,5352,,True,800.0999999999913,3316.800000000003,No full screenshot,page.screenshot: Timeout 8000ms exceeded.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+mobile,lowergf-browse,HOLD,HOLD,WalkControls,438,,,True,66.59999999999127,83.30000000000291,No full screenshot,RAF_TIMEOUT,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+mobile,lowergf-unit-g13,HOLD,HOLD,WalkControls,2194,2525,6142,True,150.10000000000582,2416.6999999999825,No full screenshot,page.screenshot: Timeout 10000ms exceeded.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
+mobile,lowergf-walk,HOLD,HOLD,WalkControls,,,,,,,No full screenshot,"locator.count: Target page, context or browser has been closed",Re-run exact control after blocker/owner fix; no automatic repeated native load.
+mobile,lowergf-walk-pinch,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+mobile,lowergf-exit-walk,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+mobile,lowergf-unit-g12,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+mobile,lowergf-unit-g11,NOT_RUN,HOLD,WalkControls,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+mobile,lowergf-return-maps,NOT_RUN,HOLD,ViewerGate,,,,,,,No screenshot,"Not executed in bounded run; desktop v1 did not include wheel, mobile Walk budget expired, remaining dependent controls skipped.",Focused direct G13/G12/G11 touch or actual map warm transition QA; do not infer result.
+candidate,candidate-early-guard,PASS,PASS,ViewerGate,241,8516,9041,True,16.899999999999636,1783.3000000000002,Screenshot present,,
