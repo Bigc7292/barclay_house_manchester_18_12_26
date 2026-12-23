@@ -1,0 +1,1685 @@
+{
+  "mode": "desktop",
+  "commit": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "candidateCommit": "81eb3b8801bf8b0866d8d76cabf8c685b2ee6d34",
+  "localCandidate": true,
+  "playwright": "1.64.0",
+  "viewport": [
+    1360,
+    850
+  ],
+  "epoch": "2026-12-23T15:19:27.398Z",
+  "steps": [
+    {
+      "id": "maps-bare-project-street",
+      "owner": "ViewerGate",
+      "result": "HOLD",
+      "startWall": 8972,
+      "retest": "Retest actual control after documented blocker.",
+      "guard": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": true,
+        "wrapper": true,
+        "guard": true,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86,
+          "fov": 35
+        },
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": null,
+        "review": null,
+        "speed": null,
+        "t": 3229.800000000745,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": [
+          "Loading Barclay House in Maps 3D…"
+        ]
+      },
+      "reason": "NATIVE_STEADY_TIMEOUT",
+      "endWall": 80399
+    },
+    {
+      "id": "maps-to-building",
+      "owner": "ViewerGate",
+      "result": "HOLD",
+      "startWall": 80460,
+      "retest": "Dedicated exact UI retest after current blocker.",
+      "reason": "Native hard gate HOLD; no repeat Maps, standalone direct separately.",
+      "endWall": 80460
+    },
+    {
+      "id": "building-default-direct",
+      "owner": "BrowserQA",
+      "result": "PASS",
+      "startWall": 80615,
+      "retest": null,
+      "feedbackMs": 17788,
+      "usableMs": 18058,
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 18034.099999999627,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 100841
+    },
+    {
+      "id": "building-front",
+      "owner": "Exterior",
+      "result": "PASS",
+      "startWall": 101374,
+      "retest": null,
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 20726.099999999627,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 103158
+    },
+    {
+      "id": "building-front-night",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 103193,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 22553.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 740.265625,
+        "y": 24,
+        "w": 62.71875,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 103531,
+      "afterFeedback": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 23273.300000000745,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 390,
+      "trusted": true,
+      "usableMs": 442,
+      "trace": {
+        "events": [
+          {
+            "id": 8,
+            "kind": "pointerdown",
+            "t": 22982.300000000745,
+            "trusted": true,
+            "kindLabel": "Night"
+          },
+          {
+            "id": 9,
+            "kind": "click",
+            "t": 22998.900000000373,
+            "trusted": true,
+            "label": "Night",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 105,
+          "p95": 17.69999999999709,
+          "max": 100,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 24434.800000000745,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 105081
+    },
+    {
+      "id": "building-front-noon",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 105106,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "night",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 24466.099999999627,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 604.1796875,
+        "y": 24,
+        "w": 62.890625,
+        "h": 24.5,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 105231,
+      "afterFeedback": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 24748.300000000745,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 164,
+      "trusted": true,
+      "usableMs": 208,
+      "trace": {
+        "events": [
+          {
+            "id": 10,
+            "kind": "pointerdown",
+            "t": 24648.200000001118,
+            "trusted": true,
+            "kindLabel": "Noon"
+          },
+          {
+            "id": 11,
+            "kind": "click",
+            "t": 24652.400000000373,
+            "trusted": true,
+            "label": "Noon",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 167,
+          "p95": 16.900000000001455,
+          "max": 83.20000000000073,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 27328.900000000373,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 107975
+    },
+    {
+      "id": "building-west-orbit",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 108248,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 27610.099999999627,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "inputWall": 108492,
+      "feedbackMs": 464,
+      "visualDelta": {
+        "mean": 55.63797916666667,
+        "changedAbove2": 0.9641041666666667
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 12,
+            "kind": "pointerdown",
+            "t": 27885.099999999627,
+            "trusted": true,
+            "kindLabel": "Barclay House 3D model"
+          }
+        ],
+        "frames": {
+          "count": 51,
+          "p95": 17.200000000000728,
+          "max": 33.39999999999782,
+          "over250": 0
+        }
+      },
+      "usableMs": 681,
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 29728.800000000745,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 110375
+    },
+    {
+      "id": "building-roof",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 110526,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 29885.800000000745,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 672.6875,
+        "y": 800,
+        "w": 59.671875,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 110654,
+      "afterFeedback": {
+        "space": "building",
+        "model": "project",
+        "preset": "roof",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 30151.5,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 148,
+      "trusted": true,
+      "usableMs": 202,
+      "trace": {
+        "events": [
+          {
+            "id": 13,
+            "kind": "pointerdown",
+            "t": 30079.200000001118,
+            "trusted": true,
+            "kindLabel": "Roof"
+          },
+          {
+            "id": 14,
+            "kind": "click",
+            "t": 30080.599999999627,
+            "trusted": true,
+            "label": "Roof",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 82,
+          "p95": 16.799999999999272,
+          "max": 50,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "roof",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 31291.400000000373,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 112020
+    },
+    {
+      "id": "building-canal",
+      "owner": "ViewerGate",
+      "result": "PASS",
+      "startWall": 112141,
+      "retest": null,
+      "before": {
+        "space": "building",
+        "model": "project",
+        "preset": "roof",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 31508.700000001118,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "hitBox": {
+        "x": 734.9453125,
+        "y": 800,
+        "w": 64.84375,
+        "h": 40,
+        "hit": true,
+        "disabled": false,
+        "pressed": "false"
+      },
+      "inputWall": 112281,
+      "afterFeedback": {
+        "space": "building",
+        "model": "project",
+        "preset": "canal",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 31829.099999999627,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "feedbackMs": 196,
+      "trusted": true,
+      "usableMs": 262,
+      "trace": {
+        "events": [
+          {
+            "id": 15,
+            "kind": "pointerdown",
+            "t": 31752.700000001118,
+            "trusted": true,
+            "kindLabel": "Canal"
+          },
+          {
+            "id": 16,
+            "kind": "click",
+            "t": 31754,
+            "trusted": true,
+            "label": "Canal",
+            "aria": null
+          }
+        ],
+        "frames": {
+          "count": 90,
+          "p95": 17.099999999998545,
+          "max": 66.70000000000073,
+          "over250": 0
+        }
+      },
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "canal",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "t": 33069.90000000037,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 113717
+    },
+    {
+      "id": "building-explicit-prior",
+      "owner": "BrowserQA",
+      "result": "PASS",
+      "startWall": 113758,
+      "retest": null,
+      "feedbackMs": 12264,
+      "usableMs": 12615,
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": null,
+        "review": "ready",
+        "speed": "ready",
+        "t": 12597.099999999627,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 127626
+    },
+    {
+      "id": "building-explicit-canonicalOriginal",
+      "owner": "BrowserQA",
+      "result": "PASS",
+      "startWall": 127652,
+      "retest": null,
+      "feedbackMs": 7592,
+      "usableMs": 7620,
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "front",
+        "tod": "noon",
+        "walk": null,
+        "unit": null,
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": true,
+        "sharedCamera": false,
+        "west": null,
+        "review": "original",
+        "speed": null,
+        "t": 7599.699999999255,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "endWall": 136375
+    },
+    {
+      "id": "g13-direct-kitchen",
+      "owner": "BrowserQA",
+      "result": "HOLD",
+      "startWall": 136449,
+      "retest": "Retest actual control after documented blocker.",
+      "feedbackMs": 10260,
+      "usableMs": 10845,
+      "after": {
+        "space": "lowergf",
+        "model": "project",
+        "preset": "g13_kitchen",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": null,
+        "review": null,
+        "speed": null,
+        "t": 11906.199999999255,
+        "bodyW": 1360,
+        "viewportW": 1360,
+        "status": []
+      },
+      "reason": "page.screenshot: Timeout 10000ms exceeded.",
+      "endWall": 158453
+    },
+    {
+      "id": "g13-controls",
+      "owner": "WalkControls",
+      "result": "HOLD",
+      "startWall": 158483,
+      "retest": "Dedicated exact UI retest after current blocker.",
+      "reason": "Direct rendered scene HOLD; no speculative control input.",
+      "endWall": 158483
+    }
+  ],
+  "network": {
+    "barclayhousemanchestergf.vercel.app 200": 106,
+    "fonts.googleapis.com 200": 7,
+    "fonts.gstatic.com 200": 12,
+    "maps.googleapis.com 200": 15,
+    "barclayhousemanchestergf.vercel.app 206": 1,
+    "keyhole-pa.googleapis.com 200": 818
+  },
+  "errors": [
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    }
+  ],
+  "assetResponses": [
+    {
+      "stage": "maps-bare-project-street",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "code": 206,
+      "contentLength": 196608,
+      "contentRange": "bytes 0-196607/22511836"
+    },
+    {
+      "stage": "maps-bare-project-street",
+      "path": "/hybrid/canonical-review/native-scene-v3-packed.glb",
+      "code": 200,
+      "contentLength": null,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/stage/plain.ao.bin",
+      "code": 200,
+      "contentLength": 138206,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/stage/plain.glb",
+      "code": 200,
+      "contentLength": 17149972,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "code": 200,
+      "contentLength": 1093308,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "code": 200,
+      "contentLength": 161848,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "code": 200,
+      "contentLength": 202508,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "code": 200,
+      "contentLength": 232240,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "code": 200,
+      "contentLength": 2768244,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "code": 200,
+      "contentLength": 15028,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "code": 200,
+      "contentLength": 1218420,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+      "code": 200,
+      "contentLength": 519576,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "code": 200,
+      "contentLength": 803964,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-slab-coincident-side-correction.glb",
+      "code": 200,
+      "contentLength": 2488,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+      "code": 200,
+      "contentLength": 2346812,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-corner-safe-raised-trim.glb",
+      "code": 200,
+      "contentLength": 233500,
+      "contentRange": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+      "code": 200,
+      "contentLength": 2827832,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/stage/plain.ao.bin",
+      "code": 200,
+      "contentLength": 138206,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/stage/plain.glb",
+      "code": 200,
+      "contentLength": 17149972,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "code": 200,
+      "contentLength": 1093308,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "code": 200,
+      "contentLength": 161848,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "code": 200,
+      "contentLength": 202508,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "code": 200,
+      "contentLength": 232240,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "code": 200,
+      "contentLength": 2768244,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "code": 200,
+      "contentLength": 15028,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "code": 200,
+      "contentLength": 1218420,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "code": 200,
+      "contentLength": 803964,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/stage/plain.ao.bin",
+      "code": 200,
+      "contentLength": 138206,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/stage/plain.glb",
+      "code": 200,
+      "contentLength": 17149972,
+      "contentRange": null
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "code": 200,
+      "contentLength": 1093308,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "code": 200,
+      "contentLength": 394920,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "code": 200,
+      "contentLength": 221588,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "code": 200,
+      "contentLength": 111264,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "code": 200,
+      "contentLength": 113740,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "code": 200,
+      "contentLength": 5345188,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01.bin",
+      "code": 200,
+      "contentLength": 658648,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "code": 200,
+      "contentLength": 56072,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "code": 200,
+      "contentLength": 369980,
+      "contentRange": null
+    }
+  ],
+  "intercepts": [
+    {
+      "path": "/",
+      "sha256": "671146a0b042a66a57fe9fa964239d8046ee1ec56a9c89908bd2bcd1567c7cd8",
+      "bytes": 1971
+    },
+    {
+      "path": "/assets/index-IdlFSKRI.js",
+      "sha256": "3593748277ae92bd65efc8bf92fad32521aca3e875378f01f078c56c60f0f5ed",
+      "bytes": null
+    },
+    {
+      "path": "/assets/index-D74xGR6v.css",
+      "sha256": "c85bb2d03071cfcac12a00dc7025b537f87d71279d73dea220b2d8c506d0a1a6",
+      "bytes": 50327
+    },
+    {
+      "path": "/assets/GoogleMap3DSurroundings-CrS_j3TA.js",
+      "sha256": "36f75414c1d80aeb4a7531523983d86c52b21b92edacb147d3d3abf8acd242f1",
+      "bytes": 62468
+    },
+    {
+      "path": "/assets/nativeReplacement-BjhFxZtZ.js",
+      "sha256": "6e7e9fba18514564f828ad0fc605a1e4f79871d7a5dee22e3fab4231ddfc9275",
+      "bytes": 5241
+    },
+    {
+      "path": "/",
+      "sha256": "671146a0b042a66a57fe9fa964239d8046ee1ec56a9c89908bd2bcd1567c7cd8",
+      "bytes": 1971
+    },
+    {
+      "path": "/assets/index-IdlFSKRI.js",
+      "sha256": "3593748277ae92bd65efc8bf92fad32521aca3e875378f01f078c56c60f0f5ed",
+      "bytes": null
+    },
+    {
+      "path": "/assets/index-D74xGR6v.css",
+      "sha256": "c85bb2d03071cfcac12a00dc7025b537f87d71279d73dea220b2d8c506d0a1a6",
+      "bytes": 50327
+    },
+    {
+      "path": "/assets/Exterior-BACSnM7z.js",
+      "sha256": "21687516d6e6b0a3ca924e738cdeeaad652cc13c9e667bd525e66a6ffa1d6899",
+      "bytes": 113490
+    },
+    {
+      "path": "/assets/nativeReplacement-BjhFxZtZ.js",
+      "sha256": "6e7e9fba18514564f828ad0fc605a1e4f79871d7a5dee22e3fab4231ddfc9275",
+      "bytes": 5241
+    },
+    {
+      "path": "/assets/RoomEnvironment-BYp6qRR6.js",
+      "sha256": "a5b0b6b5c3db711bc027af128d5b0cf7bfb2b668a9e3238c502c3b5934e38dda",
+      "bytes": 683469
+    },
+    {
+      "path": "/assets/Exterior-CRiH-qUT.css",
+      "sha256": "0ecf5bc9f2442d7ace0409c981645d7db2dab73fdcec22ff69c75a7271930f5f",
+      "bytes": 1291
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/stage/plain.ao.json",
+      "sha256": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/stage/plain.ao.bin",
+      "sha256": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/stage/plain.glb",
+      "sha256": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "sha256": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308,
+      "status": 200,
+      "range": null
+    },
+    {
+      "path": "/assets/westCornerReviewManifest-0V7LLWpJ.js",
+      "sha256": "ef852131d792798c164e93525b8c470643e8fc46563cd4286b867a85187aaea8",
+      "bytes": 90330
+    },
+    {
+      "path": "/assets/reviewTextureSpeed-BrDZMf99.js",
+      "sha256": "266fc02ccb8f9d2aea0669c6f215c4f6b9e1d2fac79c8c7b123960d4fd12713b",
+      "bytes": 9058
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "sha256": "077375ce5210b4a0e2b69d19fe3943fa1c00e22d33a0d8878fae87df329df745",
+      "bytes": 161848,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "sha256": "932a3e6de453ee910939dd51b7543042bbfdb74f14ca8ddd1941c22540efd2ae",
+      "bytes": 202508,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "sha256": "b646e2d23d30edc5f5a4f2fe3d47918c783b127e6ba896fbe2649e585da8240c",
+      "bytes": 232240,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "sha256": "4333d8053d65ed65b59eea008bc47eb9a25235ef69fd41dc64f6442a1f6ae144",
+      "bytes": 2768244,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "sha256": "c272cfdbaec1ce1c745bac737c969b2feb5a0c107234340977d43a891b475b19",
+      "bytes": 15028,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "sha256": "13af0a9c6848aa6f6b1a3288bbb12f84fecaffce11ef082553ec16dea569a0b3",
+      "bytes": 1218420,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+      "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "sha256": "57b352f42316b5fca65b0b28de4004888a7fab5d1e7279fb7ab037b93f203cb5",
+      "bytes": 803964,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-slab-coincident-side-correction.glb",
+      "sha256": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "bytes": 2488,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+      "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-corner-safe-raised-trim.glb",
+      "sha256": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "bytes": 233500,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-default-direct",
+      "path": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+      "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832,
+      "status": 200,
+      "range": null
+    },
+    {
+      "path": "/assets/westCornerMasonryReview-DvK2Ml9M.js",
+      "sha256": "276d451b05c5d1e0c89e493ae7a06534a1b318a7d7904c79988efbaabc0afd72",
+      "bytes": 10790
+    },
+    {
+      "path": "/",
+      "sha256": "671146a0b042a66a57fe9fa964239d8046ee1ec56a9c89908bd2bcd1567c7cd8",
+      "bytes": 1971
+    },
+    {
+      "path": "/assets/index-IdlFSKRI.js",
+      "sha256": "3593748277ae92bd65efc8bf92fad32521aca3e875378f01f078c56c60f0f5ed",
+      "bytes": null
+    },
+    {
+      "path": "/assets/index-D74xGR6v.css",
+      "sha256": "c85bb2d03071cfcac12a00dc7025b537f87d71279d73dea220b2d8c506d0a1a6",
+      "bytes": 50327
+    },
+    {
+      "path": "/assets/Exterior-BACSnM7z.js",
+      "sha256": "21687516d6e6b0a3ca924e738cdeeaad652cc13c9e667bd525e66a6ffa1d6899",
+      "bytes": 113490
+    },
+    {
+      "path": "/assets/nativeReplacement-BjhFxZtZ.js",
+      "sha256": "6e7e9fba18514564f828ad0fc605a1e4f79871d7a5dee22e3fab4231ddfc9275",
+      "bytes": 5241
+    },
+    {
+      "path": "/assets/RoomEnvironment-BYp6qRR6.js",
+      "sha256": "a5b0b6b5c3db711bc027af128d5b0cf7bfb2b668a9e3238c502c3b5934e38dda",
+      "bytes": 683469
+    },
+    {
+      "path": "/assets/Exterior-CRiH-qUT.css",
+      "sha256": "0ecf5bc9f2442d7ace0409c981645d7db2dab73fdcec22ff69c75a7271930f5f",
+      "bytes": 1291
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/stage/plain.ao.bin",
+      "sha256": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/stage/plain.ao.json",
+      "sha256": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/stage/plain.glb",
+      "sha256": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "sha256": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308,
+      "status": 200,
+      "range": null
+    },
+    {
+      "path": "/assets/reviewTextureSpeed-BrDZMf99.js",
+      "sha256": "266fc02ccb8f9d2aea0669c6f215c4f6b9e1d2fac79c8c7b123960d4fd12713b",
+      "bytes": 9058
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "sha256": "077375ce5210b4a0e2b69d19fe3943fa1c00e22d33a0d8878fae87df329df745",
+      "bytes": 161848,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "sha256": "932a3e6de453ee910939dd51b7543042bbfdb74f14ca8ddd1941c22540efd2ae",
+      "bytes": 202508,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/east-return-overlay.glb",
+      "sha256": "b646e2d23d30edc5f5a4f2fe3d47918c783b127e6ba896fbe2649e585da8240c",
+      "bytes": 232240,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "sha256": "4333d8053d65ed65b59eea008bc47eb9a25235ef69fd41dc64f6442a1f6ae144",
+      "bytes": 2768244,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-external-first/upper-coping-registration-addon.glb",
+      "sha256": "c272cfdbaec1ce1c745bac737c969b2feb5a0c107234340977d43a891b475b19",
+      "bytes": 15028,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "sha256": "13af0a9c6848aa6f6b1a3288bbb12f84fecaffce11ef082553ec16dea569a0b3",
+      "bytes": 1218420,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-prior",
+      "path": "/review-speed/addons/frontarch-five-arches.glb",
+      "sha256": "57b352f42316b5fca65b0b28de4004888a7fab5d1e7279fb7ab037b93f203cb5",
+      "bytes": 803964,
+      "status": 200,
+      "range": null
+    },
+    {
+      "path": "/",
+      "sha256": "671146a0b042a66a57fe9fa964239d8046ee1ec56a9c89908bd2bcd1567c7cd8",
+      "bytes": 1971
+    },
+    {
+      "path": "/assets/index-IdlFSKRI.js",
+      "sha256": "3593748277ae92bd65efc8bf92fad32521aca3e875378f01f078c56c60f0f5ed",
+      "bytes": null
+    },
+    {
+      "path": "/assets/index-D74xGR6v.css",
+      "sha256": "c85bb2d03071cfcac12a00dc7025b537f87d71279d73dea220b2d8c506d0a1a6",
+      "bytes": 50327
+    },
+    {
+      "path": "/assets/Exterior-BACSnM7z.js",
+      "sha256": "21687516d6e6b0a3ca924e738cdeeaad652cc13c9e667bd525e66a6ffa1d6899",
+      "bytes": 113490
+    },
+    {
+      "path": "/assets/nativeReplacement-BjhFxZtZ.js",
+      "sha256": "6e7e9fba18514564f828ad0fc605a1e4f79871d7a5dee22e3fab4231ddfc9275",
+      "bytes": 5241
+    },
+    {
+      "path": "/assets/RoomEnvironment-BYp6qRR6.js",
+      "sha256": "a5b0b6b5c3db711bc027af128d5b0cf7bfb2b668a9e3238c502c3b5934e38dda",
+      "bytes": 683469
+    },
+    {
+      "path": "/assets/Exterior-CRiH-qUT.css",
+      "sha256": "0ecf5bc9f2442d7ace0409c981645d7db2dab73fdcec22ff69c75a7271930f5f",
+      "bytes": 1291
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/stage/plain.ao.bin",
+      "sha256": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/stage/plain.ao.json",
+      "sha256": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/stage/plain.glb",
+      "sha256": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "building-explicit-canonicalOriginal",
+      "path": "/hybrid/side-rear-geometry-overlay.glb",
+      "sha256": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308,
+      "status": 200,
+      "range": null
+    },
+    {
+      "path": "/",
+      "sha256": "671146a0b042a66a57fe9fa964239d8046ee1ec56a9c89908bd2bcd1567c7cd8",
+      "bytes": 1971
+    },
+    {
+      "path": "/assets/index-IdlFSKRI.js",
+      "sha256": "3593748277ae92bd65efc8bf92fad32521aca3e875378f01f078c56c60f0f5ed",
+      "bytes": null
+    },
+    {
+      "path": "/assets/index-D74xGR6v.css",
+      "sha256": "c85bb2d03071cfcac12a00dc7025b537f87d71279d73dea220b2d8c506d0a1a6",
+      "bytes": 50327
+    },
+    {
+      "path": "/assets/ThreeLowerGfViewer-GePr2k7C.js",
+      "sha256": "1f1f3f00f2c4eada0191ad026d0d8034007b9e13fc92d1441cbade7d35575be1",
+      "bytes": 74242
+    },
+    {
+      "path": "/assets/SectionSunPanel-eCzfGMFj.js",
+      "sha256": "fc11223892a7dea707170b5f89b8f497bbbfa3cf403edf4b13002709f9ef2d4c",
+      "bytes": 169757
+    },
+    {
+      "path": "/assets/RoomEnvironment-BYp6qRR6.js",
+      "sha256": "a5b0b6b5c3db711bc027af128d5b0cf7bfb2b668a9e3238c502c3b5934e38dda",
+      "bytes": 683469
+    },
+    {
+      "path": "/assets/Reflector-BebA6_sL.js",
+      "sha256": "6088f5b643e4890742c753aa40527cb685a28a784d04153434108cf0c20ab280",
+      "bytes": 3998
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "sha256": "1b047e37723ad62b6a204465b22b9fd40936957cee255f20ee65312db227fb11",
+      "bytes": 394920,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "sha256": "f1781fbd65be7ea34a653ed1eaf06a47a4ee3e98dcc5a5627f5479019d87b025",
+      "bytes": 221588,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "sha256": "c8af86de6db09a6d49703e0e51cf8acafa23fb2ee945e66a48225dced3a154e1",
+      "bytes": 111264,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "sha256": "39a3f02e829b35ebabbb167151741a436425faba033f88c8dc110ce44902e283",
+      "bytes": 113740,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7",
+      "bytes": 5345188,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/bedrooms-storage/polyhaven/GothicBed_01/GothicBed_01.bin",
+      "sha256": "2276e86480c49dfb63a4671a9637621f88727708cf83342156c157a1d89f747b",
+      "bytes": 658648,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "sha256": "1514b4528b62a4043d6149997911a21e228f469ad35e948f321e7d62b584f9fe",
+      "bytes": 56072,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-kitchen",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "sha256": "902caf08dcc6b1b8e8536ab2589ecac300893bcad6f9aaedca52dce52c34f6ca",
+      "bytes": 369980,
+      "status": 200,
+      "range": null
+    }
+  ],
+  "nativeVisits": 1,
+  "status": "COMPLETED_WITH_RECORDED_HOLDS",
+  "renderer": {
+    "glRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+    "glVendor": "Google Inc. (Intel)",
+    "devices": [
+      {
+        "vendorString": "",
+        "deviceString": "Intel(R) Iris(R) Xe Graphics"
+      },
+      {
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver"
+      }
+    ]
+  },
+  "health": "PASS",
+  "sentinelBundle": {
+    "path": "/assets/index-IdlFSKRI.js",
+    "sha256": "3593748277ae92bd65efc8bf92fad32521aca3e875378f01f078c56c60f0f5ed",
+    "bytes": 368616
+  },
+  "lockHashes": {
+    "stage/plain.glb": {
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972
+    },
+    "stage/plain.ao.bin": {
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206
+    },
+    "stage/plain.ao.json": {
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793
+    },
+    "hybrid/project-side-rear-geometry-v4.glb": {
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "bytes": 20245304
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "bytes": 22511836
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "sha": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "sha": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "sha": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "bytes": 233500
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "sha": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "sha": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "bytes": 2488
+    }
+  },
+  "final": {
+    "space": "lowergf",
+    "model": "project",
+    "preset": "g13_kitchen",
+    "tod": "noon",
+    "walk": "1",
+    "unit": "g13",
+    "native": false,
+    "wrapper": false,
+    "guard": false,
+    "ready": true,
+    "canvas": 1,
+    "pose": null,
+    "canonicalOriginal": false,
+    "sharedCamera": false,
+    "west": null,
+    "review": null,
+    "speed": null,
+    "t": 31010.5,
+    "bodyW": 1360,
+    "viewportW": 1360,
+    "status": []
+  },
+  "elapsed": 170738
+}

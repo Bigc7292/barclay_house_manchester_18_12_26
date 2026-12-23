@@ -1,0 +1,307 @@
+{
+  "mode": "mobile",
+  "commit": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "candidateCommit": "81eb3b8801bf8b0866d8d76cabf8c685b2ee6d34",
+  "localCandidate": true,
+  "playwright": "1.64.0",
+  "viewport": [
+    390,
+    844
+  ],
+  "epoch": "2026-12-23T15:26:34.996Z",
+  "steps": [
+    {
+      "id": "g13-direct-lounge-touch-only",
+      "owner": "BrowserQA",
+      "result": "HOLD",
+      "startWall": 3592,
+      "retest": "Retest actual control after documented blocker.",
+      "feedbackMs": 10242,
+      "usableMs": 10550,
+      "after": {
+        "space": "lowergf",
+        "model": "project",
+        "preset": "g13_lounge",
+        "tod": "noon",
+        "walk": "1",
+        "unit": "g13",
+        "native": false,
+        "wrapper": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "canonicalOriginal": false,
+        "sharedCamera": false,
+        "west": null,
+        "review": null,
+        "speed": null,
+        "t": 11482.199999999255,
+        "bodyW": 390,
+        "viewportW": 390,
+        "status": []
+      },
+      "reason": "page.screenshot: Timeout 10000ms exceeded.",
+      "endWall": 25164
+    },
+    {
+      "id": "g13-controls",
+      "owner": "WalkControls",
+      "result": "HOLD",
+      "startWall": 25177,
+      "retest": "Dedicated exact UI retest after current blocker.",
+      "reason": "Direct rendered scene HOLD; no speculative control input.",
+      "endWall": 25177
+    }
+  ],
+  "network": {
+    "barclayhousemanchestergf.vercel.app 200": 40
+  },
+  "errors": [
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "kind": "requestfailed",
+      "host": "fonts.googleapis.com",
+      "cancelled": false
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "kind": "console-error",
+      "authOrQuota": false
+    }
+  ],
+  "assetResponses": [
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "code": 200,
+      "contentLength": 111264,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "code": 200,
+      "contentLength": 221588,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "code": 200,
+      "contentLength": 394920,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "code": 200,
+      "contentLength": 113740,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "code": 200,
+      "contentLength": 5345188,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "code": 200,
+      "contentLength": 369980,
+      "contentRange": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "code": 200,
+      "contentLength": 56072,
+      "contentRange": null
+    }
+  ],
+  "intercepts": [
+    {
+      "path": "/",
+      "sha256": "80d21a185485908e58e87f3f61e6bec2c5f57a177854d38f90d87862d7844247",
+      "bytes": 1971
+    },
+    {
+      "path": "/assets/index-DTP92Wrz.js",
+      "sha256": "7dbfce5957f7066941dd78d2320a9b28fb780aec7a5c41301cc1c4e6d650dc13",
+      "bytes": 368577
+    },
+    {
+      "path": "/assets/index-D74xGR6v.css",
+      "sha256": "c85bb2d03071cfcac12a00dc7025b537f87d71279d73dea220b2d8c506d0a1a6",
+      "bytes": 50327
+    },
+    {
+      "path": "/assets/ThreeLowerGfViewer-DLUAA2ys.js",
+      "sha256": "d2459c0716a3d64f279e14bb14a5aca3208d3a2971553ac54d8b39da7f049699",
+      "bytes": 74242
+    },
+    {
+      "path": "/assets/SectionSunPanel-CInDXrWu.js",
+      "sha256": "33330144b937d7b746a0ec57f5d93f6e543f5ec5dca6149c65ddf038f4780865",
+      "bytes": 169757
+    },
+    {
+      "path": "/assets/RoomEnvironment-BYp6qRR6.js",
+      "sha256": "a5b0b6b5c3db711bc027af128d5b0cf7bfb2b668a9e3238c502c3b5934e38dda",
+      "bytes": 683469
+    },
+    {
+      "path": "/assets/Reflector-BebA6_sL.js",
+      "sha256": "6088f5b643e4890742c753aa40527cb685a28a784d04153434108cf0c20ab280",
+      "bytes": 3998
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/polyhaven/Sofa_01/Sofa_01.bin",
+      "sha256": "c8af86de6db09a6d49703e0e51cf8acafa23fb2ee945e66a48225dced3a154e1",
+      "bytes": 111264,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/polyhaven/ClassicConsole_01/ClassicConsole_01.bin",
+      "sha256": "f1781fbd65be7ea34a653ed1eaf06a47a4ee3e98dcc5a5627f5479019d87b025",
+      "bytes": 221588,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/polyhaven/CoffeeTable_01/CoffeeTable_01.bin",
+      "sha256": "1b047e37723ad62b6a204465b22b9fd40936957cee255f20ee65312db227fb11",
+      "bytes": 394920,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/dining-table.glb",
+      "sha256": "39a3f02e829b35ebabbb167151741a436425faba033f88c8dc110ce44902e283",
+      "bytes": 113740,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/plants/polyhaven/potted_plant_01/potted_plant_01.bin",
+      "sha256": "a8dd1f7ce75f50dc25bbedc20809da02ee4193815c155b883a329925fa5548f7",
+      "bytes": 5345188,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/living-dining/vinish-furniture/furniture/wardrobe.glb",
+      "sha256": "902caf08dcc6b1b8e8536ab2589ecac300893bcad6f9aaedca52dce52c34f6ca",
+      "bytes": 369980,
+      "status": 200,
+      "range": null
+    },
+    {
+      "stage": "g13-direct-lounge-touch-only",
+      "path": "/models/barclay-house/bathrooms/vinish-bathroom/bathroom/bathtub.glb",
+      "sha256": "1514b4528b62a4043d6149997911a21e228f469ad35e948f321e7d62b584f9fe",
+      "bytes": 56072,
+      "status": 200,
+      "range": null
+    }
+  ],
+  "nativeVisits": 0,
+  "status": "COMPLETED_WITH_RECORDED_HOLDS",
+  "renderer": {
+    "glRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+    "glVendor": "Google Inc. (Intel)",
+    "devices": [
+      {
+        "vendorString": "",
+        "deviceString": "Intel(R) Iris(R) Xe Graphics"
+      },
+      {
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver"
+      }
+    ]
+  },
+  "health": "PASS",
+  "noGoogle": true,
+  "originalDistIndexSha": "80d21a185485908e58e87f3f61e6bec2c5f57a177854d38f90d87862d7844247",
+  "lockHashes": {
+    "stage/plain.glb": {
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972
+    },
+    "stage/plain.ao.bin": {
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206
+    },
+    "stage/plain.ao.json": {
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793
+    },
+    "hybrid/project-side-rear-geometry-v4.glb": {
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "bytes": 20245304
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "bytes": 22511836
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "sha": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "sha": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "sha": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "bytes": 233500
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "sha": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "sha": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "bytes": 2488
+    }
+  },
+  "final": {
+    "space": "lowergf",
+    "model": "project",
+    "preset": "g13_lounge",
+    "tod": "noon",
+    "walk": "1",
+    "unit": "g13",
+    "native": false,
+    "wrapper": false,
+    "guard": false,
+    "ready": true,
+    "canvas": 1,
+    "pose": null,
+    "canonicalOriginal": false,
+    "sharedCamera": false,
+    "west": null,
+    "review": null,
+    "speed": null,
+    "t": 24518.799999998882,
+    "bodyW": 390,
+    "viewportW": 390,
+    "status": []
+  },
+  "elapsed": 29210
+}
