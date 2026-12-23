@@ -137,4 +137,3 @@ export function fidelityTransform(code,id) {
     } else if (coreRule) {`);
   return src;
 }
-

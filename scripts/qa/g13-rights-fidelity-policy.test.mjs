@@ -70,4 +70,3 @@ for(const [slotId,assetKey,dims] of slots){
 }
 const unaffected=new THREE.Group();build(THREE,{slotId:'g12_range_cooker',assetKey:'kitchen_range_cooker'},{anchorMode:'bottom_center'},unaffected,.595,.9,.64);
 assert.equal(unaffected.children.length,0);
-
