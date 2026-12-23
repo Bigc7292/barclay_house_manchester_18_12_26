@@ -1,0 +1,125 @@
+{
+  "status": "PASS_NATIVE_WEST_STRUCTURAL_ONLY_APPEARANCE_HOLD",
+  "sourceSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "candidateSHA": "31150af11612af068789346de1ab6ca314edafe75520a1f2402d4b1ae6c0edd0",
+  "candidateBytes": 28574012,
+  "candidatePrefix": 297144,
+  "sourceActiveTriangles": 155053,
+  "removedActiveExactly": 1236,
+  "protectedActiveExact": 153817,
+  "addedExactWorldTriangles": 1409,
+  "candidateActiveTriangles": 155226,
+  "descriptorTrianglesIncludingDormant240TrimAndOriginal2580Stair": 158046,
+  "protectedDescriptorsExcludingMaskedAndDormantTrim": 156397,
+  "sourceDescriptorTupleMultisetExact": true,
+  "originalBinPrefixAndAllOriginalAttributeImageTextureMaterialDescriptorsExact": true,
+  "node57DormantOnlyOriginalNodeAndMeshPreserved": true,
+  "allFiveAddinRemapsWorldAndSourceDescriptorsExact": true,
+  "newExactDuplicatesWithProtectedNative": 0,
+  "newInterAddinExactDuplicates": 0,
+  "minAddedWorldTriangleArea": 5.085821096485236e-06,
+  "assetRegistration": [
+    {
+      "url": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+      "triangles": 167,
+      "worldMaxError": 0.0,
+      "minArea": 0.0005481340377155926,
+      "worldBoundsLocalS": [
+        -3.386383607369788e-06,
+        25.587782286338708
+      ],
+      "worldBoundsLocalN": [
+        -8.383590859662986e-06,
+        0.05999717004094817
+      ],
+      "worldBoundsY": [
+        -0.5,
+        19.7810001373291
+      ],
+      "allRemappedDescriptorsExact": true,
+      "binSliceExact": true
+    },
+    {
+      "url": "/review-west-corner/west-slab-coincident-side-correction.glb",
+      "triangles": 9,
+      "worldMaxError": 0.0,
+      "minArea": 0.3997227776308197,
+      "worldBoundsLocalS": [
+        -2.153202333575548e-07,
+        20.62999984753424
+      ],
+      "worldBoundsLocalN": [
+        -4.4672649863816027e-07,
+        2.3443263431775268e-08
+      ],
+      "worldBoundsY": [
+        9.48799991607666,
+        16.301000595092773
+      ],
+      "allRemappedDescriptorsExact": true,
+      "binSliceExact": true
+    },
+    {
+      "url": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+      "triangles": 684,
+      "worldMaxError": 0.0,
+      "minArea": 5.085821096485236e-06,
+      "worldBoundsLocalS": [
+        17.883409382890676,
+        20.384695839118784
+      ],
+      "worldBoundsLocalN": [
+        -0.025000427764219135,
+        0.3200000729282949
+      ],
+      "worldBoundsY": [
+        6.533999919891357,
+        19.421001434326172
+      ],
+      "allRemappedDescriptorsExact": true,
+      "binSliceExact": true
+    },
+    {
+      "url": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+      "triangles": 510,
+      "worldMaxError": 0.0,
+      "minArea": 9.401399398944468e-05,
+      "worldBoundsLocalS": [
+        21.061892469385707,
+        24.473070599775284
+      ],
+      "worldBoundsLocalN": [
+        -9.53794245432161e-07,
+        0.5464012852678936
+      ],
+      "worldBoundsY": [
+        2.9653689861297607,
+        18.861543655395508
+      ],
+      "allRemappedDescriptorsExact": true,
+      "binSliceExact": true
+    },
+    {
+      "url": "/review-west-corner/west-corner-safe-raised-trim.glb",
+      "triangles": 39,
+      "worldMaxError": 0.0,
+      "minArea": 0.002000021353206544,
+      "worldBoundsLocalS": [
+        20.626728568267254,
+        25.587782286338708
+      ],
+      "worldBoundsLocalN": [
+        -8.050470187345323e-09,
+        0.2999006977882927
+      ],
+      "worldBoundsY": [
+        16.802499771118164,
+        20.141000747680664
+      ],
+      "allRemappedDescriptorsExact": true,
+      "binSliceExact": true
+    }
+  ],
+  "farWestNativeAppearanceHOLD": true,
+  "noRedNoGainNoSDKNoRouteNoProduction": true
+}

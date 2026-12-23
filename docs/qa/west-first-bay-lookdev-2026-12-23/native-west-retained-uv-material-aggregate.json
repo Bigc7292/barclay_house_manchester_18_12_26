@@ -1,0 +1,5091 @@
+{
+  "status": "READ_ONLY_RETAINED_FRAGMENT_NATIVE_MATERIAL_UV_HOLD",
+  "nativeSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "geometricToleranceWorld_m": 1e-05,
+  "barycentricTolerance": 0.0001,
+  "rows": [
+    {
+      "label": "wall",
+      "node": "HERO_body",
+      "primitive": 0,
+      "addInMaterial": "Concrete_block",
+      "triangles": 30,
+      "uniqueNativeSourceTriangle": 30,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 9.254469818952527e-07,
+      "nativeMaterialCounts": {
+        "12": 30
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 30,
+        "TEXCOORD_0": 30,
+        "TANGENT": 30,
+        "COLOR_0": 30,
+        "TEXCOORD_1": 30
+      },
+      "baseColorImageHashPairs": [
+        [
+          "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+          "1601a4dd7a2ebe07aac9ca9cd2303bfcd798aaba3bb09b7640551c8c73ce44f0"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 30,
+      "uv0MaxDifference": 4.3734645238657777e-07,
+      "uv0MedianDifference": 3.588282790900621e-07,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 5.877120250487119e-07,
+          "UV0MaxDifference": 1.65898501602868e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.491101061909167e-07,
+          "UV0MaxDifference": 1.6589849982651117e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 5.152605711211947e-07,
+          "UV0MaxDifference": 4.359424599087447e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 5.152605711211947e-07,
+          "UV0MaxDifference": 4.359424599087447e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.198218401928413e-07,
+          "UV0MaxDifference": 4.359424599087447e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.198218401928413e-07,
+          "UV0MaxDifference": 6.324773060839561e-08,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.764577374464666e-07,
+          "UV0MaxDifference": 3.588282790900621e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.764577374464666e-07,
+          "UV0MaxDifference": 3.588282790900621e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.764577374464666e-07,
+          "UV0MaxDifference": 3.588282790900621e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 1.5958881283696945e-07,
+          "UV0MaxDifference": 4.3734645238657777e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 3.3752933174926246e-07,
+          "UV0MaxDifference": 4.3734645238657777e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 3.3752933174926246e-07,
+          "UV0MaxDifference": 4.3734645238657777e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 12,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.491101061909167e-07,
+          "UV0MaxDifference": 4.3734645238657777e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 13,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 8.968573342726963e-07,
+          "UV0MaxDifference": 4.3734645061022093e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 14,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 8.968573342726963e-07,
+          "UV0MaxDifference": 5.823955273598358e-08,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 15,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.491101061909167e-07,
+          "UV0MaxDifference": 1.6589849982651117e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 16,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.49110105997923e-07,
+          "UV0MaxDifference": 1.658985011587788e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 17,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.49110105997923e-07,
+          "UV0MaxDifference": 3.725159869460981e-08,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 18,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 8.832818710778381e-07,
+          "UV0MaxDifference": 4.057803781876146e-08,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 19,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 9.254469818952527e-07,
+          "UV0MaxDifference": 3.388408087445782e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 20,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 9.254469818952527e-07,
+          "UV0MaxDifference": 1.5929121399693713e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 21,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 5.152605711211947e-07,
+          "UV0MaxDifference": 4.359424599087447e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 22,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 5.152605711211947e-07,
+          "UV0MaxDifference": 4.359424599087447e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 23,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 8.876891241024511e-07,
+          "UV0MaxDifference": 4.359424599087447e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 24,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.764577374464666e-07,
+          "UV0MaxDifference": 3.588282790900621e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 25,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 7.764577374464666e-07,
+          "UV0MaxDifference": 3.588282790900621e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 26,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 3.3752933174926246e-07,
+          "UV0MaxDifference": 4.3734645238657777e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 27,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 31,
+          "barycentricWorldResidual_m": 8.968573342726963e-07,
+          "UV0MaxDifference": 5.823955273598358e-08,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 28,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 32,
+          "barycentricWorldResidual_m": 5.877120275829638e-07,
+          "UV0MaxDifference": 1.6589850870829537e-07,
+          "nativeMaterial": 12
+        },
+        {
+          "fragmentTriangle": 29,
+          "sourceNativeMesh": 25,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 32,
+          "barycentricWorldResidual_m": 5.877120239872476e-07,
+          "UV0MaxDifference": 1.6589850870829537e-07,
+          "nativeMaterial": 12
+        }
+      ]
+    },
+    {
+      "label": "wall",
+      "node": "HERO_side_block_base",
+      "primitive": 0,
+      "addInMaterial": "Concrete_block.001",
+      "triangles": 22,
+      "uniqueNativeSourceTriangle": 22,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 1.7706243536720338e-06,
+      "nativeMaterialCounts": {
+        "20": 22
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 22,
+        "TEXCOORD_0": 22,
+        "TEXCOORD_1": 22,
+        "TANGENT": 22,
+        "COLOR_0": 22
+      },
+      "baseColorImageHashPairs": [
+        [
+          "112725017af5a07860568f8e697374525592dc2336a447881ff4f1b8f1058e44",
+          "69b76a612c95b37963fd9ee15ab631bd903ddf777887a43af6797b83a33da87b"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            0.8299999833106995,
+            0.8399999737739563,
+            0.8500000238418579,
+            1
+          ],
+          [
+            0.8299999833106995,
+            0.8399999737739563,
+            0.8500000238418579,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 22,
+      "uv0MaxDifference": 4.834041060775007e-07,
+      "uv0MedianDifference": 3.836468192019993e-07,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 48,
+          "barycentricWorldResidual_m": 1.4602537228794955e-07,
+          "UV0MaxDifference": 1.8283937253116278e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 49,
+          "barycentricWorldResidual_m": 1.460253751599388e-07,
+          "UV0MaxDifference": 1.8283936675800305e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 49,
+          "barycentricWorldResidual_m": 1.460253751599388e-07,
+          "UV0MaxDifference": 1.8283936631391384e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 52,
+          "barycentricWorldResidual_m": 1.0006849020470905e-06,
+          "UV0MaxDifference": 1.4108365409271073e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 52,
+          "barycentricWorldResidual_m": 1.0006849020470905e-06,
+          "UV0MaxDifference": 1.4108365409271073e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 52,
+          "barycentricWorldResidual_m": 1.382460645484676e-07,
+          "UV0MaxDifference": 3.981827640942015e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 52,
+          "barycentricWorldResidual_m": 1.0006849020470905e-06,
+          "UV0MaxDifference": 3.981827632060231e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 52,
+          "barycentricWorldResidual_m": 1.0006849020470905e-06,
+          "UV0MaxDifference": 3.981827640942015e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.0006849022883326e-06,
+          "UV0MaxDifference": 1.4108365498088915e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.0006849022883326e-06,
+          "UV0MaxDifference": 2.0884159823708615e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 5.931365705193882e-07,
+          "UV0MaxDifference": 3.691108751979755e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 5.739507228951926e-07,
+          "UV0MaxDifference": 4.335806069732939e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 12,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.059078738283396e-06,
+          "UV0MaxDifference": 4.335806069732939e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 13,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.7706243536720338e-06,
+          "UV0MaxDifference": 4.834041060775007e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 14,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.7706243536720338e-06,
+          "UV0MaxDifference": 4.834041060775007e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 15,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.4027634249696107e-06,
+          "UV0MaxDifference": 1.7077968905709895e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 16,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 8.30156557090736e-07,
+          "UV0MaxDifference": 1.0840205888484888e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 17,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.2790500628020905e-06,
+          "UV0MaxDifference": 2.573862474264388e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 18,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.3824606100099978e-07,
+          "UV0MaxDifference": 3.981827640942015e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 19,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.3824606100099978e-07,
+          "UV0MaxDifference": 3.981827640942015e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 20,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.0006849022400842e-06,
+          "UV0MaxDifference": 3.981827632060231e-07,
+          "nativeMaterial": 20
+        },
+        {
+          "fragmentTriangle": 21,
+          "sourceNativeMesh": 34,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 53,
+          "barycentricWorldResidual_m": 1.0006849022400842e-06,
+          "UV0MaxDifference": 3.981827640942015e-07,
+          "nativeMaterial": 20
+        }
+      ]
+    },
+    {
+      "label": "slab",
+      "node": "HERO_body",
+      "primitive": 0,
+      "addInMaterial": "Floor_slab.001",
+      "triangles": 9,
+      "uniqueNativeSourceTriangle": 9,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 5.65628799778323e-07,
+      "nativeMaterialCounts": {
+        "2": 9
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 9
+      },
+      "baseColorImageHashPairs": [
+        [
+          null,
+          null
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            0.5,
+            0.5,
+            0.5,
+            1
+          ],
+          [
+            0.5,
+            0.5,
+            0.5,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 0,
+      "uv0MaxDifference": null,
+      "uv0MedianDifference": null,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 16,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 34,
+          "barycentricWorldResidual_m": 5.656287967133392e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 16,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 35,
+          "barycentricWorldResidual_m": 5.656287992475908e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 16,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 35,
+          "barycentricWorldResidual_m": 5.656287991993424e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 20,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 34,
+          "barycentricWorldResidual_m": 5.656287967133392e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 20,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 35,
+          "barycentricWorldResidual_m": 5.656287992475908e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 20,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 35,
+          "barycentricWorldResidual_m": 5.656287991993424e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 24,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 34,
+          "barycentricWorldResidual_m": 5.65628799778323e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 24,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 35,
+          "barycentricWorldResidual_m": 5.65628796327352e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 24,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 35,
+          "barycentricWorldResidual_m": 5.65628796327352e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 2
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_02_frame",
+      "primitive": 0,
+      "addInMaterial": "MAT_Mullions_DarkSteel",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 2.2284901098767967e-09,
+      "nativeMaterialCounts": {
+        "8": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 6.811909116777315e-07,
+      "uv0MedianDifference": 4.599068130772821e-07,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2772,
+          "barycentricWorldResidual_m": 3.76822190084106e-15,
+          "UV0MaxDifference": 1.0442789921683016e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2772,
+          "barycentricWorldResidual_m": 3.76822190084106e-15,
+          "UV0MaxDifference": 1.3971999557327308e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2773,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 5.546731571826058e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2774,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 3.651404689719584e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2775,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2775,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2776,
+          "barycentricWorldResidual_m": 1.1982202183990676e-09,
+          "UV0MaxDifference": 2.7292436044490387e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2777,
+          "barycentricWorldResidual_m": 1.1982203631481814e-09,
+          "UV0MaxDifference": 2.729243568921902e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2777,
+          "barycentricWorldResidual_m": 1.1982203631481814e-09,
+          "UV0MaxDifference": 2.729243568921902e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2780,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909099013747e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2780,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 10,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2781,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909099013747e-07,
+          "nativeMaterial": 8
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_02_glass",
+      "primitive": 0,
+      "addInMaterial": "Glass_dark",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 5.205231481569157e-09,
+      "nativeMaterialCounts": {
+        "35": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12,
+        "COLOR_0": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0.39,
+            0.41,
+            0.43,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 2.055529768618669e-08,
+      "uv0MedianDifference": 1.7214262654219326e-08,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 360,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": 1.4986172747200044e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 360,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": 1.4986172747200044e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 361,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 2.055529768618669e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 362,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": 2.055529768618669e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 363,
+          "barycentricWorldResidual_m": 2.6645352591003757e-15,
+          "UV0MaxDifference": 1.4986172858222346e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 363,
+          "barycentricWorldResidual_m": 2.6645352591003757e-15,
+          "UV0MaxDifference": 1.4986172858222346e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 364,
+          "barycentricWorldResidual_m": 1.7785247007611716e-09,
+          "UV0MaxDifference": 2.0553605373230255e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 365,
+          "barycentricWorldResidual_m": 1.778524604265548e-09,
+          "UV0MaxDifference": 2.0553605373230255e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 365,
+          "barycentricWorldResidual_m": 1.778524604264661e-09,
+          "UV0MaxDifference": 2.0553605373230255e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 368,
+          "barycentricWorldResidual_m": 5.205231433320675e-09,
+          "UV0MaxDifference": 1.4981235141320326e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 368,
+          "barycentricWorldResidual_m": 5.205231433320675e-09,
+          "UV0MaxDifference": 1.721426262646375e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 11,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 369,
+          "barycentricWorldResidual_m": 5.205231481569157e-09,
+          "UV0MaxDifference": 1.72142626819749e-08,
+          "nativeMaterial": 35
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_03_frame",
+      "primitive": 0,
+      "addInMaterial": "MAT_Mullions_DarkSteel",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 2.228490158125315e-09,
+      "nativeMaterialCounts": {
+        "8": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 6.811909116777315e-07,
+      "uv0MedianDifference": 4.599068130772821e-07,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2520,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": 1.0442789921683016e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2520,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": 1.3971999557327308e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2521,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 5.546731571826058e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2522,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 3.651404689719584e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2523,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2523,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2524,
+          "barycentricWorldResidual_m": 1.1982202666480059e-09,
+          "UV0MaxDifference": 2.7292436044490387e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2525,
+          "barycentricWorldResidual_m": 1.1982202183990676e-09,
+          "UV0MaxDifference": 2.729243657739744e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2525,
+          "barycentricWorldResidual_m": 1.1982202183990676e-09,
+          "UV0MaxDifference": 2.7292436399761755e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2528,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2528,
+          "barycentricWorldResidual_m": 2.228490158125315e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 13,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2529,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909099013747e-07,
+          "nativeMaterial": 8
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_03_glass",
+      "primitive": 0,
+      "addInMaterial": "Glass_dark",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 1.0335810668612782e-06,
+      "nativeMaterialCounts": {
+        "33": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12,
+        "COLOR_0": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0.39,
+            0.41,
+            0.43,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 5.693619753444068e-08,
+      "uv0MedianDifference": 2.4996978265079406e-08,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 360,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": 1.3930742226442305e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 360,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": 3.3259768161819636e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 361,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 3.3258251042056486e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 362,
+          "barycentricWorldResidual_m": 2.5121479338940403e-15,
+          "UV0MaxDifference": 3.3258251042056486e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 363,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 3.325976827284194e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 363,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 1.3930742226442305e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 364,
+          "barycentricWorldResidual_m": 2.445435294024293e-07,
+          "UV0MaxDifference": 5.693619742341838e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 365,
+          "barycentricWorldResidual_m": 2.445435294024293e-07,
+          "UV0MaxDifference": 5.693619753444068e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 365,
+          "barycentricWorldResidual_m": 2.445435294024293e-07,
+          "UV0MaxDifference": 1.6735705488102326e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 368,
+          "barycentricWorldResidual_m": 1.0335810597663428e-06,
+          "UV0MaxDifference": 1.2948633831832979e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 368,
+          "barycentricWorldResidual_m": 1.0335810632655615e-06,
+          "UV0MaxDifference": 1.2948633831832979e-08,
+          "nativeMaterial": 33
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 14,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 369,
+          "barycentricWorldResidual_m": 1.0335810668612782e-06,
+          "UV0MaxDifference": 1.2948633720810676e-08,
+          "nativeMaterial": 33
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_04_frame",
+      "primitive": 0,
+      "addInMaterial": "MAT_Mullions_DarkSteel",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 2.228490158125315e-09,
+      "nativeMaterialCounts": {
+        "8": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 6.811909116777315e-07,
+      "uv0MedianDifference": 4.599068130772821e-07,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2532,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": 1.0442789921683016e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2532,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": 1.3971999557327308e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2533,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 5.546731571826058e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2534,
+          "barycentricWorldResidual_m": 2.5121479338940403e-15,
+          "UV0MaxDifference": 3.651404689719584e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2535,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2535,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2536,
+          "barycentricWorldResidual_m": 1.1982202666480059e-09,
+          "UV0MaxDifference": 2.7292436044490387e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2537,
+          "barycentricWorldResidual_m": 1.1982202184003842e-09,
+          "UV0MaxDifference": 2.729243657739744e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2537,
+          "barycentricWorldResidual_m": 1.1982202184003842e-09,
+          "UV0MaxDifference": 2.7292436399761755e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2540,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2540,
+          "barycentricWorldResidual_m": 2.228490158125315e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 17,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2541,
+          "barycentricWorldResidual_m": 2.2284901098775048e-09,
+          "UV0MaxDifference": 6.811909099013747e-07,
+          "nativeMaterial": 8
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_04_glass",
+      "primitive": 0,
+      "addInMaterial": "Glass_dark",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 6.445860030294241e-07,
+      "nativeMaterialCounts": {
+        "34": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12,
+        "COLOR_0": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0.39,
+            0.41,
+            0.43,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 3.273750187604563e-08,
+      "uv0MedianDifference": 2.5828668592797754e-08,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 336,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 8.341201063188919e-09,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 336,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 3.2737501820534476e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 337,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 3.273750187604563e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 338,
+          "barycentricWorldResidual_m": 3.552713678800501e-15,
+          "UV0MaxDifference": 3.2737501820534476e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 339,
+          "barycentricWorldResidual_m": 3.972054645195637e-15,
+          "UV0MaxDifference": 3.273750187604563e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 339,
+          "barycentricWorldResidual_m": 3.972054645195637e-15,
+          "UV0MaxDifference": 8.341201174211221e-09,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 340,
+          "barycentricWorldResidual_m": 6.445860030294241e-07,
+          "UV0MaxDifference": 2.514696695321561e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 341,
+          "barycentricWorldResidual_m": 6.445859995302047e-07,
+          "UV0MaxDifference": 2.514696695321561e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 341,
+          "barycentricWorldResidual_m": 6.445859995302047e-07,
+          "UV0MaxDifference": 1.1199241978232521e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 344,
+          "barycentricWorldResidual_m": 1.6274938991188847e-07,
+          "UV0MaxDifference": 8.495916803408221e-09,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 344,
+          "barycentricWorldResidual_m": 1.6274938991188847e-07,
+          "UV0MaxDifference": 2.65103703434022e-08,
+          "nativeMaterial": 34
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 18,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 345,
+          "barycentricWorldResidual_m": 1.6274938996013684e-07,
+          "UV0MaxDifference": 2.65103702323799e-08,
+          "nativeMaterial": 34
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_05_frame",
+      "primitive": 0,
+      "addInMaterial": "MAT_Mullions_DarkSteel",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 2.2284901098767967e-09,
+      "nativeMaterialCounts": {
+        "8": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694",
+          "925dbac9d19c02532d9aca6ec661e0555cde87ba77bd437db07ce89c74b03694"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 6.811909116777315e-07,
+      "uv0MedianDifference": 4.599068130772821e-07,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2004,
+          "barycentricWorldResidual_m": 5.102196573270515e-15,
+          "UV0MaxDifference": 1.0442789921683016e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2004,
+          "barycentricWorldResidual_m": 5.102196573270515e-15,
+          "UV0MaxDifference": 1.3971999557327308e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2005,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 5.546731571826058e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2006,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": 3.651404689719584e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2007,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2007,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 6.238260574775722e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2008,
+          "barycentricWorldResidual_m": 1.1982202666480059e-09,
+          "UV0MaxDifference": 2.7292436044490387e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2009,
+          "barycentricWorldResidual_m": 1.1982202183990676e-09,
+          "UV0MaxDifference": 2.7292436399761755e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2009,
+          "barycentricWorldResidual_m": 1.1982202183990676e-09,
+          "UV0MaxDifference": 2.7292436399761755e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2012,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2012,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909116777315e-07,
+          "nativeMaterial": 8
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 22,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2013,
+          "barycentricWorldResidual_m": 2.2284901098767967e-09,
+          "UV0MaxDifference": 6.811909099013747e-07,
+          "nativeMaterial": 8
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained canonical Window_05_glass",
+      "primitive": 0,
+      "addInMaterial": "Glass_dark",
+      "triangles": 12,
+      "uniqueNativeSourceTriangle": 12,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 5.205234980788499e-09,
+      "nativeMaterialCounts": {
+        "35": 12
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 12,
+        "TEXCOORD_0": 12,
+        "TANGENT": 12,
+        "COLOR_0": 12
+      },
+      "baseColorImageHashPairs": [
+        [
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f",
+          "7981ecda99cf13f44bd492c33bdf257218eea797331f5dec4639540ffb9a997f"
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0.39,
+            0.41,
+            0.43,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 12,
+      "uv0MaxDifference": 7.107596944333494e-08,
+      "uv0MedianDifference": 5.714347051100077e-09,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 288,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": 1.0949290918382815e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 288,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": 5.714348286223192e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 289,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": 5.714345815976962e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 290,
+          "barycentricWorldResidual_m": 5.102196573270515e-15,
+          "UV0MaxDifference": 5.714345774343599e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 291,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": 5.7143483278565554e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 291,
+          "barycentricWorldResidual_m": 2.6645352591003757e-15,
+          "UV0MaxDifference": 1.0949290085715546e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 292,
+          "barycentricWorldResidual_m": 1.7785246525126951e-09,
+          "UV0MaxDifference": 7.107596944333494e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 293,
+          "barycentricWorldResidual_m": 1.778528151732622e-09,
+          "UV0MaxDifference": 7.107596944333494e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 293,
+          "barycentricWorldResidual_m": 1.778528151732622e-09,
+          "UV0MaxDifference": 3.391364161720034e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 296,
+          "barycentricWorldResidual_m": 5.205234980788499e-09,
+          "UV0MaxDifference": 1.0998758709357404e-09,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 296,
+          "barycentricWorldResidual_m": 5.205234980788499e-09,
+          "UV0MaxDifference": 7.107596944333494e-08,
+          "nativeMaterial": 35
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 23,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 297,
+          "barycentricWorldResidual_m": 5.205234980788499e-09,
+          "UV0MaxDifference": 7.107596944333494e-08,
+          "nativeMaterial": 35
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained overlay Side/rear painted reveal",
+      "primitive": 0,
+      "addInMaterial": "Inferred painted masonry reveal",
+      "triangles": 48,
+      "uniqueNativeSourceTriangle": 48,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 4.672274371310641e-07,
+      "nativeMaterialCounts": {
+        "36": 48
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 48
+      },
+      "baseColorImageHashPairs": [
+        [
+          null,
+          null
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            0.48,
+            0.49,
+            0.46,
+            1
+          ],
+          [
+            0.48,
+            0.49,
+            0.46,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 0,
+      "uv0MaxDifference": null,
+      "uv0MedianDifference": null,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 496,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 496,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 497,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 498,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 498,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 499,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 500,
+          "barycentricWorldResidual_m": 4.2962163569823875e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 500,
+          "barycentricWorldResidual_m": 4.2962163574648723e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 501,
+          "barycentricWorldResidual_m": 4.2962163574648723e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 502,
+          "barycentricWorldResidual_m": 4.327554507507807e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 503,
+          "barycentricWorldResidual_m": 4.327554507025322e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 503,
+          "barycentricWorldResidual_m": 4.327554507025322e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 12,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 712,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 13,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 712,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 14,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 713,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 15,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 714,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 16,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 714,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 17,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 715,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 18,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 716,
+          "barycentricWorldResidual_m": 1.595223544724826e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 19,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 716,
+          "barycentricWorldResidual_m": 1.595223544724826e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 20,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 717,
+          "barycentricWorldResidual_m": 1.595223544724826e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 21,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 718,
+          "barycentricWorldResidual_m": 1.595223544724826e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 22,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 719,
+          "barycentricWorldResidual_m": 1.595223544724826e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 23,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 719,
+          "barycentricWorldResidual_m": 1.595223544724826e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 24,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 928,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 25,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 928,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 26,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 929,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 27,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 930,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 28,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 930,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 29,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 931,
+          "barycentricWorldResidual_m": 1.9860273225978185e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 30,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 932,
+          "barycentricWorldResidual_m": 4.672274371310641e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 31,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 932,
+          "barycentricWorldResidual_m": 4.672274371310641e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 32,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 933,
+          "barycentricWorldResidual_m": 4.672274336800934e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 33,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 934,
+          "barycentricWorldResidual_m": 4.6722743363184485e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 34,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 935,
+          "barycentricWorldResidual_m": 4.6722743363184485e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 35,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 935,
+          "barycentricWorldResidual_m": 4.672274336800934e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 36,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1144,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 37,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1144,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 38,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1145,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 39,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1146,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 40,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1146,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 41,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1147,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 42,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1148,
+          "barycentricWorldResidual_m": 4.296216392457065e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 43,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1148,
+          "barycentricWorldResidual_m": 4.296216392457065e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 44,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1149,
+          "barycentricWorldResidual_m": 4.2962163579473576e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 45,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1150,
+          "barycentricWorldResidual_m": 4.327554507025322e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 46,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1151,
+          "barycentricWorldResidual_m": 4.3275544715506433e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        },
+        {
+          "fragmentTriangle": 47,
+          "sourceNativeMesh": 48,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1151,
+          "barycentricWorldResidual_m": 4.327554507025322e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 36
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained overlay Side/rear industrial frame bars",
+      "primitive": 0,
+      "addInMaterial": "Inferred dark satin industrial frame",
+      "triangles": 192,
+      "uniqueNativeSourceTriangle": 192,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 6.047285206752261e-07,
+      "nativeMaterialCounts": {
+        "37": 192
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 192
+      },
+      "baseColorImageHashPairs": [
+        [
+          null,
+          null
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            0.095,
+            0.1,
+            0.096,
+            1
+          ],
+          [
+            0.095,
+            0.1,
+            0.096,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 0,
+      "uv0MaxDifference": null,
+      "uv0MedianDifference": null,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1432,
+          "barycentricWorldResidual_m": 3.972054645195637e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1432,
+          "barycentricWorldResidual_m": 3.972054645195637e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1433,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1434,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1434,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1435,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1436,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1436,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1437,
+          "barycentricWorldResidual_m": 3.284918113208482e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1438,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1439,
+          "barycentricWorldResidual_m": 3.284918114173448e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1439,
+          "barycentricWorldResidual_m": 3.284918114173448e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 12,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1444,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 13,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1444,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 14,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1445,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 15,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1446,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 16,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1446,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 17,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1447,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 18,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1448,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 19,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1448,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 20,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1449,
+          "barycentricWorldResidual_m": 3.284918114173448e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 21,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1450,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 22,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1451,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 23,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1451,
+          "barycentricWorldResidual_m": 3.2849181146559305e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 24,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1492,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 25,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1492,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 26,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1493,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 27,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1494,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 28,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1494,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 29,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1495,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 30,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1496,
+          "barycentricWorldResidual_m": 1.288122360866893e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 31,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1496,
+          "barycentricWorldResidual_m": 1.288122360866893e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 32,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1497,
+          "barycentricWorldResidual_m": 1.2881223618318547e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 33,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1498,
+          "barycentricWorldResidual_m": 2.9016356196139145e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 34,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1499,
+          "barycentricWorldResidual_m": 2.901635620096401e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 35,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1499,
+          "barycentricWorldResidual_m": 2.901635620096401e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 36,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1504,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 37,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1504,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 38,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1505,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 39,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1506,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 40,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1506,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 41,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1507,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 42,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1508,
+          "barycentricWorldResidual_m": 2.8733359026249606e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 43,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1508,
+          "barycentricWorldResidual_m": 2.8733359026249606e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 44,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1509,
+          "barycentricWorldResidual_m": 2.873335937617152e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 45,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1510,
+          "barycentricWorldResidual_m": 1.259822966527427e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 46,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1511,
+          "barycentricWorldResidual_m": 1.259822966527427e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 47,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 1511,
+          "barycentricWorldResidual_m": 1.2598230015196253e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 48,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2188,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 49,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2188,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 50,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2189,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 51,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2190,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 52,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2190,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 53,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2191,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 54,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2192,
+          "barycentricWorldResidual_m": 6.047285205787295e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 55,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2192,
+          "barycentricWorldResidual_m": 6.047285205787295e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 56,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2193,
+          "barycentricWorldResidual_m": 6.047285206269777e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 57,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2194,
+          "barycentricWorldResidual_m": 6.047285206752261e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 58,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2195,
+          "barycentricWorldResidual_m": 6.047285206752261e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 59,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2195,
+          "barycentricWorldResidual_m": 6.047285206752261e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 60,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2200,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 61,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2200,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 62,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2201,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 63,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2202,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 64,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2202,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 65,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2203,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 66,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2204,
+          "barycentricWorldResidual_m": 6.047285205787295e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 67,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2204,
+          "barycentricWorldResidual_m": 6.047285205787295e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 68,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2205,
+          "barycentricWorldResidual_m": 6.047285206269777e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 69,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2206,
+          "barycentricWorldResidual_m": 6.047285206752261e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 70,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2207,
+          "barycentricWorldResidual_m": 6.047285206752261e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 71,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2207,
+          "barycentricWorldResidual_m": 6.047285206752261e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 72,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2248,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 73,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2248,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 74,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2249,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 75,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2250,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 76,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2250,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 77,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2251,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 78,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2252,
+          "barycentricWorldResidual_m": 4.0285918336176327e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 79,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2252,
+          "barycentricWorldResidual_m": 4.0285918336176327e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 80,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2253,
+          "barycentricWorldResidual_m": 4.028591869574793e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 81,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2254,
+          "barycentricWorldResidual_m": 1.6113425735915145e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 82,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2255,
+          "barycentricWorldResidual_m": 1.6113425735915145e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 83,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2255,
+          "barycentricWorldResidual_m": 1.6113429283382907e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 84,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2260,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 85,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2260,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 86,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2261,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 87,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2262,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 88,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2262,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 89,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2263,
+          "barycentricWorldResidual_m": 1.9860273225978185e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 90,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2264,
+          "barycentricWorldResidual_m": 1.328347191910451e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 91,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2264,
+          "barycentricWorldResidual_m": 1.328347191910451e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 92,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2265,
+          "barycentricWorldResidual_m": 1.3283471870855795e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 93,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2266,
+          "barycentricWorldResidual_m": 1.3283468323388035e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 94,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2267,
+          "barycentricWorldResidual_m": 1.3283468323388035e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 95,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2267,
+          "barycentricWorldResidual_m": 1.3283468323388035e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 96,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2944,
+          "barycentricWorldResidual_m": 1.9860273225978185e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 97,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2944,
+          "barycentricWorldResidual_m": 1.9860273225978185e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 98,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2945,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 99,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2946,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 100,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2946,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 101,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2947,
+          "barycentricWorldResidual_m": 4.351167857633658e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 102,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2948,
+          "barycentricWorldResidual_m": 2.9677441608825586e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 103,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2948,
+          "barycentricWorldResidual_m": 2.9677441608825586e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 104,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2949,
+          "barycentricWorldResidual_m": 2.967744161847525e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 105,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2950,
+          "barycentricWorldResidual_m": 2.9677441968397203e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 106,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2951,
+          "barycentricWorldResidual_m": 2.967744161365042e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 107,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2951,
+          "barycentricWorldResidual_m": 2.967744161365042e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 108,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2956,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 109,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2956,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 110,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2957,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 111,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2958,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 112,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2958,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 113,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2959,
+          "barycentricWorldResidual_m": 3.972054645195637e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 114,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2960,
+          "barycentricWorldResidual_m": 2.9677441608825586e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 115,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2960,
+          "barycentricWorldResidual_m": 2.9677441608825586e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 116,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2961,
+          "barycentricWorldResidual_m": 2.967744161847525e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 117,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2962,
+          "barycentricWorldResidual_m": 2.9677441968397203e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 118,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2963,
+          "barycentricWorldResidual_m": 2.967744161365042e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 119,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 2963,
+          "barycentricWorldResidual_m": 2.967744161365042e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 120,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3004,
+          "barycentricWorldResidual_m": 2.5121479338940403e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 121,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3004,
+          "barycentricWorldResidual_m": 2.5121479338940403e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 122,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3005,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 123,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3006,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 124,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3006,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 125,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3007,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 126,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3008,
+          "barycentricWorldResidual_m": 9.48529335828734e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 127,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3008,
+          "barycentricWorldResidual_m": 9.48529335828734e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 128,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3009,
+          "barycentricWorldResidual_m": 9.48529335828734e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 129,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3010,
+          "barycentricWorldResidual_m": 3.443666228078916e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 130,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3011,
+          "barycentricWorldResidual_m": 3.443666228078916e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 131,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3011,
+          "barycentricWorldResidual_m": 3.443666228078916e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 132,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3016,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 133,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3016,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 134,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3017,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 135,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3018,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 136,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3018,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 137,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3019,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 138,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3020,
+          "barycentricWorldResidual_m": 9.768287666078408e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 139,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3020,
+          "barycentricWorldResidual_m": 9.768287666078408e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 140,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3021,
+          "barycentricWorldResidual_m": 9.768287666078406e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 141,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3022,
+          "barycentricWorldResidual_m": 9.48529335828734e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 142,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3023,
+          "barycentricWorldResidual_m": 9.48529335828734e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 143,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3023,
+          "barycentricWorldResidual_m": 9.485293363112153e-08,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 144,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3700,
+          "barycentricWorldResidual_m": 5.0242958677880805e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 145,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3700,
+          "barycentricWorldResidual_m": 5.0242958677880805e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 146,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3701,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 147,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3702,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 148,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3702,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 149,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3703,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 150,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3704,
+          "barycentricWorldResidual_m": 3.2849181491656436e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 151,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3704,
+          "barycentricWorldResidual_m": 3.2849181491656436e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 152,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3705,
+          "barycentricWorldResidual_m": 3.284918114173448e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 153,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3706,
+          "barycentricWorldResidual_m": 3.284918078698769e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 154,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3707,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 155,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3707,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 156,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3712,
+          "barycentricWorldResidual_m": 5.0242958677880805e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 157,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3712,
+          "barycentricWorldResidual_m": 5.0242958677880805e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 158,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3713,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 159,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3714,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 160,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3714,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 161,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3715,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 162,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3716,
+          "barycentricWorldResidual_m": 3.2849181491656436e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 163,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3716,
+          "barycentricWorldResidual_m": 3.2849181491656436e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 164,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3717,
+          "barycentricWorldResidual_m": 3.284918114173448e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 165,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3718,
+          "barycentricWorldResidual_m": 3.284918078698769e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 166,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3719,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 167,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3719,
+          "barycentricWorldResidual_m": 3.2849181136909646e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 168,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3760,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 169,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3760,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 170,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3761,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 171,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3762,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 172,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3762,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 173,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3763,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 174,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3764,
+          "barycentricWorldResidual_m": 1.288122360866893e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 175,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3764,
+          "barycentricWorldResidual_m": 1.288122360866893e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 176,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3765,
+          "barycentricWorldResidual_m": 1.2881223618318547e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 177,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3766,
+          "barycentricWorldResidual_m": 2.9016356196139145e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 178,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3767,
+          "barycentricWorldResidual_m": 2.901635620096401e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 179,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3767,
+          "barycentricWorldResidual_m": 2.901635620096401e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 180,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3772,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 181,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3772,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 182,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3773,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 183,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3774,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 184,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3774,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 185,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3775,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 186,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3776,
+          "barycentricWorldResidual_m": 2.8733359026249606e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 187,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3776,
+          "barycentricWorldResidual_m": 2.8733359026249606e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 188,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3777,
+          "barycentricWorldResidual_m": 2.873335937134666e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 189,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3778,
+          "barycentricWorldResidual_m": 1.259822966527427e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 190,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3779,
+          "barycentricWorldResidual_m": 1.259822966527427e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        },
+        {
+          "fragmentTriangle": 191,
+          "sourceNativeMesh": 49,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 3779,
+          "barycentricWorldResidual_m": 1.2598229665274276e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 37
+        }
+      ]
+    },
+    {
+      "label": "retained",
+      "node": "Retained overlay Side/rear projecting sills",
+      "primitive": 0,
+      "addInMaterial": "Inferred aged sill stone",
+      "triangles": 96,
+      "uniqueNativeSourceTriangle": 96,
+      "noSingleSourceTriangle": 0,
+      "ambiguous": 0,
+      "maxPlaneResidual_m": 6.665317220943698e-07,
+      "nativeMaterialCounts": {
+        "38": 96
+      },
+      "nativeAttrsCounts": {
+        "NORMAL": 96
+      },
+      "baseColorImageHashPairs": [
+        [
+          null,
+          null
+        ]
+      ],
+      "baseColorFactorPairs": [
+        [
+          [
+            0.43,
+            0.43,
+            0.38,
+            1
+          ],
+          [
+            0.43,
+            0.43,
+            0.38,
+            1
+          ]
+        ]
+      ],
+      "uv0Compared": 0,
+      "uv0MaxDifference": null,
+      "uv0MedianDifference": null,
+      "trianglesDetail": [
+        {
+          "fragmentTriangle": 0,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 316,
+          "barycentricWorldResidual_m": 3.76822190084106e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 1,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 316,
+          "barycentricWorldResidual_m": 3.76822190084106e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 2,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 317,
+          "barycentricWorldResidual_m": 3.552713678800501e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 3,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 318,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 4,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 318,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 5,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 319,
+          "barycentricWorldResidual_m": 1.9860273225978185e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 6,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 320,
+          "barycentricWorldResidual_m": 4.1575235942378385e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 7,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 320,
+          "barycentricWorldResidual_m": 4.1575236297125164e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 8,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 321,
+          "barycentricWorldResidual_m": 4.1575236297125164e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 9,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 322,
+          "barycentricWorldResidual_m": 3.9601392387260413e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 10,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 323,
+          "barycentricWorldResidual_m": 3.960139203251363e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 11,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 323,
+          "barycentricWorldResidual_m": 3.960139203733848e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 12,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 328,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 13,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 328,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 14,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 329,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 15,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 330,
+          "barycentricWorldResidual_m": 3.76822190084106e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 16,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 330,
+          "barycentricWorldResidual_m": 3.76822190084106e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 17,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 331,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 18,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 332,
+          "barycentricWorldResidual_m": 6.094943564780809e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 19,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 332,
+          "barycentricWorldResidual_m": 6.094943599773004e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 20,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 333,
+          "barycentricWorldResidual_m": 6.094943600255488e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 21,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 334,
+          "barycentricWorldResidual_m": 6.126077807785265e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 22,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 335,
+          "barycentricWorldResidual_m": 6.126077807785265e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 23,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 335,
+          "barycentricWorldResidual_m": 6.126077807785265e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 24,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 460,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 25,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 460,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 26,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 461,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 27,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 462,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 28,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 462,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 29,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 463,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 30,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 464,
+          "barycentricWorldResidual_m": 3.341811989873659e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 31,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 464,
+          "barycentricWorldResidual_m": 3.34181199035614e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 32,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 465,
+          "barycentricWorldResidual_m": 3.341811989873659e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 33,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 466,
+          "barycentricWorldResidual_m": 3.113605680424924e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 34,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 467,
+          "barycentricWorldResidual_m": 3.113605680424924e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 35,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 467,
+          "barycentricWorldResidual_m": 3.113605680424924e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 36,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 472,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 37,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 472,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 38,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 473,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 39,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 474,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 40,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 474,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 41,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 475,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 42,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 476,
+          "barycentricWorldResidual_m": 3.3601781365442054e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 43,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 476,
+          "barycentricWorldResidual_m": 3.3601781365442054e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 44,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 477,
+          "barycentricWorldResidual_m": 3.3601781365442054e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 45,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 478,
+          "barycentricWorldResidual_m": 3.391312165735626e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 46,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 479,
+          "barycentricWorldResidual_m": 3.391312165735626e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 47,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 479,
+          "barycentricWorldResidual_m": 3.391312165735626e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 48,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 604,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 49,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 604,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 50,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 605,
+          "barycentricWorldResidual_m": 4.351167857633658e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 51,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 606,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 52,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 606,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 53,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 607,
+          "barycentricWorldResidual_m": 4.070144838902081e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 54,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 608,
+          "barycentricWorldResidual_m": 4.52741138333404e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 55,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 608,
+          "barycentricWorldResidual_m": 4.52741138333404e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 56,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 609,
+          "barycentricWorldResidual_m": 4.52741138333404e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 57,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 610,
+          "barycentricWorldResidual_m": 4.4965873943133887e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 58,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 611,
+          "barycentricWorldResidual_m": 4.496587394795874e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 59,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 611,
+          "barycentricWorldResidual_m": 4.496587430270552e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 60,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 616,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 61,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 616,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 62,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 617,
+          "barycentricWorldResidual_m": 1.9860273225978185e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 63,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 618,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 64,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 618,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 65,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 619,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 66,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 620,
+          "barycentricWorldResidual_m": 6.437420167362961e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 67,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 620,
+          "barycentricWorldResidual_m": 6.437420167362961e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 68,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 621,
+          "barycentricWorldResidual_m": 6.437420166397995e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 69,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 622,
+          "barycentricWorldResidual_m": 6.66531718546902e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 70,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 623,
+          "barycentricWorldResidual_m": 6.665317184986537e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 71,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 623,
+          "barycentricWorldResidual_m": 6.665317220943698e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 72,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 748,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 73,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 748,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 74,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 749,
+          "barycentricWorldResidual_m": 3.552713678800501e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 75,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 750,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 76,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 750,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 77,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 751,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 78,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 752,
+          "barycentricWorldResidual_m": 4.1575235942378385e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 79,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 752,
+          "barycentricWorldResidual_m": 4.1575236297125164e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 80,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 753,
+          "barycentricWorldResidual_m": 4.157523630195002e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 81,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 754,
+          "barycentricWorldResidual_m": 3.9601392387260413e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 82,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 755,
+          "barycentricWorldResidual_m": 3.960139203251363e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 83,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 755,
+          "barycentricWorldResidual_m": 3.960139203251363e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 84,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 760,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 85,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 760,
+          "barycentricWorldResidual_m": 1.7763568394002505e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 86,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 761,
+          "barycentricWorldResidual_m": 0.0,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 87,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 762,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 88,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 762,
+          "barycentricWorldResidual_m": 3.66205343881779e-15,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 89,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 763,
+          "barycentricWorldResidual_m": 8.881784197001252e-16,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 90,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 764,
+          "barycentricWorldResidual_m": 6.094943599773004e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 91,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 764,
+          "barycentricWorldResidual_m": 6.094943599773004e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 92,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 765,
+          "barycentricWorldResidual_m": 6.094943600255488e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 93,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 766,
+          "barycentricWorldResidual_m": 6.126077842777461e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 94,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 767,
+          "barycentricWorldResidual_m": 6.126077807785265e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        },
+        {
+          "fragmentTriangle": 95,
+          "sourceNativeMesh": 50,
+          "sourceNativePrimitive": 0,
+          "sourceNativeOrdinal": 767,
+          "barycentricWorldResidual_m": 6.126077807785265e-07,
+          "UV0MaxDifference": null,
+          "nativeMaterial": 38
+        }
+      ]
+    }
+  ],
+  "jambCapsNewSurfacesExcluded": 252,
+  "design": "For each protected retained fragment, intersect against exact removed native source triangles in plane, split along original native triangulation and use native material and exact barycentric UV0/COLOR0/normal/tangent on each piece. For source triangle crossings, split before sampling attrs; no extrapolation across atlas seams. Keep cap surfaces at verified jamb separate (new surface) and west masonry/arch review side separate. Preserve exact nonmasked primitives and source atlas bytes."
+}
