@@ -124,7 +124,11 @@ async function touchOwnership() {
   await call('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 2 });
   const r = await getRect('document.querySelector(\'[aria-label="Walk joystick"]\')');
   const x = Math.round(r.x + r.w*.5), y = Math.round(r.y + r.h*.5);
-  const points = [{ x: x+25, y, id: 1 }, { x: x-25, y, id: 2 }];
+  // Opposite vertical contacts: first attempts forward motion, second must not reverse it.
+  const points = [{ x, y: y-25, id: 1 }, { x, y: y+25, id: 2 }];
+  const hit = await ev(`(()=>{const ring=document.querySelector('[aria-label="Walk joystick"]');return [${JSON.stringify(points[0])},${JSON.stringify(points[1])}].every(p=>ring.contains(document.elementFromPoint(p.x,p.y)))})()`);
+  if (!hit) throw Error('Joystick contact centers are obstructed');
+  await ev(`(()=>{window.__lgfQaTouches=[];const ring=document.querySelector('[aria-label="Walk joystick"]');for(const type of ['pointerdown','pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,e=>{if(ring.contains(e.target))window.__lgfQaTouches.push({type:e.type,id:e.pointerId,pointerType:e.pointerType,trusted:e.isTrusted})},true);return true})()`);
   const get = () => ev(`({knob:${knobExpr},marker:${markExpr}})`);
   const before = await get();
   await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[points[0]] });
@@ -155,7 +159,10 @@ async function touchOwnership() {
   const blurred = await get();
   await call('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
   await call('Emulation.setTouchEmulationEnabled', { enabled:false });
+  const trace = await ev('window.__lgfQaTouches');
   return { before, first, afterSecond, released, later, reheld, captureReleased, lost, beforeBlur, blurred,
+    trace, trustedTouchDowns:trace.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch').length,
+    firstContactHit:hit, firstAttemptMoved:before.marker!==first.marker,
     secondDidNotSteal: !!first.knob && first.knob !== 'translate(0px, 0px)' && first.knob === afterSecond.knob,
     releasedCentered: released.knob === 'translate(0px, 0px)', settledMarker: released.marker === later.marker,
     lostCentered: captureReleased && lost.knob === 'translate(0px, 0px)', simulatedBlurCentered: blurred.knob === 'translate(0px, 0px)',
@@ -168,20 +175,23 @@ async function round(mode, number) {
   const url = new URL(base);
   const pointerOnly = process.env.BH_LGF_POINTER_ONLY === '1';
   url.search = pointerOnly
-    ? 'space=lowergf&preset=g13_lounge&tod=noon&model=project&unit=g13&walk=1&lgfShadowBench=1'
+    ? 'space=lowergf&preset=g13_lounge&tod=noon&model=project&unit=g13&walk=1'
     : 'space=lowergf&preset=g13_overview&tod=noon&model=project&unit=g13&walk=0&lgfShadowBench=1';
-  if (mode === 'baseline') url.searchParams.set('lgfShadowCacheOff', '1');
+  // The independent pointer comparison disables the cache and diagnostic counters
+  // in BOTH source variants; the legacy baseline need not expose a shadow probe.
+  if (mode === 'baseline' || pointerOnly) url.searchParams.set('lgfShadowCacheOff', '1');
   const r = { label, mode }; report.rounds.push(r);
   const started = Date.now();
   const nav = await call('Page.navigate', { url:url.href });
   if (nav.errorText) throw Error(nav.errorText);
-  await until(`Boolean(document.querySelector('[data-scene-ready=true]') && ${benchExpr} && ${pointerOnly ? 'document.querySelector(\'[aria-label="Walk joystick"]\')' : visibleButton('Walk')})`, 85000);
+  await until(`Boolean(document.querySelector('[data-scene-ready=true]') && ${pointerOnly ? 'document.querySelector(\'[aria-label="Walk joystick"]\')' : `${benchExpr} && ${visibleButton('Walk')}`})`, 85000);
   r.firstReadyMs = Date.now() - started;
-  r.renderer = await ev(`({software:(${benchExpr}).isSoftwareGl, baseline:(${benchExpr}).baseline, gpu:(()=>{const gl=document.createElement('canvas').getContext('webgl2');const ext=gl?.getExtension('WEBGL_debug_renderer_info');return ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):null})()})`);
+  r.renderer = await ev(`(()=>{const canvas=document.querySelector('canvas'),b=canvas?.__lgfShadowBench,gl=canvas?.getContext('webgl2'),ext=gl?.getExtension('WEBGL_debug_renderer_info'),gpu=ext?String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)):null;return {software:b?.isSoftwareGl??(gpu?/SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu):null),baseline:b?.baseline??null,gpu}})()`);
   if (pointerOnly) {
     r.directRoute = true; r.state = await state();
     await shot(label+'-direct-lounge');
     r.touch = await touchOwnership();
+    await shot(label+'-after-touch');
     r.warnings = [...warnings];
     fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));
     console.log(label, JSON.stringify({firstReadyMs:r.firstReadyMs,renderer:r.renderer,touch:r.touch}));
