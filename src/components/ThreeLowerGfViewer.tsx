@@ -1106,11 +1106,11 @@ export function ThreeLowerGfViewer({
       for (let i = 0; i < resources.doors.length; i++) {
         if (!resources.doors[i].open) closedDoorCache.push(resources.doors[i].hitMesh);
       }
-      for (const relH of [0.38, 1.38]) {
-          for(const side of [-0.16,0,0.16]) {
+      for (const relH of [0.25, 0.75, 1.25, 1.58]) {
+          for(const side of [-0.22,0,0.22]) {
         rayOrigin.set(camera.position.x - side*rayDir.z, floorY + relH, camera.position.z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
-        colRay.far = len + (side===0 ? 0.25 : 0.18);
+        colRay.far = len + (side===0 ? 0.38 : 0.30);
         if (hasVisibleHit(colRay.intersectObjects(resources.collidableMeshes, false))) return true;
         if (
           closedDoorCache.length > 0 &&

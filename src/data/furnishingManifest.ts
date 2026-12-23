@@ -1486,6 +1486,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'plant_floor_tall',
     position: [2.44, 0, -1.62],
     rotY: 0.4,
+    collidable: true,
     replacesTwoBedNodes: [
       'Plant_pot',
       'Plant_leaf',
@@ -1529,6 +1530,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'dining_chair',
     position: [2.14, 0, 3.12],
     rotY: -Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: ['Dining_chair_odger_0'],
   },
   {
@@ -1538,6 +1540,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'dining_chair',
     position: [2.14, 0, 3.66],
     rotY: -Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: ['Dining_chair_odger_1'],
   },
   {
@@ -1547,6 +1550,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'dining_chair',
     position: [0.98, 0, 3.12],
     rotY: Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: ['Dining_chair_odger_2'],
   },
   {
@@ -1556,6 +1560,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'dining_chair',
     position: [0.98, 0, 3.66],
     rotY: Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: ['Dining_chair_odger_3'],
   },
   {
@@ -1604,6 +1609,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'kitchen_washing_machine',
     position: [3.32, 0, 3.6],
     rotY: -Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: [
       'Washing_machine_black',
       'WM_control_panel',
@@ -1618,6 +1624,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'dishwasher_integrated',
     position: [3.32, 0, 2.4],
     rotY: -Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: ['Base_unit_3'],
   },
   {
@@ -1666,7 +1673,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Kitchen',
     assetKey: 'bar_stool',
-    position: [1.76, 0, 1.24],
+    position: [1.76, 0, 1.10],
     rotY: 0,
     collidable: true,
   },
@@ -1675,7 +1682,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     space: 'twobed',
     roomLabel: 'Kitchen',
     assetKey: 'bar_stool',
-    position: [2.34, 0, 1.24],
+    position: [2.34, 0, 1.10],
     rotY: 0,
     collidable: true,
   },
@@ -1728,6 +1735,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'bedside_nightstand',
     position: [-1.14, 0, -3.72],
     rotY: -Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: [
       'Bedside_oak_body',
       'Bedside_drawer_line',
@@ -1744,6 +1752,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'bedside_nightstand',
     position: [-0.92, 0, -1.66],
     rotY: -Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: [
       'Bedside_oak_body.001',
       'Bedside_drawer_line.001',
@@ -1794,8 +1803,8 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     id: 'tb_bed1_art_2',
     space: 'twobed',
     roomLabel: 'Bedroom 1 (Principal)',
-    assetKey: 'wall_art_secondary',
-    position: [-0.82, 1.55, -2.65],
+    assetKey: 'wall_art_primary',
+    position: [-0.36, 1.55, -2.65],
     rotY: -Math.PI / 2,
   },
   {
@@ -1805,6 +1814,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'plant_floor_medium',
     position: [-3.25, 0, -3.45],
     rotY: 0.4,
+    collidable: true,
   },
   {
     id: 'tb_bed1_mirror',
@@ -1863,6 +1873,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'bedside_nightstand',
     position: [2.46, 0, -4.48],
     rotY: -Math.PI / 2 - 0.18,
+    collidable: true,
     replacesTwoBedNodes: [
       'Bedside_oak_body.002',
       'Bedside_drawer_line.002',
@@ -1879,6 +1890,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'bedside_nightstand',
     position: [2.96, 0, -2.56],
     rotY: -Math.PI / 2 - 0.18,
+    collidable: true,
     replacesTwoBedNodes: [
       'Bedside_oak_body.003',
       'Bedside_drawer_line.003',
@@ -1932,6 +1944,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'study_chair',
     position: [0.16, 0, -3.45],
     rotY: -Math.PI / 2,
+    collidable: true,
   },
   {
     id: 'tb_bed2_plant',
@@ -1940,6 +1953,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'plant_floor_medium',
     position: [3.22, 0, -4.25],
     rotY: -0.6,
+    collidable: true,
   },
   {
     id: 'tb_bed2_mirror',
@@ -1995,6 +2009,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'toilet_wc',
     position: [-2.94, 0, 3.03],
     rotY: Math.PI / 2,
+    collidable: true,
     replacesTwoBedNodes: ['WC_pan_back_to_wall', 'WC_seat'],
   },
   {
@@ -2071,6 +2086,7 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     assetKey: 'hall_console',
     position: [-0.26, 0, 3.45],
     rotY: -Math.PI / 2,
+    collidable: true,
   },
   {
     id: 'tb_hall_mirror',
@@ -2084,8 +2100,8 @@ export const TWOBED_FURNISHING_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = 
     id: 'tb_hall_art',
     space: 'twobed',
     roomLabel: 'Entrance Hall',
-    assetKey: 'wall_art_secondary',
-    position: [-0.14, 1.52, 3.45],
+    assetKey: 'wall_art_primary',
+    position: [-0.045, 1.52, 3.45],
     rotY: -Math.PI / 2,
   },
 ];

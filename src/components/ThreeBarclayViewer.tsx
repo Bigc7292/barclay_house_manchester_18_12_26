@@ -843,10 +843,10 @@ export function ThreeBarclayViewer({
         cushionSlot.add(cm);
       }
       const throwTop = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.025, 0.62)), cushionNavyMat);
-      throwTop.position.set(0.38, 0.02, 0.05);
+      throwTop.position.set(0.38, 0.02, 0.14);
       throwTop.castShadow = true;
       const throwFront = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.34, 0.025)), cushionNavyMat);
-      throwFront.position.set(0.38, -0.14, 0.36);
+      throwFront.position.set(0.38, -0.14, 0.45);
       throwFront.castShadow = true;
       cushionSlot.add(throwTop, throwFront);
       tagAssetSlot(cushionSlot, 'tb_sofa_cushions', 'sofa_cushions_throws', 'Living & Dining Room');
@@ -1406,11 +1406,11 @@ export function ThreeBarclayViewer({
       for (let i = 0; i < carvedDoors.length; i++) {
         if (!carvedDoors[i].open) closedDoorMeshCache.push(carvedDoors[i].mesh);
       }
-      for (const hY of [0.38, 1.38]) {
-          for(const side of [-0.16,0,0.16]) {
+      for (const hY of [0.25, 0.75, 1.25, 1.58]) {
+          for(const side of [-0.22,0,0.22]) {
         rayOrigin.set(camera.position.x - side*rayDir.z, hY, camera.position.z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
-        colRay.far = len + (side===0 ? 0.25 : 0.18);
+        colRay.far = len + (side===0 ? 0.38 : 0.30);
         if (hasSolidHit(colRay.intersectObjects(collidableWalls, false))) return true;
         if (
           closedDoorMeshCache.length > 0 &&

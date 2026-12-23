@@ -91,3 +91,19 @@ test('typical fridge clears the original kitchen shell and shifted sofa', () => 
   assert.ok(1.504 - fridgeMaxZ > 0.08); // continuous worktop
   assert.ok(3.607 - fridgeMaxX > 0.015); // wall skirting
 });
+
+test('hall and Bed1 art flush, floor furniture collidable, stools clear peninsula', () => {
+  const hall = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_hall_art')!;
+  const bed1 = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === 'tb_bed1_art_2')!;
+  assert.equal(hall.assetKey, 'wall_art_primary');
+  assert.ok(Math.abs(hall.position[0]) < 0.06);
+  assert.equal(bed1.assetKey, 'wall_art_primary');
+  assert.ok(bed1.position[0] > -0.45);
+  for (const p of TWOBED_FURNISHING_PLACEMENTS.filter(p => p.position[1] === 0)) {
+    assert.equal(p.collidable, true, `${p.id} must block Walk camera`);
+  }
+  for (const id of ['tb_bar_stool_0','tb_bar_stool_1']) {
+    const stool = TWOBED_FURNISHING_PLACEMENTS.find(p => p.id === id)!;
+    assert.ok(stool.position[2] + 0.22 < 1.446, `${id} intersects peninsula`);
+  }
+});
