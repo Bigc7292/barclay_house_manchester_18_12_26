@@ -18,7 +18,8 @@ import {
   LOWER_GF_EXTRA_PLACEMENTS,
   MASTER_ASSET_CATALOG,
 } from '../data/furnishingManifest';
-import { disposeMirrorReflectors, mountFurnishingSlot } from './barclayAssetLoader';
+import { disposeMirrorReflectors, mountFurnishingSlot, type PlaceAssetOptions } from './barclayAssetLoader';
+import type { InitialLightReview, FixtureTerminal } from './lowerGfInitialLightReview';
 import {
   createArtCanvasTexture,
   createCanalNormalTexture,
@@ -85,6 +86,7 @@ export function buildLowerGfScene(options: {
   clipPlane?: THREE.Plane;
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
+  initialLightReview?: InitialLightReview | null;
   isDisposed?: () => boolean;
 }): LowerGfSceneResources {
   const {
@@ -92,12 +94,30 @@ export function buildLowerGfScene(options: {
     isSoftwareGl,
     maxAnisotropy,
     clipPlane,
-    onTextureLoad,
-    onAsyncAssetLoaded,
+    onTextureLoad: requestTextureRender,
+    onAsyncAssetLoaded: requestAssetRender,
+    initialLightReview,
     isDisposed,
   } = options;
+  // Keep the P0 guarded viewer callbacks unchanged. Trace counts here before invoking
+  // the exact supplied callback; no wrapper at all when the DEV observer is absent.
+  const onTextureLoad = initialLightReview ? () => { initialLightReview.texture(); requestTextureRender?.(); } : requestTextureRender;
+  const onAsyncAssetLoaded = initialLightReview ? () => { initialLightReview.asset(); requestAssetRender?.(); } : requestAssetRender;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
+
+  const mountObserved = (role: 'parent' | 'light' | undefined, opts: PlaceAssetOptions) => {
+    if (!initialLightReview || !role) return mountFurnishingSlot(opts);
+    if (role === 'light') initialLightReview.start(opts.slotId);
+    const observe = (status: FixtureTerminal) => {
+      try {
+        if (role === 'light') initialLightReview.terminal(opts.slotId, status);
+        else initialLightReview.parentTerminal(opts.slotId, status);
+      } catch { initialLightReview.fail('terminal-observer-exception'); }
+    };
+    try { return mountFurnishingSlot({ ...opts, onTerminal: observe }); }
+    catch (err) { observe('failed'); throw err; }
+  };
 
   const disposables = new Set<{ dispose: () => void }>();
   const track = <T extends { dispose: () => void }>(item: T): T => {
@@ -2623,7 +2643,7 @@ export function buildLowerGfScene(options: {
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
     if (coreRule) {
-      mountFurnishingSlot({
+      mountObserved('parent', {
         slotId: furn.id,
         assetKey: coreRule.assetKey,
         parent: root,
@@ -2645,7 +2665,7 @@ export function buildLowerGfScene(options: {
               const mountedY = dp.groundOnParentTop
                 ? Number((fittedSize.y + (dp.topSurfaceOffsetY ?? 0)).toFixed(4))
                 : dp.localOffset[1];
-              mountFurnishingSlot({
+              mountObserved(dp.assetKey === 'tv_display' || dp.assetKey === 'bedside_lamp' ? 'light' : undefined, {
                 slotId: `${furn.id}_prop_${dpIdx}`,
                 assetKey: dp.assetKey,
                 parent: slotGroup,
@@ -2681,6 +2701,7 @@ export function buildLowerGfScene(options: {
                       };
                       applyTvChannelState(tvHandle, 'off');
                       tvHandles.push(tvHandle);
+                      initialLightReview?.register(tvHandle.id, tvHandle.bounceLight);
                     }
                     interactiveMeshes.push(propSlot);
                   } else if (dp.assetKey === 'bedside_lamp') {
@@ -2697,6 +2718,7 @@ export function buildLowerGfScene(options: {
                     track(lampHandle.bulbMat);
                     lampHandle.shadeMaterials.forEach((s) => track(s.mat));
                     lampHandles.push(lampHandle);
+                    initialLightReview?.register(lampHandle.id, lampHandle.light);
                     interactiveMeshes.push(propSlot);
                   }
                   onAsyncAssetLoaded?.();
@@ -2803,7 +2825,7 @@ export function buildLowerGfScene(options: {
       ? procPendantById.get(extra.id)
       : procWallArtByPlacementId.get(extra.id);
 
-    mountFurnishingSlot({
+    mountObserved(extra.assetKey === 'floor_lamp' || extra.assetKey === 'dining_pendant' ? 'light' : undefined, {
       slotId: extra.id,
       assetKey: extra.assetKey,
       parent: parentTarget,
@@ -2852,6 +2874,7 @@ export function buildLowerGfScene(options: {
           track(lampHandle.bulbMat);
           lampHandle.shadeMaterials.forEach((s) => track(s.mat));
           lampHandles.push(lampHandle);
+          initialLightReview?.register(lampHandle.id, lampHandle.light);
           interactiveMeshes.push(slotGroup);
         }
         onAsyncAssetLoaded?.();

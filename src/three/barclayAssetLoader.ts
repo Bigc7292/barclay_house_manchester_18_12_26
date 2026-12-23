@@ -567,6 +567,8 @@ export interface PlaceAssetOptions {
   hideFallbackOnLoad?: boolean;
   isDisposed?: () => boolean;
   onLoaded?: (slotGroup: THREE.Group, spec: MasterAssetSpec, fittedSize: THREE.Vector3) => void;
+  /** Optional observer only; does not change existing success/fallback behavior. */
+  onTerminal?: (status: 'loaded' | 'failed' | 'skipped') => void;
   showWirePlaceholderIfNoFallback?: boolean;
 }
 
@@ -577,6 +579,12 @@ export interface PlaceAssetOptions {
  */
 export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
   const spec = MASTER_ASSET_CATALOG[opts.assetKey];
+  let observedTerminal = false;
+  const observeTerminal = opts.onTerminal ? (status: 'loaded' | 'failed' | 'skipped') => {
+    if (observedTerminal) return;
+    observedTerminal = true;
+    try { opts.onTerminal?.(status); } catch { /* observer never changes slot result */ }
+  } : undefined;
   const slotGroup = new THREE.Group();
   slotGroup.name = `AssetSlot_${opts.slotId}`;
   slotGroup.position.set(opts.position[0], opts.position[1], opts.position[2]);
@@ -633,7 +641,13 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     if (opts.proceduralFallback && opts.hideFallbackOnLoad !== false) {
       opts.proceduralFallback.visible = false;
     }
-    opts.onLoaded?.(slotGroup, spec, size);
+    try {
+      opts.onLoaded?.(slotGroup, spec, size);
+      observeTerminal?.('loaded');
+    } catch (err) {
+      observeTerminal?.('failed');
+      throw err; // preserve original synchronous TV error behavior
+    }
     return slotGroup;
   }
 
@@ -641,6 +655,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     if (!opts.proceduralFallback && opts.showWirePlaceholderIfNoFallback) {
       slotGroup.add(createPendingAssetPlaceholder(dims, spec.anchorMode));
     }
+    observeTerminal?.('skipped');
     return slotGroup;
   }
 
@@ -660,7 +675,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     maxAnisotropy: opts.maxAnisotropy ?? 4,
   })
     .then(({ group: modelClone, size }) => {
-      if (opts.isDisposed?.()) return;
+      if (opts.isDisposed?.()) { observeTerminal?.('skipped'); return; }
       if (placeholder) {
         slotGroup.remove(placeholder);
         placeholder.traverse((o) => {
@@ -698,8 +713,10 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       }
 
       opts.onLoaded?.(slotGroup, spec, size);
+      observeTerminal?.('loaded');
     })
     .catch((err) => {
+      observeTerminal?.('failed');
       // Keep procedural fallback or clean architectural placeholder if an asset fails to fetch
       if (import.meta.env.DEV) {
         console.warn(`[barclayAssetLoader] Keeping fallback for ${opts.slotId} (${spec.url}):`, err);
