@@ -1,0 +1,163 @@
+{
+  "distAssets": {
+    "stage/plain.glb": {
+      "bytes": 17149972,
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "stage/plain.ao.bin": {
+      "bytes": 138206,
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "stage/plain.ao.json": {
+      "bytes": 1793,
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "hybrid/project-side-rear-geometry-v4.glb": {
+      "bytes": 20245304,
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "bytes": 1093308,
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "bytes": 22511836,
+      "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "bytes": 2827832,
+      "sha": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "bytes": 2346812,
+      "sha": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "bytes": 233500,
+      "sha": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "bytes": 519576,
+      "sha": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "bytes": 2488,
+      "sha": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "exactPublic": true,
+      "exactExteriorBuild": true
+    }
+  },
+  "generatedLegacyFiles": {
+    "barclay-maps.glb": {
+      "bytes": 4963288,
+      "sha": "2eed3b47cf0411669c869e9c23bae7891e10d1ff03fc4553899008444205700f",
+      "exactFreshGenerated": true,
+      "exactCanonicalPrior": true
+    },
+    "heritage-depth.glb": {
+      "bytes": 3582028,
+      "sha": "175fbc598a85037a06fd48c1b53f173d9f5ceb3e36979da6d164c70d52730c84",
+      "exactFreshGenerated": true,
+      "exactCanonicalPrior": true
+    },
+    "west-finish.glb": {
+      "bytes": 4102624,
+      "sha": "cdedc749bdc0d13ac1759f10fd7639576d6af1525adff22fd24ce097a9a4fd3f",
+      "exactFreshGenerated": true,
+      "exactCanonicalPrior": true
+    },
+    "project-weathered-all-v3.glb": {
+      "bytes": 19152084,
+      "sha": "3647dc3765715bdf90d41fe475f7e1233f2f9efebab3cdd2a4896479c1e0c0e1",
+      "exactFreshGenerated": true,
+      "exactCanonicalPrior": true
+    },
+    "project-side-rear-geometry-v4.glb": {
+      "bytes": 20245304,
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "exactFreshGenerated": true,
+      "exactCanonicalPrior": true
+    },
+    "side-rear-geometry-overlay.glb": {
+      "bytes": 1093308,
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "exactFreshGenerated": true,
+      "exactCanonicalPrior": true
+    }
+  },
+  "chunks": {
+    "nativeReplacement": {
+      "previousExteriorBuild": "nativeReplacement-B7YMGhvv.js",
+      "combined": "nativeReplacement-CtcgOWgM.js",
+      "sameAfterNormalizingHashedImportNames": true,
+      "combinedSHA": "7b519abe173e838933e827da8f908778ad18a9cc56f4cba8a51fae7a25285e24"
+    },
+    "GoogleMap3DSurroundings": {
+      "previousExteriorBuild": "GoogleMap3DSurroundings-C-L1dSDR.js",
+      "combined": "GoogleMap3DSurroundings-DVKpaxEy.js",
+      "sameAfterNormalizingHashedImportNames": true,
+      "combinedSHA": "843e5b5d907db883377da13858740806c2242cebacea4559c905479a429ae906"
+    },
+    "ThreeBarclayViewer": {
+      "previousExteriorBuild": "ThreeBarclayViewer-Bd6XRE3a.js",
+      "combined": "ThreeBarclayViewer-By7ivnY_.js",
+      "sameAfterNormalizingHashedImportNames": false,
+      "combinedSHA": "6d978ee85b1638635d0396b7c6e385c7eece2a570af1ea7d28a0e4fef612587b"
+    },
+    "reviewTextureSpeed": {
+      "previousExteriorBuild": "reviewTextureSpeed-Bhhhb8HQ.js",
+      "combined": "reviewTextureSpeed-Raa_GhcS.js",
+      "sameAfterNormalizingHashedImportNames": true,
+      "combinedSHA": "9df3d37af056c6173c1fe0ad6d82b27f7bf78970c3457b19c72f7e73d763e395"
+    },
+    "westCornerMasonryReview": {
+      "previousExteriorBuild": "westCornerMasonryReview-DpIsUir2.js",
+      "combined": "westCornerMasonryReview-DvK2Ml9M.js",
+      "sameAfterNormalizingHashedImportNames": true,
+      "combinedSHA": "276d451b05c5d1e0c89e493ae7a06534a1b318a7d7904c79988efbaabc0afd72"
+    },
+    "westCornerReviewManifest": {
+      "previousExteriorBuild": "westCornerReviewManifest-0V7LLWpJ.js",
+      "combined": "westCornerReviewManifest-0V7LLWpJ.js",
+      "sameAfterNormalizingHashedImportNames": true,
+      "combinedSHA": "ef852131d792798c164e93525b8c470643e8fc46563cd4286b867a85187aaea8"
+    },
+    "Exterior": {
+      "previousExteriorBuild": "Exterior-D8f2U8Kh.js",
+      "combined": "Exterior-hw7VvUMJ.js",
+      "sameAfterNormalizingHashedImportNames": false,
+      "combinedSHA": "5f0a02fb5b23d1cce1073ef71b9d14e74db60d8c1f72b7c5b0d243d4c6a23c8f"
+    },
+    "ThreeLowerGfViewer": {
+      "previousExteriorBuild": "ThreeLowerGfViewer-DbgWxObv.js",
+      "combined": "ThreeLowerGfViewer-DLUAA2ys.js",
+      "sameAfterNormalizingHashedImportNames": false,
+      "combinedSHA": "d2459c0716a3d64f279e14bb14a5aca3208d3a2971553ac54d8b39da7f049699"
+    }
+  },
+  "indexSHA": "80d21a185485908e58e87f3f61e6bec2c5f57a177854d38f90d87862d7844247",
+  "indexAssets": [
+    "/assets/index-DTP92Wrz.js",
+    "/assets/index-D74xGR6v.css"
+  ]
+}

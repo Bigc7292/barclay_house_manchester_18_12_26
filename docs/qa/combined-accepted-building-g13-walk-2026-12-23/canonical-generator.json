@@ -1,0 +1,9 @@
+{
+  "command": "node scripts/prepare-map.mjs",
+  "timeoutMs": 120000,
+  "elapsedMs": 116719,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdoutTail": "Heritage shading vertices 38641\nWest finishes [ 4, 9, 10 ]\nGeometry gate 88 industrial groups; 0 stone return windows explicitly withheld; overlay 1093308 native 20245304\n",
+  "stderrTail": ""
+}

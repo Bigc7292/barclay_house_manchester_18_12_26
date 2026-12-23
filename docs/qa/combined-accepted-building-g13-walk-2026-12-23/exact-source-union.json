@@ -1,0 +1,174 @@
+{
+  "main": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "exterior": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+  "interior": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+  "combined": "81eb3b8801bf8b0866d8d76cabf8c685b2ee6d34",
+  "noPathOverlap": true,
+  "exactUnionNoExtras": true,
+  "exteriorPaths": 21,
+  "interiorPaths": 11,
+  "combinedPaths": 32,
+  "allAcceptedBlobsExact": true,
+  "rows": [
+    {
+      "path": ".gitattributes",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "25f522230646fbd16f44afe433a334c364c8ec50"
+    },
+    {
+      "path": "docs/qa/west-corner-standalone-optin-2026-12-23/ACTUAL_PACKAGED_GATE.md",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "1b8a110d079ee308d6df65965cdea0ff55ff0614"
+    },
+    {
+      "path": "docs/qa/west-corner-standalone-optin-2026-12-23/DEFAULT_STANDALONE_RELEASE_PREP.md",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "4166d9996d22b8232b7eaff3827f17d61016e007"
+    },
+    {
+      "path": "docs/qa/west-corner-standalone-optin-2026-12-23/default-release-build-proof.json",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "8905f136d997332448d2246191ef18ce0ce01150"
+    },
+    {
+      "path": "docs/qa/west-corner-standalone-optin-2026-12-23/edge-identity-qa.json",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "fee5238727fd9c31dbc97a60b71342ea628363de"
+    },
+    {
+      "path": "docs/qa/west-corner-standalone-optin-2026-12-23/front-pixel-qa.json",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "1ab90f392996a6eb4ee40672e917597508c596bc"
+    },
+    {
+      "path": "docs/qa/west-corner-standalone-optin-2026-12-23/packaged-route-meta.json",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "1bfb9c7b8cba137d6ed1f3104414de782040a351"
+    },
+    {
+      "path": "docs/west-corner-standalone-optin-review.md",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "08ab307454c090bac551d89b1b29fc5c982b94f2"
+    },
+    {
+      "path": "public/review-west-corner/west-corner-registered-fixture-glazing.glb",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "229304006a3a9cd0a275285ed18bc46c07f54c51"
+    },
+    {
+      "path": "public/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "f7cc9a2eea47b3e33eb2e66d058a8ea8ac71cb56"
+    },
+    {
+      "path": "public/review-west-corner/west-corner-safe-raised-trim.glb",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "263f8bf83c3cff50fe67d470e8f953cbc5e05183"
+    },
+    {
+      "path": "public/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "457e5016f31368e1565242dbd48db6d6e6311a8b"
+    },
+    {
+      "path": "public/review-west-corner/west-slab-coincident-side-correction.glb",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "f76a824d7a32f87941910b2b95c08e62fbaea790"
+    },
+    {
+      "path": "scripts/west-corner-packaged-actual-qa.mjs",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "9f0265c4b49a2e7c34a3e74dad73aaf0ad43c609"
+    },
+    {
+      "path": "src/components/Exterior.tsx",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "eab783f972e25570bb9cf360a42085f8719fa027"
+    },
+    {
+      "path": "src/three/latestOwnerMarkReview.ts",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "23a029c44e2e14cd4060b0d2368b968cc0d83c3c"
+    },
+    {
+      "path": "src/three/redCornerIndexReview.ts",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "7cc48b20829923da030e5c1e2a19cc84939ccb4c"
+    },
+    {
+      "path": "src/three/westCornerMasonryReview.ts",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "e73cae93dbc93bd01fe909d996b89e883dc8601e"
+    },
+    {
+      "path": "src/three/westCornerReviewManifest.json",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "601c971f88be06336b9b261afd16a2df195de36c"
+    },
+    {
+      "path": "src/three/westCornerReviewRoute.test.ts",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "c38e8e322f0bd68a4cfaff73a14200a8ef34608b"
+    },
+    {
+      "path": "src/three/westCornerReviewRoute.ts",
+      "sourceCommit": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+      "blob": "65da7aee8b79bc514fe618eb9b3ea431577c2481"
+    },
+    {
+      "path": "docs/INT-2026-12-22-001.md",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "db6302008a68e2498c9ac966f3cd0a0efc74f1cf"
+    },
+    {
+      "path": "scripts/qa-lgf-dining-spawn.mjs",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "6582a519f0903c9df9f0b9b721c8c177e3955076"
+    },
+    {
+      "path": "scripts/qa-lgf-preset-bounds.mjs",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "5efae2ac88e2764562d3bcb2ec6fa8b74d777144"
+    },
+    {
+      "path": "src/components/ThreeLowerGfViewer.tsx",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "ed7edd27adf990e6ff7963e68d996f95ca345e2b"
+    },
+    {
+      "path": "src/data/lowerGfKitchenSpawn.test.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "f57a3d4cc9388b65094e732ef28205432815dfc6"
+    },
+    {
+      "path": "src/data/lowerGfPlan.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "7dd03da032f692b7682c5e24f38b543b5083ea0a"
+    },
+    {
+      "path": "src/three/buildLowerGfScene.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "eda41370e44046671a05dbc0a3992f4303785617"
+    },
+    {
+      "path": "src/three/g13KitchenFinishes.test.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "359ca357ccc78cacb604f82113e2b4620fb5ada5"
+    },
+    {
+      "path": "src/three/g13KitchenFinishes.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "30fc8379804a0a6a5639fe32e126490de3e80fdf"
+    },
+    {
+      "path": "src/utils/lowerGfPointerOwner.test.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "47f909fde0bc1cb1ee67c3e149a76ca1147ad443"
+    },
+    {
+      "path": "src/utils/lowerGfPointerOwner.ts",
+      "sourceCommit": "f2c77be2f0c48e0fccb7920c8c3ba73b616faa79",
+      "blob": "cf4d785d02379b4af690ff9595f76c9d480afeec"
+    }
+  ]
+}

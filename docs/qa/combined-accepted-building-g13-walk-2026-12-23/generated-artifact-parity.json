@@ -1,0 +1,50 @@
+{
+  "barclay-maps.glb": {
+    "bytes": 4963288,
+    "priorCanonicalSHA": "2eed3b47cf0411669c869e9c23bae7891e10d1ff03fc4553899008444205700f",
+    "independentPriorSHA": "2eed3b47cf0411669c869e9c23bae7891e10d1ff03fc4553899008444205700f",
+    "priorCopiesEqual": true,
+    "generatedCurrentSHA": "2eed3b47cf0411669c869e9c23bae7891e10d1ff03fc4553899008444205700f",
+    "generatedMatchesBothPrior": true
+  },
+  "heritage-depth.glb": {
+    "bytes": 3582028,
+    "priorCanonicalSHA": "175fbc598a85037a06fd48c1b53f173d9f5ceb3e36979da6d164c70d52730c84",
+    "independentPriorSHA": "175fbc598a85037a06fd48c1b53f173d9f5ceb3e36979da6d164c70d52730c84",
+    "priorCopiesEqual": true,
+    "generatedCurrentSHA": "175fbc598a85037a06fd48c1b53f173d9f5ceb3e36979da6d164c70d52730c84",
+    "generatedMatchesBothPrior": true
+  },
+  "west-finish.glb": {
+    "bytes": 4102624,
+    "priorCanonicalSHA": "cdedc749bdc0d13ac1759f10fd7639576d6af1525adff22fd24ce097a9a4fd3f",
+    "independentPriorSHA": "cdedc749bdc0d13ac1759f10fd7639576d6af1525adff22fd24ce097a9a4fd3f",
+    "priorCopiesEqual": true,
+    "generatedCurrentSHA": "cdedc749bdc0d13ac1759f10fd7639576d6af1525adff22fd24ce097a9a4fd3f",
+    "generatedMatchesBothPrior": true
+  },
+  "project-weathered-all-v3.glb": {
+    "bytes": 19152084,
+    "priorCanonicalSHA": "3647dc3765715bdf90d41fe475f7e1233f2f9efebab3cdd2a4896479c1e0c0e1",
+    "independentPriorSHA": "3647dc3765715bdf90d41fe475f7e1233f2f9efebab3cdd2a4896479c1e0c0e1",
+    "priorCopiesEqual": true,
+    "generatedCurrentSHA": "3647dc3765715bdf90d41fe475f7e1233f2f9efebab3cdd2a4896479c1e0c0e1",
+    "generatedMatchesBothPrior": true
+  },
+  "project-side-rear-geometry-v4.glb": {
+    "bytes": 20245304,
+    "priorCanonicalSHA": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "independentPriorSHA": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "priorCopiesEqual": true,
+    "generatedCurrentSHA": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "generatedMatchesBothPrior": true
+  },
+  "side-rear-geometry-overlay.glb": {
+    "bytes": 1093308,
+    "priorCanonicalSHA": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+    "independentPriorSHA": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+    "priorCopiesEqual": true,
+    "generatedCurrentSHA": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+    "generatedMatchesBothPrior": true
+  }
+}
