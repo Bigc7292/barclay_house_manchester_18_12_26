@@ -1,0 +1,908 @@
+{
+  "sourceSha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "assetBytes": 22511836,
+  "jsonBytes": 190540,
+  "binaryBytes": 22321268,
+  "primitives": 158,
+  "triangles": 157633,
+  "counts": {
+    "nodes": 148,
+    "meshes": 142,
+    "materials": 64,
+    "accessors": 749,
+    "bufferViews": 619,
+    "images": 46,
+    "textures": 64,
+    "samplers": 18
+  },
+  "active": {
+    "reachableNodes": 147,
+    "reachableMeshes": 141,
+    "materialsUsedByAnyMesh": 61,
+    "materials": 60,
+    "textures": 40,
+    "imageDescriptors": 40,
+    "physicalImageViews": 28,
+    "samplerStateKeys": 2,
+    "textureSamplerColorRoleKeys": 28
+  },
+  "binary": {
+    "uniquePhysicalImageViews": 29,
+    "physicalImageBytes": 12598170,
+    "duplicateViewPayloadGroups": 0,
+    "duplicateViewPayloadBytes": 0,
+    "duplicateAccessorDescriptors": 159,
+    "unreachablePhysicalImageViews": [
+      67
+    ],
+    "unreachablePhysicalImageBytes": 82576
+  },
+  "activeDescriptorDuplication": [
+    {
+      "view": 49,
+      "dimensions": [
+        1024,
+        1024,
+        "RGB"
+      ],
+      "textureIds": [
+        6,
+        44,
+        53,
+        61
+      ],
+      "imageIds": [
+        6,
+        26,
+        35,
+        43
+      ],
+      "refs": [
+        [
+          {
+            "material": 8,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 6
+            }
+          }
+        ],
+        [
+          {
+            "material": 41,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 44
+            }
+          }
+        ],
+        [
+          {
+            "material": 50,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 53
+            }
+          },
+          {
+            "material": 54,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 53
+            }
+          }
+        ],
+        [
+          {
+            "material": 63,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 61
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "view": 50,
+      "dimensions": [
+        1024,
+        1024,
+        "RGB"
+      ],
+      "textureIds": [
+        7,
+        45,
+        54,
+        62
+      ],
+      "imageIds": [
+        7,
+        27,
+        36,
+        44
+      ],
+      "refs": [
+        [
+          {
+            "material": 8,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 7
+            }
+          }
+        ],
+        [
+          {
+            "material": 41,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 45
+            }
+          }
+        ],
+        [
+          {
+            "material": 50,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 54
+            }
+          },
+          {
+            "material": 54,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 54
+            }
+          }
+        ],
+        [
+          {
+            "material": 63,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 62
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "view": 51,
+      "dimensions": [
+        1024,
+        1024,
+        "RGB"
+      ],
+      "textureIds": [
+        8,
+        46,
+        55,
+        63
+      ],
+      "imageIds": [
+        8,
+        28,
+        37,
+        45
+      ],
+      "refs": [
+        [
+          {
+            "material": 8,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 8
+            }
+          }
+        ],
+        [
+          {
+            "material": 41,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 46
+            }
+          }
+        ],
+        [
+          {
+            "material": 50,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 55
+            }
+          },
+          {
+            "material": 54,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 55
+            }
+          }
+        ],
+        [
+          {
+            "material": 63,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 63
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "view": 58,
+      "dimensions": [
+        1024,
+        1024,
+        "RGB"
+      ],
+      "textureIds": [
+        9,
+        56
+      ],
+      "imageIds": [
+        9,
+        38
+      ],
+      "refs": [
+        [
+          {
+            "material": 9,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 9
+            }
+          },
+          {
+            "material": 33,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 9
+            }
+          },
+          {
+            "material": 34,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 9
+            }
+          },
+          {
+            "material": 35,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 9
+            }
+          }
+        ],
+        [
+          {
+            "material": 51,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 56
+            }
+          },
+          {
+            "material": 55,
+            "scope": "pbr",
+            "role": "baseColorTexture",
+            "textureInfo": {
+              "index": 56
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "view": 132,
+      "dimensions": [
+        1024,
+        1024,
+        "RGB"
+      ],
+      "textureIds": [
+        18,
+        50
+      ],
+      "imageIds": [
+        13,
+        32
+      ],
+      "refs": [
+        [
+          {
+            "material": 14,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 18
+            }
+          }
+        ],
+        [
+          {
+            "material": 48,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 50
+            }
+          },
+          {
+            "material": 49,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 50
+            }
+          },
+          {
+            "material": 52,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 50
+            }
+          },
+          {
+            "material": 53,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 50
+            }
+          },
+          {
+            "material": 59,
+            "scope": "root",
+            "role": "normalTexture",
+            "textureInfo": {
+              "index": 50
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "view": 134,
+      "dimensions": [
+        1024,
+        1024,
+        "RGB"
+      ],
+      "textureIds": [
+        20,
+        52
+      ],
+      "imageIds": [
+        15,
+        34
+      ],
+      "refs": [
+        [
+          {
+            "material": 14,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 20
+            }
+          }
+        ],
+        [
+          {
+            "material": 48,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 52
+            }
+          },
+          {
+            "material": 49,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 52
+            }
+          },
+          {
+            "material": 52,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 52
+            }
+          },
+          {
+            "material": 53,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 52
+            }
+          },
+          {
+            "material": 59,
+            "scope": "pbr",
+            "role": "metallicRoughnessTexture",
+            "textureInfo": {
+              "index": 52
+            }
+          }
+        ]
+      ]
+    }
+  ],
+  "hypotheticalRGBA8MipBytes": {
+    "beforePerTextureRole": 231036060,
+    "afterCanonicalViewSamplerRole": 163927212,
+    "differenceNotMeasured": 67108848
+  },
+  "inMemoryOnly": {
+    "textures": 29,
+    "images": 29,
+    "samplers": 2,
+    "compactJsonBefore": 190537,
+    "compactJsonAfter": 187718,
+    "compactJsonSavings": 2819,
+    "materialTextureReferencesCompared": 67,
+    "allMaterialNonindexDescriptorsEqual": true,
+    "allGeometryAndNonTextureTopLevelDescriptorsEqual": true,
+    "allTexturePayloadMimeSamplerInfoEqual": true,
+    "binaryUntouched": true,
+    "noDerivativeWritten": false
+  },
+  "aliasRemap": {
+    "textureIndices": {
+      "0": 0,
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6,
+      "7": 7,
+      "8": 8,
+      "9": 9,
+      "10": 0,
+      "11": 1,
+      "12": 2,
+      "13": 0,
+      "14": 10,
+      "15": 2,
+      "16": 11,
+      "17": 12,
+      "18": 13,
+      "19": 14,
+      "20": 15,
+      "21": 1,
+      "22": 0,
+      "23": 1,
+      "24": 2,
+      "25": 16,
+      "26": 17,
+      "27": 18,
+      "28": 19,
+      "29": 11,
+      "30": 1,
+      "31": 1,
+      "32": 0,
+      "33": 1,
+      "34": 2,
+      "35": 0,
+      "36": 1,
+      "37": 2,
+      "38": 20,
+      "39": 21,
+      "40": 22,
+      "41": 23,
+      "42": 24,
+      "43": 25,
+      "44": 6,
+      "45": 7,
+      "46": 8,
+      "47": 11,
+      "48": 9,
+      "49": 26,
+      "50": 13,
+      "51": 14,
+      "52": 15,
+      "53": 6,
+      "54": 7,
+      "55": 8,
+      "56": 9,
+      "57": 27,
+      "58": 11,
+      "59": 12,
+      "60": 28,
+      "61": 6,
+      "62": 7,
+      "63": 8
+    },
+    "images": [
+      {
+        "original": 0,
+        "canonical": 0,
+        "oldName": "CC0 sandstone \u00b7 OpenGL tangent normal",
+        "canonicalName": "CC0 sandstone \u00b7 OpenGL tangent normal"
+      },
+      {
+        "original": 1,
+        "canonical": 1,
+        "oldName": "CC0 sandstone \u00b7 tinted ashlar color",
+        "canonicalName": "CC0 sandstone \u00b7 tinted ashlar color"
+      },
+      {
+        "original": 2,
+        "canonical": 2,
+        "oldName": "CC0 sandstone \u00b7 mapped roughness (R neutral)",
+        "canonicalName": "CC0 sandstone \u00b7 mapped roughness (R neutral)"
+      },
+      {
+        "original": 3,
+        "canonical": 3,
+        "oldName": "limestone-normal",
+        "canonicalName": "limestone-normal"
+      },
+      {
+        "original": 4,
+        "canonical": 4,
+        "oldName": "limestone-basecolor",
+        "canonicalName": "limestone-basecolor"
+      },
+      {
+        "original": 5,
+        "canonical": 5,
+        "oldName": "limestone-roughness",
+        "canonicalName": "limestone-roughness"
+      },
+      {
+        "original": 6,
+        "canonical": 6,
+        "oldName": "dark_steel-normal",
+        "canonicalName": "dark_steel-normal"
+      },
+      {
+        "original": 7,
+        "canonical": 7,
+        "oldName": "dark_steel-basecolor",
+        "canonicalName": "dark_steel-basecolor"
+      },
+      {
+        "original": 8,
+        "canonical": 8,
+        "oldName": "dark_steel-roughness",
+        "canonicalName": "dark_steel-roughness"
+      },
+      {
+        "original": 9,
+        "canonical": 9,
+        "oldName": "Street reflections and interior blinds",
+        "canonicalName": "Street reflections and interior blinds"
+      },
+      {
+        "original": 10,
+        "canonical": 10,
+        "oldName": "Indicative upper ashlar joint pattern",
+        "canonicalName": "Indicative upper ashlar joint pattern"
+      },
+      {
+        "original": 11,
+        "canonical": 11,
+        "oldName": "CC0 stone \u00b7 neutral rear render approximation",
+        "canonicalName": "CC0 stone \u00b7 neutral rear render approximation"
+      },
+      {
+        "original": 12,
+        "canonical": 12,
+        "oldName": "Indicative welded lead-grey membrane",
+        "canonicalName": "Indicative welded lead-grey membrane"
+      },
+      {
+        "original": 13,
+        "canonical": 13,
+        "oldName": "painted_render-normal",
+        "canonicalName": "painted_render-normal"
+      },
+      {
+        "original": 14,
+        "canonical": 14,
+        "oldName": "painted_render-basecolor",
+        "canonicalName": "painted_render-basecolor"
+      },
+      {
+        "original": 15,
+        "canonical": 15,
+        "oldName": "painted_render-roughness",
+        "canonicalName": "painted_render-roughness"
+      },
+      {
+        "original": 16,
+        "canonical": 16,
+        "oldName": "Indicative dark enclosure ribbing",
+        "canonicalName": "Indicative dark enclosure ribbing"
+      },
+      {
+        "original": 17,
+        "canonical": 17,
+        "oldName": "rusticated_stone-normal",
+        "canonicalName": "rusticated_stone-normal"
+      },
+      {
+        "original": 18,
+        "canonical": 18,
+        "oldName": "rusticated_stone-basecolor",
+        "canonicalName": "rusticated_stone-basecolor"
+      },
+      {
+        "original": 19,
+        "canonical": 19,
+        "oldName": "rusticated_stone-roughness",
+        "canonicalName": "rusticated_stone-roughness"
+      },
+      {
+        "original": 20,
+        "canonical": 20,
+        "oldName": "Front masonry rain patina",
+        "canonicalName": "Front masonry rain patina"
+      },
+      {
+        "original": 21,
+        "canonical": 21,
+        "oldName": "Elevation-local weather / Concrete_block",
+        "canonicalName": "Elevation-local weather / Concrete_block"
+      },
+      {
+        "original": 22,
+        "canonical": 22,
+        "oldName": "Elevation-local weather / Roof.001",
+        "canonicalName": "Elevation-local weather / Roof.001"
+      },
+      {
+        "original": 23,
+        "canonical": 23,
+        "oldName": "Elevation-local weather / MAT_Canal_Render",
+        "canonicalName": "Elevation-local weather / MAT_Canal_Render"
+      },
+      {
+        "original": 24,
+        "canonical": 24,
+        "oldName": "Elevation-local weather / Concrete_block.001",
+        "canonicalName": "Elevation-local weather / Concrete_block.001"
+      },
+      {
+        "original": 25,
+        "canonical": 25,
+        "oldName": "Night warmth mask from the existing glass texture",
+        "canonicalName": "Night warmth mask from the existing glass texture"
+      },
+      {
+        "original": 26,
+        "canonical": 6,
+        "oldName": "dark_steel-normal",
+        "canonicalName": "dark_steel-normal"
+      },
+      {
+        "original": 27,
+        "canonical": 7,
+        "oldName": "dark_steel-basecolor",
+        "canonicalName": "dark_steel-basecolor"
+      },
+      {
+        "original": 28,
+        "canonical": 8,
+        "oldName": "dark_steel-roughness",
+        "canonicalName": "dark_steel-roughness"
+      },
+      {
+        "original": 29,
+        "canonical": 11,
+        "oldName": "CC0 stone \u00b7 neutral rear render approximation",
+        "canonicalName": "CC0 stone \u00b7 neutral rear render approximation"
+      },
+      {
+        "original": 30,
+        "canonical": 9,
+        "oldName": "Street reflections and interior blinds",
+        "canonicalName": "Street reflections and interior blinds"
+      },
+      {
+        "original": 31,
+        "canonical": 26,
+        "oldName": null,
+        "canonicalName": null
+      },
+      {
+        "original": 32,
+        "canonical": 13,
+        "oldName": null,
+        "canonicalName": "painted_render-normal"
+      },
+      {
+        "original": 33,
+        "canonical": 14,
+        "oldName": null,
+        "canonicalName": "painted_render-basecolor"
+      },
+      {
+        "original": 34,
+        "canonical": 15,
+        "oldName": null,
+        "canonicalName": "painted_render-roughness"
+      },
+      {
+        "original": 35,
+        "canonical": 6,
+        "oldName": null,
+        "canonicalName": "dark_steel-normal"
+      },
+      {
+        "original": 36,
+        "canonical": 7,
+        "oldName": null,
+        "canonicalName": "dark_steel-basecolor"
+      },
+      {
+        "original": 37,
+        "canonical": 8,
+        "oldName": null,
+        "canonicalName": "dark_steel-roughness"
+      },
+      {
+        "original": 38,
+        "canonical": 9,
+        "oldName": null,
+        "canonicalName": "Street reflections and interior blinds"
+      },
+      {
+        "original": 39,
+        "canonical": 27,
+        "oldName": null,
+        "canonicalName": null
+      },
+      {
+        "original": 40,
+        "canonical": 11,
+        "oldName": null,
+        "canonicalName": "CC0 stone \u00b7 neutral rear render approximation"
+      },
+      {
+        "original": 41,
+        "canonical": 12,
+        "oldName": null,
+        "canonicalName": "Indicative welded lead-grey membrane"
+      },
+      {
+        "original": 42,
+        "canonical": 28,
+        "oldName": "isolated UV1 weather multiply",
+        "canonicalName": "isolated UV1 weather multiply"
+      },
+      {
+        "original": 43,
+        "canonical": 6,
+        "oldName": "dark_steel-normal",
+        "canonicalName": "dark_steel-normal"
+      },
+      {
+        "original": 44,
+        "canonical": 7,
+        "oldName": "dark_steel-basecolor",
+        "canonicalName": "dark_steel-basecolor"
+      },
+      {
+        "original": 45,
+        "canonical": 8,
+        "oldName": "dark_steel-roughness",
+        "canonicalName": "dark_steel-roughness"
+      }
+    ],
+    "samplers": [
+      {
+        "original": 0,
+        "canonical": 0
+      },
+      {
+        "original": 1,
+        "canonical": 1
+      },
+      {
+        "original": 2,
+        "canonical": 0
+      },
+      {
+        "original": 3,
+        "canonical": 0
+      },
+      {
+        "original": 4,
+        "canonical": 0
+      },
+      {
+        "original": 5,
+        "canonical": 1
+      },
+      {
+        "original": 6,
+        "canonical": 0
+      },
+      {
+        "original": 7,
+        "canonical": 0
+      },
+      {
+        "original": 8,
+        "canonical": 0
+      },
+      {
+        "original": 9,
+        "canonical": 0
+      },
+      {
+        "original": 10,
+        "canonical": 0
+      },
+      {
+        "original": 11,
+        "canonical": 0
+      },
+      {
+        "original": 12,
+        "canonical": 0
+      },
+      {
+        "original": 13,
+        "canonical": 1
+      },
+      {
+        "original": 14,
+        "canonical": 0
+      },
+      {
+        "original": 15,
+        "canonical": 0
+      },
+      {
+        "original": 16,
+        "canonical": 1
+      },
+      {
+        "original": 17,
+        "canonical": 0
+      }
+    ]
+  },
+  "candidate": {
+    "sha256": "4ca6cd7d389d8ffa2faed92285d09df450a1bfdada6f09082a44082bfbe72ef3",
+    "bytes": 22509016,
+    "bytesSaved": 2820,
+    "binSha256": "de0031cd5298e66e5c21e844a96dd12fe14fb6dea38ab35380908f386c52945a",
+    "binaryBytesUnchanged": true
+  }
+}
