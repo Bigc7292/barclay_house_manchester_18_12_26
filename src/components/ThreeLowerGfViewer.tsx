@@ -1,3 +1,5 @@
+import { createLowerGfTrace } from '../three/lowerGfTrace';
+import { createLowerGfRenderAttribution, shouldAttributeLowerGfRender } from '../three/lowerGfRenderAttribution';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -191,6 +193,8 @@ export function ThreeLowerGfViewer({
     const host = containerRef.current;
     if (!host) return;
 
+    const trace = shouldAttributeLowerGfRender(import.meta.env.DEV, window.location.hostname, window.location.search) ? createLowerGfTrace(4096) : null;
+    trace?.event('init-scheduled');
     setReady(false);
     let disposed = false;
     let initRafId = 0;
@@ -199,6 +203,7 @@ export function ThreeLowerGfViewer({
     const initScene = () => {
       if (disposed) return;
 
+      trace?.event('init-start');
       const probe = (() => {
         try {
           const c = document.createElement('canvas');
@@ -217,6 +222,7 @@ export function ThreeLowerGfViewer({
         }
       })();
 
+      trace?.event('webgl-probe-return', { hasWebGL: probe.hasWebGL, software: probe.isSoftwareGl });
       if (!probe.hasWebGL) {
         if (!disposed) {
           setWebglError(
@@ -230,6 +236,7 @@ export function ThreeLowerGfViewer({
 
       let renderer: THREE.WebGLRenderer;
       try {
+        trace?.event('renderer-create-start');
         renderer = new THREE.WebGLRenderer({
           antialias: !isMobile && !isSoftwareGl,
           powerPreference: 'high-performance',
@@ -243,6 +250,8 @@ export function ThreeLowerGfViewer({
         return;
       }
 
+      trace?.event('renderer-create-return');
+      const renderAttribution = trace ? createLowerGfRenderAttribution(renderer, (kind, fields) => trace.event(kind, fields)) : null;
       let flying = false;
       let fp = false;
       let yaw = 0;
@@ -272,7 +281,9 @@ export function ThreeLowerGfViewer({
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
       renderer.domElement.style.touchAction = 'none';
+      if (trace) Object.defineProperty(renderer.domElement, '__bhLowerGfTrace', { value: trace });
       host.appendChild(renderer.domElement);
+      trace?.event('canvas-mounted');
 
       const onContextLost = (e: Event) => {
         e.preventDefault();
@@ -294,11 +305,15 @@ export function ThreeLowerGfViewer({
       const fog = new THREE.FogExp2(0x18181b, 0.011);
       scene.fog = fog;
 
+      trace?.event('pmrem-start');
       const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      const envTarget = renderAttribution
+        ? renderAttribution.pmrem(() => pmrem.fromScene(new RoomEnvironment(), 0.04))
+        : pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envTarget.texture;
       scene.environmentIntensity = 0.28;
       pmrem.dispose();
+      trace?.event('pmrem-return');
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.03, 180);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -334,18 +349,20 @@ export function ThreeLowerGfViewer({
     fillLight.castShadow = false;
     scene.add(fillLight);
 
+    trace?.event('scene-build-start');
     const resources: LowerGfSceneResources = buildLowerGfScene({
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: () => { trace?.event('texture-callback'); requestRender(); },
+      onAsyncAssetLoaded: () => { trace?.event('async-asset-callback'); requestRender(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
+    trace?.event('scene-build-return', { collidables: resources.collidableMeshes.length });
 
     let hydrationComplete = false;
     const measureTool = new MeasureTool3D({
@@ -399,6 +416,7 @@ export function ThreeLowerGfViewer({
     const mapDir = new THREE.Vector3();
     let velX = 0;
     let velZ = 0;
+    let traceFrameId = 0;
     let loopActive = false;
     let prevTime = performance.now();
     let lastReportedDatum: '0.000' | '-0.700' = '-0.700';
@@ -535,7 +553,11 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
-      renderer.render(scene, camera);
+      const frameId = trace ? ++traceFrameId : 0;
+      if (trace && frameId <= 32) trace.event('render-call', { frameId });
+      if (renderAttribution) renderAttribution.render(frameId, () => renderer.render(scene, camera));
+      else renderer.render(scene, camera);
+      if (trace && frameId <= 32) trace.event('render-return', { frameId, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 });
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -1410,7 +1432,11 @@ export function ThreeLowerGfViewer({
 
     if (!isSoftwareGl) {
       try {
+        renderAttribution?.samplePrograms('compile-before');
+        trace?.event('compile-start');
         renderer.compile(scene, camera);
+        trace?.event('compile-return');
+        renderAttribution?.samplePrograms('compile-after');
       } catch {
         // Non-fatal: first render will compile visible materials
       }
@@ -1422,6 +1448,7 @@ export function ThreeLowerGfViewer({
     }
 
     sceneReady = true;
+    trace?.event('ready-flag');
     setReady(true);
     requestRender();
     };
