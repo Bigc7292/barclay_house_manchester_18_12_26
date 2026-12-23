@@ -2,6 +2,7 @@ import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {googleRouteFor} from './utils/routeDisplay';
 import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
+import { scopeCanalPreview } from './three/canalPrototype';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
@@ -760,6 +761,7 @@ export default function App() {
       if(pose.current && readPose(pose.current)) q.set('camera',pose.current);
     }
     q.set('space', exterior ? 'building' : viewMode);
+    scopeCanalPreview(q, exterior && buildingPreset==='canal');
     q.set('tod', timeOfDay);
     if (viewMode === 'map3d') {
       q.set('preset', exterior ? buildingPreset : extPreset);

@@ -17,7 +17,7 @@ import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
 import { captureExteriorMasonry, setExteriorMasonryTime } from '../three/exteriorMasonry';
 import { finishExteriorPane, lightExteriorPane, exteriorPaneVariant } from '../three/exteriorGlazing';
-import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
+import { canalPreviewLocation, canalPreviewForView, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
 
@@ -56,7 +56,7 @@ export function Exterior({
   const [retry, setRetry] = useState(0);
   const westRejected = useRef(false);
   const [reviewFallback,setReviewFallback]=useState(false);
-  const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
+  const [showWater, setShowWater] = useState(() => canalPreviewForView(location.search, view==='canal'));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
   const toggleWater = () => {
     const next = !showWater;
@@ -451,7 +451,12 @@ export function Exterior({
   }, [retry]);
   useEffect(() => api.current?.aim(view), [view, retry]);
   useEffect(() => api.current?.light(time), [time, retry]);
-  useEffect(() => api.current?.water(showWater && !touring), [showWater,touring,retry]);
+  // Leaving Canal resets the local opt-in as well as the shared URL (App).
+  // A subsequent Canal visit starts dry unless an explicit deep link opts in.
+  useEffect(() => {
+    if(view!=='canal') {setShowWater(false);setWaterUnavailable(false);}
+  }, [view]);
+  useEffect(() => api.current?.water(showWater && view==='canal' && !touring), [showWater,view,touring,retry]);
   const bg = {
     morning: '#d5e4ec',
     noon: '#e1e5e4',
