@@ -61,5 +61,3 @@ describe('standalone Entrance opt-in orbit',()=>{
     c.position.set(NaN,2,3);constrainEntrancePose(c,target);expect(c.position.toArray()).toEqual(views.entrance.eye);
   });
 });
-
-
