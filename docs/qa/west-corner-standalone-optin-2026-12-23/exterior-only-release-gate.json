@@ -1,0 +1,159 @@
+{
+  "source": "60aaa2c299cf7e2f44cf583ab20631dd04fd11be",
+  "generatorExit": 0,
+  "generatorSeconds": 83.4238285,
+  "testsPass": 82,
+  "testsFail": 0,
+  "tscExit": 0,
+  "viteExit": 0,
+  "assets": {
+    "stage/plain.glb": {
+      "sha": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972,
+      "matchesIntegrated": true
+    },
+    "stage/plain.ao.bin": {
+      "sha": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206,
+      "matchesIntegrated": true
+    },
+    "stage/plain.ao.json": {
+      "sha": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793,
+      "matchesIntegrated": true
+    },
+    "hybrid/project-side-rear-geometry-v4.glb": {
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "bytes": 20245304,
+      "matchesIntegrated": true
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308,
+      "matchesIntegrated": true
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "sha": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "bytes": 22511836,
+      "matchesIntegrated": true
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "sha": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832,
+      "matchesIntegrated": true
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "sha": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812,
+      "matchesIntegrated": true
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "sha": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "bytes": 233500,
+      "matchesIntegrated": true
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "sha": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576,
+      "matchesIntegrated": true
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "sha": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "bytes": 2488,
+      "matchesIntegrated": true
+    }
+  },
+  "generated": {
+    "barclay-maps.glb": {
+      "sha": "2eed3b47cf0411669c869e9c23bae7891e10d1ff03fc4553899008444205700f",
+      "matchesIntegrated": true
+    },
+    "heritage-depth.glb": {
+      "sha": "175fbc598a85037a06fd48c1b53f173d9f5ceb3e36979da6d164c70d52730c84",
+      "matchesIntegrated": true
+    },
+    "west-finish.glb": {
+      "sha": "cdedc749bdc0d13ac1759f10fd7639576d6af1525adff22fd24ce097a9a4fd3f",
+      "matchesIntegrated": true
+    },
+    "project-weathered-all-v3.glb": {
+      "sha": "3647dc3765715bdf90d41fe475f7e1233f2f9efebab3cdd2a4896479c1e0c0e1",
+      "matchesIntegrated": true
+    },
+    "project-side-rear-geometry-v4.glb": {
+      "sha": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+      "matchesIntegrated": true
+    },
+    "side-rear-geometry-overlay.glb": {
+      "sha": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "matchesIntegrated": true
+    }
+  },
+  "chunks": {
+    "Exterior": {
+      "file": "Exterior-D8f2U8Kh.js",
+      "sha": "d721b4a623c7a4c8780246985255ca8fd311be38dbdf9101244174192a7defa8",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": false,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "ThreeBarclayViewer": {
+      "file": "ThreeBarclayViewer-Bd6XRE3a.js",
+      "sha": "3f849c0e061d0289c5c00e70046304b783bfadcd04868d74a3918c8e5c1a30af",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": false,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "westCornerMasonryReview": {
+      "file": "westCornerMasonryReview-DpIsUir2.js",
+      "sha": "a7759374aa408bd184976decf0e692cde467866ebc873c605c50b23b27d86156",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": true,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "westCornerReviewManifest": {
+      "file": "westCornerReviewManifest-0V7LLWpJ.js",
+      "sha": "ef852131d792798c164e93525b8c470643e8fc46563cd4286b867a85187aaea8",
+      "integratedExact": true,
+      "integratedImportNamesNormalized": true,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "reviewTextureSpeed": {
+      "file": "reviewTextureSpeed-Bhhhb8HQ.js",
+      "sha": "e0dc3603f3c1b0a2179df897571abc4d9f6341d6c34436ebb4882b2d78e4eadb",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": true,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "nativeReplacement": {
+      "file": "nativeReplacement-B7YMGhvv.js",
+      "sha": "6588b3a1f5df47263148fd45cedf7a54c6ce9a7857c9d67ad195d1204c12db8d",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": true,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "GoogleMap3DSurroundings": {
+      "file": "GoogleMap3DSurroundings-C-L1dSDR.js",
+      "sha": "0941369f367c8ef91b73662746ca95f6bf1b3e815fb03766d47cc03b390716d3",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": true,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    },
+    "ThreeLowerGfViewer": {
+      "file": "ThreeLowerGfViewer-DbgWxObv.js",
+      "sha": "2f14afc787893e9fc6899311eb94d12144abbae4cac8367204c36fbb97d68143",
+      "integratedExact": false,
+      "integratedImportNamesNormalized": false,
+      "priorExteriorExact": true,
+      "priorExteriorImportNamesNormalized": true
+    }
+  },
+  "indexSHA": "d34ec613b6e14b8b90828c4a08dad2e371d23f8f9afd2c9a53b3fe0d649d5ed7"
+}
