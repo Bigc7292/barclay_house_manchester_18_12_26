@@ -1,0 +1,404 @@
+{
+  "basis": "05-A existing, PD-D nominal dimensions, 65-D graphical stations, old photo; not surveyed or confirmed actual installed",
+  "sourceWallSHA": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+  "sourceFixtureSHA": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+  "wall": {
+    "bytes": 570112,
+    "sha256": "9f11a472d0d11275d7a9b22f2adc0c0db4d634f5053d677dc736b1948727db78"
+  },
+  "glazing": {
+    "bytes": 2869036,
+    "sha256": "f0f1d86b412642a96395365a46d7cae7d65de54f6093d8faf219ea7ff9507e62"
+  },
+  "wallSplit": [
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "touched": [
+        0,
+        28
+      ],
+      "untouched": [
+        {
+          "oldOrdinal": 1,
+          "newOrdinal": 18
+        },
+        {
+          "oldOrdinal": 2,
+          "newOrdinal": 19
+        },
+        {
+          "oldOrdinal": 3,
+          "newOrdinal": 20
+        },
+        {
+          "oldOrdinal": 4,
+          "newOrdinal": 21
+        },
+        {
+          "oldOrdinal": 5,
+          "newOrdinal": 22
+        },
+        {
+          "oldOrdinal": 6,
+          "newOrdinal": 23
+        },
+        {
+          "oldOrdinal": 7,
+          "newOrdinal": 24
+        },
+        {
+          "oldOrdinal": 8,
+          "newOrdinal": 25
+        },
+        {
+          "oldOrdinal": 9,
+          "newOrdinal": 26
+        },
+        {
+          "oldOrdinal": 10,
+          "newOrdinal": 27
+        },
+        {
+          "oldOrdinal": 11,
+          "newOrdinal": 28
+        },
+        {
+          "oldOrdinal": 12,
+          "newOrdinal": 29
+        },
+        {
+          "oldOrdinal": 13,
+          "newOrdinal": 30
+        },
+        {
+          "oldOrdinal": 14,
+          "newOrdinal": 31
+        },
+        {
+          "oldOrdinal": 15,
+          "newOrdinal": 32
+        },
+        {
+          "oldOrdinal": 16,
+          "newOrdinal": 33
+        },
+        {
+          "oldOrdinal": 17,
+          "newOrdinal": 34
+        },
+        {
+          "oldOrdinal": 18,
+          "newOrdinal": 35
+        },
+        {
+          "oldOrdinal": 19,
+          "newOrdinal": 36
+        },
+        {
+          "oldOrdinal": 20,
+          "newOrdinal": 37
+        },
+        {
+          "oldOrdinal": 21,
+          "newOrdinal": 38
+        },
+        {
+          "oldOrdinal": 22,
+          "newOrdinal": 39
+        },
+        {
+          "oldOrdinal": 23,
+          "newOrdinal": 40
+        },
+        {
+          "oldOrdinal": 24,
+          "newOrdinal": 41
+        },
+        {
+          "oldOrdinal": 25,
+          "newOrdinal": 42
+        },
+        {
+          "oldOrdinal": 26,
+          "newOrdinal": 43
+        },
+        {
+          "oldOrdinal": 27,
+          "newOrdinal": 44
+        },
+        {
+          "oldOrdinal": 29,
+          "newOrdinal": 51
+        }
+      ],
+      "sourceTriangles": 30,
+      "resultTriangles": 52,
+      "newTriangles": 24,
+      "sourceVertices": 90,
+      "resultVertices": 154,
+      "removedArea": 27.70767000000001
+    },
+    {
+      "mesh": 1,
+      "primitive": 0,
+      "touched": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        8
+      ],
+      "untouched": [
+        {
+          "oldOrdinal": 5,
+          "newOrdinal": 52
+        },
+        {
+          "oldOrdinal": 6,
+          "newOrdinal": 53
+        },
+        {
+          "oldOrdinal": 7,
+          "newOrdinal": 54
+        },
+        {
+          "oldOrdinal": 9,
+          "newOrdinal": 71
+        },
+        {
+          "oldOrdinal": 10,
+          "newOrdinal": 72
+        },
+        {
+          "oldOrdinal": 11,
+          "newOrdinal": 73
+        },
+        {
+          "oldOrdinal": 12,
+          "newOrdinal": 74
+        },
+        {
+          "oldOrdinal": 13,
+          "newOrdinal": 75
+        },
+        {
+          "oldOrdinal": 14,
+          "newOrdinal": 76
+        },
+        {
+          "oldOrdinal": 15,
+          "newOrdinal": 77
+        },
+        {
+          "oldOrdinal": 16,
+          "newOrdinal": 78
+        },
+        {
+          "oldOrdinal": 17,
+          "newOrdinal": 79
+        },
+        {
+          "oldOrdinal": 18,
+          "newOrdinal": 80
+        },
+        {
+          "oldOrdinal": 19,
+          "newOrdinal": 81
+        },
+        {
+          "oldOrdinal": 20,
+          "newOrdinal": 82
+        },
+        {
+          "oldOrdinal": 21,
+          "newOrdinal": 83
+        }
+      ],
+      "sourceTriangles": 22,
+      "resultTriangles": 84,
+      "newTriangles": 68,
+      "sourceVertices": 66,
+      "resultVertices": 246,
+      "removedArea": 55.415339999999986
+    }
+  ],
+  "windows": [
+    {
+      "id": "W/FG/03",
+      "sY": [
+        7.186,
+        11.083,
+        2.888752427,
+        5.258752427
+      ],
+      "graphicOuterStroke_m": 0.053344660194174755,
+      "graphicBarStroke_m": 0.0355631067961165,
+      "rows": 3,
+      "columns": 7,
+      "roles": [
+        {
+          "mesh": 0,
+          "role": "frame",
+          "triangles": 48,
+          "area": 1.3945951484588395,
+          "rectangles": 24
+        },
+        {
+          "mesh": 1,
+          "role": "glass",
+          "triangles": 42,
+          "area": 7.841294851541162,
+          "rectangles": 21
+        }
+      ]
+    },
+    {
+      "id": "W/FG/04",
+      "sY": [
+        11.613,
+        15.51,
+        2.888752427,
+        5.258752427
+      ],
+      "graphicOuterStroke_m": 0.053344660194174755,
+      "graphicBarStroke_m": 0.0355631067961165,
+      "rows": 3,
+      "columns": 7,
+      "roles": [
+        {
+          "mesh": 2,
+          "role": "frame",
+          "triangles": 48,
+          "area": 1.394595148458834,
+          "rectangles": 24
+        },
+        {
+          "mesh": 3,
+          "role": "glass",
+          "triangles": 42,
+          "area": 7.841294851541168,
+          "rectangles": 21
+        }
+      ]
+    },
+    {
+      "id": "W/FG/05",
+      "sY": [
+        16.041,
+        19.938,
+        2.888752427,
+        5.258752427
+      ],
+      "graphicOuterStroke_m": 0.053344660194174755,
+      "graphicBarStroke_m": 0.0355631067961165,
+      "rows": 3,
+      "columns": 7,
+      "roles": [
+        {
+          "mesh": 4,
+          "role": "frame",
+          "triangles": 48,
+          "area": 1.39459514845888,
+          "rectangles": 24
+        },
+        {
+          "mesh": 5,
+          "role": "glass",
+          "triangles": 42,
+          "area": 7.84129485154112,
+          "rectangles": 21
+        }
+      ]
+    }
+  ],
+  "registerResiduals_m": [
+    0.112,
+    0.166,
+    0.219
+  ],
+  "slabClearances_m": [
+    0.7887524269999999,
+    0.3042475729999996
+  ],
+  "reveals": [
+    {
+      "id": "W/FG/03",
+      "reveals": [
+        {
+          "mesh": 2,
+          "role": "left",
+          "triangles": 2
+        },
+        {
+          "mesh": 3,
+          "role": "right",
+          "triangles": 2
+        },
+        {
+          "mesh": 4,
+          "role": "bottom",
+          "triangles": 2
+        },
+        {
+          "mesh": 5,
+          "role": "top",
+          "triangles": 2
+        }
+      ]
+    },
+    {
+      "id": "W/FG/04",
+      "reveals": [
+        {
+          "mesh": 6,
+          "role": "left",
+          "triangles": 2
+        },
+        {
+          "mesh": 7,
+          "role": "right",
+          "triangles": 2
+        },
+        {
+          "mesh": 8,
+          "role": "bottom",
+          "triangles": 2
+        },
+        {
+          "mesh": 9,
+          "role": "top",
+          "triangles": 2
+        }
+      ]
+    },
+    {
+      "id": "W/FG/05",
+      "reveals": [
+        {
+          "mesh": 10,
+          "role": "left",
+          "triangles": 2
+        },
+        {
+          "mesh": 11,
+          "role": "right",
+          "triangles": 2
+        },
+        {
+          "mesh": 12,
+          "role": "bottom",
+          "triangles": 2
+        },
+        {
+          "mesh": 13,
+          "role": "top",
+          "triangles": 2
+        }
+      ]
+    }
+  ],
+  "depth": "glass and graphic metal plane on existing backing n=0; modeled skin reveal n=0..0.06 only, source UV0 .5 repeats/m extended from outer seam; no unmeasured sash depth or sill geometry",
+  "protected": "existing shade source, first bay mesh0p1/mesh1p1, canonical and native untouched; review flag only"
+}
