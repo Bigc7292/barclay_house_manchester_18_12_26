@@ -1,0 +1,179 @@
+{
+  "status": "PASS_PACKED_ERODED_SUPPORT_NEUTRAL_STRUCTURAL_ONLY",
+  "sourceSHA": "619e5a00ba630ddd7a909dc8b2853f31e332cd5ac4e7e3b19405363b356a115f",
+  "candidateSHA": "449454f687c9f48e6467f1a495b04513cc1e9dcc92312cc8aac6e5f3e749cfed",
+  "candidateBytes": 23483448,
+  "candidatePrefix": 197736,
+  "oldRangeMargin": -1128,
+  "nextBounded64KiBRange": 262144,
+  "originalBinPrefixExact": true,
+  "originalAccessorsBufferViewsExact": true,
+  "allUnselectedGeometryDescriptorsExact": 157606,
+  "sourceDescriptorTriangles": 157633,
+  "candidateDescriptorTriangles": 157781,
+  "sourceActiveTriangles": 155053,
+  "candidateActiveTriangles": 155201,
+  "sourceSelectedTriangles": 27,
+  "insideTriangles": 84,
+  "outsideTriangles": 91,
+  "allOriginalMaterialsImagesTexturesSamplersNodesTransformsExact": true,
+  "outsideOriginalMaterial11Texture38": true,
+  "insidePrivateNeutralMaterial73Texture64": true,
+  "packedUnionSymDiffArea": 0.0,
+  "packedInsideOutsideOverlapArea": 0.0,
+  "packedOverlapArea": 0,
+  "packedOutsideOriginalSupportArea": 0.0,
+  "packedLeakInsideOutsideErodedSupport": 0.0,
+  "packedLeakOutsideInsideErodedSupport": 0.0,
+  "erodedScopeNoExpansion": true,
+  "originalSupportedArea": 18.218537918790513,
+  "erodedArea": 18.218057346855403,
+  "maxPerSourceTrianglePackedSymDiffArea": 1.6223695836206035e-06,
+  "maxPerSourceTriangleOverlapArea": 0,
+  "minPackedTriangleArea": 4.168684699834557e-05,
+  "maxUVInterpolationErrorAtPackedXY": 4.278020696718565e-08,
+  "maxBarycentricWeightOutsideByFloatRounding": 2.778769983669788e-06,
+  "sameSourceEdgeUVContinuityMaxError": 0.0,
+  "exactOppositeInteriorPairs": 245,
+  "exactSupportInterfaceEdgePairs": 75,
+  "adjacentRetainedTJunctionCount": 0,
+  "sourceNormalsExactConstant": true,
+  "perTrianglePackedCoverage": [
+    {
+      "sourceOrdinal": 184,
+      "packedSymDiffArea": 1.2320952321178639e-06,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 185,
+      "packedSymDiffArea": 1.584504585409592e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 186,
+      "packedSymDiffArea": 1.8774982397040067e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 188,
+      "packedSymDiffArea": 3.4510384481275126e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 190,
+      "packedSymDiffArea": 0.0,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 191,
+      "packedSymDiffArea": 3.186315317030915e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 193,
+      "packedSymDiffArea": 3.0962665374974294e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 194,
+      "packedSymDiffArea": 5.097596870956024e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 195,
+      "packedSymDiffArea": 8.76900685398141e-09,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 196,
+      "packedSymDiffArea": 5.355047212647358e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 307,
+      "packedSymDiffArea": 3.912246029358357e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 308,
+      "packedSymDiffArea": 1.6223695836206035e-06,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 309,
+      "packedSymDiffArea": 4.1058381436073765e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 310,
+      "packedSymDiffArea": 7.867351240857523e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 311,
+      "packedSymDiffArea": 5.018154124250551e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 314,
+      "packedSymDiffArea": 3.7426955415908406e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 442,
+      "packedSymDiffArea": 0.0,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 443,
+      "packedSymDiffArea": 1.3146249919579077e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 444,
+      "packedSymDiffArea": 1.3783107988274423e-09,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 445,
+      "packedSymDiffArea": 4.752331506097107e-08,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 446,
+      "packedSymDiffArea": 0.0,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 447,
+      "packedSymDiffArea": 9.221009733551e-09,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 448,
+      "packedSymDiffArea": 1.0461704391673265e-08,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 449,
+      "packedSymDiffArea": 1.632729862421911e-08,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 450,
+      "packedSymDiffArea": 1.8492201547815057e-08,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 451,
+      "packedSymDiffArea": 2.3497644718872834e-08,
+      "packedOverlapArea": 0
+    },
+    {
+      "sourceOrdinal": 452,
+      "packedSymDiffArea": 1.856229481234095e-08,
+      "packedOverlapArea": 0
+    }
+  ],
+  "noGainNoWestNoSDKNoRoute": true
+}

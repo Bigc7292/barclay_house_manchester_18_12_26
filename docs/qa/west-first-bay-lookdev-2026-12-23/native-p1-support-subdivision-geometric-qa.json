@@ -1,0 +1,1800 @@
+{
+  "status": "ANALYTIC_SUPPORT_SPLIT_CHECK",
+  "inputSHA": "619e5a00ba630ddd7a909dc8b2853f31e332cd5ac4e7e3b19405363b356a115f",
+  "sourceTriangles": 27,
+  "sourceArea": 43.8667474696727,
+  "insideAnalyticArea": 18.218537918790513,
+  "outsideAnalyticArea": 25.64820955088219,
+  "analyticUnionSymDiffArea": 4.493814717045075e-16,
+  "packedUnionSymDiffArea": 5.526504764929996e-07,
+  "packedInsideOutsideOverlapArea": 0.0,
+  "packedOverlapArea": 0,
+  "packedInsideOutsideScopeLeakArea": 4.36537501679785e-06,
+  "packedOutsideInsideScopeLeakArea": 3.402328436711599e-06,
+  "maxFloat32XYQuantization_m": 8.392333974427402e-07,
+  "maxUVInterpolationAtPackedXYError": 4.345317300424867e-08,
+  "minPackedTriangleArea_m2": 6.6063421400031075e-09,
+  "interiorEdgePairsOpposite": 254,
+  "supportInterfaceEdgePairs": 76,
+  "unmatchedInteriorEdges": [],
+  "nonManifoldOrWindingEdges": [],
+  "newPointsOnOriginalSelectedUnionBoundary": [
+    {
+      "xy": [
+        0.0,
+        6.349999904632568
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 447
+    },
+    {
+      "xy": [
+        0.0,
+        16.350000381469727
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 447
+    },
+    {
+      "xy": [
+        0.0,
+        16.799999237060547
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 447
+    },
+    {
+      "xy": [
+        0.0,
+        16.979999542236328
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 447
+    },
+    {
+      "xy": [
+        0.0,
+        17.440000534057617
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 447
+    },
+    {
+      "xy": [
+        0.0,
+        19.6200008392334
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 447
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        6.513000011444092
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 195
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        9.138071060180664
+      ],
+      "nearestOriginalEdgeError_m": 3.342103399310685e-07,
+      "sourceOrdinal": 190
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        10.437999725341797
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 190
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        12.428104400634766
+      ],
+      "nearestOriginalEdgeError_m": 2.2395441272896752e-07,
+      "sourceOrdinal": 442
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        13.727999687194824
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 442
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        15.75100040435791
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 443
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        17.60099983215332
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 445
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        18.301000595092773
+      ],
+      "nearestOriginalEdgeError_m": 0.0,
+      "sourceOrdinal": 184
+    }
+  ],
+  "adjacentUntouchedRetainedP1TJunctions": [
+    {
+      "xy": [
+        1.1770000457763672,
+        9.138071060180664
+      ],
+      "adjacentRetainedP1TriangleOrdinals": [
+        186
+      ]
+    },
+    {
+      "xy": [
+        1.1770000457763672,
+        12.428104400634766
+      ],
+      "adjacentRetainedP1TriangleOrdinals": [
+        425
+      ]
+    }
+  ],
+  "sourceNormalsExactlyConstant": [
+    0,
+    0,
+    1
+  ],
+  "sourceZFloat32": 0.4000000059604645,
+  "insideTriangles": 91,
+  "outsideTriangles": 92,
+  "triangleQA": [
+    {
+      "ordinal": 184,
+      "sourceArea": 1.479999630451175,
+      "insideDoubleArea": 0.6258574609554063,
+      "outsideDoubleArea": 0.854142169495771,
+      "triangles": {
+        "inside": 3,
+        "outside": 2
+      },
+      "analyticSymDiffArea": 2.400857290751901e-15,
+      "packedSymDiffArea": 1.7329076911209995e-06,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 185,
+      "sourceArea": 0.5886362818154112,
+      "insideDoubleArea": 0.3584069249254015,
+      "outsideDoubleArea": 0.23022935689000984,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 3.651592916931179e-16,
+      "packedSymDiffArea": 2.8330775764078e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 186,
+      "sourceArea": 0.5003407182476849,
+      "insideDoubleArea": 0.18758142489194113,
+      "outsideDoubleArea": 0.3127592933557436,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 2.718365896964281e-16,
+      "packedSymDiffArea": 3.10770273326353e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 188,
+      "sourceArea": 0.15172515025142275,
+      "insideDoubleArea": 0.027171001091394874,
+      "outsideDoubleArea": 0.12455414916002787,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 2.631087622079198e-16,
+      "packedSymDiffArea": 3.300510715194011e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 190,
+      "sourceArea": 1.1050001931190536,
+      "insideDoubleArea": 0.00012081542552817213,
+      "outsideDoubleArea": 1.1048793776935257,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 3.049657423294383e-16,
+      "packedSymDiffArea": 3.576207063815673e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 191,
+      "sourceArea": 0.0975000047683352,
+      "insideDoubleArea": 0.006244272798249982,
+      "outsideDoubleArea": 0.09125573197008495,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 4.222425360744797e-16,
+      "packedSymDiffArea": 3.123136689861094e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 193,
+      "sourceArea": 0.14925014925006508,
+      "insideDoubleArea": 0.005168262466956553,
+      "outsideDoubleArea": 0.14408188678310968,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 9.895513228275199e-16,
+      "packedSymDiffArea": 2.9998189160452757e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 194,
+      "sourceArea": 0.09750007629395441,
+      "insideDoubleArea": 0.002063729692455756,
+      "outsideDoubleArea": 0.09543634660149819,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 1.3422016319555863e-15,
+      "packedSymDiffArea": 5.098007022368727e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 195,
+      "sourceArea": 0.6375000178813934,
+      "insideDoubleArea": 0.020861314232021085,
+      "outsideDoubleArea": 0.6166387036493722,
+      "triangles": {
+        "inside": 2,
+        "outside": 3
+      },
+      "analyticSymDiffArea": 1.3877787807814457e-17,
+      "packedSymDiffArea": 4.8310084821423516e-08,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 196,
+      "sourceArea": 0.19687508940694443,
+      "insideDoubleArea": 0.0026920329604410514,
+      "outsideDoubleArea": 0.19418305644650344,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 1.0736040962494586e-15,
+      "packedSymDiffArea": 5.339140928680927e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 307,
+      "sourceArea": 0.5270003418922897,
+      "insideDoubleArea": 0.00018039805164824969,
+      "outsideDoubleArea": 0.5268199438406419,
+      "triangles": {
+        "inside": 1,
+        "outside": 4
+      },
+      "analyticSymDiffArea": 1.3061383571932872e-15,
+      "packedSymDiffArea": 1.0297078373382694e-06,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 308,
+      "sourceArea": 3.1155859953739764,
+      "insideDoubleArea": 0.17550617231140433,
+      "outsideDoubleArea": 2.9400798230625695,
+      "triangles": {
+        "inside": 2,
+        "outside": 3
+      },
+      "analyticSymDiffArea": 3.693117860137374e-15,
+      "packedSymDiffArea": 2.3336731570593704e-06,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 309,
+      "sourceArea": 4.304884936850499,
+      "insideDoubleArea": 0.1555878045067868,
+      "outsideDoubleArea": 4.149297132343714,
+      "triangles": {
+        "inside": 3,
+        "outside": 8
+      },
+      "analyticSymDiffArea": 1.0109101056254843e-15,
+      "packedSymDiffArea": 4.26774475328906e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 310,
+      "sourceArea": 0.6440280423462355,
+      "insideDoubleArea": 0.23569148300092374,
+      "outsideDoubleArea": 0.40833655934531166,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 2.4325159941884777e-15,
+      "packedSymDiffArea": 9.027995452742799e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 311,
+      "sourceArea": 1.8612396736091341,
+      "insideDoubleArea": 0.3259274635674472,
+      "outsideDoubleArea": 1.5353122100416867,
+      "triangles": {
+        "inside": 5,
+        "outside": 6
+      },
+      "analyticSymDiffArea": 1.7828620524351635e-15,
+      "packedSymDiffArea": 8.7845483340461e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 314,
+      "sourceArea": 10.491868102724709,
+      "insideDoubleArea": 0.31348680799171524,
+      "outsideDoubleArea": 10.178381294732993,
+      "triangles": {
+        "inside": 4,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 8.518169893403926e-16,
+      "packedSymDiffArea": 6.497648296817111e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 442,
+      "sourceArea": 0.753408705104448,
+      "insideDoubleArea": 0.00012081379572133,
+      "outsideDoubleArea": 0.7532878913087269,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 1.444157293750692e-16,
+      "packedSymDiffArea": 1.950297701114323e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 443,
+      "sourceArea": 1.0721588394858372,
+      "insideDoubleArea": 0.40196026183803235,
+      "outsideDoubleArea": 0.6701985776478048,
+      "triangles": {
+        "inside": 5,
+        "outside": 6
+      },
+      "analyticSymDiffArea": 0.0,
+      "packedSymDiffArea": 5.039389620684759e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 444,
+      "sourceArea": 0.35941787196429686,
+      "insideDoubleArea": 0.35653029195871033,
+      "outsideDoubleArea": 0.002887580005586491,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 2.7755575615628914e-17,
+      "packedSymDiffArea": 8.637332484795479e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 445,
+      "sourceArea": 1.2613632562485577,
+      "insideDoubleArea": 0.8223703995645619,
+      "outsideDoubleArea": 0.43899285668399574,
+      "triangles": {
+        "inside": 10,
+        "outside": 5
+      },
+      "analyticSymDiffArea": 0.0,
+      "packedSymDiffArea": 4.369038592655708e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 446,
+      "sourceArea": 0.15172502967118362,
+      "insideDoubleArea": 0.15172502967118362,
+      "outsideDoubleArea": 0.0,
+      "triangles": {
+        "inside": 1,
+        "outside": 0
+      },
+      "analyticSymDiffArea": 0.0,
+      "packedSymDiffArea": 0.0,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 447,
+      "sourceArea": 7.197591833020084,
+      "insideDoubleArea": 7.176541565996012,
+      "outsideDoubleArea": 0.021050267024070937,
+      "triangles": {
+        "inside": 7,
+        "outside": 2
+      },
+      "analyticSymDiffArea": 6.938893903907228e-17,
+      "packedSymDiffArea": 4.899676193659275e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 448,
+      "sourceArea": 1.5446902389747947,
+      "insideDoubleArea": 1.3344176758541395,
+      "outsideDoubleArea": 0.2102725631206554,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 1.3877787807814457e-17,
+      "packedSymDiffArea": 1.0090254320971326e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 449,
+      "sourceArea": 0.7649897028834403,
+      "insideDoubleArea": 0.748283549267095,
+      "outsideDoubleArea": 0.016706153616345157,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 0.0,
+      "packedSymDiffArea": 1.0956559393093812e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 450,
+      "sourceArea": 2.876455492622796,
+      "insideDoubleArea": 2.8659438702006272,
+      "outsideDoubleArea": 0.010511622422169062,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 1.1102230246251565e-16,
+      "packedSymDiffArea": 1.1837044855411705e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 451,
+      "sourceArea": 1.1710229537245596,
+      "insideDoubleArea": 1.1580732502919426,
+      "outsideDoubleArea": 0.012949703432616866,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 0.0,
+      "packedSymDiffArea": 1.2297113549664118e-07,
+      "packedOverlapArea": 0
+    },
+    {
+      "ordinal": 452,
+      "sourceArea": 0.7649891416904211,
+      "insideDoubleArea": 0.760023841482766,
+      "outsideDoubleArea": 0.0049653002076554265,
+      "triangles": {
+        "inside": 2,
+        "outside": 1
+      },
+      "analyticSymDiffArea": 5.551115123125783e-17,
+      "packedSymDiffArea": 1.2919170622183174e-07,
+      "packedOverlapArea": 0
+    }
+  ],
+  "rows": [
+    {
+      "sourceOrdinal": 184,
+      "role": "inside",
+      "firstVertex": 0,
+      "doubleArea": 0.14348592139682143,
+      "packedArea": 0.14348601128631344
+    },
+    {
+      "sourceOrdinal": 184,
+      "role": "inside",
+      "firstVertex": 3,
+      "doubleArea": 0.06788012142091904,
+      "packedArea": 0.0678801855921165
+    },
+    {
+      "sourceOrdinal": 184,
+      "role": "inside",
+      "firstVertex": 6,
+      "doubleArea": 0.4144914181376659,
+      "packedArea": 0.41449171551468567
+    },
+    {
+      "sourceOrdinal": 184,
+      "role": "outside",
+      "firstVertex": 0,
+      "doubleArea": 0.01751422552863518,
+      "packedArea": 0.01751413406196889
+    },
+    {
+      "sourceOrdinal": 184,
+      "role": "outside",
+      "firstVertex": 3,
+      "doubleArea": 0.8366279439671359,
+      "packedArea": 0.8366284590190389
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "inside",
+      "firstVertex": 9,
+      "doubleArea": 0.13362607632196485,
+      "packedArea": 0.13362636052238486
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "inside",
+      "firstVertex": 12,
+      "doubleArea": 0.09723293847474333,
+      "packedArea": 0.09723314745997413
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "inside",
+      "firstVertex": 15,
+      "doubleArea": 0.08118796833008929,
+      "packedArea": 0.08118779277674548
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "inside",
+      "firstVertex": 18,
+      "doubleArea": 0.04635994179860398,
+      "packedArea": 0.04635982644413161
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "outside",
+      "firstVertex": 6,
+      "doubleArea": 0.05122722804545406,
+      "packedArea": 0.05122705811800188
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "outside",
+      "firstVertex": 9,
+      "doubleArea": 0.046769077954658476,
+      "packedArea": 0.04676892144516387
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "outside",
+      "firstVertex": 12,
+      "doubleArea": 0.038047671577073346,
+      "packedArea": 0.03804773582487542
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "outside",
+      "firstVertex": 15,
+      "doubleArea": 0.032475187332035714,
+      "packedArea": 0.03247525475853763
+    },
+    {
+      "sourceOrdinal": 185,
+      "role": "outside",
+      "firstVertex": 18,
+      "doubleArea": 0.06171019198078825,
+      "packedArea": 0.061710234668225894
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "inside",
+      "firstVertex": 21,
+      "doubleArea": 0.010826944597434062,
+      "packedArea": 0.010826951959870712
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "inside",
+      "firstVertex": 24,
+      "doubleArea": 0.041761104268339115,
+      "packedArea": 0.041761202255656826
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "inside",
+      "firstVertex": 27,
+      "doubleArea": 0.052694780325564565,
+      "packedArea": 0.052694651585170504
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "inside",
+      "firstVertex": 30,
+      "doubleArea": 0.0822985957006034,
+      "packedArea": 0.08229838541706158
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "outside",
+      "firstVertex": 21,
+      "doubleArea": 0.0037894266585220986,
+      "packedArea": 0.00378940849486753
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "outside",
+      "firstVertex": 24,
+      "doubleArea": 0.016341301670219598,
+      "packedArea": 0.016341332484444138
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "outside",
+      "firstVertex": 27,
+      "doubleArea": 0.021077912130225827,
+      "packedArea": 0.021077949973914656
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "outside",
+      "firstVertex": 30,
+      "doubleArea": 0.1620021516821684,
+      "packedArea": 0.16200225485238207
+    },
+    {
+      "sourceOrdinal": 186,
+      "role": "outside",
+      "firstVertex": 33,
+      "doubleArea": 0.1095485012146077,
+      "packedArea": 0.1095485696656624
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "inside",
+      "firstVertex": 33,
+      "doubleArea": 0.001568273210648748,
+      "packedArea": 0.0015683207948313793
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "inside",
+      "firstVertex": 36,
+      "doubleArea": 0.006049058483837355,
+      "packedArea": 0.006049057174777772
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "inside",
+      "firstVertex": 39,
+      "doubleArea": 0.007632791650673942,
+      "packedArea": 0.007632742782561763
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "inside",
+      "firstVertex": 42,
+      "doubleArea": 0.011920877746234829,
+      "packedArea": 0.011920833073645554
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "outside",
+      "firstVertex": 36,
+      "doubleArea": 0.0005488950514891188,
+      "packedArea": 0.000548908701603068
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "outside",
+      "firstVertex": 39,
+      "doubleArea": 0.0023670228849798267,
+      "packedArea": 0.0023670212822253234
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "outside",
+      "firstVertex": 42,
+      "doubleArea": 0.0030531166602695767,
+      "packedArea": 0.0030531100537700695
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "outside",
+      "firstVertex": 45,
+      "doubleArea": 0.015868002110429952,
+      "packedArea": 0.015867993106098766
+    },
+    {
+      "sourceOrdinal": 188,
+      "role": "outside",
+      "firstVertex": 48,
+      "doubleArea": 0.1027171124528594,
+      "packedArea": 0.10271700018165575
+    },
+    {
+      "sourceOrdinal": 190,
+      "role": "inside",
+      "firstVertex": 45,
+      "doubleArea": 6.040606150136013e-05,
+      "packedArea": 6.043579332981608e-05
+    },
+    {
+      "sourceOrdinal": 190,
+      "role": "inside",
+      "firstVertex": 48,
+      "doubleArea": 6.040936402681201e-05,
+      "packedArea": 6.0439118669819436e-05
+    },
+    {
+      "sourceOrdinal": 190,
+      "role": "outside",
+      "firstVertex": 51,
+      "doubleArea": 1.1048793776935257,
+      "packedArea": 1.1048789605863476
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "inside",
+      "firstVertex": 51,
+      "doubleArea": 0.0003604109291570985,
+      "packedArea": 0.0003603847644626512
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "inside",
+      "firstVertex": 54,
+      "doubleArea": 0.0013901575145721238,
+      "packedArea": 0.0013901573590828775
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "inside",
+      "firstVertex": 57,
+      "doubleArea": 0.0017541213560256258,
+      "packedArea": 0.0017541065906243603
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "inside",
+      "firstVertex": 60,
+      "doubleArea": 0.0027395829984951338,
+      "packedArea": 0.0027396013206271164
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "outside",
+      "firstVertex": 54,
+      "doubleArea": 0.0001261436936967707,
+      "packedArea": 0.00012613384569704067
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "outside",
+      "firstVertex": 57,
+      "doubleArea": 0.000543974679615177,
+      "packedArea": 0.0005439743681563414
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "outside",
+      "firstVertex": 60,
+      "doubleArea": 0.0007016485424102503,
+      "packedArea": 0.0007016456102064694
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "outside",
+      "firstVertex": 63,
+      "doubleArea": 0.01596263884224444,
+      "packedArea": 0.015962788517072113
+    },
+    {
+      "sourceOrdinal": 191,
+      "role": "outside",
+      "firstVertex": 66,
+      "doubleArea": 0.07392132621211832,
+      "packedArea": 0.07392132712357125
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "inside",
+      "firstVertex": 63,
+      "doubleArea": 0.0002983050769924095,
+      "packedArea": 0.0002983099693665281
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "inside",
+      "firstVertex": 66,
+      "doubleArea": 0.0011506061855167426,
+      "packedArea": 0.0011506320013268123
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "inside",
+      "firstVertex": 69,
+      "doubleArea": 0.001451851938527635,
+      "packedArea": 0.001451876047440237
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "inside",
+      "firstVertex": 72,
+      "doubleArea": 0.0022674992659197668,
+      "packedArea": 0.0022674800904951553
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "outside",
+      "firstVertex": 69,
+      "doubleArea": 0.00010440666810056687,
+      "packedArea": 0.0001044078089762479
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "outside",
+      "firstVertex": 72,
+      "doubleArea": 0.00045023720302828904,
+      "packedArea": 0.0004502470974330208
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "outside",
+      "firstVertex": 75,
+      "doubleArea": 0.000580740775411054,
+      "packedArea": 0.0005807528805235052
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "outside",
+      "firstVertex": 78,
+      "doubleArea": 0.01976251355612933,
+      "packedArea": 0.019762398612215293
+    },
+    {
+      "sourceOrdinal": 193,
+      "role": "outside",
+      "firstVertex": 81,
+      "doubleArea": 0.12318398858044043,
+      "packedArea": 0.123183930678465
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "inside",
+      "firstVertex": 75,
+      "doubleArea": 0.00011911566967341546,
+      "packedArea": 0.00011910464218090056
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "inside",
+      "firstVertex": 78,
+      "doubleArea": 0.00045944650925835523,
+      "packedArea": 0.00045941928738102433
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "inside",
+      "firstVertex": 81,
+      "doubleArea": 0.0005797364150418418,
+      "packedArea": 0.0005797311821424955
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "inside",
+      "firstVertex": 84,
+      "doubleArea": 0.0009054310984821443,
+      "packedArea": 0.0009054578165432758
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "outside",
+      "firstVertex": 84,
+      "doubleArea": 4.1690440922282696e-05,
+      "packedArea": 4.168635314272251e-05
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "outside",
+      "firstVertex": 87,
+      "doubleArea": 0.0001797834166663123,
+      "packedArea": 0.00017977268180402461
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "outside",
+      "firstVertex": 90,
+      "doubleArea": 0.00023189456601673672,
+      "packedArea": 0.00023189345574792242
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "outside",
+      "firstVertex": 93,
+      "doubleArea": 0.011895353117578944,
+      "packedArea": 0.01189573515353004
+    },
+    {
+      "sourceOrdinal": 194,
+      "role": "outside",
+      "firstVertex": 96,
+      "doubleArea": 0.08308762506031393,
+      "packedArea": 0.08308767107268977
+    },
+    {
+      "sourceOrdinal": 195,
+      "role": "inside",
+      "firstVertex": 87,
+      "doubleArea": 7.574404294613629e-06,
+      "packedArea": 7.578139502584236e-06
+    },
+    {
+      "sourceOrdinal": 195,
+      "role": "inside",
+      "firstVertex": 90,
+      "doubleArea": 0.020853739827726474,
+      "packedArea": 0.020853757456734456
+    },
+    {
+      "sourceOrdinal": 195,
+      "role": "outside",
+      "firstVertex": 99,
+      "doubleArea": 0.07509904405388307,
+      "packedArea": 0.07509905140022965
+    },
+    {
+      "sourceOrdinal": 195,
+      "role": "outside",
+      "firstVertex": 102,
+      "doubleArea": 0.13854243920940681,
+      "packedArea": 0.13854251653651772
+    },
+    {
+      "sourceOrdinal": 195,
+      "role": "outside",
+      "firstVertex": 105,
+      "doubleArea": 0.4029972203860824,
+      "packedArea": 0.4029970660383242
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "inside",
+      "firstVertex": 93,
+      "doubleArea": 0.00015538047935158367,
+      "packedArea": 0.0001554063333060185
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "inside",
+      "firstVertex": 96,
+      "doubleArea": 0.0005993251688942236,
+      "packedArea": 0.0005993617583044397
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "inside",
+      "firstVertex": 99,
+      "doubleArea": 0.0007562373809738331,
+      "packedArea": 0.0007562200864867918
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "inside",
+      "firstVertex": 102,
+      "doubleArea": 0.0011810899312214111,
+      "packedArea": 0.0011810809139660705
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "outside",
+      "firstVertex": 108,
+      "doubleArea": 5.438311107718952e-05,
+      "packedArea": 5.439186224975856e-05
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "outside",
+      "firstVertex": 111,
+      "doubleArea": 0.00023451854434991277,
+      "packedArea": 0.00023453275389329065
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "outside",
+      "firstVertex": 114,
+      "doubleArea": 0.0003024949523895332,
+      "packedArea": 0.0003024893167093978
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "outside",
+      "firstVertex": 117,
+      "doubleArea": 0.018928935852533104,
+      "packedArea": 0.01892884047572352
+    },
+    {
+      "sourceOrdinal": 196,
+      "role": "outside",
+      "firstVertex": 120,
+      "doubleArea": 0.17466272398615365,
+      "packedArea": 0.17466278181638017
+    },
+    {
+      "sourceOrdinal": 307,
+      "role": "inside",
+      "firstVertex": 105,
+      "doubleArea": 0.00018039805164824969,
+      "packedArea": 0.00018042531564788078
+    },
+    {
+      "sourceOrdinal": 307,
+      "role": "outside",
+      "firstVertex": 123,
+      "doubleArea": 0.017130558140233492,
+      "packedArea": 0.017133118187757646
+    },
+    {
+      "sourceOrdinal": 307,
+      "role": "outside",
+      "firstVertex": 126,
+      "doubleArea": 0.004045087571292812,
+      "packedArea": 0.004045073278575728
+    },
+    {
+      "sourceOrdinal": 307,
+      "role": "outside",
+      "firstVertex": 129,
+      "doubleArea": 0.4271802367878269,
+      "packedArea": 0.42718075711263737
+    },
+    {
+      "sourceOrdinal": 307,
+      "role": "outside",
+      "firstVertex": 132,
+      "doubleArea": 0.07846406134128858,
+      "packedArea": 0.07846102539588173
+    },
+    {
+      "sourceOrdinal": 308,
+      "role": "inside",
+      "firstVertex": 108,
+      "doubleArea": 0.16527257934543885,
+      "packedArea": 0.16527267601182416
+    },
+    {
+      "sourceOrdinal": 308,
+      "role": "inside",
+      "firstVertex": 111,
+      "doubleArea": 0.010233592965965477,
+      "packedArea": 0.010233589722702163
+    },
+    {
+      "sourceOrdinal": 308,
+      "role": "outside",
+      "firstVertex": 135,
+      "doubleArea": 0.37674405338938294,
+      "packedArea": 0.37674329200945067
+    },
+    {
+      "sourceOrdinal": 308,
+      "role": "outside",
+      "firstVertex": 138,
+      "doubleArea": 2.4991392425727694,
+      "packedArea": 2.4991388865209956
+    },
+    {
+      "sourceOrdinal": 308,
+      "role": "outside",
+      "firstVertex": 141,
+      "doubleArea": 0.0641965271004171,
+      "packedArea": 0.06419618974547348
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "inside",
+      "firstVertex": 114,
+      "doubleArea": 0.039067756889644964,
+      "packedArea": 0.03906785805429536
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "inside",
+      "firstVertex": 117,
+      "doubleArea": 0.11541295298937931,
+      "packedArea": 0.11541322081916405
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "inside",
+      "firstVertex": 120,
+      "doubleArea": 0.0011070946277624985,
+      "packedArea": 0.001107084123759705
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 144,
+      "doubleArea": 0.019858187848298788,
+      "packedArea": 0.019858059810758277
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 147,
+      "doubleArea": 0.015287383130730586,
+      "packedArea": 0.015287415673810756
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 150,
+      "doubleArea": 0.21602308957667293,
+      "packedArea": 0.21602299111600587
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 153,
+      "doubleArea": 0.06452867889404283,
+      "packedArea": 0.06452877971423732
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 156,
+      "doubleArea": 0.0035974759774631813,
+      "packedArea": 0.0035974706606793916
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 159,
+      "doubleArea": 1.611597988898664,
+      "packedArea": 1.6115972387417514
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 162,
+      "doubleArea": 1.8047078358227095,
+      "packedArea": 1.8047074366081688
+    },
+    {
+      "sourceOrdinal": 309,
+      "role": "outside",
+      "firstVertex": 165,
+      "doubleArea": 0.4136964921951301,
+      "packedArea": 0.4136973622453297
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "inside",
+      "firstVertex": 123,
+      "doubleArea": 0.044512043594985375,
+      "packedArea": 0.044512039482469845
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "inside",
+      "firstVertex": 126,
+      "doubleArea": 0.007932820685232685,
+      "packedArea": 0.007932780008559348
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "inside",
+      "firstVertex": 129,
+      "doubleArea": 0.1060670153187545,
+      "packedArea": 0.10606723528258044
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "inside",
+      "firstVertex": 132,
+      "doubleArea": 0.0771796034019512,
+      "packedArea": 0.07717975329683213
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "outside",
+      "firstVertex": 168,
+      "doubleArea": 0.09778061990804349,
+      "packedArea": 0.09778053402169462
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "outside",
+      "firstVertex": 171,
+      "doubleArea": 0.03020071437467645,
+      "packedArea": 0.030200759115359688
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "outside",
+      "firstVertex": 174,
+      "doubleArea": 0.02577750007361592,
+      "packedArea": 0.02577757437393302
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "outside",
+      "firstVertex": 177,
+      "doubleArea": 0.2174543083295781,
+      "packedArea": 0.2174543128194273
+    },
+    {
+      "sourceOrdinal": 310,
+      "role": "outside",
+      "firstVertex": 180,
+      "doubleArea": 0.037123416659397744,
+      "packedArea": 0.03712329046038576
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "inside",
+      "firstVertex": 135,
+      "doubleArea": 0.03221375571728535,
+      "packedArea": 0.03221360520797134
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "inside",
+      "firstVertex": 138,
+      "doubleArea": 0.0936328263118238,
+      "packedArea": 0.09363256722690494
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "inside",
+      "firstVertex": 141,
+      "doubleArea": 0.10663770528625263,
+      "packedArea": 0.10663749122113586
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "inside",
+      "firstVertex": 144,
+      "doubleArea": 0.01923828919517226,
+      "packedArea": 0.019238360877352534
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "inside",
+      "firstVertex": 147,
+      "doubleArea": 0.07420488705691315,
+      "packedArea": 0.07420504357105528
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "outside",
+      "firstVertex": 183,
+      "doubleArea": 1.260049270269483,
+      "packedArea": 1.260049270407535
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "outside",
+      "firstVertex": 186,
+      "doubleArea": 0.04368288947876477,
+      "packedArea": 0.04368267168274542
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "outside",
+      "firstVertex": 189,
+      "doubleArea": 0.15835683063483103,
+      "packedArea": 0.15835696008696232
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "outside",
+      "firstVertex": 192,
+      "doubleArea": 0.02903669493531374,
+      "packedArea": 0.029036742802418303
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "outside",
+      "firstVertex": 195,
+      "doubleArea": 0.037453130524729525,
+      "packedArea": 0.0374531856377871
+    },
+    {
+      "sourceOrdinal": 311,
+      "role": "outside",
+      "firstVertex": 198,
+      "doubleArea": 0.00673339419856465,
+      "packedArea": 0.00673338243359467
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "inside",
+      "firstVertex": 150,
+      "doubleArea": 0.08806372214947156,
+      "packedArea": 0.08806351081216235
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "inside",
+      "firstVertex": 153,
+      "doubleArea": 0.13753773372414158,
+      "packedArea": 0.13753737400315913
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "inside",
+      "firstVertex": 156,
+      "doubleArea": 0.018094031986951652,
+      "packedArea": 0.018094035061039904
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "inside",
+      "firstVertex": 159,
+      "doubleArea": 0.06979132013115046,
+      "packedArea": 0.06979148177060779
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "outside",
+      "firstVertex": 201,
+      "doubleArea": 9.308126630167234,
+      "packedArea": 9.308126850793997
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "outside",
+      "firstVertex": 204,
+      "doubleArea": 0.8013866241049221,
+      "packedArea": 0.8013866827540141
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "outside",
+      "firstVertex": 207,
+      "doubleArea": 0.02730964700784139,
+      "packedArea": 0.027309697676173528
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "outside",
+      "firstVertex": 210,
+      "doubleArea": 0.03522548885978863,
+      "packedArea": 0.03522555362997082
+    },
+    {
+      "sourceOrdinal": 314,
+      "role": "outside",
+      "firstVertex": 213,
+      "doubleArea": 0.006332904593208687,
+      "packedArea": 0.006332871007543872
+    },
+    {
+      "sourceOrdinal": 442,
+      "role": "inside",
+      "firstVertex": 162,
+      "doubleArea": 6.0404476010556824e-05,
+      "packedArea": 6.043424150448118e-05
+    },
+    {
+      "sourceOrdinal": 442,
+      "role": "inside",
+      "firstVertex": 165,
+      "doubleArea": 6.0409319710773166e-05,
+      "packedArea": 6.0439074331952725e-05
+    },
+    {
+      "sourceOrdinal": 442,
+      "role": "outside",
+      "firstVertex": 216,
+      "doubleArea": 0.7532878913087269,
+      "packedArea": 0.7532880268183817
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "inside",
+      "firstVertex": 168,
+      "doubleArea": 6.583164266639628e-09,
+      "packedArea": 6.6063421400031075e-09
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "inside",
+      "firstVertex": 171,
+      "doubleArea": 0.1763541595549152,
+      "packedArea": 0.1763536945317128
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "inside",
+      "firstVertex": 174,
+      "doubleArea": 0.11291740300226871,
+      "packedArea": 0.11291709138106398
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "inside",
+      "firstVertex": 177,
+      "doubleArea": 0.08948809372301512,
+      "packedArea": 0.08948827488029565
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "inside",
+      "firstVertex": 180,
+      "doubleArea": 0.023200598974668963,
+      "packedArea": 0.02320067401274173
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "outside",
+      "firstVertex": 219,
+      "doubleArea": 8.209686195587963e-05,
+      "packedArea": 8.234534448092745e-05
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "outside",
+      "firstVertex": 222,
+      "doubleArea": 0.2347468228071005,
+      "packedArea": 0.23474695029921122
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "outside",
+      "firstVertex": 225,
+      "doubleArea": 0.3470654154497522,
+      "packedArea": 0.3470654585452735
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "outside",
+      "firstVertex": 228,
+      "doubleArea": 0.045166961200907484,
+      "packedArea": 0.04516702799492123
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "outside",
+      "firstVertex": 231,
+      "doubleArea": 0.03501708015248406,
+      "packedArea": 0.035017134907320724
+    },
+    {
+      "sourceOrdinal": 443,
+      "role": "outside",
+      "firstVertex": 234,
+      "doubleArea": 0.0081202011756047,
+      "packedArea": 0.008120182994844072
+    },
+    {
+      "sourceOrdinal": 444,
+      "role": "inside",
+      "firstVertex": 183,
+      "doubleArea": 0.332873689100011,
+      "packedArea": 0.3328736878530094
+    },
+    {
+      "sourceOrdinal": 444,
+      "role": "inside",
+      "firstVertex": 186,
+      "doubleArea": 0.023656602858699357,
+      "packedArea": 0.02365661380963502
+    },
+    {
+      "sourceOrdinal": 444,
+      "role": "outside",
+      "firstVertex": 237,
+      "doubleArea": 0.002887580005586491,
+      "packedArea": 0.0028875644531467515
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 189,
+      "doubleArea": 0.012082466950725082,
+      "packedArea": 0.012082430556574764
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 192,
+      "doubleArea": 0.2548226052498525,
+      "packedArea": 0.2548231207090339
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 195,
+      "doubleArea": 0.15481612101184045,
+      "packedArea": 0.15481571820453155
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 198,
+      "doubleArea": 2.7828170155732144e-05,
+      "packedArea": 2.7841874725709204e-05
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 201,
+      "doubleArea": 0.03452137013435371,
+      "packedArea": 0.03452145509561433
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 204,
+      "doubleArea": 0.1854157021921652,
+      "packedArea": 0.1854160968787255
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 207,
+      "doubleArea": 0.08839410839756079,
+      "packedArea": 0.0883938776563582
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 210,
+      "doubleArea": 0.013508362226486189,
+      "packedArea": 0.013508389248727326
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 213,
+      "doubleArea": 0.04501092966520688,
+      "packedArea": 0.04501100061855823
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "inside",
+      "firstVertex": 216,
+      "doubleArea": 0.033770905566215474,
+      "packedArea": 0.03377082998201786
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "outside",
+      "firstVertex": 240,
+      "doubleArea": 0.11763447224602694,
+      "packedArea": 0.11763445504061565
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "outside",
+      "firstVertex": 243,
+      "doubleArea": 0.06192644840473618,
+      "packedArea": 0.061926549760300986
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "outside",
+      "firstVertex": 246,
+      "doubleArea": 0.07255397042302092,
+      "packedArea": 0.07255409143908764
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "outside",
+      "firstVertex": 249,
+      "doubleArea": 0.08918781885673402,
+      "packedArea": 0.0891875111187801
+    },
+    {
+      "sourceOrdinal": 445,
+      "role": "outside",
+      "firstVertex": 252,
+      "doubleArea": 0.0976901467534777,
+      "packedArea": 0.09768981901743246
+    },
+    {
+      "sourceOrdinal": 446,
+      "role": "inside",
+      "firstVertex": 219,
+      "doubleArea": 0.15172502967118362,
+      "packedArea": 0.15172502967118362
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 222,
+      "doubleArea": 0.2546014770561346,
+      "packedArea": 0.2546014944422952
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 225,
+      "doubleArea": 0.08266607939275675,
+      "packedArea": 0.0826660948486051
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 228,
+      "doubleArea": 5.1663860723682,
+      "packedArea": 5.166386308145903
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 231,
+      "doubleArea": 1.1132235751059776,
+      "packedArea": 1.1132237517643375
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 234,
+      "doubleArea": 0.2310540944337841,
+      "packedArea": 0.23105350683283632
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 237,
+      "doubleArea": 0.2361886298656468,
+      "packedArea": 0.23618913911980144
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "inside",
+      "firstVertex": 240,
+      "doubleArea": 0.09242163777351364,
+      "packedArea": 0.09242179446709997
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "outside",
+      "firstVertex": 255,
+      "doubleArea": 0.006105160612244114,
+      "packedArea": 0.006105129075137938
+    },
+    {
+      "sourceOrdinal": 447,
+      "role": "outside",
+      "firstVertex": 258,
+      "doubleArea": 0.014945106411826822,
+      "packedArea": 0.014945104291687272
+    },
+    {
+      "sourceOrdinal": 448,
+      "role": "inside",
+      "firstVertex": 243,
+      "doubleArea": 0.05838914968186751,
+      "packedArea": 0.05838918231710011
+    },
+    {
+      "sourceOrdinal": 448,
+      "role": "inside",
+      "firstVertex": 246,
+      "doubleArea": 1.276028526172272,
+      "packedArea": 1.276028528915372
+    },
+    {
+      "sourceOrdinal": 448,
+      "role": "outside",
+      "firstVertex": 261,
+      "doubleArea": 0.2102725631206554,
+      "packedArea": 0.21027252345994896
+    },
+    {
+      "sourceOrdinal": 449,
+      "role": "inside",
+      "firstVertex": 249,
+      "doubleArea": 0.07934710292248348,
+      "packedArea": 0.07934710221403307
+    },
+    {
+      "sourceOrdinal": 449,
+      "role": "inside",
+      "firstVertex": 252,
+      "doubleArea": 0.6689364463446116,
+      "packedArea": 0.6689364461071818
+    },
+    {
+      "sourceOrdinal": 449,
+      "role": "outside",
+      "firstVertex": 264,
+      "doubleArea": 0.016706153616345157,
+      "packedArea": 0.016706150181548196
+    },
+    {
+      "sourceOrdinal": 450,
+      "role": "inside",
+      "firstVertex": 255,
+      "doubleArea": 0.13212052547644448,
+      "packedArea": 0.13212052986690015
+    },
+    {
+      "sourceOrdinal": 450,
+      "role": "inside",
+      "firstVertex": 258,
+      "doubleArea": 2.733823344724182,
+      "packedArea": 2.733823349845034
+    },
+    {
+      "sourceOrdinal": 450,
+      "role": "outside",
+      "firstVertex": 267,
+      "doubleArea": 0.010511622422169062,
+      "packedArea": 0.01051162092782576
+    },
+    {
+      "sourceOrdinal": 451,
+      "role": "inside",
+      "firstVertex": 261,
+      "doubleArea": 0.09018464243249888,
+      "packedArea": 0.09018463922387632
+    },
+    {
+      "sourceOrdinal": 451,
+      "role": "inside",
+      "firstVertex": 264,
+      "doubleArea": 1.0678886078594438,
+      "packedArea": 1.067888604909914
+    },
+    {
+      "sourceOrdinal": 451,
+      "role": "outside",
+      "firstVertex": 270,
+      "doubleArea": 0.012949703432616866,
+      "packedArea": 0.01294970056590472
+    },
+    {
+      "sourceOrdinal": 452,
+      "role": "inside",
+      "firstVertex": 267,
+      "doubleArea": 0.051412431832282966,
+      "packedArea": 0.051412436249238525
+    },
+    {
+      "sourceOrdinal": 452,
+      "role": "inside",
+      "firstVertex": 270,
+      "doubleArea": 0.7086114096504826,
+      "packedArea": 0.708611408495841
+    },
+    {
+      "sourceOrdinal": 452,
+      "role": "outside",
+      "firstVertex": 273,
+      "doubleArea": 0.0049653002076554265,
+      "packedArea": 0.004965299749635221
+    }
+  ],
+  "passPackedTopology": false
+}
