@@ -39,6 +39,12 @@ import {
   type WalkWayPoint,
 } from '../data/barclayGeo';
 import { emitGmpQuotaExceededIfMatched } from '../utils/mapsQuota';
+import { createCameraTelemetryQueue, deferPassiveStartupTelemetry } from '../utils/mapCameraTelemetry';
+
+// Stable SDK inputs: telemetry/UI updates must not re-enter the cached loader effect.
+const MAP_LIBRARIES=['maps3d','marker'];
+const MAP_ATTRIBUTION_IDS=['gmp_mcp_codeassist_v1_aistudio'];
+const MAP_CONTAINER_STYLE={width:'100%',height:'100%'};
 
 export type Map3DNavCommand =
   | { type: 'rotate'; delta: number; nonce: number }
@@ -96,6 +102,7 @@ interface GoogleMap3DSurroundingsProps {
 
 interface BarclayMapControllerProps {
   restoreRoute: boolean;
+  deferStartupTelemetry: boolean;
   savePose: (value:string)=>void;
   activePreset: ExteriorPresetKey;
   presetNonce: number;
@@ -130,7 +137,7 @@ function latLngToLiteral(p: google.maps.LatLng | google.maps.LatLngAltitude): {
 }
 
 function BarclayMapController({
-  restoreRoute,savePose,
+  restoreRoute,savePose,deferStartupTelemetry,
   activePreset,
   presetNonce,
   navCommand,
@@ -156,6 +163,7 @@ function BarclayMapController({
 }: BarclayMapControllerProps) {
   const map3d = useMap3D();
   const didMountFlyRef = useRef(false);
+  const wasTelemetryDeferred=useRef(deferStartupTelemetry);
   const lastStatsRef = useRef<Map3DCameraStats>(viewportMapPreset('street', window.innerWidth, window.innerHeight));
 
   const [openPopoverId, setOpenPopoverId] = useState<string | null>(null);
@@ -210,14 +218,11 @@ function BarclayMapController({
     if (!map3d) return;
     const el = map3d as unknown as google.maps.maps3d.Map3DElement;
 
-    let sync=0;
     const capture=()=>{
       const c=el.center;
       if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
     };
-    let statsTimer = 0;
     const emitStats = () => {
-      statsTimer = 0;
       if(!el.range || el.range<1 || el.range>30000) return;
       const next: Map3DCameraStats = {
         heading: Math.round((((el.heading ?? 0) % 360) + 360) % 360),
@@ -235,30 +240,29 @@ function BarclayMapController({
       }
     };
 
-    const queueStats = () => {
-      window.clearTimeout(sync);
-      sync = window.setTimeout(capture, 160);
-      if (!statsTimer) statsTimer = window.setTimeout(emitStats, 120);
-    };
+    const queue=createCameraTelemetryQueue({
+      deferred:deferStartupTelemetry,
+      schedule:(cb,delay)=>window.setTimeout(cb,delay),
+      cancel:handle=>window.clearTimeout(handle),
+      emitStats,capturePose:capture,
+    });
     const onAnimEnd = () => {
-      window.clearTimeout(statsTimer);
-      emitStats();
-      queueStats();
+      queue.animationEnd();
       onOrbitStateChange?.(false);
     };
 
     const events = ['gmp-centerchange','gmp-headingchange', 'gmp-tiltchange', 'gmp-rangechange','gmp-steadychange'] as const;
-    for (const ev of events) el.addEventListener(ev, queueStats);
+    for (const ev of events) el.addEventListener(ev, queue.queue);
     el.addEventListener('gmp-animationend', onAnimEnd);
-    emitStats();
+    queue.initial(wasTelemetryDeferred.current&&!deferStartupTelemetry);
+    wasTelemetryDeferred.current=deferStartupTelemetry;
 
     return () => {
-      window.clearTimeout(sync);
-      window.clearTimeout(statsTimer);
-      for (const ev of events) el.removeEventListener(ev, queueStats);
+      queue.dispose();
+      for (const ev of events) el.removeEventListener(ev, queue.queue);
       el.removeEventListener('gmp-animationend', onAnimEnd);
     };
-  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange]);
+  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange,deferStartupTelemetry]);
 
   // Fly to selected exterior camera preset (when no route is being framed)
   useEffect(() => {
@@ -801,6 +805,10 @@ function Map3DViewport({
   const [projectReady,setProjectReady]=useState(false);
   const [slowStart,setSlowStart]=useState(false);
   const markProjectReady=useCallback(()=>setProjectReady(true),[]);
+  const deferStartupTelemetry=deferPassiveStartupTelemetry({
+    guarded:custom&&guardInitialProject&&!projectReady,hasNavigation:navCommand!==null,
+    motionActive,hasLandmark:selectedLandmarkId!==null,flyActive:birdsEyeFlyActive,presetNonce,
+  });
   useEffect(()=>{
     if(!custom){setSlowStart(false);return;}
     if(!guardInitialProject || projectReady)return;
@@ -819,6 +827,9 @@ function Map3DViewport({
   onRouteResolvedRef.current = onRouteResolved;
   const onMapErrorRef = useRef(onMapError);
   onMapErrorRef.current = onMapError;
+  const handleNativeMapError=useCallback((err:unknown)=>{
+    if (!emitGmpQuotaExceededIfMatched(err)) onMapErrorRef.current?.('Google Maps 3D reported a rendering error.');
+  },[]);
 
   const [resolvedRoute, setResolvedRoute] = useState<ResolvedWalkingRoute | null>(null);
   const [routeLoading, setRouteLoading] = useState(false);
@@ -991,7 +1002,7 @@ function Map3DViewport({
         <Map3D
           ref={map3dRef}
           id="barclay-map-3d"
-          internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
+          internalUsageAttributionIds={MAP_ATTRIBUTION_IDS}
           mode={mapStyleMode === 'hybrid' ? MapMode.HYBRID : MapMode.SATELLITE}
           defaultUIHidden
           defaultCenter={initialCam.center}
@@ -999,16 +1010,12 @@ function Map3DViewport({
           defaultHeading={initialCam.heading}
           defaultTilt={initialCam.tilt}
           defaultRoll={initialCam.roll}
-          style={{ width: '100%', height: '100%' }}
-          onError={(err) => {
-            if (!emitGmpQuotaExceededIfMatched(err)) {
-              onMapErrorRef.current?.('Google Maps 3D reported a rendering error.');
-            }
-          }}
+          style={MAP_CONTAINER_STYLE}
+          onError={handleNativeMapError}
         >
           {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
           <BarclayMapController
-            restoreRoute={!!restored} savePose={savePose}
+            restoreRoute={!!restored} savePose={savePose} deferStartupTelemetry={deferStartupTelemetry}
             activePreset={activePreset}
             presetNonce={presetNonce}
             navCommand={navCommand}
@@ -1063,6 +1070,11 @@ function Map3DViewport({
 
 export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
   const [mountError, setMountError] = useState<string | null>(null);
+  const handleProviderError=useCallback((err:unknown)=>{
+    if (!emitGmpQuotaExceededIfMatched(err)) setMountError(
+      'Unable to load Google Maps. Check the preview domain and browser key restrictions.'
+    );
+  },[]);
 
   const [webgl] = useState(() => {
     const ctx = document.createElement('canvas').getContext('webgl2');
@@ -1087,16 +1099,10 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
       <APIProvider
         apiKey={props.apiKey}
         version="beta"
-        libraries={['maps3d', 'marker']}
+        libraries={MAP_LIBRARIES}
         language="en"
         region="GB"
-        onError={(err) => {
-          if (!emitGmpQuotaExceededIfMatched(err)) {
-            setMountError(
-              'Unable to load Google Maps. Check the preview domain and browser key restrictions.'
-            );
-          }
-        }}
+        onError={handleProviderError}
       >
         <Map3DViewport
           custom={props.custom} onCustom={props.onCustom} initialPose={props.initialPose} savePose={props.savePose}
