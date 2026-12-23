@@ -124,6 +124,8 @@ try{
    if(m.method==='Network.responseReceived'){const u=new URL(p.response.url),status=p.response.status,k=u.hostname+' '+status;result.responses[k]=(result.responses[k]??0)+1;
      if(u.hostname.includes('google')&&[401,403,429].includes(status))setFatal('GOOGLE HTTP '+status);
      const req=requests.get(p.requestId);if(req&&req.grouped.startsWith('/'))result.requests.push({...req,response:status});}
+   if(m.method==='Network.loadingFailed'){const req=requests.get(p.requestId);if(req&&(req.grouped.startsWith('/')||req.grouped.includes('google')))result.requests.push({...req,finishWall:now(),cancelled:p.canceled===true,failed:true});}
+   if(m.method==='Network.loadingFinished'){const req=requests.get(p.requestId);if(req&&req.grouped.startsWith('/'))result.requests.push({...req,finishWall:now(),encodedBytes:p.encodedDataLength});}
    if(m.method==='Runtime.consoleAPICalled'&&p.type==='error'){const msg=p.args?.map(a=>String(a.value??a.description??'')).join(' ')??'';if(/quota exceeded|REQUEST_DENIED|RefererNotAllowedMapError|ApiNotActivatedMapError/i.test(msg))setFatal('GOOGLE AUTH OR QUOTA');else result.errors.push({kind:'console-error',stage});}
    if(m.method==='Runtime.exceptionThrown')result.errors.push({kind:'runtime-exception',stage});
  };

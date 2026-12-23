@@ -1,0 +1,377 @@
+{
+  "case": "candidate-tap",
+  "mode": "desktop",
+  "commit": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "epochUtc": "2026-12-23T12:08:05.077Z",
+  "candidateLocalIntercept": true,
+  "viewport": [
+    1360,
+    850
+  ],
+  "events": [
+    {
+      "kind": "navigate",
+      "wall": 780
+    },
+    {
+      "kind": "state",
+      "wall": 893,
+      "t": 92.80000000004657,
+      "map": false,
+      "guard": false,
+      "action": false,
+      "header": false,
+      "scene": false,
+      "ready": false,
+      "canvasCount": 0,
+      "building": false,
+      "loading": false,
+      "slow": false
+    },
+    {
+      "kind": "state",
+      "wall": 1473,
+      "t": 673.1999999999534,
+      "map": false,
+      "guard": false,
+      "action": false,
+      "header": true,
+      "scene": false,
+      "ready": false,
+      "canvasCount": 0,
+      "building": false,
+      "loading": true,
+      "slow": false
+    },
+    {
+      "kind": "map-mount",
+      "wall": 1687,
+      "t": 892.6999999999534
+    },
+    {
+      "kind": "state",
+      "wall": 1688,
+      "t": 893.1999999999534,
+      "map": true,
+      "guard": true,
+      "action": true,
+      "header": true,
+      "scene": false,
+      "ready": false,
+      "canvasCount": 0,
+      "building": false,
+      "loading": true,
+      "slow": false
+    },
+    {
+      "kind": "input",
+      "wall": 1714
+    },
+    {
+      "kind": "app-click",
+      "wall": 1723,
+      "t": 930.6999999999534,
+      "trusted": true,
+      "action": "Open standalone Building now"
+    },
+    {
+      "kind": "state",
+      "wall": 1747,
+      "t": 940.6999999999534,
+      "map": true,
+      "guard": true,
+      "action": true,
+      "header": true,
+      "scene": false,
+      "ready": false,
+      "canvasCount": 0,
+      "building": true,
+      "loading": true,
+      "slow": false
+    },
+    {
+      "kind": "map-unmount",
+      "wall": 2036,
+      "t": 1243.3000000000466
+    },
+    {
+      "kind": "state",
+      "wall": 2036,
+      "t": 1243.6999999999534,
+      "map": false,
+      "guard": false,
+      "action": false,
+      "header": true,
+      "scene": true,
+      "ready": false,
+      "canvasCount": 0,
+      "building": true,
+      "loading": true,
+      "slow": false
+    },
+    {
+      "kind": "state",
+      "wall": 2628,
+      "t": 1829.6000000000931,
+      "map": false,
+      "guard": false,
+      "action": false,
+      "header": true,
+      "scene": true,
+      "ready": false,
+      "canvasCount": 1,
+      "building": true,
+      "loading": true,
+      "slow": false
+    },
+    {
+      "kind": "state",
+      "wall": 6354,
+      "t": 5559.100000000093,
+      "map": false,
+      "guard": false,
+      "action": false,
+      "header": true,
+      "scene": true,
+      "ready": true,
+      "canvasCount": 1,
+      "building": true,
+      "loading": false,
+      "slow": false
+    },
+    {
+      "kind": "building-two-raf",
+      "wall": 6354,
+      "t": 5560.40000000014
+    },
+    {
+      "kind": "screenshot",
+      "wall": 7131,
+      "label": "building-ready"
+    }
+  ],
+  "requests": [
+    {
+      "wall": 2627,
+      "stage": "tap",
+      "grouped": "/stage/plain.ao.bin",
+      "response": 200
+    },
+    {
+      "wall": 2627,
+      "stage": "tap",
+      "grouped": "/stage/plain.ao.bin",
+      "finishWall": 2773,
+      "encodedBytes": 126280
+    },
+    {
+      "wall": 2625,
+      "stage": "tap",
+      "grouped": "/stage/plain.glb",
+      "response": 200
+    },
+    {
+      "wall": 2625,
+      "stage": "tap",
+      "grouped": "/stage/plain.glb",
+      "finishWall": 3340,
+      "encodedBytes": 11111952
+    },
+    {
+      "wall": 3658,
+      "stage": "tap",
+      "grouped": "/hybrid/side-rear-geometry-overlay.glb",
+      "response": 200
+    },
+    {
+      "wall": 3658,
+      "stage": "tap",
+      "grouped": "/hybrid/side-rear-geometry-overlay.glb",
+      "finishWall": 3741,
+      "encodedBytes": 159798
+    },
+    {
+      "wall": 3794,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "response": 200
+    },
+    {
+      "wall": 3794,
+      "stage": "tap",
+      "grouped": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "response": 200
+    },
+    {
+      "wall": 3794,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+      "finishWall": 3843,
+      "encodedBytes": 19869
+    },
+    {
+      "wall": 3794,
+      "stage": "tap",
+      "grouped": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "finishWall": 3860,
+      "encodedBytes": 30640
+    },
+    {
+      "wall": 3893,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "response": 200
+    },
+    {
+      "wall": 3893,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/east-return-overlay.glb",
+      "response": 200
+    },
+    {
+      "wall": 3893,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/east-return-overlay.glb",
+      "finishWall": 3979,
+      "encodedBytes": 35180
+    },
+    {
+      "wall": 3893,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/upper-registration-e1-v3.glb",
+      "finishWall": 4027,
+      "encodedBytes": 1632725
+    },
+    {
+      "wall": 4115,
+      "stage": "tap",
+      "grouped": "/review-external-first/upper-coping-registration-addon.glb",
+      "response": 200
+    },
+    {
+      "wall": 4115,
+      "stage": "tap",
+      "grouped": "/review-external-first/upper-coping-registration-addon.glb",
+      "finishWall": 4166,
+      "encodedBytes": 3403
+    },
+    {
+      "wall": 4115,
+      "stage": "tap",
+      "grouped": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "response": 200
+    },
+    {
+      "wall": 4115,
+      "stage": "tap",
+      "grouped": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "finishWall": 4197,
+      "encodedBytes": 418838
+    },
+    {
+      "wall": 4212,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/frontarch-five-arches.glb",
+      "response": 200
+    },
+    {
+      "wall": 4212,
+      "stage": "tap",
+      "grouped": "/review-speed/addons/frontarch-five-arches.glb",
+      "finishWall": 4270,
+      "encodedBytes": 43796
+    }
+  ],
+  "responses": {
+    "barclayhousemanchestergf.vercel.app 200": 20,
+    "fonts.googleapis.com 200": 1,
+    "fonts.gstatic.com 200": 2,
+    "barclayhousemanchestergf.vercel.app 404": 2,
+    "maps.googleapis.com 200": 8,
+    " 200": 40
+  },
+  "intercepts": [
+    {
+      "path": "/",
+      "bytes": 1971,
+      "sha256": "526069123eef3dfd8a95073dc2d11a47c70701c6c573ab85f69c33364ae79028",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/index-n7lYWdoJ.js",
+      "bytes": null,
+      "sha256": "d404856166e55aaae99e43732dff18c4856b6e1de52f61f907851acea288bec9",
+      "sentinelBeforeMemorySubstitution": true
+    },
+    {
+      "path": "/assets/index-DBcAhBkN.css",
+      "bytes": 50436,
+      "sha256": "257b6b21393a94c3e7b70455c22aee7e4422f1337fbf1e0b43ec34033b2a590d",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/GoogleMap3DSurroundings-C3lopzi2.js",
+      "bytes": 62886,
+      "sha256": "a10e06b3b1dc2197d343275e5a073a4278c29e7866bc51282cf9c2b771e00fdf",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/nativeReplacement-Ccslw6E7.js",
+      "bytes": 5241,
+      "sha256": "bc546307d8dc66d12d424c01873189efc18a5111e1364ae50a626e4916998695",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/Exterior-BnVdN6Jn.js",
+      "bytes": 112000,
+      "sha256": "b3befda4649da6725acc1b3523d54b4107fc799949b7e469098df7c8310493dd",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/RoomEnvironment-UQPtuB_O.js",
+      "bytes": 683461,
+      "sha256": "cee9efd4488f296d1f995a24ad2a0df0f01786b461461b8561899e48549d37da",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/Exterior-CRiH-qUT.css",
+      "bytes": 1291,
+      "sha256": "0ecf5bc9f2442d7ace0409c981645d7db2dab73fdcec22ff69c75a7271930f5f",
+      "sentinelBeforeMemorySubstitution": false
+    },
+    {
+      "path": "/assets/reviewTextureSpeed-BWUFDBDE.js",
+      "bytes": 9058,
+      "sha256": "0965594cd941bf6a7a55fb163ad7bc9d84da648f75ed4a84e777f598a6d0cd32",
+      "sentinelBeforeMemorySubstitution": false
+    }
+  ],
+  "errors": [],
+  "status": "PENDING_VISUAL_REVIEW",
+  "sentinelBundle": {
+    "path": "/assets/index-n7lYWdoJ.js",
+    "sha256": "d404856166e55aaae99e43732dff18c4856b6e1de52f61f907851acea288bec9",
+    "bytes": 368651
+  },
+  "guardWall": 1688,
+  "button": {
+    "width": 235.0625,
+    "height": 44
+  },
+  "timing": {
+    "inputToTrustedClick": 9,
+    "inputToFeedback": 322,
+    "inputToUsableBuilding": 4640,
+    "documentInputToClickMs": 37.5,
+    "guardToInput": 26
+  },
+  "overlapStates": 0,
+  "afterUnmountRequests": 7,
+  "frames": {
+    "count": 192,
+    "p95": 33.5,
+    "max": 666.6000000000004
+  },
+  "elapsed": 7135
+}
