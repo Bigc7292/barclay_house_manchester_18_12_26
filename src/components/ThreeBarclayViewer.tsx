@@ -830,9 +830,9 @@ export function ThreeBarclayViewer({
         })
       );
       for (const cDef of [
-        { x: -0.70, y: 0.18, z: -0.16, ry: 0.16, rx: -0.18, mat: cushionNavyMat },
-        { x: -0.30, y: 0.17, z: -0.12, ry: -0.12, rx: -0.22, mat: cushionOchreMat },
-        { x: 0.62, y: 0.18, z: -0.18, ry: -0.24, rx: -0.18, mat: cushionNavyMat },
+        { x: -0.48, y: 0.155, z: -0.095, ry: 0.10, rx: -0.14, mat: cushionNavyMat },
+        { x: -0.08, y: 0.155, z: -0.085, ry: -0.10, rx: -0.14, mat: cushionOchreMat },
+        { x: 0.48, y: 0.155, z: -0.095, ry: -0.10, rx: -0.14, mat: cushionNavyMat },
       ]) {
         const cm = new THREE.Mesh(cushionGeo, cDef.mat);
         cm.position.set(cDef.x, cDef.y, cDef.z);
