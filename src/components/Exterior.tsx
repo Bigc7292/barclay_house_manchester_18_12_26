@@ -376,6 +376,16 @@ export function Exterior({
     if(westRequested)renderer.domElement.dataset.westCornerReview='loading';
     if(!reviewRequested(location.search))renderer.domElement.dataset.externalReview='original';
     let verifiedModelBytes: ArrayBuffer | undefined;
+    // Speed: start the west overlay, its manifest and the texture-speed chunk
+    // in parallel with the canonical model instead of in series after it.
+    // Verification order and visibility gates below are unchanged; these
+    // promises are only awaited at their original points.
+    const westOverlayPromise = westRequested ? loadVerifiedWestOverlay(load.signal) : null;
+    westOverlayPromise?.catch(() => {});
+    const westManifestPromise = westRequested ? import('../three/westCornerReviewManifest.json') : null;
+    westManifestPromise?.catch(() => {});
+    const textureSpeedPromise = useTextureSpeed ? import('../three/reviewTextureSpeed') : null;
+    textureSpeedPromise?.catch(() => {});
     loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
       .catch((error: unknown) => {
         if (disposed) throw error;
@@ -408,12 +418,12 @@ export function Exterior({
           // Separate geometry only after the original GLB and AO sidecar have
           // passed their existing hash/layout verification. Bounds above remain
           // those of the source model, including water/footprint calculations.
-          const detail = westRequested ? await loadVerifiedWestOverlay(load.signal) : await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
+          const detail = westOverlayPromise ? await westOverlayPromise : await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
           if(reviewRequested(location.search)){
             try {
-              const selectedManifest=westRequested ? (await import('../three/westCornerReviewManifest.json')).default : manifest;
+              const selectedManifest=westManifestPromise ? (await westManifestPromise).default : manifest;
               const reviewConcurrency=reviewLoadConcurrency(location.search);
               const gfReview=westUpperGfReviewRequested(location.search,westRequested);
               const applySelected=async(base:ReviewManifest,loader?:typeof verifiedAsset)=>{
@@ -426,7 +436,7 @@ export function Exterior({
               };
               if(useTextureSpeed){
                 if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
-                const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
+                const {createReviewTextureSpeed}=await textureSpeedPromise!;
                 const speed=await createReviewTextureSpeed(verifiedModelBytes,selectedManifest,release,load.signal);
                 verifiedModelBytes=undefined;
                 try {await applySelected(speed.manifest,speed.load);}
