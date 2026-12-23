@@ -1,0 +1,8 @@
+{
+  "comparison":"candidate-blue-raised-qa vs candidate-red-index-qa, independent ViewerGate projected mask script on exact source triangle pairs",
+  "targetPixels":15968,"targetChanged":10890,"targetGt3":10886,"targetMax":79,
+  "targetPlusTwoPixels":21664,"targetPlusTwoChanged":11505,"targetPlusTwoGt3":11501,
+  "outsidePlusTwoPixels":1134336,"outsidePlusTwoChanged":642,"outsidePlusTwoGt3":630,"outsidePlusTwoGt3StrongPriorEdgeWithin2px":575,"outsidePlusTwoMax":79,
+  "priorShaderOutsidePlusTwoChanged":3496,"frontWholeChanged":100,"frontWholeMax":27,"priorShaderFrontWholeChanged":536,"nightWholeChanged":189,"nightWholeMax":20,"priorShaderNightWholeChanged":3030,
+  "protectedBlueRoisPixels":2772,"protectedBlueRoisChanged":0,"farWestPixels":191110,"farWestChanged":0,"disposition":"HOLD_STRICT_NONRED_PIXEL_LOCK"
+}
