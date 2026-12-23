@@ -240,11 +240,12 @@ export function Exterior({
         if (!disposed && version===waterVersion) setWaterUnavailable(true);
       });
     };
-    const entranceOptIn = entranceOrbitRequested(search);
+    const entranceRequested = entranceOrbitRequested(search);
     let entranceVerified = false, entranceActive = false;
     const aim = (v: BuildingView) => {
       selected = v;
-      if (entranceOptIn) entranceActive = configureEntranceOrbit(controls,v,entranceVerified);
+      const wantsEntrance = entranceRequested && entranceVerified && v === 'entrance';
+      if (wantsEntrance || entranceActive) entranceActive = configureEntranceOrbit(controls,v,wantsEntrance);
       const preset = views[v];
       controls.target.fromArray(preset.target);
       if (v==='canal' && waterRequested) controls.target.set(0,4,-11);
@@ -391,7 +392,7 @@ export function Exterior({
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
-        if (entranceOptIn && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
+        if (entranceRequested && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
         const extension=desktop&&renderer.extensions.has('KHR_parallel_shader_compile');

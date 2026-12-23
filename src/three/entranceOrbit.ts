@@ -1,10 +1,11 @@
 import { MathUtils, MOUSE, TOUCH, Spherical, Vector3, type PerspectiveCamera } from 'three';
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { BuildingView } from '../data/buildingViews';
+import { useCanonicalExterior } from '../utils/canonicalRoute';
 
 export function entranceOrbitRequested(search: string): boolean {
   const flags = new URLSearchParams(search).getAll('entranceOrbit');
-  return flags.length === 1 && flags[0] === '1';
+  return useCanonicalExterior(search) && (flags.length === 0 || (flags.length === 1 && flags[0] === '1'));
 }
 
 // Existing doorway frame bounds x[-1.927,1.371], y[0,5.323];

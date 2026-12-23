@@ -6,10 +6,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { configureEntranceOrbit, constrainEntrancePose, entranceOrbitRequested, entranceOrbit as l } from './entranceOrbit';
 import { views } from '../data/buildingViews';
 
-describe('standalone Entrance opt-in orbit',()=>{
-  it('requires one exact flag, malformed duplicates fail closed',()=>{
-    for(const s of ['', '?entranceOrbit=0', '?entranceOrbit=true', '?entranceOrbit=1&entranceOrbit=1','?entranceOrbit=1&entranceOrbit=0']) expect(entranceOrbitRequested(s)).toBe(false);
+describe('standalone Entrance default-on bounded orbit',()=>{
+  it('defaults to verified Entrance behavior; rollback and malformed flags fail closed',()=>{
+    for(const s of ['?entranceOrbit=0', '?entranceOrbit=', '?entranceOrbit=true', '?entranceOrbit=1&entranceOrbit=1','?entranceOrbit=1&entranceOrbit=0','?canonicalOriginal=1','?canonicalOriginal=0&entranceOrbit=1','?canonicalOriginal=']) expect(entranceOrbitRequested(s)).toBe(false);
     expect(entranceOrbitRequested('?entranceOrbit=1')).toBe(true);
+    expect(entranceOrbitRequested('')).toBe(entranceOrbitRequested('?entranceOrbit=1'));
+    expect(entranceOrbitRequested('?space=building&preset=entrance')).toBe(true);
   });
   it('enables close tilt/pan in Entrance only; restores ordinary limits and touch defaults',()=>{
     const c=new OrbitControls(new PerspectiveCamera());
@@ -29,6 +31,25 @@ describe('standalone Entrance opt-in orbit',()=>{
       expect(c.minAzimuthAngle).toBe(-Infinity);expect(c.maxAzimuthAngle).toBe(Infinity);
     }
     // No DOM element connected in this source-only test.
+  });
+  it('default and flag1 use equal Entrance limits and repeated exit restores exact original settings',()=>{
+    const snapshot=(c:OrbitControls)=>({
+      minPolar:c.minPolarAngle,maxPolar:c.maxPolarAngle,minAzimuth:c.minAzimuthAngle,maxAzimuth:c.maxAzimuthAngle,
+      minDistance:c.minDistance,maxDistance:c.maxDistance,pan:c.enablePan,zoom:c.enableZoom,rotate:c.enableRotate,
+      mouse:c.mouseButtons,touches:c.touches,damping:c.enableDamping,zoomToCursor:c.zoomToCursor,
+    });
+    const original=new OrbitControls(new PerspectiveCamera());
+    original.maxPolarAngle=Math.PI/2;original.minDistance=7;original.maxDistance=240;original.enablePan=false;
+    const active=new OrbitControls(new PerspectiveCamera()),explicit=new OrbitControls(new PerspectiveCamera());
+    configureEntranceOrbit(active,'entrance',entranceOrbitRequested(''));
+    configureEntranceOrbit(explicit,'entrance',entranceOrbitRequested('?entranceOrbit=1'));
+    assert.deepEqual(snapshot(active),snapshot(explicit));
+    for(const v of ['building','roof','canal','front','building'] as const){
+      configureEntranceOrbit(active,v,false);assert.deepEqual(snapshot(active),snapshot(original));
+      configureEntranceOrbit(active,'entrance',true);assert.deepEqual(snapshot(active),snapshot(explicit));
+    }
+    configureEntranceOrbit(active,'entrance',entranceOrbitRequested('?entranceOrbit=0'));
+    assert.deepEqual(snapshot(active),snapshot(original));
   });
   it('bounds arbitrary pan/tilt/dolly and near-plane footprint outside all raw mesh fronts',()=>{
     const camera=new PerspectiveCamera(36,1,.2,500),target=new Vector3();
