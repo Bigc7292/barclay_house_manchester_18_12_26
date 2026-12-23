@@ -1,7 +1,7 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import manifest from '../three/externalGeometryV3Manifest.json';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
-import { installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
+import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -370,7 +370,7 @@ export function Exterior({
           if(disposed)return;
           if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
           masonry=review.captureExteriorMasonry(model);
-          applyMasonryTime=review.setExteriorMasonryTime;
+          applyMasonryTime=(materials,time)=>{review.setExteriorMasonryTime(materials,time);applyWestPlaneShadeTime(materials,time);};
           renderer.domElement.dataset.westCornerReview='ready';
         }else masonry = captureExteriorMasonry(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
