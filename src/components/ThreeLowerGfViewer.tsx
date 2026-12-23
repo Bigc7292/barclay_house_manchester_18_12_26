@@ -1,3 +1,4 @@
+import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -255,6 +256,10 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
+      const requestRenderWhenReady = createLowerGfInitRenderGate(
+        () => sceneReady && !disposed,
+        () => requestRender()
+      );
 
       const dprMax = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5, Math.max(0.85, Math.sqrt(2800000 / (innerWidth * innerHeight))));
       renderer.setPixelRatio(dprMax);
@@ -283,7 +288,7 @@ export function ThreeLowerGfViewer({
       const onContextRestored = () => {
         if (!disposed) {
           setWebglError(null);
-          requestRender();
+          requestRenderWhenReady();
         }
       };
       renderer.domElement.addEventListener('webglcontextlost', onContextLost);
@@ -339,8 +344,8 @@ export function ThreeLowerGfViewer({
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
-      onTextureLoad: () => requestRender(),
-      onAsyncAssetLoaded: () => requestRender(),
+      onTextureLoad: requestRenderWhenReady,
+      onAsyncAssetLoaded: requestRenderWhenReady,
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
@@ -357,7 +362,7 @@ export function ThreeLowerGfViewer({
           }
         }
       },
-      onRequestRender: () => requestRender(),
+      onRequestRender: requestRenderWhenReady,
     });
     measureTool.setEnabled(measureModeRef.current);
     measureTool.setToolMode(measureToolModeRef.current);
