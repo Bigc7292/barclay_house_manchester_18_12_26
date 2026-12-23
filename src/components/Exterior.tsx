@@ -16,7 +16,7 @@ import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { ArrowRight, RotateCcw } from 'lucide-react';
+import { ArrowRight, RotateCcw, ChevronUp, ChevronDown } from 'lucide-react';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
@@ -28,6 +28,7 @@ import './Exterior.css';
 
 import { configureEntranceOrbit, constrainEntrancePose, entranceOrbitRequested } from '../three/entranceOrbit';
 import { buildingTiltMaxPolar, buildingTiltRequested, constrainBuildingTilt, validTiltBounds } from '../three/buildingTilt';
+import { explicitTiltRequested, shouldResetExteriorViewport, stepExteriorLook, type VerticalLook } from '../three/exteriorTiltControls';
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
@@ -61,6 +62,9 @@ export function Exterior({
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
+  const [tiltUiEnabled] = useState(() => explicitTiltRequested(location.search));
+  const [tiltAvailable, setTiltAvailable] = useState(false);
+  const [tiltFeedback, setTiltFeedback] = useState('');
   const westRejected = useRef(false);
   const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
@@ -73,6 +77,7 @@ export function Exterior({
   };
   const api = useRef<{
     aim: (v: BuildingView) => void;
+    look: (direction: VerticalLook) => void;
     light: (t: TimeOfDayKey) => void;
     water: (enabled: boolean) => void;
   } | null>(null);
@@ -257,6 +262,7 @@ export function Exterior({
       if (wantsTilt) controls.maxPolarAngle = buildingTiltMaxPolar;
       else if (tiltActive && !entranceActive) controls.maxPolarAngle = Math.PI/2;
       tiltActive = wantsTilt;
+      if (tiltUiEnabled) { setTiltAvailable(entranceActive || tiltActive); setTiltFeedback(''); }
       const preset = views[v];
       controls.target.fromArray(preset.target);
       if (v==='canal' && waterRequested) controls.target.set(0,4,-11);
@@ -288,18 +294,37 @@ export function Exterior({
       renderer.shadowMap.needsUpdate = true;
       render();
     };
-    api.current = { aim, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
+    const look = (direction: VerticalLook) => {
+      if (!tiltUiEnabled || (!entranceActive && !tiltActive) || compiling || disposed) return;
+      const result = stepExteriorLook(camera,controls.target,direction,controls.minPolarAngle,controls.maxPolarAngle,() => {
+        if (entranceActive) constrainEntrancePose(camera,controls.target);
+        else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds);
+      },tiltActive ? tiltBounds ?? undefined : undefined);
+      if (result==='moved') { controls.update(); setTiltFeedback(''); render(); }
+      else setTiltFeedback(direction==='up' && camera.position.y<=.650001 ? 'At ground-level limit. Zoom closer to look higher.' : 'At safe tilt limit. Zoom out or change direction.');
+    };
+    api.current = { aim, look, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
     reduce.addEventListener('change',syncWater);
     touch.addEventListener('change',syncWater);
     document.addEventListener('visibilitychange',syncWaterClock);
+    if (tiltUiEnabled) controls.addEventListener('start', () => setTiltFeedback(''));
     controls.addEventListener('change', () => { if (entranceActive) constrainEntrancePose(camera,controls.target); else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds); render(); });
+    let previousPortrait: boolean | null = null;
     const resize = () => {
       if(disposed)return;
       if(compiling){pendingResize=true;return;}
       camera.aspect = el.clientWidth / Math.max(1, el.clientHeight);
       camera.updateProjectionMatrix();
       renderer.setSize(el.clientWidth, el.clientHeight);
-      aim(selected);
+      const portrait = matchMedia('(orientation: portrait)').matches;
+      const reset = !tiltUiEnabled || (!entranceActive && !tiltActive) || shouldResetExteriorViewport(previousPortrait,portrait);
+      previousPortrait = portrait;
+      if (reset) aim(selected);
+      else {
+        if (entranceActive) constrainEntrancePose(camera,controls.target);
+        else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds);
+        controls.update(); render();
+      }
     };
     const observer = new ResizeObserver(resize);
     observer.observe(el);
@@ -511,7 +536,7 @@ export function Exterior({
       {!touring && (
         <div
           className={
-            'exterior-heading absolute top-5 left-5 sm:top-8 sm:left-9 ' +
+            'exterior-heading absolute top-5 left-5 sm:top-8 sm:left-9 ' + (tiltUiEnabled ? 'pointer-events-none ' : '') +
             (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
@@ -544,15 +569,20 @@ export function Exterior({
           )}
         </div>
       )}
-      {!touring && <div className="exterior-controls absolute bottom-6 flex w-max max-w-[96vw] flex-col items-center gap-2 whitespace-nowrap">
+      {!touring && <div className={'exterior-controls absolute bottom-6 flex w-max max-w-[96vw] flex-col items-center gap-2 whitespace-nowrap' + (tiltUiEnabled ? ' pointer-events-none' : '')}>
         <p
           className={
-            'exterior-orbit-hint text-xs ' + (time === 'night' ? 'text-white' : 'text-zinc-900')
+            'exterior-orbit-hint text-xs ' + (tiltUiEnabled ? 'pointer-events-none ' : '') + (time === 'night' ? 'text-white' : 'text-zinc-900')
           }
         >
-          Drag to rotate · Scroll or pinch to zoom
+          {tiltUiEnabled && tiltAvailable ? 'Drag up to look up · Pinch or scroll to zoom' : 'Drag to rotate · Scroll or pinch to zoom'}
         </p>
-        {view==='canal' && !status && <div className="exterior-water-control flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
+        {tiltUiEnabled && tiltAvailable && !status && <div className="exterior-tilt-controls pointer-events-auto flex flex-wrap items-center justify-center gap-1 rounded-lg bg-zinc-950/95 p-1 text-xs font-medium text-white">
+          <button type="button" className="flex min-h-11 items-center gap-1 rounded px-3 hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.look('up')}><ChevronUp size={16} aria-hidden="true" />Look up</button>
+          <button type="button" className="flex min-h-11 items-center gap-1 rounded px-3 hover:bg-zinc-700 focus-visible:outline focus-visible:outline-amber-400" onClick={()=>api.current?.look('down')}><ChevronDown size={16} aria-hidden="true" />Look down</button>
+          {tiltFeedback && <span role="status" className="basis-full whitespace-normal px-2 py-1 text-center text-amber-200">{tiltFeedback}</span>}
+        </div>}
+        {view==='canal' && !status && <div className="exterior-water-control pointer-events-auto flex max-w-[93vw] flex-wrap items-center justify-center gap-2 rounded-lg bg-zinc-950/95 px-2 py-1 text-[11px] text-white">
           <button type="button" aria-pressed={showWater} onClick={toggleWater} className="min-h-9 rounded px-3 font-medium hover:bg-zinc-700 aria-pressed:bg-zinc-700">
             Canal water study
           </button>
@@ -561,7 +591,7 @@ export function Exterior({
             <span className="exterior-water-compact-label">Illustrative</span>
           </>}</span>}
         </div>}
-        <div className="exterior-view-dock flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
+        <div className="exterior-view-dock pointer-events-auto flex flex-wrap justify-center gap-1 rounded-xl bg-zinc-950/95 p-1.5 text-xs font-medium text-white shadow-xl md:flex-nowrap">
           <div className="flex flex-wrap justify-center">
             {(Object.keys(views) as BuildingView[]).map((k) => (
               <button
