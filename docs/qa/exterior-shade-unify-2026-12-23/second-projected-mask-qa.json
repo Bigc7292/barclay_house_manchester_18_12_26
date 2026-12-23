@@ -1,0 +1,150 @@
+{
+  "desktop-front-noon": {
+    "changed": 27759,
+    "gt3": 27758,
+    "max": 37,
+    "bboxYX": [
+      [
+        529,
+        362
+      ],
+      [
+        621,
+        988
+      ]
+    ],
+    "maskPixels": 41996,
+    "outsidePlus2Changed": 0,
+    "outsidePlus2Gt3": 0,
+    "outsidePlus2Max": 0
+  },
+  "desktop-front-night": {
+    "changed": 27758,
+    "gt3": 27745,
+    "max": 33,
+    "bboxYX": [
+      [
+        529,
+        362
+      ],
+      [
+        621,
+        988
+      ]
+    ],
+    "maskPixels": 41946,
+    "outsidePlus2Changed": 0,
+    "outsidePlus2Gt3": 0,
+    "outsidePlus2Max": 0
+  },
+  "desktop-west-noon": {
+    "changed": 11827,
+    "gt3": 11821,
+    "max": 35,
+    "bboxYX": [
+      [
+        519,
+        521
+      ],
+      [
+        667,
+        957
+      ]
+    ],
+    "maskPixels": 19023,
+    "outsidePlus2Changed": 0,
+    "outsidePlus2Gt3": 0,
+    "outsidePlus2Max": 0
+  },
+  "desktop-west-night": {
+    "changed": 10721,
+    "gt3": 10717,
+    "max": 31,
+    "bboxYX": [
+      [
+        519,
+        544
+      ],
+      [
+        667,
+        957
+      ]
+    ],
+    "maskPixels": 17842,
+    "outsidePlus2Changed": 0,
+    "outsidePlus2Gt3": 0,
+    "outsidePlus2Max": 0
+  },
+  "desktop-close-noon": {
+    "changed": 16113,
+    "gt3": 16103,
+    "max": 32,
+    "bboxYX": [
+      [
+        531,
+        490
+      ],
+      [
+        711,
+        1006
+      ]
+    ]
+  },
+  "mobile-front-noon": {
+    "changed": 6215,
+    "gt3": 6214,
+    "max": 39,
+    "bboxYX": [
+      [
+        499,
+        49
+      ],
+      [
+        541,
+        336
+      ]
+    ],
+    "maskPixels": 9179,
+    "outsidePlus2Changed": 0,
+    "outsidePlus2Gt3": 0,
+    "outsidePlus2Max": 0
+  },
+  "mobile-front-night": {
+    "changed": 6215,
+    "gt3": 6215,
+    "max": 40,
+    "bboxYX": [
+      [
+        499,
+        49
+      ],
+      [
+        541,
+        336
+      ]
+    ],
+    "maskPixels": 9175,
+    "outsidePlus2Changed": 0,
+    "outsidePlus2Gt3": 0,
+    "outsidePlus2Max": 0
+  },
+  "mobile-west-noon": {
+    "changed": 2701,
+    "gt3": 2694,
+    "max": 37,
+    "bboxYX": [
+      [
+        436,
+        115
+      ],
+      [
+        554,
+        320
+      ]
+    ],
+    "maskPixels": 3964,
+    "outsidePlus2Changed": 84,
+    "outsidePlus2Gt3": 83,
+    "outsidePlus2Max": 25
+  }
+}

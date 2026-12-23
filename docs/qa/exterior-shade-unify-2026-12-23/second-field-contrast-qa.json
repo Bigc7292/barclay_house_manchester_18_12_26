@@ -1,0 +1,318 @@
+{
+  "front-noon": {
+    "ground": {
+      "medianRGBPriorCandidate": [
+        [
+          167.0,
+          162.0,
+          146.0
+        ],
+        [
+          139.0,
+          134.0,
+          119.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        15.795130474255485,
+        11.226413693058895
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.10197250356959603,
+        0.0873452204987775
+      ]
+    },
+    "F1": {
+      "medianRGBPriorCandidate": [
+        [
+          136.0,
+          130.0,
+          117.0
+        ],
+        [
+          136.0,
+          130.0,
+          117.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        4.894184525207851,
+        4.894184525207851
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.04220134959293207,
+        0.04220134959293207
+      ]
+    },
+    "F2": {
+      "medianRGBPriorCandidate": [
+        [
+          139.0,
+          133.0,
+          121.0
+        ],
+        [
+          139.0,
+          133.0,
+          121.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        4.9848639487857636,
+        4.9848639487857636
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.04071767228116407,
+        0.04071767228116407
+      ]
+    },
+    "F3": {
+      "medianRGBPriorCandidate": [
+        [
+          144.0,
+          138.5,
+          126.5
+        ],
+        [
+          144.0,
+          138.5,
+          126.5
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        2.0493476194111926,
+        2.0493476194111926
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.015328043921667346,
+        0.015328043921667346
+      ]
+    },
+    "attic": {
+      "medianRGBPriorCandidate": [
+        [
+          157.0,
+          151.0,
+          140.0
+        ],
+        [
+          157.0,
+          151.0,
+          140.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        3.1734627526057393,
+        3.1734627526057393
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.0206533081697294,
+        0.0206533081697294
+      ]
+    }
+  },
+  "front-night": {
+    "ground": {
+      "medianRGBPriorCandidate": [
+        [
+          130.0,
+          129.0,
+          120.0
+        ],
+        [
+          101.0,
+          100.0,
+          92.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        18.209549765663926,
+        14.166868575117052
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.15337574294543282,
+        0.1534568823945243
+      ]
+    },
+    "F1": {
+      "medianRGBPriorCandidate": [
+        [
+          89.0,
+          86.0,
+          80.0
+        ],
+        [
+          89.0,
+          86.0,
+          80.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        3.4467793397175903,
+        3.4467793397175903
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.033822548464010525,
+        0.033822548464010525
+      ]
+    },
+    "F2": {
+      "medianRGBPriorCandidate": [
+        [
+          91.0,
+          88.0,
+          82.0
+        ],
+        [
+          91.0,
+          88.0,
+          82.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        3.028331859690413,
+        3.028331859690413
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.03689152298039357,
+        0.03689152298039357
+      ]
+    },
+    "F3": {
+      "medianRGBPriorCandidate": [
+        [
+          94.0,
+          91.5,
+          86.0
+        ],
+        [
+          94.0,
+          91.5,
+          86.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        1.88955022947128,
+        1.88955022947128
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.021862390902307474,
+        0.021862390902307474
+      ]
+    },
+    "attic": {
+      "medianRGBPriorCandidate": [
+        [
+          106.0,
+          105.0,
+          99.0
+        ],
+        [
+          106.0,
+          105.0,
+          99.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        3.3159374160559785,
+        3.3159374160559785
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.030933383161548245,
+        0.030933383161548245
+      ]
+    }
+  },
+  "west-noon": {
+    "westLower": {
+      "medianRGBPriorCandidate": [
+        [
+          162.5,
+          157.5,
+          140.0
+        ],
+        [
+          143.5,
+          139.0,
+          122.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        7.221021833610871,
+        6.422233645098333
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.045790002909039604,
+        0.04600927268185323
+      ]
+    },
+    "westUpper": {
+      "medianRGBPriorCandidate": [
+        [
+          142.0,
+          135.5,
+          121.0
+        ],
+        [
+          142.0,
+          135.5,
+          121.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        11.354085287347205,
+        11.354085287347205
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.07746697201826545,
+        0.07746697201826545
+      ]
+    }
+  },
+  "west-night": {
+    "westLower": {
+      "medianRGBPriorCandidate": [
+        [
+          65.5,
+          66.0,
+          61.5
+        ],
+        [
+          65.5,
+          66.0,
+          61.5
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        4.527144650967129,
+        4.527144650967129
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.06485265972613685,
+        0.06485265972613685
+      ]
+    },
+    "westUpper": {
+      "medianRGBPriorCandidate": [
+        [
+          70.0,
+          69.5,
+          67.0
+        ],
+        [
+          70.0,
+          69.5,
+          67.0
+        ]
+      ],
+      "patchLumaStdPriorCandidate": [
+        20.101880983203586,
+        20.101880983203586
+      ],
+      "patchRelativeContrastPriorCandidate": [
+        0.2552657642438545,
+        0.2552657642438545
+      ]
+    }
+  }
+}
