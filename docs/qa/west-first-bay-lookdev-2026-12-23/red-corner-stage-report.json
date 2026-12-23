@@ -1,0 +1,93 @@
+{
+  "fixtureOnly": true,
+  "previousMasonrySHA": "1c96783c1f7035c3c9b38c5e405b2710080af49bdcdd0d3cfac3aca9df46ad56",
+  "newMasonrySHA": "87cafbed72504e3ac49657615907570594cd2d6b59cec85ec1cc0990cf39cb74",
+  "helperSHA": "a5918a2f1724fdb9f71107af3fe78a86b2832968c465ab293c62881c87c9ee3b",
+  "specs": [
+    {
+      "material": "Burmantofts_white_glazed_faience.001",
+      "vertices": 2478,
+      "indices": 3732,
+      "faces": [
+        {
+          "pair": [
+            8,
+            9
+          ],
+          "gain": [
+            2.297,
+            2.359,
+            2.517
+          ]
+        },
+        {
+          "pair": [
+            974,
+            975
+          ],
+          "gain": [
+            1.821,
+            1.849,
+            1.962
+          ]
+        },
+        {
+          "pair": [
+            1022,
+            1023
+          ],
+          "gain": [
+            1.95,
+            2.006,
+            2.126
+          ]
+        },
+        {
+          "pair": [
+            167,
+            168
+          ],
+          "gain": [
+            1.635,
+            1.653,
+            1.681
+          ]
+        },
+        {
+          "pair": [
+            183,
+            184
+          ],
+          "gain": [
+            1.806,
+            1.87,
+            1.981
+          ]
+        }
+      ]
+    },
+    {
+      "material": "Dressed stone courses",
+      "vertices": 48,
+      "indices": 72,
+      "faces": [
+        {
+          "pair": [
+            2,
+            3
+          ],
+          "gain": [
+            3.15,
+            3.15,
+            3.15
+          ]
+        }
+      ]
+    }
+  ],
+  "geometryUnchanged": true,
+  "NoonOnly": true,
+  "maxGain": 3.15,
+  "priorSourceAssetsUnchanged": true,
+  "maxPairTestsPerFragment": 5
+}
