@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import * as T from 'three';import source from './frontTwinOrielSource.json';import manifest from './westCornerReviewManifest.json';import {frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOrielReview,orielUnits,orielPoint} from './frontTwinOrielReview';
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import * as T from 'three';import source from './frontTwinOrielSource.json';import manifest from './westCornerReviewManifest.json';import {frontTwinOrielRequested, frontOrielCentreRequested, frontOrielFinishRequested, installFrontTwinOrielReview,orielUnits,orielPoint} from './frontTwinOrielReview';
 const buffer=readFileSync('public/stage/plain.glb'),n=buffer.readUInt32LE(12),j=JSON.parse(buffer.subarray(20,20+n).toString()),bin=buffer.subarray(28+n);
 function attribute(id:number){const a=j.accessors[id],v=j.bufferViews[a.bufferView],size={SCALAR:1,VEC2:2,VEC3:3,VEC4:4}[a.type as string]!,b=a.componentType===5121?1:a.componentType===5123?2:4,base=(v.byteOffset||0)+(a.byteOffset||0),stride=v.byteStride||size*b;const vals=Array.from({length:a.count*size},(_,i)=>{const off=base+Math.floor(i/size)*stride+(i%size)*b;return a.componentType===5126?bin.readFloatLE(off):a.componentType===5125?bin.readUInt32LE(off):a.componentType===5123?bin.readUInt16LE(off):bin.readUInt8(off);});return new T.BufferAttribute(a.componentType===5126?new Float32Array(vals):a.componentType===5125?new Uint32Array(vals):a.componentType===5123?new Uint16Array(vals):new Uint8Array(vals),size,!!a.normalized);}
 function fixture(){const root=new T.Group();const names:Record<string,string>={POSITION:'position',NORMAL:'normal',TANGENT:'tangent',TEXCOORD_0:'uv',TEXCOORD_1:'uv1',COLOR_0:'color'};for(const s of source){const p=j.meshes[s.mesh].primitives[0],g=new T.BufferGeometry(),node=j.nodes.find((o:{mesh?:number})=>o.mesh===s.mesh);for(const [k,id]of Object.entries(p.attributes))g.setAttribute(names[k],attribute(id as number));const a=attribute(p.indices),pick=new Set(s.ordinals),old=Array.from(a.array);assert.deepEqual(s.triples,s.ordinals.map(o=>old.slice(o*3,o*3+3)));const skip=new Set(manifest.canonicalMasks.find(m=>m.mesh===s.mesh&&m.primitive===0)?.triangles??[]);assert.ok(s.ordinals.every(o=>!skip.has(o)));const red=s.mesh===9?new Set([8,9,974,975,1022,1023,167,168,183,184]):new Set<number>();const keep:number[]=[],child:number[]=[];for(let t=0;t<a.count/3;t++){if(skip.has(t))continue;(red.has(t)?child:keep).push(...old.slice(t*3,t*3+3));}g.setIndex(keep);const mesh=new T.Mesh(g,new T.MeshStandardMaterial({name:s.material}));mesh.name=s.node;mesh.position.fromArray(node.translation??[0,0,0]);mesh.quaternion.fromArray(node.rotation??[0,0,0,1]);root.add(mesh);
@@ -36,4 +36,20 @@ test('centre three-column proof changes exactly four original bars, no stone/gla
  }
 }
  }
+});
+
+test('oriel finish opt-in single exact flag',()=>{
+ for(const q of ['', '?frontOrielFinishReview=0','?frontOrielFinishReview=','?frontOrielFinishReview=true','?frontOrielFinishReview=1&frontOrielFinishReview=1'])assert.equal(frontOrielFinishRequested(q),false);
+ assert.equal(frontOrielFinishRequested('?frontOrielFinishReview=1'),true);
+});
+test('crown profile changes only two cap boxes, keeps original upper and lower envelope',()=>{
+ const before=fixture(),after=fixture();const n0=installFrontTwinOrielReview(before,true,false),n1=installFrontTwinOrielReview(after,true,true);assert.ok(n1>n0);
+ const a=signatures(before),b=signatures(after),frame=after.children.find(o=>o.name==='HERO_RB_cartouche')!,inv=frame.matrixWorld.clone().invert();assert.deepEqual([...a.keys()],[...b.keys()]);
+ for(const [name,old] of a){const next=b.get(name)!;if(!name.endsWith('_9'))assert.deepEqual(next,old,name);else{
+ const A=new Set(old),B=new Set(next),removed=old.filter(x=>!B.has(x)),added=next.filter(x=>!A.has(x));assert.ok(removed.length>0&&added.length>removed.length);
+ const points=(xs:string[])=>xs.flatMap(sig=>{const v=sig.split(',').map(Number);return [0,3,6].map(i=>new T.Vector3(v[i],v[i+1],v[i+2]).applyMatrix4(inv));});const oldP=points(removed),newP=points(added);assert.ok([...oldP,...newP].every(q=>q.y>=12.6279&&q.y<=13.0781&&q.z>=.3999&&q.z<=1.2001));
+ for(const u of orielUnits){const pts=newP.filter(q=>q.x>u.lo&&q.x<u.hi),central=pts.filter(q=>q.x>=u.lo+(u.hi-u.lo)*.22-.001&&q.x<=u.hi-(u.hi-u.lo)*.22+.001);assert.ok(central.length>0);const front=central.filter(q=>q.z>1);assert.ok(front.some(q=>Math.abs(q.z-1.2)<.0002));assert.ok(front.some(q=>Math.abs(q.z-(.4+.8*.86))<.0002));}
+ }
+ }
+ let count=0;after.traverse(o=>{if(!(o instanceof T.Mesh)||!o.name.startsWith('Front_twin_oriel_REVIEW_'))return;const g=o.geometry,ix=g.getIndex()!,p=g.getAttribute('position');for(let j=0;j<ix.count;j+=3){const v=[0,1,2].map(k=>new T.Vector3().fromBufferAttribute(p,ix.getX(j+k)));assert.ok(v.every(q=>Number.isFinite(q.x+q.y+q.z)));assert.ok(v[1].clone().sub(v[0]).cross(v[2].clone().sub(v[0])).length()>1e-9);count++;}});assert.equal(count,n1);console.log('crown profile triangles',n0,n1);
 });

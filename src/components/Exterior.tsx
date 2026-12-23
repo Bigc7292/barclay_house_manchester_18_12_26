@@ -6,7 +6,7 @@ import { graniteJambReviewRequested, installGraniteJambReview } from '../three/e
 import { westUpperGfReviewRequested, applyWestUpperGfOptIn } from '../three/westUpperGfReview';
 import { type ReviewManifest, type verifiedAsset } from '../three/externalFirstReview';
 import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
-import { frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOrielReview } from '../three/frontTwinOrielReview';
+import { frontTwinOrielRequested, frontOrielCentreRequested, frontOrielFinishRequested, installFrontTwinOrielReview } from '../three/frontTwinOrielReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -22,7 +22,7 @@ import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
 import { captureExteriorMasonry, setExteriorMasonryTime } from '../three/exteriorMasonry';
-import { finishExteriorPane, lightExteriorPane, exteriorPaneVariant } from '../three/exteriorGlazing';
+import { finishExteriorPane, lightExteriorPane, exteriorPaneVariant, isOrielReviewGlassMesh, softenOrielReviewGlare } from '../three/exteriorGlazing';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
@@ -459,15 +459,18 @@ export function Exterior({
           if(disposed)return;
           if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
           masonry=review.captureExteriorMasonry(model);
-            if(frontTwinOrielRequested(location.search,westReady)){try{installFrontTwinOrielReview(model,frontOrielCentreRequested(location.search));renderer.domElement.dataset.frontTwinOrielReview='ready';}catch(e){console.warn('Front twin oriel review rejected',e);renderer.domElement.dataset.frontTwinOrielReview='rejected';}}
+            if(frontTwinOrielRequested(location.search,westReady)){try{installFrontTwinOrielReview(model,frontOrielCentreRequested(location.search),frontOrielFinishRequested(location.search));renderer.domElement.dataset.frontTwinOrielReview='ready';}catch(e){console.warn('Front twin oriel review rejected',e);renderer.domElement.dataset.frontTwinOrielReview='rejected';}}
           applyMasonryTime=(materials,time)=>{review.setExteriorMasonryTime(materials,time);applyWestPlaneShadeTime(materials,time);};
           renderer.domElement.dataset.westCornerReview='ready';
         }else masonry = captureExteriorMasonry(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
+        const orielFinish=frontOrielFinishRequested(location.search)&&renderer.domElement.dataset.frontTwinOrielReview==='ready';
+        const orielWindows=new Set<T.MeshStandardMaterial>();
         model.traverse(obj=>{
           if(!(obj instanceof T.Mesh) || !windows.has(obj.material)) return;
           const source=obj.material;
+          if(orielFinish&&isOrielReviewGlassMesh(obj.name)){const isolated=source.clone();finishExteriorPane(isolated,exteriorPaneVariant(source.name,obj.name));softenOrielReviewGlare(isolated);obj.material=isolated;orielWindows.add(isolated);return;}
           let variants=finishes.get(source);
           if(!variants){
             variants=[source,source.clone(),source.clone()];
@@ -476,7 +479,7 @@ export function Exterior({
           }
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
-        windows=new Set([...finishes.values()].flat());
+        windows=new Set([...finishes.values()].flat().concat([...orielWindows]));
         if ((tiltRequested || zoomUiEnabled) && verifiedCanonical && westReady) { const verifiedBounds = new T.Box3().setFromObject(model); if (validTiltBounds(verifiedBounds)) { if(tiltRequested)tiltBounds=verifiedBounds; if(zoomUiEnabled)zoomBounds=verifiedBounds; if(selected!=='entrance') aim(selected); else if(zoomUiEnabled && !entranceRequested)setZoomAvailable(!!zoomBounds); } }
         if (entranceRequested && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.

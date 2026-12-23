@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
-import {finishExteriorPane, finishWindowFrame, glazingFinishes, lightExteriorPane} from './exteriorGlazing';
+import {finishExteriorPane, isOrielReviewGlassMesh, softenOrielReviewGlare, finishWindowFrame, glazingFinishes, lightExteriorPane} from './exteriorGlazing';
 
 test('exterior glazing retains its opaque baked map and has controlled dielectric finishes',()=>{
  const map=new T.Texture();
@@ -36,4 +36,15 @@ test('painted frame finish does not modify the adjacent masonry',()=>{
  assert.equal(frame.metalness,0);
  assert.equal(frame.roughness,0.5);
  assert.equal(frame.color.getHex(),0x242729);
+});
+
+test('oriel review shader only changes isolated projected glass diffuse; same map, finish and night shader',()=>{
+ for(const n of ['Front_twin_oriel_REVIEW_11','Front_twin_oriel_REVIEW_14'])assert.equal(isOrielReviewGlassMesh(n),true);
+ for(const n of ['Window_02_glass','Front_twin_oriel_REVIEW_10','Front_twin_oriel_REVIEW_9','Front_twin_oriel_REVIEW_110','Front_twin_oriel_REVIEW_14_extra'])assert.equal(isOrielReviewGlassMesh(n),false);
+ const base=new T.MeshStandardMaterial({name:'Glass_dark',map:new T.Texture()});
+ finishExteriorPane(base,2);const clone=base.clone();finishExteriorPane(clone,2);softenOrielReviewGlare(clone);
+ const shader=()=>({uniforms:{},vertexShader:'',fragmentShader:'#include <color_fragment>\n#include <emissivemap_fragment>'});
+ const orig=shader(),candidate=shader();base.onBeforeCompile(orig as Parameters<T.MeshStandardMaterial['onBeforeCompile']>[0],{} as T.WebGLRenderer);clone.onBeforeCompile(candidate as Parameters<T.MeshStandardMaterial['onBeforeCompile']>[0],{} as T.WebGLRenderer);
+ assert.doesNotMatch(orig.fragmentShader,/orielWarm/);assert.match(candidate.fragmentShader,/orielWarm/);assert.equal(candidate.fragmentShader.split('#ifdef USE_EMISSIVEMAP')[1],orig.fragmentShader.split('#ifdef USE_EMISSIVEMAP')[1]);
+ assert.equal(clone.map,base.map);assert.equal(clone.emissiveMap,base.emissiveMap);assert.equal(clone.roughness,base.roughness);assert.equal(clone.envMapIntensity,base.envMapIntensity);assert.notEqual(clone.customProgramCacheKey(),base.customProgramCacheKey());lightExteriorPane(base,'night');lightExteriorPane(clone,'night');assert.equal(clone.emissiveIntensity,base.emissiveIntensity);assert.equal(clone.emissive.getHex(),base.emissive.getHex());
 });

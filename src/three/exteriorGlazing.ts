@@ -91,3 +91,24 @@ export function finishWindowFrame(m: T.MeshStandardMaterial) {
   m.metalness = 0;
   m.roughness = 0.50;
 }
+
+// Scope only to the two projected oriel glazing derivatives (original shared
+// Glass_dark material remains untouched). The warm diffuse component of the
+// baked street-reflection/blinds atlas is stronger in the lower source UV crop.
+export function isOrielReviewGlassMesh(name:string){return /^Front_twin_oriel_REVIEW_(?:11|14)$/.test(name);}
+export function softenOrielReviewGlare(m:T.MeshStandardMaterial){
+  const base=m.onBeforeCompile;
+  m.onBeforeCompile=(shader,renderer)=>{
+    base(shader,renderer);
+    const existing='diffuseColor.rgb = diffuseColor.rgb * (1.0 - 0.20*paneGlare) + vec3(0.004, 0.006, 0.008);';
+    shader.fragmentShader=shader.fragmentShader.replace(existing,existing+`
+      float orielWarm = smoothstep(0.018, 0.14, diffuseColor.r-diffuseColor.b);
+      float orielHigh = smoothstep(0.14, 0.52, paneLuma);
+      float orielMask = orielWarm * orielHigh;
+      vec3 orielNeutral = paneLuma * vec3(0.64, 0.76, 0.85);
+      diffuseColor.rgb = mix(diffuseColor.rgb, orielNeutral, 0.72 * orielMask);
+    `);
+  };
+  m.customProgramCacheKey=()=> 'barclay-exterior-oriel-review-glare-v1';
+  m.needsUpdate=true;
+}
