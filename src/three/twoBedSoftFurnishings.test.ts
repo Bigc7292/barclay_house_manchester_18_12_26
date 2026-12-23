@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
-import { createTwoBedCushionGeometry, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from './twoBedSoftFurnishings';
+import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from './twoBedSoftFurnishings';
 
 const near = (a: number, b: number, tolerance = 1e-5) => assert.ok(Math.abs(a - b) < tolerance, `${a} not near ${b}`);
 
@@ -90,4 +90,20 @@ test('only unique explicit legacy meshes are hidden under exact and sanitized GL
   for (const other of [unrelated, ambiguousRaw, ambiguousSanitized, duplicate1, duplicate2, nonMesh]) {
     assert.equal(other.visible, true);
   }
+});
+
+test('sofa throw is a continuous folded sheet extending from seat over front apron, not solid cubes', () => {
+  const geo = createTwoBedThrowGeometry();
+  const size = geo.boundingBox!.getSize(new THREE.Vector3());
+  assert.ok(size.x > 0.37 && size.x < 0.40);
+  assert.ok(size.y > 0.28 && size.y < 0.33);
+  assert.ok(size.z > 0.32 && size.z < 0.36);
+  const pos = geo.getAttribute('position');
+  const uv = geo.getAttribute('uv');
+  assert.equal(uv.count, pos.count);
+  assert.equal(pos.count, 627);
+  assert.equal(geo.getIndex()!.count, 32 * 18 * 6);
+  const n = geo.getAttribute('normal');
+  for (let i = 0; i < n.count; i++) near(Math.hypot(n.getX(i), n.getY(i), n.getZ(i)), 1, 0.001);
+  geo.dispose();
 });

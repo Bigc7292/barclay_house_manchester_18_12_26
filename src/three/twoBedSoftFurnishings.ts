@@ -43,6 +43,52 @@ export function createTwoBedCushionGeometry(width: number, height: number, depth
   return geometry;
 }
 
+/** Continuous typical-sofa throw. Local coordinates relative to the 0.42m
+ * decor anchor and measured normalized Sofa_01 (seat ~0.40m, front z~0.347m). */
+export function createTwoBedThrowGeometry(): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.008, 0.030),
+    new THREE.Vector3(0, -0.010, 0.150),
+    new THREE.Vector3(0, -0.017, 0.285),
+    new THREE.Vector3(0, -0.036, 0.323),
+    new THREE.Vector3(0, -0.075, 0.353),
+    new THREE.Vector3(0, -0.158, 0.366),
+    new THREE.Vector3(0, -0.306, 0.365),
+  ], false, 'centripetal');
+  const across = 18;
+  const along = 32;
+  const positions: number[] = [];
+  const uv: number[] = [];
+  const indices: number[] = [];
+  for (let r = 0; r <= along; r++) {
+    const t = r / along;
+    const p = curve.getPoint(t);
+    for (let c = 0; c <= across; c++) {
+      const u = c / across;
+      const drape = THREE.MathUtils.smoothstep(t, 0.55, 0.92);
+      const wave = Math.sin(u * Math.PI * 7 + t * 3.2) * (0.0017 + drape * 0.007);
+      const hem = t ** 9 * (0.007 * Math.sin(u * Math.PI * 3) + 0.003 * Math.sin(u * 18));
+      positions.push((u - 0.5) * 0.38 + 0.005 * Math.sin(t * 4 + u * Math.PI * 2), p.y + wave * (1 - drape) + hem, p.z + wave * drape);
+      uv.push(u, 1 - t);
+    }
+  }
+  for (let r = 0; r < along; r++) {
+    for (let c = 0; c < across; c++) {
+      const a = r * (across + 1) + c;
+      const b = a + across + 1;
+      indices.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
 export type TypicalPlantVariant = 'plant_floor_tall' | 'plant_floor_medium' | 'plant_shelf_small';
 
 export function isTypicalPlantVariant(key: string): key is TypicalPlantVariant {

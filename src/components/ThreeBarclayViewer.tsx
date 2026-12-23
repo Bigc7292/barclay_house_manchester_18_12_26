@@ -19,7 +19,7 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
-import { createTwoBedCushionGeometry, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
+import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
@@ -830,9 +830,9 @@ export function ThreeBarclayViewer({
         })
       );
       for (const cDef of [
-        { x: -0.70, y: 0.18, z: -0.16, ry: 0.16, rx: -0.18, mat: cushionNavyMat },
-        { x: -0.30, y: 0.17, z: -0.12, ry: -0.12, rx: -0.22, mat: cushionOchreMat },
-        { x: 0.62, y: 0.18, z: -0.18, ry: -0.24, rx: -0.18, mat: cushionNavyMat },
+        { x: -0.48, y: 0.155, z: -0.095, ry: 0.10, rx: -0.14, mat: cushionNavyMat },
+        { x: -0.08, y: 0.155, z: -0.085, ry: -0.10, rx: -0.14, mat: cushionOchreMat },
+        { x: 0.48, y: 0.155, z: -0.095, ry: -0.10, rx: -0.14, mat: cushionNavyMat },
       ]) {
         const cm = new THREE.Mesh(cushionGeo, cDef.mat);
         cm.position.set(cDef.x, cDef.y, cDef.z);
@@ -841,13 +841,13 @@ export function ThreeBarclayViewer({
         cm.receiveShadow = true;
         cushionSlot.add(cm);
       }
-      const throwTop = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.025, 0.62)), cushionNavyMat);
-      throwTop.position.set(0.38, 0.02, 0.05);
-      throwTop.castShadow = true;
-      const throwFront = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.34, 0.025)), cushionNavyMat);
-      throwFront.position.set(0.38, -0.14, 0.36);
-      throwFront.castShadow = true;
-      cushionSlot.add(throwTop, throwFront);
+      const throwMat = trackExtra(cushionNavyMat.clone());
+      throwMat.side = THREE.DoubleSide;
+      const drapedThrow = new THREE.Mesh(trackExtra(createTwoBedThrowGeometry()), throwMat);
+      drapedThrow.position.x = 0.38;
+      drapedThrow.castShadow = true;
+      drapedThrow.receiveShadow = true;
+      cushionSlot.add(drapedThrow);
       tagAssetSlot(cushionSlot, 'tb_sofa_cushions', 'sofa_cushions_throws', 'Living & Dining Room');
       softGroup.add(cushionSlot);
 
