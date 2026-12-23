@@ -1,0 +1,220 @@
+{
+  "edge12": {
+    "A": [
+      -23.23,
+      -15.55
+    ],
+    "C": [
+      -24.62,
+      10.0
+    ],
+    "L": 25.5877822407492,
+    "t": [
+      -0.054322800894654716,
+      0.9985234265168542
+    ],
+    "n": [
+      -0.9985234265168542,
+      -0.054322800894654716
+    ],
+    "seam_s": 20.626728842690945,
+    "seam_XZ": [
+      -24.350502,
+      5.046272
+    ],
+    "status": "historical graphic registration, not measured"
+  },
+  "jamb_s": 20.384695601265374,
+  "geometry_sha": "f65c9d82a905c86104cd657db9a9bc57829269a0925d77b2390400efe18c7a73",
+  "holes": [
+    {
+      "id": "W-FG-06",
+      "polygon_sY": [
+        [
+          21.409117192205514,
+          2.965368932038835
+        ],
+        [
+          21.409117192205514,
+          4.186368932038835
+        ],
+        [
+          21.56322398832202,
+          4.589417475728156
+        ],
+        [
+          21.859583211622986,
+          4.94504854368932
+        ],
+        [
+          22.274486124244348,
+          5.229553398058252
+        ],
+        [
+          22.713097774729786,
+          5.35995145631068
+        ],
+        [
+          23.13985505628318,
+          5.265116504854369
+        ],
+        [
+          23.531049231040463,
+          5.004320388349514
+        ],
+        [
+          23.839262823273472,
+          4.624980582524271
+        ],
+        [
+          24.005223988322015,
+          4.186368932038835
+        ],
+        [
+          24.005223988322015,
+          2.965368932038835
+        ]
+      ],
+      "layers": [
+        "upper body underlying",
+        "lower side outer skin",
+        "lower side backing",
+        "candidate lower material partition"
+      ],
+      "basis": "05-A sampled existing arch, historical PD-D label separate"
+    },
+    {
+      "id": "W-F1-oriel envelope",
+      "polygon_sY": [
+        [
+          21.061892610407675,
+          6.740985436893204
+        ],
+        [
+          24.473070763443694,
+          6.740985436893204
+        ],
+        [
+          24.473070763443694,
+          10.208388349514564
+        ],
+        [
+          21.061892610407675,
+          10.208388349514564
+        ]
+      ],
+      "layers": [
+        "body",
+        "candidate upper material partition"
+      ],
+      "basis": "E02-A dual endpoint historic plan and 05-A envelope; actual cavity not verified"
+    },
+    {
+      "id": "W/F2/06",
+      "polygon_sY": [
+        [
+          22.368284667933665,
+          10.72176941747573
+        ],
+        [
+          23.597284667933664,
+          10.72176941747573
+        ],
+        [
+          23.597284667933664,
+          12.76176941747573
+        ],
+        [
+          22.368284667933665,
+          12.76176941747573
+        ]
+      ],
+      "layers": [
+        "body",
+        "candidate upper material partition"
+      ],
+      "basis": "PD-D structural nominal centered on 05-A graphic"
+    },
+    {
+      "id": "W/F3/06",
+      "polygon_sY": [
+        [
+          22.377175444632694,
+          13.923424757281554
+        ],
+        [
+          23.606175444632694,
+          13.923424757281554
+        ],
+        [
+          23.606175444632694,
+          16.033424757281555
+        ],
+        [
+          22.377175444632694,
+          16.033424757281555
+        ]
+      ],
+      "layers": [
+        "body",
+        "candidate upper material partition"
+      ],
+      "basis": "PD-D structural nominal centered on 05-A graphic"
+    },
+    {
+      "id": "W/F4/06",
+      "polygon_sY": [
+        [
+          22.1381608815259,
+          18.079155339805823
+        ],
+        [
+          23.809626900943375,
+          18.079155339805823
+        ],
+        [
+          23.809626900943375,
+          18.861543689320385
+        ],
+        [
+          22.1381608815259,
+          18.861543689320385
+        ]
+      ],
+      "layers": [
+        "body",
+        "candidate upper material partition"
+      ],
+      "basis": "05-A graphic only"
+    }
+  ],
+  "excluded_lower_panel": [
+    [
+      21.492097774729785,
+      2.81126213592233
+    ],
+    [
+      23.945952143661824,
+      2.81126213592233
+    ],
+    [
+      23.945952143661824,
+      1.3650291262135923
+    ],
+    [
+      21.492097774729785,
+      1.3650291262135923
+    ]
+  ],
+  "excluded_lower_panel_status": "opaque unchanged outline only, not hole/door",
+  "wall_planes": {
+    "body_outward_m": 0,
+    "lower_outer_m": 0.06,
+    "lower_backing_m": 0,
+    "lower_skin_y": [
+      -0.3,
+      5.763
+    ]
+  },
+  "basis": "detached provisional candidate only; no installed survey/production; source material/AO clip by material owner"
+}

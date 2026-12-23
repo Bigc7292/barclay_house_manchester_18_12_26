@@ -1,0 +1,26 @@
+[
+  {
+    "mesh": 25,
+    "layer": 0,
+    "actualFloat32Triangles": 109,
+    "float32SampleCoverage": 3000,
+    "maxSourceAttributeResidual": 9.550301740546274e-07,
+    "allNonTargetSourceAttributesPreserved": true
+  },
+  {
+    "mesh": 34,
+    "layer": 0,
+    "actualFloat32Triangles": 39,
+    "float32SampleCoverage": 3000,
+    "maxSourceAttributeResidual": 1.6921215859611038e-06,
+    "allNonTargetSourceAttributesPreserved": true
+  },
+  {
+    "mesh": 34,
+    "layer": 1,
+    "actualFloat32Triangles": 19,
+    "float32SampleCoverage": 3000,
+    "maxSourceAttributeResidual": 1.5263032722145908e-06,
+    "allNonTargetSourceAttributesPreserved": true
+  }
+]

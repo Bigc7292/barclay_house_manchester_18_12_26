@@ -1,0 +1,113 @@
+{
+  "sourceSHA": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "aperturesSHA": "629dd6e58099748de467c4fedc535297d23cca807edc6a0d39484532519d3174",
+  "candidateSHA": "ec2390e48815c83f8d06b93c9aebcaeee9b579daccaa635520312cd8074bf07e",
+  "candidateBytes": 315096,
+  "proposedMasks": [
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "expectedTriangles": 39,
+      "newOrdinals": [
+        37,
+        38
+      ],
+      "mergedOrdinals": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38
+      ]
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "expectedTriangles": 56,
+      "newOrdinals": [
+        48,
+        49,
+        52,
+        53
+      ],
+      "mergedOrdinals": [
+        48,
+        49,
+        52,
+        53
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "mesh": 25,
+      "layer": "body",
+      "ordinals": [
+        37,
+        38
+      ],
+      "sourceArea": 518.9458204300928,
+      "remainingArea": 495.3951642901628,
+      "removedApertureAreas": {
+        "W-FG-06": 5.314629065625337,
+        "W-F1-oriel envelope": 11.827937151899583,
+        "W/F2/06": 2.5071617145346945,
+        "W/F3/06": 2.593191773366757,
+        "W/F4/06": 1.307736434503609
+      },
+      "sampleCoverage15000Pass": true,
+      "attributeInterpolationMaxResidual": 7.105427357601002e-15,
+      "plainTriangles": 30,
+      "coloredTriangles": 79
+    },
+    {
+      "mesh": 34,
+      "layer": "outer_skin",
+      "ordinals": [
+        48,
+        49
+      ],
+      "sourceArea": 155.13872961849006,
+      "remainingArea": 149.82410068006445,
+      "removedApertureAreas": {
+        "W-FG-06": 5.3146289384256145
+      },
+      "sampleCoverage15000Pass": true,
+      "attributeInterpolationMaxResidual": 7.105427357601002e-15,
+      "plainTriangles": 3,
+      "coloredTriangles": 36
+    },
+    {
+      "mesh": 34,
+      "layer": "backing",
+      "ordinals": [
+        52,
+        53
+      ],
+      "sourceArea": 155.1387137881996,
+      "remainingArea": 149.824084849774,
+      "removedApertureAreas": {
+        "W-FG-06": 5.314628938425603
+      },
+      "sampleCoverage15000Pass": true,
+      "attributeInterpolationMaxResidual": 7.105427357601002e-15,
+      "plainTriangles": 19,
+      "coloredTriangles": 0
+    }
+  ],
+  "sourceAOAndAllLocksExact": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "sourceGeometryAndOriginalUVsUntouched": true,
+  "onlyEvidencePolygonsCut": true,
+  "opaqueLowerPanelExcluded": true,
+  "sourceTransformChainExact": true,
+  "fixtureOnly": true
+}
