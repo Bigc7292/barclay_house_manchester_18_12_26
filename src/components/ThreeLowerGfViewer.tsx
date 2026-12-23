@@ -1,3 +1,4 @@
+import { createLowerGfPoseReview, poseReviewRequested } from '../three/lowerGfPoseReview';
 import { createInitialLightReview, initialLightReviewFlags, initialLightExchangeRequested, type InitialLightReview } from '../three/lowerGfInitialLightReview';
 import { createEarlyExteriorSlotExchange } from '../three/lowerGfEarlyLightSlotExchange';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -194,6 +195,7 @@ export function ThreeLowerGfViewer({
     if (!host) return;
 
     const lightReviewFlags = initialLightReviewFlags(import.meta.env.DEV, window.location.hostname, window.location.search);
+    const poseReview = poseReviewRequested(import.meta.env.DEV, window.location.hostname, window.location.search) ? createLowerGfPoseReview() : null;
     const lightExchangeRequested = initialLightExchangeRequested(import.meta.env.DEV, window.location.hostname, window.location.search);
     let lightReview: InitialLightReview | null = null;
     let coalescedReleaseRender = () => {};
@@ -277,6 +279,7 @@ export function ThreeLowerGfViewer({
       if (lightReviewFlags.trace && !isSoftwareGl) {
         lightReview = createInitialLightReview({ enabled: lightReviewFlags.enabled, onRelease: () => coalescedReleaseRender() });
         Object.defineProperty(renderer.domElement, '__bhInitialLightReview', { value: lightReview });
+        if (poseReview) Object.defineProperty(renderer.domElement, '__bhLowerGfPoseReview', { value: poseReview });
       }
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
@@ -556,6 +559,7 @@ export function ThreeLowerGfViewer({
         renderer.render(scene, camera);
         lightReview.recordRender({ t, ms: performance.now()-t, points, programs:renderer.info.programs?.length??0, calls:renderer.info.render.calls, triangles:renderer.info.render.triangles, textures:renderer.info.memory.textures });
       } else renderer.render(scene, camera);
+      if (lightReview && poseReview) poseReview.record(camera, controls.target, fp, flying, currentPreset, performance.now());
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
