@@ -4,7 +4,7 @@ import source from './frontTwinOrielSource.json';
 // Preserve existing source extents, floor heights and central projection; no survey dimensions.
 export const orielGraphicFractions=[.22,.56,.22] as const;
 export const orielUnits=[{lo:4.49698543548584,hi:8.640376091003418,oldA:5.958115339279175,oldB:7.179245471954346},{lo:28.894941329956055,hi:33.038330078125,oldA:30.35607147216797,oldB:31.57720184326172}] as const;
-export function frontTwinOrielRequested(search:string,westReady:boolean){const f=new URLSearchParams(search).getAll('frontTwinOrielReview');return westReady&&f.length===1&&f[0]==='1';}
+export function frontTwinOrielRequested(search:string,westReady:boolean){const f=new URLSearchParams(search).getAll('frontTwinOrielReview');return westReady&&(f.length===0||(f.length===1&&f[0]==='1'));}
 export function orielPoint(p:T.Vector3,unit:typeof orielUnits[number]){
  const {lo,hi,oldA,oldB}=unit,w=hi-lo,a=lo+w*.22,b=hi-w*.22;let x=p.x,f=2/15; // preserve existing .08 model frame-depth at the outer return; not surveyed
  if(x>=lo&&x<=oldA){const t=(x-lo)/(oldA-lo);x=lo+(a-lo)*t;f+=(1-f)*t;}
