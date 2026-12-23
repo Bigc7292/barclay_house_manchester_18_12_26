@@ -27,6 +27,7 @@ import type { createCanalWater } from '../three/canalWater';
 import './Exterior.css';
 
 import { configureEntranceOrbit, constrainEntrancePose, entranceOrbitRequested } from '../three/entranceOrbit';
+import { buildingTiltMaxPolar, buildingTiltRequested, constrainBuildingTilt, validTiltBounds } from '../three/buildingTilt';
 import { views, type BuildingView } from '../data/buildingViews';
 function release(root: T.Object3D) {
   const materials = new Set<T.Material>();
@@ -246,10 +247,16 @@ export function Exterior({
     };
     const entranceRequested = entranceOrbitRequested(search);
     let entranceVerified = false, entranceActive = false;
+    const tiltRequested = buildingTiltRequested(search);
+    let tiltBounds: T.Box3 | null = null, tiltActive = false;
     const aim = (v: BuildingView) => {
       selected = v;
       const wantsEntrance = entranceRequested && entranceVerified && v === 'entrance';
       if (wantsEntrance || entranceActive) entranceActive = configureEntranceOrbit(controls,v,wantsEntrance);
+      const wantsTilt = tiltRequested && !!tiltBounds && v!=='entrance';
+      if (wantsTilt) controls.maxPolarAngle = buildingTiltMaxPolar;
+      else if (tiltActive && !entranceActive) controls.maxPolarAngle = Math.PI/2;
+      tiltActive = wantsTilt;
       const preset = views[v];
       controls.target.fromArray(preset.target);
       if (v==='canal' && waterRequested) controls.target.set(0,4,-11);
@@ -285,7 +292,7 @@ export function Exterior({
     reduce.addEventListener('change',syncWater);
     touch.addEventListener('change',syncWater);
     document.addEventListener('visibilitychange',syncWaterClock);
-    controls.addEventListener('change', () => { if (entranceActive) constrainEntrancePose(camera,controls.target); render(); });
+    controls.addEventListener('change', () => { if (entranceActive) constrainEntrancePose(camera,controls.target); else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds); render(); });
     const resize = () => {
       if(disposed)return;
       if(compiling){pendingResize=true;return;}
@@ -407,6 +414,7 @@ export function Exterior({
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
+        if (tiltRequested && verifiedCanonical && westReady) { const verifiedBounds = new T.Box3().setFromObject(model); if (validTiltBounds(verifiedBounds)) { tiltBounds=verifiedBounds; if(selected!=='entrance') aim(selected); } }
         if (entranceRequested && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
