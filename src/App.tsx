@@ -1089,6 +1089,7 @@ export default function App() {
             onBirdsEyeFlyStepChange={setBirdsEyeFlyStep}
             onBirdsEyeFlyPlayingChange={setBirdsEyeFlyPlaying}
             onEnterInterior={() => switchMode('interior')}
+            onOpenBuilding={() => switchMode('map3d',true)}
           />
         ) : viewMode === 'interior' ? (
           <ThreeBarclayViewer

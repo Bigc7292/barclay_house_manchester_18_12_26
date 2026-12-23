@@ -3,6 +3,7 @@ import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
+import { MapProjectStartupGuard } from './MapProjectStartupGuard';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AltitudeMode,
@@ -89,6 +90,7 @@ interface GoogleMap3DSurroundingsProps {
   onBirdsEyeFlyStepChange?: (step: number) => void;
   onBirdsEyeFlyPlayingChange?: (playing: boolean) => void;
   onEnterInterior?: () => void;
+  onOpenBuilding?: () => void;
   onMapError?: (message: string) => void;
 }
 
@@ -783,6 +785,7 @@ function Map3DViewport({
   onBirdsEyeFlyStepChange,
   onBirdsEyeFlyPlayingChange,
   onEnterInterior,
+  onOpenBuilding,
   onMapError,
 }: Omit<GoogleMap3DSurroundingsProps, 'apiKey'>) {
   const todPreset = TIME_OF_DAY_PRESETS[timeOfDay];
@@ -1045,15 +1048,8 @@ function Map3DViewport({
       )}
 
       {custom && guardInitialProject && !projectReady ? (
-        <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
-          <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
-            <p role="status" aria-live="polite">
-              {slowStart ? 'Barclay House is taking longer to load.' : 'Loading Barclay House in Maps 3D…'}
-            </p>
-            {slowStart && <button type="button" className="mt-3 text-amber-300 underline"
-              onClick={()=>onCustom(false)}>Show Google original instead</button>}
-          </div>
-        </div>
+        <MapProjectStartupGuard slowStart={slowStart} onOpenBuilding={onOpenBuilding}
+          onShowOriginal={()=>onCustom(false)} />
       ) : status === APILoadingStatus.LOADING && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/70">
           <div className="border border-zinc-800 bg-zinc-950 px-4 py-2 text-xs tracking-wide text-zinc-300">
@@ -1125,6 +1121,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
           onBirdsEyeFlyStepChange={props.onBirdsEyeFlyStepChange}
           onBirdsEyeFlyPlayingChange={props.onBirdsEyeFlyPlayingChange}
           onEnterInterior={props.onEnterInterior}
+          onOpenBuilding={props.onOpenBuilding}
           onMapError={(msg) => {
             setMountError(msg);
             props.onMapError?.(msg);
