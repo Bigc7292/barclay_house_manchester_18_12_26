@@ -128,7 +128,7 @@ async function touchOwnership() {
   const points = [{ x, y: y-25, id: 1 }, { x, y: y+25, id: 2 }];
   const hit = await ev(`(()=>{const ring=document.querySelector('[aria-label="Walk joystick"]');return [${JSON.stringify(points[0])},${JSON.stringify(points[1])}].every(p=>ring.contains(document.elementFromPoint(p.x,p.y)))})()`);
   if (!hit) throw Error('Joystick contact centers are obstructed');
-  await ev(`(()=>{window.__lgfQaTouches=[];const ring=document.querySelector('[aria-label="Walk joystick"]');for(const type of ['pointerdown','pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,e=>{if(ring.contains(e.target))window.__lgfQaTouches.push({type:e.type,id:e.pointerId,pointerType:e.pointerType,trusted:e.isTrusted})},true);return true})()`);
+  await ev(`(()=>{window.__lgfQaTouches=[];const ring=document.querySelector('[aria-label="Walk joystick"]'),ids=new Set();for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,e=>{if(type==='pointerdown'&&ring.contains(e.target))ids.add(e.pointerId);if(ids.has(e.pointerId)&&window.__lgfQaTouches.length<100)window.__lgfQaTouches.push({type:e.type,id:e.pointerId,pointerType:e.pointerType,trusted:e.isTrusted,inside:ring.contains(e.target),captured:ring.hasPointerCapture(e.pointerId)})},true);return true})()`);
   const get = () => ev(`({knob:${knobExpr},marker:${markExpr}})`);
   const before = await get();
   await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[points[0]] });
@@ -146,10 +146,16 @@ async function touchOwnership() {
   await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[points[0]] });
   await sleep(200);
   const reheld = await get();
-  const captureReleased = await ev(`(()=>{const e=document.querySelector('[aria-label="Walk joystick"]'),p=window.__lgfQaPointer;if(e.hasPointerCapture(p)){e.releasePointerCapture(p);return true}return false})()`);
+  const captureRelease = await ev(`(()=>{const e=document.querySelector('[aria-label="Walk joystick"]'),p=window.__lgfQaPointer,before=e.hasPointerCapture(p);if(before)e.releasePointerCapture(p);return {id:p,before,after:e.hasPointerCapture(p)}})()`);
+  const captureReleased = captureRelease.before && !captureRelease.after;
   await call('Input.dispatchTouchEvent', { type:'touchMove', touchPoints:[{...points[0],x:points[0].x+2}] });
   await sleep(500);
   const lost = await get();
+  // Move outside after release to prove that the window fallback, not ring-only
+  // pointer delivery, prevents stale ownership. This is still trusted touch.
+  await call('Input.dispatchTouchEvent', { type:'touchMove', touchPoints:[{...points[0],x:points[0].x+75}] });
+  await sleep(400);
+  const lostOutside = await get();
   await call('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
   await call('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[points[0]] });
   await sleep(200);
@@ -160,12 +166,12 @@ async function touchOwnership() {
   await call('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
   await call('Emulation.setTouchEmulationEnabled', { enabled:false });
   const trace = await ev('window.__lgfQaTouches');
-  return { before, first, afterSecond, released, later, reheld, captureReleased, lost, beforeBlur, blurred,
+  return { before, first, afterSecond, released, later, reheld, captureReleased, captureRelease, lost, lostOutside, beforeBlur, blurred,
     trace, trustedTouchDowns:trace.filter(e=>e.type==='pointerdown'&&e.trusted&&e.pointerType==='touch').length,
     firstContactHit:hit, firstAttemptMoved:before.marker!==first.marker,
     secondDidNotSteal: !!first.knob && first.knob !== 'translate(0px, 0px)' && first.knob === afterSecond.knob,
     releasedCentered: released.knob === 'translate(0px, 0px)', settledMarker: released.marker === later.marker,
-    lostCentered: captureReleased && lost.knob === 'translate(0px, 0px)', simulatedBlurCentered: blurred.knob === 'translate(0px, 0px)',
+    lostCentered: captureReleased && lost.knob === 'translate(0px, 0px)' && lostOutside.knob === 'translate(0px, 0px)', simulatedBlurCentered: blurred.knob === 'translate(0px, 0px)',
     note:'Trusted CDP touch contacts and actual capture release; blur deliberately dispatched in page; not physical phone.' };
 }
 

@@ -10,6 +10,11 @@ export function createLowerGfPointerOwner() {
     owns(pointerId: number): boolean {
       return active === pointerId;
     },
+    /** A move without live capture must stop the owner even if the lost event was absent. */
+    motion(pointerId: number, hasCapture: boolean): 'ignore' | 'move' | 'reset' {
+      if (active !== pointerId) return 'ignore';
+      return hasCapture ? 'move' : 'reset';
+    },
     reset(): number | null {
       const old = active;
       active = null;

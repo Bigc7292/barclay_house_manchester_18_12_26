@@ -1622,11 +1622,22 @@ export function ThreeLowerGfViewer({
         resetStick();
         return;
       }
+      if (!ring.hasPointerCapture(e.pointerId)) {
+        resetStick();
+        return;
+      }
       updateStick(e);
     };
 
     const onMove = (e: PointerEvent) => {
-      if (owner.owns(e.pointerId)) updateStick(e);
+      const action = owner.motion(e.pointerId, ring.hasPointerCapture(e.pointerId));
+      if (action === 'reset') resetStick();
+      else if (action === 'move') updateStick(e);
+    };
+    // If capture disappeared, subsequent movement may be delivered outside the
+    // ring and lostpointercapture may be delayed or absent. Stop, never recapture.
+    const onWindowMove = (e: PointerEvent) => {
+      if (owner.motion(e.pointerId, ring.hasPointerCapture(e.pointerId)) === 'reset') resetStick();
     };
 
     const onUp = (e: PointerEvent) => {
@@ -1639,6 +1650,9 @@ export function ThreeLowerGfViewer({
     ring.addEventListener('pointerup', onUp);
     ring.addEventListener('pointercancel', onUp);
     ring.addEventListener('lostpointercapture', onUp);
+    window.addEventListener('pointermove', onWindowMove, true);
+    window.addEventListener('pointerup', onUp, true);
+    window.addEventListener('pointercancel', onUp, true);
     window.addEventListener('blur', resetStick);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
@@ -1648,6 +1662,9 @@ export function ThreeLowerGfViewer({
       ring.removeEventListener('pointerup', onUp);
       ring.removeEventListener('pointercancel', onUp);
       ring.removeEventListener('lostpointercapture', onUp);
+      window.removeEventListener('pointermove', onWindowMove, true);
+      window.removeEventListener('pointerup', onUp, true);
+      window.removeEventListener('pointercancel', onUp, true);
       window.removeEventListener('blur', resetStick);
       document.removeEventListener('visibilitychange', onVisibilityChange);
       resetStick();

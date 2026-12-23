@@ -24,3 +24,17 @@ test('blur/cancel/lost capture clear old ownership before releasing capture', ()
   assert.equal(owner.claim(42), true);
   assert.equal(owner.owns(42), true);
 });
+
+test('only a captured owner can move; absent capture requests an immediate reset', () => {
+  const owner = createLowerGfPointerOwner();
+  assert.equal(owner.motion(7, false), 'ignore');
+  assert.equal(owner.claim(7), true);
+  assert.equal(owner.motion(8, true), 'ignore');
+  assert.equal(owner.motion(8, false), 'ignore');
+  assert.equal(owner.motion(7, true), 'move');
+  assert.equal(owner.motion(7, false), 'reset');
+  assert.equal(owner.reset(), 7);
+  assert.equal(owner.motion(7, true), 'ignore');
+  assert.equal(owner.claim(8), true);
+  assert.equal(owner.motion(8, true), 'move');
+});
