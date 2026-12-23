@@ -1,0 +1,933 @@
+{
+  "status": "HOLD_INDEPENDENT_VISUAL_AND_EARLY_RETURN_CENSOR",
+  "raw_sha256": "f7235481781b3616e4451cbcdd13e4bfdefe719c5414666195a99c967ca6bd98",
+  "raw_bytes": 2611717,
+  "runtime": "f59b3b907f3c3d19d4480c0b2d73c1428141f845",
+  "report_status": "MATCHED_ACTUAL_PENDING_VISUAL_AND_SPEED",
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+  "arms": [
+    {
+      "label": "baseline",
+      "status": "ACTUAL_SCOPE_PENDING_VISUAL",
+      "firstUsableNavigationMs": 79693,
+      "fullDrawNavigationMs": 115168,
+      "elapsed": 212288,
+      "closed": true,
+      "early": {
+        "look": {
+          "outcome": "observed"
+        },
+        "tv": {
+          "outcome": "observed",
+          "at": 80864.89999999851,
+          "assets": 113,
+          "executed": true,
+          "inputEvent": {
+            "name": "click",
+            "t": 85293,
+            "trusted": true
+          }
+        },
+        "lamp": {
+          "outcome": "censored",
+          "reason": "all fixtures terminal before this opportunity",
+          "at": 111828,
+          "assets": 177
+        }
+      },
+      "terminalDraw": {
+        "t": 88705.5,
+        "ms": 20526.699999999255,
+        "points": 20,
+        "programs": 116,
+        "calls": 980,
+        "triangles": 2266645,
+        "textures": 120,
+        "assets": 177,
+        "textureCallbacks": 5,
+        "terminal": 15,
+        "held": 0,
+        "released": true,
+        "exchangeBorrowed": false
+      },
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "startup",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "actions": [
+        {
+          "id": "early-walk-look",
+          "elapsed": 62669,
+          "captureWall": 80712,
+          "trustedInputs": 3,
+          "screenshotSha": "8315c967d6c9dfc53c2f25784c642840d77bdc24811195401e9d3eef53d191c5"
+        },
+        {
+          "id": "early-tv-on",
+          "elapsed": 5560,
+          "captureWall": 110281,
+          "trustedInputs": 3,
+          "screenshotSha": "fedcfb169a08f5725f47d6daaef77dfeaea4b6084632c4a50eb19ce16b8e363b"
+        },
+        {
+          "id": "early-tv-off",
+          "elapsed": 1882,
+          "captureWall": 112836,
+          "trustedInputs": 9,
+          "screenshotSha": "beabfca1c8ef136b6c1c3e592c4ae022987de62275ed56ea9764679483828561"
+        },
+        {
+          "id": "settled-fixed-lounge",
+          "elapsed": 1973,
+          "captureWall": 118958,
+          "trustedInputs": 3,
+          "screenshotSha": "e3ce964164600fa1be790f227cd4e6d8629a84d04f23f815027b877d8da04466"
+        },
+        {
+          "id": "walk-look",
+          "elapsed": 844,
+          "captureWall": 120536,
+          "trustedInputs": 3,
+          "screenshotSha": "2454227d1676e7ae46c677f90d2da4f67aef8534825a5ac7fbf8f1a6b1feaeeb"
+        },
+        {
+          "id": "walk-move-release",
+          "elapsed": 1936,
+          "captureWall": 123142,
+          "trustedInputs": 2,
+          "screenshotSha": "b1a7c54a990840d7b9324af7ef86ec7fd18e76d944f1426c743b8176f81c09f2"
+        },
+        {
+          "id": "lounge-reset",
+          "elapsed": 1114,
+          "captureWall": 124947,
+          "trustedInputs": 3,
+          "screenshotSha": "f4d1e9511a37149ea1131f31f4ca9d2c8f07882a596072727cccd48671bb2b40"
+        },
+        {
+          "id": "settled-tv-on",
+          "elapsed": 156,
+          "captureWall": 125788,
+          "trustedInputs": 3,
+          "screenshotSha": "e2af7ed1bbd29b6ac13e9ec84112461499902202e9728a6051955a31d707be03"
+        },
+        {
+          "id": "settled-tv-off",
+          "elapsed": 426,
+          "captureWall": 126879,
+          "trustedInputs": 9,
+          "screenshotSha": "8b4abc4b4d81db86241ee2b52f23b407accd94ab1dd612b9a84ea3a8ebc39e8e"
+        },
+        {
+          "id": "settled-lamp-on",
+          "elapsed": 147,
+          "captureWall": 127725,
+          "trustedInputs": 3,
+          "screenshotSha": "e807f2c7b4e26fba680fd7d60852c7c4f39df9bb22ae2a8a18340241fbb24402"
+        },
+        {
+          "id": "settled-lamp-off",
+          "elapsed": 160,
+          "captureWall": 128546,
+          "trustedInputs": 3,
+          "screenshotSha": "f1b1b53f41092dc042e42fb10d639295d7946c99c7f07d33e1d1e4fecfd344b4"
+        },
+        {
+          "id": "curtains-close",
+          "elapsed": 1633,
+          "captureWall": 130999,
+          "trustedInputs": 3,
+          "screenshotSha": "d6c100773556220d1584f1e026b4ab05ea4190220024846e8244badb01418d6e"
+        },
+        {
+          "id": "curtains-open",
+          "elapsed": 1634,
+          "captureWall": 133304,
+          "trustedInputs": 3,
+          "screenshotSha": "babcbf2cf17a7bbb6ef161d6653c4074fbab1b8c56de7a00cbb91ded8b2ada63"
+        },
+        {
+          "id": "night",
+          "elapsed": 250,
+          "captureWall": 134231,
+          "trustedInputs": 3,
+          "screenshotSha": "308fe92c54fdfaf9ec1c16c30b74b7603123ccc2e9464677b4e68c5ea606afee"
+        },
+        {
+          "id": "noon",
+          "elapsed": 200,
+          "captureWall": 135258,
+          "trustedInputs": 3,
+          "screenshotSha": "bcc457192bc8123f0d56c4ab3577d61415ff44c9df52b29c6b3cd0f2e238db97"
+        },
+        {
+          "id": "bathroom-mirror",
+          "elapsed": 15859,
+          "captureWall": 151819,
+          "trustedInputs": 3,
+          "screenshotSha": "a84202f613b80e25cae7511622e4d1e1b089ebf8121267b05e5fea09788d07f3"
+        },
+        {
+          "id": "bath-door-aim-open",
+          "elapsed": 6228,
+          "captureWall": 158678,
+          "trustedInputs": 3,
+          "screenshotSha": "cfef5d4b79010ee892b519c7455dc68c573ec28104eac414cec58e4d89f132e9"
+        },
+        {
+          "id": "door-close",
+          "elapsed": 1640,
+          "captureWall": 161016,
+          "trustedInputs": 3,
+          "screenshotSha": "244ffd4d3b177a798779d18b117600965a6165cf28d65446347d898d23166f0b"
+        },
+        {
+          "id": "bath-door-aim-closed",
+          "elapsed": 703,
+          "captureWall": 162226,
+          "trustedInputs": 3,
+          "screenshotSha": "d8b57baeba3aceec8593b812383e10ae39b6d8bb3bc28ff1f340203096b76daf"
+        },
+        {
+          "id": "door-open",
+          "elapsed": 1634,
+          "captureWall": 164483,
+          "trustedInputs": 3,
+          "screenshotSha": "5b07359d5c544fe93c8899fb8b61a31699b0c1829f564669e12f73b55ba435b7"
+        },
+        {
+          "id": "exit-walk",
+          "elapsed": 32520,
+          "captureWall": 197679,
+          "trustedInputs": 3,
+          "screenshotSha": "9336a1cd2e99b330e18e62d8820058569c92202959fedc87c1f8440ee4acdf87"
+        },
+        {
+          "id": "overview-orbit",
+          "elapsed": 4315,
+          "captureWall": 203123,
+          "trustedInputs": 3,
+          "screenshotSha": "13d285a68d22af27b7a546209d775d86119ec4f6eb8652d0bafd0875fc080172"
+        },
+        {
+          "id": "overview-reset",
+          "elapsed": 1220,
+          "captureWall": 205053,
+          "trustedInputs": 3,
+          "screenshotSha": "25881e937aeb722c3355d7add9281445068d289b8a962541631a513035522913"
+        },
+        {
+          "id": "section",
+          "elapsed": 4753,
+          "captureWall": 210530,
+          "trustedInputs": 122,
+          "screenshotSha": "d03542789e49eb6be404a2d28905107a70d9c10d4ce34f923d20590a8b0c0011"
+        },
+        {
+          "id": "section-reset",
+          "elapsed": 699,
+          "captureWall": 211936,
+          "trustedInputs": 3,
+          "screenshotSha": "25cb24130d641582a6185dc4a497f8ab62969e6addccfbdf66b24fe875512b62"
+        }
+      ],
+      "action_markers": {
+        "early-walk-look": "translate(-6.30, 0.60) rotate(-82.1)",
+        "early-tv-on": "translate(-6.30, 0.60) rotate(-82.1)",
+        "early-tv-off": "translate(-6.30, 0.60) rotate(-82.1)",
+        "settled-fixed-lounge": "translate(-6.30, 0.60) rotate(-59.0)",
+        "walk-look": "translate(-6.30, 0.60) rotate(-91.0)",
+        "walk-move-release": "translate(-8.56, 0.64) rotate(-91.0)",
+        "lounge-reset": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-tv-on": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-tv-off": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-lamp-on": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-lamp-off": "translate(-6.30, 0.60) rotate(-59.0)",
+        "curtains-close": "translate(-6.30, 0.60) rotate(-59.0)",
+        "curtains-open": "translate(-6.30, 0.60) rotate(-59.0)",
+        "night": "translate(-6.30, 0.60) rotate(-59.0)",
+        "noon": "translate(-6.30, 0.60) rotate(-59.0)",
+        "bathroom-mirror": "translate(-4.60, 3.10) rotate(-124.8)",
+        "bath-door-aim-open": "translate(-4.60, 3.10) rotate(-8.7)",
+        "door-close": "translate(-4.60, 3.10) rotate(-8.7)",
+        "bath-door-aim-closed": "translate(-4.60, 3.10) rotate(92.4)",
+        "door-open": "translate(-4.60, 3.10) rotate(92.4)",
+        "exit-walk": "translate(-5.90, 0.50) rotate(0.7)",
+        "overview-orbit": "translate(-5.90, 0.50) rotate(28.6)",
+        "overview-reset": "translate(-5.90, 0.50) rotate(0.7)",
+        "section": "translate(-5.90, 0.50) rotate(0.8)",
+        "section-reset": "translate(-5.90, 0.50) rotate(0.8)"
+      },
+      "startup_longtasks": {
+        "count": 42,
+        "sum": 96137,
+        "max": 21824
+      },
+      "all_longtasks": {
+        "count": 148,
+        "sum": 156724,
+        "max": 21824
+      },
+      "first_return_after_early_tv_click_ms": 1093.699999999255,
+      "asset_identity_count": 144,
+      "asset_response_count": 144,
+      "exchange_proof": null,
+      "exchange_final": null
+    },
+    {
+      "label": "candidate",
+      "status": "ACTUAL_SCOPE_PENDING_VISUAL",
+      "firstUsableNavigationMs": 8440,
+      "fullDrawNavigationMs": 23199,
+      "elapsed": 89096,
+      "closed": true,
+      "early": {
+        "look": {
+          "outcome": "observed"
+        },
+        "tv": {
+          "outcome": "observed",
+          "at": 8953.10000000149,
+          "assets": 120,
+          "executed": true,
+          "inputEvent": {
+            "name": "click",
+            "t": 10272.900000002235,
+            "trusted": true
+          }
+        },
+        "lamp": {
+          "outcome": "matched-censoring",
+          "reason": "original optional opportunity unavailable; identical planned input path"
+        }
+      },
+      "terminalDraw": {
+        "t": 12079.800000000745,
+        "ms": 5800.300000000745,
+        "points": 20,
+        "programs": 59,
+        "calls": 980,
+        "triangles": 2266645,
+        "textures": 120,
+        "assets": 177,
+        "textureCallbacks": 5,
+        "terminal": 15,
+        "held": 0,
+        "released": true,
+        "exchangeBorrowed": false
+      },
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "errors": [
+        {
+          "phase": "startup",
+          "kind": "console",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "actions": [
+        {
+          "id": "early-walk-look",
+          "elapsed": 2207,
+          "captureWall": 9360,
+          "trustedInputs": 3,
+          "screenshotSha": "8aca979adc439669b36da8b6413f4325965353b01dc949a94f7c716ade7b26e2"
+        },
+        {
+          "id": "early-tv-on",
+          "elapsed": 2236,
+          "captureWall": 19404,
+          "trustedInputs": 3,
+          "screenshotSha": "af9083af9348fc10196da835af116bd25def4569c5bb813c0716931db0f96fe7"
+        },
+        {
+          "id": "early-tv-off",
+          "elapsed": 521,
+          "captureWall": 20718,
+          "trustedInputs": 9,
+          "screenshotSha": "bf02a3663906163d32683d6b993eeb4ef3084b0d9bcf9ffa4747f422eac6f647"
+        },
+        {
+          "id": "settled-fixed-lounge",
+          "elapsed": 1147,
+          "captureWall": 26077,
+          "trustedInputs": 3,
+          "screenshotSha": "be0db91b623a0a6cfa97f9a798856954b786ec53506f2ba5fbce5bffcfde1e47"
+        },
+        {
+          "id": "walk-look",
+          "elapsed": 821,
+          "captureWall": 27586,
+          "trustedInputs": 3,
+          "screenshotSha": "22824545326dbf7a57dd4c3a8e993e5dc0b955cc58eeeabdad1175a48d131fa9"
+        },
+        {
+          "id": "walk-move-release",
+          "elapsed": 1933,
+          "captureWall": 30192,
+          "trustedInputs": 2,
+          "screenshotSha": "332d0e6035d2222197100b6121fe3d2719794bdbb89fc4b3d85000704860620c"
+        },
+        {
+          "id": "lounge-reset",
+          "elapsed": 1142,
+          "captureWall": 32057,
+          "trustedInputs": 3,
+          "screenshotSha": "96c73ca28ca078571a8ee6cf25aea09c8f9e107b44106f8e2e14de125580bcf1"
+        },
+        {
+          "id": "settled-tv-on",
+          "elapsed": 154,
+          "captureWall": 33035,
+          "trustedInputs": 3,
+          "screenshotSha": "bf8dba073875407e55aeb48fd3dc6314f822addb64ad330d22e55cfd1190280a"
+        },
+        {
+          "id": "settled-tv-off",
+          "elapsed": 422,
+          "captureWall": 34192,
+          "trustedInputs": 9,
+          "screenshotSha": "5f324bd5477e0f12ca78c08dd371db200f1702c2790b3124c952dede8311726c"
+        },
+        {
+          "id": "settled-lamp-on",
+          "elapsed": 151,
+          "captureWall": 35112,
+          "trustedInputs": 3,
+          "screenshotSha": "107f2e2f12cd0cd7a49a6b99d37c8edc26de1ea0158e27ff673d612858c97ce7"
+        },
+        {
+          "id": "settled-lamp-off",
+          "elapsed": 128,
+          "captureWall": 36027,
+          "trustedInputs": 3,
+          "screenshotSha": "ebf506a06d405e419237363a8a069a90d6784a77a7cd12d70f09fca65baea788"
+        },
+        {
+          "id": "curtains-close",
+          "elapsed": 1607,
+          "captureWall": 38453,
+          "trustedInputs": 3,
+          "screenshotSha": "d6c100773556220d1584f1e026b4ab05ea4190220024846e8244badb01418d6e"
+        },
+        {
+          "id": "curtains-open",
+          "elapsed": 1508,
+          "captureWall": 40701,
+          "trustedInputs": 3,
+          "screenshotSha": "ec3b0cde5b0d0267b21fd71f6051206a2360c3f26a3ec772ed70bc3b43363795"
+        },
+        {
+          "id": "night",
+          "elapsed": 333,
+          "captureWall": 42009,
+          "trustedInputs": 3,
+          "screenshotSha": "bd63389c5cf13891c81c08c0daf2c0a5d6e0d3b228078c6cb8bb220be9fec77c"
+        },
+        {
+          "id": "noon",
+          "elapsed": 190,
+          "captureWall": 42965,
+          "trustedInputs": 3,
+          "screenshotSha": "622649acbed724e9cd07f42db31dfb5ba32d46e22901b876cf373f4bacb7e6e1"
+        },
+        {
+          "id": "bathroom-mirror",
+          "elapsed": 8877,
+          "captureWall": 52868,
+          "trustedInputs": 3,
+          "screenshotSha": "218f7bfadc207f2f8491c42f2a86f9dad591cede686226dc2cef42d58014f1a3"
+        },
+        {
+          "id": "bath-door-aim-open",
+          "elapsed": 4492,
+          "captureWall": 58078,
+          "trustedInputs": 3,
+          "screenshotSha": "410bff0c1f305b901e218cae9b21336214b6dc290154217fa33a2e9161a68f51"
+        },
+        {
+          "id": "door-close",
+          "elapsed": 1623,
+          "captureWall": 60399,
+          "trustedInputs": 3,
+          "screenshotSha": "5b4ae569892ea3e540e3fcae404f98d0c5d51659ae70b0ea9d47d237f90854e0"
+        },
+        {
+          "id": "bath-door-aim-closed",
+          "elapsed": 630,
+          "captureWall": 61667,
+          "trustedInputs": 3,
+          "screenshotSha": "fbc43af978551ee516b3b4fac95f6b6438c265787585bcbd490b31f0f60ec231"
+        },
+        {
+          "id": "door-open",
+          "elapsed": 1619,
+          "captureWall": 63980,
+          "trustedInputs": 3,
+          "screenshotSha": "22b859651d4d1202f6ff852aae115142428519eca78eabe13b1185663454cd9e"
+        },
+        {
+          "id": "exit-walk",
+          "elapsed": 10871,
+          "captureWall": 75638,
+          "trustedInputs": 3,
+          "screenshotSha": "6dc3ba5c75caaca70d08c4e65666a15be3d5bef7ee80a6cd87808e9c90d7f60d"
+        },
+        {
+          "id": "overview-orbit",
+          "elapsed": 2817,
+          "captureWall": 79838,
+          "trustedInputs": 3,
+          "screenshotSha": "4a18d436bd88bb3a1a5378f283899c49f05bc23707aee6ec0e98c4eb113269fc"
+        },
+        {
+          "id": "overview-reset",
+          "elapsed": 1227,
+          "captureWall": 81911,
+          "trustedInputs": 3,
+          "screenshotSha": "61f2500c5ddd9adfcee8cf46a37ff0218eb20fd69848fb731f3f888b3c73358a"
+        },
+        {
+          "id": "section",
+          "elapsed": 4367,
+          "captureWall": 87059,
+          "trustedInputs": 122,
+          "screenshotSha": "6ba514de7f67cc9dbdd30a5cb2ca89515294a6ef05b1505d463bf6340009cac5"
+        },
+        {
+          "id": "section-reset",
+          "elapsed": 684,
+          "captureWall": 88589,
+          "trustedInputs": 3,
+          "screenshotSha": "4ad692bcb591b8738404f0f5584a1a6cfd453014a71afd2c6d086535a416126b"
+        }
+      ],
+      "action_markers": {
+        "early-walk-look": "translate(-6.30, 0.60) rotate(-82.1)",
+        "early-tv-on": "translate(-6.30, 0.60) rotate(-82.1)",
+        "early-tv-off": "translate(-6.30, 0.60) rotate(-82.1)",
+        "settled-fixed-lounge": "translate(-6.30, 0.60) rotate(-59.0)",
+        "walk-look": "translate(-6.30, 0.60) rotate(-91.0)",
+        "walk-move-release": "translate(-8.62, 0.64) rotate(-91.0)",
+        "lounge-reset": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-tv-on": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-tv-off": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-lamp-on": "translate(-6.30, 0.60) rotate(-59.0)",
+        "settled-lamp-off": "translate(-6.30, 0.60) rotate(-59.0)",
+        "curtains-close": "translate(-6.30, 0.60) rotate(-59.0)",
+        "curtains-open": "translate(-6.30, 0.60) rotate(-59.0)",
+        "night": "translate(-6.30, 0.60) rotate(-59.0)",
+        "noon": "translate(-6.30, 0.60) rotate(-59.0)",
+        "bathroom-mirror": "translate(-5.75, 3.90) rotate(-169.5)",
+        "bath-door-aim-open": "translate(-4.60, 3.10) rotate(-8.7)",
+        "door-close": "translate(-4.60, 3.10) rotate(-8.7)",
+        "bath-door-aim-closed": "translate(-4.60, 3.10) rotate(92.4)",
+        "door-open": "translate(-4.60, 3.10) rotate(92.4)",
+        "exit-walk": "translate(-5.90, 0.50) rotate(0.7)",
+        "overview-orbit": "translate(-5.90, 0.50) rotate(28.4)",
+        "overview-reset": "translate(-5.90, 0.50) rotate(0.7)",
+        "section": "translate(-5.90, 0.50) rotate(0.8)",
+        "section-reset": "translate(-5.90, 0.50) rotate(0.8)"
+      },
+      "startup_longtasks": {
+        "count": 20,
+        "sum": 14529,
+        "max": 5802
+      },
+      "all_longtasks": {
+        "count": 157,
+        "sum": 43880,
+        "max": 8524
+      },
+      "first_return_after_early_tv_click_ms": 485.5999999977648,
+      "asset_identity_count": 144,
+      "asset_response_count": 144,
+      "exchange_proof": {
+        "configured": true,
+        "borrow": {
+          "t": 10281,
+          "kind": "borrow",
+          "before": 5,
+          "after": 5,
+          "donorIntensity": 0,
+          "donorVisible": false,
+          "targetIntensity": 1.75,
+          "targetVisible": true
+        },
+        "borrowedDraw": {
+          "t": 10303.400000002235,
+          "ms": 455.0999999977648,
+          "points": 5,
+          "programs": 37,
+          "calls": 868,
+          "triangles": 1856539,
+          "textures": 103,
+          "assets": 141,
+          "textureCallbacks": 5,
+          "terminal": 9,
+          "held": 8,
+          "released": false,
+          "exchangeBorrowed": true
+        },
+        "terminalDonor": {
+          "identity": "central-towpath",
+          "visible": true,
+          "intensity": 0,
+          "castShadow": false
+        },
+        "terminalBorrowed": false,
+        "terminalPoints": 20
+      },
+      "exchange_final": {
+        "configured": true,
+        "disabledReason": "all-light-fixtures-terminal",
+        "tod": "noon",
+        "borrowed": false,
+        "borrows": 1,
+        "returns": 0,
+        "restores": 1,
+        "donor": {
+          "identity": "central-towpath",
+          "visible": true,
+          "intensity": 0,
+          "castShadow": false
+        },
+        "events": [
+          {
+            "t": 10281,
+            "kind": "borrow",
+            "before": 5,
+            "after": 5,
+            "donorIntensity": 0,
+            "donorVisible": false,
+            "targetIntensity": 1.75,
+            "targetVisible": true
+          },
+          {
+            "t": 12060.300000000745,
+            "kind": "restore",
+            "reason": "all-light-fixtures-terminal",
+            "donorIntensity": 0,
+            "donorVisible": true
+          }
+        ]
+      }
+    }
+  ],
+  "pixel_aggregate": {
+    "bath-door-aim-closed": {
+      "changed": 69529,
+      "mean_abs_rgb": 0.03912110726643599,
+      "max": 42,
+      "bbox": [
+        50,
+        49,
+        1240,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 65254
+    },
+    "bath-door-aim-open": {
+      "changed": 11,
+      "mean_abs_rgb": 3.1141868512110726e-05,
+      "max": 33,
+      "bbox": [
+        1139,
+        271,
+        1156,
+        298
+      ],
+      "outside_fixed_lounge_reflection_band": 11
+    },
+    "bathroom-mirror": {
+      "changed": 4486,
+      "mean_abs_rgb": 0.21613840830449826,
+      "max": 237,
+      "bbox": [
+        7,
+        110,
+        1195,
+        846
+      ],
+      "outside_fixed_lounge_reflection_band": 4486
+    },
+    "curtains-close": {
+      "changed": 0,
+      "mean_abs_rgb": 0.0,
+      "max": 0,
+      "bbox": null,
+      "outside_fixed_lounge_reflection_band": 0
+    },
+    "curtains-open": {
+      "changed": 25684,
+      "mean_abs_rgb": 0.05441955017301038,
+      "max": 65,
+      "bbox": [
+        485,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "door-close": {
+      "changed": 1163,
+      "mean_abs_rgb": 0.0003757208765859285,
+      "max": 33,
+      "bbox": [
+        1139,
+        49,
+        1359,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 1163
+    },
+    "door-open": {
+      "changed": 2747,
+      "mean_abs_rgb": 0.000867358708189158,
+      "max": 32,
+      "bbox": [
+        0,
+        49,
+        1156,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 2747
+    },
+    "early-tv-off": {
+      "changed": 18957,
+      "mean_abs_rgb": 0.0469878892733564,
+      "max": 16,
+      "bbox": [
+        34,
+        81,
+        1359,
+        488
+      ],
+      "outside_fixed_lounge_reflection_band": 8243
+    },
+    "early-tv-on": {
+      "changed": 19217,
+      "mean_abs_rgb": 0.04755161476355248,
+      "max": 103,
+      "bbox": [
+        34,
+        19,
+        1359,
+        488
+      ],
+      "outside_fixed_lounge_reflection_band": 8397
+    },
+    "early-walk-look": {
+      "changed": 19040,
+      "mean_abs_rgb": 0.049243079584775085,
+      "max": 16,
+      "bbox": [
+        721,
+        371,
+        1359,
+        488
+      ],
+      "outside_fixed_lounge_reflection_band": 8195
+    },
+    "exit-walk": {
+      "changed": 139110,
+      "mean_abs_rgb": 1.3395452710495963,
+      "max": 228,
+      "bbox": [
+        0,
+        49,
+        1359,
+        587
+      ],
+      "outside_fixed_lounge_reflection_band": 139109
+    },
+    "lounge-reset": {
+      "changed": 25256,
+      "mean_abs_rgb": 0.050463379469434834,
+      "max": 102,
+      "bbox": [
+        34,
+        19,
+        1254,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 33
+    },
+    "night": {
+      "changed": 23808,
+      "mean_abs_rgb": 0.13109717416378316,
+      "max": 195,
+      "bbox": [
+        485,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 1
+    },
+    "noon": {
+      "changed": 25571,
+      "mean_abs_rgb": 0.055792675893886964,
+      "max": 64,
+      "bbox": [
+        485,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "overview-orbit": {
+      "changed": 532227,
+      "mean_abs_rgb": 2.7710152825836216,
+      "max": 226,
+      "bbox": [
+        0,
+        49,
+        1359,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 478128
+    },
+    "overview-reset": {
+      "changed": 137791,
+      "mean_abs_rgb": 1.3358177623990772,
+      "max": 225,
+      "bbox": [
+        0,
+        49,
+        1359,
+        841
+      ],
+      "outside_fixed_lounge_reflection_band": 137667
+    },
+    "section-reset": {
+      "changed": 99394,
+      "mean_abs_rgb": 1.2828910034602077,
+      "max": 226,
+      "bbox": [
+        0,
+        53,
+        1359,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 99253
+    },
+    "section": {
+      "changed": 145909,
+      "mean_abs_rgb": 2.194247693194925,
+      "max": 226,
+      "bbox": [
+        0,
+        53,
+        1359,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 145279
+    },
+    "settled-fixed-lounge": {
+      "changed": 25574,
+      "mean_abs_rgb": 0.055478950403690885,
+      "max": 132,
+      "bbox": [
+        486,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "settled-lamp-off": {
+      "changed": 25492,
+      "mean_abs_rgb": 0.05684457900807382,
+      "max": 106,
+      "bbox": [
+        485,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "settled-lamp-on": {
+      "changed": 25497,
+      "mean_abs_rgb": 0.05645847750865052,
+      "max": 125,
+      "bbox": [
+        485,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "settled-lounge": {
+      "changed": 18917,
+      "mean_abs_rgb": 0.04697635524798154,
+      "max": 16,
+      "bbox": [
+        722,
+        371,
+        1359,
+        488
+      ],
+      "outside_fixed_lounge_reflection_band": 8203
+    },
+    "settled-tv-off": {
+      "changed": 25507,
+      "mean_abs_rgb": 0.05420617070357555,
+      "max": 98,
+      "bbox": [
+        485,
+        185,
+        1255,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "settled-tv-on": {
+      "changed": 25350,
+      "mean_abs_rgb": 0.05198500576701269,
+      "max": 103,
+      "bbox": [
+        485,
+        185,
+        1254,
+        477
+      ],
+      "outside_fixed_lounge_reflection_band": 2
+    },
+    "walk-look": {
+      "changed": 10785,
+      "mean_abs_rgb": 0.026406286043829295,
+      "max": 14,
+      "bbox": [
+        812,
+        377,
+        1359,
+        479
+      ],
+      "outside_fixed_lounge_reflection_band": 8308
+    },
+    "walk-move-release": {
+      "changed": 786587,
+      "mean_abs_rgb": 8.368098904267589,
+      "max": 195,
+      "bbox": [
+        0,
+        49,
+        1359,
+        849
+      ],
+      "outside_fixed_lounge_reflection_band": 722074
+    }
+  }
+}
