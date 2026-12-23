@@ -3,7 +3,7 @@ import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   AltitudeMode,
   APIProvider,
@@ -283,6 +283,7 @@ function BarclayMapController({
       return;
     }
 
+    map3dRef.current.stopCameraAnimation();
     onOrbitStateChange?.(false);
     map3dRef.current.flyCameraTo({
       endCamera: {
@@ -361,7 +362,6 @@ function BarclayMapController({
     const clampedIdx = Math.max(0, Math.min(flyWaypoints.length - 1, birdsEyeFlyStep));
     const wp = flyWaypoints[clampedIdx];
     if (!wp) return;
-
     onOrbitStateChange?.(false);
     map3dRef.current.flyCameraTo({
       endCamera: {
@@ -794,16 +794,18 @@ function Map3DViewport({
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
   const [nativeError,setNativeError]=useState(false);
-  const [guardInitialProject]=useState(custom);
   const [projectReady,setProjectReady]=useState(false);
   const [slowStart,setSlowStart]=useState(false);
   const markProjectReady=useCallback(()=>setProjectReady(true),[]);
+  // Each mounted project attempt needs its own full/steady proof. Original mode
+  // resets readiness before a later custom attempt is mounted.
+  useLayoutEffect(()=>{if(!custom){setProjectReady(false);setSlowStart(false);}},[custom]);
   useEffect(()=>{
     if(!custom){setSlowStart(false);return;}
-    if(!guardInitialProject || projectReady)return;
+    if(projectReady)return;
     const timer=window.setTimeout(()=>setSlowStart(true),MAP_STARTUP_SLOW_MS);
     return ()=>window.clearTimeout(timer);
-  },[custom,guardInitialProject,projectReady]);
+  },[custom,projectReady]);
   const revert=useCallback(()=>{onCustom(false);setNativeError(true);},[onCustom]);
   useEffect(()=>{if(custom)setNativeError(false)},[custom]);
 
@@ -1044,7 +1046,7 @@ function Map3DViewport({
         />
       )}
 
-      {custom && guardInitialProject && !projectReady ? (
+      {custom && !projectReady ? (
         <div data-testid="maps-project-startup" className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950 p-5 text-center">
           <div className="max-w-sm border border-zinc-800 bg-zinc-900 px-5 py-4 text-sm text-zinc-200">
             <p role="status" aria-live="polite">

@@ -427,8 +427,15 @@ export default function App() {
     setBirdsEyeFlyActive(false);
     setBirdsEyeFlyPlaying(false);
     setBirdsEyeFlyStep(0);
+    setOrbitActive(false);
+    setNavCommand(null);
+    motionVectorRef.current={panForward:0,panRight:0,dHeading:0,dTilt:0,zoomRate:0};
+    setMotionActive(false);
     pose.current=null;
     setSelectedLandmarkId(null);
+    setResolvedRoute(null);
+    setRouteLoading(false);
+    setPresetNonce(n=>n+1); // restore the current preset even when its name did not change
   }, []);
 
   const handleRouteResolved = useCallback(
@@ -1165,7 +1172,7 @@ export default function App() {
               handleClearRoute();
               pose.current=null;
               setExtPreset('street');
-              dispatchMapNav({ type: 'reset' });
+              // Clear Route already requests the current/updated street preset once.
             }}
             onMotionActiveChange={setMotionActive}
           />
