@@ -1,0 +1,865 @@
+{
+  "baseline": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "source": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "variant": "baseline",
+  "mode": "desktop",
+  "viewport": [
+    1360,
+    850
+  ],
+  "playwright": "1.64.0",
+  "localIntercept": true,
+  "epochUtc": "2026-12-23T13:55:12.016Z",
+  "stages": [
+    {
+      "name": "cold-native",
+      "result": "PASS",
+      "guardWall": 2344,
+      "guard": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "native": true,
+        "guard": true,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 2286.800000000745,
+        "historyCalls": 1,
+        "cameraUrlChanges": 0,
+        "cameraEvents": 4,
+        "nativeMounts": 1
+      },
+      "timing": {
+        "navToSteady": 35530,
+        "navToReleased": 35791,
+        "eventToObservedGuardClear": 207.1000000005588
+      },
+      "knownPose": {
+        "heading": 10,
+        "tilt": 68,
+        "range": 86
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "native": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 36640.10000000056,
+        "historyCalls": 2,
+        "cameraUrlChanges": 1,
+        "cameraEvents": 4,
+        "nativeMounts": 1
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 1,
+            "kind": "longtask",
+            "t": 977.6000000005588,
+            "duration": 116,
+            "at": 583.1000000005588
+          },
+          {
+            "id": 2,
+            "kind": "longtask",
+            "t": 977.7000000001863,
+            "duration": 262,
+            "at": 704.3000000007451
+          },
+          {
+            "id": 3,
+            "kind": "longtask",
+            "t": 1258.800000000745,
+            "duration": 227,
+            "at": 1029.800000000745
+          },
+          {
+            "id": 4,
+            "kind": "native-mount",
+            "t": 2164.2000000001863
+          },
+          {
+            "id": 5,
+            "kind": "longtask",
+            "t": 2240.600000000559,
+            "duration": 125,
+            "at": 2099.100000000559
+          },
+          {
+            "id": 6,
+            "kind": "native-resource",
+            "t": 2582.800000000745,
+            "start": 2148.100000000559,
+            "end": 2333.2000000001863,
+            "decodedBytes": 196608,
+            "status": 206,
+            "initiator": "fetch"
+          },
+          {
+            "id": 7,
+            "kind": "longtask",
+            "t": 3740.9000000003725,
+            "duration": 244,
+            "at": 3178.7000000001863
+          },
+          {
+            "id": 8,
+            "kind": "longtask",
+            "t": 3740.9000000003725,
+            "duration": 290,
+            "at": 3423.300000000745
+          },
+          {
+            "id": 9,
+            "kind": "longtask",
+            "t": 8008,
+            "duration": 2176,
+            "at": 5503.300000000745
+          },
+          {
+            "id": 10,
+            "kind": "longtask",
+            "t": 8008.100000000559,
+            "duration": 288,
+            "at": 7711
+          },
+          {
+            "id": 11,
+            "kind": "longtask",
+            "t": 10937.800000000745,
+            "duration": 407,
+            "at": 10459.100000000559
+          },
+          {
+            "id": 12,
+            "kind": "longtask",
+            "t": 12216.200000000186,
+            "duration": 152,
+            "at": 10938.300000000745
+          },
+          {
+            "id": 13,
+            "kind": "longtask",
+            "t": 12216.200000000186,
+            "duration": 106,
+            "at": 11104.300000000745
+          },
+          {
+            "id": 14,
+            "kind": "longtask",
+            "t": 12216.200000000186,
+            "duration": 978,
+            "at": 11211
+          },
+          {
+            "id": 15,
+            "kind": "longtask",
+            "t": 12468.400000000373,
+            "duration": 176,
+            "at": 12272.800000000745
+          },
+          {
+            "id": 16,
+            "kind": "longtask",
+            "t": 13954.800000000745,
+            "duration": 313,
+            "at": 13604.800000000745
+          },
+          {
+            "id": 17,
+            "kind": "longtask",
+            "t": 14508.300000000745,
+            "duration": 326,
+            "at": 14135.700000000186
+          },
+          {
+            "id": 18,
+            "kind": "longtask",
+            "t": 15033.100000000559,
+            "duration": 113,
+            "at": 14514.800000000745
+          },
+          {
+            "id": 19,
+            "kind": "longtask",
+            "t": 15033.100000000559,
+            "duration": 387,
+            "at": 14629.200000000186
+          },
+          {
+            "id": 20,
+            "kind": "longtask",
+            "t": 15277.5,
+            "duration": 160,
+            "at": 15097
+          },
+          {
+            "id": 21,
+            "kind": "longtask",
+            "t": 25531.700000000186,
+            "duration": 944,
+            "at": 24573.700000000186
+          },
+          {
+            "id": 22,
+            "kind": "longtask",
+            "t": 25867.5,
+            "duration": 243,
+            "at": 25603.60000000056
+          },
+          {
+            "id": 23,
+            "kind": "longtask",
+            "t": 26277.5,
+            "duration": 251,
+            "at": 25980.900000000373
+          },
+          {
+            "id": 24,
+            "kind": "native-resource",
+            "t": 32481.60000000056,
+            "start": 25535.5,
+            "end": 26658.900000000373,
+            "decodedBytes": 22511836,
+            "status": 200,
+            "initiator": "xmlhttprequest"
+          },
+          {
+            "id": 25,
+            "kind": "longtask",
+            "t": 32481.700000000186,
+            "duration": 113,
+            "at": 26700.60000000056
+          },
+          {
+            "id": 26,
+            "kind": "longtask",
+            "t": 32481.700000000186,
+            "duration": 2267,
+            "at": 26826.5
+          },
+          {
+            "id": 27,
+            "kind": "longtask",
+            "t": 32481.700000000186,
+            "duration": 3373,
+            "at": 29094.700000000186
+          },
+          {
+            "id": 28,
+            "kind": "steady",
+            "t": 35417.200000000186,
+            "steady": true
+          },
+          {
+            "id": 29,
+            "kind": "steady",
+            "t": 35469,
+            "steady": false
+          },
+          {
+            "id": 30,
+            "kind": "steady",
+            "t": 35529.700000000186,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "n": 857,
+          "p95": 83.40000000000146,
+          "max": 5633.5,
+          "above250": 14
+        }
+      }
+    },
+    {
+      "name": "building",
+      "result": "PASS",
+      "from": "steady-native",
+      "control": "Building",
+      "timing": {
+        "feedback": 1500,
+        "usable": 6285
+      },
+      "after": {
+        "space": "building",
+        "model": "project",
+        "preset": "building",
+        "tod": "noon",
+        "walk": null,
+        "native": false,
+        "guard": false,
+        "ready": true,
+        "canvas": 1,
+        "pose": null,
+        "t": 43686.300000000745,
+        "historyCalls": 3,
+        "cameraUrlChanges": 2,
+        "cameraEvents": 4,
+        "nativeMounts": 1
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 31,
+            "kind": "click",
+            "t": 36825.700000000186,
+            "trusted": true,
+            "label": "Building"
+          },
+          {
+            "id": 32,
+            "kind": "native-unmount",
+            "t": 37141.5
+          },
+          {
+            "id": 33,
+            "kind": "steady",
+            "t": 38014.40000000037,
+            "steady": false
+          },
+          {
+            "id": 34,
+            "kind": "longtask",
+            "t": 38172.200000000186,
+            "duration": 858,
+            "at": 37141.60000000056
+          },
+          {
+            "id": 35,
+            "kind": "longtask",
+            "t": 38172.200000000186,
+            "duration": 108,
+            "at": 38000.40000000037
+          },
+          {
+            "id": 36,
+            "kind": "longtask",
+            "t": 38708.90000000037,
+            "duration": 156,
+            "at": 38551.800000000745
+          },
+          {
+            "id": 37,
+            "kind": "longtask",
+            "t": 39827.60000000056,
+            "duration": 204,
+            "at": 39621.90000000037
+          },
+          {
+            "id": 38,
+            "kind": "longtask",
+            "t": 41199.10000000056,
+            "duration": 507,
+            "at": 40690.5
+          },
+          {
+            "id": 39,
+            "kind": "longtask",
+            "t": 42715.800000000745,
+            "duration": 940,
+            "at": 41772
+          }
+        ],
+        "frames": {
+          "n": 224,
+          "p95": 16.900000000001455,
+          "max": 966.5,
+          "above250": 3
+        }
+      }
+    },
+    {
+      "name": "warm-native",
+      "result": "PASS",
+      "timing": {
+        "feedback": 595,
+        "inputToSteady": 34447
+      },
+      "actualPose": {
+        "heading": 10,
+        "tilt": 68,
+        "range": 86
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "native": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 81239.80000000075,
+        "historyCalls": 4,
+        "cameraUrlChanges": 3,
+        "cameraEvents": 8,
+        "nativeMounts": 2
+      },
+      "trace": {
+        "events": [
+          {
+            "id": 40,
+            "kind": "click",
+            "t": 43807,
+            "trusted": true,
+            "label": "MapMaps 3D"
+          },
+          {
+            "id": 41,
+            "kind": "native-mount",
+            "t": 44212.200000000186
+          },
+          {
+            "id": 42,
+            "kind": "longtask",
+            "t": 44280.300000000745,
+            "duration": 462,
+            "at": 43803.200000000186
+          },
+          {
+            "id": 43,
+            "kind": "native-resource",
+            "t": 44341.60000000056,
+            "start": 44208.40000000037,
+            "end": 44312,
+            "decodedBytes": 196608,
+            "status": 206,
+            "initiator": "fetch"
+          },
+          {
+            "id": 44,
+            "kind": "longtask",
+            "t": 45140.60000000056,
+            "duration": 105,
+            "at": 44885.200000000186
+          },
+          {
+            "id": 45,
+            "kind": "longtask",
+            "t": 45140.60000000056,
+            "duration": 144,
+            "at": 44990.700000000186
+          },
+          {
+            "id": 46,
+            "kind": "longtask",
+            "t": 46314.90000000037,
+            "duration": 508,
+            "at": 45806.5
+          },
+          {
+            "id": 47,
+            "kind": "longtask",
+            "t": 46497.5,
+            "duration": 144,
+            "at": 46336.90000000037
+          },
+          {
+            "id": 48,
+            "kind": "longtask",
+            "t": 47294.60000000056,
+            "duration": 113,
+            "at": 47168.60000000056
+          },
+          {
+            "id": 49,
+            "kind": "longtask",
+            "t": 47702.200000000186,
+            "duration": 101,
+            "at": 47294.60000000056
+          },
+          {
+            "id": 50,
+            "kind": "longtask",
+            "t": 47702.200000000186,
+            "duration": 197,
+            "at": 47430.60000000056
+          },
+          {
+            "id": 51,
+            "kind": "longtask",
+            "t": 48207.5,
+            "duration": 145,
+            "at": 47902.90000000037
+          },
+          {
+            "id": 52,
+            "kind": "longtask",
+            "t": 48207.60000000056,
+            "duration": 113,
+            "at": 48073.200000000186
+          },
+          {
+            "id": 53,
+            "kind": "longtask",
+            "t": 49936.10000000056,
+            "duration": 143,
+            "at": 49774.5
+          },
+          {
+            "id": 54,
+            "kind": "longtask",
+            "t": 50150.200000000186,
+            "duration": 112,
+            "at": 50013.200000000186
+          },
+          {
+            "id": 55,
+            "kind": "longtask",
+            "t": 54666.200000000186,
+            "duration": 105,
+            "at": 54528.60000000056
+          },
+          {
+            "id": 56,
+            "kind": "longtask",
+            "t": 61808.60000000056,
+            "duration": 549,
+            "at": 61259.200000000186
+          },
+          {
+            "id": 57,
+            "kind": "longtask",
+            "t": 62225.200000000186,
+            "duration": 142,
+            "at": 61861.800000000745
+          },
+          {
+            "id": 58,
+            "kind": "longtask",
+            "t": 62225.200000000186,
+            "duration": 155,
+            "at": 62005.700000000186
+          },
+          {
+            "id": 59,
+            "kind": "longtask",
+            "t": 63798.10000000056,
+            "duration": 154,
+            "at": 63575.60000000056
+          },
+          {
+            "id": 60,
+            "kind": "native-resource",
+            "t": 71110.20000000019,
+            "start": 61862.90000000037,
+            "end": 65141.200000000186,
+            "decodedBytes": 22511836,
+            "status": 200,
+            "initiator": "xmlhttprequest"
+          },
+          {
+            "id": 61,
+            "kind": "longtask",
+            "t": 71110.30000000075,
+            "duration": 146,
+            "at": 65183.90000000037
+          },
+          {
+            "id": 62,
+            "kind": "longtask",
+            "t": 71110.30000000075,
+            "duration": 3938,
+            "at": 65347.40000000037
+          },
+          {
+            "id": 63,
+            "kind": "longtask",
+            "t": 71110.30000000075,
+            "duration": 1823,
+            "at": 69286
+          },
+          {
+            "id": 64,
+            "kind": "longtask",
+            "t": 71362.80000000075,
+            "duration": 116,
+            "at": 71239
+          },
+          {
+            "id": 65,
+            "kind": "longtask",
+            "t": 73209.90000000037,
+            "duration": 167,
+            "at": 72963.70000000019
+          },
+          {
+            "id": 66,
+            "kind": "longtask",
+            "t": 73640.80000000075,
+            "duration": 265,
+            "at": 73373.40000000037
+          },
+          {
+            "id": 67,
+            "kind": "longtask",
+            "t": 74208.30000000075,
+            "duration": 306,
+            "at": 73717
+          },
+          {
+            "id": 68,
+            "kind": "longtask",
+            "t": 74208.30000000075,
+            "duration": 111,
+            "at": 74023.30000000075
+          },
+          {
+            "id": 69,
+            "kind": "longtask",
+            "t": 76365.90000000037,
+            "duration": 300,
+            "at": 75993.70000000019
+          },
+          {
+            "id": 70,
+            "kind": "longtask",
+            "t": 76975.20000000019,
+            "duration": 260,
+            "at": 76660.70000000019
+          },
+          {
+            "id": 71,
+            "kind": "longtask",
+            "t": 77328.90000000037,
+            "duration": 174,
+            "at": 77143.80000000075
+          },
+          {
+            "id": 72,
+            "kind": "longtask",
+            "t": 77503,
+            "duration": 109,
+            "at": 77393.10000000056
+          },
+          {
+            "id": 73,
+            "kind": "longtask",
+            "t": 77707.40000000037,
+            "duration": 110,
+            "at": 77505.70000000019
+          },
+          {
+            "id": 74,
+            "kind": "steady",
+            "t": 77957.5,
+            "steady": true
+          },
+          {
+            "id": 75,
+            "kind": "longtask",
+            "t": 77958.40000000037,
+            "duration": 212,
+            "at": 77709.80000000075
+          },
+          {
+            "id": 76,
+            "kind": "steady",
+            "t": 77993.40000000037,
+            "steady": false
+          },
+          {
+            "id": 77,
+            "kind": "steady",
+            "t": 78075.5,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "n": 628,
+          "p95": 166.60000000000582,
+          "max": 5766.700000000004,
+          "above250": 13
+        }
+      }
+    }
+  ],
+  "intercepts": [
+    {
+      "path": "/",
+      "bytes": 1971,
+      "sha256": "07080882b4ad555a08159399fdd800c7c845a2348036db96c98298edad0b4408"
+    },
+    {
+      "path": "/assets/index-CPtGQUlb.js",
+      "bytes": null,
+      "sha256": "781315ea86f5729987d7a7be9c2fa4d42e76d95ed7f880b63c20335f15181f18"
+    },
+    {
+      "path": "/assets/index-OAW8VQQ7.css",
+      "bytes": 50749,
+      "sha256": "9dcaae64e702f1ee9c775261acb30fe4e942cbb55ba844cd4f511bd6fcbde7fb"
+    },
+    {
+      "path": "/assets/GoogleMap3DSurroundings-DSVER7fC.js",
+      "bytes": 62468,
+      "sha256": "ae2f2c5e0107bfe7864cae1263385722921541daf1211660e261432ecbf1be40"
+    },
+    {
+      "path": "/assets/nativeReplacement-B0ijWpL9.js",
+      "bytes": 5241,
+      "sha256": "6aba794dde887dcde99daa9bd8c1d99154def67488d1a9f5d91b332e2ec244c5"
+    },
+    {
+      "path": "/assets/Exterior-B2-iaGlf.js",
+      "bytes": 112000,
+      "sha256": "b9b117f1363f3d692f09cc937c3853cacfe95582655d640bc9b9ef8531cc023a"
+    },
+    {
+      "path": "/assets/RoomEnvironment-UQPtuB_O.js",
+      "bytes": 683461,
+      "sha256": "cee9efd4488f296d1f995a24ad2a0df0f01786b461461b8561899e48549d37da"
+    },
+    {
+      "path": "/assets/Exterior-CRiH-qUT.css",
+      "bytes": 1291,
+      "sha256": "0ecf5bc9f2442d7ace0409c981645d7db2dab73fdcec22ff69c75a7271930f5f"
+    },
+    {
+      "path": "/assets/reviewTextureSpeed-BlYJ2OES.js",
+      "bytes": 9058,
+      "sha256": "ec3e9e40e66720e3184d3f7941fdc542156a453fb17d67eb07890ba99e81c9f1"
+    }
+  ],
+  "responses": {
+    "barclayhousemanchestergf.vercel.app 200": 22,
+    "fonts.googleapis.com 200": 3,
+    "fonts.gstatic.com 200": 4,
+    "maps.googleapis.com 200": 19,
+    "barclayhousemanchestergf.vercel.app 206": 2,
+    "keyhole-pa.googleapis.com 200": 1821
+  },
+  "nativeTransfers": [
+    {
+      "stage": "cold-native",
+      "code": 206,
+      "bytes": 196608,
+      "range": "bytes 0-196607/22511836"
+    },
+    {
+      "stage": "cold-native",
+      "code": 200,
+      "bytes": null,
+      "range": null
+    },
+    {
+      "stage": "warm-native",
+      "code": 206,
+      "bytes": 196608,
+      "range": "bytes 0-196607/22511836"
+    },
+    {
+      "stage": "warm-native",
+      "code": 200,
+      "bytes": null,
+      "range": null
+    }
+  ],
+  "errors": [
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "warm-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    }
+  ],
+  "status": "COMPLETED_WITH_RECORDED_GATES",
+  "sentinelBundle": {
+    "path": "/assets/index-CPtGQUlb.js",
+    "sha256": "781315ea86f5729987d7a7be9c2fa4d42e76d95ed7f880b63c20335f15181f18",
+    "bytes": 368617
+  },
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+  "elapsed": 89038
+}

@@ -88,14 +88,14 @@ try{
  page.on('requestfailed',req=>{const u=new URL(req.url());report.errors.push({stage,kind:'requestfailed',host:u.hostname,cancelled:/aborted/i.test(req.failure()?.errorText??'')});});
  stage='cold-native';const cold={name:stage,result:'HOLD'};const nav=elapsed();
  await page.goto(LIVE+'/',{waitUntil:'domcontentloaded',timeout:remaining(20000)});
- try{const g=await waitState('startup-guard',s=>s.native&&s.guard,20000);cold.guardWall=elapsed()-nav;cold.guard=g;const n=await steady(0,65000);cold.timing={navToSteady:Math.round(n.event.t),navToReleased:elapsed()-nav,eventToObservedGuardClear:n.state.t-n.event.t};cold.knownPose=n.state.pose;cold.result='PASS';await screenshot('cold-native');}catch(e){cold.reason=redact(e)}
+ try{const g=await waitState('startup-guard',s=>s.native&&s.guard,20000);cold.guardWall=elapsed()-nav;cold.guard=g;const n=await steady(0,65000);cold.timing={navToSteady:Math.round(n.event.t),navToReleased:elapsed()-nav,eventToObservedGuardClear:n.state.t-n.event.t};cold.knownPose=n.state.pose;await screenshot('cold-native');cold.result='PASS';}catch(e){cold.reason=redact(e)}
  await save(cold,0);
  stage='building';const b={name:stage,result:'HOLD',from:cold.result==='PASS'?'steady-native':'startup-fallback'};let pre=await state();let input=elapsed();
- try{const name=cold.result==='PASS'||args.variant==='baseline'?'Building':'Open standalone Building now';b.control=name;await trustedClick(name);await waitState('building-route',s=>s.space==='building'&&!s.native,18000);b.timing={feedback:elapsed()-input};await waitState('building-ready',s=>s.space==='building'&&s.ready&&s.canvas===1,25000);await frames();b.timing.usable=elapsed()-input;b.result='PASS';await screenshot('building');}catch(e){b.reason=redact(e)}
+ try{const name=cold.result==='PASS'||args.variant==='baseline'?'Building':'Open standalone Building now';b.control=name;await trustedClick(name);await waitState('building-route',s=>s.space==='building'&&!s.native,18000);b.timing={feedback:elapsed()-input};await waitState('building-ready',s=>s.space==='building'&&s.ready&&s.canvas===1,25000);await frames();b.timing.usable=elapsed()-input;await screenshot('building');b.result='PASS';}catch(e){b.reason=redact(e)}
  await save(b,pre.t);
  if(cold.result==='PASS'&&b.result==='PASS'&&deadline-wall.now()>18000){
   stage='warm-native';const warm={name:stage,result:'HOLD'};pre=await state();input=elapsed();
-  try{await trustedClick(mobile?'Map':'Maps 3D');await waitState('warm-native-route',s=>s.space==='map3d'&&s.native,15000);warm.timing={feedback:elapsed()-input};const n=await steady(pre.t,Math.min(35000,remaining(35000)));warm.timing.inputToSteady=elapsed()-input;warm.actualPose=n.state.pose;warm.result='PASS';await screenshot('warm-native');}catch(e){warm.reason=redact(e)}
+  try{await trustedClick(mobile?'Map':'Maps 3D');await waitState('warm-native-route',s=>s.space==='map3d'&&s.native,15000);warm.timing={feedback:elapsed()-input};const n=await steady(pre.t,Math.min(35000,remaining(35000)));warm.timing.inputToSteady=elapsed()-input;warm.actualPose=n.state.pose;await screenshot('warm-native');warm.result='PASS';}catch(e){warm.reason=redact(e)}
   await save(warm,pre.t);
  }else report.stages.push({name:'warm-native',result:'HOLD',reason:'Cold native or Building gate incomplete, or bounded slot exhausted; no repeat.'});
  report.status='COMPLETED_WITH_RECORDED_GATES';
