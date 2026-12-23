@@ -1,0 +1,6 @@
+# Exact owner-reviewed fixture bytes; preserve LF/CRLF as tested across platforms.
+/src/three/westCornerReviewManifest.json -text
+/src/three/westCornerMasonryReview.ts -text
+/src/three/latestOwnerMarkReview.ts -text
+/src/three/redCornerIndexReview.ts -text
+/public/review-west-corner/*.glb binary

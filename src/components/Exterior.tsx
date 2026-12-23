@@ -1,5 +1,6 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import manifest from '../three/externalGeometryV3Manifest.json';
+import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -53,6 +54,7 @@ export function Exterior({
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
+  const westRejected = useRef(false);
   const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
@@ -155,6 +157,7 @@ export function Exterior({
       tod: TimeOfDayKey = 'noon';
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
+    let applyMasonryTime = setExteriorMasonryTime;
     let compiling=false,compileUsed=false,modelDrawable=false,drawn=false;
     let pendingResize=false,paintTick=0,contextLost=false;
     const compileAttempt=new AbortController();
@@ -264,7 +267,7 @@ export function Exterior({
       entry.intensity = profile.entrance;
       waterScene?.setLight(t);
       windows.forEach(m => lightExteriorPane(m,t));
-      setExteriorMasonryTime(masonry, t);
+      applyMasonryTime(masonry, t);
       renderer.shadowMap.needsUpdate = true;
       render();
     };
@@ -288,12 +291,16 @@ export function Exterior({
     let verifiedCanonical = true;
     perf('model-load-start');
     const useTextureSpeed = reviewTextureSpeedRequested(location.search);
-    setReviewFallback(false);
+    const westRequested = westCornerReviewRequested(location.search) && !westRejected.current;
+    let westReady = false;
+    setReviewFallback(westRejected.current);
+    if(westRequested)renderer.domElement.dataset.westCornerReview='loading';
     if(!reviewRequested(location.search))renderer.domElement.dataset.externalReview='original';
     let verifiedModelBytes: ArrayBuffer | undefined;
     loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
       .catch((error: unknown) => {
         if (disposed) throw error;
+        if(westRequested)throw error; // retry the exact canonical route, never a partial west scene
         load.abort();
         verifiedCanonical = false;
         if(reviewRequested(location.search)) { renderer.domElement.dataset.externalReview='failed';setReviewFallback(true); }
@@ -310,6 +317,7 @@ export function Exterior({
         // stay in the original model coordinates.
         const origin = model.getObjectByName('Barclay_project_origin') ?? model.getObjectByName('Barclay project origin');
         if (origin) model.position.sub(origin.position);
+        if(westRequested)model.visible=false; // Never draw a partly prepared west review.
         scene.add(model);
         const bounds = new T.Box3().setFromObject(model);
         if (!bounds.isEmpty()) {
@@ -321,25 +329,28 @@ export function Exterior({
           // Separate geometry only after the original GLB and AO sidecar have
           // passed their existing hash/layout verification. Bounds above remain
           // those of the source model, including water/footprint calculations.
-          const detail = await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
+          const detail = westRequested ? await loadVerifiedWestOverlay(load.signal) : await new GLTFLoader().loadAsync('/hybrid/side-rear-geometry-overlay.glb');
           if(disposed){release(detail.scene);return;}
           model.add(detail.scene);
           if(reviewRequested(location.search)){
             try {
+              const selectedManifest=westRequested ? (await import('../three/westCornerReviewManifest.json')).default : manifest;
               const reviewConcurrency=reviewLoadConcurrency(location.search);
               if(useTextureSpeed){
                 if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
                 const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
-                const speed=await createReviewTextureSpeed(verifiedModelBytes,manifest,release,load.signal);
+                const speed=await createReviewTextureSpeed(verifiedModelBytes,selectedManifest,release,load.signal);
                 verifiedModelBytes=undefined;
                 try {await applyExternalFirstReview(gltf,detail,speed.manifest,load.signal,release,reviewConcurrency,speed.load);}
                 finally{speed.close();}
                 renderer.domElement.dataset.reviewSpeed='ready';
-              }else await applyExternalFirstReview(gltf,detail,manifest,load.signal,release,reviewConcurrency);
+              }else await applyExternalFirstReview(gltf,detail,selectedManifest,load.signal,release,reviewConcurrency);
               renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
+              westReady=westRequested;
             } catch (error) {
               if (disposed) return;
+              if(westRequested)throw error;
               renderer.domElement.dataset.externalReview='failed';
               setReviewFallback(true);
               if(useTextureSpeed)renderer.domElement.dataset.reviewSpeed='failed';
@@ -353,7 +364,13 @@ export function Exterior({
         perf('assets-ready',{verified:verifiedCanonical});
         windows = refurbish(model);
         applyExteriorPatina(model);
-        masonry = captureExteriorMasonry(model);
+        if(westReady){
+          const review=await import('../three/westCornerMasonryReview');
+          if(disposed)return;
+          masonry=review.captureExteriorMasonry(model);
+          applyMasonryTime=review.setExteriorMasonryTime;
+          renderer.domElement.dataset.westCornerReview='ready';
+        }else masonry = captureExteriorMasonry(model);
         // Reuse three finishes per glazing material, keeping pane variation stable between visits.
         const finishes=new Map<T.MeshStandardMaterial,T.MeshStandardMaterial[]>();
         model.traverse(obj=>{
@@ -368,6 +385,7 @@ export function Exterior({
           obj.material=variants[exteriorPaneVariant(source.name,obj.name)];
         });
         windows=new Set([...finishes.values()].flat());
+        if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
         const extension=desktop&&renderer.extensions.has('KHR_parallel_shader_compile');
         perf('compile-capability',{desktop,extension,enabled:desktop&&extension});
@@ -396,7 +414,16 @@ export function Exterior({
         });
       })
       .catch(() => {
-        if (!disposed) setStatus('Could not load the building.');
+        if(disposed)return;
+        if(westRequested){
+          // Recreate scene, not a partly mutated review. One automatic retry on V3.
+          westRejected.current=true;
+          renderer.domElement.dataset.westCornerReview='rejected';
+          setStatus('Loading Barclay House…');
+          setRetry(r=>r+1);
+          return;
+        }
+        setStatus('Could not load the building.');
       });
     return () => {
       disposed = true;
