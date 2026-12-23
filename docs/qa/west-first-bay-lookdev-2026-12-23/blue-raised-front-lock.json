@@ -1,0 +1,413 @@
+{
+  "reference": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "lockedFiles": {
+    "public/stage/plain.glb": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "public/stage/plain.ao.bin": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "public/stage/plain.ao.json": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "public/hybrid/side-rear-geometry-overlay.glb": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/three/exteriorLighting.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/three/exteriorPatina.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/components/Exterior.tsx": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/data/buildingViews.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/three/exteriorRelease.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    }
+  },
+  "descriptorChecks": [
+    {
+      "mesh": 2,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 5,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 9,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 15,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 19,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 21,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 29,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 33,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 35,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 36,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 37,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 40,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 41,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 42,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 43,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 44,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 45,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 46,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 47,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    }
+  ],
+  "maskChecks": {
+    "baselineManifestPinned": true,
+    "frontCanonicalOrdinalsExact": true,
+    "prior_canonicalMasks": true,
+    "prior_overlayMasks": true,
+    "prior_retainedOverlay": true,
+    "prior_hideOverlayNames": true
+  },
+  "fixtureAddChecks": [
+    {
+      "url": "/review-external-first/frontarch-wfg10-review-overlay.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/east-return-overlay.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-geometry-v3/upper-registration-e1-v3.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/upper-coping-registration-addon.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-frontarch-five/frontarch-five-arches.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    }
+  ],
+  "scopeReview": [
+    "west asset changed/new /review-west-corner/west-corner-safe-raised-trim.glb; verify red-only world-space face normals/positions and no front-plane coverage before pass"
+  ],
+  "pixelChecks": {
+    "canonical/03-front-noon": {
+      "cameraExact": true,
+      "whole": {
+        "pixels": 1156000,
+        "changed": 110,
+        "gt3": 78,
+        "max": 112,
+        "ge3NearEdgeWithin2px": 102,
+        "ge3": 102
+      },
+      "bbox": [
+        360,
+        296,
+        864,
+        518
+      ],
+      "rois": {}
+    },
+    "canonical/01-full-noon": {
+      "cameraExact": true,
+      "whole": {
+        "pixels": 1156000,
+        "changed": 112194,
+        "gt3": 96768,
+        "max": 199,
+        "ge3NearEdgeWithin2px": 34569,
+        "ge3": 97401
+      },
+      "bbox": [
+        396,
+        61,
+        1357,
+        779
+      ],
+      "rois": {
+        "blue_top": {
+          "pixels": 1125,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "blue_mid": {
+          "pixels": 529,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "blue_bottom1": {
+          "pixels": 546,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "blue_bottom2": {
+          "pixels": 572,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "red_crossing_front_PROTECTED": {
+          "pixels": 46844,
+          "changed": 3,
+          "gt3": 3,
+          "max": 9,
+          "ge3NearEdgeWithin2px": 3,
+          "ge3": 3
+        },
+        "main_front_interior_PROTECTED": {
+          "pixels": 118900,
+          "changed": 71,
+          "gt3": 64,
+          "max": 23,
+          "ge3NearEdgeWithin2px": 69,
+          "ge3": 69
+        },
+        "red_west_return_COMPARISON_ONLY": {
+          "pixels": 50400,
+          "changed": 50399,
+          "gt3": 50203,
+          "max": 199,
+          "ge3NearEdgeWithin2px": 23994,
+          "ge3": 50293
+        }
+      }
+    },
+    "precedingWest/03-front-noon": {
+      "cameraExact": true,
+      "whole": {
+        "pixels": 1156000,
+        "changed": 120,
+        "gt3": 88,
+        "max": 112,
+        "ge3NearEdgeWithin2px": 112,
+        "ge3": 112
+      },
+      "bbox": [
+        360,
+        296,
+        864,
+        518
+      ],
+      "rois": {}
+    },
+    "precedingWest/01-full-noon": {
+      "cameraExact": true,
+      "whole": {
+        "pixels": 1156000,
+        "changed": 57811,
+        "gt3": 56008,
+        "max": 129,
+        "ge3NearEdgeWithin2px": 14887,
+        "ge3": 56718
+      },
+      "bbox": [
+        753,
+        61,
+        1357,
+        589
+      ],
+      "rois": {
+        "blue_top": {
+          "pixels": 1125,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "blue_mid": {
+          "pixels": 529,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "blue_bottom1": {
+          "pixels": 546,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "blue_bottom2": {
+          "pixels": 572,
+          "changed": 0,
+          "gt3": 0,
+          "max": 0,
+          "ge3NearEdgeWithin2px": 0,
+          "ge3": 0
+        },
+        "red_crossing_front_PROTECTED": {
+          "pixels": 46844,
+          "changed": 3,
+          "gt3": 3,
+          "max": 9,
+          "ge3NearEdgeWithin2px": 3,
+          "ge3": 3
+        },
+        "main_front_interior_PROTECTED": {
+          "pixels": 118900,
+          "changed": 75,
+          "gt3": 68,
+          "max": 23,
+          "ge3NearEdgeWithin2px": 73,
+          "ge3": 73
+        },
+        "red_west_return_COMPARISON_ONLY": {
+          "pixels": 50400,
+          "changed": 39505,
+          "gt3": 38540,
+          "max": 53,
+          "ge3NearEdgeWithin2px": 8034,
+          "ge3": 38903
+        }
+      }
+    },
+    "precedingWest/04-close-night": {
+      "cameraExact": true,
+      "whole": {
+        "pixels": 1156000,
+        "changed": 2976,
+        "gt3": 1535,
+        "max": 16,
+        "ge3NearEdgeWithin2px": 1419,
+        "ge3": 1677
+      },
+      "bbox": [
+        592,
+        12,
+        785,
+        35
+      ],
+      "rois": {}
+    },
+    "precedingWest/05-full-night": {
+      "cameraExact": true,
+      "whole": {
+        "pixels": 1156000,
+        "changed": 9866,
+        "gt3": 8179,
+        "max": 70,
+        "ge3NearEdgeWithin2px": 2329,
+        "ge3": 8698
+      },
+      "bbox": [
+        752,
+        61,
+        1357,
+        556
+      ],
+      "rois": {}
+    }
+  },
+  "sourceLock": "PASS",
+  "strictPixelLock": "HOLD_PIXEL_DIFF",
+  "disposition": "HOLD_SCOPE_REVIEW"
+}
