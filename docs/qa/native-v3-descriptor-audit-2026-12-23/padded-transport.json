@@ -1,0 +1,16 @@
+{
+  "originalSha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "unpaddedSha256": "4ca6cd7d389d8ffa2faed92285d09df450a1bfdada6f09082a44082bfbe72ef3",
+  "equalLengthSha256": "523cfe7b9751a83d808b5328f0ac6cc3c88ca037389d6c693f9f8e2ce3123125",
+  "bytes": 22511836,
+  "paddingSpaces": 2820,
+  "jsonChunk": 190540,
+  "binHeaderOffset": 190560,
+  "binPayloadOffset": 190568,
+  "prefixBytes": 196608,
+  "prefixBytesAfterBinHeader": 6040,
+  "binChunkAndHeaderSha256": "e82e1e5ca47774745eeda43671bd9ba810932d30c6163c498aabf9c21bfd058c",
+  "sameParsedCandidateDocument": true,
+  "sameBinaryChunkAsBothInputs": true,
+  "originalAndUnpaddedInputUnmodified": true
+}

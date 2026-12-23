@@ -1,0 +1,20 @@
+{
+  "oldSha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "candidateSha256": "523cfe7b9751a83d808b5328f0ac6cc3c88ca037389d6c693f9f8e2ce3123125",
+  "bytesSaved": 0,
+  "binarySha256": "de0031cd5298e66e5c21e844a96dd12fe14fb6dea38ab35380908f386c52945a",
+  "allBufferViewsByteExact": 619,
+  "allAccessorsExact": 749,
+  "primitivesExact": 158,
+  "trianglesExact": 157633,
+  "nodesExact": 148,
+  "meshesExact": 142,
+  "reachableNodes": 147,
+  "reachableMeshes": 141,
+  "reachableMaterials": 60,
+  "materialDescriptorsResolvedPixelAndSamplerExact": 64,
+  "oldDecodedReferencedImageDescriptors": 42,
+  "candidateDecodedReferencedImageDescriptors": 28,
+  "namedImageLabelsExact": true,
+  "result": "PASS_SOURCE_EQUIVALENCE_ONLY"
+}
