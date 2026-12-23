@@ -80,6 +80,7 @@ async function round(mode,number) {
  const r={mode,phases:[]};report.rounds.push(r);
  const started=Date.now();
  const url=new URL(base);url.search='space=lowergf&preset=g13_lounge&tod=noon&model=project&unit=g13&walk=1&lgfTrace=1';
+ if(process.env.BH_LGF_RENDER_ATTRIBUTION==='1')url.searchParams.set('lgfRenderTrace','1');
  const snap=async(name)=>{const a=await ev(`({t:performance.now(),marker:${markExpr},knob:${knobExpr},ready:!!document.querySelector('[data-scene-ready=true]'),trace:document.querySelector('canvas')?.__bhLowerGfTrace?.snapshot(),ext:window.__qaPerf})`);r.phases.push({name,elapsed:Date.now()-started,...a});fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));return a;};
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`(()=>{if(window!==top)return;window.__qaPerf={raf:[],tasks:[]};let last;function frame(t){if(last!==undefined&&window.__qaPerf.raf.length<10000)window.__qaPerf.raf.push({t,dt:t-last});last=t;requestAnimationFrame(frame)}requestAnimationFrame(frame);try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(window.__qaPerf.tasks.length<1000)window.__qaPerf.tasks.push({t:e.startTime,dt:e.duration})}).observe({type:'longtask',buffered:true})}catch{}})()`});
  await call('Page.navigate',{url:url.href});
@@ -144,5 +145,3 @@ finally {
   if (!child.killed) child.kill();
   console.log('Local evidence:',out);
 }
-
-

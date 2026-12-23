@@ -1,5 +1,6 @@
 import { createLowerGfPointerOwner } from '../utils/lowerGfPointerOwner';
 import { createLowerGfTrace } from '../three/lowerGfTrace';
+import { createLowerGfRenderAttribution, shouldAttributeLowerGfRender } from '../three/lowerGfRenderAttribution';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -255,6 +256,9 @@ export function ThreeLowerGfViewer({
         return;
       }
 
+      const renderAttribution = trace && shouldAttributeLowerGfRender(import.meta.env.DEV, window.location.hostname, window.location.search)
+        ? createLowerGfRenderAttribution(renderer, (kind, fields) => trace.event(kind, fields)) : null;
+
       let flying = false;
       let fp = false;
       let yaw = 0;
@@ -312,7 +316,9 @@ export function ThreeLowerGfViewer({
 
       trace?.event('pmrem-start');
       const pmrem = new THREE.PMREMGenerator(renderer);
-      const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
+      const envTarget = renderAttribution
+        ? renderAttribution.pmrem(() => pmrem.fromScene(new RoomEnvironment(), 0.04))
+        : pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envTarget.texture;
       scene.environmentIntensity = 0.28;
       pmrem.dispose();
@@ -571,7 +577,8 @@ export function ThreeLowerGfViewer({
       );
 
       trace?.event('render-call', { frameId });
-      renderer.render(scene, camera);
+      if (renderAttribution) renderAttribution.render(frameId, () => renderer.render(scene, camera));
+      else renderer.render(scene, camera);
       trace?.event('render-return', { frameId, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
         geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures,
         programs: renderer.info.programs?.length ?? 0 });
@@ -1467,9 +1474,11 @@ export function ThreeLowerGfViewer({
 
     if (!isSoftwareGl) {
       try {
+        renderAttribution?.samplePrograms('compile-before');
         trace?.event('compile-start');
         renderer.compile(scene, camera);
         trace?.event('compile-return');
+        renderAttribution?.samplePrograms('compile-after');
       } catch {
         trace?.event('compile-failed');
         // Non-fatal: first render will compile visible materials
