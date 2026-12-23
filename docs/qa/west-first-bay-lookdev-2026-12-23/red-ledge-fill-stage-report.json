@@ -1,0 +1,28 @@
+{
+  "sourceFixtureOnly": true,
+  "priorHelper": "f159a577b69587563b3a9d126971cde040c8977039b20b3daed0008f4d603eba",
+  "priorMasonry": "26fb72f0cc2b02fadcf7342f9b00073fa098f08437d860c494908b31d3cdebc3",
+  "helper": "0edbd1a64898814f4390284fbd457a3a4d4ed2c5d2bb3e50d99291a6f31a5860",
+  "masonry": "63679665bdd624aa2a430c26d7da131968b3606b9241210fd56838218ae2677b",
+  "manifest": "07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159",
+  "target": {
+    "mesh": 29,
+    "primitive": 0,
+    "ordinals": [
+      2,
+      3
+    ],
+    "triangles": 2,
+    "noPlinth": true
+  },
+  "incidentIrradianceRGB": [
+    0.39,
+    0.39,
+    0.36
+  ],
+  "maxCap": 0.42,
+  "emissive": false,
+  "NightZero": true,
+  "globalLightsUnchanged": true,
+  "actualRenderPending": true
+}

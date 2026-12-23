@@ -1,0 +1,191 @@
+{
+  "reference": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "lockedFiles": {
+    "public/stage/plain.glb": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "public/stage/plain.ao.bin": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "public/stage/plain.ao.json": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "public/hybrid/side-rear-geometry-overlay.glb": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/three/exteriorLighting.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/three/exteriorPatina.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/components/Exterior.tsx": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/data/buildingViews.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    },
+    "src/three/exteriorRelease.ts": {
+      "baselinePinned": true,
+      "candidateExact": true
+    }
+  },
+  "descriptorChecks": [
+    {
+      "mesh": 2,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 5,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 9,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 15,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 19,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 21,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 29,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 33,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 35,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 36,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 37,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 40,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 41,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 42,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 43,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 44,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 45,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 46,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    },
+    {
+      "mesh": 47,
+      "meshExact": true,
+      "materialDescriptorsExact": true
+    }
+  ],
+  "maskChecks": {
+    "baselineManifestPinned": true,
+    "frontCanonicalOrdinalsExact": true,
+    "prior_canonicalMasks": true,
+    "prior_overlayMasks": true,
+    "prior_retainedOverlay": true,
+    "prior_hideOverlayNames": true
+  },
+  "fixtureAddChecks": [
+    {
+      "url": "/review-external-first/frontarch-wfg10-review-overlay.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/west-escape-rigid-shift-review.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/east-return-overlay.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-geometry-v3/upper-registration-e1-v3.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/upper-coping-registration-addon.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-external-first/entrance-pillars-review-overlay.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    },
+    {
+      "url": "/review-frontarch-five/frontarch-five-arches.glb",
+      "descriptorExact": true,
+      "bytesExact": true
+    }
+  ],
+  "scopeReview": [
+    "west asset changed/new /review-west-corner/west-corner-safe-raised-trim.glb; verify red-only world-space face normals/positions and no front-plane coverage before pass",
+    "masonry code changed from preceding exact-name west-only shader; review diff vs pinned prior, forbid generic/front/shared/global branches"
+  ],
+  "pixelChecks": {},
+  "sourceLock": "PASS",
+  "strictPixelLock": "HOLD_NOT_RUN",
+  "disposition": "HOLD_SCOPE_REVIEW"
+}

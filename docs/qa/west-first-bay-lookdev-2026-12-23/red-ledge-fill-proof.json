@@ -1,0 +1,44 @@
+{
+  "sourceGLB": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "sourceAO": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+  "sourceTraversalCounts": 65,
+  "sourceVertices": 138206,
+  "selected": 12,
+  "retained": 1256,
+  "allOriginalTrianglesExact": true,
+  "allAttributeObjectAndByteIdentity": true,
+  "retainedOriginalMaterialIdentity": true,
+  "clonePBRIdentity": true,
+  "upperFiveShaderHookIdentity": true,
+  "ledgeOnlyIncidentHookAndNoonTogglePass": true,
+  "childWorldTransformIdentity": true,
+  "rows": [
+    {
+      "mesh": 9,
+      "sourceTriangles": 1244,
+      "retained": 1234,
+      "selected": 10,
+      "attributeHashes": {
+        "position": "998f1937e2db1f4bb6408d1a32992d683bc6085514783b9e66dc6efcad20803e",
+        "normal": "aa6153934710858be3db160ad8e95dc9702be55cee3b3413914353482e712cfd",
+        "uv": "ed59c5c82c1d911cbcf8df88b7359872c39d63e0f97760a3ef57a4e644c7a8a8",
+        "tangent": "f68d0c7fccd7e9d4783eca7f83ad68827b014fdd8e30eeaf31fe67deaa6bfb44",
+        "color": "819d52bc3cedeff5eb9ceb553baee16146dc8842d8867fd2be70a1fe7b7f21ee"
+      }
+    },
+    {
+      "mesh": 29,
+      "sourceTriangles": 24,
+      "retained": 22,
+      "selected": 2,
+      "attributeHashes": {
+        "position": "d1479f7df674c1242390cf1e3b8267813a1a6bca1132d9dbb42fea07042b7465",
+        "normal": "4343f400ff9d965cf7ff5eeb9f51f5ae3507a4997d6c99e2e4ddc4e1fffe624e",
+        "uv": "b9daa2e73287949c21bfa941a036e9cc9ab4584202291d7d0ca94a32fdd7943b",
+        "tangent": "750a9c1c6cf6d14b2a87f2c700d07029c9c3dd8ecc49454a9a11dca5e1182372",
+        "color": "58c408d392ff5eb07f3cc2fd7bffbaee58ad40f6ff38359f457763d3ca13d652"
+      }
+    }
+  ],
+  "renderPending": true
+}
