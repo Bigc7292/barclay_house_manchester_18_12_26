@@ -1,0 +1,10 @@
+"""Optional detached index-material review staging. Not run unless root authorizes a new visual test.
+Preserves existing urgent shader candidate source and all source assets. Never production.
+"""
+import argparse,hashlib,shutil,json
+from pathlib import Path
+ap=argparse.ArgumentParser();ap.add_argument('--fixture',required=True,type=Path);a=ap.parse_args();r=a.fixture.resolve();assert r.name.startswith('west-visual-fixture-');c=r/'candidate/src/three';src=c/'exteriorMasonry.ts';old=r/'candidate-exteriorMasonry-before-red-corner.ts';bak=r/'candidate-exteriorMasonry-before-red-index.ts';target=c/'redCornerIndexReview.ts';h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert h(src)=='87cafbed72504e3ac49657615907570594cd2d6b59cec85ec1cc0990cf39cb74' and h(old)=='1c96783c1f7035c3c9b38c5e405b2710080af49bdcdd0d3cfac3aca9df46ad56' and not bak.exists() and not target.exists();assert h(c/'externalGeometryV3Manifest.json')=='07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159';helper=Path(__file__).with_name('west-first-bay-red-corner-index-review.ts');s=old.read_text(encoding='utf-8-sig');s="import { installRedIndexReview, type RedIndexGains } from './redCornerIndexReview';\n"+s
+anchor='export function captureExteriorMasonry(model: Object3D): MasonryColors {';assert s.count(anchor)==1;s=s.replace(anchor,'const redIndexGains: RedIndexGains = new WeakMap();\n'+anchor+'\n  installRedIndexReview(model, redIndexGains);');anchor2='    material.color.copy(original).multiplyScalar(scale[kind]);';assert s.count(anchor2)==1;s=s.replace(anchor2,anchor2+'''\n    const red = redIndexGains.get(material);
+    if(time === 'noon' && red) material.color.setRGB(material.color.r*red[0],material.color.g*red[1],material.color.b*red[2]);''')
+shutil.copyfile(src,bak);shutil.copyfile(helper,target);src.write_text(s,encoding='utf-8');print(json.dumps({'fixtureOnly':True,'priorShaderCandidate':h(bak),'masonry':h(src),'helper':h(target),'manifestUnchanged':h(c/'externalGeometryV3Manifest.json'),'actualVisualPending':True},indent=2))
