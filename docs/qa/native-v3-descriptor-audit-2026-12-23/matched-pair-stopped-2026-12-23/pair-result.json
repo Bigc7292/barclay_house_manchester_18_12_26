@@ -1,0 +1,19 @@
+{
+  "pairId": "59bdba71-0ed1-430a-a258-7fc82962a1be",
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "status": "HOLD",
+  "arms": [
+    {
+      "variant": "baseline",
+      "orderIndex": 0,
+      "started": "2026-12-23T14:49:27.590Z",
+      "finished": "2026-12-23T14:50:12.690Z",
+      "exit": 1,
+      "signal": null
+    }
+  ],
+  "reason": "ARM_FAILED_OR_DEADLINE_STOP: baseline"
+}

@@ -1,0 +1,31 @@
+{
+  "pairId": "59bdba71-0ed1-430a-a258-7fc82962a1be",
+  "order": [
+    "baseline",
+    "candidate"
+  ],
+  "policy": "same-origin-route-fulfill-no-store-exact-206-then-200-v1",
+  "source": "e845a21807a933e4385c2ce4ea039909fb1492ba",
+  "canonical": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "mode": "desktop",
+  "viewport": [
+    1360,
+    850
+  ],
+  "assetBytes": 22511836,
+  "prefixBytes": 196608,
+  "sha256": {
+    "baseline": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+    "candidate": "523cfe7b9751a83d808b5328f0ac6cc3c88ca037389d6c693f9f8e2ce3123125"
+  },
+  "prefixSha": {
+    "baseline": "c64e0f7e3b65f0ad5fc05c6e9b5961afe88f56ee32808587f2b39eb09f967462",
+    "candidate": "ecc5696fc4dfee1e9e5dc0735312c80c7c381e4dfa4c4781b4742608d0c6de39"
+  },
+  "createdAt": "2026-12-23T14:49:27.579Z",
+  "maxArms": 2,
+  "attemptsPerArm": 1,
+  "primary": "full responseEnd to latest genuine true steady: clipped top-document longtask and RAF overlaps",
+  "release": "HOLD always; one ordered local diagnostic, no causal or hosted speed claim"
+}
