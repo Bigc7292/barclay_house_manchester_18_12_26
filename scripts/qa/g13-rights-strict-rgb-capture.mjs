@@ -39,10 +39,14 @@ const priorRgb=JSON.parse(priorRaw);assert.equal(priorRgb.sceneSha256,sceneSha25
 // Exact enumerated local code-module paths. No catch-all same-origin path or asset URL.
 const sourcePaths=execFileSync('git',['ls-files','src'],{encoding:'utf8'}).split(/\r?\n/).filter(p=>/^src\/.+\.(?:ts|tsx|js|mjs|css)$/.test(p)&&!p.startsWith('src/assets/'));
 const deps=(await fs.readdir('node_modules/.vite/deps')).filter(p=>/^[A-Za-z0-9_@.-]+\.js$/.test(p));
-const allowedPaths=new Set(['/', '/@vite/client','/@vite/env','/@react-refresh',...sourcePaths.map(p=>'/'+p),...deps.map(p=>'/node_modules/.vite/deps/'+p)]);
+// Exact local installed Vite runtime file required by the dev client. Pin actual installed bytes/version.
+const envPath='node_modules/vite/dist/client/env.mjs';assert.equal(fileHash(await fs.readFile(envPath)),'6f3000cbd8e2cd94cade08e5d9b9fe7eb80cefa38b8abce672ad002cd891f424');
+assert.equal(JSON.parse(await fs.readFile('node_modules/vite/package.json','utf8')).version,'8.4.4');
+const allowedPaths=new Set(['/', '/@vite/client','/@vite/env','/@react-refresh','/'+envPath,...sourcePaths.map(p=>'/'+p),...deps.map(p=>'/node_modules/.vite/deps/'+p)]);
 const routeQuery='?space=lowergf&preset=g13_kitchen&tod=noon&model=project&unit=g13&walk=1';
 const ledger=[],responseLedger=[],badResponses=[];
 const sameOrigin=raw=>{try{return new URL(raw).origin===`http://127.0.0.1:${port}`}catch{return false}};
+const harmlessFavicon=(raw,method)=>{const u=new URL(raw);return method==='GET'&&sameOrigin(raw)&&u.pathname==='/favicon.ico'&&!u.search;};
 function strictFetch(raw,method){
  if(method!=='GET'||!canFetch(raw,port))return false;const u=new URL(raw);const pn=decodeURIComponent(u.pathname);
  if(!allowedPaths.has(pn))return false;
@@ -294,6 +298,7 @@ const server = await createServer({
     return {code:code.replace(marker,hook+'\n'+marker),map:null};
   }}],
 });
+assert.deepEqual(server.config.define??{}, {}, 'No custom Vite defines may be injected into runtime env');
 await server.listen();
 const chrome = spawn(chromePath,[ '--headless=new', '--remote-debugging-port='+debugPort, '--user-data-dir='+path.join(out,'browser-profile-'+Date.now()), '--no-first-run','--disable-extensions','--disable-background-networking','--disable-default-apps','--disable-crashpad-for-testing','--enable-unsafe-swiftshader','--use-angle=swiftshader','--window-size=1024,768','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1','about:blank'],{windowsHide:true,stdio:'inherit'});
 const errors=[], assets=[], frames=[], blockedExternalOrigins=[], deniedLocalRequests=[];
@@ -303,7 +308,7 @@ try {
   assert.ok(targets?.length,'Chrome debugging unavailable');
   const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
   let id=0;const requests=new Map();let lastAssetAt=Date.now();
-  ws.onmessage=e=>{const v=JSON.parse(e.data);if(v.id){requests.get(v.id)?.(v);requests.delete(v.id);} else if(v.method==='Fetch.requestPaused'){const req=v.params.request;const local=strictFetch(req.url,req.method);ledger.push({url:req.url,method:req.method,allowed:local,resourceType:v.params.resourceType});if(!local){try{const u=new URL(req.url);if(u.origin==='http://127.0.0.1:'+port)deniedLocalRequests.push(u.pathname);else blockedExternalOrigins.push(u.origin);}catch{} }ws.send(JSON.stringify({id:++id,method:local?'Fetch.continueRequest':'Fetch.failRequest',params:local?{requestId:v.params.requestId}:{requestId:v.params.requestId,errorReason:'BlockedByClient'}}));}else if(v.method==='Runtime.exceptionThrown')errors.push(v.params.exceptionDetails);else if(v.method==='Network.responseReceived'){const r=v.params.response;const entry={url:r.url,status:r.status,mime:r.mimeType};responseLedger.push(entry);if(/^https?:/i.test(r.url)&&(!sameOrigin(r.url)||!strictFetch(r.url,'GET')||![200,304].includes(r.status)||!/(?:javascript|ecmascript|text\/css|text\/html)/i.test(r.mimeType)))badResponses.push(entry);if(/\.(glb|gltf)(?:\?|$)/i.test(r.url)){assets.push({status:r.status,url:r.url});lastAssetAt=Date.now();}}};
+  ws.onmessage=e=>{const v=JSON.parse(e.data);if(v.id){requests.get(v.id)?.(v);requests.delete(v.id);} else if(v.method==='Fetch.requestPaused'){const req=v.params.request;const synthetic=harmlessFavicon(req.url,req.method);const local=synthetic||strictFetch(req.url,req.method);ledger.push({url:req.url,method:req.method,allowed:local,resourceType:v.params.resourceType,syntheticEmptyFavicon:synthetic});if(synthetic){ws.send(JSON.stringify({id:++id,method:'Fetch.fulfillRequest',params:{requestId:v.params.requestId,responseCode:204,responseHeaders:[{name:'Cache-Control',value:'no-store'}]}}));return;}if(!local){try{const u=new URL(req.url);if(u.origin==='http://127.0.0.1:'+port)deniedLocalRequests.push(u.pathname);else blockedExternalOrigins.push(u.origin);}catch{} }ws.send(JSON.stringify({id:++id,method:local?'Fetch.continueRequest':'Fetch.failRequest',params:local?{requestId:v.params.requestId}:{requestId:v.params.requestId,errorReason:'BlockedByClient'}}));}else if(v.method==='Runtime.exceptionThrown')errors.push(v.params.exceptionDetails);else if(v.method==='Network.responseReceived'){const r=v.params.response;const entry={url:r.url,status:r.status,mime:r.mimeType};responseLedger.push(entry);if(/^https?:/i.test(r.url)&&!(harmlessFavicon(r.url,'GET')&&r.status===204)&&(!sameOrigin(r.url)||!strictFetch(r.url,'GET')||![200,304].includes(r.status)||!/(?:javascript|ecmascript|text\/css|text\/html)/i.test(r.mimeType)))badResponses.push(entry);if(/\.(glb|gltf)(?:\?|$)/i.test(r.url)){assets.push({status:r.status,url:r.url});lastAssetAt=Date.now();}}};
   const call=(method,params={})=>new Promise((r,j)=>{const i=++id;const timeout=setTimeout(()=>{requests.delete(i);j(Error('CDP timeout: '+method));},Math.max(1,Math.min(30000,deadline-Date.now())));requests.set(i,v=>{clearTimeout(timeout);v.error?j(v.error):r(v.result);});ws.send(JSON.stringify({id:i,method,params}));});
   const evaluate=async expression=>{const res=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(res.exceptionDetails)throw Error(JSON.stringify(res.exceptionDetails));return res.result.value;};
   await call('Runtime.enable');await call('Page.enable');await call('Network.enable');await call('Fetch.enable',{patterns:[{urlPattern:'http*://*',requestStage:'Request'}]});await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});
@@ -377,4 +382,3 @@ try {
   await fs.writeFile(path.join(out,'journal.json'),JSON.stringify({complete:true,frames:frames.length,elapsedMs:Date.now()-start},null,2));
   ws.close();
 }finally{if(!completed){await fs.writeFile(path.join(out,'failed-metadata.json'),JSON.stringify({mode,complete:false,elapsedMs:Date.now()-start,frames,errors,assets,deniedLocalRequests,sceneSha256,qaScriptSha256,strictBatch,ledger,responseLedger,badResponses,blockedExternalOrigins:[...new Set(blockedExternalOrigins)]},null,2));}chrome.kill();await server.close();}
-
