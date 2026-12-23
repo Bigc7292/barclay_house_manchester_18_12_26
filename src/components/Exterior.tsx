@@ -1,6 +1,7 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import manifest from '../three/externalGeometryV3Manifest.json';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
+import { entranceGraniteReviewRequested, installGraniteLintelReview } from '../three/entranceGraniteReview';
 import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
@@ -371,6 +372,7 @@ export function Exterior({
         windows = refurbish(model);
         applyExteriorPatina(model);
         if(westReady){
+          if(entranceGraniteReviewRequested(location.search,westReady)){installGraniteLintelReview(model);renderer.domElement.dataset.entranceGraniteReview='ready';}
           const review=await import('../three/westCornerMasonryReview');
           if(disposed)return;
           if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
