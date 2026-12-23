@@ -1,0 +1,1431 @@
+{
+  "status": "READ_ONLY_45_TARGET_MAPPING_PASS_NATIVE_APPEARANCE_HOLD",
+  "pins": {
+    "plain": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "native": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+    "ao": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "aoLayout": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415"
+  },
+  "nativeBytes": 22511836,
+  "nativePrefix": 190568,
+  "globalNativeTriangles": 155053,
+  "all33NewAnd12PriorUniqueExact": true,
+  "sourceWindingAndOrdinalsIdentical": true,
+  "attributeParity": [
+    {
+      "group": "new",
+      "mesh": 21,
+      "primitive": 0,
+      "sourceTriangles": 240,
+      "nativeTriangles": 240,
+      "selected": 2,
+      "fullIndexExact": true,
+      "common": {
+        "NORMAL": true,
+        "TEXCOORD_0": false,
+        "POSITION": true
+      },
+      "sourceOnly": [
+        "COLOR_0",
+        "TANGENT"
+      ],
+      "nativeOnly": []
+    },
+    {
+      "group": "new",
+      "mesh": 19,
+      "primitive": 0,
+      "sourceTriangles": 276,
+      "nativeTriangles": 276,
+      "selected": 2,
+      "fullIndexExact": true,
+      "common": {
+        "NORMAL": true,
+        "TEXCOORD_0": false,
+        "POSITION": true
+      },
+      "sourceOnly": [
+        "COLOR_0",
+        "TANGENT"
+      ],
+      "nativeOnly": []
+    },
+    {
+      "group": "new",
+      "mesh": 2,
+      "primitive": 0,
+      "sourceTriangles": 503,
+      "nativeTriangles": 503,
+      "selected": 2,
+      "fullIndexExact": true,
+      "common": {
+        "COLOR_0": true,
+        "TEXCOORD_0": true,
+        "TANGENT": true,
+        "NORMAL": true,
+        "POSITION": true
+      },
+      "sourceOnly": [],
+      "nativeOnly": []
+    },
+    {
+      "group": "new",
+      "mesh": 9,
+      "primitive": 1,
+      "sourceTriangles": 656,
+      "nativeTriangles": 656,
+      "selected": 27,
+      "fullIndexExact": true,
+      "common": {
+        "NORMAL": true,
+        "TEXCOORD_0": false,
+        "POSITION": true
+      },
+      "sourceOnly": [
+        "COLOR_0",
+        "TANGENT"
+      ],
+      "nativeOnly": []
+    },
+    {
+      "group": "prior",
+      "mesh": 9,
+      "primitive": 0,
+      "sourceTriangles": 1244,
+      "nativeTriangles": 1244,
+      "selected": 10,
+      "fullIndexExact": true,
+      "common": {
+        "NORMAL": true,
+        "TEXCOORD_0": false,
+        "POSITION": true
+      },
+      "sourceOnly": [
+        "COLOR_0",
+        "TANGENT"
+      ],
+      "nativeOnly": []
+    },
+    {
+      "group": "prior",
+      "mesh": 29,
+      "primitive": 0,
+      "sourceTriangles": 24,
+      "nativeTriangles": 24,
+      "selected": 2,
+      "fullIndexExact": true,
+      "common": {
+        "NORMAL": true,
+        "TEXCOORD_0": false,
+        "POSITION": true
+      },
+      "sourceOnly": [
+        "TANGENT"
+      ],
+      "nativeOnly": []
+    }
+  ],
+  "priorWestScope": {
+    "westStandaloneAddins": [
+      {
+        "url": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+        "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+        "bytes": 519576
+      },
+      {
+        "url": "/review-west-corner/west-slab-coincident-side-correction.glb",
+        "sha256": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+        "bytes": 2488
+      },
+      {
+        "url": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+        "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+        "bytes": 2346812
+      },
+      {
+        "url": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+        "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+        "bytes": 2827832
+      },
+      {
+        "url": "/review-west-corner/west-corner-safe-raised-trim.glb",
+        "sha256": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+        "bytes": 233500
+      }
+    ],
+    "nativeWestReviewNamesFound": [],
+    "westAddinWorldTriangleOverlap": {
+      "west-first-bay-wall-apertures-fixture.glb": {
+        "fixtureTriangles": 167,
+        "nativeExactSignatureMatches": 0
+      },
+      "west-slab-coincident-side-correction.glb": {
+        "fixtureTriangles": 9,
+        "nativeExactSignatureMatches": 0
+      },
+      "west-corner-retained-fixture-fragments-capped.glb": {
+        "fixtureTriangles": 684,
+        "nativeExactSignatureMatches": 0
+      },
+      "west-corner-registered-fixture-glazing.glb": {
+        "fixtureTriangles": 510,
+        "nativeExactSignatureMatches": 0
+      },
+      "west-corner-safe-raised-trim.glb": {
+        "fixtureTriangles": 39,
+        "nativeExactSignatureMatches": 0
+      }
+    },
+    "westReviewAlreadyInNative": false,
+    "nativeAppearanceEquivalentStandalone": false
+  },
+  "mappingRows": [
+    {
+      "group": "new",
+      "source": [
+        21,
+        21,
+        0,
+        226
+      ],
+      "native": [
+        21,
+        21,
+        0,
+        226
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        21,
+        21,
+        0,
+        227
+      ],
+      "native": [
+        21,
+        21,
+        0,
+        227
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        19,
+        19,
+        0,
+        262
+      ],
+      "native": [
+        19,
+        19,
+        0,
+        262
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        19,
+        19,
+        0,
+        263
+      ],
+      "native": [
+        19,
+        19,
+        0,
+        263
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        2,
+        2,
+        0,
+        32
+      ],
+      "native": [
+        2,
+        2,
+        0,
+        32
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 0,
+      "nativeTexture": 1,
+      "nativeImage": 1
+    },
+    {
+      "group": "new",
+      "source": [
+        2,
+        2,
+        0,
+        33
+      ],
+      "native": [
+        2,
+        2,
+        0,
+        33
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 0,
+      "nativeTexture": 1,
+      "nativeImage": 1
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        184
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        184
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        185
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        185
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        186
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        186
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        188
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        188
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        190
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        190
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        191
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        191
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        193
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        193
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        194
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        194
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        195
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        195
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        196
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        196
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        307
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        307
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        308
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        308
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        309
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        309
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        310
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        310
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        311
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        311
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        314
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        314
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        442
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        442
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        443
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        443
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        444
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        444
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        445
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        445
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        446
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        446
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        447
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        447
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        448
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        448
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        449
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        449
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        450
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        450
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        451
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        451
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "new",
+      "source": [
+        9,
+        9,
+        1,
+        452
+      ],
+      "native": [
+        9,
+        9,
+        1,
+        452
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 11,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        8
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        8
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        9
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        9
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        974
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        974
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        975
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        975
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        1022
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        1022
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        1023
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        1023
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        167
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        167
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        168
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        168
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        183
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        183
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        9,
+        9,
+        0,
+        184
+      ],
+      "native": [
+        9,
+        9,
+        0,
+        184
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 10,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        30,
+        29,
+        0,
+        2
+      ],
+      "native": [
+        30,
+        29,
+        0,
+        2
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 16,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    },
+    {
+      "group": "prior",
+      "source": [
+        30,
+        29,
+        0,
+        3
+      ],
+      "native": [
+        30,
+        29,
+        0,
+        3
+      ],
+      "worldMaxError": 0.0,
+      "vertexIdsExact": true,
+      "nativeMaterial": 16,
+      "nativeTexture": 38,
+      "nativeImage": 20
+    }
+  ],
+  "atlas": {
+    "texture": 38,
+    "image": 20,
+    "imageMime": "image/jpeg",
+    "imageSHA": "3057a7df5d1514bc0ea3ecdbcb07d1810881ad05ef5171031cc8261034f3d690",
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "sampler": 1,
+    "atlasUsers": {
+      "10": 458,
+      "11": 656,
+      "16": 8,
+      "29": 5954
+    },
+    "atlasTrianglesAnalysed": 7076,
+    "p1MaskLocalArea": 18.218537918790513,
+    "p1MaskUVArea": 0.022184182074020148,
+    "p1MaskApproxTexelArea": 46523.6018048955,
+    "p1FullSelectedUVArea": 0.05341525925120827,
+    "individualMaskAreaSum": 0.022184182074020158,
+    "p1MaskUVBounds": [
+      0.021683674305677414,
+      0.039618136536253235,
+      0.12755102040400035,
+      0.6730310253201727
+    ],
+    "maskWithinSelectedOverlap": [],
+    "unmarkedApprox2TexelApronCount": 250,
+    "unmarkedOverlapCount": 238,
+    "unmarkedOverlapByMaterial": {
+      "10": 35,
+      "16": 7,
+      "29": 196
+    },
+    "selectedP1ApronOverlapCount": 0,
+    "p1PerTriangleUVSupport": [
+      {
+        "ordinal": 184,
+        "uvBounds": [
+          0.024533443995855976,
+          0.03961813702213646,
+          0.051709184969485275,
+          0.10257753729820251
+        ],
+        "uvArea": 0.0007620883226029403,
+        "localArea": 0.6258574609554063
+      },
+      {
+        "ordinal": 185,
+        "uvBounds": [
+          0.08172599608867336,
+          0.1436754129257516,
+          0.09736682064331832,
+          0.1957040592490782
+        ],
+        "uvArea": 0.00043642159875569237,
+        "localArea": 0.3584069249254015
+      },
+      {
+        "ordinal": 186,
+        "uvBounds": [
+          0.0869822238898071,
+          0.1436754129257516,
+          0.09856767949473529,
+          0.1957040592490783
+        ],
+        "uvArea": 0.00022841243533709644,
+        "localArea": 0.18758142489194113
+      },
+      {
+        "ordinal": 188,
+        "uvBounds": [
+          0.09631312940362069,
+          0.14367541177125387,
+          0.09874162264754781,
+          0.1957040592490782
+        ],
+        "uvArea": 3.308529363820962e-05,
+        "localArea": 0.027171001091394874
+      },
+      {
+        "ordinal": 190,
+        "uvBounds": [
+          0.051706813275814056,
+          0.4778997600078583,
+          0.05170918412965232,
+          0.539952278137207
+        ],
+        "uvArea": 1.4711342939182807e-07,
+        "localArea": 0.00012081542552817213
+      },
+      {
+        "ordinal": 191,
+        "uvBounds": [
+          0.09766470134045016,
+          0.14367541177125387,
+          0.09878159719592369,
+          0.1957040551398772
+        ],
+        "uvArea": 7.6034627396603475e-06,
+        "localArea": 0.006244272798249982
+      },
+      {
+        "ordinal": 193,
+        "uvBounds": [
+          0.09797531131214882,
+          0.1436754117395127,
+          0.0988146833477751,
+          0.1957040551398771
+        ],
+        "uvArea": 6.293233933658434e-06,
+        "localArea": 0.005168262466956553
+      },
+      {
+        "ordinal": 194,
+        "uvBounds": [
+          0.09823239711068125,
+          0.1436754117395127,
+          0.09882789492021776,
+          0.19570405071762675
+        ],
+        "uvArea": 2.512940794442838e-06,
+        "localArea": 0.002063729692455756
+      },
+      {
+        "ordinal": 195,
+        "uvBounds": [
+          0.0451817839481876,
+          0.6652505993843076,
+          0.05170918428090091,
+          0.6730310253201726
+        ],
+        "uvArea": 2.540220054755467e-05,
+        "localArea": 0.020861314232021085
+      },
+      {
+        "ordinal": 196,
+        "uvBounds": [
+          0.09833505358359307,
+          0.14367541182778,
+          0.09884512876077592,
+          0.19570405256864276
+        ],
+        "uvArea": 3.2780067702932593e-06,
+        "localArea": 0.0026920329604410514
+      },
+      {
+        "ordinal": 307,
+        "uvBounds": [
+          0.050427308283479653,
+          0.03961813761353128,
+          0.05170918318271854,
+          0.039960862923177465
+        ],
+        "uvArea": 2.1966548588466036e-07,
+        "localArea": 0.00018039805164824969
+      },
+      {
+        "ordinal": 308,
+        "uvBounds": [
+          0.03008364328187326,
+          0.039618137022136346,
+          0.051709183020552066,
+          0.05940292953453963
+        ],
+        "uvArea": 0.0002137087361409181,
+        "localArea": 0.17550617231140433
+      },
+      {
+        "ordinal": 309,
+        "uvBounds": [
+          0.11475011463115092,
+          0.1436754196174752,
+          0.12755102040400035,
+          0.1768684315831407
+        ],
+        "uvArea": 0.00018945473357184848,
+        "localArea": 0.1555878045067868
+      },
+      {
+        "ordinal": 310,
+        "uvBounds": [
+          0.10298580366314633,
+          0.1436754129257517,
+          0.12755102040400035,
+          0.18988775498005905
+        ],
+        "uvArea": 0.0002869946295784501,
+        "localArea": 0.23569148300092374
+      },
+      {
+        "ordinal": 311,
+        "uvBounds": [
+          0.10085200913801284,
+          0.14367541177125387,
+          0.12755102040400035,
+          0.19570405757625442
+        ],
+        "uvArea": 0.0003968723513696746,
+        "localArea": 0.3259274635674472
+      },
+      {
+        "ordinal": 314,
+        "uvBounds": [
+          0.09846896385764271,
+          0.14367541177125387,
+          0.11406281250640615,
+          0.19570405256864265
+        ],
+        "uvArea": 0.0003817237821783596,
+        "localArea": 0.31348680799171524
+      },
+      {
+        "ordinal": 442,
+        "uvBounds": [
+          0.05170681327581404,
+          0.3208591938018799,
+          0.051709184129785875,
+          0.38291168212890625
+        ],
+        "uvArea": 1.4711149037687477e-07,
+        "localArea": 0.00012081379572133
+      },
+      {
+        "ordinal": 443,
+        "uvBounds": [
+          0.051706813275814056,
+          0.1436754129257516,
+          0.08254583128822332,
+          0.2242959290742873
+        ],
+        "uvArea": 0.0004894553851638556,
+        "localArea": 0.40196026183803235
+      },
+      {
+        "ordinal": 444,
+        "uvBounds": [
+          0.02361837946463066,
+          0.039618136536253235,
+          0.04788028448820114,
+          0.1359904557466507
+        ],
+        "uvArea": 0.0004341364783562856,
+        "localArea": 0.35653029195871033
+      },
+      {
+        "ordinal": 445,
+        "uvBounds": [
+          0.04788028448820114,
+          0.1359904557466507,
+          0.0799725614872423,
+          0.2242959290742873
+        ],
+        "uvArea": 0.0010013765661306723,
+        "localArea": 0.8223703995645619
+      },
+      {
+        "ordinal": 446,
+        "uvBounds": [
+          0.04788028448820114,
+          0.1359904557466507,
+          0.051706813275814056,
+          0.3208591938018799
+        ],
+        "uvArea": 0.00018475105615301012,
+        "localArea": 0.15172502967118362
+      },
+      {
+        "ordinal": 447,
+        "uvBounds": [
+          0.021683674305677414,
+          0.039618136536253346,
+          0.04788028448820114,
+          0.6730310107850783
+        ],
+        "uvArea": 0.008738665481056243,
+        "localArea": 7.176541565996012
+      },
+      {
+        "ordinal": 448,
+        "uvBounds": [
+          0.026905477186220314,
+          0.539952278137207,
+          0.051706813275814056,
+          0.6730310253201727
+        ],
+        "uvArea": 0.0016248816606639963,
+        "localArea": 1.3344176758541395
+      },
+      {
+        "ordinal": 449,
+        "uvBounds": [
+          0.025453424746408302,
+          0.4778997600078583,
+          0.05170681327581406,
+          0.6730310109947002
+        ],
+        "uvArea": 0.0009111630907829569,
+        "localArea": 0.748283549267095
+      },
+      {
+        "ordinal": 450,
+        "uvBounds": [
+          0.02298266147498316,
+          0.1359904557466507,
+          0.051706813275814056,
+          0.6730310106913895
+        ],
+        "uvArea": 0.003489775940935559,
+        "localArea": 2.8659438702006272
+      },
+      {
+        "ordinal": 451,
+        "uvBounds": [
+          0.024327872516014825,
+          0.38291168212890636,
+          0.051706813275814056,
+          0.6730310123957919
+        ],
+        "uvArea": 0.0014101516591944591,
+        "localArea": 1.1580732502919426
+      },
+      {
+        "ordinal": 452,
+        "uvBounds": [
+          0.023896302422353584,
+          0.3208591938018799,
+          0.051706813275814056,
+          0.6730310123957919
+        ],
+        "uvArea": 0.0009254591372186679,
+        "localArea": 0.760023841482766
+      }
+    ],
+    "samplerCore": {
+      "wrapS": 33071,
+      "wrapT": 33071,
+      "magFilter": 9729,
+      "minFilter": 9987
+    },
+    "jpegbinBytes": 278154,
+    "unmodifiedDecodedRGBLosslessPNGBytes": 927879,
+    "cloneSizeCaveat": "927879-byte zero gain lossless baseline PNG in memory, not calibrated or final encoded size"
+  },
+  "noRawDrawingsPhotosOrModelPayload": true
+}
