@@ -1,0 +1,57 @@
+{
+  "fixtureOnly": true,
+  "priorHelper": "f159a577b69587563b3a9d126971cde040c8977039b20b3daed0008f4d603eba",
+  "reducedHelper": "7e8f699a65e0a672d0f531748cfc794efe9e5cb6a6e5705998b0ca51b3492d00",
+  "masonryUnchanged": "26fb72f0cc2b02fadcf7342f9b00073fa098f08437d860c494908b31d3cdebc3",
+  "manifestUnchanged": "07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159",
+  "target": {
+    "mesh": 29,
+    "primitive": 0,
+    "ordinals": [
+      2,
+      3
+    ],
+    "triangles": 2
+  },
+  "trueCanvasRect": [
+    0,
+    49,
+    1360,
+    801
+  ],
+  "actualTargetPixels": 228,
+  "originalMedian": [
+    120,
+    113,
+    98
+  ],
+  "priorGain3p15Median": [
+    196,
+    190,
+    176
+  ],
+  "priorFailedFillMedian": [
+    203,
+    197,
+    184
+  ],
+  "sameMaterialFrontReference": [
+    157,
+    151,
+    136
+  ],
+  "reducedGain": [
+    1.695,
+    1.731,
+    1.768
+  ],
+  "netDiffuse": [
+    0.52545,
+    0.53661,
+    0.54808
+  ],
+  "otherFivePairsUnchanged": true,
+  "noFillOrEmissionOrGlobalChanges": true,
+  "lowerPlinthProtected": true,
+  "actualRenderPending": true
+}

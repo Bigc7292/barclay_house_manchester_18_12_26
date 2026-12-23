@@ -1,0 +1,11 @@
+{
+ "cameraRect":[0,49,1360,801],"projectionCorrection":"NDC maps to actual canvas y=49+(1-NDCy)*400.5; prior full viewport 850-height assumption superseded",
+ "correctedRayEvidence":{"904,562":{"mesh":9,"primitive":0,"triangle":8,"material":"Burmantofts_white_glazed_faience.001","notLedge":true},"1093,360":{"mesh":9,"primitive":0,"triangle":184},"902,580":{"mesh":29,"primitive":0,"triangle":2,"trueLedge":true},"905,570":{"mesh":29,"primitive":0,"triangle":15},"921,572":{"mesh":29,"primitive":0,"triangle":8,"sameMaterialFrontReference":true},"898,646":{"mesh":2,"primitive":0,"triangle":33,"protectedLowerPlinth":true}},
+ "sameMaterialFrontGrid":{"mesh9p0ord968_969":{"y335_397":"126–132/118–124/104–110","y490_514":"124–129/116–122/101–108"},"mesh9p0ord1052_1053_y335":"156–161/149–154/133–139","noCleanUpperOrLowerP0GridHit":true},
+ "historicalShaderVsBeforeAnyRed":{"targetPixels":15065,"targetChanged":11331,"targetPlus2Pixels":20461,"outsidePlus2Changed":2957,"outsideGt3":2771,"outsideGt3EdgeAssociated":2770,"frontChanged":536,"nightChanged":3030},
+ "priorIndexVsBeforeAnyRed":{"targetPixels":15065,"targetChanged":12012,"outsidePlus2Changed":80,"outsideGt3":68,"outsideGt3EdgeAssociated":68,"frontChanged":100,"nightChanged":189},
+ "failedLedgeFillVsPriorIndex":{"targetPixels":278,"targetChanged":248,"outsidePlus2Pixels":1155554,"outsidePlus2Changed":47,"outsideGt3EdgeAssociated":47,"frontChanged":59,"nightChanged":47,"disposition":"FAIL_OVERSHOOT_REVERTED"},
+ "reducedLedgeVsPriorIndex":{"targetPixels":278,"targetChanged":248,"targetPlus2Pixels":446,"targetPlus2Changed":254,"outsidePlus2Pixels":1155554,"outsidePlus2Changed":0,"frontChanged":0,"nightChanged":0,"blueRoiPixels":2772,"blueChanged":0,"farWestPixels":191110,"farWestChanged":0},
+ "finalAllRedVsBeforeAnyRed":{"targetPixels":15065,"targetChanged":12012,"targetPlus2Pixels":20461,"targetPlus2Changed":12067,"outsidePlus2Pixels":1135539,"outsidePlus2Changed":80,"outsideGt3":68,"outsideGt3EdgeAssociated":68,"outsideMax":23,"frontChanged":100,"nightChanged":189,"strictPixelDispostion":"HOLD_EDGE_RASTER"},
+ "trueVisibleLedgeSubset":{"pixels":228,"originalMedian":[120,113,98],"priorIndexMedian":[196,190,176],"failedFillMedian":[203,197,184],"finalMedian":[157,151,136],"frontSameMaterialMedian":[157,151,136],"medianExact":true}
+}

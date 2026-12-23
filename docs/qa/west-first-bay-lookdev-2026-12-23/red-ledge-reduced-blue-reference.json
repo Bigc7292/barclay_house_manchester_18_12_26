@@ -1,0 +1,405 @@
+{
+  "actualMarkedBlueROIs": {
+    "upperFlat": {
+      "beforeMedian": [
+        148,
+        141,
+        126
+      ],
+      "afterMedian": [
+        148,
+        141,
+        126
+      ],
+      "identity": {
+        "pixels": 437,
+        "nonzero": 0,
+        "ge3": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    },
+    "midString": {
+      "beforeMedian": [
+        140,
+        132,
+        117
+      ],
+      "afterMedian": [
+        140,
+        132,
+        117
+      ],
+      "identity": {
+        "pixels": 391,
+        "nonzero": 0,
+        "ge3": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    },
+    "lowerStringA": {
+      "beforeMedian": [
+        134,
+        126,
+        112
+      ],
+      "afterMedian": [
+        134,
+        126,
+        112
+      ],
+      "identity": {
+        "pixels": 255,
+        "nonzero": 0,
+        "ge3": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    },
+    "lowerStringB": {
+      "beforeMedian": [
+        135,
+        128,
+        114
+      ],
+      "afterMedian": [
+        135,
+        128,
+        114
+      ],
+      "identity": {
+        "pixels": 255,
+        "nonzero": 0,
+        "ge3": 0,
+        "max": 0,
+        "mean": 0.0
+      }
+    }
+  },
+  "sideFields": {
+    "F1": {
+      "n": 44,
+      "prior": [
+        115.0,
+        108.0,
+        94.0
+      ],
+      "new": [
+        138.0,
+        131.0,
+        115.0
+      ],
+      "target": [
+        140,
+        133,
+        118
+      ],
+      "channelErrors": [
+        -2.0,
+        -2.0,
+        -3.0
+      ]
+    },
+    "F2": {
+      "n": 66,
+      "prior": [
+        120.0,
+        113.0,
+        98.0
+      ],
+      "new": [
+        137.0,
+        130.0,
+        115.0
+      ],
+      "target": [
+        138,
+        131,
+        116
+      ],
+      "channelErrors": [
+        -1.0,
+        -1.0,
+        -1.0
+      ]
+    },
+    "F3": {
+      "n": 65,
+      "prior": [
+        123,
+        115,
+        101
+      ],
+      "new": [
+        133,
+        125,
+        112
+      ],
+      "target": [
+        131,
+        124,
+        110
+      ],
+      "channelErrors": [
+        2,
+        1,
+        2
+      ]
+    },
+    "F4": {
+      "n": 66,
+      "prior": [
+        125.0,
+        118.0,
+        104.0
+      ],
+      "new": [
+        149.0,
+        142.0,
+        127.0
+      ],
+      "target": [
+        148,
+        141,
+        126
+      ],
+      "channelErrors": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "sameHeightSamples": {
+    "7.3": {
+      "frontPriorMedian": [
+        164,
+        153,
+        132
+      ],
+      "priorSide": [
+        116,
+        109,
+        94
+      ],
+      "newSide": [
+        140,
+        133,
+        117
+      ],
+      "sideCount": 3
+    },
+    "8.1": {
+      "frontPriorMedian": null,
+      "priorSide": [
+        116,
+        109,
+        96
+      ],
+      "newSide": [
+        138.5,
+        131.5,
+        116.5
+      ],
+      "sideCount": 4
+    },
+    "8.8": {
+      "frontPriorMedian": null,
+      "priorSide": [
+        118,
+        111,
+        97
+      ],
+      "newSide": [
+        140.0,
+        132.5,
+        117.5
+      ],
+      "sideCount": 4
+    },
+    "10.9": {
+      "frontPriorMedian": null,
+      "priorSide": [
+        119,
+        112,
+        97
+      ],
+      "newSide": [
+        138.0,
+        131.5,
+        116.0
+      ],
+      "sideCount": 6
+    },
+    "11.6": {
+      "frontPriorMedian": [
+        138,
+        131,
+        116
+      ],
+      "priorSide": [
+        120,
+        112,
+        98
+      ],
+      "newSide": [
+        136.5,
+        130.0,
+        115.5
+      ],
+      "sideCount": 4
+    },
+    "12.3": {
+      "frontPriorMedian": null,
+      "priorSide": [
+        118,
+        111,
+        97
+      ],
+      "newSide": [
+        134.5,
+        127.0,
+        112.5
+      ],
+      "sideCount": 6
+    },
+    "14.2": {
+      "frontPriorMedian": [
+        127,
+        121,
+        107
+      ],
+      "priorSide": [
+        122,
+        115,
+        101
+      ],
+      "newSide": [
+        132.5,
+        125.5,
+        112.0
+      ],
+      "sideCount": 6
+    },
+    "14.9": {
+      "frontPriorMedian": [
+        131,
+        124,
+        110
+      ],
+      "priorSide": [
+        122,
+        116,
+        100
+      ],
+      "newSide": [
+        131.5,
+        123.0,
+        110.5
+      ],
+      "sideCount": 6
+    },
+    "15.5": {
+      "frontPriorMedian": [
+        106,
+        101,
+        90
+      ],
+      "priorSide": [
+        125,
+        117,
+        102
+      ],
+      "newSide": [
+        137,
+        128,
+        114
+      ],
+      "sideCount": 5
+    },
+    "17.7": {
+      "frontPriorMedian": [
+        140,
+        132,
+        118
+      ],
+      "priorSide": [
+        123,
+        117,
+        103
+      ],
+      "newSide": [
+        146,
+        140,
+        125
+      ],
+      "sideCount": 5
+    },
+    "18.026": {
+      "frontPriorMedian": [
+        142,
+        135,
+        121
+      ],
+      "priorSide": [
+        122,
+        115,
+        101
+      ],
+      "newSide": [
+        147.5,
+        140.5,
+        125.5
+      ],
+      "sideCount": 6
+    },
+    "18.5": {
+      "frontPriorMedian": [
+        150,
+        142,
+        127
+      ],
+      "priorSide": [
+        127,
+        120,
+        106
+      ],
+      "newSide": [
+        152,
+        145,
+        130
+      ],
+      "sideCount": 5
+    }
+  },
+  "fullFrontFacingApproxScreenROI": {
+    "pixels": 322344,
+    "nonzero": 0,
+    "ge3": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "farWest": {
+    "pixels": 191110,
+    "nonzero": 0,
+    "ge3": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "03-front-noon": {
+    "pixels": 1156000,
+    "nonzero": 0,
+    "ge3": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "05-full-night": {
+    "pixels": 1156000,
+    "nonzero": 0,
+    "ge3": 0,
+    "max": 0,
+    "mean": 0.0
+  },
+  "limits": "Screen boxes are approximate projection; side samples reuse prior positions which may be newly occluded by approved raised trim. Inspect actual images; do not average raised normals/glass as flat stone. Pixel delta is actual, not a source modification claim."
+}
