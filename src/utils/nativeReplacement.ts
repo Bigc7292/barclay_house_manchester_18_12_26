@@ -1,3 +1,4 @@
+import type { NativeAttachMark } from './nativeAttachTrace';
 import {useCanonicalExterior} from './canonicalRoute';
 import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/barclayGeo';
 
@@ -117,9 +118,11 @@ function paving(lib:NativeLibrary){
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false,mark?:NativeAttachMark) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
+  mark?.('model-constructor-src-start');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
+  mark?.('model-constructor-src-return');
   const zone=new lib.FlattenerElement({path:footprint});
   const path=yardPath(trial);
   const rings=path.length?[path]:[];
@@ -178,7 +181,8 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
     el.addEventListener('gmp-error',rollback);
     el.addEventListener('error',rollback);
   }
-  try {map.append(...elements);} catch(err){detach();throw err;}
+  mark?.('elements-prepared',{count:elements.length});
+  try {mark?.('append-start');map.append(...elements);mark?.('append-return');} catch(err){detach();throw err;}
   return detach;
 }
 
