@@ -65,9 +65,9 @@ mobile,building-lighting-night,PASS,PASS,ViewerGate,84,113,631,True,16.899999999
 mobile,building-lighting-morning,PASS,PASS,ViewerGate,90,134,652,True,16.80000000000291,16.89999999999418,Screenshot present,,
 mobile,building-lighting-noon,PASS,PASS,ViewerGate,98,181,698,True,16.80000000000291,33.30000000000291,Screenshot present,,
 mobile,building-front-for-orbit,PASS,PASS,ViewerGate,104,144,667,True,16.80000000000291,16.80000000000291,No full screenshot,,
-mobile,building-side-orbit-a,PASS,PASS,ViewerGate,211,293,819,,16.70000000001164,16.80000000000291,Screenshot present,,
+mobile,building-side-orbit-a,PASS,PASS,ViewerGate,211,293,819,,16.70000000001164,16.80000000000291,"Actual touch orbit changes to recognizable west/east oblique, but opposite outer building edge crops off viewport; full elevation framing HOLD.",,ViewerGate: recenter orbit target or choose bounded portrait range only after matched visual QA; gesture itself PASS.
 mobile,building-front-reset-a,PASS,PASS,ViewerGate,69,123,656,True,16.70000000001164,16.80000000000291,No full screenshot,,
-mobile,building-side-orbit-b,PASS,PASS,ViewerGate,211,279,803,,16.79999999998836,16.80000000000291,Screenshot present,,
+mobile,building-side-orbit-b,PASS,PASS,ViewerGate,211,279,803,,16.79999999998836,16.80000000000291,"Actual touch orbit changes to recognizable west/east oblique, but opposite outer building edge crops off viewport; full elevation framing HOLD.",,ViewerGate: recenter orbit target or choose bounded portrait range only after matched visual QA; gesture itself PASS.
 mobile,building-reset-overview,PASS,PASS,ViewerGate,81,113,638,True,16.80000000000291,16.89999999999418,Screenshot present,,
 mobile,building-to-lowergf,HOLD,HOLD,WalkControls,96,5352,,True,800.0999999999913,3316.800000000003,No full screenshot,page.screenshot: Timeout 8000ms exceeded.,Re-run exact control after blocker/owner fix; no automatic repeated native load.
 mobile,lowergf-browse,HOLD,HOLD,WalkControls,438,,,True,66.59999999999127,83.30000000000291,No full screenshot,RAF_TIMEOUT,Re-run exact control after blocker/owner fix; no automatic repeated native load.
