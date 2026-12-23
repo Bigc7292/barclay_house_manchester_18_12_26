@@ -1,0 +1,1225 @@
+{
+  "runtime": "710244acb57885cfac08b3f97f7f985f2e45d41e",
+  "parent": "6cf1efcc52cff8170ca512d127e980d1e2d682c4",
+  "status": "SCOPED_MATCHED_SPEED_GO_RELEASE_HOLD",
+  "devices": {
+    "desktop": {
+      "status": "MATCHED_COLD_PENDING_VISUAL_AND_SPEED",
+      "warmMatched": true,
+      "rawSha": "d52b1289f8269ae6066247047dbaa6acb130ee4d53bc84ab9e47f508fbca3d4c",
+      "rawBytes": 1549439,
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "arms": [
+        {
+          "label": "baseline",
+          "firstUsableNavigationMs": 33629,
+          "fullDrawNavigationMs": 60766,
+          "elapsed": 68502,
+          "coldStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "warmStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "terminalDraw": {
+            "t": 37820.80000000447,
+            "ms": 17290.5,
+            "points": 20,
+            "programs": 116,
+            "calls": 980,
+            "triangles": 2266645,
+            "textures": 120,
+            "assets": 177,
+            "textureCallbacks": 5,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "exchangeBorrowed": false
+          },
+          "early": {
+            "look": {
+              "outcome": "observed"
+            },
+            "tv": {
+              "outcome": "observed",
+              "at": 34977.60000000149,
+              "assets": 116,
+              "executed": true,
+              "inputEvent": {
+                "name": "click",
+                "t": 35295.5,
+                "trusted": true
+              }
+            },
+            "return": {
+              "outcome": "censored-terminal-or-return-window",
+              "offClick": 55236.30000000447,
+              "terminal": 37819.10000000149,
+              "exchange": null
+            },
+            "lamp": {
+              "outcome": "not-planned-in-cold-batch"
+            }
+          },
+          "exchangeProof": null,
+          "closed": true,
+          "screens": [
+            {
+              "id": "early-walk-look",
+              "sha": "18cfcb6d0efd6cd5ed5b05c33c2bb7993721418f2cd9fe22c95a978da2f71647",
+              "bytes": 991187
+            },
+            {
+              "id": "early-tv-off",
+              "sha": "ece7c07c3effdc55d1834851c7b10537f5c05da3fefc8b1a9601c3e1fea2405a",
+              "bytes": 1003996
+            },
+            {
+              "id": "settled-lounge",
+              "sha": "0b9222273927d5c0f507f4c7e32b8c332facfb7bc1fd17d287b251ca81173f0f",
+              "bytes": 1002325
+            },
+            {
+              "id": "settled-tv-on",
+              "sha": "00494e2b4e11f0ff25b82621d62f9d5922cbbc8eb5f75ddd8346ee7fc13b1190",
+              "bytes": 1041273
+            },
+            {
+              "id": "settled-tv-off",
+              "sha": "bf16d508ec2344bbf436b75f481bc08b430ba69f3c747c7ea59beea3638289ff",
+              "bytes": 1003977
+            },
+            {
+              "id": "settled-lamp-on",
+              "sha": "06ca0a28abcea0f2d7dbc4a4337cee4340a927a8079e719462fb20b7c486c604",
+              "bytes": 1028362
+            },
+            {
+              "id": "settled-lamp-off",
+              "sha": "810b81112e4f0b16ae14e5b656fd3e9ba721387148787d43ba7ffa485485ad69",
+              "bytes": 1003635
+            }
+          ],
+          "blocked": {
+            "fonts.googleapis.com": 1
+          },
+          "errors": [
+            {
+              "phase": "startup",
+              "kind": "console",
+              "message": "Failed to load resource: net::ERR_FAILED"
+            }
+          ],
+          "startupStats": {
+            "longCount": 18,
+            "longSum": 51474,
+            "longMax": 17292,
+            "rafP95": 33.400000000001185,
+            "rafMax": 17300.200000000004,
+            "rafCount": 524
+          },
+          "periodicCount": 24,
+          "periodicLast": {
+            "t": 68072.90000000596,
+            "assets": 177,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "renderTotal": 66,
+            "lastDraw": {
+              "t": 66486.60000000149,
+              "ms": 24.5,
+              "points": 20,
+              "programs": 119,
+              "calls": 980,
+              "triangles": 2266645,
+              "textures": 122,
+              "assets": 177,
+              "textureCallbacks": 5,
+              "terminal": 15,
+              "held": 0,
+              "released": true,
+              "exchangeBorrowed": false
+            },
+            "longCount": 18,
+            "longSum": 51474,
+            "longMax": 17292,
+            "frameCount": 957,
+            "frameMax": 17300.200000000004,
+            "inputCount": 33
+          },
+          "assetIdentityCount": 144,
+          "actions": [
+            {
+              "id": "early-walk-look",
+              "elapsed": 27285,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 33861,
+              "screenshotSha": "18cfcb6d0efd6cd5ed5b05c33c2bb7993721418f2cd9fe22c95a978da2f71647",
+              "actualOnDraw": null
+            },
+            {
+              "id": "early-tv-on",
+              "elapsed": 2693,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 37963,
+              "screenshotSha": null,
+              "actualOnDraw": {
+                "t": 36434.10000000149,
+                "ms": 1227.3000000044703,
+                "points": 14,
+                "programs": 96,
+                "calls": 872,
+                "triangles": 1994903,
+                "textures": 112,
+                "assets": 132,
+                "textureCallbacks": 5,
+                "terminal": 9,
+                "held": 0,
+                "released": false,
+                "exchangeBorrowed": false
+              }
+            },
+            {
+              "id": "early-tv-off",
+              "elapsed": 18946,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 57486,
+              "screenshotSha": "ece7c07c3effdc55d1834851c7b10537f5c05da3fefc8b1a9601c3e1fea2405a",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-on",
+              "elapsed": 189,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 62898,
+              "screenshotSha": "00494e2b4e11f0ff25b82621d62f9d5922cbbc8eb5f75ddd8346ee7fc13b1190",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-off",
+              "elapsed": 472,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 64883,
+              "screenshotSha": "bf16d508ec2344bbf436b75f481bc08b430ba69f3c747c7ea59beea3638289ff",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-on",
+              "elapsed": 164,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 66534,
+              "screenshotSha": "06ca0a28abcea0f2d7dbc4a4337cee4340a927a8079e719462fb20b7c486c604",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-off",
+              "elapsed": 200,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 68362,
+              "screenshotSha": "810b81112e4f0b16ae14e5b656fd3e9ba721387148787d43ba7ffa485485ad69",
+              "actualOnDraw": null
+            }
+          ],
+          "earlyClickToReturnedDrawMs": 2365.9000000059605
+        },
+        {
+          "label": "candidate",
+          "firstUsableNavigationMs": 7098,
+          "fullDrawNavigationMs": 13678,
+          "elapsed": 20990,
+          "coldStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "warmStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "terminalDraw": {
+            "t": 8749.80000000447,
+            "ms": 477.5,
+            "points": 20,
+            "programs": 59,
+            "calls": 980,
+            "triangles": 2266645,
+            "textures": 120,
+            "assets": 177,
+            "textureCallbacks": 5,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "exchangeBorrowed": false
+          },
+          "early": {
+            "look": {
+              "outcome": "observed"
+            },
+            "tv": {
+              "outcome": "observed",
+              "at": 7143,
+              "assets": 123,
+              "executed": true,
+              "inputEvent": {
+                "name": "click",
+                "t": 8208.5,
+                "trusted": true
+              }
+            },
+            "return": {
+              "outcome": "censored-terminal-or-return-window",
+              "offClick": 9285.60000000149,
+              "terminal": 8676.60000000149,
+              "exchange": {
+                "configured": true,
+                "disabledReason": "all-light-fixtures-terminal",
+                "tod": "noon",
+                "borrowed": false,
+                "borrows": 1,
+                "returns": 0,
+                "restores": 1,
+                "donor": {
+                  "identity": "central-towpath",
+                  "visible": true,
+                  "intensity": 0,
+                  "castShadow": false
+                },
+                "events": [
+                  {
+                    "t": 8215.39999999851,
+                    "kind": "borrow",
+                    "before": 5,
+                    "after": 5,
+                    "donorIntensity": 0,
+                    "donorVisible": false,
+                    "targetIntensity": 1.75,
+                    "targetVisible": true
+                  },
+                  {
+                    "t": 8676.60000000149,
+                    "kind": "restore",
+                    "reason": "all-light-fixtures-terminal",
+                    "donorIntensity": 0,
+                    "donorVisible": true
+                  }
+                ]
+              }
+            },
+            "lamp": {
+              "outcome": "not-planned-in-cold-batch"
+            }
+          },
+          "exchangeProof": {
+            "configured": true,
+            "borrow": {
+              "t": 8215.39999999851,
+              "kind": "borrow",
+              "before": 5,
+              "after": 5,
+              "donorIntensity": 0,
+              "donorVisible": false,
+              "targetIntensity": 1.75,
+              "targetVisible": true
+            },
+            "borrowedDraw": {
+              "t": 8233,
+              "ms": 374.1000000014901,
+              "points": 5,
+              "programs": 39,
+              "calls": 944,
+              "triangles": 2049979,
+              "textures": 117,
+              "assets": 153,
+              "textureCallbacks": 5,
+              "terminal": 9,
+              "held": 8,
+              "released": false,
+              "exchangeBorrowed": true
+            },
+            "terminalDonor": {
+              "identity": "central-towpath",
+              "visible": true,
+              "intensity": 0,
+              "castShadow": false
+            },
+            "terminalBorrowed": false,
+            "terminalPoints": 20
+          },
+          "closed": true,
+          "screens": [
+            {
+              "id": "early-walk-look",
+              "sha": "d5f60c1c1c991b0ffb726c152dcda3212e3cd918e38e8889b9333c524df154cf",
+              "bytes": 998824
+            },
+            {
+              "id": "early-tv-off",
+              "sha": "8643abb1695b9eda614c195d5826812dd885f03f0c71476ce044c41735c77742",
+              "bytes": 1004014
+            },
+            {
+              "id": "settled-lounge",
+              "sha": "6423e16f7db451ad2c493cbf465b97573312e8a1f3437af88710e92faf2d7abe",
+              "bytes": 1002334
+            },
+            {
+              "id": "settled-tv-on",
+              "sha": "6195cb80f16cc353854292283b78f325228916a2e8674ab124a3fdaa6affdf5c",
+              "bytes": 1041274
+            },
+            {
+              "id": "settled-tv-off",
+              "sha": "b2a1c5d4a2beb8ef0fe0a527d93284791e660616d94d1430b97b2fb8d1e721a1",
+              "bytes": 1004129
+            },
+            {
+              "id": "settled-lamp-on",
+              "sha": "39cc8cc2e1c0b38a3ce783435aa06faff0e2f7ecd54bf0db720fcb5d7ee2e1cd",
+              "bytes": 1028701
+            },
+            {
+              "id": "settled-lamp-off",
+              "sha": "514c324af3660b1e3d7a9f62a080cbaa099e4cc60e51dc6dfed918025d9c8fc9",
+              "bytes": 1003760
+            }
+          ],
+          "blocked": {
+            "fonts.googleapis.com": 1
+          },
+          "errors": [
+            {
+              "phase": "startup",
+              "kind": "console",
+              "message": "Failed to load resource: net::ERR_FAILED"
+            }
+          ],
+          "startupStats": {
+            "longCount": 19,
+            "longSum": 6606,
+            "longMax": 1003,
+            "rafP95": 51.659999999999286,
+            "rafMax": 1000.0999999999999,
+            "rafCount": 399
+          },
+          "periodicCount": 19,
+          "periodicLast": {
+            "t": 20025.20000000298,
+            "assets": 177,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "renderTotal": 67,
+            "lastDraw": {
+              "t": 18882.10000000149,
+              "ms": 8.100000001490116,
+              "points": 20,
+              "programs": 62,
+              "calls": 980,
+              "triangles": 2266645,
+              "textures": 122,
+              "assets": 177,
+              "textureCallbacks": 5,
+              "terminal": 15,
+              "held": 0,
+              "released": true,
+              "exchangeBorrowed": false
+            },
+            "longCount": 19,
+            "longSum": 6606,
+            "longMax": 1003,
+            "frameCount": 777,
+            "frameMax": 1000.0999999999999,
+            "inputCount": 33
+          },
+          "assetIdentityCount": 144,
+          "actions": [
+            {
+              "id": "early-walk-look",
+              "elapsed": 2933,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 7346,
+              "screenshotSha": "d5f60c1c1c991b0ffb726c152dcda3212e3cd918e38e8889b9333c524df154cf",
+              "actualOnDraw": null
+            },
+            {
+              "id": "early-tv-on",
+              "elapsed": 1498,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 8927,
+              "screenshotSha": null,
+              "actualOnDraw": {
+                "t": 8625.30000000447,
+                "ms": 14.699999995529652,
+                "points": 5,
+                "programs": 39,
+                "calls": 965,
+                "triangles": 2079295,
+                "textures": 118,
+                "assets": 168,
+                "textureCallbacks": 5,
+                "terminal": 9,
+                "held": 8,
+                "released": false,
+                "exchangeBorrowed": true
+              }
+            },
+            {
+              "id": "early-tv-off",
+              "elapsed": 1154,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 10680,
+              "screenshotSha": "8643abb1695b9eda614c195d5826812dd885f03f0c71476ce044c41735c77742",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-on",
+              "elapsed": 163,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 15824,
+              "screenshotSha": "6195cb80f16cc353854292283b78f325228916a2e8674ab124a3fdaa6affdf5c",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-off",
+              "elapsed": 448,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 17594,
+              "screenshotSha": "b2a1c5d4a2beb8ef0fe0a527d93284791e660616d94d1430b97b2fb8d1e721a1",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-on",
+              "elapsed": 123,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 19016,
+              "screenshotSha": "39cc8cc2e1c0b38a3ce783435aa06faff0e2f7ecd54bf0db720fcb5d7ee2e1cd",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-off",
+              "elapsed": 123,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 20825,
+              "screenshotSha": "514c324af3660b1e3d7a9f62a080cbaa099e4cc60e51dc6dfed918025d9c8fc9",
+              "actualOnDraw": null
+            }
+          ],
+          "earlyClickToReturnedDrawMs": 431.5
+        }
+      ],
+      "pixels": {
+        "early-tv-off": {
+          "total": 1156000,
+          "changed": 19227,
+          "meanAbs": 0.042263840830449824,
+          "max": 23,
+          "bbox": [
+            254,
+            108,
+            1359,
+            488
+          ],
+          "outsideReflectionAndPortraitToastChanged": 63,
+          "outsideMae": 0.00010971783919084024,
+          "outsideMax": 23,
+          "outsideGt3": 6
+        },
+        "early-walk-look": {
+          "total": 1156000,
+          "changed": 24919,
+          "meanAbs": 0.2026493656286044,
+          "max": 147,
+          "bbox": [
+            254,
+            89,
+            1359,
+            487
+          ],
+          "outsideReflectionAndPortraitToastChanged": 5626,
+          "outsideMae": 0.1596741690113431,
+          "outsideMax": 147,
+          "outsideGt3": 3563
+        },
+        "settled-lamp-off": {
+          "total": 1156000,
+          "changed": 19238,
+          "meanAbs": 0.04712427912341407,
+          "max": 23,
+          "bbox": [
+            254,
+            108,
+            1359,
+            488
+          ],
+          "outsideReflectionAndPortraitToastChanged": 63,
+          "outsideMae": 0.00010971783919084024,
+          "outsideMax": 23,
+          "outsideGt3": 6
+        },
+        "settled-lamp-on": {
+          "total": 1156000,
+          "changed": 19188,
+          "meanAbs": 0.04710438292964245,
+          "max": 24,
+          "bbox": [
+            254,
+            108,
+            1359,
+            488
+          ],
+          "outsideReflectionAndPortraitToastChanged": 63,
+          "outsideMae": 0.00010971783919084024,
+          "outsideMax": 24,
+          "outsideGt3": 6
+        },
+        "settled-lounge": {
+          "total": 1156000,
+          "changed": 19227,
+          "meanAbs": 0.042263840830449824,
+          "max": 23,
+          "bbox": [
+            254,
+            108,
+            1359,
+            488
+          ],
+          "outsideReflectionAndPortraitToastChanged": 63,
+          "outsideMae": 0.00010971783919084024,
+          "outsideMax": 23,
+          "outsideGt3": 6
+        },
+        "settled-tv-off": {
+          "total": 1156000,
+          "changed": 19328,
+          "meanAbs": 0.047275374855824684,
+          "max": 23,
+          "bbox": [
+            254,
+            108,
+            1359,
+            488
+          ],
+          "outsideReflectionAndPortraitToastChanged": 63,
+          "outsideMae": 0.00010971783919084024,
+          "outsideMax": 23,
+          "outsideGt3": 6
+        },
+        "settled-tv-on": {
+          "total": 1156000,
+          "changed": 19205,
+          "meanAbs": 0.046434832756632065,
+          "max": 23,
+          "bbox": [
+            254,
+            108,
+            1359,
+            488
+          ],
+          "outsideReflectionAndPortraitToastChanged": 63,
+          "outsideMae": 0.00011901596115616568,
+          "outsideMax": 23,
+          "outsideGt3": 6
+        }
+      }
+    },
+    "portrait": {
+      "status": "MATCHED_COLD_PENDING_VISUAL_AND_SPEED",
+      "warmMatched": true,
+      "rawSha": "d1a39427584a6450373c1f8fb193b3c383a44ba382f24466f69e9a0c3fd59c29",
+      "rawBytes": 1513751,
+      "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+      "arms": [
+        {
+          "label": "baseline",
+          "firstUsableNavigationMs": 20064,
+          "fullDrawNavigationMs": 51278,
+          "elapsed": 57666,
+          "coldStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "warmStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "terminalDraw": {
+            "t": 32978.5,
+            "ms": 13317.5,
+            "points": 20,
+            "programs": 109,
+            "calls": 906,
+            "triangles": 2127459,
+            "textures": 103,
+            "assets": 177,
+            "textureCallbacks": 5,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "exchangeBorrowed": false
+          },
+          "early": {
+            "look": {
+              "outcome": "observed"
+            },
+            "tv": {
+              "outcome": "observed",
+              "at": 20077.79999999702,
+              "assets": 74,
+              "executed": true,
+              "inputEvent": {
+                "name": "click",
+                "t": 30221.5,
+                "trusted": true
+              }
+            },
+            "return": {
+              "outcome": "observed",
+              "offClick": 31351.19999999553,
+              "terminal": 32975.19999999553,
+              "exchange": null
+            },
+            "lamp": {
+              "outcome": "not-planned-in-cold-batch"
+            }
+          },
+          "exchangeProof": null,
+          "closed": true,
+          "screens": [
+            {
+              "id": "early-walk-look",
+              "sha": "bdf00e59c3178d753f41bcf4f413898ec508e9e28e7630b9507cb49b17d9c6f5",
+              "bytes": 304406
+            },
+            {
+              "id": "early-tv-off",
+              "sha": "a385014b971928230825ba1a7808ce7332d40072767008eb775bab7defb01e1e",
+              "bytes": 310773
+            },
+            {
+              "id": "settled-lounge",
+              "sha": "4a0fd35582e6cd528e2b6a0e111bba4b6eb2393f5cf3cb0fca5fa8e464ca0c4e",
+              "bytes": 309313
+            },
+            {
+              "id": "settled-tv-on",
+              "sha": "7c8dd98fff47be8c2c3415b73efc2017ce87cfecd408ab0a27b3ece07d9f145e",
+              "bytes": 312463
+            },
+            {
+              "id": "settled-tv-off",
+              "sha": "0610598b30ec06e9c1fefa3175bbaef8c6ddc3c06c74b04d3ff47c29227d9670",
+              "bytes": 310821
+            },
+            {
+              "id": "settled-lamp-on",
+              "sha": "39adf13a48ab764a76445c8afb31280a822d74cf700da51e1d20d7c3b0d3c3b2",
+              "bytes": 319193
+            },
+            {
+              "id": "settled-lamp-off",
+              "sha": "80921d7e1cb3f0ac84a78be4beb4ed152225be73cfba7c2577e14c294f00b800",
+              "bytes": 310514
+            }
+          ],
+          "blocked": {
+            "fonts.googleapis.com": 1
+          },
+          "errors": [
+            {
+              "phase": "startup",
+              "kind": "console",
+              "message": "Failed to load resource: net::ERR_FAILED"
+            }
+          ],
+          "startupStats": {
+            "longCount": 20,
+            "longSum": 44818,
+            "longMax": 13319,
+            "rafP95": 66.67999999999998,
+            "rafMax": 13316.900000000001,
+            "rafCount": 365
+          },
+          "periodicCount": 21,
+          "periodicLast": {
+            "t": 57038.60000000149,
+            "assets": 177,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "renderTotal": 72,
+            "lastDraw": {
+              "t": 56029.89999999851,
+              "ms": 21.700000002980232,
+              "points": 20,
+              "programs": 112,
+              "calls": 906,
+              "triangles": 2127459,
+              "textures": 104,
+              "assets": 177,
+              "textureCallbacks": 5,
+              "terminal": 15,
+              "held": 0,
+              "released": true,
+              "exchangeBorrowed": false
+            },
+            "longCount": 20,
+            "longSum": 44818,
+            "longMax": 13319,
+            "frameCount": 709,
+            "frameMax": 13316.900000000001,
+            "inputCount": 32
+          },
+          "assetIdentityCount": 144,
+          "actions": [
+            {
+              "id": "early-walk-look",
+              "elapsed": 8239,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 20382,
+              "screenshotSha": "bdf00e59c3178d753f41bcf4f413898ec508e9e28e7630b9507cb49b17d9c6f5",
+              "actualOnDraw": null
+            },
+            {
+              "id": "early-tv-on",
+              "elapsed": 10992,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 31444,
+              "screenshotSha": null,
+              "actualOnDraw": {
+                "t": 31032.79999999702,
+                "ms": 13.100000001490116,
+                "points": 14,
+                "programs": 90,
+                "calls": 756,
+                "triangles": 1493331,
+                "textures": 73,
+                "assets": 110,
+                "textureCallbacks": 5,
+                "terminal": 9,
+                "held": 0,
+                "released": false,
+                "exchangeBorrowed": false
+              }
+            },
+            {
+              "id": "early-tv-off",
+              "elapsed": 16635,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 48377,
+              "screenshotSha": "a385014b971928230825ba1a7808ce7332d40072767008eb775bab7defb01e1e",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-on",
+              "elapsed": 182,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 53160,
+              "screenshotSha": "7c8dd98fff47be8c2c3415b73efc2017ce87cfecd408ab0a27b3ece07d9f145e",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-off",
+              "elapsed": 380,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 54710,
+              "screenshotSha": "0610598b30ec06e9c1fefa3175bbaef8c6ddc3c06c74b04d3ff47c29227d9670",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-on",
+              "elapsed": 162,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 56177,
+              "screenshotSha": "39adf13a48ab764a76445c8afb31280a822d74cf700da51e1d20d7c3b0d3c3b2",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-off",
+              "elapsed": 188,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 57515,
+              "screenshotSha": "80921d7e1cb3f0ac84a78be4beb4ed152225be73cfba7c2577e14c294f00b800",
+              "actualOnDraw": null
+            }
+          ],
+          "earlyClickToReturnedDrawMs": 824.3999999985099
+        },
+        {
+          "label": "candidate",
+          "firstUsableNavigationMs": 5802,
+          "fullDrawNavigationMs": 12062,
+          "elapsed": 18425,
+          "coldStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "warmStatus": "ACTUAL_SCOPE_PENDING_VISUAL",
+          "terminalDraw": {
+            "t": 7583.79999999702,
+            "ms": 943.8999999985099,
+            "points": 20,
+            "programs": 53,
+            "calls": 906,
+            "triangles": 2127459,
+            "textures": 102,
+            "assets": 177,
+            "textureCallbacks": 5,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "exchangeBorrowed": false
+          },
+          "early": {
+            "look": {
+              "outcome": "observed"
+            },
+            "tv": {
+              "outcome": "observed",
+              "at": 5845.10000000149,
+              "assets": 100,
+              "executed": true,
+              "inputEvent": {
+                "name": "click",
+                "t": 6101.19999999553,
+                "trusted": true
+              }
+            },
+            "return": {
+              "outcome": "censored-terminal-or-return-window",
+              "offClick": 8558.19999999553,
+              "terminal": 7575.39999999851,
+              "exchange": {
+                "configured": true,
+                "disabledReason": "all-light-fixtures-terminal",
+                "tod": "noon",
+                "borrowed": false,
+                "borrows": 1,
+                "returns": 0,
+                "restores": 1,
+                "donor": {
+                  "identity": "central-towpath",
+                  "visible": true,
+                  "intensity": 0,
+                  "castShadow": false
+                },
+                "events": [
+                  {
+                    "t": 6107.69999999553,
+                    "kind": "borrow",
+                    "before": 5,
+                    "after": 5,
+                    "donorIntensity": 0,
+                    "donorVisible": false,
+                    "targetIntensity": 1.75,
+                    "targetVisible": true
+                  },
+                  {
+                    "t": 7575.39999999851,
+                    "kind": "restore",
+                    "reason": "all-light-fixtures-terminal",
+                    "donorIntensity": 0,
+                    "donorVisible": true
+                  }
+                ]
+              }
+            },
+            "lamp": {
+              "outcome": "not-planned-in-cold-batch"
+            }
+          },
+          "exchangeProof": {
+            "configured": true,
+            "borrow": {
+              "t": 6107.69999999553,
+              "kind": "borrow",
+              "before": 5,
+              "after": 5,
+              "donorIntensity": 0,
+              "donorVisible": false,
+              "targetIntensity": 1.75,
+              "targetVisible": true
+            },
+            "borrowedDraw": {
+              "t": 6120.29999999702,
+              "ms": 329.1000000014901,
+              "points": 5,
+              "programs": 34,
+              "calls": 754,
+              "triangles": 1612775,
+              "textures": 76,
+              "assets": 120,
+              "textureCallbacks": 5,
+              "terminal": 9,
+              "held": 8,
+              "released": false,
+              "exchangeBorrowed": true
+            },
+            "terminalDonor": {
+              "identity": "central-towpath",
+              "visible": true,
+              "intensity": 0,
+              "castShadow": false
+            },
+            "terminalBorrowed": false,
+            "terminalPoints": 20
+          },
+          "closed": true,
+          "screens": [
+            {
+              "id": "early-walk-look",
+              "sha": "b435862bb0459099e7abc2b746eee2f40071090d3bf85f61acf764ec6efcfe40",
+              "bytes": 307017
+            },
+            {
+              "id": "early-tv-off",
+              "sha": "8662cfd2fa245304180ca486d7ab1fc17378b4ec1f601e5dfbf85d96c6de1460",
+              "bytes": 310792
+            },
+            {
+              "id": "settled-lounge",
+              "sha": "8662cfd2fa245304180ca486d7ab1fc17378b4ec1f601e5dfbf85d96c6de1460",
+              "bytes": 310792
+            },
+            {
+              "id": "settled-tv-on",
+              "sha": "05d11521298e5063f2ef281930de68c381176a7057cff9e5daa5a73034f68abf",
+              "bytes": 312453
+            },
+            {
+              "id": "settled-tv-off",
+              "sha": "1f8a867023fde78d8759965e242f3bef247a53f74636df1b6fdc6c72d696ec65",
+              "bytes": 310788
+            },
+            {
+              "id": "settled-lamp-on",
+              "sha": "3e219400b9d0998e19095ca34039472b56deeac76af441e88250aaf474408e27",
+              "bytes": 319179
+            },
+            {
+              "id": "settled-lamp-off",
+              "sha": "25db23a7ca322177adbc6b2ab52a95c05adc017fd3cd813decda600b03c64e5d",
+              "bytes": 310482
+            }
+          ],
+          "blocked": {
+            "fonts.googleapis.com": 1
+          },
+          "errors": [
+            {
+              "phase": "startup",
+              "kind": "console",
+              "message": "Failed to load resource: net::ERR_FAILED"
+            }
+          ],
+          "startupStats": {
+            "longCount": 16,
+            "longSum": 6279,
+            "longMax": 985,
+            "rafP95": 50.0,
+            "rafMax": 1000.2000000000003,
+            "rafCount": 331
+          },
+          "periodicCount": 17,
+          "periodicLast": {
+            "t": 18029.29999999702,
+            "assets": 177,
+            "terminal": 15,
+            "held": 0,
+            "released": true,
+            "renderTotal": 66,
+            "lastDraw": {
+              "t": 16849.60000000149,
+              "ms": 14.899999998509884,
+              "points": 20,
+              "programs": 56,
+              "calls": 906,
+              "triangles": 2127459,
+              "textures": 104,
+              "assets": 177,
+              "textureCallbacks": 5,
+              "terminal": 15,
+              "held": 0,
+              "released": true,
+              "exchangeBorrowed": false
+            },
+            "longCount": 16,
+            "longSum": 6279,
+            "longMax": 985,
+            "frameCount": 688,
+            "frameMax": 1000.2000000000003,
+            "inputCount": 32
+          },
+          "assetIdentityCount": 144,
+          "actions": [
+            {
+              "id": "early-walk-look",
+              "elapsed": 2915,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 6000,
+              "screenshotSha": "b435862bb0459099e7abc2b746eee2f40071090d3bf85f61acf764ec6efcfe40",
+              "actualOnDraw": null
+            },
+            {
+              "id": "early-tv-on",
+              "elapsed": 691,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 7523,
+              "screenshotSha": null,
+              "actualOnDraw": {
+                "t": 6486.69999999553,
+                "ms": 11,
+                "points": 5,
+                "programs": 34,
+                "calls": 765,
+                "triangles": 1615015,
+                "textures": 76,
+                "assets": 123,
+                "textureCallbacks": 5,
+                "terminal": 9,
+                "held": 8,
+                "released": false,
+                "exchangeBorrowed": true
+              }
+            },
+            {
+              "id": "early-tv-off",
+              "elapsed": 1709,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 9590,
+              "screenshotSha": "8662cfd2fa245304180ca486d7ab1fc17378b4ec1f601e5dfbf85d96c6de1460",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-on",
+              "elapsed": 149,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 13821,
+              "screenshotSha": "05d11521298e5063f2ef281930de68c381176a7057cff9e5daa5a73034f68abf",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-tv-off",
+              "elapsed": 443,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 15500,
+              "screenshotSha": "1f8a867023fde78d8759965e242f3bef247a53f74636df1b6fdc6c72d696ec65",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-on",
+              "elapsed": 145,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 16865,
+              "screenshotSha": "3e219400b9d0998e19095ca34039472b56deeac76af441e88250aaf474408e27",
+              "actualOnDraw": null
+            },
+            {
+              "id": "settled-lamp-off",
+              "elapsed": 150,
+              "status": "OBSERVED_PENDING_VISUAL",
+              "captureWall": 18257,
+              "screenshotSha": "25db23a7ca322177adbc6b2ab52a95c05adc017fd3cd813decda600b03c64e5d",
+              "actualOnDraw": null
+            }
+          ],
+          "earlyClickToReturnedDrawMs": 396.5
+        }
+      ],
+      "pixels": {
+        "early-tv-off": {
+          "total": 329160,
+          "changed": 550,
+          "meanAbs": 0.0038340017013002796,
+          "max": 8,
+          "bbox": [
+            235,
+            413,
+            313,
+            421
+          ],
+          "outsideReflectionAndPortraitToastChanged": 0,
+          "outsideMae": 0.0,
+          "outsideMax": 0,
+          "outsideGt3": 0
+        },
+        "early-walk-look": {
+          "total": 329160,
+          "changed": 4799,
+          "meanAbs": 0.4020405476566614,
+          "max": 167,
+          "bbox": [
+            235,
+            326,
+            389,
+            562
+          ],
+          "outsideReflectionAndPortraitToastChanged": 4252,
+          "outsideMae": 0.4042975274569965,
+          "outsideMax": 167,
+          "outsideGt3": 2796
+        },
+        "settled-lamp-off": {
+          "total": 329160,
+          "changed": 546,
+          "meanAbs": 0.002952971199416697,
+          "max": 10,
+          "bbox": [
+            235,
+            413,
+            313,
+            421
+          ],
+          "outsideReflectionAndPortraitToastChanged": 0,
+          "outsideMae": 0.0,
+          "outsideMax": 0,
+          "outsideGt3": 0
+        },
+        "settled-lamp-on": {
+          "total": 329160,
+          "changed": 558,
+          "meanAbs": 0.0035220966500587353,
+          "max": 11,
+          "bbox": [
+            235,
+            413,
+            313,
+            421
+          ],
+          "outsideReflectionAndPortraitToastChanged": 0,
+          "outsideMae": 0.0,
+          "outsideMax": 0,
+          "outsideGt3": 0
+        },
+        "settled-lounge": {
+          "total": 329160,
+          "changed": 3776,
+          "meanAbs": 1.3481407218374044,
+          "max": 215,
+          "bbox": [
+            133,
+            112,
+            313,
+            421
+          ],
+          "outsideReflectionAndPortraitToastChanged": 2,
+          "outsideMae": 0.0006311126186548256,
+          "outsideMax": 103,
+          "outsideGt3": 2
+        },
+        "settled-tv-off": {
+          "total": 329160,
+          "changed": 551,
+          "meanAbs": 0.0038988131405193016,
+          "max": 12,
+          "bbox": [
+            235,
+            413,
+            313,
+            421
+          ],
+          "outsideReflectionAndPortraitToastChanged": 0,
+          "outsideMae": 0.0,
+          "outsideMax": 0,
+          "outsideGt3": 0
+        },
+        "settled-tv-on": {
+          "total": 329160,
+          "changed": 552,
+          "meanAbs": 0.0038208368777089157,
+          "max": 13,
+          "bbox": [
+            237,
+            413,
+            313,
+            421
+          ],
+          "outsideReflectionAndPortraitToastChanged": 0,
+          "outsideMae": 0.0,
+          "outsideMax": 0,
+          "outsideGt3": 0
+        }
+      }
+    }
+  }
+}
