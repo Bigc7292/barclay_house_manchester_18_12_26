@@ -19,6 +19,7 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
+import { createTwoBedCushionGeometry, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
@@ -719,9 +720,12 @@ export function ThreeBarclayViewer({
       }
 
       // Collect collidable wall & furniture meshes
-      const nodeByName = new Map<string, THREE.Object3D>();
+      const nodeByName = new Map<string, THREE.Object3D[]>();
       root.traverse((o) => {
-        if (o.name) nodeByName.set(o.name, o);
+        if (!o.name) return;
+        const nodes = nodeByName.get(o.name) ?? [];
+        nodes.push(o);
+        nodeByName.set(o.name, nodes);
       });
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
@@ -797,9 +801,10 @@ export function ThreeBarclayViewer({
 
       // Sofa scatter cushions & waffle throw on Living sofa (facing -X)
       const cushionSlot = new THREE.Group();
-      cushionSlot.position.set(2.98, 0.42, -0.02);
-      cushionSlot.rotation.y = -Math.PI / 2;
-      const cushionGeo = trackExtra(new THREE.BoxGeometry(0.4, 0.36, 0.13));
+      const sofaPlacement = TWOBED_FURNISHING_PLACEMENTS.find((p) => p.id === 'tb_sofa')!;
+      cushionSlot.position.set(sofaPlacement.position[0], sofaPlacement.position[1] + 0.42, sofaPlacement.position[2]);
+      cushionSlot.rotation.y = sofaPlacement.rotY;
+      const cushionGeo = trackExtra(createTwoBedCushionGeometry(0.4, 0.36, 0.13));
       const cushionNavyMat = trackExtra(
         new THREE.MeshPhysicalMaterial({
           map: fabTex.d,
@@ -825,8 +830,8 @@ export function ThreeBarclayViewer({
         })
       );
       for (const cDef of [
-        { x: -0.62, y: 0.18, z: -0.18, ry: 0.24, rx: -0.18, mat: cushionNavyMat },
-        { x: -0.44, y: 0.17, z: -0.14, ry: -0.15, rx: -0.22, mat: cushionOchreMat },
+        { x: -0.70, y: 0.18, z: -0.16, ry: 0.16, rx: -0.18, mat: cushionNavyMat },
+        { x: -0.30, y: 0.17, z: -0.12, ry: -0.12, rx: -0.22, mat: cushionOchreMat },
         { x: 0.62, y: 0.18, z: -0.18, ry: -0.24, rx: -0.18, mat: cushionNavyMat },
       ]) {
         const cm = new THREE.Mesh(cushionGeo, cDef.mat);
@@ -940,6 +945,19 @@ export function ThreeBarclayViewer({
       for (const p of TWOBED_FURNISHING_PLACEMENTS) {
         const spec = MASTER_ASSET_CATALOG[p.assetKey];
         if (!spec || (spec.renderMode === 'procedural' && p.assetKey !== 'tv_display')) continue;
+        // Only the typical apartment uses these botanical fallbacks. Keep them
+        // visible through the async catalogue queue, and do not replace them with
+        // a pot-only alternate if the foliage-bearing model fails to load.
+        const plantFallback = isTypicalPlantVariant(p.assetKey)
+          ? createTwoBedPlantFallback(p.assetKey, p.targetDimsOverride ?? spec.targetDimsM)
+          : null;
+        if (plantFallback) {
+          plantFallback.traverse((obj) => {
+            obj.userData.assetKey = p.assetKey;
+            obj.userData.slotId = p.id;
+            obj.userData.roomLabel = p.roomLabel;
+          });
+        }
         const slot = mountFurnishingSlot({
           slotId: p.id,
           assetKey: p.assetKey,
@@ -955,14 +973,16 @@ export function ThreeBarclayViewer({
           isSoftwareGl,
           roomLabel: p.roomLabel,
           isDisposed: () => disposed,
+          proceduralFallback: plantFallback,
           showWirePlaceholderIfNoFallback: spec.renderMode === 'placeholder',
           onLoaded: (loadedSlot, loadedSpec, loadedSize) => {
-            if (p.replacesTwoBedNodes) {
-              for (const legacyName of p.replacesTwoBedNodes) {
-                const legacyObj = nodeByName.get(legacyName);
-                if (legacyObj) legacyObj.visible = false;
-              }
+            if (plantFallback && !hasCataloguePlantFoliage(loadedSlot)) {
+              // The shared loader may fall back to an empty pot. This is an
+              // instance-local visibility decision, never a shared asset mutation.
+              for (const child of loadedSlot.children) child.visible = child === plantFallback;
             }
+            // Donor is already mounted; retain original fallback on failed loads.
+            hideExplicitTwoBedLegacyMeshes(nodeByName, p.replacesTwoBedNodes ?? []);
             if (p.assetKey === 'tv_display') {
               const screenMat = loadedSlot.userData.tvScreenMat as
                 | THREE.MeshPhysicalMaterial
@@ -1017,6 +1037,11 @@ export function ThreeBarclayViewer({
             requestRender();
           },
         });
+        if (plantFallback) {
+          slot.add(plantFallback);
+          // Immediate procedural donor is mounted before hiding original greenery.
+          hideExplicitTwoBedLegacyMeshes(nodeByName, p.replacesTwoBedNodes ?? []);
+        }
         if (p.id === 'tb_dining_pendant') {
           ceilingPendantSlots.push(slot);
         }
