@@ -8,7 +8,7 @@ const proofModes = {
   fitted:{src:'/__g13-local-gaussian-fitted/index.html',label:'74,958 fitted RGB + opacity (fixed geometry)'},
 } as const;
 export function LocalG13NeuralProof({onReturn}:{onReturn:()=>void}){
-const [mode,setMode]=useState<LocalProofMode>('nerf');
+const [mode,setMode]=useState<LocalProofMode>(()=>typeof window!=='undefined'&&new URLSearchParams(window.location.search).getAll('g13ProofMode').join(',')==='fitted'?'fitted':'nerf');
 return <div className="flex h-full w-full flex-col bg-zinc-950" data-g13-neural-proof="local-only" data-proof-mode={mode}>
   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/40 bg-zinc-900 p-3">
     <div><h2 className="font-semibold text-amber-200">Experimental G.13 local proof</h2><p className="text-xs text-zinc-300">Local only. No collision, measurements or final materials. Original mesh remains unchanged.</p></div>
