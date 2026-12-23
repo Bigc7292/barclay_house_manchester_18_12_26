@@ -2,7 +2,9 @@ import {BufferAttribute,BufferGeometry,DataTexture,Mesh,MeshStandardMaterial,Rep
 import {splitMarkIndex} from './latestOwnerMarkReview';
 export const graniteLintelOrdinals=[0,1,4,5] as const;
 export type GraniteVariant=1|2;
-export function entranceGraniteReviewVariant(search:string,westReady:boolean):0|GraniteVariant{const f=new URLSearchParams(search).getAll('entranceGraniteReview');return westReady&&f.length===1?(f[0]==='1'?1:f[0]==='2'?2:0):0;}
+// Default only after the actual standalone canonical west scene passed all source guards.
+// Original, V1 and V2 remain explicit reversible choices; malformed/duplicate fail closed.
+export function entranceGraniteReviewVariant(search:string,westReady:boolean):0|GraniteVariant{if(!westReady)return 0;const f=new URLSearchParams(search).getAll('entranceGraniteReview');return f.length===0?2:f.length===1?(f[0]==='1'?1:f[0]==='2'?2:0):0;}
 export function entranceGraniteReviewRequested(search:string,westReady:boolean){return entranceGraniteReviewVariant(search,westReady)!==0;}
 const S=512,CELLS=128;
 function rng(x:number,y:number,seed:number,cells=CELLS){let v=Math.imul((x+cells)%cells+37,1597334677)^Math.imul((y+cells)%cells+71,3812015801)^seed;v=Math.imul(v^(v>>>16),2246822519);v=Math.imul(v^(v>>>13),3266489917);return ((v^(v>>>16))>>>0)/4294967295;}
