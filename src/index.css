@@ -30,3 +30,35 @@ gmp-map-3d {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Typical two-bed phone dock: keep all navigation accessible and the Walk
+ * joystick above its real rendered top, not above the panel in z-order. */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 480px) {
+  [data-two-bed-mobile-layout="true"] .two-bed-dock-compact {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  [data-two-bed-mobile-layout="true"] .two-bed-dock-expanded {
+    max-height: min(42dvh, 19rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  [data-two-bed-mobile-layout="true"] .two-bed-dock-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: rgb(9 9 11 / .98);
+  }
+  [data-two-bed-walk="true"] .two-bed-walk-controls {
+    bottom: max(9rem, var(--two-bed-dock-clearance, 0px));
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  [data-two-bed-mobile-layout="true"] .two-bed-dock-expanded {
+    max-height: 6rem;
+  }
+  [data-two-bed-walk="true"] .two-bed-walk-controls {
+    bottom: max(4rem, var(--two-bed-dock-clearance, 0px));
+  }
+}

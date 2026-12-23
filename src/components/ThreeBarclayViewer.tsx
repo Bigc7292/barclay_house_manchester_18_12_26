@@ -2141,7 +2141,7 @@ export function ThreeBarclayViewer({
 
       {/* Virtual Joystick + Quick Look/Door Controls in Walk Mode */}
       {walkMode && modelsReady && (
-        <div className="pointer-events-auto absolute bottom-36 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
+        <div className="two-bed-walk-controls pointer-events-auto absolute bottom-36 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
           <div
             ref={joyRingRef}
             aria-label="Walk joystick"

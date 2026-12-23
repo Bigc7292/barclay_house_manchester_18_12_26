@@ -1,8 +1,9 @@
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
+import {twoBedDockLayoutRequested,twoBedDockClearance} from './utils/twoBedDockLayout';
 import {googleRouteFor} from './utils/routeDisplay';
 import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
   Car,
@@ -310,10 +311,20 @@ export default function App() {
 
   const [routeCardOpen, setRouteCardOpen] = useState(true);
   const mapDockRef = useRef<HTMLDivElement>(null);
+  const mainViewportRef = useRef<HTMLElement>(null);
+  const [twoBedDockEnabled] = useState(()=>twoBedDockLayoutRequested(location.search));
+  const twoBedDockLayout = twoBedDockEnabled && viewMode==='interior' && !exterior;
   const [dockOpen, setDockOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
   const [infoOpen, setInfoOpen] = useState(false);
+  useLayoutEffect(()=>{
+    const main=mainViewportRef.current,dock=mapDockRef.current;
+    if(!main||!dock||!twoBedDockLayout||!walkMode||tourActive||clear)return;
+    const update=()=> main.style.setProperty('--two-bed-dock-clearance',twoBedDockClearance(main.getBoundingClientRect().bottom,dock.getBoundingClientRect().top)+'px');
+    const observer=new ResizeObserver(update);observer.observe(main);observer.observe(dock);update();
+    return ()=>{observer.disconnect();main.style.removeProperty('--two-bed-dock-clearance');};
+  },[twoBedDockLayout,walkMode,dockOpen,tourActive,clear]);
 
   const selectedLandmark = useMemo(
     () =>
@@ -1058,7 +1069,7 @@ export default function App() {
       </header>}
 
       {/* Main 3D Viewport */}
-      <main className="relative min-h-0 flex-1 overflow-hidden">
+      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
         <section className={tourActive?'absolute inset-0 [&_canvas]:pointer-events-none [&_div[data-scene-ready=true]>:not(:first-child)]:hidden':'absolute inset-0'}>
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
         {exterior ? (
@@ -1715,7 +1726,7 @@ export default function App() {
           }`}
         >
           {!dockOpen ? (
-            <div className="pointer-events-auto flex items-center gap-1 border border-zinc-800 bg-zinc-950/95 p-1 shadow-2xl">
+            <div className="two-bed-dock-compact pointer-events-auto flex items-center gap-1 border border-zinc-800 bg-zinc-950/95 p-1 shadow-2xl">
               {viewMode !== 'map3d' && activeInteriorViewpoints.length > 0 && (
                 <div className="flex items-center border border-zinc-800 bg-zinc-900">
                   <button
@@ -1937,9 +1948,9 @@ export default function App() {
               )}
             </div>
           ) : (
-            <div className="pointer-events-auto w-full max-w-5xl border border-zinc-800 bg-zinc-950/95 shadow-2xl">
+            <div className="two-bed-dock-expanded pointer-events-auto w-full max-w-5xl border border-zinc-800 bg-zinc-950/95 shadow-2xl">
               {/* Collapse & Viewing Point Stepper Header */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 px-3 py-1.5 text-[11px]">
+              <div className="two-bed-dock-header flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 px-3 py-1.5 text-[11px]">
                 <div className="flex min-w-0 items-center gap-2 text-zinc-400">
                   <span className="flex items-center gap-1.5 truncate font-medium text-zinc-200">
                     <Compass className="h-3.5 w-3.5 shrink-0 text-amber-400" />
@@ -2011,7 +2022,7 @@ export default function App() {
                     onClick={() => setDockOpen(false)}
                     className="flex items-center gap-1 text-zinc-400 hover:text-white"
                   >
-                    <span className="hidden sm:inline">Minimize</span>
+                    <span className={twoBedDockLayout?'' : 'hidden sm:inline'}>Minimize</span>
                     <ChevronDown className="h-3.5 w-3.5" />
                   </button>
                 </div>
