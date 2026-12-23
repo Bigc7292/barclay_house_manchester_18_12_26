@@ -12,6 +12,8 @@ export const SHA=Object.freeze({
  baseline:'6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03',
  candidate:'523cfe7b9751a83d808b5328f0ac6cc3c88ca037389d6c693f9f8e2ce3123125'
 });
+export const TILE_HOST='keyhole-pa.googleapis.com';
+export const isExpectedRenderer=renderer=>/ANGLE.*Iris.*Direct3D11/i.test(renderer??'');
 export const REFERENCE_PNG='45202690a278cfab434f54f96f559d368ad150b5426652fd5747807bf73aad9b';
 export const SHELL=Object.freeze({
  '/':'2e3489e0a81d638a7bdec09af5c5a3e11c518ae1a466fcd3b2d8c0bc8e3e2516',
@@ -70,7 +72,7 @@ export function validateArm(report,expected){
  assert.equal(report.baseline,CANONICAL);assert.equal(report.deployment,DEPLOY);assert.equal(report.source,SOURCE);
  assert.equal(report.pairId,pairId);assert.equal(report.orderIndex,orderIndex);assert.equal(report.variant,variant);assert.equal(ORDER[orderIndex],variant);
  assert.equal(report.mode,'desktop');assert.deepEqual(report.viewport,[1360,850]);assert.equal(report.health,'PASS');
- assert(/ANGLE.*Iris.*Direct3D11/i.test(report.renderer??''),'HARDWARE_RENDERER_MISMATCH');
+ assert(isExpectedRenderer(report.renderer),'HARDWARE_RENDERER_MISMATCH');
  assert.equal(report.priorShellBytesMatch,true);assert.equal(report.policy,POLICY);
  assert.equal(report.screenshotSha,REFERENCE_PNG,'REFERENCE_VISUAL_MISMATCH');
  assert.equal(report.assetLocalIntercept.sha256,SHA[variant]);assert.equal(report.assetLocalIntercept.bytes,BYTES);
@@ -86,7 +88,10 @@ export function validateArm(report,expected){
  for(const [p,h] of Object.entries(SHELL))assert.equal(only(report.intercepts.filter(x=>x.path===p),'SHELL_INTERCEPT_COUNT').sha256,h);
  assert(report.errors.every(e=>e.kind==='requestfailed'&&e.cancelled===true),'PAGE_OR_REQUEST_ERROR');
  for(const [k,v] of Object.entries(report.responses))assert(!(/google/i.test(k)&&/ (401|403|429)$/.test(k)&&v>0),'GOOGLE_HTTP_AUTH_QUOTA');
- assert(Object.entries(report.responses).some(([k,v])=>/google/i.test(k)&&k.endsWith(' 200')&&v>0),'NO_GOOGLE_RESPONSE');
+ // Native photorealistic tiles were observed on this specific Keyhole host in the
+ // preceding actual V3 traces; generic Maps API and fonts are not evidence of tiles.
+ const tile200=report.responses[TILE_HOST+' 200'];
+ assert(Number.isInteger(tile200)&&tile200>0,'NO_NATIVE_TILE_HOST_200');
  const s=only(report.stages.filter(x=>x.name==='cold-native'),'COLD_STAGE_COUNT');
  assert.equal(s.result,'PASS');assert.equal(s.after.native,true);assert.equal(s.after.guard,false);
  assert.equal(s.after.nativeMounts,1);assert.deepEqual(s.knownPose,{heading:10,tilt:68,range:86});assert.deepEqual(s.after.pose,s.knownPose);
@@ -95,25 +100,42 @@ export function validateArm(report,expected){
  assert.equal(tr.dropped?.events,0);assert.equal(tr.dropped?.frames,0);assert.equal(tr.nativeAttach?.dropped,0);
  const e=tr.events,a=tr.nativeAttach.events;
  assert.equal(e.filter(x=>x.kind==='native-mount').length,1);assert.equal(e.filter(x=>x.kind==='native-unmount').length,0);
- const attach=only(a.filter(x=>x.kind==='append-return'),'APPEND_COUNT');
+ assert(!e.some(x=>x.kind==='map-error'),'NATIVE_SDK_MAP_ERROR');
+ assert(!a.some(x=>x.kind==='place-failure'||x.kind==='cleanup'),'NATIVE_PLACE_FAILED_OR_CLEANED_UP');
+ const mark=k=>only(a.filter(x=>x.kind===k),'MARK_COUNT_'+k);
+ const effect=mark('effect'),preflightStart=mark('preflight-start'),preflightReturn=mark('preflight-return');
+ const sdkStart=mark('sdk-import-start'),sdkReturn=mark('sdk-import-return'),gate=mark('gate-install');
+ const modelStart=mark('model-constructor-src-start'),modelReturn=mark('model-constructor-src-return');
+ const elements=mark('elements-prepared'),appendStart=mark('append-start'),attach=mark('append-return'),attachReturn=mark('attach-return');
+ assert.equal(preflightReturn.bytes,BYTES,'PREFLIGHT_TOTAL_MISMATCH');
+ assert.equal(elements.count,21,'NATIVE_ELEMENT_COUNT_MISMATCH');
+ const ordered=[effect,preflightStart,preflightReturn,sdkStart,sdkReturn,gate,modelStart,modelReturn,elements,appendStart,attach,attachReturn];
+ for(let i=0;i<ordered.length;i++)assert(finite(ordered[i].t)&&(i===0||ordered[i].t>=ordered[i-1].t),'ATTACH_MARK_ORDER');
+ assert(finite(gate.installedAt)&&gate.installedAt>=sdkStart.t&&gate.installedAt<=gate.t,'GATE_INSTALL_MARK_INVALID');
+ assert(Number.isInteger(attach.instance)&&attach.instance>0,'INVALID_NATIVE_INSTANCE');
+ assert(a.every(x=>x.instance===attach.instance&&finite(x.t)),'STALE_OR_INVALID_NATIVE_TRACE_INSTANCE');
+ assert.equal(a.filter(x=>x.kind==='resource-observed').length,2,'NATIVE_RESOURCE_MARK_COUNT');
+ assert.equal(e.filter(x=>x.kind==='native-resource').length,2,'EXTERNAL_RESOURCE_MARK_COUNT');
  const full=only(a.filter(x=>x.kind==='resource-observed'&&x.xhr&&x.status===200&&x.bytes===BYTES),'FULL_XHR_COUNT');
  const range=only(a.filter(x=>x.kind==='resource-observed'&&x.fetch&&x.status===206&&x.bytes===PREFIX),'PREFIX_OBSERVER_COUNT');
+ assert(range.start>=preflightStart.t&&range.end>=range.start&&range.end<=preflightReturn.t&&full.start>=gate.installedAt&&full.start>=attachReturn.t,'PREFIX_OR_FULL_REQUEST_MARK_ORDER');
  const rfull=only(e.filter(x=>x.kind==='native-resource'&&x.status===200&&x.decodedBytes===BYTES&&x.initiator==='xmlhttprequest'),'FULL_RESOURCE_COUNT');
  const rrange=only(e.filter(x=>x.kind==='native-resource'&&x.status===206&&x.decodedBytes===PREFIX&&x.initiator==='fetch'),'PREFIX_RESOURCE_COUNT');
  assert(near(full.start,rfull.start)&&near(full.end,rfull.end)&&near(range.start,rrange.start)&&near(range.end,rrange.end),'INDEPENDENT_RESOURCE_CLOCK_MISMATCH');
  const latest=a.filter(x=>x.kind==='steady-event').at(-1);
  const latestExternal=e.filter(x=>x.kind==='steady').at(-1);
  assert(latest?.steady===true&&latestExternal?.steady===true&&finite(latest.eventAt),'NO_CURRENT_TRUE_STEADY');
+ assert(near(latest.eventAt,latestExternal.eventAt)&&latest.t>=latest.eventAt&&latestExternal.t>=latestExternal.eventAt,'STEADY_EVENT_CROSSCHECK');
  const lateReady=only(a.filter(x=>x.kind==='ready-frame-callback'),'READY_CALLBACK_COUNT');
  const requested=only(a.filter(x=>x.kind==='ready-frame-requested'),'READY_REQUEST_COUNT');
  assert(full.start>=attach.t&&full.end>=full.start&&latest.eventAt>=full.end&&requested.t>=latest.eventAt&&lateReady.t>=requested.t&&s.after.t>=lateReady.t,'READINESS_ORDER_INVALID');
- assert.equal(attach.instance,full.instance);assert.equal(full.instance,latest.instance);assert.equal(latest.instance,lateReady.instance);
+ assert.equal(attach.instance,full.instance);assert.equal(attach.instance,range.instance);assert.equal(full.instance,latest.instance);assert.equal(latest.instance,requested.instance);assert.equal(latest.instance,lateReady.instance);
  const primary=overlapMetrics(full.end,latest.eventAt,e.filter(x=>x.kind==='longtask'),tr.frameIntervals);
  return {primary,secondary:{appendMs:attach.t,prefixEndMs:range.end,fullRequestStartMs:full.start,
   appendToRequestMs:full.start-attach.t,transferMs:full.end-full.start,observerLagMs:full.t-full.end,
   readyCallbackMs:lateReady.t,guardObservedMs:s.after.t,genuineSteadyEventDeliveryMs:latest.t,
   navToSteadyObservedMs:s.timing.navToSteady,navToGuardObservedWallMs:s.timing.navToReleased,
-  wholeDocumentFrames:tr.frames,googleResponses:report.responses,nativeMounts:s.after.nativeMounts,
+  wholeDocumentFrames:tr.frames,googleResponses:report.responses,tileHost200:tile200,steadyDeliverySkewMs:latestExternal.t-latest.t,nativeMounts:s.after.nativeMounts,
   screenshotSha:report.screenshotSha,fulfilledWallDurationsMs:req.map(x=>x.fulfilledWall-x.observedWall)}}
 }
 export function pairSummary(b,c){

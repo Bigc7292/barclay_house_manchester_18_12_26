@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {performance as wall} from 'node:perf_hooks';
-import {CANONICAL as LOCK_BASE,DEPLOY as LOCK_DEPLOY,SOURCE,ORDER,BYTES,PREFIX,POLICY,SHA,SHELL,REFERENCE_PNG,argsStrict,assertShell,assertAsset,validatePlan,validateArm} from './matched-metrics.mjs';
+import {CANONICAL as LOCK_BASE,DEPLOY as LOCK_DEPLOY,SOURCE,ORDER,BYTES,PREFIX,POLICY,SHA,SHELL,REFERENCE_PNG,isExpectedRenderer,argsStrict,assertShell,assertAsset,validatePlan,validateArm} from './matched-metrics.mjs';
 const args=argsStrict(process.argv.slice(2),['approved','baseline','deployment','variant','mode','out','dist','source','asset','pair-id','order-index']);
 
 const LIVE='https://barclayhousemanchestergf.vercel.app',CANONICAL='e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7',DEPLOY='dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48',ASSET='/hybrid/canonical-review/native-scene-v3-packed.glb';
@@ -63,7 +63,7 @@ function observer(){
  let prev=null;function loop(t){if(prev!==null){if(q.frames.length<20000)q.frames.push({t,dt:t-prev});else q.dropped.frames++}prev=t;requestAnimationFrame(loop)}requestAnimationFrame(loop);
  const replace=history.replaceState.bind(history);history.replaceState=function(...args){const old=new URLSearchParams(location.search).get('camera');const ret=replace(...args);q.historyCalls++;if(new URLSearchParams(location.search).get('camera')!==old)q.cameraUrlChanges++;return ret};
  function scan(){
-  const map=document.querySelector('gmp-map-3d');if(map!==q.lastMap){if(q.lastMap)send('native-unmount');q.lastMap=map;if(map){q.nativeMounts++;send('native-mount');map.addEventListener('gmp-steadychange',e=>send('steady',{steady:e.isSteady===true}),{passive:true});map.addEventListener('gmp-error',()=>send('map-error'),{passive:true});for(const n of ['gmp-centerchange','gmp-headingchange','gmp-tiltchange','gmp-rangechange'])map.addEventListener(n,()=>{q.cameraEvents++},{passive:true});}}
+  const map=document.querySelector('gmp-map-3d');if(map!==q.lastMap){if(q.lastMap)send('native-unmount');q.lastMap=map;if(map){q.nativeMounts++;send('native-mount');map.addEventListener('gmp-steadychange',e=>send('steady',{steady:e.isSteady===true,eventAt:e.timeStamp}),{passive:true});map.addEventListener('gmp-error',()=>send('map-error'),{passive:true});for(const n of ['gmp-centerchange','gmp-headingchange','gmp-tiltchange','gmp-rangechange'])map.addEventListener(n,()=>{q.cameraEvents++},{passive:true});}}
  }
  new MutationObserver(scan).observe(document,{childList:true,subtree:true});
  document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b)send('click',{trusted:e.isTrusted,label:b.textContent.trim().slice(0,60)})},true);
@@ -95,6 +95,7 @@ try{
  browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true,timeout:remaining(18000),args:['--disable-background-networking','--disable-component-update','--disable-sync','--disable-extensions','--disable-features=OptimizationHints,MediaRouter']});
  report.browserVersion=browser.version();kill=setTimeout(()=>{void browser.close().catch(()=>{})},remaining(100000));
  try{const sys=await browser.newBrowserCDPSession();const info=await sys.send('SystemInfo.getInfo');report.renderer=info.gpu?.auxAttributes?.glRenderer??null;await sys.detach()}catch{}
+ if(!isExpectedRenderer(report.renderer))throw Error('HARDWARE_RENDERER_MISMATCH_BEFORE_GOOGLE');
  context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'en-GB'});
  page=await context.newPage();
  await page.goto('about:blank');
