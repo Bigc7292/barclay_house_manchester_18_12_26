@@ -1,0 +1,968 @@
+{
+  "baseline": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "deployment": "dpl_71zGSt9zhSAFQpLWUPoYC9oMRN48",
+  "source": "e845a21807a933e4385c2ce4ea039909fb1492ba",
+  "variant": "candidate",
+  "mode": "desktop",
+  "viewport": [
+    1360,
+    850
+  ],
+  "playwright": "1.64.0",
+  "localIntercept": true,
+  "epochUtc": "2026-12-23T14:29:36.026Z",
+  "stages": [
+    {
+      "name": "cold-native",
+      "result": "PASS",
+      "guardWall": 2882,
+      "guard": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "native": true,
+        "guard": true,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 2845.39999999851,
+        "historyCalls": 1,
+        "cameraUrlChanges": 0,
+        "cameraEvents": 4,
+        "nativeMounts": 1
+      },
+      "timing": {
+        "navToSteady": 66933,
+        "navToReleased": 67054,
+        "eventToObservedGuardClear": 87.80000000074506
+      },
+      "knownPose": {
+        "heading": 10,
+        "tilt": 68,
+        "range": 86
+      },
+      "after": {
+        "space": "map3d",
+        "model": "project",
+        "preset": "street",
+        "tod": "noon",
+        "walk": null,
+        "native": true,
+        "guard": false,
+        "ready": false,
+        "canvas": 0,
+        "pose": {
+          "heading": 10,
+          "tilt": 68,
+          "range": 86
+        },
+        "t": 69013.59999999963,
+        "historyCalls": 2,
+        "cameraUrlChanges": 1,
+        "cameraEvents": 4,
+        "nativeMounts": 1
+      },
+      "trace": {
+        "nativeAttach": {
+          "events": [
+            {
+              "instance": 1,
+              "kind": "effect",
+              "t": 2698.699999999255
+            },
+            {
+              "instance": 1,
+              "kind": "preflight-start",
+              "t": 2699.0999999996275
+            },
+            {
+              "bytes": 22511836,
+              "instance": 1,
+              "kind": "preflight-return",
+              "t": 2898.2999999988824
+            },
+            {
+              "instance": 1,
+              "kind": "sdk-import-start",
+              "t": 2899.0999999996275
+            },
+            {
+              "instance": 1,
+              "kind": "sdk-import-return",
+              "t": 2899.2999999988824
+            },
+            {
+              "installedAt": 2899.2999999988824,
+              "instance": 1,
+              "kind": "gate-install",
+              "t": 2899.39999999851
+            },
+            {
+              "instance": 1,
+              "kind": "model-constructor-src-start",
+              "t": 2903.5
+            },
+            {
+              "instance": 1,
+              "kind": "model-constructor-src-return",
+              "t": 2906.5999999996275
+            },
+            {
+              "count": 21,
+              "instance": 1,
+              "kind": "elements-prepared",
+              "t": 2930.7999999988824
+            },
+            {
+              "instance": 1,
+              "kind": "append-start",
+              "t": 2930.7999999988824
+            },
+            {
+              "instance": 1,
+              "kind": "append-return",
+              "t": 2940.699999999255
+            },
+            {
+              "instance": 1,
+              "kind": "attach-return",
+              "t": 2940.699999999255
+            },
+            {
+              "start": 2703.7999999988824,
+              "end": 2839.2999999988824,
+              "bytes": 196608,
+              "status": 206,
+              "xhr": false,
+              "fetch": true,
+              "instance": 1,
+              "kind": "resource-observed",
+              "t": 2948.0999999996275
+            },
+            {
+              "start": 46679.29999999888,
+              "end": 49138.699999999255,
+              "bytes": 22511836,
+              "status": 200,
+              "xhr": true,
+              "fetch": false,
+              "instance": 1,
+              "kind": "resource-observed",
+              "t": 49542
+            },
+            {
+              "steady": true,
+              "eventAt": 66931.89999999851,
+              "instance": 1,
+              "kind": "steady-event",
+              "t": 66932.39999999851
+            },
+            {
+              "instance": 1,
+              "kind": "ready-frame-requested",
+              "t": 66932.59999999963
+            },
+            {
+              "instance": 1,
+              "kind": "ready-frame-callback",
+              "t": 66936.5
+            }
+          ],
+          "dropped": 0
+        },
+        "events": [
+          {
+            "id": 1,
+            "kind": "longtask",
+            "t": 1226.8999999985099,
+            "duration": 169,
+            "at": 673.3999999985099
+          },
+          {
+            "id": 2,
+            "kind": "longtask",
+            "t": 1226.8999999985099,
+            "duration": 357,
+            "at": 853
+          },
+          {
+            "id": 3,
+            "kind": "longtask",
+            "t": 2634.7999999988824,
+            "duration": 137,
+            "at": 2386.89999999851
+          },
+          {
+            "id": 4,
+            "kind": "longtask",
+            "t": 2634.7999999988824,
+            "duration": 107,
+            "at": 2525.7999999988824
+          },
+          {
+            "id": 5,
+            "kind": "native-mount",
+            "t": 2721.89999999851
+          },
+          {
+            "id": 6,
+            "kind": "longtask",
+            "t": 2806.699999999255,
+            "duration": 153,
+            "at": 2637.89999999851
+          },
+          {
+            "id": 7,
+            "kind": "native-resource",
+            "t": 2947.89999999851,
+            "start": 2703.7999999988824,
+            "end": 2839.2999999988824,
+            "decodedBytes": 196608,
+            "status": 206,
+            "initiator": "fetch"
+          },
+          {
+            "id": 8,
+            "kind": "longtask",
+            "t": 5056.799999998882,
+            "duration": 334,
+            "at": 4324.0999999996275
+          },
+          {
+            "id": 9,
+            "kind": "longtask",
+            "t": 5056.799999998882,
+            "duration": 313,
+            "at": 4658.799999998882
+          },
+          {
+            "id": 10,
+            "kind": "longtask",
+            "t": 10816.89999999851,
+            "duration": 2887,
+            "at": 7491.799999998882
+          },
+          {
+            "id": 11,
+            "kind": "longtask",
+            "t": 10816.89999999851,
+            "duration": 370,
+            "at": 10422.89999999851
+          },
+          {
+            "id": 12,
+            "kind": "longtask",
+            "t": 14405.5,
+            "duration": 105,
+            "at": 13563.89999999851
+          },
+          {
+            "id": 13,
+            "kind": "longtask",
+            "t": 14405.5,
+            "duration": 542,
+            "at": 13669.39999999851
+          },
+          {
+            "id": 14,
+            "kind": "longtask",
+            "t": 14405.5,
+            "duration": 110,
+            "at": 14272.699999999255
+          },
+          {
+            "id": 15,
+            "kind": "longtask",
+            "t": 16264,
+            "duration": 155,
+            "at": 14433.799999998882
+          },
+          {
+            "id": 16,
+            "kind": "longtask",
+            "t": 16264,
+            "duration": 1655,
+            "at": 14589.5
+          },
+          {
+            "id": 17,
+            "kind": "longtask",
+            "t": 16498.699999999255,
+            "duration": 155,
+            "at": 16319
+          },
+          {
+            "id": 18,
+            "kind": "longtask",
+            "t": 18997.39999999851,
+            "duration": 113,
+            "at": 18864.89999999851
+          },
+          {
+            "id": 19,
+            "kind": "longtask",
+            "t": 20256,
+            "duration": 625,
+            "at": 19583.099999999627
+          },
+          {
+            "id": 20,
+            "kind": "longtask",
+            "t": 20462.099999999627,
+            "duration": 105,
+            "at": 20262.699999999255
+          },
+          {
+            "id": 21,
+            "kind": "longtask",
+            "t": 21447.099999999627,
+            "duration": 126,
+            "at": 21293.299999998882
+          },
+          {
+            "id": 22,
+            "kind": "longtask",
+            "t": 22723.799999998882,
+            "duration": 596,
+            "at": 22107.599999999627
+          },
+          {
+            "id": 23,
+            "kind": "longtask",
+            "t": 25214.699999999255,
+            "duration": 112,
+            "at": 25065.699999999255
+          },
+          {
+            "id": 24,
+            "kind": "longtask",
+            "t": 39874.79999999888,
+            "duration": 105,
+            "at": 39650.79999999888
+          },
+          {
+            "id": 25,
+            "kind": "longtask",
+            "t": 40421.79999999888,
+            "duration": 100,
+            "at": 40281.699999999255
+          },
+          {
+            "id": 26,
+            "kind": "longtask",
+            "t": 44428.5,
+            "duration": 114,
+            "at": 44209.199999999255
+          },
+          {
+            "id": 27,
+            "kind": "longtask",
+            "t": 47457.699999999255,
+            "duration": 1603,
+            "at": 45056.79999999888
+          },
+          {
+            "id": 28,
+            "kind": "longtask",
+            "t": 47457.699999999255,
+            "duration": 151,
+            "at": 46752.59999999963
+          },
+          {
+            "id": 29,
+            "kind": "longtask",
+            "t": 47457.699999999255,
+            "duration": 539,
+            "at": 46904.5
+          },
+          {
+            "id": 30,
+            "kind": "longtask",
+            "t": 48083.89999999851,
+            "duration": 509,
+            "at": 47547.09999999963
+          },
+          {
+            "id": 31,
+            "kind": "native-resource",
+            "t": 49541.79999999888,
+            "start": 46679.29999999888,
+            "end": 49138.699999999255,
+            "decodedBytes": 22511836,
+            "status": 200,
+            "initiator": "xmlhttprequest"
+          },
+          {
+            "id": 32,
+            "kind": "longtask",
+            "t": 49542,
+            "duration": 202,
+            "at": 49337.79999999888
+          },
+          {
+            "id": 33,
+            "kind": "longtask",
+            "t": 59905.699999999255,
+            "duration": 3264,
+            "at": 49543.199999999255
+          },
+          {
+            "id": 34,
+            "kind": "longtask",
+            "t": 59905.699999999255,
+            "duration": 7053,
+            "at": 52809.5
+          },
+          {
+            "id": 35,
+            "kind": "longtask",
+            "t": 60208,
+            "duration": 164,
+            "at": 59950.29999999888
+          },
+          {
+            "id": 36,
+            "kind": "longtask",
+            "t": 61328.699999999255,
+            "duration": 126,
+            "at": 61122.89999999851
+          },
+          {
+            "id": 37,
+            "kind": "longtask",
+            "t": 66740.29999999888,
+            "duration": 126,
+            "at": 66578.59999999963
+          },
+          {
+            "id": 38,
+            "kind": "steady",
+            "t": 66932.69999999925,
+            "steady": true
+          }
+        ],
+        "frames": {
+          "n": 1564,
+          "p95": 116.59999999999854,
+          "max": 10316.800000000003,
+          "above250": 14
+        }
+      }
+    }
+  ],
+  "intercepts": [
+    {
+      "path": "/",
+      "bytes": 1971,
+      "sha256": "2e3489e0a81d638a7bdec09af5c5a3e11c518ae1a466fcd3b2d8c0bc8e3e2516"
+    },
+    {
+      "path": "/assets/index-CpcXO6aH.js",
+      "bytes": null,
+      "sha256": "15f548f139681d4243a8923c346c947424b7216a5ce1a8abbfb0b2d2ff6161c3"
+    },
+    {
+      "path": "/assets/index-OAW8VQQ7.css",
+      "bytes": 50749,
+      "sha256": "9dcaae64e702f1ee9c775261acb30fe4e942cbb55ba844cd4f511bd6fcbde7fb"
+    },
+    {
+      "path": "/assets/GoogleMap3DSurroundings-iZpwe44l.js",
+      "bytes": 63230,
+      "sha256": "56fc97517d107ba4e891a7c2529a52becd536c5d7cabc59d6ba4677fa954dbc3"
+    },
+    {
+      "path": "/assets/nativeReplacement-CRw_FcMI.js",
+      "bytes": 5401,
+      "sha256": "690182893f387ebc3eeb4c4f1d79a4f088b35d392263fad4a5fc852c09271f02"
+    }
+  ],
+  "responses": {
+    "barclayhousemanchestergf.vercel.app 200": 6,
+    "fonts.googleapis.com 200": 3,
+    "fonts.gstatic.com 200": 4,
+    "maps.googleapis.com 200": 15,
+    "barclayhousemanchestergf.vercel.app 206": 1,
+    "keyhole-pa.googleapis.com 200": 891
+  },
+  "nativeTransfers": [
+    {
+      "stage": "cold-native",
+      "code": 206,
+      "bytes": 196608,
+      "range": "bytes 0-196607/22511836"
+    },
+    {
+      "stage": "cold-native",
+      "code": 200,
+      "bytes": 22511836,
+      "range": null
+    }
+  ],
+  "errors": [
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    },
+    {
+      "stage": "cold-native",
+      "kind": "requestfailed",
+      "host": "keyhole-pa.googleapis.com",
+      "cancelled": true
+    }
+  ],
+  "status": "COMPLETED_WITH_RECORDED_GATES",
+  "assetLocalIntercept": {
+    "sha256": "523cfe7b9751a83d808b5328f0ac6cc3c88ca037389d6c693f9f8e2ce3123125",
+    "bytes": 22511836,
+    "requests": [
+      {
+        "range": "bytes=0-196607",
+        "status": 206,
+        "bytes": 196608,
+        "sha256": "ecc5696fc4dfee1e9e5dc0735312c80c7c381e4dfa4c4781b4742608d0c6de39",
+        "observedWall": 8841,
+        "fulfilledWall": 8910
+      },
+      {
+        "range": null,
+        "status": 200,
+        "bytes": 22511836,
+        "sha256": "523cfe7b9751a83d808b5328f0ac6cc3c88ca037389d6c693f9f8e2ce3123125",
+        "observedWall": 52960,
+        "fulfilledWall": 55271
+      }
+    ],
+    "priorBaselineSource": "e845a21807a933e4385c2ce4ea039909fb1492ba",
+    "priorBaselineReport": "0d92219bad328537b06854c52fff2d130388f196",
+    "transportComparable": false
+  },
+  "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+  "health": "PASS",
+  "sentinelBundle": {
+    "path": "/assets/index-CpcXO6aH.js",
+    "sha256": "15f548f139681d4243a8923c346c947424b7216a5ce1a8abbfb0b2d2ff6161c3",
+    "bytes": 368617
+  },
+  "priorShellBytesMatch": true,
+  "lastPartialAt": 72484,
+  "partial": {
+    "nativeAttach": {
+      "events": [
+        {
+          "instance": 1,
+          "kind": "effect",
+          "t": 2698.699999999255
+        },
+        {
+          "instance": 1,
+          "kind": "preflight-start",
+          "t": 2699.0999999996275
+        },
+        {
+          "bytes": 22511836,
+          "instance": 1,
+          "kind": "preflight-return",
+          "t": 2898.2999999988824
+        },
+        {
+          "instance": 1,
+          "kind": "sdk-import-start",
+          "t": 2899.0999999996275
+        },
+        {
+          "instance": 1,
+          "kind": "sdk-import-return",
+          "t": 2899.2999999988824
+        },
+        {
+          "installedAt": 2899.2999999988824,
+          "instance": 1,
+          "kind": "gate-install",
+          "t": 2899.39999999851
+        },
+        {
+          "instance": 1,
+          "kind": "model-constructor-src-start",
+          "t": 2903.5
+        },
+        {
+          "instance": 1,
+          "kind": "model-constructor-src-return",
+          "t": 2906.5999999996275
+        },
+        {
+          "count": 21,
+          "instance": 1,
+          "kind": "elements-prepared",
+          "t": 2930.7999999988824
+        },
+        {
+          "instance": 1,
+          "kind": "append-start",
+          "t": 2930.7999999988824
+        },
+        {
+          "instance": 1,
+          "kind": "append-return",
+          "t": 2940.699999999255
+        },
+        {
+          "instance": 1,
+          "kind": "attach-return",
+          "t": 2940.699999999255
+        },
+        {
+          "start": 2703.7999999988824,
+          "end": 2839.2999999988824,
+          "bytes": 196608,
+          "status": 206,
+          "xhr": false,
+          "fetch": true,
+          "instance": 1,
+          "kind": "resource-observed",
+          "t": 2948.0999999996275
+        },
+        {
+          "start": 46679.29999999888,
+          "end": 49138.699999999255,
+          "bytes": 22511836,
+          "status": 200,
+          "xhr": true,
+          "fetch": false,
+          "instance": 1,
+          "kind": "resource-observed",
+          "t": 49542
+        }
+      ],
+      "dropped": 0
+    },
+    "events": [
+      {
+        "id": 1,
+        "kind": "longtask",
+        "t": 1226.8999999985099,
+        "duration": 169,
+        "at": 673.3999999985099
+      },
+      {
+        "id": 2,
+        "kind": "longtask",
+        "t": 1226.8999999985099,
+        "duration": 357,
+        "at": 853
+      },
+      {
+        "id": 3,
+        "kind": "longtask",
+        "t": 2634.7999999988824,
+        "duration": 137,
+        "at": 2386.89999999851
+      },
+      {
+        "id": 4,
+        "kind": "longtask",
+        "t": 2634.7999999988824,
+        "duration": 107,
+        "at": 2525.7999999988824
+      },
+      {
+        "id": 5,
+        "kind": "native-mount",
+        "t": 2721.89999999851
+      },
+      {
+        "id": 6,
+        "kind": "longtask",
+        "t": 2806.699999999255,
+        "duration": 153,
+        "at": 2637.89999999851
+      },
+      {
+        "id": 7,
+        "kind": "native-resource",
+        "t": 2947.89999999851,
+        "start": 2703.7999999988824,
+        "end": 2839.2999999988824,
+        "decodedBytes": 196608,
+        "status": 206,
+        "initiator": "fetch"
+      },
+      {
+        "id": 8,
+        "kind": "longtask",
+        "t": 5056.799999998882,
+        "duration": 334,
+        "at": 4324.0999999996275
+      },
+      {
+        "id": 9,
+        "kind": "longtask",
+        "t": 5056.799999998882,
+        "duration": 313,
+        "at": 4658.799999998882
+      },
+      {
+        "id": 10,
+        "kind": "longtask",
+        "t": 10816.89999999851,
+        "duration": 2887,
+        "at": 7491.799999998882
+      },
+      {
+        "id": 11,
+        "kind": "longtask",
+        "t": 10816.89999999851,
+        "duration": 370,
+        "at": 10422.89999999851
+      },
+      {
+        "id": 12,
+        "kind": "longtask",
+        "t": 14405.5,
+        "duration": 105,
+        "at": 13563.89999999851
+      },
+      {
+        "id": 13,
+        "kind": "longtask",
+        "t": 14405.5,
+        "duration": 542,
+        "at": 13669.39999999851
+      },
+      {
+        "id": 14,
+        "kind": "longtask",
+        "t": 14405.5,
+        "duration": 110,
+        "at": 14272.699999999255
+      },
+      {
+        "id": 15,
+        "kind": "longtask",
+        "t": 16264,
+        "duration": 155,
+        "at": 14433.799999998882
+      },
+      {
+        "id": 16,
+        "kind": "longtask",
+        "t": 16264,
+        "duration": 1655,
+        "at": 14589.5
+      },
+      {
+        "id": 17,
+        "kind": "longtask",
+        "t": 16498.699999999255,
+        "duration": 155,
+        "at": 16319
+      },
+      {
+        "id": 18,
+        "kind": "longtask",
+        "t": 18997.39999999851,
+        "duration": 113,
+        "at": 18864.89999999851
+      },
+      {
+        "id": 19,
+        "kind": "longtask",
+        "t": 20256,
+        "duration": 625,
+        "at": 19583.099999999627
+      },
+      {
+        "id": 20,
+        "kind": "longtask",
+        "t": 20462.099999999627,
+        "duration": 105,
+        "at": 20262.699999999255
+      },
+      {
+        "id": 21,
+        "kind": "longtask",
+        "t": 21447.099999999627,
+        "duration": 126,
+        "at": 21293.299999998882
+      },
+      {
+        "id": 22,
+        "kind": "longtask",
+        "t": 22723.799999998882,
+        "duration": 596,
+        "at": 22107.599999999627
+      },
+      {
+        "id": 23,
+        "kind": "longtask",
+        "t": 25214.699999999255,
+        "duration": 112,
+        "at": 25065.699999999255
+      },
+      {
+        "id": 24,
+        "kind": "longtask",
+        "t": 39874.79999999888,
+        "duration": 105,
+        "at": 39650.79999999888
+      },
+      {
+        "id": 25,
+        "kind": "longtask",
+        "t": 40421.79999999888,
+        "duration": 100,
+        "at": 40281.699999999255
+      },
+      {
+        "id": 26,
+        "kind": "longtask",
+        "t": 44428.5,
+        "duration": 114,
+        "at": 44209.199999999255
+      },
+      {
+        "id": 27,
+        "kind": "longtask",
+        "t": 47457.699999999255,
+        "duration": 1603,
+        "at": 45056.79999999888
+      },
+      {
+        "id": 28,
+        "kind": "longtask",
+        "t": 47457.699999999255,
+        "duration": 151,
+        "at": 46752.59999999963
+      },
+      {
+        "id": 29,
+        "kind": "longtask",
+        "t": 47457.699999999255,
+        "duration": 539,
+        "at": 46904.5
+      },
+      {
+        "id": 30,
+        "kind": "longtask",
+        "t": 48083.89999999851,
+        "duration": 509,
+        "at": 47547.09999999963
+      },
+      {
+        "id": 31,
+        "kind": "native-resource",
+        "t": 49541.79999999888,
+        "start": 46679.29999999888,
+        "end": 49138.699999999255,
+        "decodedBytes": 22511836,
+        "status": 200,
+        "initiator": "xmlhttprequest"
+      },
+      {
+        "id": 32,
+        "kind": "longtask",
+        "t": 49542,
+        "duration": 202,
+        "at": 49337.79999999888
+      },
+      {
+        "id": 33,
+        "kind": "longtask",
+        "t": 59905.699999999255,
+        "duration": 3264,
+        "at": 49543.199999999255
+      },
+      {
+        "id": 34,
+        "kind": "longtask",
+        "t": 59905.699999999255,
+        "duration": 7053,
+        "at": 52809.5
+      },
+      {
+        "id": 35,
+        "kind": "longtask",
+        "t": 60208,
+        "duration": 164,
+        "at": 59950.29999999888
+      },
+      {
+        "id": 36,
+        "kind": "longtask",
+        "t": 61328.699999999255,
+        "duration": 126,
+        "at": 61122.89999999851
+      }
+    ],
+    "frames": {
+      "n": 1457,
+      "p95": 116.69999999999709,
+      "max": 10316.800000000003,
+      "above250": 14
+    }
+  },
+  "elapsed": 78644
+}
