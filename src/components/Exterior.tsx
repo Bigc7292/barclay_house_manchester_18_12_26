@@ -3,6 +3,8 @@ import manifest from '../three/externalGeometryV3Manifest.json';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
 import { entranceGraniteReviewVariant, installGraniteLintelReview } from '../three/entranceGraniteReview';
 import { graniteJambReviewRequested, installGraniteJambReview } from '../three/entranceGraniteJambReview';
+import { westUpperGfReviewRequested, applyWestUpperGfOptIn } from '../three/westUpperGfReview';
+import { type ReviewManifest, type verifiedAsset } from '../three/externalFirstReview';
 import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
@@ -344,15 +346,24 @@ export function Exterior({
             try {
               const selectedManifest=westRequested ? (await import('../three/westCornerReviewManifest.json')).default : manifest;
               const reviewConcurrency=reviewLoadConcurrency(location.search);
+              const gfReview=westUpperGfReviewRequested(location.search,westRequested);
+              const applySelected=async(base:ReviewManifest,loader?:typeof verifiedAsset)=>{
+                const apply=(m:ReviewManifest)=>applyExternalFirstReview(gltf,detail,m,load.signal,release,reviewConcurrency,loader);
+                if(!gfReview){await apply(base);return;}
+                renderer.domElement.dataset.westUpperGfReview='loading';
+                const result=await applyWestUpperGfOptIn(base,apply,load.signal);
+                renderer.domElement.dataset.westUpperGfReview=result;
+                if(result==='rejected')setReviewFallback(true);
+              };
               if(useTextureSpeed){
                 if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
                 const {createReviewTextureSpeed}=await import('../three/reviewTextureSpeed');
                 const speed=await createReviewTextureSpeed(verifiedModelBytes,selectedManifest,release,load.signal);
                 verifiedModelBytes=undefined;
-                try {await applyExternalFirstReview(gltf,detail,speed.manifest,load.signal,release,reviewConcurrency,speed.load);}
+                try {await applySelected(speed.manifest,speed.load);}
                 finally{speed.close();}
                 renderer.domElement.dataset.reviewSpeed='ready';
-              }else await applyExternalFirstReview(gltf,detail,selectedManifest,load.signal,release,reviewConcurrency);
+              }else await applySelected(selectedManifest);
               renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
               westReady=westRequested;

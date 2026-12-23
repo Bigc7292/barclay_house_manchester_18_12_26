@@ -1,0 +1,69 @@
+{
+  "wallSHA": "9f11a472d0d11275d7a9b22f2adc0c0db4d634f5053d677dc736b1948727db78",
+  "glazingSHA": "f0f1d86b412642a96395365a46d7cae7d65de54f6093d8faf219ea7ff9507e62",
+  "sourcePrefixExact": true,
+  "sourceUntouchedAttributesExact": true,
+  "materialImageBufferExact": true,
+  "layers": [
+    {
+      "mesh": 0,
+      "offset": 0.0,
+      "areaRemoved": 27.707672513974444,
+      "expected": 27.70767,
+      "symmetricDifference_m2": 6.046287026359302e-06,
+      "holeOverlap_m2": 1.766156225862133e-06,
+      "minPackedTriangleArea": 0.02285446089516537
+    },
+    {
+      "mesh": 1,
+      "offset": 0.0,
+      "areaRemoved": 27.70767310946323,
+      "expected": 27.70767,
+      "symmetricDifference_m2": 1.0324958138550943e-05,
+      "holeOverlap_m2": 3.607747429518417e-06,
+      "minPackedTriangleArea": 0.07036868651577936
+    },
+    {
+      "mesh": 1,
+      "offset": 0.06,
+      "areaRemoved": 27.70767855477544,
+      "expected": 27.70767,
+      "symmetricDifference_m2": 1.3564224537837951e-05,
+      "holeOverlap_m2": 2.5047245484756666e-06,
+      "minPackedTriangleArea": 0.07036868651577936
+    }
+  ],
+  "reveals": {
+    "triangles": 24,
+    "minimumPackedArea": 0.07109812060702754,
+    "depthMax": 0.06,
+    "uv0Nondegenerate": true
+  },
+  "groups": [
+    {
+      "id": "W/FG/03",
+      "frameTriangles": 48,
+      "glassTriangles": 42,
+      "lights": 21,
+      "planarPartitionError_m2": 1.5042366432529632e-06,
+      "glassFrameOverlap_m2": 0.0
+    },
+    {
+      "id": "W/FG/04",
+      "frameTriangles": 48,
+      "glassTriangles": 42,
+      "lights": 21,
+      "planarPartitionError_m2": 8.600002814052043e-07,
+      "glassFrameOverlap_m2": 0.0
+    },
+    {
+      "id": "W/FG/05",
+      "frameTriangles": 48,
+      "glassTriangles": 42,
+      "lights": 21,
+      "planarPartitionError_m2": 5.602596448994746e-07,
+      "glassFrameOverlap_m2": 0.0
+    }
+  ],
+  "status": "PASS packed geometry; nominal drawing review, no actual browser or survey assertion"
+}
