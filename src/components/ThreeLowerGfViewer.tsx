@@ -1,4 +1,5 @@
 import { createLowerGfFeedback, type LowerGfInteractionStatus } from '../utils/lowerGfFeedback';
+import { createLowerGfPointerOwner } from '../utils/lowerGfPointerOwner';
 import { configureLowerGfSunShadow, lowerGfCurtainFrameMoves } from '../three/lowerGfSunShadow';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
@@ -1583,7 +1584,7 @@ export function ThreeLowerGfViewer({
 
     const activeRadius = 30;
     const visualRadius = 34;
-    let activeId: number | null = null;
+    const owner = createLowerGfPointerOwner();
 
     const updateStick = (e: PointerEvent) => {
       const rect = ring.getBoundingClientRect();
@@ -1600,39 +1601,56 @@ export function ThreeLowerGfViewer({
       sceneApiRef.current?.pokeWalk();
     };
 
+    const resetStick = () => {
+      const activeId = owner.reset();
+      // Clear the ownership first: releasing capture can dispatch lostpointercapture.
+      joyVectorRef.current = { x: 0, y: 0 };
+      knob.style.transform = 'translate(0px, 0px)';
+      if (activeId !== null && ring.hasPointerCapture(activeId)) {
+        ring.releasePointerCapture(activeId);
+      }
+      sceneApiRef.current?.pokeWalk();
+    };
+
     const onDown = (e: PointerEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      activeId = e.pointerId;
-      ring.setPointerCapture(e.pointerId);
+      if (e.button !== 0 || !owner.claim(e.pointerId)) return;
+      try {
+        ring.setPointerCapture(e.pointerId);
+      } catch {
+        resetStick();
+        return;
+      }
       updateStick(e);
     };
 
     const onMove = (e: PointerEvent) => {
-      if (e.pointerId === activeId) updateStick(e);
+      if (owner.owns(e.pointerId)) updateStick(e);
     };
 
     const onUp = (e: PointerEvent) => {
-      if (e.pointerId !== activeId) return;
-      activeId = null;
-      if (ring.hasPointerCapture(e.pointerId)) {
-        ring.releasePointerCapture(e.pointerId);
-      }
-      joyVectorRef.current = { x: 0, y: 0 };
-      knob.style.transform = 'translate(0px, 0px)';
+      if (owner.owns(e.pointerId)) resetStick();
     };
+    const onVisibilityChange = () => { if (document.hidden) resetStick(); };
 
     ring.addEventListener('pointerdown', onDown);
     ring.addEventListener('pointermove', onMove);
     ring.addEventListener('pointerup', onUp);
     ring.addEventListener('pointercancel', onUp);
+    ring.addEventListener('lostpointercapture', onUp);
+    window.addEventListener('blur', resetStick);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
       ring.removeEventListener('pointerdown', onDown);
       ring.removeEventListener('pointermove', onMove);
       ring.removeEventListener('pointerup', onUp);
       ring.removeEventListener('pointercancel', onUp);
-      joyVectorRef.current = { x: 0, y: 0 };
+      ring.removeEventListener('lostpointercapture', onUp);
+      window.removeEventListener('blur', resetStick);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      resetStick();
     };
   }, [walkMode, ready]);
 
