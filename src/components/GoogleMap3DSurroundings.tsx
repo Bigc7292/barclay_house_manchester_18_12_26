@@ -22,6 +22,7 @@ import {
 } from '@vis.gl/react-google-maps/3d';
 import {
   BARCLAY_ORIGIN,
+  BARCLAY_ENTRANCE_MARKER,
   BARCLAY_STREET_ORIGIN,
   MAP3D_CAMERA_PRESETS,
   STUDENT_LANDMARKS,
@@ -619,13 +620,8 @@ function BarclayMapController({
       {showBarclayPin && (
         <Marker3D
           ref={handleBarclayMarkerRef}
-          position={{
-            lat: BARCLAY_ORIGIN.lat,
-            lng: BARCLAY_ORIGIN.lng,
-            altitude: 25,
-          }}
-          altitudeMode={AltitudeMode.RELATIVE_TO_GROUND}
-          extruded
+          position={BARCLAY_ENTRANCE_MARKER}
+          altitudeMode={AltitudeMode.CLAMP_TO_GROUND}
           label="Barclay House"
           title="Click for Barclay House details & Two Bed Interior"
           onClick={() =>

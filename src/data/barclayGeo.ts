@@ -27,6 +27,18 @@ export function localXZToLatLng(x: number, z: number, altitude = 0): LatLngAlt {
   };
 }
 
+// Ground-level marker anchor derived from the exact current native V3 model:
+// EntranceMarkedHistorical node39, mesh35/p2, front-most low threshold edge
+// midpoint (local source [18.768, .02, 1.075]) transformed into native XZ.
+// This is model-derived, not a surveyed entrance coordinate. Keep the model's
+// independent anchor/footprint and all camera/route origins untouched.
+export const BARCLAY_ENTRANCE_THRESHOLD_XZ = [-5.99386124, 12.54172373] as const;
+export const BARCLAY_ENTRANCE_MARKER = {
+  ...localXZToLatLng(...BARCLAY_ENTRANCE_THRESHOLD_XZ),
+  altitude: 0,
+} as const;
+
+
 /**
  * Exact 13-point Barclay House footprint (OSM way/100646649) in local [x, z] metres
  * matching hero4c.glb (where Blender Y maps to Three.js -Z).
