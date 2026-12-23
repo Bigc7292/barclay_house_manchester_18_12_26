@@ -1,0 +1,405 @@
+{
+  "source": "32fcfeb2a192c4ed793b03825908e6d0a6dd41e9",
+  "deployment": "dpl_Co1wZMNfUeXpNHKhbc6Aq6nbKidV",
+  "branchHost": "https://barclayhousemanchester181226-git-323553-colin-loaders-projects.vercel.app",
+  "status": "MATCHED_COMMON_DRAW_PENDING_VISUAL",
+  "shellSha": "b50af3ff37308ce9ec38d3fa903d508202f1cf1ccf1e151e97e7c7d7389fe7b5",
+  "protection": "HEAD302 SSO, existing origin-scoped project authentication",
+  "rawPairSha": "d5d8d38aa0416dcc9e79909577259b527161fefbb8458bdeba1a29ca94a698eb",
+  "rawPairBytes": 136636,
+  "rawControlsSha": "b4610342a7d7300a2ad1c275cf1a0bfb684be454210a7d35ec7dfeb9432b68c0",
+  "rawControlsBytes": 84443,
+  "arms": [
+    {
+      "label": "off",
+      "status": "COMMON_ASSETS_DRAWN_PENDING_VISUAL",
+      "readyWall": 4527,
+      "firstUsableMs": 11460,
+      "commonDrawMs": 44918,
+      "elapsed": 64263,
+      "warmStatus": "HOLD",
+      "warmReason": "locator.click: Timeout 15000ms exceeded.",
+      "earlyTv": {
+        "opportunity": true,
+        "button": "TV \u00b7 Off",
+        "executed": true,
+        "clickToUiMs": 510.19999999552965,
+        "clickToRafMs": 635.6000000014901,
+        "markerAtInput": null,
+        "markerAfter": null,
+        "offText": "TV \u00b7 Off"
+      },
+      "doorHint": [],
+      "screens": [
+        {
+          "id": "first-usable",
+          "sha": "9eeded31af8e80e007acf5314cc704a05121633bdd29f04b25889bceb38d53b4",
+          "bytes": 945691,
+          "wall": 11714
+        },
+        {
+          "id": "common-settled",
+          "sha": "a8e03018cf3064360f2e6a1ad521eaea7e6e8f3396a7d04344ad8b02eece106a",
+          "bytes": 987395,
+          "wall": 45172
+        },
+        {
+          "id": "settled-door",
+          "sha": "b0cd65058314d6b022096ee6f5f6a564c446d2cf81484524980dc8ad009e0e1a",
+          "bytes": 989254,
+          "wall": 45670
+        }
+      ],
+      "errors": [],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "commonMarker": "translate(-6.30, 0.60) rotate(-82.1)",
+      "activationMarker": null,
+      "markerTransitions": [],
+      "traceExposed": false,
+      "assetCheck": {
+        "expected": 144,
+        "finished": 144,
+        "observed": 144,
+        "decodedMismatches": [],
+        "transfer": 38860435
+      },
+      "periodicCount": 18,
+      "lastBeforeCommon": {
+        "t": 44715.39999999851,
+        "frameCount": 341,
+        "frameMax": 12200.000000000004,
+        "longCount": 16,
+        "longSum": 37404,
+        "longMax": 12205,
+        "mark": null
+      },
+      "lastPeriodic": {
+        "t": 44715.39999999851,
+        "frameCount": 341,
+        "frameMax": 12200.000000000004,
+        "longCount": 16,
+        "longSum": 37404,
+        "longMax": 12205,
+        "mark": null
+      },
+      "finalMetricsAvailable": false,
+      "actions": [
+        {
+          "id": "settled-door",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 485,
+          "routeOrUiMs": 7.399999998509884,
+          "rafMs": 43.599999994039536,
+          "reason": null,
+          "capture": {
+            "id": "settled-door",
+            "sha": "b0cd65058314d6b022096ee6f5f6a564c446d2cf81484524980dc8ad009e0e1a",
+            "bytes": 989254,
+            "wall": 45670
+          },
+          "click": 44968
+        },
+        {
+          "id": "settled-exit",
+          "status": "HOLD",
+          "elapsed": null,
+          "routeOrUiMs": null,
+          "rafMs": null,
+          "reason": "locator.click: Timeout 15000ms exceeded.",
+          "capture": null,
+          "click": null
+        }
+      ]
+    },
+    {
+      "label": "on",
+      "status": "COMMON_ASSETS_DRAWN_PENDING_VISUAL",
+      "readyWall": 3175,
+      "firstUsableMs": 6247,
+      "commonDrawMs": 12015,
+      "elapsed": 20898,
+      "warmStatus": "OBSERVED_PENDING_VISUAL",
+      "warmReason": null,
+      "earlyTv": {
+        "opportunity": true,
+        "button": "TV \u00b7 Off",
+        "executed": true,
+        "clickToUiMs": 660.6000000014901,
+        "clickToRafMs": 753.5,
+        "markerAtInput": "armed",
+        "markerAfter": "armed",
+        "offText": "TV \u00b7 Off"
+      },
+      "doorHint": [],
+      "screens": [
+        {
+          "id": "first-usable",
+          "sha": "add4ada2e56f1e66b665b174765fa6a25f87075f445e9de4f0bcda897f5d8931",
+          "bytes": 945845,
+          "wall": 6418
+        },
+        {
+          "id": "common-settled",
+          "sha": "191e0c5b54cd47b72ba0907925c87b427f94f570cf5f3aacfed2f0a2e4818ca5",
+          "bytes": 989363,
+          "wall": 12186
+        },
+        {
+          "id": "settled-door",
+          "sha": "0e5d6f62b63599ac873acec208b934355bf794df888f4e3145d2e1985bab5eb4",
+          "bytes": 991185,
+          "wall": 12784
+        },
+        {
+          "id": "settled-exit",
+          "sha": "2005a72a2a066956ba084cc32f957dd0516b2a17009cc415cbc8758b7a7f3c39",
+          "bytes": 836765,
+          "wall": 20829
+        }
+      ],
+      "errors": [],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "commonMarker": "translate(-6.30, 0.60) rotate(-82.1)",
+      "activationMarker": "terminal-drawn",
+      "markerTransitions": [
+        {
+          "t": 2305.60000000149,
+          "old": null,
+          "value": "armed"
+        },
+        {
+          "t": 11507.79999999702,
+          "old": "armed",
+          "value": "terminal-drawn"
+        },
+        {
+          "t": 11507.79999999702,
+          "old": "restored",
+          "value": "terminal-drawn"
+        }
+      ],
+      "traceExposed": false,
+      "assetCheck": {
+        "expected": 144,
+        "finished": 144,
+        "observed": 144,
+        "decodedMismatches": [],
+        "transfer": 38860435
+      },
+      "periodicCount": 12,
+      "lastBeforeCommon": {
+        "t": 11556.69999999553,
+        "frameCount": 132,
+        "frameMax": 1150.1000000000004,
+        "longCount": 16,
+        "longSum": 7420,
+        "longMax": 1164,
+        "mark": "terminal-drawn"
+      },
+      "lastPeriodic": {
+        "t": 20149.79999999702,
+        "frameCount": 202,
+        "frameMax": 1150.1000000000004,
+        "longCount": 18,
+        "longSum": 14888,
+        "longMax": 6533,
+        "mark": "terminal-drawn"
+      },
+      "finalMetricsAvailable": true,
+      "actions": [
+        {
+          "id": "settled-door",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 580,
+          "routeOrUiMs": 11.399999998509884,
+          "rafMs": 37.69999999552965,
+          "reason": null,
+          "capture": {
+            "id": "settled-door",
+            "sha": "0e5d6f62b63599ac873acec208b934355bf794df888f4e3145d2e1985bab5eb4",
+            "bytes": 991185,
+            "wall": 12784
+          },
+          "click": 12090.10000000149
+        },
+        {
+          "id": "settled-exit",
+          "status": "OBSERVED_PENDING_VISUAL",
+          "elapsed": 8028,
+          "routeOrUiMs": 7486.70000000298,
+          "rafMs": 7576.60000000149,
+          "reason": null,
+          "capture": {
+            "id": "settled-exit",
+            "sha": "2005a72a2a066956ba084cc32f957dd0516b2a17009cc415cbc8758b7a7f3c39",
+            "bytes": 836765,
+            "wall": 20829
+          },
+          "click": 12667.79999999702
+        }
+      ]
+    }
+  ],
+  "negativeAndScope": [
+    {
+      "label": "absent",
+      "status": "NEGATIVE_OFF_OBSERVED",
+      "readyWall": 3512,
+      "elapsed": 10075,
+      "screens": [
+        {
+          "id": "negative-ready",
+          "sha": "12be51504a62eee354c82a8c7b01bf9e5130914816ea3fb5b5c9ae6137a5c838",
+          "bytes": 980882,
+          "wall": 10005
+        }
+      ],
+      "errors": [],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "returnReason": null,
+      "readyMark": null,
+      "readySeen": [],
+      "publicTraceExposed": false
+    },
+    {
+      "label": "duplicate",
+      "status": "NEGATIVE_OFF_OBSERVED",
+      "readyWall": 2378,
+      "elapsed": 5212,
+      "screens": [
+        {
+          "id": "negative-ready",
+          "sha": "7f351de90f212a1b310f4baaf106f62b7560d91afa8a61a52761fb8832c1f5c5",
+          "bytes": 1005997,
+          "wall": 5175
+        }
+      ],
+      "errors": [],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "returnReason": null,
+      "readyMark": null,
+      "readySeen": [],
+      "publicTraceExposed": false
+    },
+    {
+      "label": "malformed",
+      "status": "NEGATIVE_OFF_OBSERVED",
+      "readyWall": 2268,
+      "elapsed": 4159,
+      "screens": [
+        {
+          "id": "negative-ready",
+          "sha": "0b38cdbb06b37b6d481324d133d96915794628c36356a5d899f77f52fe349e38",
+          "bytes": 1002485,
+          "wall": 4133
+        }
+      ],
+      "errors": [],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "returnReason": null,
+      "readyMark": null,
+      "readySeen": [],
+      "publicTraceExposed": false
+    },
+    {
+      "label": "scope",
+      "status": "SCOPE_RESTORE_NO_REARM_OBSERVED",
+      "readyWall": 2083,
+      "elapsed": 22463,
+      "screens": [
+        {
+          "id": "preterminal-exit-restored",
+          "sha": "be699cb2759137b33b454c109187f048ccb021417aa6bfd30ea9e706f3c41c83",
+          "bytes": 820434,
+          "wall": 11852
+        },
+        {
+          "id": "return-no-rearm",
+          "sha": "0d21e1a1b0b9bcbab879494eb8b36c3fc67eaed15c1ff3872baa4f0eae596971",
+          "bytes": 1035819,
+          "wall": 22436
+        }
+      ],
+      "errors": [],
+      "blocked": {
+        "fonts.googleapis.com": 1
+      },
+      "closed": true,
+      "returnReason": null,
+      "readyMark": "armed",
+      "readySeen": [
+        {
+          "t": 1285.0999999940395,
+          "old": null,
+          "value": "armed"
+        }
+      ],
+      "publicTraceExposed": false,
+      "scopeProof": {
+        "beforeMark": "armed",
+        "beforeWalk": "1",
+        "clickAt": 3964.5,
+        "restoreEvent": {
+          "t": 3970.2999999970198,
+          "old": "armed",
+          "value": "restored"
+        },
+        "terminalEvent": null,
+        "afterMark": "restored",
+        "afterWalk": "0",
+        "returnMark": "restored",
+        "returnSeen": [
+          {
+            "t": 1285.0999999940395,
+            "old": null,
+            "value": "armed"
+          },
+          {
+            "t": 3970.2999999970198,
+            "old": "armed",
+            "value": "restored"
+          }
+        ],
+        "returnWalk": "1"
+      }
+    }
+  ],
+  "pixel": {
+    "first-usable": {
+      "changed": 19064,
+      "total": 1089360,
+      "meanAbs": 0.05435882842525275,
+      "max": 18,
+      "outsideReflectionToastChanged": 0
+    },
+    "common-settled": {
+      "changed": 21512,
+      "total": 1089360,
+      "meanAbs": 0.4381539007613033,
+      "max": 210,
+      "outsideReflectionToastChanged": 0
+    },
+    "settled-door": {
+      "changed": 21913,
+      "total": 1089360,
+      "meanAbs": 0.43874476756994935,
+      "max": 210,
+      "outsideReflectionToastChanged": 401
+    }
+  }
+}
