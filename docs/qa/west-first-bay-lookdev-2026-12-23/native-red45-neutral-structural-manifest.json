@@ -1,0 +1,215 @@
+{
+  "status": "NEUTRAL_TRANSPORT_ONLY_NOT_NATIVE_VISUAL_CORRECTION",
+  "sourceSHA": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+  "sourceBytes": 22511836,
+  "sourcePrefix": 190568,
+  "candidateFilename": "native-scene-v3-red45-neutral-r1-b05c66e0167a.glb",
+  "candidateSHA": "b05c66e0167a4ebd0d0a167373c2d6829dee8cc3bbca0f466a40266b26252f67",
+  "candidateBytes": 22535028,
+  "candidatePrefix": 196096,
+  "prefixMarginAt196608": 512,
+  "sourceBinExactPrefix": "de0031cd5298e66e5c21e844a96dd12fe14fb6dea38ab35380908f386c52945a",
+  "sourceBinBytes": 22321268,
+  "retainedOriginalBinBytes": 22321268,
+  "appendedIndexAndPadBytes": 17664,
+  "sourceMaterials": 64,
+  "candidateMaterials": 74,
+  "sourcePrimitives": 158,
+  "candidatePrimitives": 168,
+  "sourceAccessors": 749,
+  "candidateAccessors": 765,
+  "sourceBufferViews": 619,
+  "candidateBufferViews": 635,
+  "selectedTriangles": 45,
+  "groups": [
+    {
+      "mesh": 9,
+      "primitive": 0,
+      "sourceTriangleCount": 1244,
+      "retainedTriangleCount": 1234,
+      "retainedIndexAccessor": 749,
+      "sourceMaterial": 10,
+      "componentType": 5123,
+      "newPrimitives": [
+        {
+          "candidatePrimitive": 2,
+          "ordinals": [
+            8,
+            9
+          ],
+          "materialClone": 64,
+          "indices": 750
+        },
+        {
+          "candidatePrimitive": 3,
+          "ordinals": [
+            974,
+            975
+          ],
+          "materialClone": 65,
+          "indices": 751
+        },
+        {
+          "candidatePrimitive": 4,
+          "ordinals": [
+            1022,
+            1023
+          ],
+          "materialClone": 66,
+          "indices": 752
+        },
+        {
+          "candidatePrimitive": 5,
+          "ordinals": [
+            167,
+            168
+          ],
+          "materialClone": 67,
+          "indices": 753
+        },
+        {
+          "candidatePrimitive": 6,
+          "ordinals": [
+            183,
+            184
+          ],
+          "materialClone": 68,
+          "indices": 754
+        }
+      ]
+    },
+    {
+      "mesh": 29,
+      "primitive": 0,
+      "sourceTriangleCount": 24,
+      "retainedTriangleCount": 22,
+      "retainedIndexAccessor": 755,
+      "sourceMaterial": 16,
+      "componentType": 5123,
+      "newPrimitives": [
+        {
+          "candidatePrimitive": 1,
+          "ordinals": [
+            2,
+            3
+          ],
+          "materialClone": 69,
+          "indices": 756
+        }
+      ]
+    },
+    {
+      "mesh": 21,
+      "primitive": 0,
+      "sourceTriangleCount": 240,
+      "retainedTriangleCount": 238,
+      "retainedIndexAccessor": 757,
+      "sourceMaterial": 10,
+      "componentType": 5123,
+      "newPrimitives": [
+        {
+          "candidatePrimitive": 1,
+          "ordinals": [
+            226,
+            227
+          ],
+          "materialClone": 70,
+          "indices": 758
+        }
+      ]
+    },
+    {
+      "mesh": 19,
+      "primitive": 0,
+      "sourceTriangleCount": 276,
+      "retainedTriangleCount": 274,
+      "retainedIndexAccessor": 759,
+      "sourceMaterial": 10,
+      "componentType": 5123,
+      "newPrimitives": [
+        {
+          "candidatePrimitive": 1,
+          "ordinals": [
+            262,
+            263
+          ],
+          "materialClone": 71,
+          "indices": 760
+        }
+      ]
+    },
+    {
+      "mesh": 2,
+      "primitive": 0,
+      "sourceTriangleCount": 503,
+      "retainedTriangleCount": 501,
+      "retainedIndexAccessor": 761,
+      "sourceMaterial": 0,
+      "componentType": 5123,
+      "newPrimitives": [
+        {
+          "candidatePrimitive": 2,
+          "ordinals": [
+            32,
+            33
+          ],
+          "materialClone": 72,
+          "indices": 762
+        }
+      ]
+    },
+    {
+      "mesh": 9,
+      "primitive": 1,
+      "sourceTriangleCount": 656,
+      "retainedTriangleCount": 629,
+      "retainedIndexAccessor": 763,
+      "sourceMaterial": 11,
+      "componentType": 5123,
+      "newPrimitives": [
+        {
+          "candidatePrimitive": 7,
+          "ordinals": [
+            184,
+            185,
+            186,
+            188,
+            190,
+            191,
+            193,
+            194,
+            195,
+            196,
+            307,
+            308,
+            309,
+            310,
+            311,
+            314,
+            442,
+            443,
+            444,
+            445,
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452
+          ],
+          "materialClone": 73,
+          "indices": 764
+        }
+      ]
+    }
+  ],
+  "neutralMaterialDescriptorsExact": true,
+  "p1PrivateAtlasNotYetCreated": true,
+  "allOriginalTexturesImagesSamplersUnchanged": true,
+  "noColorGain": true,
+  "noWestAddins": true,
+  "noRouteModification": true,
+  "boundedMinimumPrefixBytes": 196096,
+  "nextPowerOfTwo64KiBRange": 196608
+}
