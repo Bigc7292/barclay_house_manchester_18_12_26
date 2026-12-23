@@ -1,0 +1,77 @@
+{
+  "01-full-noon": {
+    "all": {
+      "pixels": 1156000,
+      "nonzero": 61992,
+      "ge3": 58797,
+      "mean": 3.9434368512110725,
+      "max": 109
+    },
+    "bbox": [
+      400,
+      78,
+      1241,
+      780
+    ],
+    "bayScreenBox": {
+      "pixels": 121014,
+      "nonzero": 57744,
+      "ge3": 57534,
+      "mean": 37.5960136843671,
+      "max": 109
+    },
+    "plainWestScreenBox": {
+      "pixels": 235922,
+      "nonzero": 4054,
+      "ge3": 1122,
+      "mean": 0.03553293037529353,
+      "max": 26
+    },
+    "baselineRepeatExact": true
+  },
+  "02-close-noon": {
+    "all": {
+      "pixels": 1156000,
+      "nonzero": 141746,
+      "ge3": 138879,
+      "mean": 9.197825259515572,
+      "max": 123
+    },
+    "bbox": [
+      448,
+      49,
+      1198,
+      755
+    ],
+    "bayScreenBox": {
+      "pixels": 196947,
+      "nonzero": 138593,
+      "ge3": 138460,
+      "mean": 53.96281233022082,
+      "max": 123
+    },
+    "plainWestScreenBox": {
+      "pixels": 334377,
+      "nonzero": 3118,
+      "ge3": 417,
+      "mean": 0.014423838960215565,
+      "max": 14
+    },
+    "baselineRepeatExact": true
+  },
+  "03-front-noon": {
+    "all": {
+      "pixels": 1156000,
+      "nonzero": 1,
+      "ge3": 0,
+      "mean": 1.7301038062283736e-06,
+      "max": 2
+    },
+    "bbox": [
+      439,
+      539,
+      440,
+      540
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "sourceSHA": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "candidateSHA": "e78c0fa81302fef11757eb7693e95c313659b22e0055af5d45d30ac3f305b822",
+  "candidateBytes": 282588,
+  "reviewMaskProposal": [
+    {
+      "mesh": 25,
+      "primitive": 0,
+      "expectedTriangles": 39,
+      "newOrdinals": [
+        37,
+        38
+      ],
+      "mergedOrdinals": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        37,
+        38
+      ]
+    },
+    {
+      "mesh": 34,
+      "primitive": 0,
+      "expectedTriangles": 56,
+      "newOrdinals": [
+        48,
+        49
+      ],
+      "mergedOrdinals": [
+        48,
+        49
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "mesh": 25,
+      "ordinals": [
+        37,
+        38
+      ],
+      "sourceArea": 518.9458204300928,
+      "partitionArea": 518.9458204300928,
+      "retainedTriangles": 5,
+      "coloredTriangles": 3,
+      "coloredArea": 69.49799802406685,
+      "originalColorAttributePresent": true,
+      "sourceAOUnchanged": true
+    },
+    {
+      "mesh": 34,
+      "ordinals": [
+        48,
+        49
+      ],
+      "sourceArea": 155.13872961849006,
+      "partitionArea": 155.13872961849006,
+      "retainedTriangles": 3,
+      "coloredTriangles": 3,
+      "coloredArea": 30.058956593703808,
+      "originalColorAttributePresent": true,
+      "sourceAOUnchanged": true
+    }
+  ],
+  "protectedLocksExact": {
+    "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+    "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+    "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+    "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+    "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  "sourceAOLayoutUnchanged": true,
+  "allOverlayAttributeBytesExactAfterCompact": true,
+  "geometryTransformParentChainExact": true,
+  "notRuntimeIntegrated": true
+}

@@ -1,0 +1,92 @@
+{
+  "01-full-noon": {
+    "baselineVsCorrected": {
+      "pixels": 1156000,
+      "nonzero": 62257,
+      "ge3": 58344,
+      "mean": 3.998849480968858,
+      "max": 109
+    },
+    "materialOnlyVsCorrected": {
+      "pixels": 1156000,
+      "nonzero": 5366,
+      "ge3": 3266,
+      "mean": 0.0657621107266436,
+      "max": 99
+    },
+    "bayScreenBox": {
+      "pixels": 121014,
+      "nonzero": 57778,
+      "ge3": 57559,
+      "mean": 38.134794321318196,
+      "max": 109
+    },
+    "plainWestScreenBox": {
+      "pixels": 235922,
+      "nonzero": 4214,
+      "ge3": 573,
+      "mean": 0.028996871847475014,
+      "max": 26
+    },
+    "correctionPlainWest": {
+      "pixels": 235922,
+      "nonzero": 3388,
+      "ge3": 1375,
+      "mean": 0.03699103941133086,
+      "max": 10
+    }
+  },
+  "02-close-noon": {
+    "baselineVsCorrected": {
+      "pixels": 1156000,
+      "nonzero": 144969,
+      "ge3": 140995,
+      "mean": 9.276534602076124,
+      "max": 123
+    },
+    "materialOnlyVsCorrected": {
+      "pixels": 1156000,
+      "nonzero": 5800,
+      "ge3": 3736,
+      "mean": 0.08001730103806229,
+      "max": 113
+    },
+    "bayScreenBox": {
+      "pixels": 196947,
+      "nonzero": 138704,
+      "ge3": 138569,
+      "mean": 54.367576048378496,
+      "max": 123
+    },
+    "plainWestScreenBox": {
+      "pixels": 334377,
+      "nonzero": 6201,
+      "ge3": 2409,
+      "mean": 0.04791896571833589,
+      "max": 14
+    },
+    "correctionPlainWest": {
+      "pixels": 334377,
+      "nonzero": 3844,
+      "ge3": 1878,
+      "mean": 0.033722415118264716,
+      "max": 14
+    }
+  },
+  "03-front-noon": {
+    "baselineVsCorrected": {
+      "pixels": 1156000,
+      "nonzero": 100,
+      "ge3": 92,
+      "mean": 0.0003754325259515571,
+      "max": 27
+    },
+    "materialOnlyVsCorrected": {
+      "pixels": 1156000,
+      "nonzero": 101,
+      "ge3": 92,
+      "mean": 0.0003771626297577855,
+      "max": 27
+    }
+  }
+}

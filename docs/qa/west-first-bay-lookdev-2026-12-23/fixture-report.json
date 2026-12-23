@@ -1,0 +1,33 @@
+{
+  "source": "e0c1da3e423ffa3a96a19e8cc22cb7f20f6c8da7",
+  "baselineAndCandidate": [
+    {
+      "fixture": "C:\\Users\\Alfa\\west-visual-fixture-v1\\baseline",
+      "cameraSourceSHA": "fdfb29fb6881437f5fd40b7a0600be3b01519781ea0e6939902b0c3c506d5578",
+      "telemetrySourceSHA": "87237b93ec66f81251dea7092120ac0fa136219fbc3dab1794e013086d8d4d91",
+      "manifestSHA": "d565b1b7aa9e10b24f41a575702bef5af78849fd44230abf5ba2ec5ef33fde23",
+      "locks": {
+        "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+        "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+        "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+        "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+        "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+      }
+    },
+    {
+      "fixture": "C:\\Users\\Alfa\\west-visual-fixture-v1\\candidate",
+      "cameraSourceSHA": "fdfb29fb6881437f5fd40b7a0600be3b01519781ea0e6939902b0c3c506d5578",
+      "telemetrySourceSHA": "87237b93ec66f81251dea7092120ac0fa136219fbc3dab1794e013086d8d4d91",
+      "manifestSHA": "72d593ae6e286593c0ce5db83186e56c83ea1d9de1d778c51aecc2aa4b8d6fe4",
+      "locks": {
+        "stage/plain.glb": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+        "stage/plain.ao.bin": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+        "stage/plain.ao.json": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+        "hybrid/project-side-rear-geometry-v4.glb": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+        "hybrid/side-rear-geometry-overlay.glb": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+      }
+    }
+  ],
+  "localOnly": true,
+  "browserNotRun": true
+}

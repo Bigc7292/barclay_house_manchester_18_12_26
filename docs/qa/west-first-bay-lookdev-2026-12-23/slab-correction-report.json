@@ -1,0 +1,150 @@
+{
+  "sourceSHA": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+  "candidateSHA": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+  "candidateBytes": 2488,
+  "masks": [
+    {
+      "mesh": 16,
+      "primitive": 0,
+      "expectedTriangles": 48,
+      "newOrdinals": [
+        46,
+        47
+      ],
+      "mergedOrdinals": [
+        0,
+        1,
+        7,
+        17,
+        18,
+        20,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        46,
+        47
+      ]
+    },
+    {
+      "mesh": 20,
+      "primitive": 0,
+      "expectedTriangles": 48,
+      "newOrdinals": [
+        46,
+        47
+      ],
+      "mergedOrdinals": [
+        0,
+        1,
+        7,
+        17,
+        18,
+        20,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        46,
+        47
+      ]
+    },
+    {
+      "mesh": 24,
+      "primitive": 0,
+      "expectedTriangles": 48,
+      "newOrdinals": [
+        46,
+        47
+      ],
+      "mergedOrdinals": [
+        0,
+        1,
+        7,
+        17,
+        18,
+        20,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        46,
+        47
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "mesh": 16,
+      "sourceOrdinals": [
+        46,
+        47
+      ],
+      "sourceArea": 5.117551619849597,
+      "retainedArea": 4.125996108203782,
+      "duplicateAreaUnderWall": 0.9915555116458152,
+      "yRange": [
+        9.48799991607666,
+        9.687999725341797
+      ],
+      "aoOffset": 19542,
+      "aoCount": 84,
+      "retainedTriangles": 3,
+      "removedCoincidentTriangles": 3,
+      "randomCoverageSamples": 10000,
+      "sourcePlaneResidualMax": 8.379942082797623e-07
+    },
+    {
+      "mesh": 20,
+      "sourceOrdinals": [
+        46,
+        47
+      ],
+      "sourceArea": 5.117551619849597,
+      "retainedArea": 4.125996108203782,
+      "duplicateAreaUnderWall": 0.9915555116458152,
+      "yRange": [
+        12.777999877929688,
+        12.977999687194824
+      ],
+      "aoOffset": 27164,
+      "aoCount": 84,
+      "retainedTriangles": 3,
+      "removedCoincidentTriangles": 3,
+      "randomCoverageSamples": 10000,
+      "sourcePlaneResidualMax": 8.379942082797623e-07
+    },
+    {
+      "mesh": 24,
+      "sourceOrdinals": [
+        46,
+        47
+      ],
+      "sourceArea": 5.117576022260583,
+      "retainedArea": 4.126015782505135,
+      "duplicateAreaUnderWall": 0.991560239755448,
+      "yRange": [
+        16.10099983215332,
+        16.301000595092773
+      ],
+      "aoOffset": 34386,
+      "aoCount": 84,
+      "retainedTriangles": 3,
+      "removedCoincidentTriangles": 3,
+      "randomCoverageSamples": 10000,
+      "sourcePlaneResidualMax": 8.379942082797623e-07
+    }
+  ],
+  "lockedAOLayoutAndBytesExact": true,
+  "allRuntimeAOCountsExact": true,
+  "aoFormula": "floor(255-(255-rawAO)*0.26+0.5)/255, then barycentric color interpolation",
+  "allRetainedAttributeBytesExactAfterCompact": true,
+  "wallCoversRemovedFaces": true,
+  "noRuntimeIntegration": true
+}
