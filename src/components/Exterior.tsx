@@ -6,7 +6,7 @@ import { graniteJambReviewRequested, installGraniteJambReview } from '../three/e
 import { westUpperGfReviewRequested, applyWestUpperGfOptIn } from '../three/westUpperGfReview';
 import { type ReviewManifest, type verifiedAsset } from '../three/externalFirstReview';
 import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
-import { frontTwinOrielRequested, installFrontTwinOrielReview } from '../three/frontTwinOrielReview';
+import { frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOrielReview } from '../three/frontTwinOrielReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -469,7 +469,7 @@ export function Exterior({
           if(disposed)return;
           if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
           masonry=review.captureExteriorMasonry(model);
-            if(frontTwinOrielRequested(location.search,westReady)){try{installFrontTwinOrielReview(model);renderer.domElement.dataset.frontTwinOrielReview='ready';}catch(e){console.warn('Front twin oriel review rejected',e);renderer.domElement.dataset.frontTwinOrielReview='rejected';}}
+            if(frontTwinOrielRequested(location.search,westReady)){try{installFrontTwinOrielReview(model,frontOrielCentreRequested(location.search));renderer.domElement.dataset.frontTwinOrielReview='ready';}catch(e){console.warn('Front twin oriel review rejected',e);renderer.domElement.dataset.frontTwinOrielReview='rejected';}}
           applyMasonryTime=(materials,time)=>{review.setExteriorMasonryTime(materials,time);applyWestPlaneShadeTime(materials,time);};
           renderer.domElement.dataset.westCornerReview='ready';
         }else masonry = captureExteriorMasonry(model);
