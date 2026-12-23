@@ -1,0 +1,338 @@
+{
+  "build": "isolated direct Vite production build from 154e6139232aa4e047a9b18860cb473af2449f66",
+  "viewport": [
+    1360,
+    850
+  ],
+  "phases": {
+    "optin": {
+      "url": "http://127.0.0.1:5494/?space=building&westCornerReview=1&tod=noon&preset=building",
+      "responses": {
+        "/stage/plain.ao.bin": 200,
+        "/stage/plain.ao.json": 200,
+        "/stage/plain.glb": 200,
+        "/hybrid/side-rear-geometry-overlay.glb": 200,
+        "/review-speed/addons/frontarch-wfg10-review-overlay.glb": 200,
+        "/review-external-first/west-escape-rigid-shift-review.glb": 200,
+        "/review-speed/addons/east-return-overlay.glb": 200,
+        "/review-speed/addons/upper-registration-e1-v3.glb": 200,
+        "/review-external-first/upper-coping-registration-addon.glb": 200,
+        "/review-external-first/entrance-pillars-review-overlay.glb": 200,
+        "/review-west-corner/west-first-bay-wall-apertures-fixture.glb": 200,
+        "/review-speed/addons/frontarch-five-arches.glb": 200,
+        "/review-west-corner/west-slab-coincident-side-correction.glb": 200,
+        "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb": 200,
+        "/review-west-corner/west-corner-safe-raised-trim.glb": 200,
+        "/review-west-corner/west-corner-registered-fixture-glazing.glb": 200
+      },
+      "externalBlocked": 1,
+      "ready": {
+        "ready": true,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Overview"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&westCornerReview=1&tod=noon&preset=building&model=project"
+      }
+    },
+    "default": {
+      "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front",
+      "responses": {
+        "/stage/plain.ao.bin": 200,
+        "/stage/plain.ao.json": 200,
+        "/stage/plain.glb": 200,
+        "/hybrid/side-rear-geometry-overlay.glb": 200,
+        "/review-speed/addons/frontarch-wfg10-review-overlay.glb": 200,
+        "/review-external-first/west-escape-rigid-shift-review.glb": 200,
+        "/review-speed/addons/east-return-overlay.glb": 200,
+        "/review-speed/addons/upper-registration-e1-v3.glb": 200,
+        "/review-external-first/upper-coping-registration-addon.glb": 200,
+        "/review-external-first/entrance-pillars-review-overlay.glb": 200,
+        "/review-speed/addons/frontarch-five-arches.glb": 200
+      },
+      "externalBlocked": 1,
+      "ready": {
+        "ready": true,
+        "west": null,
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&model=project"
+      }
+    },
+    "rollback": {
+      "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&westCornerReview=1&canonicalOriginal=1",
+      "responses": {
+        "/stage/plain.ao.bin": 200,
+        "/stage/plain.ao.json": 200,
+        "/stage/plain.glb": 200,
+        "/hybrid/side-rear-geometry-overlay.glb": 200
+      },
+      "externalBlocked": 1,
+      "ready": {
+        "ready": true,
+        "west": null,
+        "review": "original",
+        "speed": null,
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&westCornerReview=1&canonicalOriginal=1&model=project"
+      }
+    },
+    "guard-failure": {
+      "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&westCornerReview=1",
+      "responses": {
+        "/stage/plain.ao.bin": 200,
+        "/stage/plain.ao.json": 200,
+        "/stage/plain.glb": 200,
+        "/hybrid/side-rear-geometry-overlay.glb": 200,
+        "/review-speed/addons/frontarch-wfg10-review-overlay.glb": 200,
+        "/review-external-first/west-escape-rigid-shift-review.glb": 200,
+        "/review-speed/addons/east-return-overlay.glb": 200,
+        "/review-speed/addons/upper-registration-e1-v3.glb": 200,
+        "/review-external-first/upper-coping-registration-addon.glb": 200,
+        "/review-external-first/entrance-pillars-review-overlay.glb": 200,
+        "/review-speed/addons/frontarch-five-arches.glb": 200
+      },
+      "externalBlocked": 1,
+      "injectedFailure": true,
+      "ready": {
+        "ready": true,
+        "west": null,
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": true,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&westCornerReview=1&model=project"
+      }
+    }
+  },
+  "shots": [
+    {
+      "label": "01-optin-overview-noon",
+      "phase": "optin",
+      "p": {
+        "ready": true,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Overview"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&westCornerReview=1&tod=noon&preset=building&model=project"
+      }
+    },
+    {
+      "label": "02-optin-front-noon",
+      "phase": "optin",
+      "p": {
+        "ready": true,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&westCornerReview=1&tod=noon&preset=front&model=project"
+      }
+    },
+    {
+      "label": "03-optin-front-night",
+      "phase": "optin",
+      "p": {
+        "ready": true,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&westCornerReview=1&tod=night&preset=front&model=project"
+      }
+    },
+    {
+      "label": "04-optin-overview-night",
+      "phase": "optin",
+      "p": {
+        "ready": true,
+        "west": "ready",
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Overview"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&westCornerReview=1&tod=night&preset=building&model=project"
+      }
+    },
+    {
+      "label": "05-default-front-noon",
+      "phase": "default",
+      "p": {
+        "ready": true,
+        "west": null,
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&model=project"
+      }
+    },
+    {
+      "label": "06-rollback-front-noon",
+      "phase": "rollback",
+      "p": {
+        "ready": true,
+        "west": null,
+        "review": "original",
+        "speed": null,
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": false,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&westCornerReview=1&canonicalOriginal=1&model=project"
+      }
+    },
+    {
+      "label": "07-guard-failure-front-noon",
+      "phase": "guard-failure",
+      "p": {
+        "ready": true,
+        "west": null,
+        "review": "ready",
+        "speed": "ready",
+        "rect": [
+          0,
+          49,
+          1360,
+          801
+        ],
+        "fallback": true,
+        "activeView": [
+          "Front"
+        ],
+        "url": "http://127.0.0.1:5494/?space=building&tod=noon&preset=front&westCornerReview=1&model=project"
+      }
+    }
+  ],
+  "assetHashes": {
+    "stage/plain.glb": {
+      "sha256": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4",
+      "bytes": 17149972
+    },
+    "stage/plain.ao.bin": {
+      "sha256": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde",
+      "bytes": 138206
+    },
+    "stage/plain.ao.json": {
+      "sha256": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415",
+      "bytes": 1793
+    },
+    "hybrid/side-rear-geometry-overlay.glb": {
+      "sha256": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806",
+      "bytes": 1093308
+    },
+    "hybrid/canonical-review/native-scene-v3-packed.glb": {
+      "sha256": "6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03",
+      "bytes": 22511836
+    },
+    "review-west-corner/west-corner-registered-fixture-glazing.glb": {
+      "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636",
+      "bytes": 2827832
+    },
+    "review-west-corner/west-corner-retained-fixture-fragments-capped.glb": {
+      "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe",
+      "bytes": 2346812
+    },
+    "review-west-corner/west-corner-safe-raised-trim.glb": {
+      "sha256": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e",
+      "bytes": 233500
+    },
+    "review-west-corner/west-first-bay-wall-apertures-fixture.glb": {
+      "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa",
+      "bytes": 519576
+    },
+    "review-west-corner/west-slab-coincident-side-correction.glb": {
+      "sha256": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a",
+      "bytes": 2488
+    }
+  },
+  "errors": [],
+  "outcome": "ACTUAL_PACKAGED_GUARDED_ROUTE_PASS_STRICT_EDGE_RASTER_HOLD",
+  "elapsedMs": 37516
+}

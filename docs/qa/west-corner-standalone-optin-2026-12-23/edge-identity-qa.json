@@ -1,0 +1,12 @@
+{
+  "legacyGLBBytes": 20245304,
+  "legacySHA256": "a85d704e93474250fdf78dbd1a04035f4ccf1ded20392a2daa53861cfed63e80",
+  "optinVsLatestFixtureEdge": {
+    "gt3": 78,
+    "gt3NearStrongEdge": 78
+  },
+  "defaultVsV3Edge": {
+    "gt3": 68,
+    "gt3NearStrongEdge": 68
+  }
+}

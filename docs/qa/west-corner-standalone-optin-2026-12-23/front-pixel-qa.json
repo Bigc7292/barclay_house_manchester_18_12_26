@@ -1,0 +1,92 @@
+{
+  "packagedOptinFrontVsLatestFixture": {
+    "pixels": 1156000,
+    "changed": 110,
+    "gt3": 78,
+    "max": 27,
+    "bbox": [
+      440,
+      405,
+      865,
+      519
+    ],
+    "buildingAndShadowROI": {
+      "pixels": 328000,
+      "changed": 110,
+      "gt3": 78,
+      "max": 27
+    }
+  },
+  "packagedDefaultFrontVsOriginalV3Fixture": {
+    "pixels": 1156000,
+    "changed": 100,
+    "gt3": 68,
+    "max": 27,
+    "bbox": [
+      440,
+      405,
+      865,
+      519
+    ],
+    "buildingAndShadowROI": {
+      "pixels": 328000,
+      "changed": 100,
+      "gt3": 68,
+      "max": 27
+    }
+  },
+  "guardFailureFrontVsPackagedDefault": {
+    "pixels": 1156000,
+    "changed": 11734,
+    "gt3": 11732,
+    "max": 199,
+    "bbox": [
+      497,
+      145,
+      864,
+      177
+    ],
+    "buildingAndShadowROI": {
+      "pixels": 328000,
+      "changed": 0,
+      "gt3": 0,
+      "max": 0
+    }
+  },
+  "packagedOptinVsPackagedDefaultFront": {
+    "pixels": 1156000,
+    "changed": 4506,
+    "gt3": 4084,
+    "max": 112,
+    "bbox": [
+      360,
+      296,
+      432,
+      508
+    ],
+    "buildingAndShadowROI": {
+      "pixels": 328000,
+      "changed": 4506,
+      "gt3": 4084,
+      "max": 112
+    }
+  },
+  "explicitOriginalRollbackVsDefaultV3": {
+    "pixels": 1156000,
+    "changed": 7898,
+    "gt3": 5239,
+    "max": 66,
+    "bbox": [
+      440,
+      405,
+      1061,
+      612
+    ],
+    "buildingAndShadowROI": {
+      "pixels": 328000,
+      "changed": 7898,
+      "gt3": 5239,
+      "max": 66
+    }
+  }
+}
