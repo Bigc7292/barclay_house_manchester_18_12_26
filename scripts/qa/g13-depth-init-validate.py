@@ -4,7 +4,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-def run(root,prior,out,new_plan=None,diagnostic_only=False,phase3_source_plane_validation=False):
+def run(root,prior,out,new_plan=None,diagnostic_only=False,phase3_source_plane_validation=False,voxel_m=.04):
+    assert voxel_m in (.04,.03), "Only existing 4cm or approved 3cm proof"
     assert not (diagnostic_only and phase3_source_plane_validation)
     classify=diagnostic_only or phase3_source_plane_validation
     if phase3_source_plane_validation:
@@ -128,13 +129,16 @@ def run(root,prior,out,new_plan=None,diagnostic_only=False,phase3_source_plane_v
     else: assert np.median(plane)<.005 and np.percentile(plane,95)<.01,(float(np.median(plane)),float(np.percentile(plane,95)))
     xyz=np.concatenate(X);rgb=np.concatenate(C);nrm=np.concatenate(NN)
     assert len(xyz)>10000
-    # Deterministic voxel pooling; 4cm grid, choose first representative (not invented color).
-    _,indices,counts=np.unique(np.floor(xyz/.04).astype(np.int32),axis=0,return_index=True,return_counts=True)
+    # Deterministic voxel pooling, choose first exact observed position and color. For 3cm proof retain
+    # original float64-derived integer keys so later stage union is exactly global key pooling (not rekeying float32).
+    voxel_keys,indices,counts=np.unique(np.floor(xyz/voxel_m).astype(np.int32),axis=0,return_index=True,return_counts=True)
     out.mkdir(exist_ok=False)
-    np.savez_compressed(out/'geometry-derived-initializer.npz',means=xyz[indices].astype(np.float32),rgb=rgb[indices],normals=nrm[indices].astype(np.float32),sample_counts=counts)
+    arrays=dict(means=xyz[indices].astype(np.float32),rgb=rgb[indices],normals=nrm[indices].astype(np.float32),sample_counts=counts)
+    if voxel_m==.03:arrays['voxel_keys']=voxel_keys
+    np.savez_compressed(out/'geometry-derived-initializer.npz',**arrays)
     npz=out/'geometry-derived-initializer.npz'
-    result={'status':'LOCAL_DEPTH_GEOMETRY_ONLY','method':'opaque depth render, calibrated unprojection and 4cm voxel pooling; no training or Gaussian optimization','frames':expected_count,'all_train_centres':True,'raw_samples':len(xyz),'unique_voxels':len(indices),'voxels_seen_multiple_samples':int((counts>1).sum()),'max_reprojection_px':reprojection,'raycast_checks':len(errors),'raycast_median_error_m':float(np.median(errors)) if len(errors) else None,'raycast_p95_error_m':float(np.percentile(errors,95)) if len(errors) else None,'raycast_max_error_m':float(errors.max()) if len(errors) else None,'raycast_within_25mm':float(good.mean()) if len(errors) else None,'known_plane_support':plane_support,'known_plane_median_error_m':float(np.median(plane)),'known_plane_p95_error_m':float(np.percentile(plane,95)),'source_aware_plane_proof':source_plane_proof,'independent_all_surface_validation':'HOLD if raycast checks unavailable due clipping planes; known horizontal plane consistency only','rgb_exact_previous':None if requested else sum(rgbmatches),'new_train_only_views':expected_count if requested else 0,'source_request_ledger':m.get('partial_request_ledger','PASS_CAPTURE_LOGS'),'initializer_sha256':sha(npz),'initializer_bytes':npz.stat().st_size,'rows':rows,'scope':'local only; geometry-derived initializer; no training, no photorealism, possible depth ambiguity at clipping/transparency and occlusions'}
+    result={'status':'LOCAL_DEPTH_GEOMETRY_ONLY','method':f'opaque depth render, calibrated unprojection and {voxel_m*100:g}cm voxel pooling; no training or Gaussian optimization','voxel_m':voxel_m,'retained_integer_keys':voxel_m==.03,'capture_metadata_sha256':sha(root/'capture-metadata.json'),'frames':expected_count,'all_train_centres':True,'raw_samples':len(xyz),'unique_voxels':len(indices),'voxels_seen_multiple_samples':int((counts>1).sum()),'max_reprojection_px':reprojection,'raycast_checks':len(errors),'raycast_median_error_m':float(np.median(errors)) if len(errors) else None,'raycast_p95_error_m':float(np.percentile(errors,95)) if len(errors) else None,'raycast_max_error_m':float(errors.max()) if len(errors) else None,'raycast_within_25mm':float(good.mean()) if len(errors) else None,'known_plane_support':plane_support,'known_plane_median_error_m':float(np.median(plane)),'known_plane_p95_error_m':float(np.percentile(plane,95)),'source_aware_plane_proof':source_plane_proof,'independent_all_surface_validation':'HOLD if raycast checks unavailable due clipping planes; known horizontal plane consistency only','rgb_exact_previous':None if requested else sum(rgbmatches),'new_train_only_views':expected_count if requested else 0,'source_request_ledger':m.get('partial_request_ledger','PASS_CAPTURE_LOGS'),'initializer_sha256':sha(npz),'initializer_bytes':npz.stat().st_size,'rows':rows,'scope':'local only; geometry-derived initializer; no training, no photorealism, possible depth ambiguity at clipping/transparency and occlusions'}
     (out/'depth-validation.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='rows'},indent=2))
 if __name__=='__main__':
-    a=argparse.ArgumentParser();a.add_argument('capture',type=Path);a.add_argument('prior',type=Path);a.add_argument('output',type=Path);a.add_argument('--new-plan',type=Path);a.add_argument('--diagnostic-only',action='store_true');a.add_argument('--phase3-source-plane-validation',action='store_true');r=a.parse_args();run(r.capture,r.prior,r.output,r.new_plan,r.diagnostic_only,r.phase3_source_plane_validation)
+    a=argparse.ArgumentParser();a.add_argument('capture',type=Path);a.add_argument('prior',type=Path);a.add_argument('output',type=Path);a.add_argument('--new-plan',type=Path);a.add_argument('--diagnostic-only',action='store_true');a.add_argument('--phase3-source-plane-validation',action='store_true');a.add_argument('--voxel-m',type=float,choices=(.04,.03),default=.04);r=a.parse_args();run(r.capture,r.prior,r.output,r.new_plan,r.diagnostic_only,r.phase3_source_plane_validation,r.voxel_m)
