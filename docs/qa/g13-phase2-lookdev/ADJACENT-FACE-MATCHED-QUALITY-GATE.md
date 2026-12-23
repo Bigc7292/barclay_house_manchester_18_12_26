@@ -1,0 +1,25 @@
+# Adjacent observed opaque face — targeted quality gate PASS, overall realism HOLD
+
+Exact source-aware MaterialParity acceptance of actual inward g13_bath_north face, x[-6.25,-4.25], y[-.7,2.45], z2.284, inward -Z; conservative polygon inset, <=10mm observed plane tolerance and prior validity/continuity/calibration checks. No recapture, no synthetic geometry or other room expansion. 109,435 observed train-depth samples from 23/56 training-only views yielded 6,630 new disjoint exact 3cm keys; all prior 133,709 representatives retained exact. 140,339 total, under150K cap, same proportional tangent/normal scales 20.25×20.25×8mm, no learning or fit. Exact local NPZ SHA76beacef7b8f20b65d14c18b0fd684af1bf79824aa013ddd9af0d5f73c6493ef; PLY SHA30ad6ab5a049bb162e5b9886182452fc8770d1645b532fa64ba774752d44dd8e, 9,543,468B. Baseline133,709 proportional NPZ SHA340e07da0a4a651f326fe4bff8526aa1e10a48d8f40061e9972771a3440d2f41 unchanged. Exact retained candidate must not be confused with surveyed real-wall proof; source-model adjacent opaque face coverage only.
+
+## Actual matched browser gate (local-only)
+Direct separate user link http://127.0.0.1:5377/ retained. Baseline original 5376 and fitted 5375/integrated5392 untouched. One isolated hardware Chrome session successfully health-checked, no retries, exact local baseline ephemeral port5476 vs candidate user port5377, same camera intrinsics/extrinsics and 512×342 c05-a0/c05-a2/c31-a2/c41-a2, then 640×427 c05-a0 and 8cm forward novel movement. Both Iris Xe ANGLE D3D11 WebGLBackend, 12 required HTTP200, zero JS exceptions. Candidate CPU Three parser positions/color exact, cov max1.455e-11, positive determinant and exact registered camera basis. Baseline→candidate first nav-wall4.805→4.848s, 640 movement poll wall134→152ms, render call1.2→1.9ms (not FPS). Single ordered pair, shared-browser memory/GC and laptop variance; no speed superiority claim. One geometry, 5 textures, candidate first JS heap diagnostic ~138MB then GC ~28MB; not GPU VRAM. Chrome closed, candidate retained; no GPU work pending.
+
+Paired canvas screenshots same clipped CSS dimensions955×638 (512×342 backing raster scaled). Local only pixel metric: c05-a0 missing-left ROI and c05-a2 partition both 100% pixels changed >3/255 from mean gray128/128/128 to candidate mean153/139/122. TV wall control0%, rear control0.08%, right return0%, window surround0.09%, transparent regions0% pixel changes. Full-frame changed >3/255 c05-a0 11.31%, c05-a2 12.63%, c31-a2 .364%, c41-a2 .482%. This is visible localized difference, not projection inferred from gray; exact masks below.
+
+## Exact matched CPU quality
+16 rasters (8 original longitudinal val/test views ×2 resolutions) with previously identical reference quantization, projection contract/caps10px and20px, same fixed camera calibration, no reserve inputs. 68.163s below-normal single core, peak RSS348,622,848B, no memory cap hit. New fields are known alpha/projected support, not screenshot gray classifier. Prior baseline/fitted metrics exact from existing matching eval.
+
+| split/resolution | 133K baseline PSNR / SSIM | 140K adjacent PSNR / SSIM | earlier fitted75 PSNR / SSIM | new support pp | lost support pp |
+|--|--|--|--|--|--|
+| val160×107 |20.2216/.70920|20.2807/.71106|20.9303/.72099|1.02658|0|
+| test160×107 |19.9191/.72607|20.1296/.73237|20.2868/.74375|5.42932|0|
+| val320×213 |20.5198/.74471|20.5859/.74588|20.7151/.73483|1.04057|0|
+| test320×213 |19.9182/.75534|20.1264/.75892|19.8415/.74476|5.46472|0|
+
+320×213 test no-projection 24.5690%→19.1043%, opaque coverage71.8970%→77.3357%, strong-ref edge MAE .110506→.110300, contrast ratio .369674→.371870. 160×107 test no-point23.414→17.985%, opaque73.046→78.543%. High-res c05-a0/a2 whole frame new support10.411/11.448pp, c31-a0 val4.162pp; other headings exact unchanged support. High-res precise preregistered rectangles from prior truth (not semantic segmentation):
+- c05-a0 left opaque face no-point100→0%, opaque0→99.79%, PSNR22.82→49.81.
+- c05-a2 right partition no-point97.76→0%, opaque0.73→99.21%, PSNR22.84→47.42.
+- c31-a2 right return still67.79% no-point and25.38% opaque; rear control already covered exactly unchanged. TV wall/window surround controls exact same projection/opaque and PSNR; both transparent context ROIs still100% no-point. No unrelated room/context acceptance.
+
+**Decision:** targeted actual observed opaque face repair PASS. Strongly superior coverage in precisely preregistered missing regions without support loss; best untrained local candidate, actual usable paired viewer. Still untrained, source-aware scope not field-surveyed, arbitrary-surface/reflection/transparent/context and the c31 return remain HOLD; no claim of final photorealism, mobile performance, or production approval. No fit/tuning/new capture. Existing fitted75 remains available as separate learned RGB/opacity reference. Review exact later fit/training only after owner wants, don't repeat broad capture or use unsupported exterior rays. Local screenshots/PNGs/masks/weights/pose data remain on laptop only. Source/test/aggregate QA only, no production mutation.
