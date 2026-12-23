@@ -1,4 +1,5 @@
 import type { PointLight } from 'three';
+import type { EarlyExteriorSlotExchange } from './lowerGfEarlyLightSlotExchange';
 import { LOWER_GF_FURNITURE } from '../data/lowerGfPlan';
 import { LOWER_GF_CORE_REPLACEMENTS, LOWER_GF_EXTRA_PLACEMENTS } from '../data/furnishingManifest';
 
@@ -38,15 +39,21 @@ export function initialLightReviewFlags(dev:boolean,hostname:string,search:strin
   const trace=dev&&['localhost','127.0.0.1'].includes(hostname)&&exact('lgfLightTrace');
   return {trace,enabled:trace&&exact('lgfLightCoalesce')};
 }
+export function initialLightExchangeRequested(dev:boolean,hostname:string,search:string) {
+  const q=new URLSearchParams(search);
+  return initialLightReviewFlags(dev,hostname,search).enabled&&q.getAll('lgfLightExchange').length===1&&q.get('lgfLightExchange')==='1';
+}
+const EXCHANGE_TV_ID='g13_tv_prop_0';
 type RecordState = {fixture:Fixture;started:boolean;terminal?:Terminal;light?:PointLight;held:boolean;releasedEarly:boolean};
 type Event = {t:number;kind:string;id?:string;status?:Terminal;held:number};
-type RenderRecord = {t:number;ms:number;points:number;programs:number;calls:number;triangles:number;textures:number;assets:number;textureCallbacks:number;terminal:number;held:number;released:boolean};
+type RenderRecord = {t:number;ms:number;points:number;programs:number;calls:number;triangles:number;textures:number;assets:number;textureCallbacks:number;terminal:number;held:number;released:boolean;exchangeBorrowed:boolean};
 
 export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan(),onRelease,clock=()=>performance.now()}:
   {enabled:boolean;plan?:readonly Fixture[];onRelease:()=>void;clock?:()=>number}) {
   const valid=exactLgfDynamicLightPlan(plan);
   let active=enabled&&valid,finished=!valid,cancelled=false,allTerminal=false,released=!valid,failReason=valid?null:'plan-mismatch';
   let assets=0,textureCallbacks=0,renderTotal=0;
+  let exchange:EarlyExteriorSlotExchange|null=null;
   const states=new Map(plan.map(f=>[f.id,{fixture:f,started:false,held:false,releasedEarly:false} as RecordState]));
   const parents=new Map<string,FixtureTerminal>();
   const events:Event[]=[],renders:RenderRecord[]=[];
@@ -57,7 +64,7 @@ export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan
   }
   function notifyRelease() {try{onRelease();}catch{/* diagnostic observer cannot break existing rendering */}}
   function releaseAll(reason:string,requestRender:boolean,endTracking:boolean) {
-    let changed=false;
+    let changed=exchange?.restore(reason)??false;
     for(const s of states.values()) if(s.held&&s.light){s.light.visible=true;s.held=false;changed=true;}
     active=false;released=true;if(endTracking)finished=true;event(reason);
     if(changed&&requestRender&&!cancelled)notifyRelease();
@@ -103,8 +110,16 @@ export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan
     const s=states.get(id);
     if(!s||s.light!==light){fail('unregistered-intensity-change');return;}
     if(!eligible(light)){fail('unsupported-light-state');return;}
+    if(id!==EXCHANGE_TV_ID&&light.intensity!==0)exchange?.restore('other-fixture-active');
+    if(exchange?.isBorrowed(light)&&light.intensity===0){
+      if(exchange.returnSlot(light)){s.held=true;event('exchange-return',id);return;}
+      s.held=false; // fail-open restores both original visible point objects
+    }
     if(s.held) {
-      if(light.intensity!==0){light.visible=true;s.held=false;s.releasedEarly=true;event('early-active',id);}
+      if(light.intensity!==0){
+        const swapped=id===EXCHANGE_TV_ID&&(exchange?.borrow(light)??false);
+        light.visible=true;s.held=false;s.releasedEarly=true;event(swapped?'exchange-borrow':'early-active',id);
+      }
       else if(light.visible)fail('unexpected-held-visibility');
     }
     // Once emitted into the lighting list due to actual user/TOD activity,
@@ -113,6 +128,7 @@ export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan
   function beforeRender() {
     if(cancelled||finished)return;
     for(const s of states.values()) {if(s.light)sync(s.fixture.id,s.light);if(finished)break;}
+    exchange?.validate();
   }
   function terminal(id:string,status:FixtureTerminal) {
     if(cancelled||finished)return;
@@ -139,15 +155,17 @@ export function createInitialLightReview({enabled,plan=deriveLgfDynamicLightPlan
   }
   function cancel() {if(cancelled)return;cancelled=true;releaseAll('cancel',false,true);}
   return {start,register,sync,beforeRender,terminal,parentTerminal,cancel,fail,
+    configureExchange(value:EarlyExteriorSlotExchange){if(active&&!finished&&!cancelled&&!exchange)exchange=value;else value.restore('review-inactive');},
+    setExchangeTimeOfDay(key:string){exchange?.setTimeOfDay(key);},
     asset(){assets++;},texture(){textureCallbacks++;},
-    recordRender(row:Omit<RenderRecord,'assets'|'textureCallbacks'|'terminal'|'held'|'released'>){
+    recordRender(row:Omit<RenderRecord,'assets'|'textureCallbacks'|'terminal'|'held'|'released'|'exchangeBorrowed'>){
       renderTotal++;
       if(renders.length===512)renders.shift();
-      renders.push({...row,assets,textureCallbacks,terminal:terminalCount(),held:heldCount(),released});
+      renders.push({...row,assets,textureCallbacks,terminal:terminalCount(),held:heldCount(),released,exchangeBorrowed:exchange?.snapshot().borrowed??false});
     },
-    progress(){return {enabled,valid,active,finished,cancelled,allTerminal,released,failReason,assets,textureCallbacks,renderTotal,terminal:terminalCount(),held:heldCount(),registered:[...states.values()].filter(x=>x.light).length};},
+    progress(){return {enabled,valid,active,finished,cancelled,allTerminal,released,failReason,assets,textureCallbacks,renderTotal,terminal:terminalCount(),held:heldCount(),registered:[...states.values()].filter(x=>x.light).length,exchange:exchange?.snapshot()??null};},
     snapshot(){return {enabled,valid,active,finished,cancelled,allTerminal,released,failReason,assets,textureCallbacks,renderTotal,
-      events:events.slice(),renders:renders.slice(),slots:[...states.values()].map(x=>({id:x.fixture.id,parent:x.fixture.parent,started:x.started,terminal:x.terminal??null,registered:!!x.light,held:x.held,releasedEarly:x.releasedEarly,intensity:x.light?.intensity??null,visible:x.light?.visible??null}))};}
+      events:events.slice(),renders:renders.slice(),exchange:exchange?.snapshot()??null,slots:[...states.values()].map(x=>({id:x.fixture.id,parent:x.fixture.parent,started:x.started,terminal:x.terminal??null,registered:!!x.light,held:x.held,releasedEarly:x.releasedEarly,intensity:x.light?.intensity??null,visible:x.light?.visible??null}))};}
   };
 }
 export type InitialLightReview = ReturnType<typeof createInitialLightReview>;

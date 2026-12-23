@@ -1,4 +1,5 @@
-import { createInitialLightReview, initialLightReviewFlags, type InitialLightReview } from '../three/lowerGfInitialLightReview';
+import { createInitialLightReview, initialLightReviewFlags, initialLightExchangeRequested, type InitialLightReview } from '../three/lowerGfInitialLightReview';
+import { createEarlyExteriorSlotExchange } from '../three/lowerGfEarlyLightSlotExchange';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -193,6 +194,7 @@ export function ThreeLowerGfViewer({
     if (!host) return;
 
     const lightReviewFlags = initialLightReviewFlags(import.meta.env.DEV, window.location.hostname, window.location.search);
+    const lightExchangeRequested = initialLightExchangeRequested(import.meta.env.DEV, window.location.hostname, window.location.search);
     let lightReview: InitialLightReview | null = null;
     let coalescedReleaseRender = () => {};
     setReady(false);
@@ -354,6 +356,7 @@ export function ThreeLowerGfViewer({
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
+    if (lightReview && lightExchangeRequested) lightReview.configureExchange(createEarlyExteriorSlotExchange({scene,camera,root:resources.root,exterior:resources.exteriorLights,interior:resources.pointLights}));
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
 
@@ -773,6 +776,7 @@ export function ThreeLowerGfViewer({
       for (const el of resources.exteriorLights) {
         el.intensity = profile.extLight;
       }
+      lightReview?.setExchangeTimeOfDay(effectiveKey);
 
       for (const bd of resources.backdropMaterials) {
         bd.color.setHex(tod.backdropTint).multiplyScalar(profile.backdropScale);
