@@ -74,6 +74,14 @@ export function Exterior({
   const [reviewFallback,setReviewFallback]=useState(false);
   const [showWater, setShowWater] = useState(() => readCanalPreview(location.search));
   const [waterUnavailable, setWaterUnavailable] = useState(false);
+  useEffect(() => {
+    const restoreWater=()=>{
+      setShowWater(readCanalPreview(window.location.search));
+      setWaterUnavailable(false);
+    };
+    window.addEventListener('popstate',restoreWater);
+    return ()=>window.removeEventListener('popstate',restoreWater);
+  },[]);
   const toggleWater = () => {
     const next = !showWater;
     window.history.replaceState(window.history.state, '', canalPreviewLocation(window.location.href,next));
