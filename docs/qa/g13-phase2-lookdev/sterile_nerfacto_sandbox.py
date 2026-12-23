@@ -1,0 +1,43 @@
+"""Sterile official Nerfacto compatibility via supported Modal Sandbox.
+Reuses already built image; no user dataset or mounted files.
+"""
+import hashlib
+import threading
+import modal
+IMAGE_ID = "im-7jR7R5ICYjYIcjkDJRATJP"
+PAYLOAD_SHA = 'ad39db5c669294cbb6df9c48d2a2e0191c187793d36ac4e83577ded24077c7bb'
+PAYLOAD = 'import json\ndef smoke():\n    import hashlib\n    import importlib.metadata as metadata\n    import math\n    import time\n    import torch\n    import tinycudann\n    from nerfstudio.fields.nerfacto_field import NerfactoField\n    from nerfstudio.cameras.rays import Frustums, RaySamples\n    from nerfstudio.field_components.field_heads import FieldHeadNames\n\n    t0=time.monotonic()\n    assert metadata.version("nerfstudio")=="1.1.5"\n    assert torch.cuda.is_available() and torch.cuda.device_count()==1\n    assert torch.cuda.get_device_capability() in [(8,9),(8,6),(7,5)]\n    print(json.dumps({"phase":"CUDA_IMPORT_PASS","torch":torch.__version__,\n        "cuda":torch.version.cuda,"gpu":torch.cuda.get_device_name(),\n        "capability":torch.cuda.get_device_capability(),\n        "nerfstudio":metadata.version("nerfstudio")}),flush=True)\n    torch.set_num_threads(2)\n    torch.manual_seed(17893)\n    torch.cuda.manual_seed_all(17893)\n    # Original geometry/colour numbers are invented generic primitives.\n    # No real property, external assets, user paths or supplied image input.\n    H = W = 32\n    y,x=torch.meshgrid(torch.linspace(1,-1,H),torch.linspace(-1,1,W),indexing="ij")\n    up=torch.tensor([0.,1.,0.])\n    palette=torch.tensor([[.83,.22,.12],[.14,.6,.86]])\n    centers=torch.tensor([[-.28,0.,0.],[.36,.05,.06]])\n    radii=torch.tensor([.42,.25])\n    dirs=[]; origins=[]; targets=[]\n    for i in range(10):\n        # Index 8,9 are strictly distinct interleaved novel camera angles.\n        angle=(i*math.pi/4) if i<8 else ((i-8)*math.pi+.5*math.pi/4)\n        o=torch.tensor([2.6*math.cos(angle),.3,2.6*math.sin(angle)])\n        f=torch.nn.functional.normalize(-o,dim=0)\n        r=torch.nn.functional.normalize(torch.cross(f,up,dim=0),dim=0)\n        u=torch.cross(r,f,dim=0)\n        d=torch.nn.functional.normalize(f+x[...,None]*r*.36+y[...,None]*u*.36,dim=-1).reshape(-1,3)\n        oc=o[None,:]-centers\n        b=(d[:,None,:]*oc[None,:,:]).sum(-1)\n        c=(oc**2).sum(-1)-radii**2\n        disc=b*b-c\n        hit=-b-torch.sqrt(disc.clamp_min(0))\n        hit=torch.where((disc>0)&(hit>0),hit,float("inf"))\n        dist,j=hit.min(-1)\n        inside=dist.isfinite()\n        p=o+torch.where(inside,dist,0.)[:,None]*d\n        n=torch.nn.functional.normalize(p-centers[j],dim=-1)\n        light=torch.nn.functional.normalize(torch.tensor([-.4,.8,.5]),dim=0)\n        diffuse=.30+.70*(n*light).sum(-1).clamp_min(0.)\n        rgb=torch.where(inside[:,None],palette[j]*diffuse[:,None],torch.full_like(p,.09))\n        dirs.append(d);origins.append(o.repeat(H*W,1));targets.append(rgb)\n    cpu_arrays=[torch.stack(i).contiguous().float() for i in (origins,dirs,targets)]\n    data_hash=hashlib.sha256(b"".join(a.numpy().tobytes() for a in cpu_arrays)).hexdigest()\n    orig,dr,target=(a.cuda() for a in cpu_arrays)\n    print(json.dumps({"phase":"ORIGINAL_SYNTHETIC_GENERATED","train_views":8,"novel_views":2,\n       "resolution":[W,H],"arrays_sha256":data_hash}),flush=True)\n    field=NerfactoField(aabb=torch.tensor([[-1.3]*3,[1.3]*3]), num_images=8,\n       num_levels=8,max_res=128,log2_hashmap_size=15,appearance_embedding_dim=0,\n       implementation="tcnn").cuda()\n    # Explicitly fail instead of silently accepting CPU/torch fallback.\n    mods=[type(m).__module__ for m in field.modules()]\n    assert any(m.startswith("tinycudann") for m in mods), mods\n    base=[p for p in field.mlp_base.parameters()]\n    head=[p for p in field.mlp_head.parameters()]\n    assert base and head and all(p.is_cuda for p in field.parameters())\n    before_base=[p.detach().clone() for p in base]\n    before_head=[p.detach().clone() for p in head]\n    opt=torch.optim.Adam(field.parameters(),lr=.005,eps=1e-8)\n    edges=torch.linspace(.8,4.1,49,device="cuda")\n    def render(o,d,cam):\n        n=len(o); s=len(edges)-1\n        starts=edges[:-1][None,:,None].expand(n,s,1).contiguous()\n        ends=edges[1:][None,:,None].expand(n,s,1).contiguous()\n        rays=RaySamples(frustums=Frustums(origins=o[:,None,:].expand(n,s,3).contiguous(),\n               directions=d[:,None,:].expand(n,s,3).contiguous(),starts=starts,ends=ends,\n               pixel_area=torch.ones_like(starts)*.001),\n               camera_indices=cam[:,None,None].expand(n,s,1).contiguous(),deltas=ends-starts)\n        value=field(rays)\n        density=value[FieldHeadNames.DENSITY].float()\n        rgb=value[FieldHeadNames.RGB].float()\n        w=rays.get_weights(density)\n        return (w*rgb).sum(-2)+(1-w.sum(-2))*.09\n    def score():\n        field.eval()\n        vals=[]\n        with torch.no_grad():\n            for i in (8,9):\n                pred=torch.cat([render(orig[i,j:j+256],dr[i,j:j+256],\n                            torch.zeros(min(256,H*W-j),device="cuda",dtype=torch.long))\n                            for j in range(0,H*W,256)])\n                mse=(pred-target[i]).square().mean()\n                assert torch.isfinite(mse)\n                vals.append(float(mse))\n        field.train()\n        return vals\n    start_novel=score()\n    losses=[]\n    for step in range(96):\n        if time.monotonic()-t0>140: raise TimeoutError("bounded runtime cap")\n        cam=torch.randint(8,(256,),device="cuda")\n        px=torch.randint(H*W,(256,),device="cuda")\n        opt.zero_grad(set_to_none=True)\n        pred=render(orig[cam,px],dr[cam,px],cam)\n        loss=(pred-target[cam,px]).square().mean()\n        assert torch.isfinite(loss)\n        loss.backward()\n        for p in base+head:\n            assert p.grad is not None and bool(torch.isfinite(p.grad).all())\n        opt.step()\n        losses.append(float(loss.detach()))\n        if step in (0,31,63,95):\n            print(json.dumps({"phase":"LEARNED_STEP","step":step+1,"loss":losses[-1]}),flush=True)\n    end_novel=score()\n    base_delta=sum(float((p.detach()-q).abs().sum()) for p,q in zip(base,before_base))\n    head_delta=sum(float((p.detach()-q).abs().sum()) for p,q in zip(head,before_head))\n    assert math.isfinite(base_delta) and math.isfinite(head_delta) and base_delta>0 and head_delta>0\n    torch.cuda.synchronize()\n    return {"status":"STERILE_TRUE_NERF_CUDA_COMPATIBILITY_PASS",\n        "not_full_nerfacto_pipeline":True,"not_real_property":True,"steps":len(losses),\n        "early8_loss":sum(losses[:8])/8,"late8_loss":sum(losses[-8:])/8,\n        "novel_mse_before":start_novel,"novel_mse_after":end_novel,\n        "hash_density_base_parameter_abs_delta":base_delta,"view_rgb_head_parameter_abs_delta":head_delta,\n        "gpu":torch.cuda.get_device_name(),"cuda":torch.version.cuda,\n        "torch":torch.__version__,"nerfstudio":metadata.version("nerfstudio"),\n        "original_synthetic_arrays_sha256":data_hash,\n        "peak_gpu_bytes":torch.cuda.max_memory_allocated(),\n        "runtime_seconds":time.monotonic()-t0}\nprint(json.dumps(smoke(),sort_keys=True),flush=True)\n'
+
+def main():
+    assert hashlib.sha256(PAYLOAD.encode()).hexdigest() == PAYLOAD_SHA
+    print("PAYLOAD_GATE_PASS", PAYLOAD_SHA, "image", IMAGE_ID, flush=True)
+    app=modal.App("sterile-nerfacto-sandbox-compatibility-001")
+    sb=None
+    with modal.enable_output(), app.run():
+        print("APP",app.app_id,flush=True)
+        try:
+            sb=modal.Sandbox.create("python3.10","-u","-c",PAYLOAD,
+                app=app,image=modal.Image.from_id(IMAGE_ID), gpu=["L4","A10","T4"],
+                runtime="gvisor", cpu=(2,2), memory=(8192,8192), timeout=180,
+                block_network=True, include_oidc_identity_token=False, verbose=True)
+            print("SANDBOX",sb.object_id,flush=True)
+            def errors():
+                for chunk in sb.stderr:
+                    print(chunk,end="",flush=True)
+            err=threading.Thread(target=errors,daemon=True)
+            err.start()
+            for chunk in sb.stdout:
+                print(chunk,end="",flush=True)
+            sb.wait(raise_on_termination=False)
+            err.join(timeout=5)
+            result=sb.returncode
+            print("SANDBOX_EXIT",result,flush=True)
+            if result!=0:
+                raise RuntimeError("Sterile compatibility smoke nonzero exit")
+        finally:
+            if sb is not None:
+                sb.terminate(wait=True)
+                print("SANDBOX_TEARDOWN",sb.object_id,flush=True)
+
+if __name__=="__main__":
+    main()
