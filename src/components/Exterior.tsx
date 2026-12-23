@@ -1,6 +1,7 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import manifest from '../three/externalGeometryV3Manifest.json';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
+import { installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { nativeAsset } from '../utils/nativeReplacement';
 import { loadExteriorRelease } from '../three/exteriorRelease';
@@ -367,6 +368,7 @@ export function Exterior({
         if(westReady){
           const review=await import('../three/westCornerMasonryReview');
           if(disposed)return;
+          if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
           masonry=review.captureExteriorMasonry(model);
           applyMasonryTime=review.setExteriorMasonryTime;
           renderer.domElement.dataset.westCornerReview='ready';
