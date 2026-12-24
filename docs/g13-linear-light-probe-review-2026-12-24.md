@@ -2,6 +2,8 @@
 
 This is a source-only, default-off diagnostic, not a lighting improvement or release. It has no production hook. It must be tested on the exact local settled G13 kitchen/noon route before selecting candidate light energy. The previous single-face indirect bake remains visual NO-GO.
 
+Fresh in-memory production build of the exact source anchor transformed 1,751 modules into 13 JavaScript chunks; zero new linear-probe or previous canonical/indirect-pilot identifiers. No public media or private evidence bundled. This exclusion check is not a deployment.
+
 The official property marketing reference gives a useful visual mood: warm recessed ceiling spots, a globe pendant and illuminated under-cabinet task band. It does not establish actual G13 fixture counts, positions, lux, CCT, exposure or image reuse rights. Keep architect layout and existing model fixture anchors. Do not copy or publish marketing imagery as textures.
 
 ## Measurement gate
@@ -19,4 +21,8 @@ The official property marketing reference gives a useful visual mood: warm reces
 3. Candidate main switch should toggle isolated G13 ceiling/task contributions and cloned emissive materials; preserve current default behavior, existing manual lamp overrides/pendant, TV, curtains and doors. No global room lighting changes or other-unit spill; restore on route/pose/state mismatch. Existing pendant fixture identity/location stays until a separate reference-backed appearance review.
 4. Keep fixed .84 exposure, existing source albedo and physically justified single sun/sky normalization. Exclude switched lights and moving occluders from static diffuse bake. The unit-Lambert calibration factor remains pi, used once; never apply arbitrary post-bake gain. Same-camera scene-linear and display comparison plus control/neighbor leakage/rollback gate precedes any release decision.
 
-No browser or GPU run has been performed for this diagnostic yet. Source tests validate parsing, shader/format guards and arithmetic, not actual rendering success or improved photorealism.
+## First bounded actual attempt: readiness HOLD
+
+Exact source anchor `a5144a19bad38dee73f91313c1e485e3c5be3403`. One isolated loopback scene opened; scene-ready at 17.801s, but the 58 actual-donor gate reached only 49/58 at 97.604s. All nine outstanding slots were still pending (five dining props, three bedside props and one bathroom prop), not declared failed. The local harness ended and closed its browser/server at 101.814s. There were 206 HTTP 200 responses and no uncaught page exception; a deliberately blocked external font request produced one network error. The linear probe never ran, so there is **no float, shader, irradiance, renderer restore or visual lighting finding** from this attempt. Do not attribute the readiness stall to the new probe. Retain the full 58 gate, including these static objects, rather than assuming no relevant contribution to occlusion or bounce.
+
+One later cache-assisted local measurement may be appropriate if explicitly scheduled: label it warm and separate from any cold-load performance claim, retain all actual donor/state/hash guards, and allow a bounded settle window plus measurement window. No repeated cold retry or source-light changes are implied. Source tests validate parsing, shader/format guards and arithmetic, not actual rendering success or improved photorealism.
