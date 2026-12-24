@@ -4,6 +4,7 @@ import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
+import { makeG13Shower, useG13Shower } from './g13ShowerReview';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
 import {
@@ -107,6 +108,7 @@ export function buildLowerGfScene(options: {
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
   g13BedroomStyleReview?: boolean;
+  g13ShowerReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -126,6 +128,7 @@ export function buildLowerGfScene(options: {
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
     g13BedroomStyleReview = false,
+    g13ShowerReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -2728,6 +2731,14 @@ export function buildLowerGfScene(options: {
   };
 
   for (const furn of LOWER_GF_FURNITURE) {
+    if (useG13Shower(furn.id,g13ShowerReview)) {
+      // A separate proposed shower furnishing. Default source bath/donor remains intact.
+      const shower=makeG13Shower();
+      for(const resource of shower.resources)track(resource);
+      root.add(shower.group);
+      collidableMeshes.push(...shower.colliders);
+      continue;
+    }
     const furnGroup = buildFurnitureGroup(furn);
     root.add(furnGroup);
     if ((g13GroundingReview || useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) && furn.id === 'g13_ctable') {

@@ -8,6 +8,7 @@ import { g13CoffeeStyleRequested } from '../three/g13CoffeeStyle';
 import { g13MediaStyleRequested } from '../three/g13MediaStyle';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
 import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
+import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
 import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -397,6 +398,7 @@ export function ThreeLowerGfViewer({
       g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current),
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current),
+      g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
