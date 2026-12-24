@@ -16,6 +16,7 @@ import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from 
 import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
+import { g12BedroomPassageRequested, resolveG12WalkClearance } from '../utils/g12BedroomPassage';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -1310,11 +1311,13 @@ export function ThreeLowerGfViewer({
       setFridgeOpen({...h.open});requestRender();
       showHint(which==='fridge'?(h.open.fridge?'Fridge opened':'Fridge closed'):(h.open.freezer?'Freezer opened':'Freezer closed'));
     };
+    const g12PassageReview = g12BedroomPassageRequested(window.location.search);
     const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
       const floorY0 = lowerGfFloorYAt(x, z);
-      if (walkMoveBlocked(x, z, dx, dz, wallBoxes, 0.36, floorY0)) return true;
-      if (walkMoveBlocked(x, z, dx, dz, furnitureBoxes, 0.34, floorY0)) return true;
+      const clearance = resolveG12WalkClearance(g12PassageReview,currentPreset,x,z,dx,dz);
+      if (walkMoveBlocked(x, z, dx, dz, wallBoxes, clearance.wallRadius, floorY0)) return true;
+      if (walkMoveBlocked(x, z, dx, dz, furnitureBoxes, clearance.furnitureRadius, floorY0)) return true;
       const fridgeSweep=resources.fridgeHandle.current?.transitionBoxes();
       if(fridgeSweep?.length&&walkMoveBlocked(x,z,dx,dz,fridgeSweep,.36,floorY0))return true;
       const len = Math.hypot(dx, dz);
@@ -1326,10 +1329,10 @@ export function ThreeLowerGfViewer({
         if (!resources.doors[i].open) closedDoorCache.push(resources.doors[i].hitMesh);
       }
       for (const relH of [0.25, 0.75, 1.25, 1.58]) {
-          for(const side of [-0.22,0,0.22]) {
+          for(const side of [-clearance.raySide,0,clearance.raySide]) {
         rayOrigin.set(x - side*rayDir.z, floorY + relH, z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
-        colRay.far = len + (side===0 ? 0.38 : 0.30);
+        colRay.far = len + (side===0 ? clearance.rayFront : clearance.raySideFront);
         if (hasVisibleHit(colRay.intersectObjects(resources.collidableMeshes, false))) return true;
         if (
           closedDoorCache.length > 0 &&
