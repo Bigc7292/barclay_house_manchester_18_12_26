@@ -8,3 +8,5 @@ Source of truth per item: `attribution` in src/data/furnishingManifest.ts.
 Manifest with bytes+sha256: docs/qa/interior-asset-manifest.json. Guard: scripts/check-assets.mjs.
 
 - G.13 scanned linen review only: Poly Haven [Rough Linen](https://polyhaven.com/a/rough_linen), CC0 [license](https://polyhaven.com/license), colormass photography and Rico Cilliers processing; verified official 1K source files and derivative hashes/encoding in docs/g13-scanned-linen-manifest.json. This is licensed illustrative upholstery, not a verified physical sample from Barclay House.
+
+- G.13 lounge-facing partition review only: Poly Haven [White Plaster 02](https://polyhaven.com/a/white_plaster_02), Rob Tuytel, CC0 [licence](https://polyhaven.com/license); exact 1K original file hashes and official metadata (including legacy scale discrepancy) in docs/g13-plaster-review-manifest.json. Licensed photo-based illustrative material, not a verified Barclay House finish.

@@ -49,6 +49,8 @@ import {
   type InteractiveTvHandle,
 } from './interactivePropsThree';
 
+import { G13_PLASTER_URLS, G13_PLASTER_SEGMENTS, type G13PlasterBinding, type G13PlasterRole, configureG13PlasterTexture, createG13PlasterMapGate, planG13PlasterFace, setG13PlasterFace } from './g13PlasterReview';
+
 export interface LowerGfDoorHandle {
   def: LowerGfDoorDef;
   pivot: THREE.Group;
@@ -96,6 +98,7 @@ export function buildLowerGfScene(options: {
   g13ModernSofaReview?: boolean;
   g13LinenReview?: boolean;
   g13DarkLinenReview?: boolean;
+  g13PlasterReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -110,6 +113,7 @@ export function buildLowerGfScene(options: {
     g13ModernSofaReview = false,
     g13LinenReview = false,
     g13DarkLinenReview = false,
+    g13PlasterReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1186,6 +1190,9 @@ export function buildLowerGfScene(options: {
   }
 
   // ─── 3. ARCHITECTURAL WALL BUILDER WITH OPENINGS, BRICK CLADDING, CURTAINS & WINDOW SOFTBOXES ───
+  const g13PlasterBindings:G13PlasterBinding[]=[];
+  let g13PlasterMaterial:THREE.MeshStandardMaterial|null=null;
+  let g13PlasterWallOverlay=false;
   const addWallBox = (
     segGroup: THREE.Group,
     wallType: WallTypeId,
@@ -1205,6 +1212,10 @@ export function buildLowerGfScene(options: {
     mesh.receiveShadow = true;
     segGroup.add(mesh);
     if (isCollidable) collidableMeshes.push(mesh);
+    if(g13PlasterReview){
+      const binding=planG13PlasterFace(mesh,segGroup.name,wallType);
+      if(binding)g13PlasterBindings.push(binding);
+    }
   };
 
   const addExteriorBrickClad = (
@@ -1580,6 +1591,35 @@ export function buildLowerGfScene(options: {
       curRotY: initRot,
       open: d.initialOpen,
     });
+  }
+
+  // Exact G13 interior partition: floor and shared wall materials unchanged.
+  // No request or UV/material mutation unless opt-in and all three expected
+  // segments are structurally verified. Decode failure retains procedural face.
+  if(g13PlasterReview&&g13PlasterBindings.length===G13_PLASTER_SEGMENTS){
+    const gate=createG13PlasterMapGate(maps=>{
+      if(isDisposed?.())return;
+      const base=wallMaterialsByType.type1;
+      const material=track(base.clone());
+      material.name='G13_Lounge_WhitePlaster02_Review';
+      material.color.setHex(0xd8d2c8);
+      material.map=maps.diffuse;
+      material.normalMap=maps.normal;
+      material.roughnessMap=maps.roughness;
+      material.normalScale.set(0.28,0.28);
+      // Keep the live shared clip-plane object (not a stale cloned plane).
+      material.clippingPlanes=base.clippingPlanes;
+      material.needsUpdate=true;
+      g13PlasterMaterial=material;
+      if(!g13PlasterWallOverlay)for(const binding of g13PlasterBindings)setG13PlasterFace(binding,material);
+      onTextureLoad?.();
+    });
+    for(const role of Object.keys(G13_PLASTER_URLS) as G13PlasterRole[]){
+      const texture=track(texLoader.load(G13_PLASTER_URLS[role],loaded=>{
+        if(!isDisposed?.())gate.accept(role,loaded);
+      },undefined,()=>gate.fail()));
+      configureG13PlasterTexture(texture,role,isMobile?1:maxAnisotropy);
+    }
   }
 
   // ─── 5. SCULPTED COMPOSITE FURNITURE & CONTACT SHADOWS ───
@@ -3352,6 +3392,9 @@ export function buildLowerGfScene(options: {
   }
 
   const setWallTypeOverlay = (enabled: boolean) => {
+    g13PlasterWallOverlay=enabled;
+    // Architectural wall-type display remains the existing procedural overlay.
+    if(g13PlasterMaterial)for(const binding of g13PlasterBindings)setG13PlasterFace(binding,enabled?null:g13PlasterMaterial);
     (Object.keys(wallMaterialsByType) as WallTypeId[]).forEach((wt) => {
       const mat = wallMaterialsByType[wt];
       if (enabled) {
