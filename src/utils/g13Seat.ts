@@ -18,7 +18,7 @@ export function sofaSeatLocalPose(localCamera: SeatPoint, bounds: { xMin: number
   if (width < 1.35 || width > 2.35 || bounds.zMax - bounds.zMin < .55 || bounds.yMax > 1.05) return null;
   const centerX = (bounds.xMin + bounds.xMax) / 2;
   const seatX = centerX + (localCamera[0] >= centerX ? 1 : -1) * width * .22;
-  if (Math.abs(localCamera[0] - seatX) > .46 || localCamera[2] < bounds.zMax + .22 || localCamera[2] > bounds.zMax + .85) return null;
+  if (Math.abs(localCamera[0] - seatX) > .46 || localCamera[2] < bounds.zMax + .34 || localCamera[2] > bounds.zMax + .85) return null;
   const seatZ = bounds.zMin + (bounds.zMax - bounds.zMin) * .61;
   return [seatX, Math.max(1.18, bounds.yMax + .15), seatZ];
 }
