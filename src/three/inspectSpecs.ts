@@ -433,7 +433,7 @@ export function inspectAtNdc(options: {
         dimensions: `Clear height: ${room?.ceilingHeightM.toFixed(2) ?? '2.75'} m · 3.663 m slab-to-slab`,
         materialSpec:
           room?.finishSpec ?? 'Brushed European oak plank flooring over acoustic underlay',
-        acousticOrDatum: 'Ground/Typical Level · 63.0 m² total NIA (2B3P)',
+        acousticOrDatum: 'Ground/Typical Level · Approximate model area 63.0 m² (2B3P; not certified NIA)',
         hitPoint: pt,
       };
     }
@@ -448,7 +448,7 @@ export function inspectAtNdc(options: {
       materialSpec:
         room?.finishSpec ??
         'Skimmed Gyproc plasterboard finish in warm architectural off-white',
-      acousticOrDatum: 'Ground/Typical floor · 3.663 m floor-to-floor (Howard & Seddon E05)',
+      acousticOrDatum: 'Ground/Typical floor · Model floor-to-floor 3.663 m (not independently verified)',
       hitPoint: pt,
     };
   }

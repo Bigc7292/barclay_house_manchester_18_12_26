@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useInteriorPlanDialog } from '../utils/interiorPlanDialog';
 import { FileImage, MapPin, X } from 'lucide-react';
 import type { InteriorPresetKey } from '../data/barclayGeo';
 import { TWO_BED_ROOMS } from '../data/twoBedPlan';
@@ -20,9 +21,13 @@ export function TwoBedPlanModal({
 }: TwoBedPlanModalProps) {
   const [tab, setTab] = useState<'interactive' | 'marketing'>('interactive');
 
+  const dialogRef = useInteriorPlanDialog(onClose);
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-5"
+    <dialog
+      ref={dialogRef}
+      data-interior-plan-dialog
+      className="fixed inset-0 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-transparent p-2 text-zinc-100 backdrop:bg-black/80 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="Two Bed Apartment Interactive Floor Plan"
@@ -34,7 +39,10 @@ export function TwoBedPlanModal({
               Barclay House — Two Bed Apartment (Apt 02 / 03)
             </h2>
             <p className="font-mono text-[10px] text-zinc-400 tabular-nums sm:text-[11px]">
-              2B3P · 63.0 m² NIA · 3.663 m Floor-to-Floor · Howard &amp; Seddon E05
+              2B3P · Model area ≈ 63.0 m² · Model floor-to-floor 3.663 m
+            </p>
+            <p className="text-[11px] text-zinc-300">
+              Illustrative model / marketing plan · measurements not independently verified.
             </p>
           </div>
 
@@ -43,19 +51,19 @@ export function TwoBedPlanModal({
               <button
                 type="button"
                 onClick={() => setTab('interactive')}
-                className={`flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
+                className={`flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                   tab === 'interactive'
                     ? 'bg-amber-500 text-zinc-950'
                     : 'text-zinc-300 hover:text-white'
                 }`}
               >
                 <MapPin className="h-3.5 w-3.5" />
-                <span>Interactive CAD</span>
+                <span>Room schematic</span>
               </button>
               <button
                 type="button"
                 onClick={() => setTab('marketing')}
-                className={`flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
+                className={`flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                   tab === 'marketing'
                     ? 'bg-amber-500 text-zinc-950'
                     : 'text-zinc-300 hover:text-white'
@@ -70,7 +78,8 @@ export function TwoBedPlanModal({
               type="button"
               onClick={onClose}
               aria-label="Close floor plan"
-              className="flex h-7 w-7 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white"
+              data-plan-dialog-close
+              className="flex h-11 w-11 shrink-0 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -135,7 +144,7 @@ export function TwoBedPlanModal({
 
               <div className="space-y-3 text-xs">
                 <div className="border border-zinc-800 bg-zinc-900/70 p-3">
-                  <div className="font-semibold text-white">Room Area Schedule</div>
+                  <div className="font-semibold text-white">Modeled room areas (approximate)</div>
                   <div className="mt-2 divide-y divide-zinc-800/80 font-mono text-[11px] tabular-nums">
                     {TWO_BED_ROOMS.map((room) => {
                       const active = activePreset === room.presetKey;
@@ -147,7 +156,7 @@ export function TwoBedPlanModal({
                             onSelectRoom(room.presetKey);
                             onClose();
                           }}
-                          className={`flex w-full items-center justify-between py-1.5 text-left transition hover:text-amber-200 ${
+                          className={`flex min-h-[44px] w-full items-center justify-between gap-2 py-1.5 text-left transition hover:text-amber-200 ${
                             active ? 'text-amber-300' : 'text-zinc-200'
                           }`}
                         >
@@ -157,14 +166,14 @@ export function TwoBedPlanModal({
                       );
                     })}
                     <div className="flex items-center justify-between pt-2 font-semibold text-white">
-                      <span>Total Apartment NIA</span>
+                      <span>Model total (approx.)</span>
                       <span>63.0 m²</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="border border-zinc-800 bg-zinc-900/70 p-3 text-[11px] leading-relaxed text-zinc-400">
-                  Ceiling clear height 2.75 m · Dual-aspect north/east glazing · Hinged interior
+                  Model ceiling clear height 2.75 m · Dual-aspect north/east glazing · Hinged interior
                   doors interactive in Walk and Dollhouse modes.
                 </div>
               </div>
@@ -180,6 +189,6 @@ export function TwoBedPlanModal({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

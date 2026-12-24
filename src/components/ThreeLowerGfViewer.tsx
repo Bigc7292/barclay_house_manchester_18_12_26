@@ -1213,6 +1213,7 @@ export function ThreeLowerGfViewer({
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('interior-plan-dialog-open', onWindowBlur);
 
     const fpPts = new Map<number, [number, number]>();
     let pinch0 = 0;
@@ -1440,6 +1441,7 @@ export function ThreeLowerGfViewer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('interior-plan-dialog-open', onWindowBlur);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);

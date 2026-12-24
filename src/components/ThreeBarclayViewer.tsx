@@ -1517,6 +1517,7 @@ export function ThreeBarclayViewer({
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onWindowBlur);
+    window.addEventListener('interior-plan-dialog-open', onWindowBlur);
 
     // Drag-to-look & click-to-toggle doors / measure points & wheel/pinch zoom
     const fpPts = new Map<number, [number, number]>();
@@ -1930,6 +1931,7 @@ export function ThreeBarclayViewer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onWindowBlur);
+      window.removeEventListener('interior-plan-dialog-open', onWindowBlur);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
