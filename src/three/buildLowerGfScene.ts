@@ -95,6 +95,7 @@ export function buildLowerGfScene(options: {
   g13InitialPriorityActive?: () => boolean;
   g13ModernSofaReview?: boolean;
   g13LinenReview?: boolean;
+  g13DarkLinenReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -108,6 +109,7 @@ export function buildLowerGfScene(options: {
     g13InitialPriorityActive,
     g13ModernSofaReview = false,
     g13LinenReview = false,
+    g13DarkLinenReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1618,7 +1620,7 @@ export function buildLowerGfScene(options: {
     };
 
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
-      const prototype = makeG13ModernSofa(g13LinenReview);
+      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
         const maps = {} as G13LinenMaps;
         let readyCount = 0;

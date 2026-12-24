@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { makeG13ModernSofa } from '../three/g13ModernSofa';
 import { LOWER_GF_FURNITURE, LOWER_GF_WALLS, lowerGfFloorYAt } from '../data/lowerGfPlan';
 import { MASTER_ASSET_CATALOG } from '../data/furnishingManifest';
-import { chooseModernSeatContactArc, modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
+import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, modernSeatApproachLaneClear, modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
 function actualFixture() {
@@ -121,5 +121,52 @@ test('max-min arc selector rejects fragile actual start and small variations, ac
   });
   assert.equal(walkMoveBlocked(f.start[0],f.start[2],.05,.02,[...boxes,...sofaBoxes],.34,floor),false);
   assert.ok(seatSegmentExtraClearance(shifted.from,shifted.from,[...boxes,...sofaBoxes],floor)>=.02);
+  for(const r of f.prototype.resources)r.dispose();
+});
+
+
+test('actual near click has a short, robust, reversible ordinary-standing approach before contact',()=>{
+  const f=actualFixture(),boxes=actualTableAndWalls();
+  const clicked:[number,number,number]=[-7.58,.85,-.98];
+  const local=new THREE.Vector3().fromArray(clicked).applyMatrix4(f.inv).toArray(),seat=sofaSeatLocalPose(local,f.sofa)!;
+  const floor=lowerGfFloorYAt(clicked[0],clicked[2]);
+  const outer=new THREE.Group();outer.matrixAutoUpdate=false;outer.matrix.copy(f.matrix);outer.add(f.prototype.content);outer.updateMatrixWorld(true);
+  const sofaBoxes:WalkCollisionBox[]=[];
+  f.prototype.content.traverse(o=>{
+    if(!(o instanceof THREE.Mesh))return;
+    const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3());
+    sofaBoxes.push({id:o.name,cx:c.x,cz:c.z,hx:s.x/2,hz:s.z/2,minY:b.min.y,maxY:b.max.y});
+  });
+  const standing=[...boxes,...sofaBoxes], walls=boxes.filter(o=>o.minY===undefined&&o.maxY===undefined);
+  const calls:Array<[SeatPoint,SeatPoint]>=[];
+  const ordinary=(a:SeatPoint,b:SeatPoint)=>{
+    calls.push([a,b]);const dx=b[0]-a[0],dz=b[2]-a[2],len=Math.hypot(dx,dz);
+    if(walkMoveBlocked(a[0],a[2],dx,dz,walls,.36,floor)||walkMoveBlocked(a[0],a[2],dx,dz,sofaBoxes,.34,floor))return false;
+    if(len<1e-5)return true;
+    const dir=new THREE.Vector3(dx/len,0,dz/len);
+    for(const h of [.25,.75,1.25,1.58])for(const side of [-.22,0,.22]){
+      const origin=new THREE.Vector3(a[0]-side*dir.z,floor+h,a[2]+side*dir.x);
+      if(new THREE.Raycaster(origin,dir,0,len+(side===0?.38:.30)).intersectObjects(f.prototype.colliders,false).length)return false;
+    }
+    return true;
+  };
+  const solve=()=>chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,ordinary,lowerGfFloorYAt);
+  const plan=solve();
+  assert.ok(plan);
+  assert.deepEqual(plan,solve());
+  const entry=f.world(plan.entry),waypoint=f.world(plan.waypoint),target=f.world(seat);
+  assert.ok(Math.hypot(entry[0]-clicked[0],entry[2]-clicked[2])<=.20);
+  assert.ok(plan.clearance>=SEAT_ARC_MIN_EXTRA_CLEARANCE_M);
+  assert.ok(modernSeatApproachLaneClear(clicked,entry,standing,floor,ordinary));
+  assert.ok(modernSeatApproachLaneClear(entry,clicked,standing,floor,ordinary));
+  assert.ok(seatPathClear(entry,waypoint,boxes,floor)&&seatPathClear(waypoint,entry,boxes,floor));
+  assert.ok(seatContactSegmentClear(waypoint,target,boxes,floor)&&seatContactSegmentClear(target,waypoint,boxes,floor));
+  assert.ok(calls.length>1);
+  // A fresh reverse-route obstruction must stop the approach/return.
+  assert.equal(modernSeatApproachLaneClear(clicked,entry,standing,floor,(a)=>Math.abs(a[0]-clicked[0])<1e-6),false);
+  assert.equal(chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>false,lowerGfFloorYAt),null);
+  const far:[number,number,number]=[local[0],local[1],3];
+  assert.equal(chooseModernSeatAutoApproach(far,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>true,lowerGfFloorYAt),null);
+  assert.equal(modernSeatApproachLaneClear(clicked,[clicked[0]+.201,clicked[1],clicked[2]],[],floor,()=>true),false);
   for(const r of f.prototype.resources)r.dispose();
 });

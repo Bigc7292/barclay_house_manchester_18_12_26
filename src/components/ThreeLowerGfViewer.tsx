@@ -1,9 +1,9 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
-import { g13LinenRequested } from '../three/g13ScannedLinen';
+import { g13DarkLinenRequested, g13LinenRequested } from '../three/g13ScannedLinen';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import { canUseG13Seat, chooseModernSeatContactArc, g13SeatRequested, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
+import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
@@ -279,6 +279,8 @@ export function ThreeLowerGfViewer({
       let seatPhaseLocal: SeatPhase = 'standing';
       let standPose: { p: [number, number, number]; t: [number, number, number]; f: number } | null = null;
       let seatArcWaypoint: [number, number, number] | null = null;
+      let seatApproachEntry: [number, number, number] | null = null;
+      let seatObstacleRevision = 0;
       const updateSeatPhase = (phase: SeatPhase) => { seatPhaseLocal = phase; setSeatPhase(phase); };
       let yaw = 0;
       let pitch = 0;
@@ -383,12 +385,13 @@ export function ThreeLowerGfViewer({
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
       g13ModernSofaReview: g13ModernSofaRequested(window.location.search),
       g13LinenReview: g13LinenRequested(window.location.search, activePresetRef.current),
+      g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
       onTextureLoad: requestRenderWhenReady,
-      onAsyncAssetLoaded: requestRenderWhenReady,
+      onAsyncAssetLoaded: () => { seatObstacleRevision++; requestRenderWhenReady(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
@@ -818,7 +821,8 @@ export function ThreeLowerGfViewer({
     const flyTo = (
       v: { p: readonly [number, number, number]; t: readonly [number, number, number]; f: number },
       dur: number,
-      done?: () => void
+      done?: () => void,
+      guard?: { check: () => boolean; interrupt: () => void }
     ) => {
       cancelAnimationFrame(animFrameFly);
       flying = true;
@@ -833,6 +837,7 @@ export function ThreeLowerGfViewer({
 
       const step = () => {
         if (disposed) return;
+        if (guard && !guard.check()) { flying = false; requestRender(); guard.interrupt(); return; }
         const k = Math.min(1, (performance.now() - st) / dur);
         const e = ease(k);
         camera.position.lerpVectors(p0, p1, e);
@@ -1216,22 +1221,22 @@ export function ThreeLowerGfViewer({
       }
       furnitureBoxes = boxes;
     };
-    const blocked = (dx: number, dz: number): boolean => {
+    const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
-      const floorY0 = lowerGfFloorYAt(camera.position.x, camera.position.z);
-      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, wallBoxes, 0.36, floorY0)) return true;
-      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, furnitureBoxes, 0.34, floorY0)) return true;
+      const floorY0 = lowerGfFloorYAt(x, z);
+      if (walkMoveBlocked(x, z, dx, dz, wallBoxes, 0.36, floorY0)) return true;
+      if (walkMoveBlocked(x, z, dx, dz, furnitureBoxes, 0.34, floorY0)) return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);
-      const floorY = lowerGfFloorYAt(camera.position.x, camera.position.z);
+      const floorY = lowerGfFloorYAt(x, z);
       closedDoorCache.length = 0;
       for (let i = 0; i < resources.doors.length; i++) {
         if (!resources.doors[i].open) closedDoorCache.push(resources.doors[i].hitMesh);
       }
       for (const relH of [0.25, 0.75, 1.25, 1.58]) {
           for(const side of [-0.22,0,0.22]) {
-        rayOrigin.set(camera.position.x - side*rayDir.z, floorY + relH, camera.position.z + side*rayDir.x);
+        rayOrigin.set(x - side*rayDir.z, floorY + relH, z + side*rayDir.x);
         colRay.set(rayOrigin, rayDir);
         colRay.far = len + (side===0 ? 0.38 : 0.30);
         if (hasVisibleHit(colRay.intersectObjects(resources.collidableMeshes, false))) return true;
@@ -1245,6 +1250,7 @@ export function ThreeLowerGfViewer({
           }
       return false;
     };
+    const blocked = (dx: number, dz: number): boolean => blockedFrom(camera.position.x, camera.position.z, dx, dz);
 
     const keys: Record<string, boolean> = {};
     const clearSeatInput = () => {
@@ -1257,6 +1263,7 @@ export function ThreeLowerGfViewer({
       clearSeatInput();
       standPose = null;
       seatArcWaypoint = null;
+      seatApproachEntry = null;
       updateSeatPhase('standing');
     };
     const isSofaObject = (obj: THREE.Object3D) => {
@@ -1265,17 +1272,17 @@ export function ThreeLowerGfViewer({
       }
       return false;
     };
-    const seatObstacles = () => {
+    const seatObstacles = (includeSofa = false) => {
       const boxes = wallBoxes.slice();
       const meshBoxes = new Set<THREE.Object3D>(resources.collidableMeshes.concat(resources.doors.map(d => d.hitMesh)));
       // Even furnishings that ordinary Walk ignores (coffee table, plants,
       // etc.) must not be crossed by the deliberate seat camera transition.
       resources.root.traverse(obj => {
-        if (!/^(Furn_g13_|AssetSlot_g13_)/.test(obj.name) || isSofaObject(obj)) return;
+        if (!/^(Furn_g13_|AssetSlot_g13_)/.test(obj.name) || (!includeSofa && isSofaObject(obj))) return;
         obj.traverse(mesh => { if (mesh instanceof THREE.Mesh) meshBoxes.add(mesh); });
       });
       for (const obj of meshBoxes) {
-        if (isSofaObject(obj) || !isObjectVisible(obj)) continue;
+        if ((!includeSofa && isSofaObject(obj)) || !isObjectVisible(obj)) continue;
         const b = new THREE.Box3().setFromObject(obj);
         if (b.isEmpty()) continue;
         // Large architectural mesh bounds are already handled by wallBoxes;
@@ -1287,34 +1294,90 @@ export function ThreeLowerGfViewer({
       }
       return boxes;
     };
+    const ordinarySeatWalkClear = (a: readonly [number, number, number], b: readonly [number, number, number]) =>
+      !blockedFrom(a[0], a[2], b[0] - a[0], b[2] - a[2]);
+    const standingSeatLaneClear = (a: readonly [number, number, number], b: readonly [number, number, number], floor: number) =>
+      Math.abs(lowerGfFloorYAt(a[0], a[2]) - floor) <= .01 && Math.abs(lowerGfFloorYAt(b[0], b[2]) - floor) <= .01 &&
+      modernSeatApproachLaneClear(a, b, seatObstacles(true), floor, ordinarySeatWalkClear);
+    const robustStandingEntry = (p: readonly [number,number,number], floor: number) =>
+      seatSegmentExtraClearance(p,p,seatObstacles(true),floor) >= SEAT_ARC_MIN_EXTRA_CLEARANCE_M;
+    const robustContactLegClear = (a: readonly [number, number, number], b: readonly [number, number, number], floor: number, slide: boolean) => {
+      const obstacles = seatObstacles();
+      const sweep = slide ? seatContactSegmentClear : seatPathClear;
+      return sweep(a, b, obstacles, floor) && sweep(b, a, obstacles, floor) &&
+        seatSegmentExtraClearance(a, b, obstacles, floor) >= SEAT_ARC_MIN_EXTRA_CLEARANCE_M;
+    };
+    // During the short explicit sitting/standing transition, asset replacement
+    // or an already-moving door can change obstacle geometry. Recheck the
+    // remaining phase before the next frame in that case (ordinary Walk and
+    // ordinary preset flight do not pay this additional work).
+    const seatPhaseFlight = (
+      view: {p: readonly [number,number,number]; t: readonly [number,number,number]; f: number},
+      duration: number, validate: () => boolean, interrupt: () => void, done: () => void,
+    ) => {
+      let revision=seatObstacleRevision;
+      let doors=resources.doors.map(d=>d.curRotY);
+      flyTo(view,duration,done,{
+        check: () => {
+          const moved=resources.doors.some((d,i)=>Math.abs(d.curRotY-doors[i])>.0001);
+          if(revision===seatObstacleRevision&&!moved)return true;
+          revision=seatObstacleRevision;doors=resources.doors.map(d=>d.curRotY);
+          scene.updateMatrixWorld(true);
+          return validate();
+        },
+        interrupt,
+      });
+    };
+    const finishStanding = () => {
+      clearSeatInput(); syncEulerFromCamera();
+      standPose = null; seatArcWaypoint = null; seatApproachEntry = null; updateSeatPhase('standing');
+      requestRender();
+    };
+    const finishSeated = () => {
+      clearSeatInput(); syncEulerFromCamera(); updateSeatPhase('seated'); requestRender();
+    };
+    const freezeContact = () => {
+      finishSeated();
+      showHint('Sofa path changed. No further movement. Try Stand when clear, or Exit.');
+    };
     const restoreStanding = () => {
       if (!standPose || seatPhaseLocal !== 'seated' || flying) return;
       const restore = standPose;
       const floor = lowerGfFloorYAt(restore.p[0], restore.p[2]);
-      const obstacles = seatObstacles();
       const waypoint = seatArcWaypoint;
+      const entry = seatApproachEntry ?? restore.p;
       const from = camera.position.toArray();
-      // A contact arc returns via the same validated waypoint; recheck every
-      // obstacle with the existing body radius, never swap in a blind teleport.
-      const clear = waypoint
-        ? seatContactSegmentClear(from, waypoint, obstacles, floor) && seatPathClear(waypoint, restore.p, obstacles, floor) &&
-          Math.min(seatSegmentExtraClearance(from, waypoint, obstacles, floor),
-            seatSegmentExtraClearance(waypoint, restore.p, obstacles, floor)) >= SEAT_ARC_MIN_EXTRA_CLEARANCE_M
-        : seatPathClear(from, restore.p, obstacles, floor);
-      if (!clear) {
-        showHint('Standing path is obstructed. Close or move the obstruction, or choose Exit / another room.');
+      const reverseContactClear = () => waypoint
+        ? robustContactLegClear(camera.position.toArray(), waypoint, floor, true) &&
+          robustContactLegClear(waypoint, entry, floor, false)
+        : seatPathClear(camera.position.toArray(), restore.p, seatObstacles(), floor);
+      const reverseLaneClear = () => !seatApproachEntry || (robustStandingEntry(entry,floor) && standingSeatLaneClear(entry, restore.p, floor));
+      if (!reverseContactClear() || !reverseLaneClear()) {
+        showHint('Standing path is obstructed. Choose Exit or another room if the path does not clear.');
         return;
       }
       controls.target.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
-      clearSeatInput();
-      updateSeatPhase('rising');
-      const finish = () => {
-        clearSeatInput(); syncEulerFromCamera();
-        standPose = null; seatArcWaypoint = null; updateSeatPhase('standing');
+      clearSeatInput(); updateSeatPhase('rising');
+      const atEntry = () => {
+        // New obstruction while contact path was being exited: remain safely
+        // standing at the validated entry, never force a move to the old pose.
+        if (!seatApproachEntry) { finishStanding(); return; }
+        if (!standingSeatLaneClear(camera.position.toArray(), restore.p, floor)) {
+          finishStanding(); showHint('Standing safely here; original position is obstructed.'); return;
+        }
+        seatPhaseFlight(restore,240,
+          ()=>standingSeatLaneClear(camera.position.toArray(),restore.p,floor),
+          ()=>{finishStanding();showHint('Standing safely here; original position is obstructed.');},finishStanding);
       };
       if (waypoint) {
-        flyTo({ ...restore, p: waypoint }, 230, () => flyTo(restore, 450, finish));
-      } else flyTo(restore, 500, finish);
+        seatPhaseFlight({...restore,p:waypoint},230,
+          ()=>robustContactLegClear(camera.position.toArray(),waypoint,floor,true),freezeContact,()=>{
+            if (!robustContactLegClear(camera.position.toArray(), entry, floor, false)) {freezeContact();return;}
+            seatPhaseFlight({...restore,p:entry},450,
+              ()=>robustContactLegClear(camera.position.toArray(),entry,floor,true),freezeContact,atEntry);
+          });
+      } else seatPhaseFlight(restore,500,
+        ()=>seatContactSegmentClear(camera.position.toArray(),restore.p,seatObstacles(),floor),freezeContact,finishStanding);
     };
     const toggleSeat = () => {
       if (!seatEnabled || !canUseG13Seat(currentPreset, fp, measureModeRef.current, inspectModeRef.current) || flying) return;
@@ -1334,68 +1397,105 @@ export function ThreeLowerGfViewer({
         bounds.union(obj.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(obj.matrixWorld)));
       });
       const local = sofa.worldToLocal(camera.position.clone()).toArray();
-      const seat = bounds.isEmpty() ? null : sofaSeatLocalPose(local, {
-        xMin: bounds.min.x, xMax: bounds.max.x, zMin: bounds.min.z, zMax: bounds.max.z, yMax: bounds.max.y,
-      });
+      const sofaBounds = {xMin:bounds.min.x,xMax:bounds.max.x,zMin:bounds.min.z,zMax:bounds.max.z,yMax:bounds.max.y};
+      const seat = bounds.isEmpty() ? null : sofaSeatLocalPose(local, sofaBounds);
       if (!seat) { showHint('Move close to the front of either sofa cushion to sit.'); return; }
-      const p = sofa.localToWorld(new THREE.Vector3().fromArray(seat)).toArray();
+      const toWorld = (pose: readonly [number,number,number]) =>
+        sofa.localToWorld(new THREE.Vector3().fromArray(pose)).toArray();
+      const p = toWorld(seat);
       const floor = lowerGfFloorYAt(camera.position.x, camera.position.z);
       if (Math.abs(lowerGfFloorYAt(p[0], p[2]) - floor) > .01) {
         showHint('No clear route to the sofa from here. Try the other cushion.'); return;
       }
       const obstacles = seatObstacles();
       const from = camera.position.toArray();
-      let waypoint: [number, number, number] | null = null;
-      const directClear = seatPathClear(from, p, obstacles, floor) && seatPathClear(p, from, obstacles, floor);
+      let waypoint: [number,number,number] | null = null;
+      let entry: [number,number,number] | null = null;
+      const directClear = seatPathClear(from,p,obstacles,floor) && seatPathClear(p,from,obstacles,floor);
       if (!directClear && sofa.userData.provisionalModernSofa === true) {
-        // Only this explicit authored prototype has named, measurable seat
-        // cushion and arm parts. Other sofa donors keep the original direct
-        // fail-closed behavior; ordinary walking collision is untouched.
-        const localBounds = (name: string): SeatContactBounds | null => {
-          const mesh = sofa.getObjectByName(name);
+        const localBounds = (name:string): SeatContactBounds | null => {
+          const mesh=sofa.getObjectByName(name);
           if (!(mesh instanceof THREE.Mesh) || !isObjectVisible(mesh)) return null;
           mesh.geometry.computeBoundingBox();
           if (!mesh.geometry.boundingBox) return null;
-          const b = mesh.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(mesh.matrixWorld));
+          const b=mesh.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(mesh.matrixWorld));
           if (b.isEmpty()) return null;
-          return { xMin: b.min.x, xMax: b.max.x, zMin: b.min.z, zMax: b.max.z, yMax: b.max.y };
+          return {xMin:b.min.x,xMax:b.max.x,zMin:b.min.z,zMax:b.max.z,yMax:b.max.y};
         };
-        const cushion = localBounds(seat[0] >= 0 ? 'Sofa_Seat_R' : 'Sofa_Seat_L');
-        const leftArm = localBounds('Sofa_Arm_L'), rightArm = localBounds('Sofa_Arm_R');
-        if (cushion && leftArm && rightArm) {
-          const toWorld = (pose: readonly [number, number, number]) =>
-            sofa.localToWorld(new THREE.Vector3().fromArray(pose)).toArray();
-          const arc = chooseModernSeatContactArc(local, seat, {
-            xMin: bounds.min.x, xMax: bounds.max.x, zMin: bounds.min.z, zMax: bounds.max.z, yMax: bounds.max.y,
-          }, cushion, [leftArm, rightArm], toWorld, obstacles, floor);
-          if (arc) {
-            const candidate = toWorld(arc.waypoint);
-            if (Math.abs(lowerGfFloorYAt(candidate[0], candidate[2]) - floor) <= .01) waypoint = candidate;
+        const cushion=localBounds(seat[0]>=0?'Sofa_Seat_R':'Sofa_Seat_L');
+        const leftArm=localBounds('Sofa_Arm_L'),rightArm=localBounds('Sofa_Arm_R');
+        if(cushion&&leftArm&&rightArm){
+          const arc=chooseModernSeatContactArc(local,seat,sofaBounds,cushion,[leftArm,rightArm],toWorld,obstacles,floor);
+          if(arc){
+            const candidate=toWorld(arc.waypoint);
+            if(Math.abs(lowerGfFloorYAt(candidate[0],candidate[2])-floor)<=.01)waypoint=candidate;
+          }
+          if(!waypoint){
+            const approach=chooseModernSeatAutoApproach(local,seat,sofaBounds,cushion,[leftArm,rightArm],toWorld,
+              obstacles,seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt);
+            if(approach){entry=toWorld(approach.entry);waypoint=toWorld(approach.waypoint);}
           }
         }
       }
-      if (!directClear && !waypoint) {
-        showHint(sofa.userData.provisionalModernSofa === true
+      if(!directClear&&!waypoint){
+        showHint(sofa.userData.provisionalModernSofa===true
           ? 'No clear route. Step slightly toward the open outer edge of the cushion, or try the other cushion.'
           : 'No clear route to the sofa from here. Try the other cushion.');
         return;
       }
-      seatArcWaypoint = waypoint;
-      const startTarget = camera.position.clone().add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
-      standPose = { p: camera.position.toArray(), t: startTarget.toArray(), f: camera.fov };
+      const startTarget=camera.position.clone().add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
+      const original={p:from,t:startTarget.toArray(),f:camera.fov};
+      standPose=original;seatArcWaypoint=waypoint;seatApproachEntry=entry;
       controls.target.copy(startTarget);
-      const tv = scene.getObjectByName('Furn_g13_tv');
-      const target = tv?.getWorldPosition(new THREE.Vector3()) ?? sofa.localToWorld(new THREE.Vector3(seat[0], 1, 2.5));
-      target.y = floor + 1.05;
-      clearSeatInput(); updateSeatPhase('sitting');
-      const view = { p, t: target.toArray(), f: camera.fov };
-      const finish = () => {
-        clearSeatInput(); syncEulerFromCamera(); updateSeatPhase('seated');
-        if (measureModeRef.current || inspectModeRef.current) restoreStanding();
+      const tv=scene.getObjectByName('Furn_g13_tv');
+      const target=tv?.getWorldPosition(new THREE.Vector3())??sofa.localToWorld(new THREE.Vector3(seat[0],1,2.5));
+      target.y=floor+1.05;
+      clearSeatInput();updateSeatPhase('sitting');
+      const view={p,t:target.toArray(),f:camera.fov};
+      const finish=()=>{finishSeated();if(measureModeRef.current||inspectModeRef.current)restoreStanding();};
+      // Abort before contact if room/mode/obstacle changed. If a short
+      // approach was used, reverse only when current ordinary Walk permits.
+      const abortStanding=()=>{
+        if(entry&&standingSeatLaneClear(camera.position.toArray(),original.p,floor)){
+          seatPhaseFlight(original,240,
+            ()=>standingSeatLaneClear(camera.position.toArray(),original.p,floor),
+            ()=>{finishStanding();showHint('Standing safely here; original position is obstructed.');},
+            ()=>{finishStanding();showHint('Sofa path changed. Try again from a clear position.');});
+        }else{finishStanding();showHint('Sofa path changed. Standing safely here.');}
       };
-      if (waypoint) {
-        flyTo({ ...view, p: waypoint }, 450, () => flyTo(view, 230, finish));
-      } else flyTo(view, 560, finish);
+      const beginContact=()=>{
+        if(entry&&!robustStandingEntry(camera.position.toArray(),floor)){abortStanding();return;}
+        if(!canUseG13Seat(currentPreset,fp,measureModeRef.current,inspectModeRef.current)){abortStanding();return;}
+        const current=camera.position.toArray();
+        if(waypoint){
+          if(!robustContactLegClear(current,waypoint,floor,false)||!robustContactLegClear(waypoint,p,floor,true)){
+            abortStanding();return;
+          }
+          const contactStartPose={p:current,t:controls.target.toArray(),f:camera.fov};
+          const recoverFirstLeg=()=>{
+            if(!robustContactLegClear(camera.position.toArray(),contactStartPose.p,floor,true)){freezeContact();return;}
+            seatPhaseFlight(contactStartPose,300,
+              ()=>robustContactLegClear(camera.position.toArray(),contactStartPose.p,floor,true),
+              freezeContact,abortStanding);
+          };
+          seatPhaseFlight({...view,p:waypoint},450,
+            ()=>robustContactLegClear(camera.position.toArray(),waypoint,floor,true),recoverFirstLeg,()=>{
+              if(!robustContactLegClear(camera.position.toArray(),p,floor,true)){freezeContact();return;}
+              seatPhaseFlight(view,230,
+                ()=>robustContactLegClear(camera.position.toArray(),p,floor,true),freezeContact,finish);
+            });
+        }else{
+          if(!seatPathClear(current,p,seatObstacles(),floor)){abortStanding();return;}
+          seatPhaseFlight(view,560,()=>seatContactSegmentClear(camera.position.toArray(),p,seatObstacles(),floor),freezeContact,finish);
+        }
+      };
+      if(entry){
+        if(!standingSeatLaneClear(from,entry,floor)||!robustStandingEntry(entry,floor)){finishStanding();showHint('Standing approach obstructed. Try the other cushion.');return;}
+        const offset=new THREE.Vector3().fromArray(original.t).sub(new THREE.Vector3().fromArray(original.p));
+        const entryTarget=new THREE.Vector3().fromArray(entry).add(offset).toArray();
+        seatPhaseFlight({p:entry,t:entryTarget,f:original.f},240,
+          ()=>standingSeatLaneClear(camera.position.toArray(),entry!,floor),abortStanding,beginContact);
+      }else beginContact();
     };
     const exitSeatForTool = () => {
       if (seatPhaseLocal === 'seated') restoreStanding();
@@ -1625,7 +1725,7 @@ export function ThreeLowerGfViewer({
         requestRender();
       },
       toggleNearestDoor: () => {
-        if (fp) interactAt(0, 0, 3.2, true);
+        if (fp && seatPhaseLocal !== 'sitting' && seatPhaseLocal !== 'rising') interactAt(0, 0, 3.2, true);
       },
       cycleActiveTv,
       toggleSeat,

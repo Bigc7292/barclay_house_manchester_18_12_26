@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { applyLinenMetricUv, linenMetricUvPlan, makeLinenCushionSeam, softenLinenScatter, type G13LinenMaps } from './g13ScannedLinen';
+import { applyLinenMetricUv, g13DarkLinenTintLinear, linenMetricUvPlan, makeLinenCushionSeam, softenLinenScatter, type G13LinenMaps } from './g13ScannedLinen';
 
 /** Existing measured *rendered donor* envelope, not surveyed sofa dimensions. */
 export const G13_CURRENT_SOFA_ENVELOPE = [1.6572602910121705, .84, .6939381863448836] as const;
@@ -54,7 +54,7 @@ function createWeaveNormal() {
  * Fit the content (not the placement group) so seat local-space calculations
  * and furniture collision boxes remain in metres.
  */
-export function makeG13ModernSofa(linenReview = false): ModernSofaPrototype {
+export function makeG13ModernSofa(linenReview = false, darkLinenReview = false): ModernSofaPrototype {
   const content = new THREE.Group();
   content.name = 'G13_ModernSofa_Provisional';
   const resources: Disposable[] = [];
@@ -145,18 +145,23 @@ export function makeG13ModernSofa(linenReview = false): ModernSofaPrototype {
         if (!applyLinenMetricUv(mesh)) return false;
         if (mesh.name.startsWith('Sofa_Scatter_')) softenLinenScatter(mesh, mesh.name.endsWith('_L') ? -1 : 1);
       }
+      const tint = darkLinenReview ? new THREE.Color().setRGB(...g13DarkLinenTintLinear(), THREE.LinearSRGBColorSpace) : null;
       for (const mat of [fabric, accent]) {
         // Respect the official blue diffuse and linear roughness/GL normal.
         // A neutral base leaves the real scan hue visible for approval.
         mat.color.setHex(mat === fabric ? 0xffffff : 0xbfcddd);
+        if (tint) mat.color.multiply(tint);
         mat.map = maps.diffuse; mat.normalMap = maps.normal; mat.roughnessMap = maps.roughness;
         mat.normalScale.set(1, 1); mat.roughness = 1;
         mat.sheen = .40; mat.sheenColor.setHex(0xc2d4e6); mat.sheenRoughness = .78;
+        if (tint) mat.sheenColor.multiply(tint);
         mat.needsUpdate = true;
       }
+      if (tint) { thread.color.multiply(tint); thread.sheenColor.multiply(tint); thread.needsUpdate = true; }
       for (const seam of seams) seam.visible = true;
       content.userData.scannedLinenReady = true;
       content.userData.scannedLinenStatus = 'ready';
+      content.userData.darkLinenReview = darkLinenReview;
       applied = true;
       return true;
     };

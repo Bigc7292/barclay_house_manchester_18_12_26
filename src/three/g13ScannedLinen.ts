@@ -110,3 +110,19 @@ export function softenLinenScatter(mesh: THREE.Mesh, side: -1 | 1) {
   }
   pos.needsUpdate=true;norm.needsUpdate=true;g.computeBoundingBox();g.computeBoundingSphere();
 }
+/** Optional artistic dark-blue material, never photo-calibrated/as-built.
+ * Mean is measured from the exact local q96 diffuse derivative, in sRGB
+ * code values. Multiply in linear space so texture variation is retained. */
+export const G13_LINEN_DIFFUSE_MEAN_SRGB8 = [145.4517800832775,171.23874097507544,205.17596780786775] as const;
+export const G13_DARK_LINEN_ART_TARGET_SRGB8 = [36,54,82] as const;
+export const G13_DARK_LINEN_BLEND = .90;
+const srgbLinear = (x:number) => x<=.04045 ? x/12.92 : Math.pow((x+.055)/1.055,2.4);
+export function g13DarkLinenTintLinear() {
+  return G13_LINEN_DIFFUSE_MEAN_SRGB8.map((v,i) => 1-G13_DARK_LINEN_BLEND +
+    G13_DARK_LINEN_BLEND*Math.min(1,srgbLinear(G13_DARK_LINEN_ART_TARGET_SRGB8[i]/255)/srgbLinear(v/255))) as [number,number,number];
+}
+export function g13DarkLinenRequested(search:string, selectedPreset:string) {
+  const dark = new URLSearchParams(search).getAll('g13DarkLinenReview');
+  return g13LinenRequested(search,selectedPreset) && dark.length===1 && dark[0]==='1' &&
+    search.replace(/^\?/,'').split('&').includes('g13DarkLinenReview=1');
+}

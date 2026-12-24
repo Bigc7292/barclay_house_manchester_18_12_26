@@ -137,3 +137,52 @@ export function chooseModernSeatContactArc(
   }
   return best && {waypoint:best.waypoint,clearance:best.clearance};
 }
+/** A contact-only Sit action may search at most 20cm for a better standing
+ * entry. This does not move normal Walk or weaken any collision; caller must
+ * supply the same ordinary Walk body/ray check from arbitrary world origins. */
+export const SEAT_AUTO_APPROACH_MAX_M = .20;
+export function modernSeatApproachLaneClear(
+  from: SeatPoint, to: SeatPoint, standingObstacles: readonly WalkCollisionBox[],
+  floorY: number, ordinaryWalkClear: (a: SeatPoint, b: SeatPoint) => boolean,
+) {
+  const distance=Math.hypot(to[0]-from[0],to[2]-from[2]);
+  return distance > 1e-5 && distance <= SEAT_AUTO_APPROACH_MAX_M + 1e-6 &&
+    Math.abs(from[1]-to[1]) <= .005 &&
+    Math.abs(from[1]-(floorY+1.55)) <= .10 && Math.abs(to[1]-(floorY+1.55)) <= .10 &&
+    seatPathClear(from,to,standingObstacles,floorY) && seatPathClear(to,from,standingObstacles,floorY) &&
+    ordinaryWalkClear(from,to) && ordinaryWalkClear(to,from);
+}
+
+export function chooseModernSeatAutoApproach(
+  stand: SeatPoint, seat: SeatPoint, sofa: SeatContactBounds, cushion: SeatContactBounds,
+  arms: readonly SeatContactBounds[], toWorld: (pose: SeatPoint) => SeatPoint,
+  contactObstacles: readonly WalkCollisionBox[], standingObstacles: readonly WalkCollisionBox[],
+  floorY: number, ordinaryWalkClear: (a: SeatPoint,b: SeatPoint)=>boolean,
+  floorAt: (x:number,z:number)=>number,
+): {entry:SeatPoint;waypoint:SeatPoint;clearance:number} | null {
+  const initial=sofaSeatLocalPose(stand,sofa);
+  // A far/behind-camera click can never initiate an automatic approach.
+  if(!initial || initial.some((v,i)=>Math.abs(v-seat[i])>.005))return null;
+  const from=toWorld(stand),side=seat[0]>=(sofa.xMin+sofa.xMax)/2?1:-1;
+  let best:{entry:SeatPoint;waypoint:SeatPoint;clearance:number;distance:number}|null=null;
+  for(const outward of [0,.02,.04,.06,.08,.10,.14,.18])for(const dz of [0,.03,.06,.10,.14,-.03,-.06]){
+    if(Math.hypot(outward,dz)<1e-5 || Math.hypot(outward,dz)>SEAT_AUTO_APPROACH_MAX_M)continue;
+    const entryLocal:SeatPoint=[stand[0]+side*outward,stand[1],stand[2]+dz];
+    const sameSeat=sofaSeatLocalPose(entryLocal,sofa);
+    if(!sameSeat || sameSeat.some((v,i)=>Math.abs(v-seat[i])>.005))continue;
+    const entry=toWorld(entryLocal);
+    if(Math.abs(floorAt(entry[0],entry[2])-floorY)>.01 ||
+       Math.hypot(entry[0]-from[0],entry[2]-from[2])>SEAT_AUTO_APPROACH_MAX_M+1e-6)continue;
+    const standClearance=seatSegmentExtraClearance(entry,entry,standingObstacles,floorY);
+    if(standClearance<SEAT_ARC_MIN_EXTRA_CLEARANCE_M || (best && standClearance<best.clearance-1e-6))continue;
+    if(!modernSeatApproachLaneClear(from,entry,standingObstacles,floorY,ordinaryWalkClear))continue;
+    const arc=chooseModernSeatContactArc(entryLocal,seat,sofa,cushion,arms,toWorld,contactObstacles,floorY);
+    if(!arc)continue;
+    const waypoint=toWorld(arc.waypoint);
+    if(Math.abs(floorAt(waypoint[0],waypoint[2])-floorY)>.01)continue;
+    const clearance=Math.min(standClearance,arc.clearance),distance=Math.hypot(entry[0]-from[0],entry[2]-from[2]);
+    if(!best || clearance>best.clearance+1e-6 || (Math.abs(clearance-best.clearance)<=1e-6 && distance<best.distance))
+      best={entry:entryLocal,waypoint:arc.waypoint,clearance,distance};
+  }
+  return best && {entry:best.entry,waypoint:best.waypoint,clearance:best.clearance};
+}

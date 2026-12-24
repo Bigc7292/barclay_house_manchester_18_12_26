@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import * as THREE from 'three';
 import { makeG13ModernSofa, G13_CURRENT_SOFA_ENVELOPE, G13_PROTOTYPE_BLUE } from './g13ModernSofa';
-import { configureG13LinenTexture, G13_LINEN_TILE_M, G13_LINEN_MAP_URLS, g13LinenRequested, linenMetricUvPlan } from './g13ScannedLinen';
+import { configureG13LinenTexture, G13_LINEN_TILE_M, G13_LINEN_MAP_URLS, g13DarkLinenRequested, g13DarkLinenTintLinear, g13LinenRequested, linenMetricUvPlan } from './g13ScannedLinen';
 
 const eq = (a:number,b:number,tol=1e-6)=>assert.ok(Math.abs(a-b)<tol,`${a} != ${b}`);
 const flag='?g13ModernSofaReview=1&g13LinenReview=1';
@@ -78,4 +78,26 @@ test('fitted physical UV ratios vary correctly on each face; collider geometry a
   let seams=0,triangles=0;p.content.traverse(o=>{if(o instanceof THREE.Mesh && /_Review_StitchedEdge$/.test(o.name)){assert.equal(o.visible,true);seams++;triangles+=(o.geometry.index?.count??o.geometry.getAttribute('position').count)/3;}});
   assert.equal(seams,4);assert.ok(triangles<=1600);
   for(const r of [...p.resources,...Object.values(mapsReady)])r.dispose();
+});
+
+
+test('optional dark linen uses measured mean-based linear tint; default and texture identity unchanged',()=>{
+  const triple=flag+'&g13DarkLinenReview=1';
+  assert.equal(g13DarkLinenRequested(triple,'g13_lounge'),true);
+  for(const q of [flag,'?g13DarkLinenReview=1',flag+'&g13DarkLinenReview=%31',triple+'&g13DarkLinenReview=1'])assert.equal(g13DarkLinenRequested(q,'g13_lounge'),false);
+  assert.equal(g13DarkLinenRequested(triple,'g12_lounge'),false);
+  const tint=g13DarkLinenTintLinear();
+  [ .15569518395, .18127369410, .22414892002 ].forEach((v,i)=>eq(tint[i],v));
+  const natural=makeG13ModernSofa(true,false),dark=makeG13ModernSofa(true,true),off=makeG13ModernSofa(false,true),m=maps();
+  const mat=(p:ReturnType<typeof makeG13ModernSofa>)=>(p.content.getObjectByName('Sofa_Seat_R') as THREE.Mesh).material as THREE.MeshPhysicalMaterial;
+  assert.equal(mat(dark).color.getHex(),G13_PROTOTYPE_BLUE);
+  assert.equal(off.applyScannedLinen,undefined);
+  assert.equal(natural.applyScannedLinen?.(m),true);assert.equal(dark.applyScannedLinen?.(m),true);
+  assert.equal(mat(natural).color.getHex(),0xffffff);
+  const rgb=mat(dark).color.toArray();rgb.forEach((v,i)=>eq(v,tint[i]));
+  assert.equal(mat(dark).map,m.diffuse);assert.equal(mat(dark).normalMap,m.normal);assert.equal(mat(dark).roughnessMap,m.roughness);
+  assert.equal(mat(dark).roughness,mat(natural).roughness);assert.deepEqual(mat(dark).normalScale.toArray(),mat(natural).normalScale.toArray());
+  const a=new THREE.Box3().setFromObject(natural.content),b=new THREE.Box3().setFromObject(dark.content);
+  assert.ok(a.min.distanceTo(b.min)<1e-9&&a.max.distanceTo(b.max)<1e-9);
+  for(const r of [...natural.resources,...dark.resources,...off.resources,...Object.values(m)])r.dispose();
 });
