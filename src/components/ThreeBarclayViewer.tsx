@@ -61,6 +61,7 @@ import { InspectSpecCard } from './InspectSpecCard';
 import { InteriorMiniMap } from './InteriorMiniMap';
 import { MeasureHudOverlay } from './MeasureHudOverlay';
 import { RoomInteractiveControls } from './RoomInteractiveControls';
+import { INTERIOR_HUD_RESET_EVENT } from '../utils/interiorHud';
 import { SectionSunPanel } from './SectionSunPanel';
 
 const STORAGE_KEY_TWOBED_MEASURES = 'barclay_measures_twobed_v1';
@@ -69,6 +70,8 @@ interface ThreeBarclayViewerProps {
   activePreset: InteriorPresetKey;
   presetNonce: number;
   walkMode: boolean;
+  hudControlsEnabled?: boolean;
+  hudHidden?: boolean;
   measureMode: boolean;
   inspectMode: boolean;
   sectionPanelOpen: boolean;
@@ -98,6 +101,8 @@ export function ThreeBarclayViewer({
   activePreset,
   presetNonce,
   walkMode,
+  hudControlsEnabled = false,
+  hudHidden = false,
   measureMode,
   inspectMode,
   sectionPanelOpen,
@@ -113,6 +118,10 @@ export function ThreeBarclayViewer({
   onSolarHourChange,
   onActivePresetChange,
 }: ThreeBarclayViewerProps) {
+  const hudHiddenRef = useRef(hudHidden);
+  hudHiddenRef.current = hudHidden;
+  const [walkControlsCollapsed,setWalkControlsCollapsed] = useState(false);
+  const collapseWalkControls=()=>{window.dispatchEvent(new Event(INTERIOR_HUD_RESET_EVENT));setWalkControlsCollapsed(v=>!v);};
   const containerRef = useRef<HTMLDivElement | null>(null);
   const joyRingRef = useRef<HTMLDivElement | null>(null);
   const joyKnobRef = useRef<HTMLDivElement | null>(null);
@@ -1500,9 +1509,12 @@ export function ThreeBarclayViewer({
 
     // Keyboard WASD / Arrow keys + E to toggle door + M/Esc for measure
     const keys: Record<string, boolean> = {};
+    const hudReleasedKeys = new Set<string>();
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if(hudReleasedKeys.has(e.code)){if(e.repeat)return;hudReleasedKeys.delete(e.code);}
+      if (hudHiddenRef.current && ['KeyM','KeyI','Enter','Escape'].includes(e.code)) return;
       keys[e.code] = true;
       if (e.code === 'KeyE' && fp && !measureModeRef.current && !inspectModeRef.current) {
         interactAt(0, 0, 3.2, false);
@@ -1525,6 +1537,7 @@ export function ThreeBarclayViewer({
     };
     const onKeyUp = (e: KeyboardEvent) => {
       keys[e.code] = false;
+      hudReleasedKeys.delete(e.code);
     };
     const tapTracker = createSceneTapTracker();
     const onWindowBlur = () => {
@@ -1539,6 +1552,18 @@ export function ThreeBarclayViewer({
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onWindowBlur);
     window.addEventListener('interior-plan-dialog-open', onWindowBlur);
+    const onHudReset = () => {
+      const ids = [...fpPts.keys()];
+      for(const key of Object.keys(keys))if(keys[key])hudReleasedKeys.add(key);
+      onWindowBlur();
+      for(const id of ids) if(renderer.domElement.hasPointerCapture(id)) {
+        try{renderer.domElement.releasePointerCapture(id);}catch{/* already released */}
+      }
+      velX=0;velZ=0;
+      measureTool.clearHover();
+      requestRender();
+    };
+    window.addEventListener(INTERIOR_HUD_RESET_EVENT,onHudReset);
 
     // Drag-to-look & click-to-toggle doors / measure points & wheel/pinch zoom
     const fpPts = new Map<number, [number, number]>();
@@ -1562,7 +1587,7 @@ export function ThreeBarclayViewer({
 
     const onPointerMove = (e: PointerEvent) => {
       tapTracker.move(e);
-      if (measureModeRef.current && e.pointerType !== 'touch' && e.buttons === 0 && !flying && fpPts.size === 0) {
+      if (!hudHiddenRef.current && measureModeRef.current && e.pointerType !== 'touch' && e.buttons === 0 && !flying && fpPts.size === 0) {
         const now = performance.now();
         if (now - lastMeasureHoverAt >= 28 && measureTargets.length) {
           lastMeasureHoverAt = now;
@@ -1599,7 +1624,7 @@ export function ThreeBarclayViewer({
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (tapTracker.up(e) && !flying) {
+      if (tapTracker.up(e) && !flying && !(hudHiddenRef.current&&(measureModeRef.current||inspectModeRef.current))) {
         const r = renderer.domElement.getBoundingClientRect();
         if (r.width > 0 && r.height > 0 &&
             e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
@@ -1870,6 +1895,7 @@ export function ThreeBarclayViewer({
         pSlot.visible = showCeil;
       }
 
+      measureTool.group.visible = !hudHiddenRef.current;
       renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
@@ -1953,6 +1979,7 @@ export function ThreeBarclayViewer({
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onWindowBlur);
       window.removeEventListener('interior-plan-dialog-open', onWindowBlur);
+      window.removeEventListener(INTERIOR_HUD_RESET_EVENT,onHudReset);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -2060,7 +2087,7 @@ export function ThreeBarclayViewer({
   useEffect(() => {
     const ring = joyRingRef.current;
     const knob = joyKnobRef.current;
-    if (!ring || !knob || !walkMode || !modelsReady) {
+    if (!ring || !knob || !walkMode || !modelsReady || hudHidden || (hudControlsEnabled&&walkControlsCollapsed)) {
       joyVectorRef.current = { x: 0, y: 0 };
       turnRateRef.current = 0;
       return;
@@ -2125,9 +2152,14 @@ export function ThreeBarclayViewer({
       ring.removeEventListener('pointermove', onMove);
       ring.removeEventListener('pointerup', onUp);
       ring.removeEventListener('pointercancel', onUp);
+      if(hudControlsEnabled){
+        if(activeId!==null&&ring.hasPointerCapture(activeId))try{ring.releasePointerCapture(activeId);}catch{/* already released */}
+        activeId=null;
+        turnRateRef.current=0;
+      }
       joyVectorRef.current = { x: 0, y: 0 };
     };
-  }, [walkMode, modelsReady]);
+  }, [walkMode, modelsReady, hudHidden, hudControlsEnabled, walkControlsCollapsed]);
 
   if (webglError) {
     return (
@@ -2232,6 +2264,7 @@ export function ThreeBarclayViewer({
       {/* Room Interactive Controls (TV · Lamp · Main Light · Curtains) */}
       {modelsReady && !measureMode && !inspectMode && (
         <RoomInteractiveControls
+          hudCollapsible={hudControlsEnabled}
           tvChannel={tvChannel}
           lampsOn={lampsOn}
           mainLightsOn={mainLightsOn}
@@ -2253,6 +2286,15 @@ export function ThreeBarclayViewer({
       {/* Virtual Joystick + Quick Look/Door Controls in Walk Mode */}
       {walkMode && modelsReady && (
         <div className="two-bed-walk-controls pointer-events-auto absolute bottom-36 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
+          {hudControlsEnabled && <button
+            type="button"
+            aria-expanded={!walkControlsCollapsed}
+            aria-label={walkControlsCollapsed?'Show walk controls':'Hide walk controls'}
+            title={walkControlsCollapsed?'Show walk controls':'Hide walk controls'}
+            onClick={collapseWalkControls}
+            className="flex h-8 shrink-0 items-center gap-1 border border-zinc-700 bg-zinc-950/90 px-2 text-[10px] font-medium text-zinc-200 hover:border-amber-400"
+          >{walkControlsCollapsed?'Walk controls +':'Hide walk'}</button>}
+          {!hudHidden&&(!hudControlsEnabled||!walkControlsCollapsed) && <>
           <div
             ref={joyRingRef}
             aria-label="Walk joystick"
@@ -2334,6 +2376,7 @@ export function ThreeBarclayViewer({
               Toggle Door (E)
             </button>
           </div>
+          </>}
         </div>
       )}
     </div>

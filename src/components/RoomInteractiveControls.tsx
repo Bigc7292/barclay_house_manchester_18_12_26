@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
-import { Blinds, Lightbulb, Power, Tv } from 'lucide-react';
+import { Blinds, ChevronDown, ChevronUp, Lightbulb, Power, Tv } from 'lucide-react';
+import { useState } from 'react';
 import {
   TV_CHANNEL_SHORT_LABELS,
   type TvChannelId,
 } from '../three/interactiveProps';
 
 interface RoomInteractiveControlsProps {
+  hudCollapsible?: boolean;
   tvChannel: TvChannelId;
   extraControl?: ReactNode;
   tvLocalAudioLabel?: string;
@@ -19,6 +21,7 @@ interface RoomInteractiveControlsProps {
 }
 
 export function RoomInteractiveControls({
+  hudCollapsible = false,
   tvChannel,
   extraControl,
   tvLocalAudioLabel,
@@ -30,12 +33,22 @@ export function RoomInteractiveControls({
   onToggleMainLights,
   onToggleCurtains,
 }: RoomInteractiveControlsProps) {
+  const [collapsed, setCollapsed] = useState(false);
   const tvActive = tvChannel !== 'off';
   const tvShort = tvLocalAudioLabel ?? TV_CHANNEL_SHORT_LABELS[tvChannel];
 
   return (
     <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[calc(100vw-1.5rem)] sm:top-4 sm:left-5">
       <div className="pointer-events-auto flex flex-wrap items-center gap-1 border border-zinc-800 bg-zinc-950/92 p-1 shadow-xl">
+        {hudCollapsible && <button
+          type="button"
+          aria-expanded={!collapsed}
+          aria-label={collapsed?'Show room controls':'Hide room controls'}
+          title={collapsed?'Show room controls':'Hide room controls'}
+          onClick={()=>setCollapsed(v=>!v)}
+          className="flex h-7 items-center gap-1 border border-zinc-700 bg-zinc-950/90 px-1.5 text-[10px] font-medium text-zinc-200 hover:border-amber-400"
+        >{collapsed ? <><ChevronDown className="h-3 w-3" /><span>Room controls</span></> : <ChevronUp className="h-3 w-3" />}</button>}
+        {(!hudCollapsible||!collapsed) && <>
         <button
           type="button"
           onClick={onCycleTv}
@@ -96,6 +109,7 @@ export function RoomInteractiveControls({
           </span>
         </button>
         {extraControl}
+        </>}
       </div>
     </div>
   );

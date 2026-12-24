@@ -111,3 +111,13 @@ gmp-map-3d {
     bottom: max(4rem, var(--lower-gf-dock-clearance, 0px));
   }
 }
+
+/* Clean interior view: preserve mounted viewer/canvas and only hide ready HUD siblings.
+ * Loading and WebGL fallback remain available; the restore button is outside the scene. */
+[data-interior-hud-hidden="true"] [data-scene-ready="true"] > :not(:first-child) {
+  display: none !important;
+}
+[data-interior-hud-hidden="true"] .interior-hud-restore {
+  top: max(.5rem, env(safe-area-inset-top, 0px));
+  right: max(.5rem, env(safe-area-inset-right, 0px));
+}
