@@ -53,6 +53,25 @@ function resolveAssetSlotResult(
 
   if (!spec) return null;
 
+  if (slotId === 'g13_tv' && slotAncestor.userData.provisionalModernMedia === true) {
+    // Cabinet dimensions only: do not report the nested TV/soundbar as
+    // cabinet height or imply this design study is a surveyed product.
+    const dims = slotAncestor.userData.mediaCabinetDimsM as readonly number[] | undefined;
+    const dimensions = dims?.length === 3 && dims.every(Number.isFinite)
+      ? `${dims[0].toFixed(2)} m x ${dims[2].toFixed(2)} m x ${dims[1].toFixed(2)} m H`
+      : 'Existing fitted cabinet envelope';
+    return {
+      title: 'G.13 lowline media cabinet',
+      category: ASSET_CATEGORY_LABELS[spec.category],
+      badge: 'Provisional style study',
+      roomContext,
+      dimensions,
+      materialSpec: 'Illustrative blonde oak veneer (CC0 texture study), slim satin-dark legs.',
+      acousticOrDatum: 'G.13 only; existing fitted envelope, not a surveyed product.',
+      hitPoint: pt,
+    };
+  }
+
   return {
     title: spec.itemName,
     category: ASSET_CATEGORY_LABELS[spec.category],

@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { G13_COFFEE_MAPS, coffeeMapGate, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle, type CoffeeRole } from './g13CoffeeStyle';
+import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
+import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
+import { attachClipPlaneToRoot } from './viewerHelpers';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
@@ -102,6 +104,7 @@ export function buildLowerGfScene(options: {
   g13SoftSofaReview?: boolean;
   g13PlasterReview?: boolean;
   g13CoffeeStyleReview?: boolean;
+  g13MediaStyleReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -119,6 +122,7 @@ export function buildLowerGfScene(options: {
     g13SoftSofaReview = false,
     g13PlasterReview = false,
     g13CoffeeStyleReview = false,
+    g13MediaStyleReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -139,6 +143,18 @@ export function buildLowerGfScene(options: {
   };
 
   const texLoader = new THREE.TextureLoader();
+  let sceneOakCache: ReturnType<typeof createG13SceneOakCache> | null = null;
+  const subscribeG13Oak = (subscriber: Parameters<ReturnType<typeof createG13SceneOakCache>['subscribe']>[0]) => {
+    // Lazy scene life: absent style flags request nothing; both styles share the
+    // same three decoded, tracked textures without duplicate downloads.
+    if (!sceneOakCache) {
+      sceneOakCache = track(createG13SceneOakCache((role, loaded, failed) => {
+        const texture = track(texLoader.load(G13_COFFEE_MAPS[role], loaded, undefined, failed));
+        configureCoffeeTexture(texture, role, isMobile ? 1 : maxAnisotropy);
+      }, () => !!isDisposed?.()));
+    }
+    sceneOakCache.subscribe(subscriber);
+  };
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
     const t = track(texLoader.load(url, onTextureLoad));
@@ -1670,16 +1686,11 @@ export function buildLowerGfScene(options: {
       g.add(prototype.group);
       // The unchanged Furn_g13_ctable parent remains visible to Inspect and
       // deliberate seat collision; ordinary walking did not use a collider.
-      const gate = coffeeMapGate(maps => {
-        if (!isDisposed?.() && prototype.apply(maps)) onTextureLoad?.();
-      });
       if (prototype.uvReady) {
-        for (const role of Object.keys(G13_COFFEE_MAPS) as CoffeeRole[]) {
-          const texture = track(texLoader.load(G13_COFFEE_MAPS[role], loaded => {
-            if (!isDisposed?.()) gate.accept(role, loaded);
-          }, undefined, () => gate.fail()));
-          configureCoffeeTexture(texture, role, isMobile ? 1 : maxAnisotropy);
-        }
+        subscribeG13Oak({
+          ready: maps => { if (!isDisposed?.() && prototype.apply(maps)) onTextureLoad?.(); },
+          failed: () => {}, // Retain the existing labelled scalar coffee fallback.
+        });
       }
       return g;
     }
@@ -2733,24 +2744,9 @@ export function buildLowerGfScene(options: {
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
     if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) {
-      mountFurnishingSlot({
-        slotId: furn.id,
-        assetKey: coreRule.assetKey,
-        parent: root,
-        position: furn.position,
-        rotY: furn.rotY,
-        scale: furn.scale,
-        collidable: furn.collidable,
-        collidableTargets: collidableMeshes,
-        clipPlane,
-        maxAnisotropy: isMobile ? 2 : 4,
-        isSoftwareGl,
-        roomLabel: furn.roomId,
-        loadPriority: g13FurnishingPriority(g13InitialPriorityActive, furn.id, furn.roomId),
-        proceduralFallback: furnGroup,
-        hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
-        isDisposed,
-        onLoaded: (slotGroup, _spec, fittedSize) => {
+      // Keep one common decor/interaction callback for the donor and the scoped
+      // G.13 cabinet so nested TV/soundbar registration follows the same path.
+      const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
           if (g13GroundingReview && furn.id === 'g13_ctable') {
             const rug = root.getObjectByName('Furn_g13_rug');
             if (rug) groundG13VisibleBase(slotGroup, rug);
@@ -2824,8 +2820,60 @@ export function buildLowerGfScene(options: {
             });
           }
           onAsyncAssetLoaded?.();
-        },
+      };
+      const mountDonor = () => mountFurnishingSlot({
+        slotId: furn.id,
+        assetKey: coreRule.assetKey,
+        parent: root,
+        position: furn.position,
+        rotY: furn.rotY,
+        scale: furn.scale,
+        collidable: furn.collidable,
+        collidableTargets: collidableMeshes,
+        clipPlane,
+        maxAnisotropy: isMobile ? 2 : 4,
+        isSoftwareGl,
+        roomLabel: furn.roomId,
+        loadPriority: g13FurnishingPriority(g13InitialPriorityActive, furn.id, furn.roomId),
+        proceduralFallback: furnGroup,
+        hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
+        isDisposed,
+        onLoaded: (slotGroup, _spec, fittedSize) => finishCorePlacement(slotGroup, fittedSize),
       });
+      if (useG13MediaStyle(furn.id, g13MediaStyleReview)) {
+        // The original procedural fallback stays visible during map loading.
+        // On failure, take the exact pre-existing donor path exactly once.
+        const choice = createG13MediaChoice({
+          isDisposed: () => !!isDisposed?.(),
+          prepare: makeG13MediaStyle,
+          donor: mountDonor,
+          attach: prototype => {
+            const oldVisible = furnGroup.visible;
+            const collisionStart = collidableMeshes.length;
+            try {
+              prototype.group.position.set(...furn.position);
+              prototype.group.rotation.y = furn.rotY;
+              if (furn.scale) prototype.group.scale.set(...furn.scale);
+              if (clipPlane) attachClipPlaneToRoot(prototype.group, clipPlane);
+              root.add(prototype.group);
+              if (furn.collidable) collidableMeshes.push(...prototype.colliders);
+              if (coreRule.hideProceduralGroup !== false) furnGroup.visible = false;
+              prototype.resources.forEach(resource => track(resource));
+              return true;
+            } catch {
+              root.remove(prototype.group);
+              collidableMeshes.splice(collisionStart);
+              furnGroup.visible = oldVisible;
+              prototype.resources.forEach(resource => disposables.delete(resource));
+              return false; // rollback before decor callback, then use donor
+            }
+          },
+          finish: prototype => finishCorePlacement(prototype.group, prototype.size),
+        });
+        subscribeG13Oak(choice);
+      } else {
+        mountDonor();
+      }
     }
   }
 
