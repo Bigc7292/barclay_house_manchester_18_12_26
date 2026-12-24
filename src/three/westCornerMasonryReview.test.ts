@@ -32,8 +32,8 @@ test('west-corner and standalone masonry tints/scales are identical', () => {
 
 test('white-wall tints are the approved values and front scales are preserved', () => {
   for (const source of [standalone, west]) {
-    assert.match(source, /const renderTint: \[number, number, number\] = \[0\.62, 0\.59, 0\.52\];/);
-    assert.match(source, /const canalTint: \[number, number, number\] = \[0\.55, 0\.52, 0\.42\];/);
+    assert.match(source, /const renderTint: \[number, number, number\] = \[0.56, 0.53, 0.46\];/);
+    assert.match(source, /const canalTint: \[number, number, number\] = \[0.48, 0.45, 0.36\];/);
     // Front limestone/faience (incl. oriels and carved entrance relief) and
     // Night are untouched by the white-wall batch.
     assert.match(source, /morning: \{ limestone: 0\.37, faience: 0\.41,/);

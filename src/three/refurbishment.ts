@@ -25,7 +25,7 @@ export function refurbish(model: T.Group) {
     }
     if (m.name.startsWith('Roof') && m instanceof T.MeshStandardMaterial) {
       // Warm stone-grey lead (critic HOLD: pale blue-grey read white-ish).
-      m.color.set('#8d8474');
+      m.color.set('#7d7466');
       m.roughness = 0.92;
       if (obj.geometry.getAttribute('uv') && !rearDone.has(m)) {
         rearDetail ??= createRearRenderDetail();

@@ -38,21 +38,21 @@ test('daylight only softens exterior stone and faience, with exact Night restora
   assert.equal(materials[0].color.r, base.r * 0.31);
   assert.equal(materials[4].color.r, base.r * 0.35);
   // Canal render: separate darker/warmer tint than side/rear render.
-  assert.equal(materials[7].color.r, base.r * 0.55);
-  assert.equal(materials[7].color.g, base.g * 0.52);
-  assert.equal(materials[7].color.b, base.b * 0.42);
+  assert.equal(materials[7].color.r, base.r * 0.48);
+  assert.equal(materials[7].color.g, base.g * 0.45);
+  assert.equal(materials[7].color.b, base.b * 0.36);
   // Terrace slab: darker warm stone-grey so top face does not read white.
-  assert.equal(materials[11].color.r, base.r * 0.45);
-  assert.equal(materials[11].color.g, base.g * 0.43);
-  assert.equal(materials[11].color.b, base.b * 0.37);
+  assert.equal(materials[11].color.r, base.r * 0.36);
+  assert.equal(materials[11].color.g, base.g * 0.34);
+  assert.equal(materials[11].color.b, base.b * 0.29);
   // Render walls: warm stone-grey tint only, texture/roughness preserved.
   for (const material of materials.slice(8, 11)) {
-    assert.equal(material.color.r, base.r * 0.62);
-    assert.equal(material.color.g, base.g * 0.59);
-    assert.equal(material.color.b, base.b * 0.52);
+    assert.equal(material.color.r, base.r * 0.56);
+    assert.equal(material.color.g, base.g * 0.53);
+    assert.equal(material.color.b, base.b * 0.46);
   }
   setExteriorMasonryTime(captured, 'night');
   // Stone/faience restore at Night; render/canal keep warm tint (no white flash).
   for (const material of materials.slice(0, 7)) assert.ok(material.color.equals(base));
-  assert.equal(materials[8].color.r, base.r * 0.62);
+  assert.equal(materials[8].color.r, base.r * 0.56);
 });

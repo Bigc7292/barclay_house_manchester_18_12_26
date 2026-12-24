@@ -8,9 +8,9 @@ type MasonryKind = 'limestone' | 'faience' | 'render' | 'canal' | 'slab';
 // tint only (Colin-approved 2026-12-24, photos show grey-beige near stone,
 // model read bright white). Canal render is separate: darker/warmer again.
 // Linear RGB scale; Night exact restoration for both.
-const renderTint: [number, number, number] = [0.62, 0.59, 0.52];
-const canalTint: [number, number, number] = [0.55, 0.52, 0.42];
-const slabTint: [number, number, number] = [0.45, 0.43, 0.37];
+const renderTint: [number, number, number] = [0.56, 0.53, 0.46];
+const canalTint: [number, number, number] = [0.48, 0.45, 0.36];
+const slabTint: [number, number, number] = [0.36, 0.34, 0.29];
 const baseColorScale: Record<TimeOfDayKey, Record<MasonryKind, number | [number, number, number]>> = {
   morning: { limestone: 0.37, faience: 0.41, render: renderTint, canal: canalTint, slab: slabTint },
   noon: { limestone: 0.31, faience: 0.35, render: renderTint, canal: canalTint, slab: slabTint },
