@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {OBB} from 'three/examples/jsm/math/OBB.js';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {coffeeMetricUv,validCoffeeImage,type CoffeeMaps} from './g13CoffeeStyle';
@@ -6,7 +7,7 @@ import {coffeeMetricUv,validCoffeeImage,type CoffeeMaps} from './g13CoffeeStyle'
 export const WARDROBE_ENVELOPE=[.94172994,1.76024278,.58] as const;
 export type WardrobeSide='left'|'right';
 export interface WardrobeLeaf {
- side:WardrobeSide; pivot:THREE.Group; collider:THREE.Mesh; angle:number; target:number;
+ side:WardrobeSide; pivot:THREE.Group; collider:THREE.Mesh; angle:number; target:number; wardrobeId?:string;
 }
 export interface WardrobePrototype {group:THREE.Group; body:THREE.Mesh; leaves:WardrobeLeaf[]; resources:{dispose():void}[]; apply:(maps:CoffeeMaps)=>boolean}
 export function g13WardrobeRequested(search:string,preset:string) {
@@ -92,16 +93,41 @@ export function makeG13Wardrobe():WardrobePrototype {
 export function setWardrobeAngle(leaf:WardrobeLeaf,angle:number){
  leaf.angle=angle;leaf.pivot.rotation.y=(leaf.side==='left'?-1:1)*angle;leaf.pivot.updateWorldMatrix(true,true);
 }
+export type WardrobeObstacle=THREE.Box3|OBB;
+/** Use the exact transformed geometry bounds when the matrix has orthogonal
+ * axes. For any shear/degenerate scale fall back to the conservative world AABB. */
+export function wardrobeMeshObstacle(mesh:THREE.Mesh,margin=0):WardrobeObstacle {
+ mesh.updateWorldMatrix(true,false);mesh.geometry.computeBoundingBox();
+ const local=mesh.geometry.boundingBox;
+ const axes=[0,1,2].map(i=>new THREE.Vector3().setFromMatrixColumn(mesh.matrixWorld,i));
+ const valid=mesh.matrixWorld.determinant()>0&&axes.every(a=>a.length()>1e-8)&&axes.every((a,i)=>axes.every((b,j)=>i===j||Math.abs(a.clone().normalize().dot(b.clone().normalize()))<1e-6));
+ if(!valid||!local||local.isEmpty())return new THREE.Box3().setFromObject(mesh).expandByScalar(margin);
+ const size=local.getSize(new THREE.Vector3()).multiplyScalar(.5);
+ const scale=new THREE.Vector3(...axes.map(a=>a.length()) as [number,number,number]);
+ const [x,y,z]=axes.map(a=>a.normalize());
+ const rotation=new THREE.Matrix3().set(x.x,y.x,z.x,x.y,y.y,z.y,x.z,y.z,z.z);
+ const center=local.getCenter(new THREE.Vector3()).applyMatrix4(mesh.matrixWorld);
+ return new OBB(center,size.multiply(scale).addScalar(margin),rotation);
+}
+function wardrobeObstacleHits(a:WardrobeObstacle,b:WardrobeObstacle):boolean {
+ if(a instanceof THREE.Box3)return b instanceof THREE.Box3?a.intersectsBox(b):b.intersectsBox3(a);
+ return b instanceof THREE.Box3?a.intersectsBox3(b):a.intersectsOBB(b);
+}
 /** Tight conservative sweep AABB with visual flutes/handle, not just slab.
  * Use 2° substeps and 5mm margin smaller than the walking capsule. */
-export function wardrobeSweepClear(leaf:WardrobeLeaf,to:number,obstacles:readonly THREE.Box3[],camera:THREE.Vector3|null):boolean{
+export function wardrobeSweepClear(leaf:WardrobeLeaf,to:number,obstacles:readonly WardrobeObstacle[],camera:THREE.Vector3|null):boolean{
  const old=leaf.angle;const steps=Math.max(1,Math.ceil(Math.abs(to-old)/THREE.MathUtils.degToRad(2)));
  let clear=true;
  try{
   for(let i=1;i<=steps;i++){
    setWardrobeAngle(leaf,old+(to-old)*i/steps);
    const b=new THREE.Box3().setFromObject(leaf.pivot).expandByScalar(.005);
-   if(obstacles.some(o=>o.intersectsBox(b))){clear=false;break}
+   // The authored doors use precise per-component bounds. The original
+   // G13 bespoke wardrobe keeps its conservative aggregate clearance.
+   if(leaf.wardrobeId&&leaf.wardrobeId!=='g13_wardrobe1'){
+    const parts:WardrobeObstacle[]=[];leaf.pivot.traverse(o=>{if(o instanceof THREE.Mesh)parts.push(wardrobeMeshObstacle(o,.005));});
+    if(parts.some(part=>obstacles.some(o=>wardrobeObstacleHits(o,part)))){clear=false;break;}
+   }else if(obstacles.some(o=>wardrobeObstacleHits(o,b))){clear=false;break;}
    if(camera&&camera.y>=b.min.y&&camera.y<=b.max.y+.25){
     const dx=camera.x-THREE.MathUtils.clamp(camera.x,b.min.x,b.max.x),dz=camera.z-THREE.MathUtils.clamp(camera.z,b.min.z,b.max.z);
     if(Math.hypot(dx,dz)<.34){clear=false;break}
@@ -114,8 +140,8 @@ export function wardrobeSweepClear(leaf:WardrobeLeaf,to:number,obstacles:readonl
 // External asset/door revisions invalidate cached obstacle boxes, not this
 // wardrobe's own leaf animation. Force a fresh scan at a new toggle.
 export function createWardrobeObstacleCache(){
- const cache=new Map<WardrobeSide,{revision:number;boxes:THREE.Box3[]}>();
- return (side:WardrobeSide,revision:number,collect:()=>THREE.Box3[],refresh=false)=>{
+ const cache=new Map<string,{revision:number;boxes:WardrobeObstacle[]}>();
+ return (side:string,revision:number,collect:()=>WardrobeObstacle[],refresh=false)=>{
   const old=cache.get(side);
   if(!refresh&&old?.revision===revision)return old.boxes;
   const boxes=collect();cache.set(side,{revision,boxes});return boxes;
