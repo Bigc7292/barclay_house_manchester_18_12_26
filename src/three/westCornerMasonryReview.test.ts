@@ -22,9 +22,9 @@ const pick = (source: string, pattern: RegExp) => {
 test('west-corner and standalone masonry tints/scales are identical', () => {
   for (const pattern of [
     /^type MasonryKind =/,
-    /^const (renderTint|canalTint):/,
+    /^const (renderTint|canalTint|slabTint):/,
     /^\s*(morning|noon|golden|night): \{ limestone:/,
-    /return '(faience|limestone|canal|render)';$/,
+    /return '(faience|limestone|canal|render|slab)';$/,
   ]) {
     assert.deepEqual(pick(west, pattern), pick(standalone, pattern), String(pattern));
   }
@@ -32,14 +32,14 @@ test('west-corner and standalone masonry tints/scales are identical', () => {
 
 test('white-wall tints are the approved values and front scales are preserved', () => {
   for (const source of [standalone, west]) {
-    assert.match(source, /const renderTint: \[number, number, number\] = \[0\.68, 0\.65, 0\.57\];/);
-    assert.match(source, /const canalTint: \[number, number, number\] = \[0\.66, 0\.60, 0\.50\];/);
+    assert.match(source, /const renderTint: \[number, number, number\] = \[0\.62, 0\.59, 0\.52\];/);
+    assert.match(source, /const canalTint: \[number, number, number\] = \[0\.55, 0\.52, 0\.42\];/);
     // Front limestone/faience (incl. oriels and carved entrance relief) and
     // Night are untouched by the white-wall batch.
     assert.match(source, /morning: \{ limestone: 0\.37, faience: 0\.41,/);
     assert.match(source, /noon: \{ limestone: 0\.31, faience: 0\.35,/);
     assert.match(source, /golden: \{ limestone: 0\.35, faience: 0\.39,/);
-    assert.match(source, /night: \{ limestone: 1, faience: 1, render: renderTint, canal: canalTint \},/);
+    assert.match(source, /night: \{ limestone: 1, faience: 1, render: renderTint, canal: canalTint, slab: slabTint \},/);
     assert.match(source, /Burmantofts\[ _\]\|F04 carved faience/);
     assert.match(source, /MAT_Facade_Limestone\$\|Portland\[ _\]stone/);
     // Canal material is classified separately from side/rear render.

@@ -20,12 +20,20 @@ export function refurbish(model: T.Group) {
       rearDetail ??= createRearRenderDetail();
       // GLTFLoader creates a group for a node with multiple primitives.
       const fromBody = obj.name === 'HERO_body' || obj.parent?.name === 'HERO_body';
-      applyRearRenderFinish(m, rearDetail, fromBody && m.name === 'Concrete_block');
+      applyRearRenderFinish(m, rearDetail, (fromBody && m.name === 'Concrete_block') || m.name === 'MAT_Canal_Render');
       rearDone.add(m);
     }
-    if (m.name.startsWith('Roof')) {
-      m.color.set('#939ba5');
-      m.roughness = 0.82;
+    if (m.name.startsWith('Roof') && m instanceof T.MeshStandardMaterial) {
+      // Warm stone-grey lead (critic HOLD: pale blue-grey read white-ish).
+      m.color.set('#8d8474');
+      m.roughness = 0.92;
+      if (obj.geometry.getAttribute('uv') && !rearDone.has(m)) {
+        rearDetail ??= createRearRenderDetail();
+        m.bumpMap = rearDetail;
+        m.bumpScale = 0.035;
+        m.roughnessMap = rearDetail;
+        rearDone.add(m);
+      }
     }
     if (m instanceof T.MeshStandardMaterial) {
       // Both upper faience variants inherit the limestone scan in the GLB.

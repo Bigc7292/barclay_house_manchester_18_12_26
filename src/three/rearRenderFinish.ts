@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-export const rearRenderName = (name: string) => /^Concrete_block(?:\.001)?$/.test(name);
+export const rearRenderName = (name: string) => /^(Concrete_block(?:\.001)?|West concrete|Concrete_block\.001 - west|Floor_slab(?:\.001)?|MAT_Canal_Render)$/.test(name);
 
 const SIZE = 128;
 const wrap = (x: number, n: number) => (x % n + n) % n;
@@ -46,7 +46,7 @@ export function createRearRenderDetail() {
 
 export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: T.Texture, canalWall = false) {
   material.bumpMap = detail;
-  material.bumpScale = 0.030;
+  material.bumpScale = 0.045;
   material.roughnessMap = detail;
   material.roughness = 0.98;
   // Retain the source tint and scan. Add restrained weathering only to upright
@@ -81,8 +81,8 @@ export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: 
       float renderLuma = dot(render, vec3(0.2126, 0.7152, 0.0722));
       // Preserve local tonal contrast and texture; soften (not strip) the warm
       // cast so the canal casing sits with the warm stone-grey render tint.
-      vec3 grayRender = mix(render, vec3(renderLuma), 0.50) * vec3(0.60, 0.57, 0.50);
+      vec3 grayRender = mix(render, vec3(renderLuma), 0.65) * vec3(0.48, 0.45, 0.36);
       diffuseColor.rgb = mix(render, grayRender, facingCanal);` : ''}`);
   };
-  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v5-canal' : 'barclay-rear-render-v5';
+  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v6-canal' : 'barclay-rear-render-v6';
 }
