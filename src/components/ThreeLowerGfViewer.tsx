@@ -1432,7 +1432,7 @@ export function ThreeLowerGfViewer({
     };
 
     // Local evidence-only hook; import excluded from public production builds.
-    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown };
+    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown; __bhG13CanonicalReadiness?: () => Promise<unknown> };
     if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
         location.search.slice(1).split('&').includes('g13CanonicalExport=1')) {
       captureWindow.__bhG13SlotLedger = () => {
@@ -1458,6 +1458,10 @@ export function ThreeLowerGfViewer({
           renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),
           rugTop: new THREE.Box3().setFromObject(resources.root.getObjectByName('Furn_g13_rug')!,true).max.y};
       };
+      captureWindow.__bhG13CanonicalReadiness = async () => {
+        const {g13CanonicalReadiness}=await import('../three/localG13CanonicalCapture');
+        return g13CanonicalReadiness(resources);
+      };
       captureWindow.__bhG13CanonicalCapture = async () => {
         const before = camera.matrixWorld.elements.slice();
         await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
@@ -1469,7 +1473,7 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
-      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; }
+      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; delete captureWindow.__bhG13CanonicalReadiness; }
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);

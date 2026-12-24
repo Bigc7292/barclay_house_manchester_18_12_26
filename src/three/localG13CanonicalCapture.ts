@@ -15,6 +15,16 @@ const unitPoints = LOWER_GF_ROOMS.filter(r => r.unit === 'g13').flatMap(r=>r.pol
 const limits = new THREE.Box3(); for(const [x,z] of unitPoints) {limits.expandByPoint(new THREE.Vector3(x-.35,-1,z-.35));limits.expandByPoint(new THREE.Vector3(x+.35,2.7,z+.35));}
 const sharedWalls = new Set(['Wall_ext_south_corridor','Wall_ext_west_wall','Wall_ext_north_canal']);
 function hasActualSlot(root:THREE.Object3D,id:string){const slot=root.getObjectByName('AssetSlot_'+id);if(!slot || slot.userData.localCaptureStatus!=='loaded')return false;let actual=false;slot.traverse(x=>{const m=x as THREE.Mesh;if(m.isMesh&&m.userData.slotId===id&&m.geometry?.getAttribute('position'))actual=true;});return actual;}
+export function g13CanonicalReadiness(resources:LowerGfSceneResources){return [...requiredSlots].map(id=>{const slot=resources.root.getObjectByName('AssetSlot_'+id);return {id,state:slot?.userData.localCaptureStatus??(slot?'unknown':'missing'),error:slot?.userData.localCaptureError,actual:hasActualSlot(resources.root,id)};});}
+async function attributeProof(a:THREE.BufferAttribute|THREE.InterleavedBufferAttribute){
+  const ia=a as THREE.InterleavedBufferAttribute;const inter=Boolean(ia.isInterleavedBufferAttribute);
+  const source=(inter?ia.data.array:(a as THREE.BufferAttribute).array) as any;
+  const logical=new source.constructor(a.count*a.itemSize);const stride=inter?ia.data.stride:a.itemSize,offset=inter?ia.offset:0;
+  for(let i=0;i<a.count;i++)for(let j=0;j<a.itemSize;j++)logical[i*a.itemSize+j]=source[i*stride+offset+j];
+  const digest=await crypto.subtle.digest('SHA-256',new Uint8Array(logical.buffer,logical.byteOffset,logical.byteLength));
+  return {count:a.count,itemSize:a.itemSize,normalized:a.normalized,component:source.constructor.name,sha256:[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+}
+function materialProof(t:THREE.Material){const m=t as THREE.MeshPhysicalMaterial;const textures:Record<string,unknown>={};for(const [k,v] of Object.entries(t as any)){if(!(v instanceof THREE.Texture)||k==='envMap')continue;textures[k]={imageWidth:v.image?.width,imageHeight:v.image?.height,channel:v.channel,colorSpace:v.colorSpace,offset:v.offset.toArray(),repeat:v.repeat.toArray(),rotation:v.rotation,wrapS:v.wrapS,wrapT:v.wrapT};}return {name:t.name,type:t.type,color:m.color?.toArray(),roughness:m.roughness,metalness:m.metalness,opacity:t.opacity,transparent:t.transparent,alphaTest:t.alphaTest,side:t.side,emissive:m.emissive?.toArray(),emissiveIntensity:m.emissiveIntensity,normalScale:m.normalScale?.toArray(),aoMapIntensity:m.aoMapIntensity,textures};}
 function allowedMeshTextures(m:THREE.Mesh){for(const mat of ([] as THREE.Material[]).concat(m.material)){for(const [key,tex] of Object.entries(mat as any)){if(!(tex instanceof THREE.Texture)||key==='envMap')continue;if(!tex.image || (typeof tex.image.complete==='boolean'&&!tex.image.complete))throw Error('Incomplete texture on '+m.name+' '+key);if((tex.image.src||'').includes('/tex/whitworth.jpg'))throw Error('Excluded outside imagery');}}}
 
 /** Local-only evidence module. It must never be imported by public production code. */
@@ -27,7 +37,7 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
   for(const c of resources.curtainHandles.filter(c=>c.unitId==='g13'))for(const p of c.panels) dynamic.set(p.mesh,'curtain:'+c.id);
   for(const l of resources.lampHandles.filter(l=>l.unitId==='g13'))dynamic.set(l.group,'lamp:'+l.id);
   const tv=resources.tvHandles.find(t=>t.unitId==='g13');if(tv){const r=resources.root.getObjectByName('AssetSlot_'+tv.id);if(r)dynamic.set(r,'tv:'+tv.id);}
-  const snapshot=new THREE.Scene();snapshot.name='G13_canonical_runtime'; const rows:any[]=[]; const omitted:string[]=[];
+  const snapshot=new THREE.Scene();snapshot.name='G13_canonical_runtime'; const rows:any[]=[]; const omitted:string[]=[];const proofs:Promise<void>[]=[];
   const intersects=(o:THREE.Object3D)=>new THREE.Box3().setFromObject(o,true).intersectsBox(limits);
   function copy(o:THREE.Object3D,parent:THREE.Object3D,path:string,context:boolean,dyn?:string){
     if(!o.visible){omitted.push(path+' hidden');return;}
@@ -39,7 +49,7 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
     else if((o as THREE.Light).isLight){if((o as any).isRectAreaLight|| (o as any).isHemisphereLight){omitted.push(path+' renderer light not portable');return;}c=o.clone(false);}
     else c=new THREE.Group();
     c.name=o.name||path.split('/').at(-1)!;c.matrixAutoUpdate=false;c.matrix.copy(o.matrix);c.userData={canonicalPath:path,classification:tag?'dynamic':context?'shared-shell':'static',...(tag?{dynamicHandle:tag}:{})};parent.add(c);
-    if(m.isMesh){const attrs=Object.fromEntries(Object.entries(m.geometry.attributes).map(([k,a])=>[k,{count:a.count,itemSize:a.itemSize,normalized:a.normalized}]));rows.push({path,classification:c.userData.classification,dynamicHandle:tag,world:o.matrixWorld.toArray(),attributes:attrs,indexCount:m.geometry.index?.count??0,materials:([] as THREE.Material[]).concat(m.material).map(t=>({name:t.name,type:t.type}))});}
+    if(m.isMesh){const row:any={path,classification:c.userData.classification,dynamicHandle:tag,world:o.matrixWorld.toArray(),attributes:{},indexCount:m.geometry.index?.count??0,materials:([] as THREE.Material[]).concat(m.material).map(materialProof)};rows.push(row);for(const [k,a] of Object.entries(m.geometry.attributes)){proofs.push(attributeProof(a).then(p=>{row.attributes[k]=p;}));}if(m.geometry.index)proofs.push(attributeProof(m.geometry.index).then(p=>{row.index=p;}));}
     for(const [i,ch] of o.children.entries())copy(ch,c,path+'/'+i+':'+ch.name,context,tag);
   }
   const structural=new THREE.Group();structural.name='Shared_shell_context';snapshot.add(structural);const unit=new THREE.Group();unit.name='G13_unit';snapshot.add(unit);
@@ -51,6 +61,7 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
     else omitted.push(`root/${i}:${n} outside unit or unnamed unclassified`);
   }
   const cam=camera.clone();cam.name='Matched_G13_camera';snapshot.add(cam);snapshot.updateMatrixWorld(true);
+  await Promise.all(proofs);
   const binary=await new GLTFExporter().parseAsync(snapshot,{binary:true,onlyVisible:true,trs:false});if(!(binary instanceof ArrayBuffer))throw Error('Expected GLB');
   const lightRecords:unknown[]=[];scene.traverse(o=>{const l=o as THREE.Light;if(!l.isLight)return;const p=l.getWorldPosition(new THREE.Vector3());if((l as any).isPointLight && !limits.containsPoint(p))return;lightRecords.push({name:l.name,type:l.type,world:l.matrixWorld.toArray(),intensity:l.intensity,color:l.color.toArray(),target:(l as any).target?.getWorldPosition(new THREE.Vector3()).toArray(),distance:(l as any).distance,decay:(l as any).decay,width:(l as any).width,height:(l as any).height,groundColor:(l as any).groundColor?.toArray(),castShadow:l.castShadow});});
   const sidecar={requiredSlots:[...requiredSlots],lights:lightRecords,route:location.pathname+location.search,preset,viewport:[renderer.domElement.clientWidth,renderer.domElement.clientHeight],camera:{world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far,target:controlsTarget.toArray()},render:{toneMapping:renderer.toneMapping,exposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace},rows,omitted,notes:['Shared complete floor/ceiling and overlapping perimeter shell pieces are retained without modifying source geometry.','Outside backdrops and other units furniture excluded.','Reflectors and unsupported light types are not portable; source visual is not claimed equivalent.']};
