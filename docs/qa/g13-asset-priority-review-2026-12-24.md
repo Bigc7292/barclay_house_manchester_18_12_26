@@ -1,0 +1,27 @@
+# G.13 asset ordering — isolated local review (2026-12-24)
+
+Exact baseline: `e727dfc0e8ca35cb963ab3d84c31d543e690a9c1`. No deployed or remote change. The live e727 audit measured actual visible progressive G.13 lounge at 3.823s cold, 19 HTTP loads still pending at 25.038s; cold max long-task 6.693s, later warm startup max 14.155s, and 5.945s post-click task on a changing-room view. These are one observed sample each, not evidence of a particular shader handler defect. Prior protected light-slot exchange had substantial paired first/terminal gains, but Exit/door control proof is HOLD; it is **not** transplanted here.
+
+## Smallest proposed asset scheduling change
+
+`barclayAssetLoader.ts` already has normalized shared-master/texture caches and a four-concurrent-model FIFO. All three lower ground units' core replacements are queued before the G.13 kitchen extras and many dependent lounge props. `g13AssetPriorityReview.ts` introduces a strictly local optional priority token. Only exact G13 lounge Walk direct entry with the explicit query below enables ordering (localhost/127.0.0.1 HTTP only, exact query keys once, exact visible route/current preset/walk state). It ranks the 32 documented G.13 living/kitchen/dining/lounge slots first, other G.13 room slots second, all others ordinary FIFO; equal ranks are stable. Shared-cache pending jobs can be promoted while waiting, not restarted if active. Every job still executes; all 177 eligible slot identities, model paths, transforms, exact 46 distinct master keys, texture/GLTF validation, fallbacks, onLoaded, collision and light registrations remain unchanged. Priority evaluation becomes zero when the active preset, Walk or route changes, on disposal, or callback error, returning waiting jobs to original FIFO. No external model/geometry edits, no new assets, no changed concurrency, no alterative texture compression, no lighting donor, no transfer or network telemetry.
+
+Opt-in exact local URL (port can vary):
+
+```
+http://127.0.0.1:3000/?space=lowergf&unit=g13&preset=g13_lounge&walk=1&mode=pro&tod=noon&model=project&g13AssetPriorityReview=1
+```
+
+Rollback `g13AssetPriorityReview=0` or omit the flag; malformed, duplicate, encoded, extra/conflicting parameters, other entrances and any public host are never activated. `ThreeLowerGfViewer.tsx` only supplies opt-in closure to the existing scene-builder initial mount. Existing init TDZ guard and onTextureLoad/onAsyncAssetLoaded to the same guard retained. The default queue selection remains ordered FIFO. An opt-in ordering experiment may shift rather than remove shader stalls, so no performance claim until real measured paired acceptance gates below.
+
+## Source proof (local, only)
+
+21/21 tests pass: 6 new exact gate, priority, waiting-token, stable FIFO/tie/no-drop/route-loss, real 177-slot manifest and binding checks plus existing TDZ/2D fallback, pointer-owner and collision tests. Full ambient TypeScript `--noEmit --types vite/client,node,google.maps` passes with existing dependencies, no install. All prior 144 G13 locked resource Git blobs match exact e727 paths (0 mismatches); source material/model files unchanged. Host/client local `.gltf` text may be CRLF; measure actual matching local bytes for a local pair (do not repeat prior hosted-vs-local length error). Clean staged diff gate and exact commit local; no hosted deployment.
+
+## Required bounded actual gate (NOT yet run)
+
+1. On one exact committed local worktree with the actual G13 assets, one fresh Chrome Iris Xe context each (off0 then on1), no competing GPU, no external/Google/Map calls. Canonical identical route, camera, viewport and lighting. A separate physical-device gate remains later. Record actual first visible frame (proxy vs furnished), completed exact visible lounge/kitchen asset set and later all 144 locked HTTP resources + 177 successful mounted callbacks where a read-only test tracer is available, pending errors/failures, actual draw and self-contained matched camera screenshot. If full terminal identity cannot be proved, HOLD rather than counting readiness marker or pending quiet alone. Every model/texture response must match current local bytes/path and both arms' same multiset, no unexpected asset swap. Record progress before stalls so observer delivery does not undercount long tasks.
+2. The asset-order hypothesis is successful only if visible G13 models finish earlier **and** total terminal time/long task/RAF/meaningful responsiveness is not worse in a paired run. Test safe early TV interaction (existing UI from same assets), trusted room selection away/return and door/Exit Walk separately at settled state; actual route and main framebuffer camera/draw, not mere query or mirror view. Include exact local terminal frame comparison, independent visual critic and user gate. No release on a full-scene-only speed gain, missing early controls, shifted freeze, missing props, reordered-collision effects, unexpected state or unverified scope. If the pair is inconclusive, keep default off; no blind repeated GPU tests.
+3. Source-only proof does not prove reordering fixes shader/texture upload stalls; if late stalls remain, next an isolated, read-only CPU/GPU stage attribution profile rather than enabling previous donor/coalescer without control proof.
+
+User approved interior-only work; exterior and all production state untouched. No new credits, deployment, push or external source transfer.

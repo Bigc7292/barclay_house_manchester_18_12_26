@@ -19,6 +19,7 @@ import {
   type WallTypeId,
 } from '../data/lowerGfPlan';
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
+import { g13AssetPriorityReviewRequested } from '../three/g13AssetPriorityReview';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
   MeasureTool3D,
@@ -344,7 +345,11 @@ export function ThreeLowerGfViewer({
     fillLight.castShadow = false;
     scene.add(fillLight);
 
+    const g13InitialPriorityActive = () =>
+      !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
+      g13AssetPriorityReviewRequested(window.location.href);
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),

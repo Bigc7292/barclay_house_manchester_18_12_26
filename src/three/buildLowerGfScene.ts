@@ -19,6 +19,7 @@ import {
   MASTER_ASSET_CATALOG,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from './barclayAssetLoader';
+import { g13FurnishingPriority } from './g13AssetPriorityReview';
 import {
   createArtCanvasTexture,
   createCanalNormalTexture,
@@ -86,6 +87,8 @@ export function buildLowerGfScene(options: {
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   isDisposed?: () => boolean;
+  /** Local G.13 lounge queue experiment only; absent for ordinary scene creation. */
+  g13InitialPriorityActive?: () => boolean;
 }): LowerGfSceneResources {
   const {
     isMobile,
@@ -95,6 +98,7 @@ export function buildLowerGfScene(options: {
     onTextureLoad,
     onAsyncAssetLoaded,
     isDisposed,
+    g13InitialPriorityActive,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -2636,6 +2640,7 @@ export function buildLowerGfScene(options: {
         maxAnisotropy: isMobile ? 2 : 4,
         isSoftwareGl,
         roomLabel: furn.roomId,
+        loadPriority: g13FurnishingPriority(g13InitialPriorityActive, furn.id, furn.roomId),
         proceduralFallback: furnGroup,
         hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
         isDisposed,
@@ -2656,6 +2661,7 @@ export function buildLowerGfScene(options: {
                 maxAnisotropy: isMobile ? 2 : 4,
                 isSoftwareGl,
                 roomLabel: furn.roomId,
+                loadPriority: g13FurnishingPriority(g13InitialPriorityActive, `${furn.id}_prop_${dpIdx}`, furn.roomId),
                 isDisposed,
                 onLoaded: (propSlot, propSpec, propSize) => {
                   if (dp.assetKey === 'tv_display') {
@@ -2817,6 +2823,7 @@ export function buildLowerGfScene(options: {
       maxAnisotropy: isMobile ? 2 : 4,
       isSoftwareGl,
       roomLabel: extra.roomLabel,
+      loadPriority: g13FurnishingPriority(g13InitialPriorityActive, extra.id, extra.roomLabel),
       proceduralFallback: fallbackGroup,
       hideFallbackOnLoad: Boolean(fallbackGroup),
       isDisposed,
