@@ -6,7 +6,8 @@ import { makeG13ModernSofa } from '../three/g13ModernSofa';
 import { LOWER_GF_FURNITURE, LOWER_GF_WALLS, lowerGfFloorYAt } from '../data/lowerGfPlan';
 import { MASTER_ASSET_CATALOG } from '../data/furnishingManifest';
 import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, modernSeatApproachLaneClear, modernSeatContactWaypoint, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
-import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
+import { g13SeatFirstCanalWallObb } from './g13SeatWallCollision';
+import { circleBoxPenetration, segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
 function actualFixture() {
   const prototype=makeG13ModernSofa();
@@ -125,9 +126,60 @@ test('max-min arc selector rejects fragile actual start and small variations, ac
 });
 
 
-for(const lateral of [false,true])test(lateral ? 'observed lateral overrun enters strict guard and returns safely' : 'actual near click has a short, robust, reversible ordinary-standing approach before contact',()=>{
+function firstCanalWallFixture(){
+  const wall=LOWER_GF_WALLS.find(w=>w.id==='ext_north_canal')!;
+  const opening=wall.openings![0],dx=wall.end[0]-wall.start[0],dz=wall.end[1]-wall.start[1],length=Math.hypot(dx,dz);
+  const group=new THREE.Group();group.name='Wall_ext_north_canal';group.position.set(wall.start[0],0,wall.start[1]);group.rotation.y=-Math.atan2(dz,dx);
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(length*(opening.t1-opening.t0),opening.bottomY-wall.baseY,wall.thicknessM));
+  mesh.position.set(length*(opening.t0+opening.t1)/2,(wall.baseY+opening.bottomY)/2,0);group.add(mesh);group.updateMatrixWorld(true);
+  const worldBounds=new THREE.Box3().setFromObject(mesh),c=worldBounds.getCenter(new THREE.Vector3()),size=worldBounds.getSize(new THREE.Vector3());
+  const aabb:WalkCollisionBox={id:'source-first-window-lower-aabb',cx:c.x,cz:c.z,hx:size.x/2,hz:size.z/2,minY:worldBounds.min.y,maxY:worldBounds.max.y};
+  const exact=g13SeatFirstCanalWallObb(mesh);assert.ok(exact);
+  const analytic=segmentCollisionBox(wall.id,...wall.start,...wall.end,wall.thicknessM!+.06);
+  return{mesh,group,aabb,exact,analytic};
+}
+
+test('recognized first lower canal masonry has exact OBB, fully covered by padded analytic wall; mismatch fails closed',()=>{
+  const f=firstCanalWallFixture();
+  assert.ok(Math.abs(f.aabb.cx-(-8.2365))<1e-5);
+  assert.ok(Math.abs(f.aabb.cz-(-2.5302490655))<1e-5);
+  assert.ok(Math.abs(f.aabb.hx-1.25460706655)<1e-5);
+  assert.ok(Math.abs(f.aabb.hz-.47306186708)<1e-5);
+  assert.ok(Math.abs(f.exact.hz-.15)<1e-5);
+  assert.ok(Math.abs(f.exact.rotY!-.2637612326)<1e-5);
+  // Decisive actual endpoint: duplicate AABB rejected a physically clear
+  // point that is outside the real box even at the unchanged .34m radius.
+  const x=-7.897008772898581,z=-1.7520530498194933;
+  assert.ok(circleBoxPenetration(x,z,.34,f.aabb)>.03);
+  assert.ok(circleBoxPenetration(x,z,.34,f.exact)<-.34);
+  assert.ok(circleBoxPenetration(x,z,.34,f.analytic)<-.31);
+  // Check every actual geometry vertex against source OBB and the padded
+  // continuous analytic wall, not a screen-space approximation.
+  const p=f.mesh.geometry.getAttribute('position');
+  for(let i=0;i<p.count;i++){
+    const v=new THREE.Vector3(p.getX(i),p.getY(i),p.getZ(i)).applyMatrix4(f.mesh.matrixWorld);
+    assert.ok(circleBoxPenetration(v.x,v.z,0,f.exact)>=-1e-6);
+    assert.ok(circleBoxPenetration(v.x,v.z,0,f.analytic)>=.029);
+  }
+  const angle=f.exact.rotY!,dir=[Math.sin(angle),Math.cos(angle)];
+  const near=(d:number):SeatPoint=>[f.exact.cx+dir[0]*d,.85,f.exact.cz+dir[1]*d];
+  const tangent=near(f.exact.hz+.34);
+  assert.ok(Math.abs(circleBoxPenetration(tangent[0],tangent[2],.34,f.exact))<1e-8);
+  const solid=near(f.exact.hz+.1),clear=near(f.exact.hz+.5);
+  assert.ok(circleBoxPenetration(solid[0],solid[2],.34,f.exact)>.23);
+  assert.equal(seatPathClear(clear,solid,[f.exact],-.7),false);
+  assert.equal(seatPathClear(solid,clear,[f.exact],-.7),false);
+  f.mesh.position.y+=.01;f.group.updateMatrixWorld(true);assert.equal(g13SeatFirstCanalWallObb(f.mesh),null);
+  f.mesh.position.y-=.01;f.mesh.scale.z=1.01;f.group.updateMatrixWorld(true);assert.equal(g13SeatFirstCanalWallObb(f.mesh),null);
+  f.mesh.scale.z=1;f.group.rotation.y+=.01;f.group.updateMatrixWorld(true);assert.equal(g13SeatFirstCanalWallObb(f.mesh),null);
+  f.mesh.geometry.dispose();
+});
+
+for(const mode of ['strict','lateral','wall-obb'])test(mode==='wall-obb'?'actual precise click: source wall OBB permits reversible route, duplicate AABB refuses it':mode==='lateral' ? 'observed lateral overrun enters strict guard and returns safely' : 'actual near click has a short, robust, reversible ordinary-standing approach before contact',()=>{
+  const lateral=mode!=='strict',wall=mode==='wall-obb'?firstCanalWallFixture():null;
   const f=actualFixture(),boxes=actualTableAndWalls();
-  const clicked:[number,number,number]=lateral?[-7.49,.85,-1.05]:[-7.58,.85,-.98];
+  if(wall)boxes.push(wall.exact);
+  const clicked:[number,number,number]=wall?[-7.512843880472182,.85,-1.0482466813257567]:lateral?[-7.49,.85,-1.05]:[-7.58,.85,-.98];
   const local=new THREE.Vector3().fromArray(clicked).applyMatrix4(f.inv).toArray();
   const strict=sofaSeatLocalPose(local,f.sofa);
   const seat=strict??modernSeatLateralIntent(local,f.sofa);
@@ -174,6 +226,17 @@ for(const lateral of [false,true])test(lateral ? 'observed lateral overrun enter
   assert.ok(seatPathClear(entry,waypoint,boxes,floor)&&seatPathClear(waypoint,entry,boxes,floor));
   assert.ok(seatContactSegmentClear(waypoint,target,boxes,floor)&&seatContactSegmentClear(target,waypoint,boxes,floor));
   assert.ok(calls.length>1);
+  if(wall){
+    const originalBoxes=boxes.map(b=>b===wall.exact?wall.aabb:b);
+    const originalStanding=standing.map(b=>b===wall.exact?wall.aabb:b);
+    assert.equal(chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,originalBoxes,originalStanding,floor,ordinary,lowerGfFloorYAt,lateral),null);
+    // A genuinely occupied approach remains refused; original obstacle
+    // policy applies both directions even with exact rotated geometry.
+    const block:WalkCollisionBox={id:'test-actual-blocker',cx:entry[0],cz:entry[2],hx:.2,hz:.2,minY:floor,maxY:floor+1};
+    assert.equal(modernSeatApproachLaneClear(clicked,entry,[...standing,block],floor,ordinary),false);
+    assert.equal(modernSeatApproachLaneClear(entry,clicked,[...standing,block],floor,ordinary),false);
+    wall.mesh.geometry.dispose();
+  }
   // A fresh reverse-route obstruction must stop the approach/return.
   assert.equal(modernSeatApproachLaneClear(clicked,entry,standing,floor,(a)=>Math.abs(a[0]-clicked[0])<1e-6),false);
   assert.equal(chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>false,lowerGfFloorYAt,lateral),null);

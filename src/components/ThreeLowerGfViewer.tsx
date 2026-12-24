@@ -1,3 +1,4 @@
+import { g13SeatFirstCanalWallObb } from '../utils/g13SeatWallCollision';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
@@ -1292,7 +1293,10 @@ export function ThreeLowerGfViewer({
         const size = b.getSize(new THREE.Vector3());
         if (size.x > 4 || size.z > 4 || size.y > 3) continue;
         const c = b.getCenter(new THREE.Vector3());
-        boxes.push({ id: obj.name, cx: c.x, cz: c.z, hx: size.x / 2, hz: size.z / 2, minY: b.min.y, maxY: b.max.y });
+        // Only the explicit G13 seating sweeps get the exact authored
+        // lower canal masonry OBB. Ordinary Walk boxes/rays are unchanged.
+        const preciseWall=seatEnabled&&currentPreset==='g13_lounge' ? g13SeatFirstCanalWallObb(obj) : null;
+        boxes.push(preciseWall??{ id: obj.name, cx: c.x, cz: c.z, hx: size.x / 2, hz: size.z / 2, minY: b.min.y, maxY: b.max.y });
       }
       return boxes;
     };
