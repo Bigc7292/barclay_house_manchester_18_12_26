@@ -73,7 +73,10 @@ export interface LowerGfDoorHandle {
   open: boolean;
 }
 
+import {createPointLightReservation, lowerGfDynamicPointLightSlots, type PointLightReservation} from './lowerGfLightReservation';
+
 export interface LowerGfSceneResources {
+  pointLightReservation?:PointLightReservation;
   root: THREE.Group;
   ceilingMesh: THREE.Group;
   doors: LowerGfDoorHandle[];
@@ -100,6 +103,7 @@ export interface LowerGfSceneResources {
 }
 
 export function buildLowerGfScene(options: {
+  reservePointLights?:boolean;
   isMobile: boolean;
   isSoftwareGl: boolean;
   maxAnisotropy: number;
@@ -161,6 +165,11 @@ export function buildLowerGfScene(options: {
     g13ShowerReview = false,
   } = options;
   const root = new THREE.Group();
+  let pointLightReservation:PointLightReservation|undefined;
+  if(options.reservePointLights){
+    try{pointLightReservation=createPointLightReservation(root,lowerGfDynamicPointLightSlots());}
+    catch{ /* Invalid catalog topology falls back to original lights. */ }
+  }
   root.name = 'LowerGroundFloor_CAD';
 
   const disposables = new Set<{ dispose: () => void }>();
@@ -2892,6 +2901,7 @@ export function buildLowerGfScene(options: {
                       };
                       applyTvChannelState(tvHandle, 'off');
                       tvHandles.push(tvHandle);
+                      pointLightReservation?.bind(tvHandle.id,bounceLight);
                     }
                     interactiveMeshes.push(propSlot);
                   } else if (dp.assetKey === 'bedside_lamp') {
@@ -2908,6 +2918,7 @@ export function buildLowerGfScene(options: {
                     track(lampHandle.bulbMat);
                     lampHandle.shadeMaterials.forEach((s) => track(s.mat));
                     lampHandles.push(lampHandle);
+                    pointLightReservation?.bind(lampHandle.id,lampHandle.light);
                     interactiveMeshes.push(propSlot);
                   }
                   onAsyncAssetLoaded?.();
@@ -3065,6 +3076,7 @@ export function buildLowerGfScene(options: {
       root.add(group);
       if(clipPlane)attachClipPlaneToRoot(group,clipPlane);
       lampHandles.push(handle);interactiveMeshes.push(group);
+      pointLightReservation?.bind(handle.id,handle.light);
       continue; // Wall-mounted replacement retains the same control ID; no floor obstacle.
     }
     const isPendant = extra.assetKey === 'dining_pendant';
@@ -3151,6 +3163,7 @@ export function buildLowerGfScene(options: {
           track(lampHandle.bulbMat);
           lampHandle.shadeMaterials.forEach((s) => track(s.mat));
           lampHandles.push(lampHandle);
+          pointLightReservation?.bind(lampHandle.id,lampHandle.light);
           interactiveMeshes.push(slotGroup);
         }
         onAsyncAssetLoaded?.();
@@ -3611,6 +3624,7 @@ export function buildLowerGfScene(options: {
 
   return {
     root,
+    pointLightReservation,
     ceilingMesh: ceilingGroup,
     doors,
     collidableMeshes,
@@ -3633,6 +3647,7 @@ export function buildLowerGfScene(options: {
     canalNormalTex,
     setWallTypeOverlay,
     dispose: () => {
+      pointLightReservation?.dispose();
       disposeMirrorReflectors(root);
       disposables.forEach((d) => d.dispose());
     },

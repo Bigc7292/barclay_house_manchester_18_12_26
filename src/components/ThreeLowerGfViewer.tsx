@@ -40,6 +40,8 @@ import {
   type WallTypeId,
 } from '../data/lowerGfPlan';
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
+import {scheduleBuildingCompile} from '../three/buildingCompile';
+import {lowerGfKhrCompileRequested,measureCompileDispatch} from '../three/lowerGfKhrCompile';
 import { g13GroundingReviewRequested } from '../three/g13Grounding';
 import { g13AssetPriorityReviewRequested } from '../three/g13AssetPriorityReview';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -337,6 +339,13 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
+      const compileAbort=new AbortController();
+      let compilePending=false,compileResizeDeferred=false;
+      const khrRequested=lowerGfKhrCompileRequested(window.location.search,{supported:true,isSoftwareGl,isMobile,overview:activePresetRef.current==='lgf_all'&&!walkModeRef.current});
+      const khrCompileTrial=khrRequested&&renderer.extensions.has('KHR_parallel_shader_compile');
+      const traceKhr=(name:string,duration?:number)=>{
+        if(import.meta.env.DEV&&khrCompileTrial)console.info('[LGF KHR]',name,duration);
+      };
       let clearAudioOnContextLoss = () => {};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
         () => sceneReady && !disposed,
@@ -364,6 +373,7 @@ export function ThreeLowerGfViewer({
       const onContextLost = (e: Event) => {
         e.preventDefault();
         clearAudioOnContextLoss();
+        if(compilePending){compileAbort.abort();compilePending=false;sceneReady=true;}
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
         }
@@ -371,6 +381,7 @@ export function ThreeLowerGfViewer({
       const onContextRestored = () => {
         if (!disposed) {
           setWebglError(null);
+          if(compileResizeDeferred){compileResizeDeferred=false;resize();}
           requestRenderWhenReady();
         }
       };
@@ -427,6 +438,7 @@ export function ThreeLowerGfViewer({
       g13AssetPriorityReviewRequested(window.location.href);
     let currentMainLightsOn = true;
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      reservePointLights:khrCompileTrial,
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
@@ -674,7 +686,11 @@ export function ThreeLowerGfViewer({
       // only while the orbit camera is actively moving. Restore a complete
       // reflection pass as soon as movement settles; walk views unchanged.
       const deferMirrors=overviewMirrorTrial&&firstDrawComplete&&isOverview&&!fp&&!flying&&now-lastOrbitChangeAt<140;
+      resources.pointLightReservation?.sync();
+      const drawStart=khrCompileTrial?performance.now():0;
+      if(khrCompileTrial&&!firstDrawComplete)traceKhr('first-render-start');
       withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera));
+      if(khrCompileTrial&&!firstDrawComplete){const end=performance.now();performance.measure('lgf-khr-first-render',{start:drawStart,end});traceKhr('first-render',end-drawStart);setReady(true);}
       firstDrawComplete=true;
       if(deferMirrors){
         if(mirrorRefreshTimer)window.clearTimeout(mirrorRefreshTimer);
@@ -1864,6 +1880,7 @@ export function ThreeLowerGfViewer({
 
     const resize = () => {
       if (!host || disposed) return;
+      if(compilePending){compileResizeDeferred=true;return;}
       const w = Math.max(1, host.clientWidth);
       const h = Math.max(1, host.clientHeight);
       renderer.setSize(w, h);
@@ -1972,6 +1989,7 @@ export function ThreeLowerGfViewer({
     };
 
     const cleanupScene = () => {
+      compileAbort.abort();
       if (cleaned) return;
       cleaned = true;
       cancelAnimationFrame(animFrameFly);
@@ -2013,6 +2031,22 @@ export function ThreeLowerGfViewer({
     resources.setWallTypeOverlay(showWallTypesRef.current);
     applyTimeOfDay(timeOfDayRef.current, solarHourRef.current);
 
+    if(khrCompileTrial&&resources.pointLightReservation?.active){
+      // Same initial visibility as the actual all-floor orbit. User actions can
+      // change camera/state during asynchronous polling; never recompile on click.
+      resources.ceilingMesh.visible=false;
+      resources.pointLightReservation.sync();
+      compilePending=true;
+      scheduleBuildingCompile({signal:compileAbort.signal,begin:()=>traceKhr('dispatch-start'),
+        compile:()=>measureCompileDispatch(()=>renderer.compileAsync(scene,camera),(name,start,end)=>{
+          if(compileAbort.signal.aborted)return;
+          performance.measure(name,{start,end});
+          traceKhr(name,end-start);
+          if(name==='lgf-khr-dispatch'&&end-start>200)traceKhr('dispatch-over-budget',end-start);
+        }),
+        finish:outcome=>{if(disposed)return;compilePending=false;performance.mark('lgf-khr-outcome-'+outcome);traceKhr('outcome-'+outcome);sceneReady=true;if(compileResizeDeferred){compileResizeDeferred=false;resize();}requestRender();}});
+      return;
+    }
     if (!isSoftwareGl) {
       try {
         renderer.compile(scene, camera);
@@ -2027,7 +2061,7 @@ export function ThreeLowerGfViewer({
     }
 
     sceneReady = true;
-    setReady(true);
+    if(!khrCompileTrial)setReady(true);
     requestRender();
     };
 
