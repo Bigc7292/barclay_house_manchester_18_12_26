@@ -1,0 +1,31 @@
+# G.13 handcrafted scatter cushion partial review
+
+**Partial visual research only; seat and back remain HOLD.** Exact base `7969ff1bb8d75d60ad97caf82e36a1812dde9bb2` stays the rollback. The preceding [sofa donor research](https://github.com/Bigc7292/barclay_house_manchester_18_12_26/blob/6f4de54ded3e9d5dfb4c2309bcaf09ac6b2bfb0d/docs/g13-sofa-physical-research-2026-12-25.md) and [closed sewn upholstery pilot](https://github.com/Bigc7292/barclay_house_manchester_18_12_26/blob/65e392983008371ec22528ce6c0e8d8247bc6bf2/docs/g13-sofa-sewn-pilot-2026-12-25.md) did not yield an acceptable replacement for the marked seat/back. This checkpoint changes only the two smaller decorative scatter cushions; it does **not** claim to solve the sofa request.
+
+## Scope and provenance
+
+New defaults-off flag `g13ArtisanScatterReview=1` requires exact raw `space=lowergf`, `unit=g13`, matching known canonical G.13 preset, and complete existing `g13ModernSofaReview=1&g13LinenReview=1&g13DarkLinenReview=1&g13SoftSofaReview=1&g13SculptedSofaReview=1`. Malformed, duplicated and wrong-unit flags fail closed. Remove the new flag to return to the prior exact model. Nothing changes in any other unit; no release.
+
+Original geometry: [Shapespark textiles assets](https://github.com/shapespark/shapespark-assets), handcrafted for web real-time rendering, [CC0 1.0 license](https://github.com/shapespark/shapespark-assets/blob/main/LICENSE), source commit `0e55e42306dfa8d173c134094e019dc7ceb65b36`. The original [textiles GLB](https://github.com/shapespark/shapespark-assets/blob/0e55e42306dfa8d173c134094e019dc7ceb65b36/shapespark-textiles-set/shapespark_textiles-set.glb) LFS pointer has SHA-256 `11c08cfe4680dbec460a3c4a24f8a476bad55ab7a48fcdf346851b9377f8898a`, 66,724,632 bytes. Only exact, successful HTTP 206 geometry ranges and the JSON header were read. No full original GLB, textures, photos, or unrelated geometry are included.
+
+| Slot | Original node / geometry | Source GLB byte range, inclusive | Range SHA-256 |
+|---|---|---|---|
+| Left | pillow_01, 1,064 vertices / 2,122 triangles | 9,472,372–9,519,151 | `198d2ab9a6e272f7f1d0c1b303a6a527d00665c4d2021faac1b2cdd2851a699d` |
+| Right | pillow_03, 1,060 vertices / 2,116 triangles | 5,194,872–5,241,487 | `3bb6b1021713b929c56f131bf825e6012924a35351f3900e6cba173f3c4c2bfc` |
+
+Derivative: exact source topology/index order, rigid PCA alignment and bbox centering, original UVs/normals. Positions packed as signed 16-bit at 1e-5 m (measured max quantization error < 5 micrometers per axis), normals packed as signed 16-bit/32767 then normalized, UV as unsigned 16-bit/65535 (max error < 7.6e-6), indices unsigned 16-bit lossless. Source arrays encoded as base64 in `src/three/g13ArtisanScatterData.ts` (88,125 bytes uncompressed source; SHA-256 `fda4ea45d5a37cee5011f27e08aa393c8c02294b0fb903b27c490825518d61bf`). No new network asset, but the code carries additional static encoded geometry; compressed bundle and startup impact are unmeasured. Decode happens only for the exact opt-in. Original source UV islands are retained and fitted global surface/UV area determines metric repeat for existing [Poly Haven rough linen](https://polyhaven.com/a/rough_linen) CC0 fabric maps. Physical tile size 0.270708 x 0.271300 m, existing same three textures/caches, no material alteration to the seat/back/arms/base.
+
+## Fit and interaction evidence
+
+The existing named soft scatter visuals and seam meshes remain in the exact original positions/geometry with the prior interactive-ray metadata and bounds; only their materials are hidden when both artist cushions prepare successfully. The new visible meshes are non-collidable, not additional interactive-ray targets, and excluded from the redundant seat-obstacle mesh collection. Their conservative bounds remain inside the old visible scatter bounds. Inspect/Measure targets use actual new visible geometry. The original collidable mesh list (8), all existing names/geometry/index/UV/visible flags, whole-sofa bounds, placement, seat pose and prior picking rays are preserved. A failed pair preparation leaves both old cushions, without a half-switch.
+
+| Slot | Local uniform scale | Existing raw-content coordinate position | Measured minimum seat / back / arm gap | Near seat / back samples (within 5 mm) |
+|---|---:|---|---|---|
+| Left | .48 | (-.68, .535774100, -.090835497) | 1.473 / 1.496 / 68.953 mm | 53 / 48 |
+| Right | .43 | (.68, .541353471, -.094868418) | 1.436 / 1.505 / 82.580 mm | 9 / 42 |
+
+These are fitted model dimensions, not surveyed furniture. Support test sampled every vertex and every triangle centroid with axis-directed rays to the actual *current tessellated visible* seat, back and arm surfaces. No sampled penetration below 1 mm tolerance; both cushions have support contact within 5 mm. Both conservative prior scatter bounds retained and no left/right overlap. Area-calibrated metric UVs passed total surface-area comparison. Material visibility keeps prior scatter/piping out of render while the old geometry stays in memory for unchanged ray/bounds behavior.
+
+Actual isolated neutral-material sofa A/B was generated from the real source model, with matched camera, lighting and verified CPU SwiftShader, not the apartment viewport or a fabricated marketing render. Only the two scatter visuals change; the artist shapes have noticeably more pointed and irregular fabric folds, but are relatively small/star-pointy, and the seat/back still look molded. This is not a complete visual pass. Visible mesh count 23→21 and visible triangles 42,240→37,486; retained prior ray/seam geometry means total instantiated triangles 48,120→52,358. No runtime performance gain is claimed. Private 1200 x 560 comparison image SHA-256 `e182c7af13b4efc545307d61887b0d251ed07429189cd5c6fc00aecd8c52034c` is not checked in.
+
+Source validation: 32/32 focused tests (new gate/fit/pick/Inspect/Measure and existing sofa, linen, sculpt, seat arc tests), ambient TypeScript noEmit with Vite and Google Maps types PASS. No full project build, live deployment, physical GPU benchmark, end-to-end apartment click or actual textured in-room render in this checkpoint. No new paid Patch render. Major cushion cloth modeling remains open; don't extrapolate scatter improvement to the requested whole sofa or release without review.

@@ -1,3 +1,4 @@
+import { g13ArtisanScatterRequested, isG13ArtisanScatterVisual } from '../three/g13ArtisanScatter';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
 import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
 import { g13SeatFirstCanalWallObb } from '../utils/g13SeatWallCollision';
@@ -409,6 +410,7 @@ export function ThreeLowerGfViewer({
       g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
       g13SoftSofaReview: g13SoftSofaRequested(window.location.search, activePresetRef.current),
       g13SculptedSofaReview: g13SculptedSofaRequested(window.location.search, activePresetRef.current),
+      g13ArtisanScatterReview: g13ArtisanScatterRequested(window.location.search, activePresetRef.current),
       g13PlasterReview: g13PlasterRequested(window.location.search, activePresetRef.current),
       g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current),
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current),
@@ -1370,7 +1372,7 @@ export function ThreeLowerGfViewer({
       // etc.) must not be crossed by the deliberate seat camera transition.
       resources.root.traverse(obj => {
         if (!/^(Furn_g13_|AssetSlot_g13_)/.test(obj.name) || (!includeSofa && isSofaObject(obj))) return;
-        obj.traverse(mesh => { if (mesh instanceof THREE.Mesh) meshBoxes.add(mesh); });
+        obj.traverse(mesh => { if (mesh instanceof THREE.Mesh && !isG13ArtisanScatterVisual(mesh)) meshBoxes.add(mesh); });
       });
       for (const obj of meshBoxes) {
         if ((!includeSofa && isSofaObject(obj)) || !isObjectVisible(obj)) continue;

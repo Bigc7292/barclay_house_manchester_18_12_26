@@ -1,3 +1,4 @@
+import { prepareG13ArtisanScatters, isG13ArtisanScatterVisual } from './g13ArtisanScatter';
 import { applyG13SoftMetricUv, makeG13SoftSeam, makeG13SoftShell, softSofaRole } from './g13SoftSofa';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -55,7 +56,7 @@ function createWeaveNormal() {
  * Fit the content (not the placement group) so seat local-space calculations
  * and furniture collision boxes remain in metres.
  */
-export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, softSofaReview = false, sculptedSofaReview = false): ModernSofaPrototype {
+export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, softSofaReview = false, sculptedSofaReview = false, artisanScatterReview = false): ModernSofaPrototype {
   const content = new THREE.Group();
   content.name = 'G13_ModernSofa_Provisional';
   const resources: Disposable[] = [];
@@ -155,6 +156,23 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, 
       content.add(seam);
       seams.push(seam);
     }
+    // Keep the previous soft scatter meshes and stitched edges as exact
+    // ray/bounds targets, only hide their material. The added artist meshes
+    // are purely decorative (not g13SoftVisual ray substitutes).
+    if (darkLinenReview && softSofaReview && sculptedSofaReview && artisanScatterReview) {
+      const artisan = prepareG13ArtisanScatters(content);
+      if (artisan) {
+        const hidden = track(new THREE.MeshBasicMaterial({visible:false,colorWrite:false,depthWrite:false,side:THREE.FrontSide}));
+        hidden.name = 'G13_ArtisanScatter_Original_RaycastOnly';
+        for (const {old,visual} of artisan) {
+          old.material = hidden; old.castShadow = old.receiveShadow = false;
+          const seam = seams.find(s=>s.name===old.name+'_Review_StitchedEdge');
+          if (seam) { seam.material=hidden; seam.castShadow=seam.receiveShadow=false; }
+          track(visual.geometry); upholstery.push(visual);
+        }
+        content.userData.g13ArtisanScatterReview = true;
+      }
+    }
     let applied = false;
     applyScannedLinen = (maps) => {
       if (applied) return true;
@@ -163,9 +181,9 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, 
         return img?.width === 1024 && img.height === 1026;
       };
       if (![maps.diffuse, maps.normal, maps.roughness].every(validImage) ||
-          upholstery.some(mesh => softShapes.has(mesh) ? !mesh.geometry.getAttribute('softMetricUv') : !linenMetricUvPlan(mesh))) return false;
+          upholstery.some(mesh => (softShapes.has(mesh)||isG13ArtisanScatterVisual(mesh)) ? !mesh.geometry.getAttribute('softMetricUv') : !linenMetricUvPlan(mesh))) return false;
       for (const mesh of upholstery) {
-        if (!(softShapes.has(mesh)?applyG13SoftMetricUv(mesh):applyLinenMetricUv(mesh))) return false;
+        if (!((softShapes.has(mesh)||isG13ArtisanScatterVisual(mesh))?applyG13SoftMetricUv(mesh):applyLinenMetricUv(mesh))) return false;
         if (mesh.name.startsWith('Sofa_Scatter_')) softenLinenScatter(mesh, mesh.name.endsWith('_L') ? -1 : 1);
       }
       for(const proxy of softScatterProxies)softenLinenScatter(proxy,proxy.name.endsWith('_L')?-1:1);

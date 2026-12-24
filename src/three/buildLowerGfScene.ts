@@ -110,6 +110,7 @@ export function buildLowerGfScene(options: {
   g13DarkLinenReview?: boolean;
   g13SoftSofaReview?: boolean;
   g13SculptedSofaReview?: boolean;
+  g13ArtisanScatterReview?: boolean;
   g13PlasterReview?: boolean;
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
@@ -135,6 +136,7 @@ export function buildLowerGfScene(options: {
     g13DarkLinenReview = false,
     g13SoftSofaReview = false,
     g13SculptedSofaReview = false,
+    g13ArtisanScatterReview = false,
     g13PlasterReview = false,
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
@@ -1754,7 +1756,7 @@ export function buildLowerGfScene(options: {
       // If geometry construction fails, leave existing procedural/donor path untouched.
     }
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
-      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview, g13SoftSofaReview, g13SculptedSofaReview);
+      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview, g13SoftSofaReview, g13SculptedSofaReview, g13ArtisanScatterReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
         const maps = {} as G13LinenMaps;
         let readyCount = 0;
