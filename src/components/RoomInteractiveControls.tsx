@@ -8,6 +8,7 @@ import {
 interface RoomInteractiveControlsProps {
   tvChannel: TvChannelId;
   extraControl?: ReactNode;
+  tvLocalAudioLabel?: string;
   lampsOn: boolean;
   mainLightsOn: boolean;
   curtainsOpen: boolean;
@@ -20,6 +21,7 @@ interface RoomInteractiveControlsProps {
 export function RoomInteractiveControls({
   tvChannel,
   extraControl,
+  tvLocalAudioLabel,
   lampsOn,
   mainLightsOn,
   curtainsOpen,
@@ -29,7 +31,7 @@ export function RoomInteractiveControls({
   onToggleCurtains,
 }: RoomInteractiveControlsProps) {
   const tvActive = tvChannel !== 'off';
-  const tvShort = TV_CHANNEL_SHORT_LABELS[tvChannel];
+  const tvShort = tvLocalAudioLabel ?? TV_CHANNEL_SHORT_LABELS[tvChannel];
 
   return (
     <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[calc(100vw-1.5rem)] sm:top-4 sm:left-5">
@@ -37,7 +39,7 @@ export function RoomInteractiveControls({
         <button
           type="button"
           onClick={onCycleTv}
-          title="Turn TV on or switch channels (or click any TV in 3D)"
+          title={tvLocalAudioLabel ? "Start or stop selected local TV audio" : "Turn TV on or switch channels (or click any TV in 3D)"}
           className={`flex items-center justify-center gap-1 border px-1.5 py-1 text-[10px] font-medium transition sm:px-2 sm:text-[11px] ${
             tvActive
               ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200'

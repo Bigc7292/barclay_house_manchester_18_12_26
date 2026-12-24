@@ -16,7 +16,17 @@ export function getTvChannelTexture(channel: Exclude<TvChannelId, 'off'>): THREE
   canvas.height = 288;
   const ctx = canvas.getContext('2d')!;
 
-  if (channel === 'ambient') {
+  if (channel === 'music') {
+    // Quiet on-screen indicator only: audio is supplied by the visitor.
+    ctx.fillStyle = '#111827';
+    ctx.fillRect(0, 0, 512, 288);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '600 27px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('LOCAL AUDIO', 256, 144);
+    ctx.font = '14px system-ui, sans-serif';
+    ctx.fillText('Music playback', 256, 175);
+  } else if (channel === 'ambient') {
     const grad = ctx.createLinearGradient(0, 0, 512, 288);
     grad.addColorStop(0, '#141e2e');
     grad.addColorStop(0.55, '#2b394d');

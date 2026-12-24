@@ -1,5 +1,6 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
+import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
 import { canUseG13Seat, g13SeatRequested, seatPathClear, sofaSeatLocalPose, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
@@ -110,6 +111,8 @@ export function ThreeLowerGfViewer({
   const [webglError, setWebglError] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
   const [doorHint, setDoorHint] = useState<string | null>(null);
+  const [audioState, setAudioState] = useState<LocalAudioState>('empty');
+  const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search);
   const [seatPhase, setSeatPhase] = useState<SeatPhase>('standing');
   const seatEnabled = g13SeatRequested(typeof window === 'undefined' ? '' : window.location.search);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
@@ -181,6 +184,8 @@ export function ThreeLowerGfViewer({
     cycleActiveTv: () => void;
     toggleSeat: () => void;
     exitSeatForTool: () => void;
+    selectLocalTvAudio: (file: File) => void;
+    clearLocalTvAudio: () => void;
     toggleActiveLamps: () => void;
     toggleMainLights: () => void;
     toggleCurtains: () => void;
@@ -204,6 +209,7 @@ export function ThreeLowerGfViewer({
 
     setReady(false);
     setSeatPhase('standing');
+    setAudioState('empty');
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -270,6 +276,7 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
+      let clearAudioOnContextLoss = () => {};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
         () => sceneReady && !disposed,
         () => requestRender()
@@ -295,6 +302,7 @@ export function ThreeLowerGfViewer({
 
       const onContextLost = (e: Event) => {
         e.preventDefault();
+        clearAudioOnContextLoss();
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
         }
@@ -849,6 +857,7 @@ export function ThreeLowerGfViewer({
 
     const applyPreset = (k: LowerGfPresetKey) => {
       if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
+      if (localAudioEnabled && k !== 'g13_lounge') localTvAudio.clear();
       currentPreset = k;
       syncInteractiveUi();
       const v = LOWER_GF_PRESETS[k];
@@ -921,6 +930,7 @@ export function ThreeLowerGfViewer({
                 ? 'g11_overview'
                 : 'lgf_all';
         if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
+        if (localAudioEnabled) localTvAudio.clear();
         currentPreset = unitOverview;
         callbacksRef.current.onActivePresetChange?.(unitOverview);
         exitFP(true);
@@ -972,7 +982,33 @@ export function ThreeLowerGfViewer({
       setCurtainsOpen(curtains.length ? curtains.some((c) => c.open) : true);
     };
 
+    const useLocalTv = () => localAudioEnabled && currentPreset === 'g13_lounge' && fp;
+    const localTvAudio = createLocalTvAudio({
+      createPlayer: () => new Audio(),
+      createUrl: file => URL.createObjectURL(file),
+      revokeUrl: url => URL.revokeObjectURL(url),
+      onState: state => {
+        if (disposed) return;
+        setAudioState(state);
+        const channel = state === 'playing' ? 'music' : 'off';
+        for (const tv of resources.tvHandles) {
+          if (tv.unitId === 'g13' && tv.channel !== channel) applyTvChannelState(tv, channel);
+        }
+        syncInteractiveUi();
+        requestRender();
+        if (state === 'error') showHint('Local audio unavailable. Choose a supported audio file you are authorized to play.');
+      },
+    });
+    clearAudioOnContextLoss = () => { if (localAudioEnabled) localTvAudio.clear(); };
+    const toggleLocalTvAudio = () => {
+      if (localTvAudio.getState() === 'empty' || localTvAudio.getState() === 'error') {
+        showHint('Choose an authorized local audio file before playing TV music.');
+        return;
+      }
+      void localTvAudio.toggle();
+    };
     const cycleActiveTv = () => {
+      if (useLocalTv()) { toggleLocalTvAudio(); return; }
       const activeUnit = resolveLowerGfUnitAtX(
         fp ? camera.position.x : controls.target.x,
         currentPreset
@@ -1070,6 +1106,7 @@ export function ThreeLowerGfViewer({
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
           resources.tvHandles[0];
         if (tv) {
+          if (useLocalTv() && tv.unitId === 'g13') { toggleLocalTvAudio(); return true; }
           const nextCh = nextTvChannel(tv.channel);
           applyTvChannelState(tv, nextCh);
           syncInteractiveUi();
@@ -1493,6 +1530,8 @@ export function ThreeLowerGfViewer({
       cycleActiveTv,
       toggleSeat,
       exitSeatForTool,
+      selectLocalTvAudio: file => { if (useLocalTv()) localTvAudio.select(file); },
+      clearLocalTvAudio: () => { if (useLocalTv()) localTvAudio.clear(); },
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
@@ -1560,6 +1599,7 @@ export function ThreeLowerGfViewer({
 
       scene.remove(measureTool.group);
       measureTool.dispose();
+      if (localAudioEnabled) localTvAudio.clear();
       resources.dispose();
       envTarget.dispose();
       controls.dispose();
@@ -1877,7 +1917,10 @@ export function ThreeLowerGfViewer({
           onToggleLamps={() => sceneApiRef.current?.toggleActiveLamps()}
           onToggleMainLights={() => sceneApiRef.current?.toggleMainLights()}
           onToggleCurtains={() => sceneApiRef.current?.toggleCurtains()}
-          extraControl={seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
+          tvLocalAudioLabel={localAudioEnabled && walkMode && activePreset === 'g13_lounge'
+            ? audioState === 'playing' ? 'Music On' : audioState === 'starting' ? 'Starting...' : 'Music Off'
+            : undefined}
+          extraControl={<>{seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
             <button type="button"
               aria-label={seatPhase === 'seated' ? 'Stand from sofa' : 'Sit on sofa'}
               disabled={seatPhase === 'sitting' || seatPhase === 'rising'}
@@ -1886,6 +1929,23 @@ export function ThreeLowerGfViewer({
               {seatPhase === 'seated' ? 'Stand from sofa' : seatPhase === 'sitting' ? 'Sitting...' : seatPhase === 'rising' ? 'Standing...' : 'Sit on sofa'}
             </button>
           ) : undefined}
+          {localAudioEnabled && walkMode && activePreset === 'g13_lounge' && (
+            <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-zinc-200">
+              <label className="flex min-h-[44px] cursor-pointer items-center rounded border border-zinc-600 px-2 focus-within:ring-2 focus-within:ring-cyan-400">
+                Choose local audio
+                <input type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" className="sr-only"
+                  aria-label="Choose authorized local audio for TV"
+                  onChange={e => {
+                    const file = e.currentTarget.files?.[0];
+                    if (file) sceneApiRef.current?.selectLocalTvAudio(file);
+                    e.currentTarget.value = '';
+                  }} />
+              </label>
+              <span role="status">{audioState === 'empty' ? 'No track' : audioState === 'ready' ? 'Track ready' : audioState === 'error' ? 'Unable to play' : audioState === 'playing' ? 'Playing' : 'Starting'}</span>
+              {audioState !== 'empty' && <button type="button" className="min-h-[44px] px-2 text-zinc-200 underline"
+                onClick={() => sceneApiRef.current?.clearLocalTvAudio()}>Clear audio</button>}
+            </div>
+          )}</>}
         />
       )}
 

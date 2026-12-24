@@ -1,9 +1,10 @@
-export type TvChannelId = 'off' | 'ambient' | 'canal' | 'weather';
+export type TvChannelId = 'off' | 'ambient' | 'canal' | 'weather' | 'music';
 
 export const TV_CHANNEL_ORDER: readonly TvChannelId[] = ['off', 'ambient', 'canal', 'weather'];
 
 export const TV_CHANNEL_LABELS: Record<TvChannelId, string> = {
   off: 'Off (Standby)',
+  music: 'Local audio',
   ambient: 'Ch 1 · Gallery Warm',
   canal: 'Ch 2 · Rochdale Canal',
   weather: 'Ch 3 · Barclay M1 5NG',
@@ -11,6 +12,7 @@ export const TV_CHANNEL_LABELS: Record<TvChannelId, string> = {
 
 export const TV_CHANNEL_SHORT_LABELS: Record<TvChannelId, string> = {
   off: 'Off',
+  music: 'Music',
   ambient: 'Ch 1',
   canal: 'Ch 2',
   weather: 'Ch 3',
