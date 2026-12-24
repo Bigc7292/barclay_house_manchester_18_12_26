@@ -3,6 +3,7 @@ import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {twoBedDockLayoutRequested,twoBedDockClearance} from './utils/twoBedDockLayout';
 import {lowerGfDockLayoutRequested,lowerGfDockClearance} from './utils/lowerGfDockLayout';
+import {INTERIOR_HUD_RESET_EVENT,interiorHudRequested,interiorHudShortcutAllowed} from './utils/interiorHud';
 import {googleRouteFor} from './utils/routeDisplay';
 import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -271,6 +272,39 @@ export default function App() {
 
   // Guided Building Tour & Share Toast state
   const [tourActive, setTourActive] = useState(false);
+  const [interiorHudEnabled] = useState(()=>interiorHudRequested(location.search));
+  const canHideInteriorHud = interiorHudEnabled && viewMode!=='map3d' && !exterior && !tourActive && !clear;
+  const [hideInteriorHud, setHideInteriorHud] = useState(false);
+  const interiorHudHidden = canHideInteriorHud && hideInteriorHud;
+  const hideHudButtonRef = useRef<HTMLButtonElement>(null);
+  const showHudButtonRef = useRef<HTMLButtonElement>(null);
+  const moveHudFocusRef = useRef(false);
+  const isInteriorDialogOpen = lgfPlanOpen || twoBedPlanOpen || spacesDrawerOpen;
+  const toggleInteriorHud = useCallback(()=>{
+    if(!canHideInteriorHud || (!interiorHudHidden&&(isInteriorDialogOpen||document.querySelector('[role="dialog"]'))))return;
+    moveHudFocusRef.current = true;
+    setHideInteriorHud(hidden=>!hidden);
+  },[canHideInteriorHud,isInteriorDialogOpen,interiorHudHidden]);
+  useEffect(()=>{
+    if(!canHideInteriorHud){setHideInteriorHud(false);moveHudFocusRef.current=false;}
+  },[canHideInteriorHud]);
+  useEffect(()=>{
+    if(!canHideInteriorHud)return;
+    const onKey=(e:KeyboardEvent)=>{
+      const target=e.target;
+      const editing=target instanceof Element && !!target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');
+      if(!interiorHudShortcutAllowed(e,editing,(!interiorHudHidden&&isInteriorDialogOpen)||!!document.querySelector('[role="dialog"]')))return;
+      e.preventDefault();e.stopPropagation();toggleInteriorHud();
+    };
+    window.addEventListener('keydown',onKey,true);
+    return ()=>window.removeEventListener('keydown',onKey,true);
+  },[canHideInteriorHud,isInteriorDialogOpen,interiorHudHidden,toggleInteriorHud]);
+  useLayoutEffect(()=>{
+    if(!moveHudFocusRef.current)return;
+    moveHudFocusRef.current=false;
+    window.dispatchEvent(new Event(INTERIOR_HUD_RESET_EVENT));
+    if(interiorHudHidden||!document.querySelector('[role="dialog"]'))(interiorHudHidden?showHudButtonRef:hideHudButtonRef).current?.focus({preventScroll:true});
+  },[interiorHudHidden]);
   const [professional,setProfessional] = useState(params.get('mode')==='pro' || initialUrlState.showWallTypes || sectionPanelOpen);
   const experience = viewModeFor(tourActive,professional);
   const tourFullscreen = useRef(false);
@@ -324,22 +358,22 @@ export default function App() {
   const [infoOpen, setInfoOpen] = useState(false);
   useLayoutEffect(()=>{
     const main=mainViewportRef.current,dock=mapDockRef.current;
-    if(!main||!dock||!twoBedDockLayout||!walkMode||tourActive||clear)return;
+    if(!main||!dock||!twoBedDockLayout||!walkMode||tourActive||clear||interiorHudHidden)return;
     const update=()=> main.style.setProperty('--two-bed-dock-clearance',twoBedDockClearance(main.getBoundingClientRect().bottom,dock.getBoundingClientRect().top)+'px');
     const observer=new ResizeObserver(update);observer.observe(main);observer.observe(dock);update();
     return ()=>{observer.disconnect();main.style.removeProperty('--two-bed-dock-clearance');};
-  },[twoBedDockLayout,walkMode,dockOpen,tourActive,clear]);
+  },[twoBedDockLayout,walkMode,dockOpen,tourActive,clear,interiorHudHidden]);
 
   // Independent Lower GF canary. Measure the rendered dock after wrapping/scroll caps;
   // keep the joystick's original stacking and pointer handling unchanged.
   useLayoutEffect(()=>{
     const main=mainViewportRef.current,dock=mapDockRef.current;
-    if(!main||!dock||!lowerGfDockLayout||!lgfWalkMode||tourActive||clear)return;
+    if(!main||!dock||!lowerGfDockLayout||!lgfWalkMode||tourActive||clear||interiorHudHidden)return;
     const update=()=> main.style.setProperty('--lower-gf-dock-clearance',lowerGfDockClearance(main.getBoundingClientRect().bottom,dock.getBoundingClientRect().top)+'px');
     const observer=new ResizeObserver(update);
     observer.observe(main);observer.observe(dock);window.addEventListener('resize',update);update();
     return ()=>{observer.disconnect();window.removeEventListener('resize',update);main.style.removeProperty('--lower-gf-dock-clearance');};
-  },[lowerGfDockLayout,lgfWalkMode,dockOpen,tourActive,clear]);
+  },[lowerGfDockLayout,lgfWalkMode,dockOpen,tourActive,clear,interiorHudHidden]);
 
   const selectedLandmark = useMemo(
     () =>
@@ -884,7 +918,7 @@ export default function App() {
       )}
 
       {/* Top Architectural Header Bar — ultra-slim single row on mobile phones */}
-      {!clear && !tourActive && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
+      {!clear && !tourActive && !interiorHudHidden && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
         <div className="hidden min-w-0 items-center gap-2 sm:flex sm:gap-3">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-amber-500/40 bg-amber-500/10 text-amber-300 sm:h-7 sm:w-7">
             <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -1069,6 +1103,15 @@ export default function App() {
             <span className="hidden lg:inline">{shareCopied ? 'Copied' : 'Share'}</span>
           </button>
 
+          {canHideInteriorHud && <button
+            ref={hideHudButtonRef}
+            type="button"
+            onClick={toggleInteriorHud}
+            aria-label="Hide interior controls"
+            aria-keyshortcuts="H"
+            title="Hide interior controls (H)"
+            className="flex h-7 w-7 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-amber-400 hover:text-white sm:h-8 sm:w-8"
+          ><EyeOff className="h-3.5 w-3.5 sm:h-4 sm:w-4" /></button>}
           <button
             type="button"
             onClick={() => {
@@ -1089,7 +1132,7 @@ export default function App() {
       </header>}
 
       {/* Main 3D Viewport */}
-      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} data-lower-gf-dock-layout={lowerGfDockLayout?'true':undefined} data-lower-gf-walk={lowerGfDockLayout&&lgfWalkMode?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
+      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} data-lower-gf-dock-layout={lowerGfDockLayout?'true':undefined} data-lower-gf-walk={lowerGfDockLayout&&lgfWalkMode?'true':undefined} data-interior-hud-hidden={interiorHudHidden?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
         <section className={tourActive?'absolute inset-0 [&_canvas]:pointer-events-none [&_div[data-scene-ready=true]>:not(:first-child)]:hidden':'absolute inset-0'}>
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
         {exterior ? (
@@ -1126,6 +1169,8 @@ export default function App() {
             activePreset={intPreset}
             presetNonce={presetNonce}
             walkMode={walkMode}
+            hudControlsEnabled={canHideInteriorHud}
+            hudHidden={interiorHudHidden}
             measureMode={measureMode}
             inspectMode={inspectMode}
             sectionPanelOpen={sectionPanelOpen}
@@ -1146,6 +1191,8 @@ export default function App() {
             activePreset={lgfPreset}
             presetNonce={lgfPresetNonce}
             walkMode={lgfWalkMode}
+            hudControlsEnabled={canHideInteriorHud}
+            hudHidden={interiorHudHidden}
             measureMode={measureMode}
             inspectMode={inspectMode}
             sectionPanelOpen={sectionPanelOpen}
@@ -1166,7 +1213,15 @@ export default function App() {
         )}
 
         </Suspense></section>
-        {clear ? <button className="absolute top-3 right-3 z-40 rounded bg-zinc-950/70 p-2 text-xs text-white" onClick={()=>{setClear(false);setDockOpen(true)}}>Show controls</button> : <>
+        {interiorHudHidden ? <button
+          ref={showHudButtonRef}
+          type="button"
+          onClick={toggleInteriorHud}
+          aria-label="Show interior controls"
+          aria-keyshortcuts="H"
+          title="Show interior controls (H)"
+          className="interior-hud-restore absolute z-40 flex h-9 w-9 items-center justify-center rounded border border-zinc-500/70 bg-zinc-950/65 text-white opacity-80 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-amber-400"
+        ><Eye className="h-4 w-4" /></button> : clear ? <button className="absolute top-3 right-3 z-40 rounded bg-zinc-950/70 p-2 text-xs text-white" onClick={()=>{setClear(false);setDockOpen(true)}}>Show controls</button> : <>
         {!tourActive && !exterior && viewMode==='map3d' && !guideOpen && (
           <button type="button" data-testid="street-level-toggle"
             aria-pressed={extPreset==='eye'} title="Switch between pedestrian height and the aerial overview"

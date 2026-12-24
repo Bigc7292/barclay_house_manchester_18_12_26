@@ -1,0 +1,11 @@
+# Interior clean view controls review
+
+Base: eb003360e68202f0273604b833457f68f1d651ea. Independent opt-in: append &interiorHud=1 to either interior route. Absent, =0, malformed and duplicate values leave the existing controls unchanged. Building/Maps Clear behavior untouched; no material, furniture, rendering asset or camera-preset changes.
+
+- Eye-off button in header, plus plain H outside editable elements, dialogs and tours. Clean view removes header, dock, drawers, guidance, labels, room controls, Walk and mini-map overlays. The viewer remains mounted and interactive with the same pose, route, mode and object settings; only projection aspect changes when the header disappears. Discreet upper-right eye button and H restore previous expanded/collapsed states, with focus on the corresponding button.
+- The Room strip and Walk controls can retract independently (mini-map and dock already had collapse controls). Hide HUD preserves those states. H isn't intercepted while entering text or using a modal.
+- No movement carried through Hide/Show: dedicated input reset releases tracked scene pointer captures, keys, joystick/turn vectors and inertial velocity; repeated held keydown ignored until release or a fresh physical press. Hidden Walk UI unmounts pointer handlers; fresh Walk keyboard/canvas input remains possible in clean view.
+- Measurement visuals are hidden without deleting measurements, toggling mode or cancelling a draft. While clean-hidden, measurement/inspection taps and keyboard mode shortcuts do not create or mutate hidden tool results. Loading or unavailable-renderer fallback content remains readable and the restore button remains usable.
+- Seat/audio review and other Room affordances must be nested in the same Room collapse group; hide does not change audio/seat/object state.
+
+Acceptance HOLD until actual browser pass: matched screenshots on G13 and typical, mobile 390x844, desktop 1440x900, short landscape; show one discreet restore control and no other overlays, same canvas node and unchanged view matrix/route, restore previous room/dock/walk/mini-map configuration, H and touch restoration, held input no drift after hide, no exceptions. Use trusted input and actual hardware, no Maps calls. Check flag 0 rollback and plan dialog H non-interception; physical-phone safe-area verification separate.
