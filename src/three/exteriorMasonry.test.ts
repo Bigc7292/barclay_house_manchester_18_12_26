@@ -9,7 +9,7 @@ test('daylight only softens exterior stone and faience, with exact Night restora
   const originals = ['MAT_Facade_Limestone', 'MAT_Arch_Rustication', 'Portland_stone.001',
     'Portland stone carved entrance relief', 'Burmantofts_white_glazed_faience.001',
     'Dressed stone courses.001', 'F04 carved faience',
-    'MAT_Canal_Render', 'Glass_dark', 'MAT_Mullions_DarkSteel', 'Roof.001', 'BH_Joint_Cavity_Test'];
+    'MAT_Canal_Render', 'Concrete_block', 'Concrete_block.001', 'Inferred painted masonry reveal', 'Glass_dark', 'MAT_Mullions_DarkSteel', 'Roof.001', 'BH_Joint_Cavity_Test'];
   const albedo = new Texture();
   const normal = new Texture();
   const base = new Color(0.68, 0.61, 0.57);
@@ -19,24 +19,34 @@ test('daylight only softens exterior stone and faience, with exact Night restora
   mesh.add(new Mesh(geometry, materials));
   mesh.add(new Mesh(geometry, materials[0]));
   const captured = captureExteriorMasonry(mesh);
-  assert.equal(captured.size, 7);
+  assert.equal(captured.size, 11);
   const samples = new Set<number>();
   for (const time of ['morning', 'noon', 'golden'] as const) {
     setExteriorMasonryTime(captured, time);
     samples.add(materials[0].color.r);
-    for (const material of materials.slice(0, 7)) {
+    for (const material of materials.slice(0, 11)) {
       assert.ok(material.color.r < base.r && material.color.r > base.r * 0.25);
       assert.equal(material.map, albedo);
       assert.equal(material.normalMap, normal);
       assert.equal(material.roughness, 0.78);
     }
-    for (const material of materials.slice(7)) assert.ok(material.color.equals(base));
+    for (const material of materials.slice(11)) assert.ok(material.color.equals(base));
   }
   assert.equal(samples.size, 3);
   setExteriorMasonryTime(captured, 'noon');
   setExteriorMasonryTime(captured, 'noon');
   assert.equal(materials[0].color.r, base.r * 0.31);
   assert.equal(materials[4].color.r, base.r * 0.35);
+  // Canal render: separate darker/warmer tint than side/rear render.
+  assert.equal(materials[7].color.r, base.r * 0.76);
+  assert.equal(materials[7].color.g, base.g * 0.67);
+  assert.equal(materials[7].color.b, base.b * 0.54);
+  // Render walls: warm stone-grey tint only, texture/roughness preserved.
+  for (const material of materials.slice(8, 11)) {
+    assert.equal(material.color.r, base.r * 0.78);
+    assert.equal(material.color.g, base.g * 0.74);
+    assert.equal(material.color.b, base.b * 0.66);
+  }
   setExteriorMasonryTime(captured, 'night');
   for (const material of materials) assert.ok(material.color.equals(base));
 });

@@ -5,12 +5,18 @@ import type { TimeOfDayKey } from '../data/barclayGeo';
 
 // Diffuse-only in linear colour space. Keep Night exactly as approved; daylight
 // stays daytime with its existing sun, sky, shadows, reflections and doorway light.
-type MasonryKind = 'limestone' | 'faience';
-const baseColorScale: Record<TimeOfDayKey, Record<MasonryKind, number>> = {
-  morning: { limestone: 0.37, faience: 0.41 },
-  noon: { limestone: 0.31, faience: 0.35 },
-  golden: { limestone: 0.35, faience: 0.39 },
-  night: { limestone: 1, faience: 1 },
+type MasonryKind = 'limestone' | 'faience' | 'render' | 'canal';
+// Render (side/rear white walls): same material/texture, warm stone-grey
+// tint only (Colin-approved 2026-12-24, photos show grey-beige near stone,
+// model read bright white). Canal render is separate: darker/warmer again.
+// Linear RGB scale; Night exact restoration for both.
+const renderTint: [number, number, number] = [0.78, 0.74, 0.66];
+const canalTint: [number, number, number] = [0.76, 0.67, 0.54];
+const baseColorScale: Record<TimeOfDayKey, Record<MasonryKind, number | [number, number, number]>> = {
+  morning: { limestone: 0.37, faience: 0.41, render: renderTint, canal: canalTint },
+  noon: { limestone: 0.31, faience: 0.35, render: renderTint, canal: canalTint },
+  golden: { limestone: 0.35, faience: 0.39, render: renderTint, canal: canalTint },
+  night: { limestone: 1, faience: 1, render: 1, canal: 1 },
 };
 type MasonryColor = { original: Color; kind: MasonryKind };
 type MasonryColors = ReadonlyMap<MeshStandardMaterial, MasonryColor>;
@@ -18,6 +24,8 @@ type MasonryColors = ReadonlyMap<MeshStandardMaterial, MasonryColor>;
 function facadeMasonry(name: string): MasonryKind | undefined {
   if (/^(Burmantofts[ _]|F04 carved faience$)/.test(name)) return 'faience';
   if (/^(MAT_Arch_Rustication$|MAT_Facade_Limestone$|Portland[ _]stone\b|Dressed stone courses\b)/.test(name)) return 'limestone';
+  if (/^MAT_Canal_Render$/.test(name)) return 'canal';
+  if (/^(Inferred painted masonry reveal$|Concrete_block(?:\.001)?$)/.test(name)) return 'render';
 }
 // Fixture-only exact-name lower west course correction. Measured same-view world-y
 // swatches, no global light changes; max combined Noon diffuse scalar < .68.
@@ -96,7 +104,9 @@ export function setExteriorMasonryTime(materials: MasonryColors, time: TimeOfDay
   const scale = baseColorScale[time];
   // Apply against the captured colour to avoid drift when switching presets.
   for (const [material, { original, kind }] of materials) {
-    material.color.copy(original).multiplyScalar(scale[kind]);
+    const gain = scale[kind];
+    if (Array.isArray(gain)) material.color.setRGB(original.r * gain[0], original.g * gain[1], original.b * gain[2]);
+    else material.color.copy(original).multiplyScalar(gain);
     setNewOwnerNoon(material,time==='noon');
     const red = redIndexGains.get(material);
     if(time === 'noon' && red) material.color.setRGB(material.color.r*red[0],material.color.g*red[1],material.color.b*red[2]);
