@@ -71,5 +71,5 @@ test('verified asset bytes and source integration narrowly gates original donor'
   assert.match(scene,/if \(useG13CoffeeStyle\(f.id, g13CoffeeStyleReview\)\)/);
   assert.match(scene,/coreRule && !useG13ModernSofa\(furn.id, g13ModernSofaReview\) && !useG13CoffeeStyle\(furn.id, g13CoffeeStyleReview\)/);
   assert.match(viewer,/g13CoffeeStyleRequested\(window.location.search, activePresetRef.current\)/);
-  assert.match(viewer,/Furn_g13_\|AssetSlot_g13_/);
+  assert.ok(viewer.includes("obj.name.startsWith('Furn_'+unit+'_')||obj.name.startsWith('AssetSlot_'+unit+'_')"));
 });
