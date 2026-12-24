@@ -59,3 +59,48 @@ Before a release recommendation:
 3. If practical, repeat AB and BA, with independent browser launches, identical instrumentation, and recorded resource contention; compare medians, across orderings, for readiness, resource completion and controls. A one-pair order effect is not sufficient.
 4. Require asset and visual parity and trusted control-state success on each arm. Investigate any recurring room-switch regression, and independently check real-device mobile input before considering promotion.
 5. Keep the feature opt-in and retain the exact previously reviewed default path. No production deployment is made or implied by this record.
+
+## Reverse-order bounded repeat (2026-12-24)
+
+**Result: HOLD. The observed first-pair speed advantage is not reproducible across order.**
+
+The same exact integrated build, entry, 144 path locks, browser viewport and original terminal gate were reused, this time with the priority-on arm first and priority-off arm second. Only the order and order-independent cross-arm matrix check were changed. Separate fresh browser contexts remained in one Chrome process. No new source build, asset changes, external requests or production deployment.
+
+Reverse evidence report SHA-256: `352b5b7283b6a91fe9cbf475c81554c45335416e97a9b41ebfa99c4cc00aa8c8`. Raw images and report are not stored in the repository.
+
+| Metric | Priority on (first) | Priority off (second) |
+| --- | ---: | ---: |
+| First main-framebuffer draw | 3.606 s | 1.844 s |
+| Ready marker plus observed draw | 3.942 s | 2.248 s |
+| First-ready screenshot completed | 13.240 s | 2.899 s |
+| Last required asset response ended | 45.563 s | 10.977 s |
+| Stable terminal gate reached | 70.123 s | HOLD |
+| Terminal screenshot completed | 70.787 s | Not reached |
+| Required complete HTTP 200 assets | 144/144 | 144/144 |
+| Required asset decoded bytes | 45,867,610 | 45,867,610 |
+| Required asset transfer bytes | 45,910,810 | 45,910,810 |
+| Missing/mismatched/incomplete/unexpected assets at final check | 0 | 0 |
+| Pending asset requests at final check | 0 | 0 |
+| Long tasks during recorded readiness window | 14 | 14 |
+| Total duration of those long tasks | 67,013 ms | 9,744 ms |
+| Maximum long task duration | 22,112 ms | 1,702 ms |
+
+Long-task windows are unequal (priority-on through successful terminal, priority-off through bounded final sample); these totals are descriptive only. All 144 expected decoded and transfer byte sizes match per path. Both arms completed the required HTTP 200 assets; no local errors, missing/mismatched assets, unexpected assets or pending requests were measured. The only deliberate external request block in each arm was a font. No map, native-scene, or paid calls occurred.
+
+### Why neither arm passed the full acceptance sequence
+
+- Priority-on reached its asset/stable-camera terminal and captured that screenshot. Trusted Next Kitchen input produced the expected route and subsequent draw in 465 ms, but the subsequent screenshot timed out at the existing 15 s limit. Return Lounge and Exit Walk were not reached; screenshot delay does not establish the route handler failed.
+- Priority-off reached the ready marker and completed all required assets by 10.977 s. The last observed draw was at 12.569 s. At the bounded final sample (92.727 s), asset quiet time was 81.676 s, no work was pending, and the expected walk/living-room route and captured view matrix remained consistent. However, the original terminal gate required ongoing draw progress between its polling samples. It did not qualify, and control and terminal screenshot steps were not reached. The reason a later draw was absent was not established; an on-demand renderer can legitimately cease continuous drawing when stable. This is not proof of a rendering defect or a missing asset.
+- Reverse candidate terminal versus reverse baseline last-view matrix: maximum absolute delta 0. Prior and reverse candidate terminal matrices also match exactly. The candidate terminal image repeat differs at 24,865 of 1,156,000 pixels (2.15%), of which 2,149 differ by more than 5 in any RGB channel; mean absolute error is 0.044/255. Changed pixels are in the glazing reflection region, bounded by (486,311)-(1252,479). This is candidate repeat evidence, not a matched reverse baseline-versus-candidate terminal screenshot.
+
+### Interpretation and next gate
+
+Both ordered runs show faster initial readiness and resource completion for the arm run second, regardless of the feature flag. The first observed large difference is therefore likely sensitive to order, warm caches, shared browser/GPU process state, or resource contention; the data does not isolate a causal performance improvement.
+
+Do not promote the priority feature on this evidence. Before considering a further bounded experiment:
+
+1. Make the terminal criterion compatible with on-demand rendering: accept a verified final draw after the last required resource response, with stable expected route and camera and a quiet interval, rather than requiring later continuous draws. Still require the actual terminal screenshot and compare matched asset identities and view matrices. Record any genuine demand or diagnostic redraw distinctly; do not fabricate renderer activity.
+2. Use independent browser launches with controlled and documented cache conditions, alternate AB and BA, limit background contention, and retest the same trusted controls. An unqualified arm must remain HOLD, never substituted as a numerical terminal time.
+3. Qualify physical-device/mobile and cross-room behavior independently; retain the previously reviewed default path and opt-in flag unless real repeatable improvements justify release.
+
+No FPS, production speed, user-facing photorealism, or interaction parity claim is made from the reverse pair. Release status stays HOLD.
