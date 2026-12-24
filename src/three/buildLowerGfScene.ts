@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
+import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
 import {
   LOWER_GF_DOORS,
   LOWER_GF_FURNITURE,
@@ -93,6 +94,7 @@ export function buildLowerGfScene(options: {
   /** Local G.13 lounge queue experiment only; absent for ordinary scene creation. */
   g13InitialPriorityActive?: () => boolean;
   g13ModernSofaReview?: boolean;
+  g13LinenReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -105,6 +107,7 @@ export function buildLowerGfScene(options: {
     isDisposed,
     g13InitialPriorityActive,
     g13ModernSofaReview = false,
+    g13LinenReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1615,7 +1618,24 @@ export function buildLowerGfScene(options: {
     };
 
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
-      const prototype = makeG13ModernSofa();
+      const prototype = makeG13ModernSofa(g13LinenReview);
+      if (g13LinenReview && prototype.applyScannedLinen) {
+        const maps = {} as G13LinenMaps;
+        let readyCount = 0;
+        let failed = false;
+        // The same three decoded image/Texture objects serve every upholstered
+        // part. No fetch if either flag is absent or entry is another unit.
+        for (const role of Object.keys(G13_LINEN_MAP_URLS) as LinenMapRole[]) {
+          const texture = track(texLoader.load(G13_LINEN_MAP_URLS[role], () => {
+            if (isDisposed?.() || failed) return;
+            if (++readyCount === 3) {
+              if (prototype.applyScannedLinen?.(maps)) onTextureLoad?.();
+              else prototype.content.userData.scannedLinenStatus = 'fallback';
+            }
+          }, undefined, () => { failed = true; prototype.content.userData.scannedLinenStatus = 'fallback'; }));
+          maps[role] = configureG13LinenTexture(texture, role, Math.min(isMobile ? 2 : 8, maxAnisotropy));
+        }
+      }
       for (const resource of prototype.resources) track(resource);
       g.add(prototype.content);
       addShadow(G13_CURRENT_SOFA_ENVELOPE[0], G13_CURRENT_SOFA_ENVELOPE[2]);

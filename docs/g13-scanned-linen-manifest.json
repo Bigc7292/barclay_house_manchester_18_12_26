@@ -1,0 +1,122 @@
+{
+  "status": "opt-in review only; not surveyed G13 finish; no production",
+  "asset": "rough_linen",
+  "assetPage": "https://polyhaven.com/a/rough_linen",
+  "license": "CC0",
+  "licenseSource": "https://polyhaven.com/license",
+  "credits": "colormass (Photography); Rico Cilliers (Processing)",
+  "apiMetadata": "https://api.polyhaven.com/files/rough_linen",
+  "physicalTileM": [
+    0.2707081392676629,
+    0.27129998803138733
+  ],
+  "sourceBytes": 3998712.0,
+  "sourceOriginalsRetainedOutsideRepo": true,
+  "sourceFiles": [
+    {
+      "role": "diffuse",
+      "filename": "rough_linen_diff_1k.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+      "bytes": 835801,
+      "md5": "663db789fb075462b685c1f740e58930",
+      "sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57"
+    },
+    {
+      "role": "normal_gl",
+      "filename": "rough_linen_nor_gl_1k.exr",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/exr/1k/rough_linen/rough_linen_nor_gl_1k.exr",
+      "bytes": 2079186,
+      "md5": "f475459efb266ac99c896416dacb0a54",
+      "sha256": "5ad1a3f25f655aea1d5f354483c31297e195394e54c9e4eee42831068e0f875b"
+    },
+    {
+      "role": "roughness",
+      "filename": "rough_linen_rough_1k.jpg",
+      "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg",
+      "bytes": 1083725,
+      "md5": "a380b24cc43cff88c39510305ebf0020",
+      "sha256": "734ad6718841a6e296aacaa6e9ee2e1686eed5f62bb8d71c915c5605e162bcb4"
+    }
+  ],
+  "derivatives": {
+    "width": 1024,
+    "height": 1026,
+    "tile_m": [
+      0.2707081392676629,
+      0.27129998803138733
+    ],
+    "source_exr_header": "DWAA_COMPRESSION",
+    "conversion": "EXRLoader FloatType, reverse buffer rows for top-down image, no green-channel inversion; clamp encoded values to [0,1], round 8-bit; lossless WebP of 3 RGB channels",
+    "normalChannelMeanAbsError": [
+      0.0009726407006382942,
+      0.0009739086381159723,
+      0.0012279641814529896
+    ],
+    "normalChannelMaxAbsError": [
+      0.0019608139991760254,
+      0.0019608139991760254,
+      0.0234375
+    ],
+    "normalChannelP95AbsError": [
+      0.0018688440322875977,
+      0.0018688440322875977,
+      0.001953125
+    ],
+    "normalAngularErrorDegrees": {
+      "mean": 0.17268019914627075,
+      "p95": 0.27339762449264526,
+      "p99": 0.30325788259506226,
+      "max": 0.5898348689079285
+    },
+    "sourceBlueAboveOnePixels": 77235,
+    "maps": [
+      {
+        "role": "diffuse",
+        "file": "rough-linen-diff-1k-q96.webp",
+        "bytes": 488180,
+        "sha256": "09945b0c3143c78c313acba1216a4a247d5cd293cd7ccfd355d9245dd97385ed",
+        "colorSpace": "sRGB",
+        "encoding": "WebP quality 96 from verified JPG decode",
+        "meanAbsoluteError8bit": [
+          1.2002229690551758,
+          1.004233717918396,
+          1.414299488067627
+        ],
+        "p95Error8bit": [
+          3,
+          3,
+          4
+        ],
+        "maxError8bit": [
+          8,
+          6,
+          11
+        ],
+        "psnrDb": [
+          44.1722412109375,
+          45.69081115722656,
+          42.93865966796875
+        ],
+        "lumaGradientRetention": 0.9964194893836975
+      },
+      {
+        "role": "roughness",
+        "file": "rough-linen-rough-1k.webp",
+        "bytes": 881498,
+        "sha256": "1f6bef72767779139b2177e1d09aa13edeccff5214d4e8323b4521aae2b4372c",
+        "colorSpace": "linear",
+        "decoded8BitLossless": true
+      },
+      {
+        "role": "normal_gl",
+        "file": "rough-linen-nor-gl-1k.webp",
+        "bytes": 1850586,
+        "sha256": "85f89b1ce53f5ef51ce6df64d2406002207289dbf026739be44028930c37a905",
+        "colorSpace": "linear",
+        "decoded8BitLossless": true
+      }
+    ],
+    "totalBytes": 3220264
+  },
+  "note": "Provider EXR is DWAA compressed; derivative errors measured against decoded verified EXR. No source image sampled from protected property photos. Full lossless diffuse derivative retained outside repository."
+}

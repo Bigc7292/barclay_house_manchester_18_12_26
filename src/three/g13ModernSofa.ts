@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { applyLinenMetricUv, linenMetricUvPlan, makeLinenCushionSeam, softenLinenScatter, type G13LinenMaps } from './g13ScannedLinen';
 
 /** Existing measured *rendered donor* envelope, not surveyed sofa dimensions. */
 export const G13_CURRENT_SOFA_ENVELOPE = [1.6572602910121705, .84, .6939381863448836] as const;
@@ -19,6 +20,7 @@ export interface ModernSofaPrototype {
   content: THREE.Group;
   colliders: THREE.Mesh[];
   resources: Disposable[];
+  applyScannedLinen?: (maps: G13LinenMaps) => boolean;
 }
 
 /** Original procedural visual weave, no sampled or downloaded textile. */
@@ -52,7 +54,7 @@ function createWeaveNormal() {
  * Fit the content (not the placement group) so seat local-space calculations
  * and furniture collision boxes remain in metres.
  */
-export function makeG13ModernSofa(): ModernSofaPrototype {
+export function makeG13ModernSofa(linenReview = false): ModernSofaPrototype {
   const content = new THREE.Group();
   content.name = 'G13_ModernSofa_Provisional';
   const resources: Disposable[] = [];
@@ -106,5 +108,58 @@ export function makeG13ModernSofa(): ModernSofaPrototype {
     G13_CURRENT_SOFA_ENVELOPE[1] / size.y, G13_CURRENT_SOFA_ENVELOPE[2] / size.z);
   content.position.set(-center.x * content.scale.x, -bounds.min.y * content.scale.y, -center.z * content.scale.z);
   content.updateMatrixWorld(true);
-  return { content, colliders, resources };
+  // Preview-only: keep the original procedural navy visual while the
+  // scanned maps are loading or if any fail. All structural geometry and
+  // collision coordinates remain exactly as the existing prototype.
+  let applyScannedLinen: ModernSofaPrototype['applyScannedLinen'];
+  if (linenReview) {
+    content.userData.scannedLinenStatus = 'loading';
+    const upholstery = content.children.filter((o): o is THREE.Mesh =>
+      o instanceof THREE.Mesh && (o.material === fabric || o.material === accent));
+    const seams: THREE.Mesh[] = [];
+    const thread = track(new THREE.MeshPhysicalMaterial({
+      color: 0x6884a4, roughness: .88, metalness: 0, sheen: .35, sheenColor: new THREE.Color(0xa3b7cb),
+    }));
+    for (const mesh of upholstery) {
+      if (!/^Sofa_(Seat_|Back_Cushion_)/.test(mesh.name)) continue;
+      const seam = new THREE.Mesh(track(makeLinenCushionSeam(mesh, mesh.name.includes('Back_Cushion'))), thread);
+      seam.name = mesh.name + '_Review_StitchedEdge';
+      seam.visible = false;
+      seam.receiveShadow = true;
+      // Sibling visual detail: never attach to a structural collider mesh,
+      // because its recursive world Box3 is used by Walk collision.
+      seam.position.copy(mesh.position); seam.quaternion.copy(mesh.quaternion); seam.scale.copy(mesh.scale);
+      content.add(seam);
+      seams.push(seam);
+    }
+    let applied = false;
+    applyScannedLinen = (maps) => {
+      if (applied) return true;
+      const validImage = (texture: THREE.Texture) => {
+        const img = texture.image as {width?:number;height?:number} | undefined;
+        return img?.width === 1024 && img.height === 1026;
+      };
+      if (![maps.diffuse, maps.normal, maps.roughness].every(validImage) ||
+          upholstery.some(mesh => !linenMetricUvPlan(mesh))) return false;
+      for (const mesh of upholstery) {
+        if (!applyLinenMetricUv(mesh)) return false;
+        if (mesh.name.startsWith('Sofa_Scatter_')) softenLinenScatter(mesh, mesh.name.endsWith('_L') ? -1 : 1);
+      }
+      for (const mat of [fabric, accent]) {
+        // Respect the official blue diffuse and linear roughness/GL normal.
+        // A neutral base leaves the real scan hue visible for approval.
+        mat.color.setHex(mat === fabric ? 0xffffff : 0xbfcddd);
+        mat.map = maps.diffuse; mat.normalMap = maps.normal; mat.roughnessMap = maps.roughness;
+        mat.normalScale.set(1, 1); mat.roughness = 1;
+        mat.sheen = .40; mat.sheenColor.setHex(0xc2d4e6); mat.sheenRoughness = .78;
+        mat.needsUpdate = true;
+      }
+      for (const seam of seams) seam.visible = true;
+      content.userData.scannedLinenReady = true;
+      content.userData.scannedLinenStatus = 'ready';
+      applied = true;
+      return true;
+    };
+  }
+  return { content, colliders, resources, applyScannedLinen };
 }

@@ -1,6 +1,7 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
+import { g13LinenRequested } from '../three/g13ScannedLinen';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
 import { canUseG13Seat, chooseModernSeatContactArc, g13SeatRequested, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -381,6 +382,7 @@ export function ThreeLowerGfViewer({
       g13GroundingReview: g13GroundingReviewRequested(window.location.search),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
       g13ModernSofaReview: g13ModernSofaRequested(window.location.search),
+      g13LinenReview: g13LinenRequested(window.location.search, activePresetRef.current),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
