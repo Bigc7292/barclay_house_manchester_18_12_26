@@ -592,6 +592,10 @@ export function ThreeLowerGfViewer({
       if (animateCurtains(resources.curtainHandles, cosmeticDt)) {
         keepLooping = true;
       }
+      const fridgeMotion=resources.fridgeHandle.current?.advance(cosmeticDt,fp?camera.position:null);
+      if(fridgeMotion?.completed){furnitureBoxSourceCount=-1;seatObstacleRevision++;}
+      if(fridgeMotion?.continuing)keepLooping=true;
+
 
       resources.canalNormalTex.offset.x = (now * 0.000018) % 1;
       resources.canalNormalTex.offset.y = (now * 0.000011) % 1;
@@ -1260,6 +1264,8 @@ export function ThreeLowerGfViewer({
       const floorY0 = lowerGfFloorYAt(x, z);
       if (walkMoveBlocked(x, z, dx, dz, wallBoxes, 0.36, floorY0)) return true;
       if (walkMoveBlocked(x, z, dx, dz, furnitureBoxes, 0.34, floorY0)) return true;
+      const fridgeSweep=resources.fridgeHandle.current?.transitionBoxes();
+      if(fridgeSweep?.length&&walkMoveBlocked(x,z,dx,dz,fridgeSweep,.36,floorY0))return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);

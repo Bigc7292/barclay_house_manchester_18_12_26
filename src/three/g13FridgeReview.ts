@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { WalkCollisionBox } from '../utils/walkCollision';
 
 export type G13Compartment = 'fridge' | 'freezer';
 export const G13_FRIDGE_OPEN_RAD = -75 * Math.PI/180;
@@ -16,6 +17,8 @@ export interface G13FridgeHandle {
   open: Record<G13Compartment,boolean>;
   movingMeshes: THREE.Mesh[];
   setOpen:(which:G13Compartment,open:boolean)=>void;
+  transitionBoxes:()=>WalkCollisionBox[];
+  advance:(dt:number,walker:THREE.Vector3|null)=>{changed:boolean;continuing:boolean;completed:boolean};
   sweepClear:(which:G13Compartment,position:THREE.Vector3,radius:number)=>boolean;
 }
 type Triangle=number[];
@@ -131,18 +134,49 @@ export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,c
   }
   donor[0].parent!.add(body);body.visible=false;
   const open={fridge:false,freezer:false};
-  const setOpen=(which:G13Compartment,value:boolean)=>{
-    open[which]=value;doors[which].rotation.y=value?G13_FRIDGE_OPEN_RAD:0;
-    body.visible=open.fridge||open.freezer;for(const m of donor)m.visible=!body.visible;
-    body.updateWorldMatrix(true,true);
-  };
-  // Conservative full swept-volume clearance for the walker's body; both
-  // opening and closing use the same union. No animated intermediate collisions.
+  const compartments=['fridge','freezer'] as const;
+  const motions:Record<G13Compartment,{from:number;to:number;elapsed:number;duration:number}|null>={fridge:null,freezer:null};
+  const sweep:Record<G13Compartment,THREE.Box3>={fridge:new THREE.Box3(),freezer:new THREE.Box3()};
+  // Scene placement remains fixed throughout this review. Cache full sweep once,
+  // expand slightly to cover the angular sample interval; no per-frame geometry scan.
+  for(const which of compartments){
+    const pivot=doors[which];
+    for(let i=0;i<=75;i++){pivot.rotation.y=G13_FRIDGE_OPEN_RAD*i/75;pivot.updateWorldMatrix(true,true);sweep[which].union(new THREE.Box3().setFromObject(pivot));}
+    sweep[which].expandByScalar(.005);pivot.rotation.y=0;pivot.updateWorldMatrix(true,true);
+  }
   const sweepClear=(which:G13Compartment,position:THREE.Vector3,radius:number)=>{
-    const pivot=doors[which], prev=pivot.rotation.y,sweep=new THREE.Box3();
-    for(let i=0;i<=15;i++){pivot.rotation.y=G13_FRIDGE_OPEN_RAD*i/15;pivot.updateWorldMatrix(true,true);sweep.union(new THREE.Box3().setFromObject(pivot));}
-    pivot.rotation.y=prev;pivot.updateWorldMatrix(true,true);
-    return position.x<sweep.min.x-radius||position.x>sweep.max.x+radius||position.z<sweep.min.z-radius||position.z>sweep.max.z+radius;
+    const b=sweep[which];
+    return position.x<b.min.x-radius||position.x>b.max.x+radius||position.z<b.min.z-radius||position.z>b.max.z+radius;
   };
-  return {original:donor,body,doors,open,movingMeshes,setOpen,sweepClear};
+  const syncVisibility=()=>{
+    body.visible=open.fridge||open.freezer||motions.fridge!==null||motions.freezer!==null;
+    for(const m of donor)m.visible=!body.visible;
+  };
+  const setOpen=(which:G13Compartment,value:boolean)=>{
+    if(open[which]===value)return;
+    open[which]=value;
+    const from=doors[which].rotation.y,to=value?G13_FRIDGE_OPEN_RAD:0;
+    motions[which]={from,to,elapsed:0,duration:Math.max(.08,.42*Math.abs(to-from)/Math.abs(G13_FRIDGE_OPEN_RAD))};
+    syncVisibility();
+  };
+  const transitionBoxes=()=>compartments.filter(which=>motions[which]!==null).map(which=>{
+    const b=sweep[which];return {id:'g13_'+which+'_sweep',cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,hx:(b.max.x-b.min.x)/2,hz:(b.max.z-b.min.z)/2};
+  });
+  const advance=(dt:number,walker:THREE.Vector3|null)=>{
+    let changed=false,continuing=false,completed=false;
+    for(const which of compartments){
+      const motion=motions[which];if(!motion)continue;
+      // Continuous per-frame clearance. If navigation unexpectedly placed the
+      // walker in the reserved sweep, pause rather than moving into the walker.
+      if(walker&&!sweepClear(which,walker,.36))continue;
+      motion.elapsed+=Math.min(.1,Math.max(0,dt));
+      const t=Math.min(1,motion.elapsed/motion.duration), eased=t*t*(3-2*t);
+      doors[which].rotation.y=motion.from+(motion.to-motion.from)*eased;
+      doors[which].updateWorldMatrix(true,true);changed=true;
+      if(t===1){motions[which]=null;completed=true;}else continuing=true;
+    }
+    syncVisibility();
+    return {changed,continuing,completed};
+  };
+  return {original:donor,body,doors,open,movingMeshes,setOpen,sweepClear,transitionBoxes,advance};
 }

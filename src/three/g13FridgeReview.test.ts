@@ -39,12 +39,21 @@ test('exact bundled donor: unchanged closed bounds, two independent hinges, visi
   assert.ok(closed.equals(originalBounds));
   assert.ok(h.body.getObjectByName('Liner back'));
   assert.ok(h.body.getObjectByName('Freezer drawer front'));
+  const finish=()=>{for(let i=0;i<10;i++)h.advance(.05,null);};
   h.setOpen('fridge',true);
+  assert.equal(h.doors.fridge.rotation.y,0,'no instantaneous geometry snap');
+  assert.equal(h.transitionBoxes().length,1);
+  const step=h.advance(.08,null);assert.equal(step.continuing,true);
+  const mid=h.doors.fridge.rotation.y;assert.ok(mid<0&&mid>G13_FRIDGE_OPEN_RAD);
+  const blocked=h.advance(.08,new THREE.Vector3(-4.584,.8,.207));
+  assert.equal(blocked.changed,false);assert.equal(h.doors.fridge.rotation.y,mid);
+  finish();assert.equal(h.transitionBoxes().length,0);
   assert.equal(h.body.visible,true);assert.ok(h.original.every(o=>!o.visible));
   assert.equal(h.doors.fridge.rotation.y,G13_FRIDGE_OPEN_RAD);
   assert.equal(h.doors.freezer.rotation.y,0);
   // A line into the right half of the open lower compartment reaches the
   // actual liner back, not the original opaque steel body front.
+  slot.updateMatrixWorld(true);
   const start=h.body.localToWorld(new THREE.Vector3(.24,.55,1.1));
   const end=h.body.localToWorld(new THREE.Vector3(.24,.55,-.5));
   const ray=new THREE.Raycaster(start,end.sub(start).normalize());
@@ -61,11 +70,17 @@ test('exact bundled donor: unchanged closed bounds, two independent hinges, visi
     }});
   }
   assert.ok(minimum>.04,'sampled door/range lateral gap');
-  h.setOpen('fridge',true);
-  h.setOpen('freezer',true);assert.deepEqual(h.open,{fridge:true,freezer:true});
-  h.setOpen('fridge',false);assert.deepEqual(h.open,{fridge:false,freezer:true});
+  h.doors.fridge.rotation.y=G13_FRIDGE_OPEN_RAD;
+  h.setOpen('freezer',true);h.advance(.08,null);assert.deepEqual(h.open,{fridge:true,freezer:true});
+  h.setOpen('fridge',false);assert.equal(h.transitionBoxes().length,2);
+  assert.deepEqual(h.open,{fridge:false,freezer:true});
+  h.advance(.08,null);const reversalAngle=h.doors.fridge.rotation.y;
+  h.setOpen('fridge',true);assert.equal(h.doors.fridge.rotation.y,reversalAngle);
+  finish();assert.equal(h.doors.fridge.rotation.y,G13_FRIDGE_OPEN_RAD);
+  h.setOpen('fridge',false);finish();
   assert.equal(h.body.visible,true);
   h.setOpen('freezer',false);assert.deepEqual(h.open,{fridge:false,freezer:false});
+  assert.equal(h.body.visible,true);finish();
   assert.equal(h.body.visible,false);assert.ok(h.original.every(o=>o.visible));
   assert.equal(h.sweepClear('fridge',new THREE.Vector3(-4.584,.8,.207),.36),false);
   assert.equal(h.sweepClear('fridge',new THREE.Vector3(-6.4,.85,-.4),.36),true);
