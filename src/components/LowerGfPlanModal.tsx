@@ -32,6 +32,10 @@ export function LowerGfPlanModal({
     .filter((p) => Boolean(p.planPinPct));
 
   const dialogRef = useInteriorPlanDialog(onClose);
+  const selectRoom = (preset: LowerGfPresetKey) => {
+    onSelectRoom(preset);
+    onClose();
+  };
 
   return (
     <dialog
@@ -113,7 +117,8 @@ export function LowerGfPlanModal({
             <div className="space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-300">
                 <span>
-                  Click any room marker on the 2D floor plan to teleport directly inside that space in 3D Walk Mode.
+                  <span className="sm:hidden">Choose a room below to enter 3D Walk Mode.</span>
+                  <span className="hidden sm:inline">Click any room marker on the 2D floor plan to teleport directly inside that space in 3D Walk Mode.</span>
                 </span>
                 <div className="flex items-center gap-3 font-mono text-[10px] text-zinc-400 tabular-nums">
                   {LOWER_GF_UNITS.map((u) => (
@@ -149,13 +154,10 @@ export function LowerGfPlanModal({
                       <button
                         key={pin.key}
                         type="button"
-                        onClick={() => {
-                          onSelectRoom(pin.key);
-                          onClose();
-                        }}
+                        onClick={() => selectRoom(pin.key)}
                         style={{ left: `${xPct}%`, top: `${yPct}%` }}
                         title={`Walk inside ${pin.label}`}
-                        className={`-translate-x-1/2 -translate-y-1/2 absolute flex items-center gap-1 border px-1.5 py-0.5 text-[10px] font-semibold whitespace-nowrap shadow-md transition sm:px-2 sm:text-[11px] ${
+                        className={`-translate-x-1/2 -translate-y-1/2 absolute hidden items-center gap-1 border px-1.5 py-0.5 sm:flex text-[10px] font-semibold whitespace-nowrap shadow-md transition sm:px-2 sm:text-[11px] ${
                           isActive
                             ? 'border-amber-300 bg-amber-500 text-zinc-950'
                             : 'border-zinc-900/70 bg-zinc-950/88 text-white hover:border-amber-400 hover:bg-zinc-900'
@@ -166,6 +168,38 @@ export function LowerGfPlanModal({
                     );
                   })}
               </div>
+              {/* Narrow screens cannot accommodate overlapping positional labels.
+                  Keep the source drawing unchanged; use the same room presets in a touch-safe list. */}
+              <section
+                aria-label="Choose a Lower Ground Floor room"
+                data-lgf-plan-room-list
+                className={`space-y-3 ${imgFailed ? '' : 'sm:hidden'}`}
+              >
+                {LOWER_GF_UNITS.map((unit) => (
+                  <div key={unit.id} className="space-y-1.5">
+                    <h3 className="text-xs font-semibold text-zinc-200">{unit.label}</h3>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {roomPins.filter((pin) => pin.unit === unit.id).map((pin) => (
+                        <button
+                          key={pin.key}
+                          type="button"
+                          data-lgf-plan-room={pin.key}
+                          aria-label={`Walk inside ${pin.label}`}
+                          aria-current={activePreset === pin.key ? 'true' : undefined}
+                          onClick={() => selectRoom(pin.key)}
+                          className={`min-h-[44px] min-w-0 break-words border px-2 py-2 text-left text-xs font-medium leading-snug focus-visible:outline focus-visible:outline-amber-400 ${
+                            activePreset === pin.key
+                              ? 'border-amber-300 bg-amber-500 text-zinc-950'
+                              : 'border-zinc-700 bg-zinc-900 text-zinc-100 hover:border-amber-400'
+                          }`}
+                        >
+                          {pin.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </section>
             </div>
           ) : (
             <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
