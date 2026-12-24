@@ -38,42 +38,32 @@ function clipDuvet(p:BeddingPart,maxZ:number){const positions:number[]=[],indice
 function geometry(part:BeddingPart,uvPlane:'xz'|'xy'='xz'){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(part.positions,3));const uv=new Float32Array(part.positions.length/3*2);for(let i=0;i<part.positions.length;i+=3){uv[i/3*2]=part.positions[i]/.29;uv[i/3*2+1]=part.positions[i+(uvPlane==='xz'?2:1)]/.29;}g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(new THREE.BufferAttribute(part.indices,1));g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();return g;
 }
-const keepout=(x:number,z:number,cx:number,cz:number,rx:number,rz:number)=>smooth((Math.hypot((x-cx)/rx,(z-cz)/rz)-.9)/.45);
 /** Retain existing sheet/support exactly. Place only donated quilt surface above it.
- * Folded cloth terminates behind the approved runner; the transition crosses to
- * below the unmodified support inside the occluded overlap. Both approved accent
- * cushions keep their previous contact underlay, rather than being moved. */
+ * HOLD experiment: preserve a common positive scale for layers, tuck continuously
+ * below the unmodified approved runner. Accent cushions remain fixed; contact
+ * and complete visual coverage are not proven, so do not promote. */
 export function fitAuthoredDuvet(part:BeddingPart,id:string){
  const maxZ=.50,clipped=clipDuvet(part,maxZ),b=range(clipped.positions),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
  for(let k=0;k<clipped.positions.length;k+=3){const x=(clipped.positions[k]-c.x)*1.34/s.x,head=originalRunnerHead(x,id),v=clamp((clipped.positions[k+2]-b.min.z)/(maxZ-b.min.z)),z=-.43+v*(head+.06+.43),sourceY=clipped.positions[k+1],base=existingDuvetMeshHeight(x,z);
-  // Native donor's high/low relief persists, rather than applying a new sinusoidal shape.
-  const lift=.005+Math.max(0,sourceY-.52)*.55+Math.min(0,sourceY-.52)*.20;
-  const accent1=keepout(x,z,-.19,-.21,.225,.155),accent2=keepout(x,z,.215,-.17,.22,.15);
-  const front1=keepout(x,z,-.29,-.435,.27,.17),front2=keepout(x,z,.29,-.435,.27,.17);
-  // Under-runner source white support stays intact; tuck the authored end below it.
-  const runner=1-smooth((z-(head-.095))/.065),m=Math.min(accent1,accent2,front1,front2,runner);
-  clipped.positions[k]=x;clipped.positions[k+1]=base-.005+(lift+.005)*m;clipped.positions[k+2]=z;
+  // Positive shared vertical transform for all donor layers at each plan point.
+  // Never clamp each surface independently: that collapses seams to coincident triangles.
+  const edge=1-smooth((z-(head-.125))/.12);
+  const factor=.42;
+  const contact=.578+.020;
+  const sideDrop=base-.578;
+  const lowerAtJoin=.11*(1-edge);
+  clipped.positions[k]=x;clipped.positions[k+1]=contact+sideDrop+(sourceY-.52)*factor-lowerAtJoin;clipped.positions[k+2]=z;
  }
- // A long decimated triangle may straddle the curved runner edge even if its
- // sampled vertices appear safe. Conservatively tuck whole incident triangles,
- // using a guard on the minimum head curve across each triangle's X interval.
- // The approved source under-sheet remains rendered without any modifications.
- const tuck=new Set<number>();for(let k=0;k<clipped.indices.length;k+=3){const ids=[clipped.indices[k],clipped.indices[k+1],clipped.indices[k+2]];
-  const xs=ids.map(i=>clipped.positions[3*i]),zs=ids.map(i=>clipped.positions[3*i+2]),xmin=Math.min(...xs),xmax=Math.max(...xs);
-  let edge=Infinity;for(let j=0;j<=8;j++)edge=Math.min(edge,originalRunnerHead(xmin+(xmax-xmin)*j/8,id));
-  if(Math.max(...zs)>=edge-.006)for(const i of ids)tuck.add(i);
- }
- for(const i of tuck){const k=3*i,x=clipped.positions[k],z=clipped.positions[k+2];clipped.positions[k+1]=Math.min(clipped.positions[k+1],existingDuvetMeshHeight(x,z)-.012);}
  return geometry(clipped);
 }
 /** Donor pillows have photographed-style compression and tapered seam geometry.
  * Fit their independent rear and front poses against the original fitted bedding
  * surface, without altering existing frame, mattress or blue accent. */
 function fitPillow(part:BeddingPart,side:number,rear:boolean){
- const p=Float32Array.from(part.positions),b=range(p),c=b.getCenter(new THREE.Vector3());const tilt=rear?-.97:.06;const co=Math.cos(tilt),si=Math.sin(tilt);
+ const p=Float32Array.from(part.positions),b=range(p),c=b.getCenter(new THREE.Vector3());const tilt=rear?-.65:.06;const co=Math.cos(tilt),si=Math.sin(tilt);
  for(let i=0;i<p.length;i+=3){const x=p[i]-c.x,y=p[i+1]-c.y,z=p[i+2]-c.z;p[i]=x;p[i+1]=y*co-z*si;p[i+2]=y*si+z*co;}
- const t=range(p),s=t.getSize(new THREE.Vector3()),m=t.getCenter(new THREE.Vector3()),w=rear?.51:.49,h=rear?.25:.128,d=rear?.235:.29,zc=rear?-.638:-.435;
- for(let i=0;i<p.length;i+=3){p[i]=(p[i]-m.x)*w/s.x+side*.29;p[i+1]=(p[i+1]-t.min.y)*h/s.y;p[i+2]=(p[i+2]-m.z)*d/s.z+zc;}
+ const t=range(p),s=t.getSize(new THREE.Vector3()),m=t.getCenter(new THREE.Vector3()),w=rear?.50:.48,scale=w/s.x,zc=rear?-.62:-.405;
+ for(let i=0;i<p.length;i+=3){p[i]=(p[i]-m.x)*scale+side*.29;p[i+1]=(p[i+1]-t.min.y)*scale;p[i+2]=(p[i+2]-m.z)*scale+zc;}
  let lift=-Infinity;for(let i=0;i<p.length;i+=3){const support=p[i+2]>=-.43?Math.max(.558,existingDuvetMeshHeight(p[i],p[i+2])):.558;lift=Math.max(lift,support-p[i+1]);}
  for(let i=1;i<p.length;i+=3)p[i]+=lift+.0015;
  return geometry({positions:p,indices:Uint16Array.from(part.indices)},rear?'xy':'xz');
