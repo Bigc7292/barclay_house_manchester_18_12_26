@@ -98,6 +98,7 @@ export function buildLowerGfScene(options: {
   g13ModernSofaReview?: boolean;
   g13LinenReview?: boolean;
   g13DarkLinenReview?: boolean;
+  g13SoftSofaReview?: boolean;
   g13PlasterReview?: boolean;
 }): LowerGfSceneResources {
   const {
@@ -113,6 +114,7 @@ export function buildLowerGfScene(options: {
     g13ModernSofaReview = false,
     g13LinenReview = false,
     g13DarkLinenReview = false,
+    g13SoftSofaReview = false,
     g13PlasterReview = false,
   } = options;
   const root = new THREE.Group();
@@ -1660,7 +1662,7 @@ export function buildLowerGfScene(options: {
     };
 
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
-      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview);
+      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview, g13SoftSofaReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
         const maps = {} as G13LinenMaps;
         let readyCount = 0;

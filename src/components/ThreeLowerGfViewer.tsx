@@ -1,3 +1,4 @@
+import { g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
 import { g13SeatFirstCanalWallObb } from '../utils/g13SeatWallCollision';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
@@ -388,6 +389,7 @@ export function ThreeLowerGfViewer({
       g13ModernSofaReview: g13ModernSofaRequested(window.location.search),
       g13LinenReview: g13LinenRequested(window.location.search, activePresetRef.current),
       g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
+      g13SoftSofaReview: g13SoftSofaRequested(window.location.search, activePresetRef.current),
       g13PlasterReview: g13PlasterRequested(window.location.search, activePresetRef.current),
       isMobile,
       isSoftwareGl,
@@ -1105,12 +1107,18 @@ export function ThreeLowerGfViewer({
     };
 
     const interactiveRay = new THREE.Raycaster();
+    // Only the opt-in soft sofa substitutes visibly rendered surfaces for
+    // the exact hidden-material Walk proxies in user-facing ray picking.
+    // Ordinary collision still uses resources.collidableMeshes untouched.
+    const softPickSurfaces:THREE.Object3D[]=[];
+    if(g13SoftSofaRequested(window.location.search,activePresetRef.current))resources.root.traverse(o=>{if(isG13SoftVisual(o))softPickSurfaces.push(o);});
     const interactAt = (ndcX: number, ndcY: number, maxDist: number, doorsOnly = false) => {
       interactiveRay.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
+      const pickColliders=g13SoftPickColliders(resources.collidableMeshes,softPickSurfaces);
       const targets = doorsOnly
-        ? resources.collidableMeshes.concat(resources.doors.map((d) => d.hitMesh))
+        ? pickColliders.concat(resources.doors.map((d) => d.hitMesh))
         : [
-            ...resources.collidableMeshes,
+            ...pickColliders,
             ...resources.doors.map((d) => d.hitMesh),
             ...resources.interactiveMeshes,
           ];

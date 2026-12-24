@@ -1,3 +1,4 @@
+import { applyG13SoftMetricUv, makeG13SoftSeam, makeG13SoftShell, softSofaRole } from './g13SoftSofa';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { applyLinenMetricUv, g13DarkLinenTintLinear, linenMetricUvPlan, makeLinenCushionSeam, softenLinenScatter, type G13LinenMaps } from './g13ScannedLinen';
@@ -54,7 +55,7 @@ function createWeaveNormal() {
  * Fit the content (not the placement group) so seat local-space calculations
  * and furniture collision boxes remain in metres.
  */
-export function makeG13ModernSofa(linenReview = false, darkLinenReview = false): ModernSofaPrototype {
+export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, softSofaReview = false): ModernSofaPrototype {
   const content = new THREE.Group();
   content.name = 'G13_ModernSofa_Provisional';
   const resources: Disposable[] = [];
@@ -108,6 +109,27 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false):
     G13_CURRENT_SOFA_ENVELOPE[1] / size.y, G13_CURRENT_SOFA_ENVELOPE[2] / size.z);
   content.position.set(-center.x * content.scale.x, -bounds.min.y * content.scale.y, -center.z * content.scale.z);
   content.updateMatrixWorld(true);
+  const softShapes=new Map<THREE.Mesh,ReturnType<typeof makeG13SoftShell>>();
+  const softScatterProxies:THREE.Mesh[]=[];
+  if(linenReview&&darkLinenReview&&softSofaReview){
+    // Material visibility, not Object3D visibility, hides exact original
+    // proxy surfaces from color/depth/Measure rendering. Original mesh
+    // geometry, object visibility, names and FrontSide rays stay unchanged.
+    const proxyMaterial=track(new THREE.MeshBasicMaterial({visible:false,colorWrite:false,depthWrite:false,side:THREE.FrontSide}));
+    proxyMaterial.name='G13_SoftSofa_Original_RaycastOnly';
+    for(const source of content.children.slice()){
+      if(!(source instanceof THREE.Mesh))continue;
+      const role=softSofaRole(source.name);if(!role)continue;
+      const shape=makeG13SoftShell(source,role);
+      const visual=new THREE.Mesh(track(shape.geometry),source.material);
+      visual.name='SoftVisual_'+source.name;visual.userData.g13SoftVisual=true;
+      visual.position.copy(source.position);visual.quaternion.copy(source.quaternion);visual.scale.copy(source.scale);
+      visual.castShadow=visual.receiveShadow=true;content.add(visual);softShapes.set(visual,shape);
+      source.userData.g13SoftCollisionProxy=true;source.material=proxyMaterial;source.castShadow=source.receiveShadow=false;
+      if(role==='scatter')softScatterProxies.push(source);
+    }
+    content.updateMatrixWorld(true);content.userData.g13SoftSofaReview=true;
+  }
   // Preview-only: keep the original procedural navy visual while the
   // scanned maps are loading or if any fail. All structural geometry and
   // collision coordinates remain exactly as the existing prototype.
@@ -121,8 +143,9 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false):
       color: 0x6884a4, roughness: .88, metalness: 0, sheen: .35, sheenColor: new THREE.Color(0xa3b7cb),
     }));
     for (const mesh of upholstery) {
-      if (!/^Sofa_(Seat_|Back_Cushion_)/.test(mesh.name)) continue;
-      const seam = new THREE.Mesh(track(makeLinenCushionSeam(mesh, mesh.name.includes('Back_Cushion'))), thread);
+      const soft=softShapes.get(mesh);
+      if (soft ? soft.role==='arm' : !/^Sofa_(Seat_|Back_Cushion_)/.test(mesh.name)) continue;
+      const seam = new THREE.Mesh(track(soft?makeG13SoftSeam(soft):makeLinenCushionSeam(mesh, mesh.name.includes('Back_Cushion'))), thread);
       seam.name = mesh.name + '_Review_StitchedEdge';
       seam.visible = false;
       seam.receiveShadow = true;
@@ -140,11 +163,12 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false):
         return img?.width === 1024 && img.height === 1026;
       };
       if (![maps.diffuse, maps.normal, maps.roughness].every(validImage) ||
-          upholstery.some(mesh => !linenMetricUvPlan(mesh))) return false;
+          upholstery.some(mesh => softShapes.has(mesh) ? !mesh.geometry.getAttribute('softMetricUv') : !linenMetricUvPlan(mesh))) return false;
       for (const mesh of upholstery) {
-        if (!applyLinenMetricUv(mesh)) return false;
+        if (!(softShapes.has(mesh)?applyG13SoftMetricUv(mesh):applyLinenMetricUv(mesh))) return false;
         if (mesh.name.startsWith('Sofa_Scatter_')) softenLinenScatter(mesh, mesh.name.endsWith('_L') ? -1 : 1);
       }
+      for(const proxy of softScatterProxies)softenLinenScatter(proxy,proxy.name.endsWith('_L')?-1:1);
       const tint = darkLinenReview ? new THREE.Color().setRGB(...g13DarkLinenTintLinear(), THREE.LinearSRGBColorSpace) : null;
       for (const mat of [fabric, accent]) {
         // Respect the official blue diffuse and linear roughness/GL normal.

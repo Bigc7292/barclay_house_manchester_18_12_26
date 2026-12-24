@@ -1,3 +1,4 @@
+import { isG13SoftCollisionProxy } from './g13SoftSofa';
 import * as THREE from 'three';
 import {
   MASTER_ASSET_CATALOG,
@@ -142,7 +143,7 @@ export function inspectAtNdc(options: {
   for (const hit of hits) {
     const obj = hit.object;
     if (!(obj as THREE.Mesh).isMesh) continue;
-    if (!isAncestorVisible(obj)) continue;
+    if (!isAncestorVisible(obj) || isG13SoftCollisionProxy(obj)) continue;
     if (/backdrop|StreetLightPool|ExteriorStreetLamp|MeasureToolGroup|CanalWater/i.test(obj.name)) {
       continue;
     }
@@ -276,7 +277,8 @@ export function inspectAtNdc(options: {
             spec: 'Flatweave wool blend · acoustic footstep softening over oak planks',
           },
         };
-        const info = (fDef && labelMap[fDef.kind]) || {
+        const softStudy=fId==='g13_sofa'&&furnAncestor.getObjectByName('G13_ModernSofa_Provisional')?.userData.g13SoftSofaReview===true;
+        const info = softStudy ? {title:'Upholstered Lounge Sofa (Review)',spec:'Soft cushion study • blue linen appearance • provisional fixture, not surveyed'} : (fDef && labelMap[fDef.kind]) || {
           title: `Interior Fixture (${fDef?.kind ?? 'Joinery'})`,
           spec: 'Custom architectural FF&E assembly matched to Howard & Seddon layout',
         };
