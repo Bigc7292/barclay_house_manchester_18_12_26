@@ -276,6 +276,7 @@ function BarclayMapController({
     let sync=0;
     const capture=()=>{
       if(pedestrianCamera.current){savePose(pedestrianSharePose(pedestrianCamera.current));return;}
+      if(pedestrian)return; // Never serialize the temporary startup overview as an eye pose.
       const c=el.center;
       if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
     };
@@ -322,7 +323,7 @@ function BarclayMapController({
       for (const ev of events) el.removeEventListener(ev, queueStats);
       el.removeEventListener('gmp-animationend', onAnimEnd);
     };
-  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange]);
+  }, [savePose,map3d, onCameraStatsChange, onOrbitStateChange,pedestrian]);
 
   // Fly to selected exterior camera preset (when no route is being framed)
   useEffect(() => {
@@ -879,11 +880,15 @@ function Map3DViewport({
   const status = useApiLoadingStatus();
   const map3dRef = useRef<Map3DRef | null>(null);
   const [restored]=useState(()=>readPose(initialPose));
-  const [initialCam]=useState(()=>{
+  const [requestedInitialCam]=useState(()=>{
     const landmark=STUDENT_LANDMARKS.find(l=>l.id===selectedLandmarkId);
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
-  const [initialPedestrianTarget]=useState(()=>activePreset==='eye'?initialCam:null);
+  const [initialPedestrianTarget]=useState(()=>activePreset==='eye'&&!selectedLandmarkId&&pedestrianReviewRequested(window.location.search)?requestedInitialCam:null);
+  // Native Maps direct defaults at tilt 90 produced a rooftop frame even
+  // with correct serialized center. Start with the known working street
+  // overview while loading, then perform the verified explicit eye entry.
+  const [initialCam]=useState(()=>initialPedestrianTarget?viewportMapPreset('street',window.innerWidth,window.innerHeight):requestedInitialCam);
   const [nativeError,setNativeError]=useState(false);
   const [guardInitialProject]=useState(custom);
   const [projectReady,setProjectReady]=useState(false);
