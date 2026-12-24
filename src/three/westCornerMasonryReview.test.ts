@@ -3,47 +3,42 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 // West-corner capture installs exact-signature owner-mark/red-index reviews, so
-// it cannot run on a synthetic model. Parity with the standalone exterior path
-// is therefore pinned at source level: identical tint constants, time scales
-// and material-name classification in both modules. Behaviour (exact colours,
-// Night restoration, untouched front/glass/roof) is covered behaviourally in
-// exteriorMasonry.test.ts.
+// it cannot run on a synthetic model. Candidate whitewalls2 parity with the
+// standalone exterior path is by construction: classification, front scales,
+// wall multipliers and roof/slab/plant values are imported from
+// exteriorMasonry. Behaviour is covered in exteriorMasonry.test.ts; here we
+// pin the sharing and the unchanged fixture-only west corrections.
 const read = (name: string) =>
   readFileSync(new URL(name, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const standalone = read('./exteriorMasonry.ts');
 const west = read('./westCornerMasonryReview.ts');
 
-const pick = (source: string, pattern: RegExp) => {
-  const lines = source.split('\n').filter(line => pattern.test(line)).map(line => line.trim());
-  assert.ok(lines.length > 0, `no lines match ${pattern}`);
-  return lines;
-};
-
-test('west-corner and standalone masonry tints/scales are identical', () => {
-  for (const pattern of [
-    /^type MasonryKind =/,
-    /^const (renderTint|canalTint|slabTint):/,
-    /^\s*(morning|noon|golden|night): \{ limestone:/,
-    /return '(faience|limestone|canal|render|slab)';$/,
-  ]) {
-    assert.deepEqual(pick(west, pattern), pick(standalone, pattern), String(pattern));
-  }
+test('west path shares the standalone whitewalls2 contract by import', () => {
+  assert.match(west, /from '\.\/exteriorMasonry'/);
+  for (const symbol of ['exteriorMasonryKind', 'installWallFinish', 'roofSlabPlantNoon'])
+    assert.match(west, new RegExp(symbol), symbol);
+  assert.match(west, /setCoreMasonryTime\(materials, time\)/);
+  // No duplicated constants that could drift from the standalone path.
+  assert.doesNotMatch(west, /0\.564|0\.638|frontScale|baseColorScale/);
 });
 
-test('white-wall tints are the approved values and front scales are preserved', () => {
-  for (const source of [standalone, west]) {
-    assert.match(source, /const renderTint: \[number, number, number\] = \[0.56, 0.53, 0.46\];/);
-    assert.match(source, /const canalTint: \[number, number, number\] = \[0.48, 0.45, 0.36\];/);
-    // Front limestone/faience (incl. oriels and carved entrance relief) and
-    // Night are untouched by the white-wall batch.
-    assert.match(source, /morning: \{ limestone: 0\.37, faience: 0\.41,/);
-    assert.match(source, /noon: \{ limestone: 0\.31, faience: 0\.35,/);
-    assert.match(source, /golden: \{ limestone: 0\.35, faience: 0\.39,/);
-    assert.match(source, /night: \{ limestone: 1, faience: 1, render: renderTint, canal: canalTint, slab: slabTint \},/);
-    assert.match(source, /Burmantofts\[ _\]\|F04 carved faience/);
-    assert.match(source, /MAT_Facade_Limestone\$\|Portland\[ _\]stone/);
-    // Canal material is classified separately from side/rear render.
-    assert.match(source, /if \(\/\^MAT_Canal_Render\$\/\.test\(name\)\) return 'canal';/);
-    assert.doesNotMatch(source, /Concrete_block[^']*MAT_Canal_Render/);
-  }
+test('front scales and wall multipliers are the contract values', () => {
+  assert.match(standalone, /morning: \{ limestone: 0\.37, faience: 0\.41 \}/);
+  assert.match(standalone, /noon: \{ limestone: 0\.31, faience: 0\.35 \}/);
+  assert.match(standalone, /golden: \{ limestone: 0\.35, faience: 0\.39 \}/);
+  assert.match(standalone, /night: \{ limestone: 1, faience: 1 \}/);
+  assert.match(standalone, /concrete: \{ upper: concreteUpper, lower: \[0\.537, 0\.469, 0\.380\] \}/);
+  assert.match(standalone, /canal: \{ upper: \[0\.555, 0\.462, 0\.390\], lower: \[0\.567, 0\.479, 0\.402\] \}/);
+  assert.match(standalone, /rear: \{ upper: \[0\.558, 0\.464, 0\.393\], lower: \[0\.570, 0\.481, 0\.405\] \}/);
+  assert.match(standalone, /smoothstep\(5\.5, 6\.1, vWallPos\.y\)/);
+  // Canal classified separately from side/rear concrete.
+  assert.match(standalone, /if \(\/\^MAT_Canal_Render\$\/\.test\(name\)\) return 'canal';/);
+});
+
+test('fixture-only west first-bay corrections are unchanged', () => {
+  assert.match(west, /vec3 a=vec3\(1\.169,1\.199,1\.212\)/);
+  assert.match(west, /vec3 a=vec3\(1\.413,1\.419,1\.420\)/);
+  assert.match(west, /material\.color\.r\*1\.77, material\.color\.g\*1\.79, material\.color\.b\*1\.79/);
+  assert.match(west, /west-lower-course-noon-v2/);
+  assert.match(west, /west-upper-blue-noon-v1/);
 });

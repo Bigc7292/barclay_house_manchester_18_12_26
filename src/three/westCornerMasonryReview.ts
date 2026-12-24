@@ -1,24 +1,17 @@
 import { installNewOwnerMarkReview, setNewOwnerNoon } from './latestOwnerMarkReview';
 import { installRedIndexReview, type RedIndexGains } from './redCornerIndexReview';
-import { Mesh, MeshStandardMaterial, type Color, type Object3D } from 'three';
+import {
+  exteriorMasonryKind, installWallFinish, roofSlabPlantNoon,
+  setExteriorMasonryTime as setCoreMasonryTime,
+  type MasonryColor, type MasonryColors,
+} from './exteriorMasonry';
+import { Mesh, MeshStandardMaterial, type Object3D } from 'three';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 
-// Diffuse-only in linear colour space. Keep Night exactly as approved; daylight
-// stays daytime with its existing sun, sky, shadows, reflections and doorway light.
-type MasonryKind = 'limestone' | 'faience';
-const baseColorScale: Record<TimeOfDayKey, Record<MasonryKind, number>> = {
-  morning: { limestone: 0.37, faience: 0.41 },
-  noon: { limestone: 0.31, faience: 0.35 },
-  golden: { limestone: 0.35, faience: 0.39 },
-  night: { limestone: 1, faience: 1 },
-};
-type MasonryColor = { original: Color; kind: MasonryKind };
-type MasonryColors = ReadonlyMap<MeshStandardMaterial, MasonryColor>;
-
-function facadeMasonry(name: string): MasonryKind | undefined {
-  if (/^(Burmantofts[ _]|F04 carved faience$)/.test(name)) return 'faience';
-  if (/^(MAT_Arch_Rustication$|MAT_Facade_Limestone$|Portland[ _]stone\b|Dressed stone courses\b)/.test(name)) return 'limestone';
-}
+// Candidate whitewalls2: classification, front scales, wall multipliers and
+// roof/slab/plant values are shared with the standalone path by construction
+// (imported from exteriorMasonry). Only the fixture-only west first-bay
+// corrections below are local to this review route.
 // Fixture-only exact-name lower west course correction. Measured same-view world-y
 // swatches, no global light changes; max combined Noon diffuse scalar < .68.
 const westCourseUniforms = new WeakMap<MeshStandardMaterial, { value: number }>();
@@ -81,22 +74,22 @@ export function captureExteriorMasonry(model: Object3D): MasonryColors {
     const faces = Array.isArray(object.material) ? object.material : [object.material];
     for (const material of faces) {
       if (!(material instanceof MeshStandardMaterial) || materials.has(material)) continue;
-      const kind = facadeMasonry(material.name);
-      if (kind) {
-        installWestCourseNoon(material);
-        installWestBlueUpperNoon(material);
-        materials.set(material, { original: material.color.clone(), kind });
-      }
+      const kind = exteriorMasonryKind(material.name);
+      if (!kind) continue;
+      installWestCourseNoon(material);
+      installWestBlueUpperNoon(material);
+      materials.set(material, { original: material.color.clone(), kind });
+      installWallFinish(material, kind);
+      const flat = roofSlabPlantNoon[kind as 'roof' | 'slab' | 'plant'];
+      if (flat) material.color.setRGB(flat[0], flat[1], flat[2]);
     }
   });
   return materials;
 }
 
 export function setExteriorMasonryTime(materials: MasonryColors, time: TimeOfDayKey): void {
-  const scale = baseColorScale[time];
-  // Apply against the captured colour to avoid drift when switching presets.
-  for (const [material, { original, kind }] of materials) {
-    material.color.copy(original).multiplyScalar(scale[kind]);
+  setCoreMasonryTime(materials, time);
+  for (const [material] of materials) {
     setNewOwnerNoon(material,time==='noon');
     const red = redIndexGains.get(material);
     if(time === 'noon' && red) material.color.setRGB(material.color.r*red[0],material.color.g*red[1],material.color.b*red[2]);
