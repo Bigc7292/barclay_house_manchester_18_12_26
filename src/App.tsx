@@ -2,6 +2,7 @@ import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {twoBedDockLayoutRequested,twoBedDockClearance} from './utils/twoBedDockLayout';
+import {releasedInteriorFeature} from './utils/releasedInterior';
 import {lowerGfDockLayoutRequested,lowerGfDockClearance} from './utils/lowerGfDockLayout';
 import {INTERIOR_HUD_RESET_EVENT,interiorHudRequested,interiorHudShortcutAllowed} from './utils/interiorHud';
 import {googleRouteFor} from './utils/routeDisplay';
@@ -272,7 +273,7 @@ export default function App() {
 
   // Guided Building Tour & Share Toast state
   const [tourActive, setTourActive] = useState(false);
-  const [interiorHudEnabled] = useState(()=>interiorHudRequested(location.search));
+  const [interiorHudEnabled] = useState(()=>interiorHudRequested(location.search)||releasedInteriorFeature(location.search,'interiorHud'));
   const canHideInteriorHud = interiorHudEnabled && viewMode!=='map3d' && !exterior && !tourActive && !clear;
   const [hideInteriorHud, setHideInteriorHud] = useState(false);
   const interiorHudHidden = canHideInteriorHud && hideInteriorHud;
@@ -350,7 +351,7 @@ export default function App() {
   const mainViewportRef = useRef<HTMLElement>(null);
   const [twoBedDockEnabled] = useState(()=>twoBedDockLayoutRequested(location.search));
   const twoBedDockLayout = twoBedDockEnabled && viewMode==='interior' && !exterior;
-  const [lowerGfDockEnabled] = useState(()=>lowerGfDockLayoutRequested(location.search));
+  const [lowerGfDockEnabled] = useState(()=>lowerGfDockLayoutRequested(location.search)||releasedInteriorFeature(location.search,'lowerGfDock'));
   const lowerGfDockLayout = lowerGfDockEnabled && viewMode==='lowergf' && !exterior;
   const [dockOpen, setDockOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true

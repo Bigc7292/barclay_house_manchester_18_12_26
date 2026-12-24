@@ -1,3 +1,4 @@
+import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
 import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
 import { g13SeatFirstCanalWallObb } from '../utils/g13SeatWallCollision';
@@ -136,19 +137,19 @@ export function ThreeLowerGfViewer({
   const [retryNonce, setRetryNonce] = useState(0);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [audioState, setAudioState] = useState<LocalAudioState>('empty');
-  const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search);
-  const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset);
+  const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search)||releasedInteriorFeature(window.location.search,'g13Audio');
+  const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset)||releasedG13Room(window.location.search,'g13WardrobeReview',activePreset);
   const [wardrobeAvailable,setWardrobeAvailable]=useState(false);
   const [wardrobeOpen,setWardrobeOpen]=useState<Record<WardrobeSide,boolean>>({left:false,right:false});
   const [seatPhase, setSeatPhase] = useState<SeatPhase>('standing');
-  const seatEnabled = g13SeatRequested(typeof window === 'undefined' ? '' : window.location.search);
+  const seatEnabled = g13SeatRequested(typeof window === 'undefined' ? '' : window.location.search)||releasedInteriorFeature(window.location.search,'g13Seat');
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const [lampsOn, setLampsOn] = useState<boolean>(false);
   const [mainLightsOn, setMainLightsOn] = useState<boolean>(true);
   const [curtainsOpen, setCurtainsOpen] = useState<boolean>(true);
   const [fridgeReady,setFridgeReady]=useState(false);
   const [fridgeOpen,setFridgeOpen]=useState({fridge:false,freezer:false});
-  const fridgeEnabled=g13FridgeRequested(typeof window==='undefined'?'':window.location.search,activePreset);
+  const fridgeEnabled=g13FridgeRequested(typeof window==='undefined'?'':window.location.search,activePreset)||releasedG13Room(window.location.search,'g13FridgeReview',activePreset);
   const [currentDatum, setCurrentDatum] = useState<'0.000' | '-0.700'>('-0.700');
   const [inspectSpec, setInspectSpec] = useState<InspectSpecResult | null>(null);
   const [measureToolMode, setMeasureToolMode] = useState<MeasureToolMode>('distance');
@@ -403,22 +404,23 @@ export function ThreeLowerGfViewer({
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
     const resources: LowerGfSceneResources = buildLowerGfScene({
-      g13GroundingReview: g13GroundingReviewRequested(window.location.search),
+      g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
+      g13BlueSofa: releasedInteriorFeature(window.location.search,'g13BlueSofa'),
       g13ModernSofaReview: g13ModernSofaRequested(window.location.search),
       g13LinenReview: g13LinenRequested(window.location.search, activePresetRef.current),
       g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
       g13SoftSofaReview: g13SoftSofaRequested(window.location.search, activePresetRef.current),
       g13SculptedSofaReview: g13SculptedSofaRequested(window.location.search, activePresetRef.current),
       g13PlasterReview: g13PlasterRequested(window.location.search, activePresetRef.current),
-      g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current),
-      g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current),
-      g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current),
-      g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current),
-      g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current),
-      g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current),
+      g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13CoffeeStyleReview'),
+      g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13MediaStyleReview'),
+      g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13WardrobeReview'),
+      g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomStyleReview'),
+      g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomSoftReview'),
+      g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),
       onG13FridgeReady:()=>setFridgeReady(true),
-      g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current),
+      g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13ShowerReview'),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
@@ -1311,7 +1313,7 @@ export function ThreeLowerGfViewer({
       setFridgeOpen({...h.open});requestRender();
       showHint(which==='fridge'?(h.open.fridge?'Fridge opened':'Fridge closed'):(h.open.freezer?'Freezer opened':'Freezer closed'));
     };
-    const g12PassageReview = g12BedroomPassageRequested(window.location.search);
+    const g12PassageReview = g12BedroomPassageRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g12BedroomPassageReview');
     const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
       const floorY0 = lowerGfFloorYAt(x, z);

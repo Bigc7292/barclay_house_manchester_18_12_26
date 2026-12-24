@@ -1,3 +1,4 @@
+import {blueG13DonorSofa} from './g13BlueDonorSofa';
 import {makeG13Wardrobe,useG13Wardrobe,type WardrobeLeaf} from './g13Wardrobe';
 import * as THREE from 'three';
 import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
@@ -105,6 +106,7 @@ export function buildLowerGfScene(options: {
   isDisposed?: () => boolean;
   /** Local G.13 lounge queue experiment only; absent for ordinary scene creation. */
   g13InitialPriorityActive?: () => boolean;
+  g13BlueSofa?: boolean;
   g13ModernSofaReview?: boolean;
   g13LinenReview?: boolean;
   g13DarkLinenReview?: boolean;
@@ -130,6 +132,7 @@ export function buildLowerGfScene(options: {
     onAsyncAssetLoaded,
     isDisposed,
     g13InitialPriorityActive,
+    g13BlueSofa = false,
     g13ModernSofaReview = false,
     g13LinenReview = false,
     g13DarkLinenReview = false,
@@ -2814,6 +2817,7 @@ export function buildLowerGfScene(options: {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
+          if (g13BlueSofa && furn.id === 'g13_sofa') blueG13DonorSofa(slotGroup, mat=>track(mat));
           if (g13GroundingReview && furn.id === 'g13_ctable') {
             const rug = root.getObjectByName('Furn_g13_rug');
             if (rug) groundG13VisibleBase(slotGroup, rug);
