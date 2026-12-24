@@ -1,6 +1,7 @@
+import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
 import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
-import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
+import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
 import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
 import { g13SeatFirstCanalWallObb } from '../utils/g13SeatWallCollision';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
@@ -143,6 +144,12 @@ export function ThreeLowerGfViewer({
   const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset)||releasedG13Room(window.location.search,'g13WardrobeReview',activePreset);
   const [wardrobeAvailable,setWardrobeAvailable]=useState(false);
   const [wardrobeOpen,setWardrobeOpen]=useState<Record<WardrobeSide,boolean>>({left:false,right:false});
+  const [sharedWardrobesReady,setSharedWardrobesReady]=useState<Record<string,boolean>>({});
+  const [sharedWardrobesOpen,setSharedWardrobesOpen]=useState<Record<string,Record<WardrobeSide,boolean>>>({});
+  const updateWardrobeUi=(id:string|undefined,side:WardrobeSide,on:boolean)=>{
+    if(!id||id==='g13_wardrobe1')setWardrobeOpen(old=>({...old,[side]:on}));
+    else setSharedWardrobesOpen(old=>({...old,[id]:{...(old[id]??{left:false,right:false}),[side]:on}}));
+  };
   const [seatPhase, setSeatPhase] = useState<SeatPhase>('standing');
   const seatEnabled = g13SeatRequested(typeof window === 'undefined' ? '' : window.location.search)||releasedInteriorFeature(window.location.search,'g13Seat');
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
@@ -429,6 +436,7 @@ export function ThreeLowerGfViewer({
       g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),
       sharedUnitInteractions:sharedInteractions,
       onUnitFridgeReady:unit=>setFridgeReadyByUnit(old=>({...old,[unit]:true})),
+      onUnitWardrobeReady:id=>setSharedWardrobesReady(old=>({...old,[id]:true})),
       g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13ShowerReview'),
       isMobile,
       isSoftwareGl,
@@ -440,7 +448,7 @@ export function ThreeLowerGfViewer({
     });
     scene.add(resources.root);
     setWardrobeAvailable(resources.wardrobeLeaves.length===2);
-    setWardrobeOpen({left:false,right:false});
+    setWardrobeOpen({left:false,right:false});setSharedWardrobesReady({});setSharedWardrobesOpen({});
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
 
@@ -622,7 +630,7 @@ export function ThreeLowerGfViewer({
         if(Math.abs(diff)<.0001)continue;
         const next=leaf.angle+Math.sign(diff)*Math.min(Math.abs(diff),Math.min(cosmeticDt,.06)*2.8);
         if(!wardrobeSweepClear(leaf,next,wardrobeObstacles(leaf),fp?camera.position:null)){
-          leaf.target=leaf.angle;setWardrobeOpen(old=>({...old,[leaf.side]:leaf.angle>.001}));
+          leaf.target=leaf.angle;updateWardrobeUi(leaf.wardrobeId,leaf.side,leaf.angle>.001);
           showHint('Step clear of the wardrobe door before moving it.');continue;
         }
         setWardrobeAngle(leaf,next);furnitureBoxSourceCount=-1;seatObstacleRevision++;
@@ -1159,28 +1167,34 @@ export function ThreeLowerGfViewer({
       showHint(`${scopeLabel} ${nextOpen ? 'drawn open' : 'completely closed'}`);
     };
 
-    const wardrobeObstacles=(leaf:typeof resources.wardrobeLeaves[number],refresh=false)=>wardrobeObstacleCache(leaf.side,wardrobeObstacleRevision,()=>{
+    const wardrobeObstacles=(leaf:typeof resources.wardrobeLeaves[number],refresh=false)=>wardrobeObstacleCache((leaf.wardrobeId??'g13_wardrobe1')+':'+leaf.side,wardrobeObstacleRevision,()=>{
       const owner=leaf.pivot.parent;
       const isOwn=(obj:THREE.Object3D)=>{for(let p:THREE.Object3D|null=obj;p;p=p.parent)if(p===owner)return true;return false;};
-      const obstacles:THREE.Box3[]=[];
+      const obstacles:WardrobeObstacle[]=[];
+      const precise=sharedInteractions&&leaf.wardrobeId!=='g13_wardrobe1';
       const consider=(obj:THREE.Object3D)=>{if(isOwn(obj)||!isObjectVisible(obj))return;
+        if(precise){obj.traverse(m=>{if(m instanceof THREE.Mesh&&!isOwn(m)&&isObjectVisible(m))obstacles.push(wardrobeMeshObstacle(m));});return;}
         const box=new THREE.Box3().setFromObject(obj);if(!box.isEmpty())obstacles.push(box);};
       for(const obj of resources.collidableMeshes)consider(obj);
       // Include decorative/non-Walk furnishings and room doors in the sweep.
       resources.root.traverse(obj=>{
-        if(/^(Furn_g13_bed1|AssetSlot_g13_bed1)/.test(obj.name))consider(obj);
+        const id=leaf.wardrobeId??'g13_wardrobe1';
+        const unit=id.slice(0,3),room=id.endsWith('2')?'bed2':id.startsWith('g11')?'bed':'bed1';
+        if(obj.name.startsWith('Furn_'+unit+'_'+room)||obj.name.startsWith('AssetSlot_'+unit+'_'+room))consider(obj);
       });
       resources.doors.forEach(d=>consider(d.hitMesh));
       return obstacles;
     },refresh);
-    const toggleWardrobe=(side:WardrobeSide)=>{
-      if(currentPreset!=='g13_bed1')return;
-      const leaf=resources.wardrobeLeaves.find(l=>l.side===side);if(!leaf)return;
-      const target=leaf.target>.001?0:wardrobeMaxOpen(side);
-      if(!wardrobeSweepClear(leaf,target,wardrobeObstacles(leaf,true),fp?camera.position:null)){
+    const toggleWardrobe=(side:WardrobeSide, hitId?:string)=>{
+      const id=sharedInteractions?(hitId??wardrobeIdForPreset(currentPreset)):(currentPreset==='g13_bed1'?'g13_wardrobe1':null);
+      if(!id)return;
+      const leaf=resources.wardrobeLeaves.find(l=>l.side===side&&l.wardrobeId===id);if(!leaf)return;
+      const obstacles=wardrobeObstacles(leaf,true),walker=fp?camera.position:null;
+      const target=leaf.target>.001?0:id==='g13_wardrobe1'?wardrobeMaxOpen(side):availableWardrobeAngle(leaf,obstacles,walker);
+      if((leaf.target<=.001&&target===0)||!wardrobeSweepClear(leaf,target,obstacles,walker)){
         showHint('Wardrobe door needs clearance. Step back or move away.');return;
       }
-      leaf.target=target;setWardrobeOpen(old=>({...old,[side]:target>0}));requestRender();
+      leaf.target=target;updateWardrobeUi(id,side,target>0);requestRender();
     };
     const interactiveRay = new THREE.Raycaster();
     // Only the opt-in soft sofa substitutes visibly rendered surfaces for
@@ -1215,7 +1229,7 @@ export function ThreeLowerGfViewer({
 
       if (doorsOnly) return false;
 
-      if(resolved.kind==='wardrobe'){toggleWardrobe(resolved.side);return true;}
+      if(resolved.kind==='wardrobe'){toggleWardrobe(resolved.side,resolved.wardrobeId);return true;}
       if (resolved.kind === 'tv') {
         const tv =
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
@@ -2255,6 +2269,7 @@ export function ThreeLowerGfViewer({
               {wardrobeOpen[side]?'Close':'Open'} {side} wardrobe
             </button>
           ))}
+{sharedInteractions&&wardrobeIdForPreset(activePreset)!=='g13_wardrobe1'&&(()=>{const id=wardrobeIdForPreset(activePreset);if(!id||!sharedWardrobesReady[id])return null;return (['left','right'] as const).map(side=>{const open=!!sharedWardrobesOpen[id]?.[side];return <button key={id+side} type="button" aria-label={`${open?'Close':'Open'} ${side} wardrobe door`} aria-pressed={open} onClick={()=>sceneApiRef.current?.toggleWardrobe(side)} className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white">{open?'Close':'Open'} {side} wardrobe</button>;});})()}
 {kitchenUnit&&(kitchenUnit==='g13'?fridgeEnabled:sharedInteractions)&&(['fridge','freezer'] as const).map(which=><button
             key={which} type="button" disabled={!fridgeReady}
             aria-pressed={fridgeOpen[which]}

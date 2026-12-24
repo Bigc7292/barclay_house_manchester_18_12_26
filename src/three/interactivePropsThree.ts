@@ -532,7 +532,7 @@ export function animateCurtains(handles: InteractiveCurtainHandle[], dt: number)
 
 export type InteractiveHitResult =
   | { kind: 'door'; doorIdx: number; distance: number }
-  | { kind: 'wardrobe'; side: 'left' | 'right'; distance: number }
+  | { kind: 'wardrobe'; side: 'left' | 'right'; distance: number; wardrobeId?:string }
   | { kind: 'tv'; interactiveId: string; distance: number }
   | { kind: 'lamp'; interactiveId: string; distance: number }
   | { kind: 'curtain'; interactiveId: string; distance: number };
@@ -557,7 +557,7 @@ export function resolveInteractiveHit(
       }
 
       if(cur.userData.g13WardrobeSide === 'left' || cur.userData.g13WardrobeSide === 'right') {
-        return {kind:'wardrobe',side:cur.userData.g13WardrobeSide,distance:hit.distance};
+        return {kind:'wardrobe',side:cur.userData.g13WardrobeSide,distance:hit.distance,...(typeof cur.userData.sharedWardrobeId==='string'?{wardrobeId:cur.userData.sharedWardrobeId}:{})};
       }
       const propKind = classifyInteractiveUserData(cur.userData);
       if (propKind === 'tv' || propKind === 'lamp' || propKind === 'curtain') {

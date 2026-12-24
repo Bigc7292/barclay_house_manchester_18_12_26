@@ -1,3 +1,4 @@
+import {authoredWardrobeLeaves} from './authoredWardrobe';
 import type {LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {makeG12WallSconce} from './g12WallSconce';
 import {blueG13DonorSofa} from './g13BlueDonorSofa';
@@ -126,6 +127,7 @@ export function buildLowerGfScene(options: {
   onG13FridgeReady?: () => void;
   sharedUnitInteractions?: boolean;
   onUnitFridgeReady?: (unit:LowerGfInteractionUnit) => void;
+  onUnitWardrobeReady?: (id:string)=>void;
   g13ShowerReview?: boolean;
 }): LowerGfSceneResources {
   const {
@@ -155,6 +157,7 @@ export function buildLowerGfScene(options: {
     onG13FridgeReady,
     sharedUnitInteractions=false,
     onUnitFridgeReady,
+    onUnitWardrobeReady,
     g13ShowerReview = false,
   } = options;
   const root = new THREE.Group();
@@ -1729,6 +1732,7 @@ export function buildLowerGfScene(options: {
       if(clipPlane)attachClipPlaneToRoot(wardrobe.group,clipPlane);
       collidableMeshes.push(wardrobe.body,...wardrobe.leaves.map(leaf=>leaf.collider));
       interactiveMeshes.push(...wardrobe.leaves.map(leaf=>leaf.pivot));
+      wardrobe.leaves.forEach(leaf=>{leaf.wardrobeId=f.id;});
       wardrobeLeaves.push(...wardrobe.leaves);
       subscribeG13Oak({ready:maps=>{if(wardrobe.apply(maps))onTextureLoad?.();},failed:()=>{}});
       return g;
@@ -2835,6 +2839,10 @@ export function buildLowerGfScene(options: {
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
           if (g13BlueSofa && furn.id === 'g13_sofa') blueG13DonorSofa(slotGroup, mat=>track(mat));
+          if(sharedUnitInteractions&&furn.kind==='wardrobe') {
+            const leaves=authoredWardrobeLeaves(slotGroup,furn.id);
+            if(leaves){wardrobeLeaves.push(...leaves);interactiveMeshes.push(...leaves.map(x=>x.pivot));onUnitWardrobeReady?.(furn.id);}
+          }
           if (g13GroundingReview && furn.id === 'g13_ctable') {
             const rug = root.getObjectByName('Furn_g13_rug');
             if (rug) groundG13VisibleBase(slotGroup, rug);
