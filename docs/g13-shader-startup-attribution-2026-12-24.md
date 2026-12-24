@@ -50,3 +50,51 @@ Three r187 exposes `WebGLRenderer.compileAsync(scene,camera)` using `KHR_paralle
 4. If the first narrow pilot confirms stalls are still in later furnishing program first-use, investigate bounded material warmup batches with real per-program evidence. Do not drop assets or shadows, compress textures, or broadly rewrite geometry/network scheduling on this early profile alone.
 
 All optimization work remains review-only until separate proof and release authorization.
+
+## Initial shader warmup canary: first hardware pair (2026-12-24)
+
+**Status: supported path verified on the tested hardware; release HOLD.** The initial-compile experiment at exact source/build commit `01bfecdd20120031501d8db5c161a6616ede00d8` (parent `5e10c6ecf10a20d348a5f609bab27327606cc55f`) was exercised on the same built distribution in both arms. No source, model, material or renderer-setting changes between arms. The only route difference was the local exact query `g13ShaderWarmupReview=1` versus `0`; all other experimental flags absent.
+
+### Capability and branch evidence
+
+An independent blank WebGL2 context with desktop antialias and high-performance preference reported a non-software ANGLE Intel Iris Xe D3D11 renderer and `KHR_parallel_shader_compile` available. Probe SHA-256: `78094e2b3ff4b7339d981d22fee7f187e58d9430cd3aa152c9cde84f417e6da0`.
+
+The actual flagged G.13 canvas recorded warmup marker `pending` at 3.321 s and `ready` at 4.032 s (about 711 ms between observed markers). The default arm never had the marker. This establishes the supported runtime path executed and settled, not that all later program variants were precompiled. Unsupported-hardware fallback is source-tested but was not exercised on a physical unsupported device in this pair.
+
+### Scope and measured observations
+
+Independent headless Chrome browser launches for candidate first, then default; same loopback Vite distribution, 1360 x 850, DPR 1, exact G.13 Lounge Walk Professional Noon route. External requests, native Maps and paid calls blocked. Each arm had a 130 s browser hard cap, with no heavy profiler. Verified matching 144 source Git blobs and source/dist SHA-256 values before browser execution. Both terminal gates required 144 complete HTTP 200 asset paths, exact expected decoded sizes, no missing/mismatch/unexpected/pending assets, stable expected room/walk and camera, quiet interval, actual main-framebuffer draw after the final expected resource response and terminal screenshot. Continuous drawing after settlement was not required. No other unit was navigated.
+
+| Metric | Default (flag 0, second) | Warmup (flag 1, first) |
+| --- | ---: | ---: |
+| First observed main draw | 5.972 s | 4.676 s |
+| Ready marker plus draw | 6.481 s | 5.732 s |
+| First-ready screenshot completed | 8.489 s | 12.174 s |
+| Last required asset response ended | 62.031 s | 32.766 s |
+| Stable terminal gate reached | 91.252 s | 48.526 s |
+| Terminal screenshot completed | 92.208 s | 49.086 s |
+| Required complete HTTP 200 assets | 144/144 | 144/144 |
+| Required decoded bytes (terminal exact size gate) | 45,867,610 | 45,867,610 |
+| Pending/unexpected/mismatched/incomplete assets | 0 | 0 |
+
+Both arms matched the required per-path decoded byte checks and actual terminal frames. Warmup terminal telemetry also recorded 45,910,810 transfer bytes. Final default telemetry was unavailable because its hard cap closed the browser while the final control was underway; transfer byte totals and long-task totals cannot be compared. Warmup pre-terminal telemetry recorded 14 long tasks, 45,408 ms aggregate duration and 15,601 ms maximum. Neither arm recorded local HTTP failures or page errors; each intentionally blocked one external font request.
+
+### Trusted controls and visual evidence
+
+| Action | Default | Warmup | Qualification |
+| --- | ---: | ---: | --- |
+| Next viewing point to Kitchen (walk on) | 114.6 ms | 45.6 ms | Both route/draw and screenshot |
+| Return to Lounge (walk on) | 183.4 ms | 121.8 ms | Both route/draw and screenshot |
+| Exit Walk to G.13 overview | Not qualified | 26,172.5 ms | Warmup observed route/draw, subsequent screenshot timed out; default hard cap before qualified result |
+
+The route/draw measurements are observed trusted-click latencies, not rigorous animation completion or input-to-paint measurements. In particular, a delayed browser evaluation can extend the nominal polling deadline; the slow Exit observation is not a passing responsiveness result. No completed Exit screenshot exists for either arm.
+
+Terminal screenshots share an exact instrumented view matrix (maximum delta 0). Of 1,156,000 pixels, 24,304 (2.10%) have any RGB difference, 1,047 differ by more than 5 in a channel, mean absolute RGB error 0.034/255, maximum channel difference 35. Visual inspection confines differences to the glazing/reflection bands, changed-pixel bounding box (485,265)-(1252,479); no visible furnishing or HUD discrepancy. This is a rendering-parity observation, not a photorealism assessment.
+
+Evidence report SHA-256: `9db815d1a0e43697fc2f63ac95b78a7dd8a655e3797d8836156144fb8b99f114`. No raw screenshots, logs or private paths are included in this record.
+
+### Interpretation
+
+The supported warmup path is genuinely exercised, and this single ordered pair shows earlier initial draw/ready and all-asset settling. However, the first screenshot was **slower** with warmup, the full control gate did not finish, and terminal times depend on OS/driver shader/file caches, scheduling and background contention despite independent browser launches. The earlier priority experiment established how large order effects can be on this device. Neither causal speed gain nor healthy Exit performance is established. Long-task reduction cannot be assessed from missing default telemetry.
+
+Keep the feature exact local opt-in and release HOLD. Before revisiting it, obtain a counterbalanced repeat with incremental telemetry and complete Exit Walk, compare main-thread responsiveness/actual screenshot readiness separately from loader markers, and verify context-loss, cancellation, navigation and asset-mount races on real hardware. G.13 visual approval remains separate. No production deployment or non-G.13 navigation is made or implied.
