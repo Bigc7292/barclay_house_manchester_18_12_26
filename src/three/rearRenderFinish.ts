@@ -1,6 +1,6 @@
 import * as T from 'three';
 
-export const rearRenderName = (name: string) => /^(Concrete_block(?:\.001)?|West concrete|Concrete_block\.001 - west|Floor_slab(?:\.001)?|MAT_Canal_Render)$/.test(name);
+export const rearRenderName = (name: string) => /^Concrete_block(?:\.001)?$/.test(name);
 
 const SIZE = 128;
 const wrap = (x: number, n: number) => (x % n + n) % n;
@@ -46,7 +46,7 @@ export function createRearRenderDetail() {
 
 export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: T.Texture, canalWall = false) {
   material.bumpMap = detail;
-  material.bumpScale = 0.065;
+  material.bumpScale = 0.030;
   material.roughnessMap = detail;
   material.roughness = 0.98;
   // Retain the source tint and scan. Add restrained weathering only to upright
@@ -76,13 +76,12 @@ export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: 
       float weather = upright * (0.15 * plinth * (0.60 + 0.40 * coarseRear) + 0.061 * run);
       diffuseColor.rgb *= 1.0 - weather + upright * (coarseRear - 0.5) * 0.095;
       ${canalWall ? `// Apply only to the existing canal-facing casing, not roofs or returns.
-      float facingCanal = upright * max(smoothstep(0.30, 0.60, abs(vRearNormal.z)), smoothstep(0.30, 0.60, abs(vRearNormal.x)));
+      float facingCanal = upright * smoothstep(0.56, 0.88, -vRearNormal.z);
       vec3 render = diffuseColor.rgb;
       float renderLuma = dot(render, vec3(0.2126, 0.7152, 0.0722));
-      // Preserve local tonal contrast and texture; soften (not strip) the warm
-      // cast so the canal casing sits with the warm stone-grey render tint.
-      vec3 grayRender = mix(render, vec3(renderLuma), 0.65) * vec3(0.38, 0.36, 0.28);
+      // Preserve local tonal contrast and texture; take the warm cast off the gray render.
+      vec3 grayRender = mix(render, vec3(renderLuma), 0.65) * vec3(0.85, 0.87, 0.89);
       diffuseColor.rgb = mix(render, grayRender, facingCanal);` : ''}`);
   };
-  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v6-canal' : 'barclay-rear-render-v6';
+  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v2-canal' : 'barclay-rear-render-v2';
 }
