@@ -103,6 +103,7 @@ export function buildLowerGfScene(options: {
   clipPlane?: THREE.Plane;
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
+  getMainLightsOn?: () => boolean;
   isDisposed?: () => boolean;
   /** Local G.13 lounge queue experiment only; absent for ordinary scene creation. */
   g13InitialPriorityActive?: () => boolean;
@@ -130,6 +131,7 @@ export function buildLowerGfScene(options: {
     clipPlane,
     onTextureLoad,
     onAsyncAssetLoaded,
+    getMainLightsOn,
     isDisposed,
     g13InitialPriorityActive,
     g13BlueSofa = false,
@@ -3023,7 +3025,7 @@ export function buildLowerGfScene(options: {
 
     const bulb = new THREE.Mesh(
       track(new THREE.SphereGeometry(0.055, 14, 12)),
-      warmGlowMat
+      ceilingGlowMat
     );
     bulb.position.set(px, 1.54, pz);
     pGroup.add(bulb);
@@ -3101,7 +3103,7 @@ export function buildLowerGfScene(options: {
             label: `${uId.toUpperCase()} ${spec.itemName}`,
             group: slotGroup,
             bulbLocalPos: [0, bulbY, 0],
-            initialOn: false,
+            initialOn: isPendant ? (getMainLightsOn?.() ?? true) : false,
             lightIntensityOn: extra.assetKey === 'dining_pendant' ? 4.6 : 4.0,
           });
           track(lampHandle.bulbMesh.geometry);

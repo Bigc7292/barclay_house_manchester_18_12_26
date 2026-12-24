@@ -47,6 +47,7 @@ import {
   animateCurtains,
   applyCurtainState,
   applyLampState,
+  accentLampHandles,isMainCeilingLamp,syncLampCircuits,
   applyTvChannelState,
   createPleatedCurtainGeometry,
   getCanalBackdropTexture,
@@ -1109,7 +1110,7 @@ export function ThreeBarclayViewer({
                 label: `${p.roomLabel} · ${loadedSpec.itemName}`,
                 group: loadedSlot,
                 bulbLocalPos: [0, bulbY, 0],
-                initialOn: false,
+                initialOn: p.assetKey === 'dining_pendant' ? currentMainLightsOn : false,
                 lightIntensityOn: p.assetKey === 'dining_pendant' ? 4.6 : 3.6,
               });
               trackExtra(lampHandle.bulbMesh.geometry);
@@ -1200,12 +1201,8 @@ export function ThreeBarclayViewer({
           .multiplyScalar(effectiveKey === 'night' ? 0.62 : effectiveKey === 'golden' ? 0.8 : 0.86);
       }
       const lampsDefaultOn = effectiveKey === 'golden' || effectiveKey === 'night';
-      for (const lh of lampHandles) {
-        if (!lh.manualOverride) {
-          applyLampState(lh, lampsDefaultOn);
-        }
-      }
-      setLampsOn(lampHandles.some((l) => l.on));
+      syncLampCircuits(lampHandles,currentMainLightsOn,lampsDefaultOn);
+      setLampsOn(accentLampHandles(lampHandles).some((l) => l.on));
       setMainLightsOn(currentMainLightsOn);
       for (const art of artMaterials) {
         art.color.setHex(
@@ -1389,9 +1386,10 @@ export function ThreeBarclayViewer({
     };
 
     const toggleActiveLamps = () => {
-      if (!lampHandles.length) return;
-      const nextOn = !lampHandles.some((l) => l.on);
-      for (const l of lampHandles) {
+      const accents=accentLampHandles(lampHandles);
+      if (!accents.length) return;
+      const nextOn = !accents.some((l) => l.on);
+      for (const l of accents) {
         l.manualOverride = true;
         applyLampState(l, nextOn);
       }
@@ -1445,9 +1443,10 @@ export function ThreeBarclayViewer({
       } else if (resolved.kind === 'lamp') {
         const lamp = lampHandles.find((l) => l.id === resolved.interactiveId);
         if (lamp) {
+          if(isMainCeilingLamp(lamp)){toggleMainLights();return true;}
           lamp.manualOverride = true;
           applyLampState(lamp, !lamp.on);
-          setLampsOn(lampHandles.some((l) => l.on));
+          setLampsOn(accentLampHandles(lampHandles).some((l) => l.on));
           requestRender();
           showHint(`${lamp.label} turned ${lamp.on ? 'on' : 'off'}`);
           return true;

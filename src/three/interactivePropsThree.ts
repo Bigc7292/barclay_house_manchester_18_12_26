@@ -370,6 +370,16 @@ export interface InteractiveLampHandle {
   manualOverride: boolean;
 }
 
+const MAIN_CEILING_LAMP_IDS = new Set(['g13_dining_pendant','g12_dining_pendant','g11_dining_pendant','tb_dining_pendant']);
+export const isMainCeilingLamp = (handle:Pick<InteractiveLampHandle,'id'>) => MAIN_CEILING_LAMP_IDS.has(handle.id);
+export const accentLampHandles = <T extends Pick<InteractiveLampHandle,'id'>>(handles:readonly T[]) => handles.filter(h=>!isMainCeilingLamp(h));
+export function syncLampCircuits(handles:readonly InteractiveLampHandle[], mainOn:boolean, accentDefaultOn:boolean) {
+  for (const handle of handles) {
+    if (isMainCeilingLamp(handle)) { if(handle.on!==mainOn) applyLampState(handle,mainOn); }
+    else if (!handle.manualOverride && handle.on!==accentDefaultOn) applyLampState(handle,accentDefaultOn);
+  }
+}
+
 export function registerLampInteractiveGroup(opts: {
   id: string;
   unitId: 'g13' | 'g12' | 'g11' | 'twobed';
@@ -399,6 +409,10 @@ export function registerLampInteractiveGroup(opts: {
       if (!(m instanceof THREE.MeshStandardMaterial)) return m;
       const cached = clonedCache.get(m);
       if (cached) return cached;
+      // Actual Chandelier_01 emits only from its lamp material, not the baked metal frame.
+      const isMain = isMainCeilingLamp({id});
+      const mainEmitter = /^(lamps_classic_chandelier_1|Chandelier_03_glass|modern_ceiling_lamp_01_glass|modern_ceiling_globe)$/i.test(m.name);
+      if (isMain && !mainEmitter) return m;
       const c = m.clone();
       clonedCache.set(m, c);
       // Treat warm/light fabrics, shades, or already-emissive lamp materials as glow-capable
@@ -412,7 +426,7 @@ export function registerLampInteractiveGroup(opts: {
         shadeMaterials.push({
           mat: c,
           baseEmissive: c.emissive.getHex() || 0xffbe6b,
-          baseEmissiveIntensity: Math.max(c.emissiveIntensity, 0.72),
+          baseEmissiveIntensity: Math.max(c.emissiveIntensity, isMain ? 2.4 : 0.72),
         });
       }
       return c;

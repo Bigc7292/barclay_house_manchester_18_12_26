@@ -61,6 +61,7 @@ import {
   animateCurtains,
   applyCurtainState,
   applyLampState,
+  accentLampHandles,isMainCeilingLamp,syncLampCircuits,
   applyTvChannelState,
   resolveInteractiveHit,
 } from '../three/interactivePropsThree';
@@ -403,7 +404,9 @@ export function ThreeLowerGfViewer({
     const g13InitialPriorityActive = () =>
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
+    let currentMainLightsOn = true;
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
       g13BlueSofa: releasedInteriorFeature(window.location.search,'g13BlueSofa'),
@@ -797,8 +800,6 @@ export function ThreeLowerGfViewer({
       },
     };
 
-    let currentMainLightsOn = true;
-
     const applyTimeOfDay = (todKey: TimeOfDayKey, customHour: number | null) => {
       const { effectiveKey, elevDeg, azimDeg } = resolveSolarAngleAndKey(todKey, customHour);
       const tod = TIME_OF_DAY_PRESETS[effectiveKey];
@@ -860,11 +861,7 @@ export function ThreeLowerGfViewer({
       }
 
       const lampsDefaultOn = effectiveKey === 'golden' || effectiveKey === 'night';
-      for (const lh of resources.lampHandles) {
-        if (!lh.manualOverride) {
-          applyLampState(lh, lampsDefaultOn);
-        }
-      }
+      syncLampCircuits(resources.lampHandles,currentMainLightsOn,lampsDefaultOn);
       syncInteractiveUi();
       requestRender();
     };
@@ -1049,8 +1046,8 @@ export function ThreeLowerGfViewer({
           : resources.tvHandles.filter((t) => t.unitId === activeUnit);
       const lamps =
         activeUnit === 'all'
-          ? resources.lampHandles
-          : resources.lampHandles.filter((l) => l.unitId === activeUnit);
+          ? accentLampHandles(resources.lampHandles)
+          : accentLampHandles(resources.lampHandles).filter((l) => l.unitId === activeUnit);
       const curtains =
         activeUnit === 'all'
           ? resources.curtainHandles
@@ -1113,9 +1110,9 @@ export function ThreeLowerGfViewer({
       );
       const lamps =
         activeUnit === 'all'
-          ? resources.lampHandles
-          : resources.lampHandles.filter((l) => l.unitId === activeUnit);
-      const targets = lamps.length ? lamps : resources.lampHandles;
+          ? accentLampHandles(resources.lampHandles)
+          : accentLampHandles(resources.lampHandles).filter((l) => l.unitId === activeUnit);
+      const targets = lamps.length ? lamps : accentLampHandles(resources.lampHandles);
       if (!targets.length) return;
       const nextOn = !targets.some((l) => l.on);
       for (const l of targets) {
@@ -1227,6 +1224,7 @@ export function ThreeLowerGfViewer({
       } else if (resolved.kind === 'lamp') {
         const lamp = resources.lampHandles.find((l) => l.id === resolved.interactiveId);
         if (lamp) {
+          if(isMainCeilingLamp(lamp)){toggleMainLights();return true;}
           lamp.manualOverride = true;
           applyLampState(lamp, !lamp.on);
           syncInteractiveUi();
