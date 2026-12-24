@@ -59,7 +59,7 @@ function resolveAssetSlotResult(
   if (slotAncestor.userData.provisionalG13BedStyle === true && (slotId === 'g13_bed1' || slotId === 'g13_bed2')) {
     return {
       title: slotId === 'g13_bed1' ? 'Double Bed — Navy Upholstery Study' : 'Single-width Bed — Navy Upholstery Study',
-      category: ASSET_CATEGORY_LABELS['bedrooms-storage'], badge: 'Source-owned visual prototype', roomContext,
+      category: ASSET_CATEGORY_LABELS['bedrooms-storage'], badge: slotAncestor.userData.g13AuthoredBedding===true ? 'Artist-authored bedding visual review' : 'Source-owned visual prototype', roomContext,
       dimensions: formatBoxSize(slotAncestor), materialSpec: 'Navy winged and fluted headboard, white bedding and navy draped runner',
       acousticOrDatum: 'Existing model fitted envelope retained; official marketing style, not surveyed or installed specification', hitPoint: pt,
     };
@@ -175,7 +175,7 @@ export function inspectAtNdc(options: {
   for (const hit of hits) {
     const obj = hit.object;
     if (!(obj as THREE.Mesh).isMesh) continue;
-    if (!isAncestorVisible(obj) || isG13SoftCollisionProxy(obj)) continue;
+    if (!isAncestorVisible(obj) || isG13SoftCollisionProxy(obj) || obj.userData.g13BeddingCollisionProxy===true) continue;
     if (/backdrop|StreetLightPool|ExteriorStreetLamp|MeasureToolGroup|CanalWater/i.test(obj.name)) {
       continue;
     }

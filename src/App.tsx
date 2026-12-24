@@ -1628,6 +1628,9 @@ export default function App() {
                   south corridor lobbies stepping down to <code className="font-mono">LEVEL -0.700m</code>{' '}
                   living spaces and <code className="font-mono">2.0m</code> acoustic screens.
                 </p>
+                {new URLSearchParams(window.location.search).get('g13AuthoredBeddingReview')==='1' && new URLSearchParams(window.location.search).get('unit')==='g13' && (
+                  <p className="text-zinc-300"><strong>G.13 bedding study:</strong> White pillow and duvet geometry adapted from <a className="underline text-amber-300" href="https://sketchfab.com/3d-models/messy-bed-b49dc1778b0b430cabdbad327d6e2e0d" target="_blank" rel="noreferrer">Messy Bed</a> by <a className="underline text-amber-300" href="https://sketchfab.com/thethieme" target="_blank" rel="noreferrer">thethieme</a>, licensed <a className="underline text-amber-300" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Extracted, reduced, seam repaired, fitted, reposed and rematerialized; illustrative furnishing, not a survey.</p>
+                )}
                 <div className="divide-y divide-zinc-800/80 border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-[11px] tabular-nums">
                   {LOWER_GF_UNITS.map((u) => (
                     <div key={u.id} className="flex items-center justify-between py-1">

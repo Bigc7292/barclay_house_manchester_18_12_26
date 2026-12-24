@@ -138,7 +138,7 @@ function isAncestorVisible(obj: THREE.Object3D): boolean {
 function isMeasureSurfaceHit(hit: THREE.Intersection): boolean {
   const obj = hit.object;
   if (!(obj as THREE.Mesh).isMesh) return false;
-  if (!isAncestorVisible(obj)) return false;
+  if (!isAncestorVisible(obj) || obj.userData.g13BeddingCollisionProxy===true) return false;
   if (/backdrop|StreetLightPool|ExteriorStreetLamp|MeasureToolGroup|CanalWater/i.test(obj.name)) {
     return false;
   }

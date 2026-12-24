@@ -5,6 +5,7 @@ import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
+import { createAuthoredBeddingCache, G13_AUTHORED_BEDDING_URL, useG13AuthoredBedding } from './g13AuthoredBedding';
 import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13BedroomSoftReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { makeG13Shower, useG13Shower } from './g13ShowerReview';
@@ -116,6 +117,7 @@ export function buildLowerGfScene(options: {
   g13WardrobeReview?: boolean;
   g13BedroomStyleReview?: boolean;
   g13BedroomSoftReview?: boolean;
+  g13AuthoredBeddingReview?: boolean;
   g13FridgeReview?: boolean;
   onG13FridgeReady?: () => void;
   g13ShowerReview?: boolean;
@@ -141,6 +143,7 @@ export function buildLowerGfScene(options: {
     g13WardrobeReview = false,
     g13BedroomStyleReview = false,
     g13BedroomSoftReview = false,
+    g13AuthoredBeddingReview = false,
     g13FridgeReview = false,
     onG13FridgeReady,
     g13ShowerReview = false,
@@ -176,6 +179,7 @@ export function buildLowerGfScene(options: {
     }
     sceneOakCache.subscribe(subscriber);
   };
+  const authoredBeddingCache=createAuthoredBeddingCache(async()=>{const response=await fetch(G13_AUTHORED_BEDDING_URL);if(!response.ok)throw new Error("Bedding geometry unavailable");return response.arrayBuffer();},()=>!!isDisposed?.());
   const bedroomTeddyCache=createTeddyCache((role,ready,failed)=>{
     const texture=track(texLoader.load(G13_TEDDY_MAPS[role],loaded=>{
       configureTeddyMap(loaded,role,isMobile?1:maxAnisotropy);
@@ -1746,6 +1750,12 @@ export function buildLowerGfScene(options: {
           if(!isDisposed?.() && prototype.applyTeddyMaps?.(maps))onTextureLoad?.();
         });
         g.add(slot);
+        if(useG13AuthoredBedding(f.id,g13AuthoredBeddingReview)&&prototype.applyAuthoredBedding)authoredBeddingCache.subscribe(parts=>{
+          const candidate=prototype.applyAuthoredBedding?.(parts);if(!candidate)return;
+          for(const resource of candidate.resources)track(resource);
+          if(clipPlane)attachClipPlaneToRoot(candidate.group,clipPlane);
+          onTextureLoad?.();
+        });
         addShadow(G13_BED_DONOR_ENVELOPE[0], G13_BED_DONOR_ENVELOPE[2]);
         if (f.collidable) collidableMeshes.push(prototype.mesh);
         g.userData.provisionalG13BedStyle = true;
