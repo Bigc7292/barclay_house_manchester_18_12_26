@@ -99,7 +99,10 @@ export interface LowerGfSceneResources {
   dispose: () => void;
 }
 
+import type { LowerGfLightBatch } from "./lowerGfLightBatch";
+
 export function buildLowerGfScene(options: {
+  lightBatch?: LowerGfLightBatch;
   isMobile: boolean;
   isSoftwareGl: boolean;
   maxAnisotropy: number;
@@ -2837,6 +2840,7 @@ export function buildLowerGfScene(options: {
     if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview) && !furnGroup.userData.provisionalG13BedStyle && !useG13Wardrobe(furn.id,g13WardrobeReview)) {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
+      const coreSettled = coreRule.decorProps?.some(dp=>dp.assetKey==='tv_display'||dp.assetKey==='bedside_lamp') ? options.lightBatch?.begin() : undefined;
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
           if (g13BlueSofa && furn.id === 'g13_sofa') blueG13DonorSofa(slotGroup, mat=>track(mat));
           if(sharedUnitInteractions&&furn.kind==='wardrobe') {
@@ -2855,7 +2859,9 @@ export function buildLowerGfScene(options: {
               const mountedY = dp.groundOnParentTop
                 ? Number((fittedSize.y + (dp.topSurfaceOffsetY ?? 0)).toFixed(4))
                 : dp.localOffset[1];
+              const decorSettled = dp.assetKey==='tv_display'||dp.assetKey==='bedside_lamp' ? options.lightBatch?.begin() : undefined;
               mountFurnishingSlot({
+                onSettled: decorSettled,
                 slotId: `${furn.id}_prop_${dpIdx}`,
                 assetKey: dp.assetKey,
                 parent: slotGroup,
@@ -2891,6 +2897,7 @@ export function buildLowerGfScene(options: {
                         channel: 'off',
                       };
                       applyTvChannelState(tvHandle, 'off');
+                      options.lightBatch?.stage(bounceLight);
                       tvHandles.push(tvHandle);
                     }
                     interactiveMeshes.push(propSlot);
@@ -2907,6 +2914,7 @@ export function buildLowerGfScene(options: {
                     track(lampHandle.bulbMesh.geometry);
                     track(lampHandle.bulbMat);
                     lampHandle.shadeMaterials.forEach((s) => track(s.mat));
+                    options.lightBatch?.stage(lampHandle.light);
                     lampHandles.push(lampHandle);
                     interactiveMeshes.push(propSlot);
                   }
@@ -2915,6 +2923,7 @@ export function buildLowerGfScene(options: {
               });
             });
           }
+          coreSettled?.();
           onAsyncAssetLoaded?.();
       };
       const mountDonor = () => mountFurnishingSlot({
@@ -2934,6 +2943,7 @@ export function buildLowerGfScene(options: {
         proceduralFallback: furnGroup,
         hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
         isDisposed,
+        onSettled: coreSettled,
         onLoaded: (slotGroup, _spec, fittedSize) => finishCorePlacement(slotGroup, fittedSize),
       });
       if (useG13MediaStyle(furn.id, g13MediaStyleReview)) {
@@ -3074,6 +3084,7 @@ export function buildLowerGfScene(options: {
       : procWallArtByPlacementId.get(extra.id);
 
     mountFurnishingSlot({
+      onSettled: extra.assetKey==='floor_lamp' ? options.lightBatch?.begin() : undefined,
       slotId: extra.id,
       assetKey: extra.assetKey,
       parent: parentTarget,
@@ -3150,6 +3161,7 @@ export function buildLowerGfScene(options: {
           track(lampHandle.bulbMesh.geometry);
           track(lampHandle.bulbMat);
           lampHandle.shadeMaterials.forEach((s) => track(s.mat));
+          if(!isPendant)options.lightBatch?.stage(lampHandle.light);
           lampHandles.push(lampHandle);
           interactiveMeshes.push(slotGroup);
         }
@@ -3609,6 +3621,7 @@ export function buildLowerGfScene(options: {
     });
   };
 
+  options.lightBatch?.seal();
   return {
     root,
     ceilingMesh: ceilingGroup,

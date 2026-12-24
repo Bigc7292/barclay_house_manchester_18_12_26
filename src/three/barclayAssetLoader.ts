@@ -585,6 +585,7 @@ export interface PlaceAssetOptions {
   hideFallbackOnLoad?: boolean;
   isDisposed?: () => boolean;
   onLoaded?: (slotGroup: THREE.Group, spec: MasterAssetSpec, fittedSize: THREE.Vector3) => void;
+  onSettled?: () => void;
   showWirePlaceholderIfNoFallback?: boolean;
 }
 
@@ -651,7 +652,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     if (opts.proceduralFallback && opts.hideFallbackOnLoad !== false) {
       opts.proceduralFallback.visible = false;
     }
-    opts.onLoaded?.(slotGroup, spec, size);
+    try {opts.onLoaded?.(slotGroup, spec, size);} finally {opts.onSettled?.();}
     return slotGroup;
   }
 
@@ -659,6 +660,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     if (!opts.proceduralFallback && opts.showWirePlaceholderIfNoFallback) {
       slotGroup.add(createPendingAssetPlaceholder(dims, spec.anchorMode));
     }
+    opts.onSettled?.();
     return slotGroup;
   }
 
@@ -723,7 +725,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       if (import.meta.env.DEV) {
         console.warn(`[barclayAssetLoader] Keeping fallback for ${opts.slotId} (${spec.url}):`, err);
       }
-    });
+    }).finally(()=>opts.onSettled?.());
 
   return slotGroup;
 }

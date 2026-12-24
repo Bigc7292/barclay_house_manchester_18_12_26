@@ -40,6 +40,7 @@ import {
   type WallTypeId,
 } from '../data/lowerGfPlan';
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
+import {createLowerGfLightBatch} from '../three/lowerGfLightBatch';
 import { g13GroundingReviewRequested } from '../three/g13Grounding';
 import { g13AssetPriorityReviewRequested } from '../three/g13AssetPriorityReview';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -426,7 +427,12 @@ export function ThreeLowerGfViewer({
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
     let currentMainLightsOn = true;
+    const lightBatch = activePresetRef.current==='lgf_all' && !walkModeRef.current &&
+      timeOfDayRef.current==='noon' && solarHourRef.current===null &&
+      new URLSearchParams(window.location.search).get('lgfLightBatch')==='1'
+        ? createLowerGfLightBatch(requestRenderWhenReady) : undefined;
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      lightBatch,
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
@@ -838,6 +844,7 @@ export function ThreeLowerGfViewer({
     };
 
     const applyTimeOfDay = (todKey: TimeOfDayKey, customHour: number | null) => {
+      if(todKey!=='noon'||customHour!==null)lightBatch?.flush();
       const { effectiveKey, elevDeg, azimDeg } = resolveSolarAngleAndKey(todKey, customHour);
       const tod = TIME_OF_DAY_PRESETS[effectiveKey];
       const profile = lgfLightingProfiles[effectiveKey];
@@ -970,6 +977,7 @@ export function ThreeLowerGfViewer({
     };
 
     const applyPreset = (k: LowerGfPresetKey) => {
+      if(k!=='lgf_all')lightBatch?.flush();
       if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
       if (localAudioEnabled && k !== currentPreset) localTvAudio.clear();
       currentPreset = k;
@@ -1010,6 +1018,7 @@ export function ThreeLowerGfViewer({
     };
 
     const setWalkModeImperative = (wantWalk: boolean) => {
+      if(wantWalk)lightBatch?.flush();
       const isOverview =
         currentPreset === 'lgf_all' ||
         currentPreset === 'g13_overview' ||
@@ -1122,6 +1131,7 @@ export function ThreeLowerGfViewer({
       void localTvAudio.toggle();
     };
     const cycleActiveTv = () => {
+      lightBatch?.flush();
       if (useLocalTv()) { toggleLocalTvAudio(); return; }
       const activeUnit = resolveLowerGfUnitAtX(
         fp ? camera.position.x : controls.target.x,
@@ -1141,6 +1151,7 @@ export function ThreeLowerGfViewer({
     };
 
     const toggleActiveLamps = () => {
+      lightBatch?.flush();
       const activeUnit = resolveLowerGfUnitAtX(
         fp ? camera.position.x : controls.target.x,
         currentPreset
@@ -1163,6 +1174,7 @@ export function ThreeLowerGfViewer({
     };
 
     const toggleMainLights = () => {
+      lightBatch?.flush();
       currentMainLightsOn = !currentMainLightsOn;
       applyTimeOfDay(timeOfDayRef.current, solarHourRef.current);
       showHint(`Main ceiling lights turned ${currentMainLightsOn ? 'on' : 'off'}`);
@@ -1256,6 +1268,7 @@ export function ThreeLowerGfViewer({
         if(handle){toggleFridge(resolved.compartment??handle.compartmentAt(resolved.point),resolved.unitId);return true;}
       }
       if (resolved.kind === 'tv') {
+        lightBatch?.flush();
         const tv =
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
           resources.tvHandles[0];
@@ -1269,6 +1282,7 @@ export function ThreeLowerGfViewer({
           return true;
         }
       } else if (resolved.kind === 'lamp') {
+        lightBatch?.flush();
         const lamp = resources.lampHandles.find((l) => l.id === resolved.interactiveId);
         if (lamp) {
           if(isMainCeilingLamp(lamp)){toggleMainLights();return true;}
@@ -1998,6 +2012,7 @@ export function ThreeLowerGfViewer({
       scene.remove(measureTool.group);
       measureTool.dispose();
       if (localAudioEnabled) localTvAudio.clear();
+      lightBatch?.dispose();
       resources.dispose();
       envTarget.dispose();
       controls.dispose();
