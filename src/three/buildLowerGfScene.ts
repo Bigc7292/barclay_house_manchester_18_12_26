@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { G13_COFFEE_MAPS, coffeeMapGate, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle, type CoffeeRole } from './g13CoffeeStyle';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
@@ -99,6 +100,7 @@ export function buildLowerGfScene(options: {
   g13LinenReview?: boolean;
   g13DarkLinenReview?: boolean;
   g13PlasterReview?: boolean;
+  g13CoffeeStyleReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -114,6 +116,7 @@ export function buildLowerGfScene(options: {
     g13LinenReview = false,
     g13DarkLinenReview = false,
     g13PlasterReview = false,
+    g13CoffeeStyleReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1659,6 +1662,25 @@ export function buildLowerGfScene(options: {
       g.add(s);
     };
 
+    if (useG13CoffeeStyle(f.id, g13CoffeeStyleReview)) {
+      const prototype = makeG13CoffeeStyle();
+      for (const resource of prototype.resources) track(resource);
+      g.add(prototype.group);
+      // The unchanged Furn_g13_ctable parent remains visible to Inspect and
+      // deliberate seat collision; ordinary walking did not use a collider.
+      const gate = coffeeMapGate(maps => {
+        if (!isDisposed?.() && prototype.apply(maps)) onTextureLoad?.();
+      });
+      if (prototype.uvReady) {
+        for (const role of Object.keys(G13_COFFEE_MAPS) as CoffeeRole[]) {
+          const texture = track(texLoader.load(G13_COFFEE_MAPS[role], loaded => {
+            if (!isDisposed?.()) gate.accept(role, loaded);
+          }, undefined, () => gate.fail()));
+          configureCoffeeTexture(texture, role, isMobile ? 1 : maxAnisotropy);
+        }
+      }
+      return g;
+    }
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
       const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
@@ -2676,7 +2698,7 @@ export function buildLowerGfScene(options: {
   for (const furn of LOWER_GF_FURNITURE) {
     const furnGroup = buildFurnitureGroup(furn);
     root.add(furnGroup);
-    if (g13GroundingReview && furn.id === 'g13_ctable') {
+    if ((g13GroundingReview || useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) && furn.id === 'g13_ctable') {
       const rug = root.getObjectByName('Furn_g13_rug');
       if (rug) groundG13VisibleBase(furnGroup, rug);
     }
@@ -2708,7 +2730,7 @@ export function buildLowerGfScene(options: {
     }
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
-    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview)) {
+    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) {
       mountFurnishingSlot({
         slotId: furn.id,
         assetKey: coreRule.assetKey,
