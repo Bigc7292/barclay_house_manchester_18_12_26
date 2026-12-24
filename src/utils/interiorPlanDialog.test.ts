@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { bindInteriorPlanDialog, INTERIOR_PLAN_DIALOG_OPEN } from './interiorPlanDialog';
 import { LowerGfPlanModal } from '../components/LowerGfPlanModal';
+import { LOWER_GF_PRESETS } from '../data/lowerGfPlan';
 import { TwoBedPlanModal } from '../components/TwoBedPlanModal';
 import { InternalSpacesDrawer } from '../components/InternalSpacesDrawer';
 
@@ -170,4 +171,28 @@ test('interior viewers attach and remove the modal-open release hook without cha
   const inspect = readFileSync(new URL('../three/inspectSpecs.ts',import.meta.url),'utf8');
   assert.doesNotMatch(app,/Howard &amp; Seddon\s+E05/);
   assert.doesNotMatch(inspect,/Howard & Seddon E05/);
+});
+
+
+test('lower ground compact plan room list covers every existing pin without changing desktop anchors', () => {
+  const html = renderToStaticMarkup(createElement(LowerGfPlanModal, {
+    activePreset: 'g13_lounge', showWallTypes: false, onToggleWallTypes: () => {},
+    onSelectRoom: () => {}, onClose: () => {}
+  }));
+  const pins = Object.values(LOWER_GF_PRESETS).filter((pin) => pin.planPinPct);
+  assert.equal((html.match(/data-lgf-plan-room="/g) ?? []).length, pins.length);
+  assert.match(html, /data-lgf-plan-room-list="true" class="space-y-3 sm:hidden"/);
+  for (const pin of pins) {
+    assert.match(html, new RegExp(`data-lgf-plan-room="${pin.key}"`));
+    assert.ok(html.includes(`title="Walk inside ${pin.label.replaceAll('&', '&amp;')}"`));
+    assert.ok(html.includes(`aria-label="Walk inside ${pin.label.replaceAll('&', '&amp;')}"`));
+    const [x, y] = pin.planPinPct!;
+    assert.ok(html.includes(`left:${x}%;top:${y}%`));
+  }
+  assert.match(html, /data-lgf-plan-room="g13_lounge"[^>]+aria-current="true"/);
+  assert.match(html, /min-h-\[44px\] min-w-0 break-words/);
+  const src = readFileSync(new URL('../components/LowerGfPlanModal.tsx',import.meta.url),'utf8');
+  assert.match(src, /absolute hidden items-center[^`]+sm:flex/);
+  assert.equal((src.match(/onClick=\{\(\) => selectRoom\(pin\.key\)\}/g) ?? []).length, 2);
+  assert.match(src, /const selectRoom = \(preset: LowerGfPresetKey\) => \{\s*onSelectRoom\(preset\);\s*onClose\(\);/);
 });
