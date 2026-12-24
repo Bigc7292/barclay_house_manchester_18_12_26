@@ -1,3 +1,4 @@
+import {makeG12WallSconce} from './g12WallSconce';
 import {blueG13DonorSofa} from './g13BlueDonorSofa';
 import {makeG13Wardrobe,useG13Wardrobe,type WardrobeLeaf} from './g13Wardrobe';
 import * as THREE from 'three';
@@ -3037,6 +3038,13 @@ export function buildLowerGfScene(options: {
 
   // Mount Part A & Part B extra Lower GF fixtures, appliances, pendants, art, and study sets
   for (const extra of LOWER_GF_EXTRA_PLACEMENTS) {
+    if(extra.id==='g12_floor_lamp') {
+      const {group,handle}=makeG12WallSconce(track);
+      root.add(group);
+      if(clipPlane)attachClipPlaneToRoot(group,clipPlane);
+      lampHandles.push(handle);interactiveMeshes.push(group);
+      continue; // Wall-mounted replacement retains the same control ID; no floor obstacle.
+    }
     const isPendant = extra.assetKey === 'dining_pendant';
     const parentTarget = isPendant ? ceilingGroup : root;
     const fallbackGroup = isPendant

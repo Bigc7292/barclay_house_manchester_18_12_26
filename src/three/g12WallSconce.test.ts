@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {makeG12WallSconce} from './g12WallSconce';
+import {applyLampState,isMainCeilingLamp} from './interactivePropsThree';
+import {LOWER_GF_WALLS,WALL_TYPE_SPECS} from '../data/lowerGfPlan';
+test('G12 wall light uses existing party-wall face, fits above walking envelope and remains separately switchable',()=>{
+ const res=makeG12WallSconce(x=>x);
+ const {group,handle}=res;group.updateMatrixWorld(true);
+ const bb=new THREE.Box3().setFromObject(group);assert.ok(bb.min.y>-.7+1.72);
+ const wall=LOWER_GF_WALLS.find(w=>w.id==='party_g12_g11')!;
+ const dx=wall.end[0]-wall.start[0],dz=wall.end[1]-wall.start[1],length=Math.hypot(dx,dz);
+ const center=new THREE.Vector3(wall.start[0],group.position.y,wall.start[1]);
+ const normal=new THREE.Vector3(-dz/length,0,dx/length);
+ const setback=group.position.clone().sub(center).dot(normal);
+ assert.ok(Math.abs(setback-(WALL_TYPE_SPECS[wall.wallType].thicknessMm/2000+.002))<1e-8);
+ assert.equal(handle.id,'g12_floor_lamp');assert.equal(isMainCeilingLamp(handle),false);
+ applyLampState(handle,true);assert.equal(handle.light.intensity,3.5);
+ assert.equal(handle.shadeMaterials.length,1);assert.equal(handle.shadeMaterials[0].mat.name,'G12_WallSconce_Opal');
+ applyLampState(handle,false);assert.equal(handle.light.intensity,0);assert.equal(handle.shadeMaterials[0].mat.emissiveIntensity,0);
+});

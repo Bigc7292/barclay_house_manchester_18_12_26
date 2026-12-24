@@ -413,6 +413,7 @@ export function registerLampInteractiveGroup(opts: {
       const isMain = isMainCeilingLamp({id});
       const mainEmitter = /^(lamps_classic_chandelier_1|Chandelier_03_glass|modern_ceiling_lamp_01_glass|modern_ceiling_globe)$/i.test(m.name);
       if (isMain && !mainEmitter) return m;
+      if (group.userData.provisionalG12WallSconce && m.name!=='G12_WallSconce_Opal') return m;
       const c = m.clone();
       clonedCache.set(m, c);
       // Treat warm/light fabrics, shades, or already-emissive lamp materials as glow-capable

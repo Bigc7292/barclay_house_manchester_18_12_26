@@ -35,6 +35,11 @@ function resolveAssetSlotResult(
     (typeof slotAncestor.userData.slotId === 'string' && slotAncestor.userData.slotId) ||
     slotAncestor.name.slice('AssetSlot_'.length);
   const directKey = slotAncestor.userData.assetKey as MasterAssetKey | undefined;
+  if(slotAncestor.userData.provisionalG12WallSconce===true&&slotId==='g12_floor_lamp')return {
+    title:'G.12 proposed wall light',category:ASSET_CATEGORY_LABELS['lighting-art-decor'],badge:'Source-owned proposed visual alternative',roomContext,
+    dimensions:formatBoxSize(slotAncestor),materialSpec:'Satin brass wall plate and opal glass globe',
+    acousticOrDatum:'Mounted above the walking envelope; proposed fitting, not a surveyed product.',hitPoint:pt,
+  };
   if(slotAncestor.userData.provisionalG13Shower===true&&slotId==='g13_bath_shower')return {
     title:'G.13 proposed walk-in shower',category:ASSET_CATEGORY_LABELS.bathrooms,badge:'Source-owned proposed visual alternative',roomContext,
     dimensions:'0.90 m x 0.90 m tray; 2.0 m nominal glazing',materialSpec:'Grey low-profile tray, clear glass and illustrative matte-dark trim',
