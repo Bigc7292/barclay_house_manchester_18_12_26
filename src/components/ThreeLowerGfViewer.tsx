@@ -1431,9 +1431,22 @@ export function ThreeLowerGfViewer({
       },
     };
 
+    // Local evidence-only hook; import excluded from public production builds.
+    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown> };
+    if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+        location.search.slice(1).split('&').includes('g13CanonicalExport=1')) {
+      captureWindow.__bhG13CanonicalCapture = async () => {
+        const before = camera.matrixWorld.elements.slice();
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        if (disposed || before.some((v,i)=>Math.abs(v-camera.matrixWorld.elements[i])>1e-8)) throw Error('Camera not stable');
+        const { captureG13Runtime } = await import('../three/localG13CanonicalCapture');
+        return captureG13Runtime(resources, scene, camera, renderer, controls.target, activePresetRef.current);
+      };
+    }
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
+      if (import.meta.env.DEV) delete captureWindow.__bhG13CanonicalCapture;
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
