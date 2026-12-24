@@ -17,6 +17,7 @@ export interface G13FridgeHandle {
   open: Record<G13Compartment,boolean>;
   movingMeshes: THREE.Mesh[];
   setOpen:(which:G13Compartment,open:boolean)=>void;
+  compartmentAt:(point:THREE.Vector3)=>G13Compartment;
   transitionBoxes:()=>WalkCollisionBox[];
   advance:(dt:number,walker:THREE.Vector3|null)=>{changed:boolean;continuing:boolean;completed:boolean};
   sweepClear:(which:G13Compartment,position:THREE.Vector3,radius:number)=>boolean;
@@ -178,5 +179,6 @@ export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,c
     syncVisibility();
     return {changed,continuing,completed};
   };
-  return {original:donor,body,doors,open,movingMeshes,setOpen,sweepClear,transitionBoxes,advance};
+  const compartmentAt=(point:THREE.Vector3):G13Compartment=>donor[0].parent!.worldToLocal(point.clone()).y>=1.2075?'freezer':'fridge';
+  return {original:donor,body,doors,open,movingMeshes,setOpen,compartmentAt,sweepClear,transitionBoxes,advance};
 }

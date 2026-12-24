@@ -1230,6 +1230,10 @@ export function ThreeLowerGfViewer({
       if (doorsOnly) return false;
 
       if(resolved.kind==='wardrobe'){toggleWardrobe(resolved.side,resolved.wardrobeId);return true;}
+      if(resolved.kind==='fridge'&&sharedInteractions){
+        const handle=resources.fridgeHandles[resolved.unitId];
+        if(handle){toggleFridge(resolved.compartment??handle.compartmentAt(resolved.point),resolved.unitId);return true;}
+      }
       if (resolved.kind === 'tv') {
         const tv =
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
@@ -1324,8 +1328,8 @@ export function ThreeLowerGfViewer({
       }
       furnitureBoxes = boxes;
     };
-    const toggleFridge=(which:G13Compartment)=>{
-      const unit=lowerGfKitchenUnit(currentPreset);
+    const toggleFridge=(which:G13Compartment,hitUnit?:LowerGfInteractionUnit)=>{
+      const unit=sharedInteractions&&hitUnit?hitUnit:lowerGfKitchenUnit(currentPreset);
       const h=unit&&resources.fridgeHandles[unit];
       if(!h||!unit||measureModeRef.current||inspectModeRef.current)return;
       if(fp&&!h.sweepClear(which,camera.position,.36)){showHint('Step back from the appliance before moving its door');return;}

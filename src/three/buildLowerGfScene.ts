@@ -1732,7 +1732,7 @@ export function buildLowerGfScene(options: {
       if(clipPlane)attachClipPlaneToRoot(wardrobe.group,clipPlane);
       collidableMeshes.push(wardrobe.body,...wardrobe.leaves.map(leaf=>leaf.collider));
       interactiveMeshes.push(...wardrobe.leaves.map(leaf=>leaf.pivot));
-      wardrobe.leaves.forEach(leaf=>{leaf.wardrobeId=f.id;});
+      wardrobe.leaves.forEach(leaf=>{leaf.wardrobeId=f.id;if(sharedUnitInteractions)leaf.pivot.userData.sharedWardrobeId=f.id;});
       wardrobeLeaves.push(...wardrobe.leaves);
       subscribeG13Oak({ready:maps=>{if(wardrobe.apply(maps))onTextureLoad?.();},failed:()=>{}});
       return g;
@@ -3099,6 +3099,14 @@ export function buildLowerGfScene(options: {
           const handle=createG13FridgeHandle(slotGroup,track,clipPlane);
           if(handle){
             fridgeHandles[fridgeUnit]=handle;
+            if(sharedUnitInteractions){
+              slotGroup.userData.sharedFridgeUnit=fridgeUnit;
+              handle.doors.fridge.userData.sharedFridgeUnit=fridgeUnit;
+              handle.doors.fridge.userData.sharedFridgeCompartment='fridge';
+              handle.doors.freezer.userData.sharedFridgeUnit=fridgeUnit;
+              handle.doors.freezer.userData.sharedFridgeCompartment='freezer';
+              interactiveMeshes.push(slotGroup);
+            }
             if(fridgeUnit==='g13')fridgeHandle.current=handle;
             // Preserve the fitted donor envelope for walk broadphase even while
             // its exact original visual meshes are hidden during opening.
