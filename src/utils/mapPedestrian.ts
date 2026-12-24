@@ -30,3 +30,30 @@ export function walkEye(eye:Eye,heading:number,forward:number,right:number,secon
     lng:eye.lng+distance*(forward*Math.sin(r)+right*Math.cos(r))/(111320*Math.max(.2,Math.cos(eye.lat*Math.PI/180))),
     altitude:eye.altitude};
 }
+
+/** Native Maps center is the look target, not the eye. Keep one commanded
+ * camera in geographic coordinates; do not feed the asynchronous native
+ * cameraPosition getter back into the setter while turning. */
+export interface PedestrianTarget {center:Eye; heading:number; tilt:number; range:number}
+export interface PedestrianCamera {eye:Eye; heading:number; tilt:number; range:number}
+const rad=(degrees:number)=>degrees*Math.PI/180;
+const wrapHeading=(degrees:number)=>((degrees%360)+360)%360;
+export function pedestrianCameraFromTarget(p:PedestrianTarget):PedestrianCamera {
+ const r=p.range*Math.sin(rad(p.tilt)), north=r*Math.cos(rad(p.heading)), east=r*Math.sin(rad(p.heading));
+ const lat=p.center.lat-north/111320;
+ return {eye:{lat,lng:p.center.lng-east/(111320*Math.max(.2,Math.cos(rad(lat)))),altitude:p.center.altitude+p.range*Math.cos(rad(p.tilt))},heading:wrapHeading(p.heading),tilt:p.tilt,range:p.range};
+}
+export function pedestrianTargetFromCamera(p:PedestrianCamera):PedestrianTarget {
+ const r=p.range*Math.sin(rad(p.tilt)),north=r*Math.cos(rad(p.heading)),east=r*Math.sin(rad(p.heading));
+ return {center:{lat:p.eye.lat+north/111320,lng:p.eye.lng+east/(111320*Math.max(.2,Math.cos(rad(p.eye.lat)))),altitude:p.eye.altitude-p.range*Math.cos(rad(p.tilt))},heading:p.heading,tilt:p.tilt,range:p.range};
+}
+export function stepPedestrianCamera(p:PedestrianCamera,input:Motion,seconds:number):PedestrianCamera{
+ const dt=Math.max(0,Math.min(.08,finite(seconds)));
+ const heading=wrapHeading(p.heading+input.dHeading*dt);
+ const tilt=Math.max(15,Math.min(90,p.tilt+input.dTilt*dt));
+ return {...p,heading,tilt,eye:walkEye(p.eye,heading,input.panForward,input.panRight,dt)};
+}
+export function pedestrianSharePose(p:PedestrianCamera):string {
+ const t=pedestrianTargetFromCamera(p),c=t.center;
+ return [c.lat,c.lng,c.altitude,t.heading,t.tilt,t.range].map(x=>x.toFixed(7)).join(',');
+}

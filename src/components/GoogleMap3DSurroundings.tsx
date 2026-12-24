@@ -1,7 +1,7 @@
 import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
-import {keyboardMotion,isPedestrianKey,pedestrianMotion,pedestrianReviewRequested,walkEye,zeroMotion,type PedestrianKey} from '../utils/mapPedestrian';
+import {keyboardMotion,isPedestrianKey,pedestrianMotion,pedestrianReviewRequested,stepPedestrianCamera,pedestrianCameraFromTarget,pedestrianTargetFromCamera,pedestrianSharePose,zeroMotion,type PedestrianCamera,type PedestrianTarget,type PedestrianKey} from '../utils/mapPedestrian';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -94,6 +94,8 @@ interface GoogleMap3DSurroundingsProps {
 }
 
 interface BarclayMapControllerProps {
+  initialPedestrianTarget: PedestrianTarget | null;
+  pedestrianReady: boolean;
   restoreRoute: boolean;
   savePose: (value:string)=>void;
   activePreset: ExteriorPresetKey;
@@ -129,7 +131,7 @@ function latLngToLiteral(p: google.maps.LatLng | google.maps.LatLngAltitude): {
 }
 
 function BarclayMapController({
-  restoreRoute,savePose,
+  restoreRoute,savePose,initialPedestrianTarget,pedestrianReady,
   activePreset,
   presetNonce,
   navCommand,
@@ -156,6 +158,34 @@ function BarclayMapController({
   const map3d = useMap3D();
   const pedestrian = pedestrianReviewRequested(window.location.search) && activePreset==='eye' && !selectedLandmark && !birdsEyeFlyActive;
   const heldKeys = useRef(new Set<PedestrianKey>());
+  const pedestrianCamera=useRef<PedestrianCamera|null>(null);
+  const initialPedestrian=useRef(initialPedestrianTarget);
+  const appliedPedestrianNonce=useRef<number|null>(null);
+  const applyPedestrian=useCallback((el:google.maps.maps3d.Map3DElement,p:PedestrianCamera)=>{
+    const t=pedestrianTargetFromCamera(p);
+    // Keep native Maps in center-target mode: changing direction and
+    // recomputing the target from a fixed eye avoids native cameraPosition
+    // setter feedback and keeps the look target consistent with share URLs.
+    if(el.heading!==t.heading)el.heading=t.heading;
+    if(el.tilt!==t.tilt)el.tilt=t.tilt;
+    if(el.range!==t.range)el.range=t.range;
+    el.center=t.center;
+  },[]);
+  useEffect(()=>{
+    if(!pedestrian){pedestrianCamera.current=null;appliedPedestrianNonce.current=null;initialPedestrian.current=null;return;}
+    if(!map3d||!pedestrianReady||appliedPedestrianNonce.current===presetNonce)return;
+    const el=map3d as google.maps.maps3d.Map3DElement;
+    map3dRef.current?.stopCameraAnimation();
+    const target=viewportMapPreset('eye',window.innerWidth,window.innerHeight);
+    const restored=initialPedestrian.current;
+    initialPedestrian.current=null;
+    const candidate=restored?pedestrianCameraFromTarget(restored):null;
+    const calibrated=pedestrianCameraFromTarget(target);
+    const p=candidate&&candidate.range>=1&&candidate.range<=45&&Math.abs(candidate.eye.altitude-calibrated.eye.altitude)<.5?candidate:calibrated;
+    pedestrianCamera.current=p;appliedPedestrianNonce.current=presetNonce;
+    // Re-apply calibrated entry once loading has completed, including direct URLs.
+    el.roll=0;el.fov=65;applyPedestrian(el,p);savePose(pedestrianSharePose(p));
+  },[pedestrian,pedestrianReady,presetNonce,map3d,map3dRef,applyPedestrian,savePose]);
   const [keyMotionActive,setKeyMotionActive] = useState(false);
   useEffect(()=>{
     if(!pedestrian) return;
@@ -245,6 +275,7 @@ function BarclayMapController({
 
     let sync=0;
     const capture=()=>{
+      if(pedestrianCamera.current){savePose(pedestrianSharePose(pedestrianCamera.current));return;}
       const c=el.center;
       if(c && el.range && el.range>0) savePose([c.lat,c.lng,c.altitude??0,el.heading??0,el.tilt??0,el.range].map(x=>x.toFixed(7)).join(','));
     };
@@ -299,7 +330,7 @@ function BarclayMapController({
       didMountFlyRef.current = true;
       return;
     }
-    if (birdsEyeFlyActive) return;
+    if (birdsEyeFlyActive || pedestrian) return;
     const target = viewportMapPreset(activePreset, window.innerWidth, window.innerHeight);
     if (!target || !map3dRef.current) return;
 
@@ -329,7 +360,7 @@ function BarclayMapController({
       },
       durationMillis: 900,
     });
-  }, [activePreset, presetNonce, birdsEyeFlyActive, map3dRef, onOrbitStateChange]);
+  }, [activePreset, presetNonce, birdsEyeFlyActive, map3dRef, onOrbitStateChange,pedestrian]);
 
   const restoredRoute=useRef(restoreRoute ? selectedLandmark?.id+':'+routeTravelMode : null);
   const lastFrameRef = useRef<{ key: string; span: number } | null>(null);
@@ -488,16 +519,16 @@ function BarclayMapController({
 
     onOrbitStateChange?.(false);
 
-    if(pedestrian && (navCommand.type==='tilt'||navCommand.type==='pan') && el.cameraPosition){
+    if(pedestrian && (navCommand.type==='tilt'||navCommand.type==='pan'||navCommand.type==='rotate')){
+      const current=pedestrianCamera.current;if(!current)return;
       map3dRef.current.stopCameraAnimation();
-      const eye=el.cameraPosition.toJSON();
-      if(navCommand.type==='tilt') el.tilt=Math.max(15,Math.min(90,curTilt+navCommand.delta));
-      // For discrete travel, translate from the actual eye, not the distant target.
-      let next=eye;
+      let next=current;
+      if(navCommand.type==='tilt') next={...current,tilt:Math.max(15,Math.min(90,current.tilt+navCommand.delta))};
+      if(navCommand.type==='rotate') next={...current,heading:((current.heading+navCommand.delta)%360+360)%360};
       if(navCommand.type==='pan'){
-        for(let i=0;i<10;i++) next=walkEye(next,curHeading,navCommand.forward,navCommand.right,.08);
+        for(let i=0;i<10;i++)next=stepPedestrianCamera(next,{...zeroMotion(),panForward:navCommand.forward,panRight:navCommand.right},.08);
       }
-      el.cameraPosition=next;
+      pedestrianCamera.current=next;applyPedestrian(el,next);savePose(pedestrianSharePose(next));
       return;
     }
     if(activePreset==='eye' && navCommand.type==='rotate' && el.cameraPosition) {
@@ -571,7 +602,7 @@ function BarclayMapController({
       },
       durationMillis: navCommand.type === 'birdseye' ? 750 : 420,
     });
-  }, [navCommand, map3d, map3dRef, onOrbitStateChange, activePreset,pedestrian]);
+  }, [navCommand, map3d, map3dRef, onOrbitStateChange, activePreset,pedestrian,applyPedestrian,savePose]);
 
   // Continuous 60fps camera glide driven by single-finger Touchpad / Virtual Joystick
   useEffect(() => {
@@ -589,12 +620,10 @@ function BarclayMapController({
       const v = motionVectorRef.current;
       if(pedestrian){
         const input=pedestrianMotion(motionActive?v:zeroMotion(),keyboardMotion(heldKeys.current));
-        const eye=el.cameraPosition?.toJSON();
-        if(eye && (input.dHeading || input.dTilt || input.panForward || input.panRight)){
-          const heading=(((el.heading??10)+input.dHeading*dt)%360+360)%360;
-          if(input.dHeading) el.heading=heading;
-          if(input.dTilt) el.tilt=Math.max(15,Math.min(90,(el.tilt??90)+input.dTilt*dt));
-          el.cameraPosition=walkEye(eye,heading,input.panForward,input.panRight,dt);
+        const current=pedestrianCamera.current;
+        if(current && (input.dHeading || input.dTilt || input.panForward || input.panRight)){
+          const next=stepPedestrianCamera(current,input,dt);
+          pedestrianCamera.current=next;applyPedestrian(el,next);
         }
         if(input.zoomRate) el.fov=Math.max(35,Math.min(80,(el.fov??65)*Math.exp(input.zoomRate*dt)));
         rafId=window.requestAnimationFrame(step);
@@ -645,8 +674,9 @@ function BarclayMapController({
     rafId = window.requestAnimationFrame(step);
     return () => {
       window.cancelAnimationFrame(rafId);
+      if(pedestrian&&pedestrianCamera.current)savePose(pedestrianSharePose(pedestrianCamera.current));
     };
-  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange, activePreset,pedestrian,keyMotionActive]);
+  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange, activePreset,pedestrian,keyMotionActive,applyPedestrian,savePose]);
 
   const routePath = useMemo(() => {
     if (!selectedLandmark || resolvedRoute?.landmarkId !== selectedLandmark.id || resolvedRoute.travelMode !== routeTravelMode) return [];
@@ -853,6 +883,7 @@ function Map3DViewport({
     const landmark=STUDENT_LANDMARKS.find(l=>l.id===selectedLandmarkId);
     return restored ?? (landmark ? routeCamera(landmark,landmark.route) : viewportMapPreset(activePreset, window.innerWidth, window.innerHeight));
   });
+  const [initialPedestrianTarget]=useState(()=>activePreset==='eye'?initialCam:null);
   const [nativeError,setNativeError]=useState(false);
   const [guardInitialProject]=useState(custom);
   const [projectReady,setProjectReady]=useState(false);
@@ -1066,6 +1097,7 @@ function Map3DViewport({
           {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
           <BarclayMapController
             restoreRoute={!!restored} savePose={savePose}
+            initialPedestrianTarget={initialPedestrianTarget} pedestrianReady={!custom||projectReady}
             activePreset={activePreset}
             presetNonce={presetNonce}
             navCommand={navCommand}
