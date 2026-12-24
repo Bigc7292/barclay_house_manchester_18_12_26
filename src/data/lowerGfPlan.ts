@@ -215,8 +215,8 @@ export const LOWER_GF_PRESETS: Record<LowerGfPresetKey, LowerGfPreset> = {
     unit: 'g12',
     label: 'G.12 Lounge & Dining',
     shortLabel: 'Lounge',
-    p: [2.1, 0.85, 0.45],
-    t: [3.2, 0.15, -0.9],
+    p: [1.95, 0.85, -0.10], // Clear standing point between console and lounge.
+    t: [3.05, 0.15, -1.45],
     f: 70,
     floorLevel: '-0.700',
     planPinPct: [44.8, 59.5],
@@ -1443,7 +1443,7 @@ export const LOWER_GF_FURNITURE: ReadonlyArray<LowerGfFurnitureDef> = [
     wallEnd: [1.05, 0.4],
     wallThicknessM: 0.132,
     side: 1,
-    alongM: 0.72,
+    alongM: 1.00, // Shift console 280 mm south along the same wall, preserving the hall route.
     halfDepthM: 0.22,
     clearanceM: 0.015,
     floorY: -0.7,

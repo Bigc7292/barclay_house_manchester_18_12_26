@@ -2469,7 +2469,7 @@ export const LOWER_GF_EXTRA_PLACEMENTS: ReadonlyArray<FurnishingPlacement> = [
     space: 'g12',
     roomLabel: 'G.12 Lounge',
     assetKey: 'plant_floor_medium',
-    position: [1.5, -0.7, 0.3],
+    position: [4.10, -0.7, 1.45], // East dining-side wall, out of the bedroom passage.
     rotY: 0.4,
   },
   {
