@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
+import { groundG13VisibleBase, fitG13UndercounterHeight, g13GroundingReviewRequested } from './g13Grounding';
 
 function fixture() {
   const root = new THREE.Group();
@@ -38,4 +38,11 @@ test('vertical-only undercounter adjustment retains original footprint and ancho
   assert.ok(Math.abs(slot.scale.y-.85/.799)<1e-12);
   assert.equal(fitG13UndercounterHeight(slot,.7,.88,.86),false);
   assert.equal(fitG13UndercounterHeight(slot,.4,.82,.86),false);
+});
+
+test('review route strictly opt-in, duplicate and encoded fields fail closed', () => {
+  assert.equal(g13GroundingReviewRequested('?space=lowergf&g13GroundingReview=1'),true);
+  for(const q of ['', '?g13GroundingReview=0','?g13GroundingReview=%31','?g13GroundingReview=true','?g13GroundingReview=1&g13GroundingReview=1']) {
+    assert.equal(g13GroundingReviewRequested(q),false);
+  }
 });

@@ -1,5 +1,12 @@
 import * as THREE from 'three';
 
+/** The review is off by default and duplicate/escaped/malformed values fail closed. */
+export function g13GroundingReviewRequested(search: string): boolean {
+  const values = new URLSearchParams(search).getAll('g13GroundingReview');
+  return values.length === 1 && values[0] === '1' &&
+    search.replace(/^\?/, '').split('&').includes('g13GroundingReview=1');
+}
+
 /** Move only a G13 furnishing's verified visible base onto its actual receiver.
  * An exact mesh name is required for the primary pot: its concealed pebbles
  * are lower than the visible ceramic pot. Unknown alternate donors stay put.
