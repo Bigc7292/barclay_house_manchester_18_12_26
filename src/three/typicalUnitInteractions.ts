@@ -3,9 +3,12 @@ import { sofaSeatLocalPose,seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_
 import {MASTER_ASSET_CATALOG,TWOBED_FURNISHING_PLACEMENTS} from '../data/furnishingManifest';
 import { circleBoxPenetration,placementCollisionBox,segmentCollisionBox,type WalkCollisionBox } from '../utils/walkCollision';
 import {G13_FRIDGE_OPEN_RAD,type G13Compartment,type G13FridgeHandle} from './g13FridgeReview';
+import {sharedUnitInteractionsRequested} from '../utils/sharedUnitInteractions';
 export function typicalUnitInteractionsRequested(search:string){
- const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&');
- return q.getAll('space').length===1&&q.get('space')==='interior'&&raw.includes('space=interior')&&q.getAll('unitInteractionsReview').length===1&&q.get('unitInteractionsReview')==='1'&&raw.includes('unitInteractionsReview=1');
+ // App mounts this viewer only for the typical interior, including navigation
+ // before the URL serialization effect updates space. Use the same release
+ // switch as Lower GF so no renderer rebuild is triggered by a stale route.
+ return sharedUnitInteractionsRequested(search);
 }
 /** A conservative SAT between the moving leaf world AABB and the existing
  * oriented furniture/wall footprint. Include vertical overlap and 5mm margin. */

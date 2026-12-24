@@ -1,0 +1,19 @@
+# Public release: shared apartment interactions and street exploration (25 December 2026)
+
+## Scope and rollback
+Colin approved publishing the previously reviewed changes to the main public URL. This release is based on integrated candidate e348a1b8308ababeebf69d51c873e405089f21b6, which is a descendant of the previous production commit fb0872bff23cf2308eb129ae9f0d944ad4d754c1. The latter is preserved on the verified remote branch backup/pre-all-unit-street-2026-12-25 and original Vercel deployment dpl_J5g1EZanzjxmdvrP9iarKabbUtd3. No force-push, deletion, exterior geometry/material, or basement change. Generated custom Maps GLB SHA-256 DD6E5EEA3CCF3F5ACAA354CE59D86C0E1B2254E7833E2BE340797011EC7CAEA1 is unchanged from the baseline.
+
+The normal URL now defaults to the reviewed interaction set in G13/G12/G11 and the typical two-bedroom viewer; individual old review URLs remain supported. Set unitInteractionsReview=0 to disable the unified feature set, mapPedestrianReview=0 for the old Maps street controls, or interiorRelease=0 to disable default interior releases (explicit existing review opt-ins can still override). Each flag is independent. App mounts the typical viewer only in its interior mode; both apartment viewers share the same default switch independent of transient URL serialization.
+
+## Changes
+- All represented apartment layouts: seat/stand near the own sofa, local visitor-selected TV audio, existing light/lamp/curtain controls, separate fridge/freezer and wardrobe leaves with collision-aware guards. No music source bundled, generated or downloaded. G13 shower remains the existing released fixture; no invented new shower layouts for other units.
+- Only G12/G11 coffee-table placements are adjusted to make the seat approach possible; G12 TV/plant and wall sconce from prior public release retained. Original G13 sofa envelope/blue upholstery, bed frames and throws protected. Typical fridge lower door stops at 30 degrees because the fitted stool blocks 35; freezer 75. G12 bedroom2 wardrobe right 25 degrees to clear desk.
+- Maps 3D Walk surroundings (eye-level view, move pad and WASD, look arrows, retractable controls, Back to overview). Uses existing Google Maps production configuration, no credential value read or changed. It is the photorealistic 3D map, not Google Street View photography. Ground elevation/navigation/collision are not simulated; eye altitude held at current absolute altitude. No claim of route-safe walking through terrain.
+
+## Acceptance evidence and limitations
+- Previous e348a1b review: 105 focused tests, TypeScript passed. Actual G12 independent fridge/freezer, typical fridge/freezer and select wardrobe leaves were exercised; source-level collision evidence for all lower units. Prior live G12 physical bedroom-one entry/exit verified, bedroom two and new table poses still need real walkthrough.
+- Release candidate: 116 focused automated tests passed, including release-default and rollback tests. See actual build/deployment validation follow-up for status.
+- Native Maps preview lacked the Production-only VITE_GOOGLE_MAPS_API_KEY. Existing production configuration will be used by the fresh production build rather than promoting the keyless preview. Native live desktop/mobile movement, remaining seat/wardrobe flows and timing are still to be verified. Existing renderer stalls are not resolved by this feature release.
+- Prior evidence is in docs/qa/shared-apartment-interactions-2026-12-25.md, docs/qa/shared-interactions-browser-evidence-2026-12-25.md, docs/typical-unit-interactions-review-2026-12-25.md, and docs/maps-pedestrian-review-2026-12-25.md.
+
+Local release check: ambient TypeScript (vite/client, google.maps, node) passed; Vite production build passed (1,782 transformed modules). Plain tsc lacks the pre-existing Google Maps ambient declaration in tsconfig. Exterior generated GLB revalidated byte-identical, 22,517,428 bytes.

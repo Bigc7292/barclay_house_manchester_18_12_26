@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {keyboardMotion,pedestrianMotion,walkEye,zeroMotion,pedestrianReviewRequested} from './mapPedestrian';
 const eye={lat:53.4741,lng:-2.2443,altitude:33.877};
 const dist=(e:typeof eye)=>Math.hypot((e.lat-eye.lat)*111320,(e.lng-eye.lng)*111320*Math.cos(eye.lat*Math.PI/180));
-test('opt-in only',()=>{assert.equal(pedestrianReviewRequested('?mapPedestrianReview=1'),true);assert.equal(pedestrianReviewRequested('?mapPedestrianReview=0'),false);assert.equal(pedestrianReviewRequested(''),false);});
+test('pedestrian release defaults, explicit rollback and malformed override',()=>{for(const q of ['', '?space=map3d','?mapPedestrianReview=1'])assert.equal(pedestrianReviewRequested(q),true);for(const q of ['?mapPedestrianReview=0','?mapPedestrianReview=%31','?mapPedestrianReview=1&mapPedestrianReview=1'])assert.equal(pedestrianReviewRequested(q),false);});
 test('forward, strafe, reverse at a fixed eye altitude',()=>{
   for(const heading of [0,45,90,180,270]){
     const moved=walkEye(eye,heading,1,0,.05),side=walkEye(eye,heading,0,1,.05);

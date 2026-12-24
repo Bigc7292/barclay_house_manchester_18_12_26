@@ -1,9 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {sharedUnitInteractionsRequested,lowerGfSeatUnit,lowerGfKitchenUnit,sofaSlotNames} from './sharedUnitInteractions';
-test('shared interactions opt-in cannot leak across disabled routes',()=>{
- assert.equal(sharedUnitInteractionsRequested('?unitInteractionsReview=1'),true);
- for(const q of ['', '?unitInteractionsReview=0','?unitInteractionsReview=%31','?unitInteractionsReview=1&unitInteractionsReview=1'])assert.equal(sharedUnitInteractionsRequested(q),false);
+test('shared interaction release defaults, strict override and safe room scoping',()=>{
+ for(const q of ['', '?space=lowergf','?unitInteractionsReview=1','?interiorRelease=0&unitInteractionsReview=1']) assert.equal(sharedUnitInteractionsRequested(q),true);
+ for(const q of ['?interiorRelease=0', '?unitInteractionsReview=0','?unitInteractionsReview=%31','?unitInteractionsReview=1&unitInteractionsReview=1'])assert.equal(sharedUnitInteractionsRequested(q),false);
  for(const u of ['g13','g12','g11'] as const){
    assert.equal(lowerGfSeatUnit(u+'_lounge',true,true,false,false),u);
    assert.equal(lowerGfSeatUnit(u+'_lounge',false,true,false,false),u==='g13'?'g13':null);

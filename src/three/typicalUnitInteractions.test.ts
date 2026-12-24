@@ -35,11 +35,11 @@ async function donor(key:MasterAssetKey,id:string){
  const slot=new THREE.Group();slot.name='AssetSlot_'+id;slot.position.fromArray(pl.position);slot.rotation.y=pl.rotY;slot.add(raw);slot.updateWorldMatrix(true,true);
  return {slot,size,box:placementCollisionBox(id,pl.position,size.toArray(),pl.rotY,1)};
 }
-test('strict canonical typical review flag; default and other viewer unaffected',()=>{
- assert.equal(typicalUnitInteractionsRequested('?space=interior&unitInteractionsReview=1'),true);
- for(const q of ['', '?space=lowergf&unitInteractionsReview=1','?space=interior&unitInteractionsReview=%31','?space=interior&unitInteractionsReview=1&unitInteractionsReview=0','?space=interior&space=interior&unitInteractionsReview=1','?space=interior&unitInteractionsReview=0'])assert.equal(typicalUnitInteractionsRequested(q),false);
+test('typical mounted viewer shares release defaults and explicit rollback',()=>{
+ for(const q of ['', '?space=interior','?space=interior&unitInteractionsReview=1','?space=lowergf&unitInteractionsReview=1'])assert.equal(typicalUnitInteractionsRequested(q),true);
+ for(const q of ['?interiorRelease=0', '?space=interior&unitInteractionsReview=%31','?space=interior&unitInteractionsReview=1&unitInteractionsReview=0','?space=interior&unitInteractionsReview=0'])assert.equal(typicalUnitInteractionsRequested(q),false);
 });
-test('exact actual typical donor footprints: limited lower 30° and freezer75°, independent, no layout edits; lower35° blocked',async()=>{
+test('exact actual typical donor footprints: limited lower 30Â° and freezer75Â°, independent, no layout edits; lower35Â° blocked',async()=>{
  const f=await donor('fridge_freezer','tb_fridge_freezer'),sofa=await donor('sofa_main','tb_sofa'),stools=await Promise.all([donor('bar_stool','tb_bar_stool_0'),donor('bar_stool','tb_bar_stool_1')]);
  const measured=[sofa,...stools];assert.ok(stools.every(s=>s.size.x>.62&&s.size.z>.64));
  const boxes=typicalWalkBoxes().map(o=>measured.find(m=>m.box.id===o.id)?.box??o),h=createG13FridgeHandle(f.slot,()=>{},undefined,{fridge:-Math.PI/6})!;

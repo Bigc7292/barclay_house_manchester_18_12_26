@@ -4,7 +4,10 @@ export type PedestrianKey = typeof PEDESTRIAN_KEYS[number];
 export interface Eye {lat:number; lng:number; altitude:number}
 export interface Motion {panForward:number;panRight:number;dHeading:number;dTilt:number;zoomRate:number}
 export const zeroMotion=():Motion=>({panForward:0,panRight:0,dHeading:0,dTilt:0,zoomRate:0});
-export function pedestrianReviewRequested(search:string){return new URLSearchParams(search).get('mapPedestrianReview')==='1';}
+export function pedestrianReviewRequested(search:string){
+ const values=new URLSearchParams(search).getAll('mapPedestrianReview');
+ return values.length===0 || (values.length===1&&values[0]==='1'&&search.replace(/^\?/,'').split('&').includes('mapPedestrianReview=1'));
+}
 export const isPedestrianKey=(code:string):code is PedestrianKey => (PEDESTRIAN_KEYS as readonly string[]).includes(code);
 export function keyboardMotion(keys:ReadonlySet<PedestrianKey>):Motion{
   const axis=(positive:PedestrianKey,negative:PedestrianKey)=> Number(keys.has(positive))-Number(keys.has(negative));

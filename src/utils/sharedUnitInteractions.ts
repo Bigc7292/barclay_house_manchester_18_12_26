@@ -1,10 +1,11 @@
 import {sofaSeatLocalPose,seatPathClear,seatSegmentExtraClearance,modernSeatApproachLaneClear,SEAT_AUTO_APPROACH_MAX_M,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPoint,type SeatContactBounds} from './g13Seat';
 import {seatObstacleSnapshot} from './g13SeatBroadphase';
 import type {WalkCollisionBox} from './walkCollision';
+import {releasedInteriorFeature} from './releasedInterior';
 export type LowerGfInteractionUnit='g13'|'g12'|'g11';
 export function sharedUnitInteractionsRequested(search:string) {
   const values=new URLSearchParams(search).getAll('unitInteractionsReview');
-  return values.length===1&&values[0]==='1'&&search.replace(/^\?/,'').split('&').includes('unitInteractionsReview=1');
+  return releasedInteriorFeature(search,'unitInteractionsReview') || (values.length===1&&values[0]==='1'&&search.replace(/^\?/,'').split('&').includes('unitInteractionsReview=1'));
 }
 export function lowerGfInteractionUnit(preset:string):LowerGfInteractionUnit|null {
   const match=/^(g13|g12|g11)_(?:lounge|kitchen|bed1|bed2|bed|bath|overview)$/.exec(preset);
