@@ -55,7 +55,7 @@ function createWeaveNormal() {
  * Fit the content (not the placement group) so seat local-space calculations
  * and furniture collision boxes remain in metres.
  */
-export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, softSofaReview = false): ModernSofaPrototype {
+export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, softSofaReview = false, sculptedSofaReview = false): ModernSofaPrototype {
   const content = new THREE.Group();
   content.name = 'G13_ModernSofa_Provisional';
   const resources: Disposable[] = [];
@@ -119,8 +119,8 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, 
     proxyMaterial.name='G13_SoftSofa_Original_RaycastOnly';
     for(const source of content.children.slice()){
       if(!(source instanceof THREE.Mesh))continue;
-      const role=softSofaRole(source.name);if(!role)continue;
-      const shape=makeG13SoftShell(source,role);
+      const role=softSofaRole(source.name,sculptedSofaReview);if(!role)continue;
+      const shape=makeG13SoftShell(source,role,sculptedSofaReview);
       const visual=new THREE.Mesh(track(shape.geometry),source.material);
       visual.name='SoftVisual_'+source.name;visual.userData.g13SoftVisual=true;
       visual.position.copy(source.position);visual.quaternion.copy(source.quaternion);visual.scale.copy(source.scale);
@@ -128,7 +128,7 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, 
       source.userData.g13SoftCollisionProxy=true;source.material=proxyMaterial;source.castShadow=source.receiveShadow=false;
       if(role==='scatter')softScatterProxies.push(source);
     }
-    content.updateMatrixWorld(true);content.userData.g13SoftSofaReview=true;
+    content.updateMatrixWorld(true);content.userData.g13SoftSofaReview=true;content.userData.g13SculptedSofaReview=sculptedSofaReview;
   }
   // Preview-only: keep the original procedural navy visual while the
   // scanned maps are loading or if any fail. All structural geometry and
@@ -144,7 +144,7 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, 
     }));
     for (const mesh of upholstery) {
       const soft=softShapes.get(mesh);
-      if (soft ? soft.role==='arm' : !/^Sofa_(Seat_|Back_Cushion_)/.test(mesh.name)) continue;
+      if (soft ? (soft.sculpt?soft.role==='frame':soft.role==='arm') : !/^Sofa_(Seat_|Back_Cushion_)/.test(mesh.name)) continue;
       const seam = new THREE.Mesh(track(soft?makeG13SoftSeam(soft):makeLinenCushionSeam(mesh, mesh.name.includes('Back_Cushion'))), thread);
       seam.name = mesh.name + '_Review_StitchedEdge';
       seam.visible = false;
@@ -178,6 +178,9 @@ export function makeG13ModernSofa(linenReview = false, darkLinenReview = false, 
         mat.map = maps.diffuse; mat.normalMap = maps.normal; mat.roughnessMap = maps.roughness;
         mat.normalScale.set(1, 1); mat.roughness = 1;
         mat.sheen = .40; mat.sheenColor.setHex(0xc2d4e6); mat.sheenRoughness = .78;
+        // Same scanned PBR maps and navy tint: the sculpted weave's broader
+        // fibre sheen replaces the harder synthetic-looking highlight.
+        if(darkLinenReview&&softSofaReview&&sculptedSofaReview){mat.sheen=.57;mat.sheenRoughness=.86;mat.specularIntensity=.26;mat.normalScale.set(1.08,1.08);}
         if (tint) mat.sheenColor.multiply(tint);
         mat.needsUpdate = true;
       }

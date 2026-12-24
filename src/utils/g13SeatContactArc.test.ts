@@ -9,8 +9,8 @@ import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, modernSeatApp
 import { g13SeatFirstCanalWallObb } from './g13SeatWallCollision';
 import { circleBoxPenetration, segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
-function actualFixture(soft:boolean|undefined=undefined) {
-  const prototype=soft===undefined?makeG13ModernSofa():makeG13ModernSofa(true,true,soft);
+function actualFixture(soft:boolean|undefined=undefined,sculpted=false) {
+  const prototype=soft===undefined?makeG13ModernSofa():makeG13ModernSofa(true,true,soft,sculpted);
   const tex=soft===undefined?[]:Array.from({length:3},()=>new THREE.Texture({width:1024,height:1026} as any));
   if(tex.length){assert.ok(prototype.applyScannedLinen?.({diffuse:tex[0],normal:tex[1],roughness:tex[2]}));prototype.resources.push(...tex);}
   const toBounds=(b:THREE.Box3):SeatContactBounds=>({xMin:b.min.x,xMax:b.max.x,zMin:b.min.z,zMax:b.max.z,yMax:b.max.y});
@@ -272,8 +272,8 @@ test('lateral intent is at most 60mm beyond both old guard and outer edge, with 
 test('soft visual opt-in preserves exact G13 OBB seat route and original ordinary raycast, even after shared linen maps',()=>{
   const start:SeatPoint=[-7.512843880472182,.85,-1.0482466813257567];
   const wall=firstCanalWallFixture(),boxes=[...actualTableAndWalls(),wall.exact];
-  const solve=(soft:boolean)=>{
-    const f=actualFixture(soft),floor=lowerGfFloorYAt(start[0],start[2]),local=new THREE.Vector3().fromArray(start).applyMatrix4(f.inv).toArray();
+  const solve=(soft:boolean,sculpted=false)=>{
+    const f=actualFixture(soft,sculpted),floor=lowerGfFloorYAt(start[0],start[2]),local=new THREE.Vector3().fromArray(start).applyMatrix4(f.inv).toArray();
     const seat=modernSeatLateralIntent(local,f.sofa)!;assert.ok(seat);
     const outer=new THREE.Group();outer.matrixAutoUpdate=false;outer.matrix.copy(f.matrix);outer.add(f.prototype.content);outer.updateMatrixWorld(true);
     const sofaBoxes:WalkCollisionBox[]=[];
@@ -295,5 +295,5 @@ test('soft visual opt-in preserves exact G13 OBB seat route and original ordinar
     assert.ok(modernSeatApproachLaneClear(entry,start,standing,floor,ordinary)&&seatPathClear(mid,entry,boxes,floor)&&seatContactSegmentClear(to,mid,boxes,floor));
     const result={plan,entry,mid,to};for(const r of f.prototype.resources)r.dispose();return result;
   };
-  assert.deepEqual(solve(true),solve(false));wall.mesh.geometry.dispose();
+  const baseline=solve(false);assert.deepEqual(solve(true),baseline);assert.deepEqual(solve(true,true),baseline);wall.mesh.geometry.dispose();
 });
