@@ -5,8 +5,8 @@ import * as THREE from 'three';
 import { makeG13ModernSofa } from '../three/g13ModernSofa';
 import { LOWER_GF_FURNITURE, LOWER_GF_WALLS, lowerGfFloorYAt } from '../data/lowerGfPlan';
 import { MASTER_ASSET_CATALOG } from '../data/furnishingManifest';
-import { modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
-import { segmentCollisionBox, type WalkCollisionBox } from './walkCollision';
+import { chooseModernSeatContactArc, modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
+import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
 function actualFixture() {
   const prototype=makeG13ModernSofa();
@@ -24,7 +24,7 @@ function actualFixture() {
   const target=world(seat);
   const waypoint=modernSeatContactWaypoint(stand,seat,sofa,cushion,arms);
   assert.ok(waypoint,'actual prototype named parts should permit a front contact arc');
-  return {prototype,sofa,cushion,arms,start,stand,seat,world,target,waypoint,mid:world(waypoint)};
+  return {prototype,sofa,cushion,arms,start,stand,seat,world,inv,matrix,target,waypoint,mid:world(waypoint)};
 }
 
 // Reproduce the observed obstructing coffee table from authored GLTF accessor
@@ -87,5 +87,39 @@ test('new obstacle on slide leg rejects both entering and returning; no weakened
   const o={id:'new-obstacle',cx:(f.mid[0]+f.target[0])/2,cz:(f.mid[2]+f.target[2])/2,hx:.10,hz:.10,minY:floor,maxY:floor+1};
   assert.equal(seatContactSegmentClear(f.mid,f.target,[o],floor),false);
   assert.equal(seatContactSegmentClear(f.target,f.mid,[o],floor),false);
+  for(const r of f.prototype.resources)r.dispose();
+});
+
+
+test('max-min arc selector rejects fragile actual start and small variations, accepts only robust shifted access point',()=>{
+  const f=actualFixture(),boxes=actualTableAndWalls(),floor=lowerGfFloorYAt(f.start[0],f.start[2]);
+  const solve=(dx:number,dz:number)=>{
+    const from:[number,number,number]=[f.start[0]+dx,f.start[1],f.start[2]+dz];
+    const stand=new THREE.Vector3().fromArray(from).applyMatrix4(f.inv).toArray();
+    const seat=sofaSeatLocalPose(stand,f.sofa);
+    return seat? {from,stand,seat,arc:chooseModernSeatContactArc(stand,seat,f.sofa,f.cushion,f.arms,f.world,boxes,floor)} : null;
+  };
+  assert.equal(solve(0,0)?.arc,null);
+  assert.equal(solve(-.05,0)?.arc,null);
+  assert.equal(solve(.02,0)?.arc,null);
+  const shifted=solve(.05,.02)!;
+  assert.ok(shifted.arc && shifted.arc.clearance >= SEAT_ARC_MIN_EXTRA_CLEARANCE_M);
+  const repeated=solve(.05,.02)!;
+  assert.deepEqual(shifted.arc,repeated.arc);
+  const mid=f.world(shifted.arc.waypoint),to=f.world(shifted.seat);
+  assert.ok(Math.min(seatSegmentExtraClearance(shifted.from,mid,boxes,floor),
+    seatSegmentExtraClearance(mid,to,boxes,floor))>=SEAT_ARC_MIN_EXTRA_CLEARANCE_M);
+  // Standing movement to shifted point is a separate, ordinary existing
+  // collider check with sofa included; never auto-move the visitor.
+  const outer=new THREE.Group();outer.matrixAutoUpdate=false;outer.matrix.copy(f.matrix);
+  outer.add(f.prototype.content);outer.updateMatrixWorld(true);
+  const sofaBoxes:WalkCollisionBox[]=[];
+  f.prototype.content.traverse(o=>{
+    if(!(o instanceof THREE.Mesh))return;
+    const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3());
+    sofaBoxes.push({id:o.name,cx:c.x,cz:c.z,hx:s.x/2,hz:s.z/2,minY:b.min.y,maxY:b.max.y});
+  });
+  assert.equal(walkMoveBlocked(f.start[0],f.start[2],.05,.02,[...boxes,...sofaBoxes],.34,floor),false);
+  assert.ok(seatSegmentExtraClearance(shifted.from,shifted.from,[...boxes,...sofaBoxes],floor)>=.02);
   for(const r of f.prototype.resources)r.dispose();
 });

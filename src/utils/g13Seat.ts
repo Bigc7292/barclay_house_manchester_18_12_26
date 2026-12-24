@@ -59,15 +59,16 @@ export interface SeatContactBounds {
 export function modernSeatContactWaypoint(
   stand: SeatPoint, seat: SeatPoint, sofa: SeatContactBounds,
   cushion: SeatContactBounds, arms: readonly SeatContactBounds[],
+  edgeMargin = .037, forwardShift = .03,
 ): SeatPoint | null {
   // Preserve the original far/behind/size guard even for direct helper calls.
   const expected = sofaSeatLocalPose(stand, sofa);
   if (!expected || expected.some((v, i) => Math.abs(v - seat[i]) > .005)) return null;
   if (arms.length !== 2 || stand[1] < sofa.yMax + .15 || seat[1] < sofa.yMax + .15) return null;
   const right = seat[0] >= (sofa.xMin + sofa.xMax) / 2;
-  const edgeMargin = .037;
+  if (edgeMargin < .025 || edgeMargin > .10 || forwardShift < -.06 || forwardShift > .18) return null;
   const edgeX = right ? cushion.xMax - edgeMargin : cushion.xMin + edgeMargin;
-  const edgeZ = Math.min(cushion.zMax - .06, Math.max(cushion.zMin + .06, seat[2] + .03));
+  const edgeZ = Math.min(cushion.zMax - .06, Math.max(cushion.zMin + .06, seat[2] + forwardShift));
   const waypoint: SeatPoint = [edgeX, seat[1], edgeZ];
   const inset = .012;
   const onCushion = (x: number, z: number) =>
@@ -88,4 +89,51 @@ export function modernSeatContactWaypoint(
     return true;
   };
   return leg(stand, waypoint) && leg(waypoint, seat) ? waypoint : null;
+}
+
+
+/** Dense conservative lower bound of extra clearance beyond the existing
+ * .34m body radius. The signed circle/box distance is 1-Lipschitz, so
+ * subtract half the sample spacing instead of trusting a lucky sampled gap. */
+export function seatSegmentExtraClearance(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number) {
+  const near = obstacles.filter(o => (o.maxY === undefined || o.maxY >= floorY + .22) && (o.minY === undefined || o.minY <= floorY + 1.72));
+  const length = Math.hypot(to[0] - from[0], to[2] - from[2]);
+  const steps = Math.max(1, Math.ceil(length / .005));
+  let clearance = Infinity;
+  for (const o of near) for (let i = 0; i <= steps; i++) {
+    const x = from[0] + (to[0] - from[0]) * i / steps;
+    const z = from[2] + (to[2] - from[2]) * i / steps;
+    clearance = Math.min(clearance, -circleBoxPenetration(x, z, .34, o));
+  }
+  return clearance - length / steps / 2;
+}
+
+export const SEAT_ARC_MIN_EXTRA_CLEARANCE_M = .02;
+
+/** Deterministic maximum-minimum clearance search over authored contact
+ * envelope. All old radius/endpoint/sweep checks stay mandatory both ways;
+ * the additional threshold is stricter, not a collision relaxation. */
+export function chooseModernSeatContactArc(
+  stand: SeatPoint, seat: SeatPoint, sofa: SeatContactBounds,
+  cushion: SeatContactBounds, arms: readonly SeatContactBounds[],
+  toWorld: (pose: SeatPoint) => SeatPoint, obstacles: readonly WalkCollisionBox[],
+  floorY: number,
+): { waypoint: SeatPoint; clearance: number } | null {
+  const from = toWorld(stand), to = toWorld(seat);
+  let best: { waypoint: SeatPoint; clearance: number; length: number } | null = null;
+  for (const edge of [.025, .03, .037, .045, .055, .065, .08, .10]) {
+    for (const shift of [-.06, -.03, 0, .03, .06, .09, .12, .15, .18]) {
+      const waypoint = modernSeatContactWaypoint(stand, seat, sofa, cushion, arms, edge, shift);
+      if (!waypoint) continue;
+      const mid = toWorld(waypoint);
+      if (!seatPathClear(from, mid, obstacles, floorY) || !seatPathClear(mid, from, obstacles, floorY) ||
+          !seatContactSegmentClear(mid, to, obstacles, floorY) || !seatContactSegmentClear(to, mid, obstacles, floorY)) continue;
+      const clearance = Math.min(seatSegmentExtraClearance(from, mid, obstacles, floorY),
+        seatSegmentExtraClearance(mid, to, obstacles, floorY));
+      const length = Math.hypot(mid[0] - from[0], mid[2] - from[2]) + Math.hypot(to[0] - mid[0], to[2] - mid[2]);
+      if (clearance < SEAT_ARC_MIN_EXTRA_CLEARANCE_M) continue;
+      if (!best || clearance > best.clearance + 1e-6 || (Math.abs(clearance - best.clearance) <= 1e-6 && length < best.length)) best = { waypoint, clearance, length };
+    }
+  }
+  return best && {waypoint:best.waypoint,clearance:best.clearance};
 }

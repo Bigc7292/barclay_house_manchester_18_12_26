@@ -2,7 +2,7 @@ import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../util
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import { canUseG13Seat, g13SeatRequested, modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
+import { canUseG13Seat, chooseModernSeatContactArc, g13SeatRequested, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
@@ -1295,7 +1295,9 @@ export function ThreeLowerGfViewer({
       // A contact arc returns via the same validated waypoint; recheck every
       // obstacle with the existing body radius, never swap in a blind teleport.
       const clear = waypoint
-        ? seatContactSegmentClear(from, waypoint, obstacles, floor) && seatPathClear(waypoint, restore.p, obstacles, floor)
+        ? seatContactSegmentClear(from, waypoint, obstacles, floor) && seatPathClear(waypoint, restore.p, obstacles, floor) &&
+          Math.min(seatSegmentExtraClearance(from, waypoint, obstacles, floor),
+            seatSegmentExtraClearance(waypoint, restore.p, obstacles, floor)) >= SEAT_ARC_MIN_EXTRA_CLEARANCE_M
         : seatPathClear(from, restore.p, obstacles, floor);
       if (!clear) {
         showHint('Standing path is obstructed. Close or move the obstruction, or choose Exit / another room.');
@@ -1359,20 +1361,22 @@ export function ThreeLowerGfViewer({
         const cushion = localBounds(seat[0] >= 0 ? 'Sofa_Seat_R' : 'Sofa_Seat_L');
         const leftArm = localBounds('Sofa_Arm_L'), rightArm = localBounds('Sofa_Arm_R');
         if (cushion && leftArm && rightArm) {
-          const localWaypoint = modernSeatContactWaypoint(local, seat, {
+          const toWorld = (pose: readonly [number, number, number]) =>
+            sofa.localToWorld(new THREE.Vector3().fromArray(pose)).toArray();
+          const arc = chooseModernSeatContactArc(local, seat, {
             xMin: bounds.min.x, xMax: bounds.max.x, zMin: bounds.min.z, zMax: bounds.max.z, yMax: bounds.max.y,
-          }, cushion, [leftArm, rightArm]);
-          if (localWaypoint) {
-            const candidate = sofa.localToWorld(new THREE.Vector3().fromArray(localWaypoint)).toArray();
-            if (Math.abs(lowerGfFloorYAt(candidate[0], candidate[2]) - floor) <= .01 &&
-                seatPathClear(from, candidate, obstacles, floor) && seatPathClear(candidate, from, obstacles, floor) &&
-                seatContactSegmentClear(candidate, p, obstacles, floor) &&
-                seatContactSegmentClear(p, candidate, obstacles, floor)) waypoint = candidate;
+          }, cushion, [leftArm, rightArm], toWorld, obstacles, floor);
+          if (arc) {
+            const candidate = toWorld(arc.waypoint);
+            if (Math.abs(lowerGfFloorYAt(candidate[0], candidate[2]) - floor) <= .01) waypoint = candidate;
           }
         }
       }
       if (!directClear && !waypoint) {
-        showHint('No clear route to the sofa from here. Try the other cushion.'); return;
+        showHint(sofa.userData.provisionalModernSofa === true
+          ? 'No clear route. Step slightly toward the open outer edge of the cushion, or try the other cushion.'
+          : 'No clear route to the sofa from here. Try the other cushion.');
+        return;
       }
       seatArcWaypoint = waypoint;
       const startTarget = camera.position.clone().add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
