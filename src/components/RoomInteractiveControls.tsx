@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Blinds, ChevronDown, ChevronUp, Lightbulb, Power, Tv } from 'lucide-react';
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { interiorRoomClearance } from '../utils/interiorRoomClearance';
 import {
   TV_CHANNEL_SHORT_LABELS,
   type TvChannelId,
@@ -34,11 +35,32 @@ export function RoomInteractiveControls({
   onToggleCurtains,
 }: RoomInteractiveControlsProps) {
   const [collapsed, setCollapsed] = useState(false);
+  const roomPanelRef = useRef<HTMLDivElement>(null);
+  // Only clean-HUD review routes: after wrap, expand/collapse and viewport resize,
+  // keep the mini-map (& room hint) below the rendered Room controls.
+  useLayoutEffect(()=>{
+    const panel=roomPanelRef.current,viewer=panel?.closest<HTMLElement>('[data-scene-ready]');
+    if(!hudCollapsible||!panel||!viewer)return;
+    const reset=()=>{
+      viewer.style.removeProperty('--interior-room-clearance');
+      delete viewer.dataset.interiorRoomMeasured;
+    };
+    const update=()=>{
+      const b=panel.getBoundingClientRect();
+      const clearance=interiorRoomClearance(viewer.getBoundingClientRect().top,b.bottom,b.height);
+      if(clearance===null){reset();return;}
+      viewer.style.setProperty('--interior-room-clearance',clearance+'px');
+      viewer.dataset.interiorRoomMeasured='true';
+    };
+    const observer=new ResizeObserver(update);
+    observer.observe(panel);observer.observe(viewer);window.addEventListener('resize',update);update();
+    return ()=>{observer.disconnect();window.removeEventListener('resize',update);reset();};
+  },[hudCollapsible]);
   const tvActive = tvChannel !== 'off';
   const tvShort = tvLocalAudioLabel ?? TV_CHANNEL_SHORT_LABELS[tvChannel];
 
   return (
-    <div className="pointer-events-none absolute top-3 left-3 z-20 max-w-[calc(100vw-1.5rem)] sm:top-4 sm:left-5">
+    <div ref={roomPanelRef} className="pointer-events-none absolute top-3 left-3 z-20 max-w-[calc(100vw-1.5rem)] sm:top-4 sm:left-5">
       <div className="pointer-events-auto flex flex-wrap items-center gap-1 border border-zinc-800 bg-zinc-950/92 p-1 shadow-xl">
         {hudCollapsible && <button
           type="button"

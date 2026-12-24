@@ -1865,7 +1865,7 @@ export function ThreeLowerGfViewer({
   }
 
   return (
-    <div data-scene-ready={ready} className="relative h-full w-full overflow-hidden bg-zinc-950">
+    <div data-scene-ready={ready} data-interior-hud-layout={hudControlsEnabled?"true":undefined} className="relative h-full w-full overflow-hidden bg-zinc-950">
       <div
         ref={containerRef}
         className={`h-full w-full ${measureMode ? 'cursor-crosshair' : inspectMode ? 'cursor-help' : ''}`}
@@ -2025,7 +2025,7 @@ export function ThreeLowerGfViewer({
 
       {/* Door state toast */}
       {doorHint && (
-        <div className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-200 capitalize sm:top-28">
+        <div className="interior-room-hint pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 border border-amber-500/40 bg-zinc-950/95 px-3 py-1 text-xs font-medium whitespace-nowrap text-amber-200 capitalize sm:top-28">
           {doorHint}
         </div>
       )}

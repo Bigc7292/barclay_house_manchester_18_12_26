@@ -61,7 +61,7 @@ export function InteriorMiniMap({
         type="button"
         onClick={() => setCollapsed(false)}
         title="Show live floor mini-map"
-        className="pointer-events-auto absolute right-3 top-28 z-20 flex items-center gap-1.5 border border-zinc-800 bg-zinc-950/95 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 shadow-xl transition hover:border-amber-400/60 hover:text-white sm:right-4"
+        className="interior-mini-map pointer-events-auto absolute right-3 top-28 z-20 flex items-center gap-1.5 border border-zinc-800 bg-zinc-950/95 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 shadow-xl transition hover:border-amber-400/60 hover:text-white sm:right-4"
       >
         <MapPin className="h-3.5 w-3.5 text-amber-400" />
         <span>Mini-Map</span>
@@ -70,8 +70,8 @@ export function InteriorMiniMap({
   }
 
   return (
-    <div className="pointer-events-auto absolute right-3 top-28 z-20 w-[184px] border border-zinc-800 bg-zinc-950/95 shadow-2xl sm:right-4 sm:w-[218px]">
-      <div className="flex items-center justify-between border-b border-zinc-800/80 px-2 py-1 text-[10px]">
+    <div className="interior-mini-map interior-mini-map-expanded pointer-events-auto absolute right-3 top-28 z-20 w-[184px] border border-zinc-800 bg-zinc-950/95 shadow-2xl sm:right-4 sm:w-[218px]">
+      <div className="interior-mini-map-header flex items-center justify-between border-b border-zinc-800/80 px-2 py-1 text-[10px]">
         <div className="flex items-center gap-1 font-mono text-zinc-300 uppercase">
           <Compass className="h-3 w-3 text-amber-400" />
           <span>{space === 'lowergf' ? 'Lower GF Map' : 'Two Bed Map'}</span>

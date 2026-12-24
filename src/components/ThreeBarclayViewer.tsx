@@ -2173,7 +2173,7 @@ export function ThreeBarclayViewer({
   }
 
   return (
-    <div data-scene-ready={modelsReady} className="relative h-full w-full overflow-hidden bg-zinc-950">
+    <div data-scene-ready={modelsReady} data-interior-hud-layout={hudControlsEnabled?"true":undefined} className="relative h-full w-full overflow-hidden bg-zinc-950">
       <div
         ref={containerRef}
         className={`h-full w-full ${measureMode ? 'cursor-crosshair' : inspectMode ? 'cursor-help' : ''}`}

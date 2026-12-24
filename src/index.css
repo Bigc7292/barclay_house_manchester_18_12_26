@@ -121,3 +121,36 @@ gmp-map-3d {
   top: max(.5rem, env(safe-area-inset-top, 0px));
   right: max(.5rem, env(safe-area-inset-right, 0px));
 }
+
+/* Scope to the interior clean HUD canary. The mini-map follows the real room
+ * panel, including optional seat/audio lines, and remains separately retractable. */
+@media (max-width: 767px), (orientation: landscape) and (max-height: 480px) {
+  [data-interior-hud-layout="true"] .interior-mini-map {
+    top: max(7rem, var(--interior-room-clearance, 0px));
+  }
+  [data-interior-hud-layout="true"] .interior-mini-map-expanded {
+    max-height: max(2.5rem, calc(100% - max(7rem, var(--interior-room-clearance, 0px)) - var(--lower-gf-dock-clearance, var(--two-bed-dock-clearance, 0px)) - .5rem));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  [data-interior-hud-layout="true"] .interior-mini-map-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: rgb(9 9 11 / .98);
+  }
+  [data-interior-hud-layout="true"][data-interior-room-measured="true"] .interior-room-hint {
+    top: max(6rem, var(--interior-room-clearance, 0px));
+    left: .75rem;
+    transform: none;
+    translate: none;
+    max-width: calc(100% - 184px - 2.25rem);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 480px) {
+  [data-interior-hud-layout="true"][data-interior-room-measured="true"] .interior-room-hint {
+    max-width: calc(100% - 218px - 2.75rem);
+  }
+}
