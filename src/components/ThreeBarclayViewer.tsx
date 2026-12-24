@@ -21,7 +21,7 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
-import { createTwoBedCushionGeometry, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
+import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
@@ -839,8 +839,13 @@ export function ThreeBarclayViewer({
 
       // Sofa scatter cushions & waffle throw on Living sofa (facing -X)
       const cushionSlot = new THREE.Group();
+      const softRecovery = isTwoBedSoftRecoveryRequested(window.location.search);
+      // The measured textile coordinates apply only to Sofa_01. Do not flash
+      // loose decor during load or paint it on an alternate donor of unknown fit.
+      // Without the flag, the live setup (including fallback) is identical.
+      cushionSlot.visible = !softRecovery;
       const sofaPlacement = TWOBED_FURNISHING_PLACEMENTS.find((p) => p.id === 'tb_sofa')!;
-      cushionSlot.position.set(sofaPlacement.position[0], sofaPlacement.position[1] + 0.42, sofaPlacement.position[2]);
+      cushionSlot.position.set(sofaPlacement.position[0], sofaPlacement.position[1] + TWO_BED_MEASURED_SOFA_DECOR_Y, sofaPlacement.position[2]);
       cushionSlot.rotation.y = sofaPlacement.rotY;
       const cushionGeo = trackExtra(createTwoBedCushionGeometry(0.4, 0.36, 0.13));
       const cushionNavyMat = trackExtra(
@@ -867,11 +872,14 @@ export function ThreeBarclayViewer({
           envMapIntensity: 0.2,
         })
       );
-      for (const cDef of [
-        { x: -0.70, y: 0.18, z: -0.16, ry: 0.16, rx: -0.18, mat: cushionNavyMat },
-        { x: -0.30, y: 0.17, z: -0.12, ry: -0.12, rx: -0.22, mat: cushionOchreMat },
-        { x: 0.62, y: 0.18, z: -0.18, ry: -0.24, rx: -0.18, mat: cushionNavyMat },
-      ]) {
+      const cushionDefs = softRecovery
+        ? TWO_BED_MEASURED_CUSHIONS.map(({ ochre, ...cDef }) => ({ ...cDef, mat: ochre ? cushionOchreMat : cushionNavyMat }))
+        : [
+          { x: -0.70, y: 0.18, z: -0.16, ry: 0.16, rx: -0.18, mat: cushionNavyMat },
+          { x: -0.30, y: 0.17, z: -0.12, ry: -0.12, rx: -0.22, mat: cushionOchreMat },
+          { x: 0.62, y: 0.18, z: -0.18, ry: -0.24, rx: -0.18, mat: cushionNavyMat },
+        ];
+      for (const cDef of cushionDefs) {
         const cm = new THREE.Mesh(cushionGeo, cDef.mat);
         cm.position.set(cDef.x, cDef.y, cDef.z);
         cm.rotation.set(cDef.rx, cDef.ry, 0);
@@ -879,13 +887,23 @@ export function ThreeBarclayViewer({
         cm.receiveShadow = true;
         cushionSlot.add(cm);
       }
-      const throwTop = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.025, 0.62)), cushionNavyMat);
-      throwTop.position.set(0.38, 0.02, 0.14);
-      throwTop.castShadow = true;
-      const throwFront = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.34, 0.025)), cushionNavyMat);
-      throwFront.position.set(0.38, -0.14, 0.45);
-      throwFront.castShadow = true;
-      cushionSlot.add(throwTop, throwFront);
+      if (softRecovery) {
+        const throwMat = trackExtra(cushionNavyMat.clone());
+        throwMat.side = THREE.DoubleSide;
+        const drapedThrow = new THREE.Mesh(trackExtra(createTwoBedThrowGeometry()), throwMat);
+        drapedThrow.position.x = TWO_BED_MEASURED_THROW_X;
+        drapedThrow.castShadow = true;
+        drapedThrow.receiveShadow = true;
+        cushionSlot.add(drapedThrow);
+      } else {
+        const throwTop = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.025, 0.62)), cushionNavyMat);
+        throwTop.position.set(0.38, 0.02, 0.14);
+        throwTop.castShadow = true;
+        const throwFront = new THREE.Mesh(trackExtra(new THREE.BoxGeometry(0.52, 0.34, 0.025)), cushionNavyMat);
+        throwFront.position.set(0.38, -0.14, 0.45);
+        throwFront.castShadow = true;
+        cushionSlot.add(throwTop, throwFront);
+      }
       tagAssetSlot(cushionSlot, 'tb_sofa_cushions', 'sofa_cushions_throws', 'Living & Dining Room');
       softGroup.add(cushionSlot);
 
@@ -1034,6 +1052,9 @@ export function ThreeBarclayViewer({
               // The shared loader may fall back to an empty pot. This is an
               // instance-local visibility decision, never a shared asset mutation.
               for (const child of loadedSlot.children) child.visible = child === plantFallback;
+            }
+            if (softRecovery && p.id === 'tb_sofa') {
+              cushionSlot.visible = isMeasuredTwoBedSofa(loadedSlot, loadedSize);
             }
             // Donor is already mounted; retain original fallback on failed loads.
             hideExplicitTwoBedLegacyMeshes(nodeByName, p.replacesTwoBedNodes ?? []);
