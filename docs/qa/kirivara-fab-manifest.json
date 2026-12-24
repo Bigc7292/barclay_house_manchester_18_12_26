@@ -1,0 +1,141 @@
+[
+  {
+    "surface": "floor_wooden_planks",
+    "uid": "bfb804ec-90db-4cee-90fb-c4d9f05e82ae",
+    "url": "https://www.fab.com/listings/bfb804ec-90db-4cee-90fb-c4d9f05e82ae",
+    "format": "texture-set",
+    "file": "wooden_planks_ub1obimfw_2k.zip",
+    "bytes": 19042568,
+    "sha256": "05a349ff740032b2c603026b9731a890995228884ca0955e433ecd73323e8b66",
+    "contents": [
+      "Wooden_Planks_ub1obimfw_2K_AO.jpg",
+      "Wooden_Planks_ub1obimfw_2K_BaseColor.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Bump.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Cavity.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Displacement.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Gloss.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Normal.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Roughness.jpg",
+      "Wooden_Planks_ub1obimfw_2K_Specular.jpg",
+      "ub1obimfw.json"
+    ]
+  },
+  {
+    "surface": "walls_plaster",
+    "uid": "e4513a33-b69e-442e-b3c6-355e1e937ee1",
+    "url": "https://www.fab.com/listings/e4513a33-b69e-442e-b3c6-355e1e937ee1",
+    "format": "texture-set",
+    "file": "plaster_wall_th0mecug_2k.zip",
+    "bytes": 22962155,
+    "sha256": "47c8ff39bd6127c5a55bbb20f56e2515c93d3dc6cc4c1b0fcc2511d3e184fd37",
+    "contents": [
+      "Plaster_Wall_th0mecug_2K_AO.jpg",
+      "Plaster_Wall_th0mecug_2K_BaseColor.jpg",
+      "Plaster_Wall_th0mecug_2K_Bump.jpg",
+      "Plaster_Wall_th0mecug_2K_Cavity.jpg",
+      "Plaster_Wall_th0mecug_2K_Displacement.jpg",
+      "Plaster_Wall_th0mecug_2K_Gloss.jpg",
+      "Plaster_Wall_th0mecug_2K_Normal.jpg",
+      "Plaster_Wall_th0mecug_2K_Roughness.jpg",
+      "Plaster_Wall_th0mecug_2K_Specular.jpg",
+      "th0mecug.json"
+    ]
+  },
+  {
+    "surface": "worktop_tavera_marble",
+    "uid": "5d3d1d4a-2dfa-4635-8ddb-3322157ea628",
+    "url": "https://www.fab.com/listings/5d3d1d4a-2dfa-4635-8ddb-3322157ea628",
+    "format": "texture-set",
+    "file": "tavera_marble_tfyoeeec_2k.zip",
+    "bytes": 8012700,
+    "sha256": "a8d7a416b75fd13c48a2f846a074d5b79b0d7a05d83bc889ab336b7be07f6be6",
+    "contents": [
+      "Tavera_Marble_tfyoeeec_2K_BaseColor.jpg",
+      "Tavera_Marble_tfyoeeec_2K_Cavity.jpg",
+      "Tavera_Marble_tfyoeeec_2K_Gloss.jpg",
+      "Tavera_Marble_tfyoeeec_2K_Normal.jpg",
+      "Tavera_Marble_tfyoeeec_2K_Roughness.jpg",
+      "Tavera_Marble_tfyoeeec_2K_Specular.jpg",
+      "tfyoeeec.json"
+    ]
+  },
+  {
+    "surface": "fabric_cotton_white",
+    "uid": "5b36dee7-0dfc-4d85-929f-85e07554b807",
+    "url": "https://www.fab.com/listings/5b36dee7-0dfc-4d85-929f-85e07554b807",
+    "format": "texture-set",
+    "file": "fabric_clothes_cotton_plain_weave_white_xfeced0qx_2k.zip",
+    "bytes": 25404913,
+    "sha256": "9b98e252a01662edf2b42ac156bcdb23866af9230b696e1c0d1169f07ac03f52",
+    "contents": [
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_AO.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_BaseColor.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Bump.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Cavity.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Displacement.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Gloss.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Normal.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Roughness.jpg",
+      "Fabric_Clothes_Cotton_Plain_Weave_White_xfeced0qx_2K_Specular.jpg",
+      "xfeced0qx.json"
+    ]
+  },
+  {
+    "surface": "rug_carpet",
+    "uid": "e3993f6a-da31-45ed-b303-9a2fc13acd72",
+    "url": "https://www.fab.com/listings/e3993f6a-da31-45ed-b303-9a2fc13acd72",
+    "format": "texture-set",
+    "file": "carpet_pgpidtp0_2k.zip",
+    "bytes": 35042620,
+    "sha256": "b9346c6d8b755835dead11855c90c48b2b369ccca902ec178a5d1a382698453f",
+    "contents": [
+      "Carpet_pgpidtp0_2K_AO.jpg",
+      "Carpet_pgpidtp0_2K_BaseColor.jpg",
+      "Carpet_pgpidtp0_2K_Bump.jpg",
+      "Carpet_pgpidtp0_2K_Cavity.jpg",
+      "Carpet_pgpidtp0_2K_Displacement.jpg",
+      "Carpet_pgpidtp0_2K_Gloss.jpg",
+      "Carpet_pgpidtp0_2K_Normal.jpg",
+      "Carpet_pgpidtp0_2K_Roughness.jpg",
+      "Carpet_pgpidtp0_2K_Specular.jpg",
+      "pgpidtp0.json"
+    ]
+  },
+  {
+    "surface": "splashback_tiles",
+    "uid": "1470c78a-99bf-496b-86a9-ce1d57930542",
+    "url": "https://www.fab.com/listings/1470c78a-99bf-496b-86a9-ce1d57930542",
+    "format": "texture-set",
+    "file": "tiles_pgpi2ep0_2k.zip",
+    "bytes": 17841679,
+    "sha256": "b3088781e0749a58babe63195227789d87fd44945e9d2e74b2d7bb15e1b3b93b",
+    "contents": [
+      "Tiles_pgpi2ep0_2K_AO.jpg",
+      "Tiles_pgpi2ep0_2K_BaseColor.jpg",
+      "Tiles_pgpi2ep0_2K_Bump.jpg",
+      "Tiles_pgpi2ep0_2K_Cavity.jpg",
+      "Tiles_pgpi2ep0_2K_Displacement.jpg",
+      "Tiles_pgpi2ep0_2K_Gloss.jpg",
+      "Tiles_pgpi2ep0_2K_Normal.jpg",
+      "Tiles_pgpi2ep0_2K_Roughness.jpg",
+      "Tiles_pgpi2ep0_2K_Specular.jpg",
+      "pgpi2ep0.json"
+    ]
+  },
+  {
+    "surface": "metals_brushed",
+    "uid": "62c9df06-d6eb-4595-87b4-a0f7e50da93b",
+    "url": "https://www.fab.com/listings/62c9df06-d6eb-4595-87b4-a0f7e50da93b",
+    "format": "gltf",
+    "file": "brushed_metal_shlacdjc_1k_ue_low.zip",
+    "bytes": 1997493,
+    "sha256": "274fbc9b2d77dad405db52a283e97f265592f40eab20166669df64278255b056",
+    "contents": [
+      "Textures/",
+      "shlacdjc_tier_3.bin",
+      "shlacdjc_tier_3.gltf",
+      "Textures/T_shlacdjc_1K_MR.png",
+      "shlacdjc.json"
+    ]
+  }
+]

@@ -1,0 +1,1612 @@
+[
+ {
+  "path": "barclay-takeover/repo/src/App.tsx",
+  "bytes": 108889,
+  "sha256": "22ff63e001a783e60d46b26f87cef2b246fe24e15943a0beb6ab0f9fb790686a"
+ },
+ {
+  "path": "barclay-takeover/repo/src/index.css",
+  "bytes": 1649,
+  "sha256": "1fa014c9827cd71675a5c611c3256ab3d49d742eae191c20b2ebeed80856bcf6"
+ },
+ {
+  "path": "barclay-takeover/repo/src/main.tsx",
+  "bytes": 1340,
+  "sha256": "9a56b6bb0763f1a5258caff6e635a4466f9dc15cb6e6bcc75cb3f2ca9a5aba1a"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/ExploreFloatingPads.tsx",
+  "bytes": 24657,
+  "sha256": "b27c4fdedea1a44382f3aebd397044e2390a3dbb855c9fb80da1858202c5a2b0"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/Exterior.css",
+  "bytes": 1861,
+  "sha256": "972d81ee7f5c1ea70ae0cf13448549b1d5ca4efe5694ce661a12dede65990a35"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/Exterior.tsx",
+  "bytes": 35954,
+  "sha256": "3f4493df80a7edae098731255a1ba3a6c3fb0d321838fe5dc2dbf9b885fe1bc4"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/GoogleMap3DSurroundings.tsx",
+  "bytes": 40745,
+  "sha256": "5db83bd849d3ed1ab1263b3443b38858fc69991edc2e4e8902f537e95b2bbbd1"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/InspectSpecCard.tsx",
+  "bytes": 3651,
+  "sha256": "f190e0c42e50f687e2d667efeaae8593655cedc69826ecf6d3c175699dcf0453"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/InteriorMiniMap.tsx",
+  "bytes": 7003,
+  "sha256": "465961a273afb117538cd1faf968ca33e7ec73e451b5b18e305f3631cb57f828"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/InternalSpacesDrawer.tsx",
+  "bytes": 18857,
+  "sha256": "8428f476d0338a3af01c4ecbf3f2d375d36f06e511baead1a00736a8c8cfbc51"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/LowerGfPlanModal.tsx",
+  "bytes": 9872,
+  "sha256": "b91fe20af54df3ede627ecad84759382ad02572e6ad384a4ceb096c73c8bff45"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/MeasureHudOverlay.tsx",
+  "bytes": 17053,
+  "sha256": "9d118d2dca26ad0da3626b4d12b9fbae8155d2eb5fb88697a29eb0811dc6fc20"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/NativeBuilding.tsx",
+  "bytes": 3361,
+  "sha256": "8065af2c6727acf95aeb68317116648f98e5982b231e660f8ab398afc9c2c442"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/RoomInteractiveControls.tsx",
+  "bytes": 3845,
+  "sha256": "51e05be7bc9546cdb7f54073b3c3236d199994be41388634cfa39eb9872f6756"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/SectionSunPanel.tsx",
+  "bytes": 5143,
+  "sha256": "5f838c5a9862a0133cad9afdb49123c218bffeb4d53c904439d3c2f025bc9bb3"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/ThreeBarclayViewer.tsx",
+  "bytes": 88713,
+  "sha256": "4a9aa7ae1c289102f724627572ac92a977db71bdeb6c834567d5a7519b1d92d6"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/ThreeLowerGfViewer.tsx",
+  "bytes": 69852,
+  "sha256": "0806f72ab9c03f659aaeed5f5c275488ac4230502a83fad6f342ff70cb480d27"
+ },
+ {
+  "path": "barclay-takeover/repo/src/components/TwoBedPlanModal.tsx",
+  "bytes": 7783,
+  "sha256": "8f40420591506444feb9f490391bbbeb10d573fef492887cfa70c988e191c6da"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/barclayGeo.ts",
+  "bytes": 26381,
+  "sha256": "9f3cc81eaa25ccc26a1b4eef5743e166f42a3553feedb46657b56af34d4135b1"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/buildingViews.test.ts",
+  "bytes": 1391,
+  "sha256": "0028fdbb61e5de4c64b6c664f995d062cda0aa496bcda288fd8a721d88ba8535"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/buildingViews.ts",
+  "bytes": 1028,
+  "sha256": "496d35a41a3ae057cfdf34ba07769c9c17a3eae9d8951318bd6fee308aefef72"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/exteriorAssets.ts",
+  "bytes": 218,
+  "sha256": "828fcbfa991e60d3785415b54b336815c827d0b0b9a5b961634ca00b3c96ec9c"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/furnishingManifest.test.ts",
+  "bytes": 5962,
+  "sha256": "2d6c3f39ab61d337ae67fc0a166314f8ff6fcdc03c01e86bdb35ff0bc137a0c2"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/furnishingManifest.ts",
+  "bytes": 84976,
+  "sha256": "16df6667a48cf09d46e3c4c3e6eac6106d6aef73a8e0b7b0ff30313e97997b50"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/guidedTour.ts",
+  "bytes": 3271,
+  "sha256": "f6273205c1ad7754311e88fead641c0c0b34b9e0cf8dde476095203794d5e0ef"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/heritageIntegration.test.ts",
+  "bytes": 1607,
+  "sha256": "268132d983653a97dbf168e8b0576be9278e14dd43c0afe3e7286b07866c053d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/interiorSpaces.ts",
+  "bytes": 6416,
+  "sha256": "1f7d95586b705df4573f7a1d675ec4227f6378cf2dfa57b4cb0f4e07d925e109"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/lowerGfPlan.ts",
+  "bytes": 42674,
+  "sha256": "b2a534a9d8787819d990eb0c4f27eb3eea3ff5b225b323d9c806507bc5d709d3"
+ },
+ {
+  "path": "barclay-takeover/repo/src/data/twoBedPlan.ts",
+  "bytes": 3937,
+  "sha256": "cd5850917afb0b47239702582a8310c718ffa9821cea468e9ec57c7e0c3c8fba"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/barclayAssetLoader.test.ts",
+  "bytes": 713,
+  "sha256": "9ac4368b2f5000c37d735e0a26d55d2b9130a4110173c98a8fae3f05a7cd1e96"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/barclayAssetLoader.ts",
+  "bytes": 24739,
+  "sha256": "5938c39cfaac2e18c708db9989ed97786381835557a5503c2ec11c9b48156c9b"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/buildLowerGfScene.ts",
+  "bytes": 127994,
+  "sha256": "c3a0a6a782c0619b506e18b540358aae1efb26da8c49b8e5a01bc989de0e7c8e"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/buildingCompile.test.ts",
+  "bytes": 3917,
+  "sha256": "c11d548f18e2efbf289809acea4ebfcf33474ca6cfee1260c1c09a79c1e247d5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/buildingCompile.ts",
+  "bytes": 2597,
+  "sha256": "1d2782c667758b0a05527c7359a5baf8cfdb4628fac82b2970bc70e46b1952ab"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/buildingTilt.test.ts",
+  "bytes": 3815,
+  "sha256": "6d841c730a775cf14dda4daf56378eabac26fcb3d8c378c8e73da58d182393de"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/buildingTilt.ts",
+  "bytes": 2686,
+  "sha256": "067bca68422273c899f10b56c650f9206e444e80dd575deba197efbc8064cbff"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/canalPrototype.test.ts",
+  "bytes": 1272,
+  "sha256": "09100c8fb20efce0f3e48f31280100597223ad7afd5235700ce8255b327be38b"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/canalPrototype.ts",
+  "bytes": 1028,
+  "sha256": "4205842b0ad1ec1201931addd9b1e805eb6ea61b67873708c5db605a81de52e5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/canalWater.ts",
+  "bytes": 5390,
+  "sha256": "e2c853b48e9d4e61bb3749b29ea8a73c1eb076b1629fabbb2c231c031151e1c9"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/currentMainCanonicalV3.test.ts",
+  "bytes": 3921,
+  "sha256": "93e23a640bd621d3cd636ae969b1b420eeb2b62ceeb2d51f5de88f713d20ca2b"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/entranceGraniteJambReview.test.ts",
+  "bytes": 6682,
+  "sha256": "a182463c7f448e06f4cdae5d04636f141614973bc70be45d671fcde2d40b0990"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/entranceGraniteJambReview.ts",
+  "bytes": 4141,
+  "sha256": "3bad7b5971081df0d84f50d7d61d6e6e5a4fbbdffc8339d4b9b306828d9bac1a"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/entranceGraniteReview.test.ts",
+  "bytes": 6118,
+  "sha256": "7cecdf52aee4432b4bcfbddc5b3d03fef924e97f1bbb1757d31a6a2a1c0cafdb"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/entranceGraniteReview.ts",
+  "bytes": 5410,
+  "sha256": "d3b1776c1b8722f79d88895f978cf3ca8af581dbc768943a180eaf91bafbc6f4"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/entranceOrbit.test.ts",
+  "bytes": 6120,
+  "sha256": "1633739289abdf06eb3e22a2174cd8316dd5dd20dd3db4fee080b639f6d14ead"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/entranceOrbit.ts",
+  "bytes": 3012,
+  "sha256": "e711c7845252abe80c24276976d24bf8d908ab18f91f9bf81275ed6abd5fae72"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorGlazing.test.ts",
+  "bytes": 1655,
+  "sha256": "de5d0da26f18046153881ecdc82bc20c7b07e3e480955d9cb112660c6e49cd07"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorGlazing.ts",
+  "bytes": 4601,
+  "sha256": "d57c9d7c0f1d2f443d96c8b401247ccb521bed9d89b05cdc7e0b3c860b01bf5d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorLighting.test.ts",
+  "bytes": 803,
+  "sha256": "14c8e3f6c7dd127a1a80cdaa114885343b0a32ba812ea3d285de1624297cc49d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorLighting.ts",
+  "bytes": 1440,
+  "sha256": "c2a579bfdfd8f1c43cdb8cafdcec9f39b2c2f919c4644b8018c897e26f854c65"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorMasonry.test.ts",
+  "bytes": 6107,
+  "sha256": "f544e90d59a3795b0ae2119ca0579eeba9d81428d89fdd0846c46cb27ebb5045"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorMasonry.ts",
+  "bytes": 8485,
+  "sha256": "af2a0c0b4e128ca349601e88a6ace9b9a2e661c173c715fff0b8b52008bfe7ab"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorPatina.test.ts",
+  "bytes": 1334,
+  "sha256": "966ae556c9164e26cb94d841bb3f3856f29f625968e86081c23182d90750c224"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorPatina.ts",
+  "bytes": 3258,
+  "sha256": "7a3d90e322a29f51e11e6f4723db49c8e604e273acd72fb98a04ac18fd3607af"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorRelease.test.ts",
+  "bytes": 3204,
+  "sha256": "0e8811d54ec38c7cad3643ebd1225674066bdc0902ca3e589fdca836b773c806"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorRelease.ts",
+  "bytes": 4651,
+  "sha256": "34af134a481ef74ec5768447baebc4effb3055fef2bdc4343fa06fabb5ef9817"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorTiltControls.test.ts",
+  "bytes": 4365,
+  "sha256": "cf0793d0639c7f802e3de1298efaef672e0e6e7c94198aa8c095d940904018c9"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorTiltControls.ts",
+  "bytes": 2264,
+  "sha256": "9a79c0ef93c85650b840bbaa4cb4df452f1e960eab2fb3d5e550101691a6a033"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorZoomControls.test.ts",
+  "bytes": 4903,
+  "sha256": "3697e1e89e87bf8125030c08b45b6f5b6eae62fc33c5de47007319561e3596b8"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/exteriorZoomControls.ts",
+  "bytes": 3954,
+  "sha256": "eefbaa89da8c9aa466de8538026f73166476e3b88b3d9b9c2f1141e652eb139d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/externalFirstReview.ts",
+  "bytes": 6135,
+  "sha256": "b9d199ea8fffde2880a97265b16e7111a67d31bc895dc4e938c0dd4817ed7388"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/externalGeometryV3Manifest.json",
+  "bytes": 239080,
+  "sha256": "945f55e5716c2e2e1970f79cd439b3781913a10ece2ed2ce8119bb07c3442079"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/faience.test.ts",
+  "bytes": 1346,
+  "sha256": "40aab297d30e70d7c9ddc497720abed19d5e95422801dbcf65da62abbce4f8e5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/frontTwinOrielReview.test.ts",
+  "bytes": 8030,
+  "sha256": "62977f93e5e91e166b885b76930b9efae42fd38855a2b4db81dab6565848840f"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/frontTwinOrielReview.ts",
+  "bytes": 8482,
+  "sha256": "6653cfc09f68b49d1376b148c415d61cdb8517996ccb978f6a4a8f84b12449cc"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/frontTwinOrielSource.json",
+  "bytes": 25128,
+  "sha256": "07804276bcdb42bbea0a4882b8f3766b0434f917fe258a373eda8b92337aa304"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/inspectSpecs.ts",
+  "bytes": 17057,
+  "sha256": "513ae099050bd656310e8bba05eb9be11995947ab148932870281a6a10eef1fe"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/interactiveProps.test.ts",
+  "bytes": 2491,
+  "sha256": "5abfc515790d76fbdce735b12b9fcb602ea8d6367bb93332196b95a82be55d0d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/interactiveProps.ts",
+  "bytes": 2446,
+  "sha256": "b307e804d33ea59a367915c530c6b8ebe4cbce4e948e41608749d27183d5dfe7"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/interactivePropsThree.ts",
+  "bytes": 17458,
+  "sha256": "656acf2395457151d3af4824215b50fa0cb3230c0cc8bd1b3c5189a60f795bca"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/kirivaraG13.test.ts",
+  "bytes": 2105,
+  "sha256": "2caf6740a7858453ddb6fa832efccbe86536908071e9685026527dbc17b850b0"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/kirivaraG13.ts",
+  "bytes": 14934,
+  "sha256": "4e09911efddbdea4294a53442b823f4d86e5dcbcab9b0dd7b9c8648811f32eda"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/latestOwnerMarkReview.ts",
+  "bytes": 6937,
+  "sha256": "4e1e57f62cef3a1f8dc3edc58a1147c1e6600e98e0022da6275c7d193172da88"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/lowerGfTextures.ts",
+  "bytes": 19634,
+  "sha256": "2e74e6af608db6c0847d349ed584499e2b9123b8e888b5d29b140cc76aadf6ad"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/lowerMatteShadeReview.test.ts",
+  "bytes": 7502,
+  "sha256": "2dcc9fe78b59b1318560b83c04fcafa44a313a1d7b36283db01f3905e62a0d0a"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/lowerMatteShadeReview.ts",
+  "bytes": 6964,
+  "sha256": "906686878fe698c23921393d68778e6b110c07a4c12fb8f5e5fd8eb23a7f45c3"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/measureTool.ts",
+  "bytes": 34643,
+  "sha256": "3fed01e4582105df84b6edad2591aed0ba8df4068c4bfb25045f07deeb31dd9f"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/mirrorPass.test.ts",
+  "bytes": 711,
+  "sha256": "a78375957f988c8cad842121e21bbb5eea43e6eeb8ecbf474a0159e4b5cbb658"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/mirrorPass.ts",
+  "bytes": 610,
+  "sha256": "2c7cf01496e9f89f60b09d62d3c67ce6ea4ff67154008f7d386c86acc7c2b1f5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/rearRenderFinish.test.ts",
+  "bytes": 2569,
+  "sha256": "3df8a3d897a90710bc6a8c273f9804b343fbb3c89a1b5714207d17fc010c47e9"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/rearRenderFinish.ts",
+  "bytes": 4186,
+  "sha256": "bc55f757cae94610e9d0886d0f21727503b8d4f52540b7ea4faf43d3490a9acb"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/rearReviewGlazing.test.ts",
+  "bytes": 6641,
+  "sha256": "8ce9923c0a0456076e5d7e892cb76c74b810eae6c77eead1edf84b890cbf46ec"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/redCornerIndexReview.ts",
+  "bytes": 5752,
+  "sha256": "7e8f699a65e0a672d0f531748cfc794efe9e5cb6a6e5705998b0ca51b3492d00"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/refurbishment.test.ts",
+  "bytes": 1284,
+  "sha256": "5cd92194e0aadb91e69b3f246e0f04eea3411dcd67c064e06910093236a80e3f"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/refurbishment.ts",
+  "bytes": 2031,
+  "sha256": "1c68eb814e16acc757ae93735e7783fa5a176ec19cc4c3f8d7b77897e44d446d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/reviewTextureSpeed.ts",
+  "bytes": 6026,
+  "sha256": "1c8aa12102d18eec924a887c309489981ac62f831d02d4b799383d8c7dd36f9b"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/reviewTextureSpeedV3Manifest.json",
+  "bytes": 6645,
+  "sha256": "2bf8a54d9e5d3bc8c08698232aefe2e867f9cdb1fe08c0ab56cc04ffc649e461"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/sceneTap.test.ts",
+  "bytes": 1142,
+  "sha256": "ebcda5594b15255c3eec0438d8d39ce6110a454f45cded296d2c48213033517a"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/sceneTap.ts",
+  "bytes": 1102,
+  "sha256": "af03f949d3aac034644e1d71807d1f45dfef79b4f79143774e6a2bef974c829c"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/twoBedSoftFurnishings.test.ts",
+  "bytes": 4556,
+  "sha256": "b2a7119dd18050e2007e24a5b555940554c85c29bc575b0bd85b16b87495b3ae"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/twoBedSoftFurnishings.ts",
+  "bytes": 9193,
+  "sha256": "44b8321e6e2b5583600cf770622dd4d5c6fb4a1f36e201c2e8cce70653b486a4"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/ultraRoomCandidate.test.ts",
+  "bytes": 2900,
+  "sha256": "84a98d6738e7e15167dad3f497bda789c3a390910b64c11a63087c00a07afae4"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/ultraRoomCandidate.ts",
+  "bytes": 6815,
+  "sha256": "8ec1607c257e9e116a257e38da58de565ae1503b6bb3c92cca7b45ca090f3109"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/viewerHelpers.ts",
+  "bytes": 2363,
+  "sha256": "e027416aed506eedda470226ff1cff50b80c79cbd625f0b96f651241db676aef"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westCornerMasonryReview.test.ts",
+  "bytes": 2584,
+  "sha256": "3f37a12c9a2ea2c2f0c8416663854b0f087a9ee5f570255f7ef488d9c1e27985"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westCornerMasonryReview.ts",
+  "bytes": 5923,
+  "sha256": "f4a2671c61ba5b405f05612ddd2fbab9348f1b2bacd7af30e9437dcb043fdeda"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westCornerReviewManifest.json",
+  "bytes": 275695,
+  "sha256": "07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westCornerReviewRoute.test.ts",
+  "bytes": 4093,
+  "sha256": "8c00738fc4f79a531147b665d60782574f913c90449a63a68141a5f5f3d4b1c7"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westCornerReviewRoute.ts",
+  "bytes": 1898,
+  "sha256": "964b90a6b881e50a5c57880cbdff3bfb2e3bfc61b62a26055ceddeb75473c908"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westUpperGfReview.test.ts",
+  "bytes": 3310,
+  "sha256": "24b52a9290d97669dc957a85a027ed6e9767ebc1ac8bf1db2a55f31d64067649"
+ },
+ {
+  "path": "barclay-takeover/repo/src/three/westUpperGfReview.ts",
+  "bytes": 2015,
+  "sha256": "3aa958df3c79114559628d6d44620dcc6351bfb596c23b4aff5c47d02d8b58a2"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/canonicalRoute.ts",
+  "bytes": 203,
+  "sha256": "08f26258b7061df667957b930458f9cbef17b99dee1c96dbbf9a3a7b32d18274"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/exteriorPerf.ts",
+  "bytes": 929,
+  "sha256": "a9b3d666ba3993a9ef88c85d24fa6e56f60fb78f24f1a272c189ed5df8db607b"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/interiorHoldControls.test.ts",
+  "bytes": 1579,
+  "sha256": "b1a5bd473e1939d16850eaa15ed14a503127392f7f155f8811a70ba45ce82dc1"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/interiorHoldControls.ts",
+  "bytes": 1702,
+  "sha256": "59d2e3cfa4d5447ed6dbf9909e1b955dc5a6a1e25ec30b62961d69637f5fe13e"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/interiorPointerOwner.test.ts",
+  "bytes": 3692,
+  "sha256": "db0020896b55622d2541c8667935fa2bc3203fbb354dba1805b81551bcf16031"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/interiorPointerOwner.ts",
+  "bytes": 3049,
+  "sha256": "fe2011ed4de3b4bcb6a24822b8a65293bc0c814a1f6ac460f78e91144319166d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/lowerGfInitRenderGate.test.ts",
+  "bytes": 4289,
+  "sha256": "6bb22c52f5d1ffba6f76c39690bc5aca5f94400119ddf90af6b8c26d0a927e11"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/lowerGfInitRenderGate.ts",
+  "bytes": 368,
+  "sha256": "e050661c52764792fa86f39f5aa9a14eb00be5e11f0c33b17deaf850697a31a0"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/mapPose.test.ts",
+  "bytes": 3556,
+  "sha256": "aaaf9660c5f4df135dbffafeb2a3d58ed332226fb7644bdb8e7f491108c82567"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/mapPose.ts",
+  "bytes": 1693,
+  "sha256": "9700b316fa70aa43cfec527f47cfd940e2d7dd899ac3e5989e9d6f4c13d94bc8"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/mapsQuota.test.ts",
+  "bytes": 1716,
+  "sha256": "22ff4facba5aa2b351e363083a23886f2efb67c8e568d9236c9b36601efb73d5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/mapsQuota.ts",
+  "bytes": 3099,
+  "sha256": "8d285d4697dc6db1e393f04e34cc0448c09b8ea1cbb45dc0e546cf3e650ff4d5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/nativeAssetRange.test.ts",
+  "bytes": 2677,
+  "sha256": "1bb08776dbc9eef89f1fc7dcd8782273cef168262b31d7e4700979d3d01f3838"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/nativeExteriorParity.test.ts",
+  "bytes": 9856,
+  "sha256": "2ae988766650e09e211a98b1a5447d0df16d69aea58f34ce2ccafa49f0b4a6fc"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/nativeReplacement.test.ts",
+  "bytes": 20915,
+  "sha256": "9740a5afd27e1ebb0c59b9551be404957a13d2d2434bacafd20afc350a099b08"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/nativeReplacement.ts",
+  "bytes": 11770,
+  "sha256": "05b3b3ff1ff466237026cda063f8029dcf8ed2d0ed6e0e1a4c3c8e3aa673a022"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/nativeStartup.test.ts",
+  "bytes": 859,
+  "sha256": "49cd399aaa209d05f7dea1d35d0f4e8ef1f1bd1b2b0f60269e482a8daf92d427"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/nativeStartup.ts",
+  "bytes": 1315,
+  "sha256": "ec631c2b564a9b4174c22f20ac6448a80a5d151a3a15018a6195d60fa37c0961"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/routeDisplay.test.ts",
+  "bytes": 876,
+  "sha256": "d389ae79544ec4a05e236a55028752884e3c77402d25749b046e5ce9e0368f73"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/routeDisplay.ts",
+  "bytes": 439,
+  "sha256": "46b92bf3f08a14fd82459bff7b5ddb0c7fd4ffb2b9f643cc08f56cba7df63c93"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/sideRearGeometry.test.ts",
+  "bytes": 1979,
+  "sha256": "0109c0a3153e831d04dadfd66903a5cba7a3b9276f87a3297d82fa0fce891188"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/standaloneQueryHygiene.test.ts",
+  "bytes": 2461,
+  "sha256": "5720304ec1f03bb57e79e9b20a085650b6d3cb61bcfb697c8ac7f2cc18918c6e"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/standaloneQueryHygiene.ts",
+  "bytes": 918,
+  "sha256": "ccbbf849dae795c3a4ff16bcdc56d3b155b53485ea776d888d9b9c3d90b01bf1"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/twoBedDockLayout.test.ts",
+  "bytes": 990,
+  "sha256": "10d57bcc93079b69d1ea6c98264637d3ecfbfb66941593bc0596c171775b7df5"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/twoBedDockLayout.ts",
+  "bytes": 608,
+  "sha256": "76c29ad39a4666f9147e27074030f217b039bb615e744f235941394b15d5b91d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/viewModes.test.ts",
+  "bytes": 406,
+  "sha256": "f311c10d755d5b808d90ad131456b2387779acaebc08874b4a2fb4ee4fb3fc7d"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/viewModes.ts",
+  "bytes": 221,
+  "sha256": "b351e04ade577036ca9882117328bba9e15b5557794cb0fb94f07b8fd7b0c06b"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/walkCollision.test.ts",
+  "bytes": 1990,
+  "sha256": "16652d19ca1f58b52801791659cfecfb6ce68d514a6428400482ae5b89bcfe57"
+ },
+ {
+  "path": "barclay-takeover/repo/src/utils/walkCollision.ts",
+  "bytes": 2914,
+  "sha256": "fc1f4b1003d87d239d12264ab99fa2db5883015719c8448bcf0619bda2411051"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/curtain_d.jpg",
+  "bytes": 68521,
+  "sha256": "34e535e83372dbe3161668dd1ec320affe388454b3b1fbefb7e023987a298f0f"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/curtain_d_m.jpg",
+  "bytes": 16247,
+  "sha256": "ccda6a4cc33351bab3244a3f820482c62e45b87186aaf41637ad875ed6b3450f"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/curtain_n.jpg",
+  "bytes": 29059,
+  "sha256": "18d9a85958c240c55ceef2988aa40004711d59b14a45a0b03752731a1f498a28"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/curtain_n_m.jpg",
+  "bytes": 3777,
+  "sha256": "b9f8e5eda63dc8139b9d088a8b8252cff7543543db1a9f831a1e1f13202b380f"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/curtain_r.jpg",
+  "bytes": 23055,
+  "sha256": "802bd496567521eceef5445d54c6d69f53d10ceced5113f9b3d7c151cbb38a9f"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/curtain_r_m.jpg",
+  "bytes": 35576,
+  "sha256": "4db950e33985ebec8e35c3d456d9c5ec263c4d02a10052b3b43d0323b68a6438"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/floor_d.jpg",
+  "bytes": 195017,
+  "sha256": "1fc4b5c79e3400c6f1b93d647ed5597081957587dd4d51be82d0368cddfb70a9"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/floor_d_m.jpg",
+  "bytes": 43917,
+  "sha256": "f70932e633fa7df2f5c141b4a10039f3594a292d5ea3793dc23aa4720e3f1985"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/floor_n.jpg",
+  "bytes": 148998,
+  "sha256": "bf18b42191a8662991fdeedd06993a45141126d78ee9fa28548541f688f11792"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/floor_n_m.jpg",
+  "bytes": 30048,
+  "sha256": "d5b86cbd324dfc4ed23e7021636dbb1a1c49201d1c5f2b6de445dd89cd451bbd"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/floor_r.jpg",
+  "bytes": 18441,
+  "sha256": "901877e6ef7cb51e282a085a5f31b2058794d3f1b3a1d9251089f697f354928f"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/floor_r_m.jpg",
+  "bytes": 5038,
+  "sha256": "658508303feeed4ffcd2bb00f24af08ff261e6ac9d975997fc570d9b99d535fe"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/metal_d.jpg",
+  "bytes": 4724,
+  "sha256": "f9a1930a1e3d89a5cfb048d963b08263b764d2babfbaa7b7ee1f79b054671ce5"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/metal_d_m.jpg",
+  "bytes": 1652,
+  "sha256": "27bdf1310e9257eaa909ed814bc584ae9fd4def53b15de37a85d8211e644be6d"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/metal_n.jpg",
+  "bytes": 4725,
+  "sha256": "992523e5177bbc79ad18b5f473356b0da5990e7c1e734b113072d6676dcd727b"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/metal_n_m.jpg",
+  "bytes": 1653,
+  "sha256": "418c5b0ff4118b0dc90e24d797998c465e64dcdf79aea6af6f3ee68df94c4498"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/metal_r.jpg",
+  "bytes": 98809,
+  "sha256": "643323c0f839304206b5f16ca1e65fb25d3cd13838dc6b68b4738c3ea39132d5"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/metal_r_m.jpg",
+  "bytes": 22444,
+  "sha256": "c4362b4d89db0d4e755c70c54fb206b7f85349ecb8a2dfcd35815040d5a47629"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/plaster_d.jpg",
+  "bytes": 128824,
+  "sha256": "1f0bb6c3e5c56a9647d33860beb50b46bbd80d75c1c49b420585fd619a8083ec"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/plaster_d_m.jpg",
+  "bytes": 24237,
+  "sha256": "dd82ca55c331a78d9a3d43489770981957d04fa591ef41648062b5a189e90512"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/plaster_n.jpg",
+  "bytes": 44416,
+  "sha256": "5de546f550b01853fc7528f1235221280ba071e64563c36378f0ef3461d26d3a"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/plaster_n_m.jpg",
+  "bytes": 4140,
+  "sha256": "26e7e875dad67dfec9789787cc31f450bad3703ef8e86fa12bea190e821f10b3"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/plaster_r.jpg",
+  "bytes": 13965,
+  "sha256": "59e8e9d3639f727340d9c9d026d60ed370da856254749e808bfbe0f22f6c0dc5"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/plaster_r_m.jpg",
+  "bytes": 2255,
+  "sha256": "581702dbfa0922e072749073ac14885122db571195af25eb6827bc30eeb11712"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/rug_d.jpg",
+  "bytes": 82854,
+  "sha256": "8d7fd2144bb5b9e27df05948fa07558f78b7135ee4f86baf340c00d3599fdf40"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/rug_d_m.jpg",
+  "bytes": 33315,
+  "sha256": "26c9adb3f15ee0c7be410e150024a49e3cad4022d12d8eb3b4568dc73cb3b953"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/rug_n.jpg",
+  "bytes": 177015,
+  "sha256": "45b6889fb50006ab53bee880e7c411329ec092d673ce872fced46cb2eef50c99"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/rug_n_m.jpg",
+  "bytes": 79437,
+  "sha256": "ed394b2ba2375cc2ec3313564cc143982c06e1f038233baf7d5b1e0c70532bd9"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/rug_r.jpg",
+  "bytes": 88688,
+  "sha256": "d9a7300df583c9454a9142f3f73fff4df613c9fb4a28acbe9974e76e129241ce"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/rug_r_m.jpg",
+  "bytes": 18098,
+  "sha256": "1078eafec294f3d508a3d9da564cfde93c7cb25b5c4c6285e242fd52b742e614"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/stone_d.jpg",
+  "bytes": 109626,
+  "sha256": "46640c0b13a4ac43f18bcf7b13ec0351cdfa3c34db818c6fd439693779edc7a6"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/stone_d_m.jpg",
+  "bytes": 32074,
+  "sha256": "0e94494c2a7716762e3826dbf3a27c3035113e88ce4040854c33ed1b2dc7d299"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/stone_n.jpg",
+  "bytes": 58492,
+  "sha256": "489c42f0f0c61f205ed2382bd39328e9b6ad2c306f0f090c1cb8d4f492be07a9"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/stone_n_m.jpg",
+  "bytes": 14519,
+  "sha256": "aa32bd09684b8cdeea937365f57158dc38cd94d16942b5282778894fcb793860"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/stone_r.jpg",
+  "bytes": 17264,
+  "sha256": "f47c603b0e360e4743e69efa105ad7566c3a1ba09b3398a9e844df89b1d39647"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/stone_r_m.jpg",
+  "bytes": 5929,
+  "sha256": "c595a5f97914d617a2f6385375a0b68292c245c36ed9c603bd4d517218e6c5b8"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/teddy_d.jpg",
+  "bytes": 161181,
+  "sha256": "f3ae099e5720ee74515321ea5b2cdce093af84de877f2e31f8a97e234a0f9d8b"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/teddy_d_m.jpg",
+  "bytes": 42951,
+  "sha256": "aaf405aac19d6403f21cd370f22c70d94150923cb82c9436126a424fc359df27"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/teddy_n.jpg",
+  "bytes": 87956,
+  "sha256": "4438cb06f3a039be5b24c57224b3979d6c2da1376531fdf6c5fad2797905c477"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/teddy_n_m.jpg",
+  "bytes": 24651,
+  "sha256": "811a491936289cc4e8a2bfaaaeea5e37c2b80e2182f20bb181f7de42e169dd61"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/teddy_r.jpg",
+  "bytes": 21983,
+  "sha256": "d37f6637fd0a6dfdd70cd141ab46d738d1f2b954bbe2d211bc6474710e8ab570"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/teddy_r_m.jpg",
+  "bytes": 5861,
+  "sha256": "307b686c19935c6c7095f6b0cd18ed67e2024395d88aef051284c31cb305a026"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/tile_d.jpg",
+  "bytes": 52780,
+  "sha256": "1729031ffea5e22531e60d77d964569827bc0f17e37c284a8c40ee862fdeeb51"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/tile_d_m.jpg",
+  "bytes": 21816,
+  "sha256": "6d050dbf1454a88b21ddbe5bff90f635702ff34d361ec2d48e8b02c78c9bd8e9"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/tile_n.jpg",
+  "bytes": 38059,
+  "sha256": "5f1878b5d17a36629278844219a4a051994ee71a9a7b55e5babb22982b9fa102"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/tile_n_m.jpg",
+  "bytes": 11565,
+  "sha256": "5d4fdc1ebf0510596b76ce305b44d847620350aeb8b1af04f47eac07a9b680d0"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/tile_r.jpg",
+  "bytes": 11429,
+  "sha256": "091154ec40b1a8d80f80cf92b0f69478c5575d771c4907cb578c086a164b9c57"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/tile_r_m.jpg",
+  "bytes": 2876,
+  "sha256": "304f07a17f954d6fe4b5c119c07e6f70fe4508d76b1b89788e524d3a6b93f25e"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/wood_d.jpg",
+  "bytes": 95804,
+  "sha256": "776dff6f6b35a491dd333f24a56939bbfe1c8968c9a3a0770c2f00c0f1bf34dd"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/wood_d_m.jpg",
+  "bytes": 41343,
+  "sha256": "8a5b00d3169563f693b74565adc3caa0726ed27d1037c2c227d038cb65b89dd7"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/wood_n.jpg",
+  "bytes": 38540,
+  "sha256": "1ad423edfde369bc02c28ccb81b99cb0470e5ec967d273a5bfeee8169a52676f"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/wood_n_m.jpg",
+  "bytes": 16719,
+  "sha256": "90bf4db03f66278b0fc7052a2f2c68c11de704203c068137df05fe9da41b2c72"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/wood_r.jpg",
+  "bytes": 7599,
+  "sha256": "a3231949a7c77e74b0d60a9a2821043238a19d8b3af2c596198796aa2379f9ac"
+ },
+ {
+  "path": "barclay-takeover/repo/public/tex/kirivara/wood_r_m.jpg",
+  "bytes": 1661,
+  "sha256": "60b7ec3eec0c1304a582b42fdde5520fa9b335c093f9173977f410c843664393"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after-kitchen-golden.png",
+  "bytes": 853403,
+  "sha256": "c44d1a632efbefe2cc7c5b7b553da63354fe1aaa7c769409642a72f837f7c07a"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after-kitchen-morning.png",
+  "bytes": 833141,
+  "sha256": "0b89c5cf728a0550a2475395683496d1f2b0da8b45eb90182b83fe94f196236d"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after-lounge-golden.png",
+  "bytes": 1022113,
+  "sha256": "d0cb14622bdbbcb8dd77ae51c1b47fa3b5a4caf8cb4764c2ab54ed6232588c9c"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after-lounge-morning.png",
+  "bytes": 1052363,
+  "sha256": "c245b5529cf9d9809b0823d3827bc6fce5e67bf2b99501fe072efe0d902237e0"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after-lounge-noon.png",
+  "bytes": 829472,
+  "sha256": "7565081da2ff52d24df30873db6600abec6a3492858f8a3c2fb960841a12a429"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after2-kitchen-golden.png",
+  "bytes": 603018,
+  "sha256": "ec24c12c61817186aaccb0c7d910cd5ccbdfdacf54bba83016568cd62921c9f2"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after2-kitchen-noon.png",
+  "bytes": 624443,
+  "sha256": "19f0d8786e93baa353d01afd5fc8bc7a7cfbca48aa6a3b9895bae6da7297ce41"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after2-lounge-golden.png",
+  "bytes": 793648,
+  "sha256": "cf3362674ae1173869456aaac421ff60622b9e4c81bd9a2e3896a588c6a0d860"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after2-lounge-night.png",
+  "bytes": 672899,
+  "sha256": "7c3d522377f9b57487be777462b66807f674bbfa0dc8d994e03e3dff88f421a8"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after2-lounge-noon.png",
+  "bytes": 828396,
+  "sha256": "175925de79e7e61480b7f6d3e7506cb3c542dcf633ec109f45df7c0463e053b6"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/after3-lounge-night.png",
+  "bytes": 658156,
+  "sha256": "1b12bcb3e03f31d063348d57f01a0fcc0b313cf26ba74aa3512e6b12cf11c06d"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakeafter-kitchen-golden.png",
+  "bytes": 544900,
+  "sha256": "7fe3470cfd4cc78ae6378e22ce7aa0039cb44da940d2e92982214d7aad036f4f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakeafter-kitchen-morning.png",
+  "bytes": 521034,
+  "sha256": "b605f5c7ddfa6e5c74323ccdccd26d551362ec3677dd62ff9dc3ee5afbd899f3"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakeafter-lounge-golden.png",
+  "bytes": 600516,
+  "sha256": "9edd31254f831baa471d0abb377962b904392b3057bc0c9773e6bf433c581fb8"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakeafter-lounge-morning.png",
+  "bytes": 631875,
+  "sha256": "b6430d75129a861106777c7bcb0ff3b51278a501cb14d5c1d48d6e2c1611488b"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakebefore-kitchen-golden.png",
+  "bytes": 495604,
+  "sha256": "0c660725b4fb7112fd0611d9d0e748f18798f8dfd5b0504c46c01221c5c24eb9"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakebefore-kitchen-morning.png",
+  "bytes": 518313,
+  "sha256": "485a56192a819d6d93563b4dd36e1c28143b694d8a94b0735d8128646b134385"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakebefore-lounge-golden.png",
+  "bytes": 1023032,
+  "sha256": "23bc7fe245fb6c2d1e7a204fa9ffc67a908ce54ebc34f851f61177596d1bb923"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/bakebefore-lounge-morning.png",
+  "bytes": 1044356,
+  "sha256": "7c48bb5dfe4e438b8e7a203b899cfc911e8901df34d99c50f90ad1e961762e0a"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-kitchen-golden.png",
+  "bytes": 739182,
+  "sha256": "735ad45ac376b18eb03aab4361f0a0e90b6cc3472721bb40787e5282af10ac96"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-kitchen-morning.png",
+  "bytes": 746164,
+  "sha256": "d049582740569ee55358a31f1d389fbb40d779a4aaeb59b661cea11421b59d0d"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-kitchen-noon.png",
+  "bytes": 685244,
+  "sha256": "9f30a4d7b32ce5f9efa1299cea2f200f4f0150ff88e8dd740e4601714763fad6"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-lounge-golden.png",
+  "bytes": 951348,
+  "sha256": "7cc9a394d8254247f0cc23c6109c84b763d109c369ede1cfcdb9053982ff71e5"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-lounge-morning.png",
+  "bytes": 982118,
+  "sha256": "7628d3c81cfc580a3edf9ac0fda01c6f6e48a17c251fd3808cd4c3f02e67eaa0"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-lounge-noon-phone.png",
+  "bytes": 309883,
+  "sha256": "72e047f918738fa91a303786fe6ef89a3a00e7dfc330832cf4cb2c9bbd06498c"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/before-lounge-noon.png",
+  "bytes": 854893,
+  "sha256": "73c42a496a23f98bc4f57396a6423906104c4f6099487bcda506d7d293d3c231"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/blue-lounge-noon.png",
+  "bytes": 1040598,
+  "sha256": "5d8cad2fb043c41780e5b2e9ab4b730acbefede75ee04de385a6aea78845fac8"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-kitchen-golden.png",
+  "bytes": 656345,
+  "sha256": "8bfd522ef7de380d92fb6c7cbe79fab36cb14dfb4db2522d6f311016766afeae"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-kitchen-night.png",
+  "bytes": 600828,
+  "sha256": "507f3711d14012ea1dce09b3441ae278d69cba528800d1c7fa8c85d8bd579ffd"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-kitchen-noon.png",
+  "bytes": 698763,
+  "sha256": "7378f877356b9f4c82061e667f0077027c58c491bd62e4db19d6fd27c8a83a06"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-lounge-golden.png",
+  "bytes": 810536,
+  "sha256": "61630dfc5ea113518088ef2a5ca146cbec180b0ec3d90889cd41adc7baf22e43"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-lounge-night.png",
+  "bytes": 690004,
+  "sha256": "e3df3fb8db1f2cb546f12aeb42149faabad5754c85fbc3727b4ac115f02b13be"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-lounge-noon-phone.png",
+  "bytes": 308393,
+  "sha256": "839a3040191fb817487820ed57280a5a7daa53009e1e61c2b3d7b5a7f865b12e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cc0-lounge-noon.png",
+  "bytes": 839445,
+  "sha256": "6a84238bf8b0cb65e0d6b5cadc46a932febd38fee7fa29913616739c889eab01"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/clean-kitchen-noon.png",
+  "bytes": 813472,
+  "sha256": "62b35caebb64777bd4a4d218865833980c38a391d1666b73035a8af361d94284"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/clean-lounge-noon.png",
+  "bytes": 1036848,
+  "sha256": "1efc7602b40e86e3df417b96719395b83326b423fb6ecbada77034cf2baafa1a"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-bake-before-after.jpg",
+  "bytes": 376195,
+  "sha256": "95997e2a2048cbd1c1c9a9230c2240a459d8849395c1871ec0a9b641b1f532e6"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-before-after-morning-golden.jpg",
+  "bytes": 238692,
+  "sha256": "cdff651183b7267432b56f1d4f84cebf9eb3731e548cee069c33e4676004b05b"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-before-after-noon.jpg",
+  "bytes": 223678,
+  "sha256": "b75418a84c74edd94a6181a021368bc08c67dc02288fa9417b0510798bc6b6a2"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-cc0-before-after-noon.jpg",
+  "bytes": 257932,
+  "sha256": "8917599ea1a1e630b402109999bcb528f7f78e62168fba9634224a7e3cda90af"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-cc0-golden-night.jpg",
+  "bytes": 241733,
+  "sha256": "c5305c6457af46adaa377524fe46dd3a35f255d357528ce18674bab94c88c3a7"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-clean-noon.jpg",
+  "bytes": 170517,
+  "sha256": "ad101d0b8f6533263ab723503c5f7584e76c9ad10704bb8a8b1261e662104ff8"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-fab-cc0-noon.jpg",
+  "bytes": 215150,
+  "sha256": "10c9e0c2b3e10e92a8244e24990e75deadf950618c9efb10f392d3ef2936fc69"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-fab-expand-noon.jpg",
+  "bytes": 141896,
+  "sha256": "193fa6ba7bfbade1c938ce5aff5585b51d3861ecd6181e2a2b57c29b2f7b06c0"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-floorlight-morning-golden.jpg",
+  "bytes": 167734,
+  "sha256": "f1a1759bd20ba0925f7061c01fc94ac89dbbfc83ff6332d9d61facea227b509e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-fullunit-noon.jpg",
+  "bytes": 227971,
+  "sha256": "1b0b65cb90a4ba3774a67cdd58e9fc3932b330af46f0de50177905814898baaf"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-holdfix-proof.jpg",
+  "bytes": 233539,
+  "sha256": "cd91ee80e512eb83cb91acc856c2efc79471fd3775e60aefda8fb6885b0ccf36"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-locked-before-after.jpg",
+  "bytes": 411841,
+  "sha256": "d665613e3992df7a066152d09ef9994b33951453ef6996cd9af16a3ca6baaa5d"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-matlight-before-after.jpg",
+  "bytes": 327173,
+  "sha256": "e0be5b83e591263327c7a85a7c67610140cce2ce4058841f05ccd5748a86355b"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/contact-sofa-fix-noon.jpg",
+  "bytes": 221233,
+  "sha256": "b60ff3a2bfb8d0966bd58bae3af198f7a83723346c1e496bcf961b330c83122c"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/cooker-check-kitchen-noon.png",
+  "bytes": 841091,
+  "sha256": "573971e16e5ee7c5da5ae1676db8680965fa1601a320d52487344262fc90a3fd"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/crop-cc0-sofa-floor-table.jpg",
+  "bytes": 73671,
+  "sha256": "5032f36deaeda62db27637f2a7b7ff5c7324fe5b065fd9876c5f1ae4a93f02ff"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/crop-cc0-splashback-worktop.jpg",
+  "bytes": 84919,
+  "sha256": "21f7538e4f587e1b034f30d4e2dd0b23744bc6fae97db4890faf68e0fb7690a2"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fab-kitchen-noon.png",
+  "bytes": 695311,
+  "sha256": "8541a0fab9d897f3e3b3c4cdc584298d91677c04e642ee86b292752ffc7cf1ad"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fab-lounge-noon.png",
+  "bytes": 844240,
+  "sha256": "95046011f0bff49a5c4fe3d443fa57fb7425586cbfd171104d08b76c6a757933"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fabexpand-kitchen-noon.png",
+  "bytes": 867545,
+  "sha256": "6fbb29cd06a5a9e92588b55f584beddc98339642891f2b16d80c93ed2b7067bf"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fabexpand-lounge-noon.png",
+  "bytes": 1085848,
+  "sha256": "ccda710967c8701669304b12a475bf201c988f16dd7e0a41fd909cf6ad1e4147"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/finalbefore-kitchen-morning.png",
+  "bytes": 535200,
+  "sha256": "6e22f17cfe03ede439f61d4eddf84cdc5bab7e1f868430983f7b3670933ca7de"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/finalbefore-lounge-golden.png",
+  "bytes": 647883,
+  "sha256": "7543518f1d9efe651791f2d4f861ad1728a43df9544c7a848026d635fc36dc44"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/finalbefore-lounge-morning.png",
+  "bytes": 680981,
+  "sha256": "44eaf8c190dbbc51c065c477bfd8ca8cd19721558a08c5c73c6c4fd6f636f8b6"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/floorcheck-lounge-golden.png",
+  "bytes": 1022110,
+  "sha256": "3231faceda6554f244594ee785015790a7117c919cd1d49790f25c0d0ae98a36"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/floorcheck-lounge-morning.png",
+  "bytes": 1052070,
+  "sha256": "94a60445a2098eb5583c23823d7d1853ca0805e6ead6221a4b42442239915bf3"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fullunit-bath-noon.png",
+  "bytes": 794088,
+  "sha256": "16aba362e872ab39bab27819b464a298f0ce07fc55342193583d49550668ba29"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fullunit-bed1-noon.png",
+  "bytes": 974264,
+  "sha256": "74f019b01a88d361cc19035baacee57d7b16df04c02f2963181ea16913d48e33"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fullunit-bed2-noon.png",
+  "bytes": 1086155,
+  "sha256": "950ad5c827232948e6ed0b8afa68cbf3c6d03c0eb0b58b34bb90a80087de995b"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fullunit-kitchen-noon.png",
+  "bytes": 867620,
+  "sha256": "30ba471f4d9852b7327b524c613b931ad0ae50b92ba7bf89656bd3069e028b77"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fullunit-lounge-noon.png",
+  "bytes": 1086222,
+  "sha256": "73ef0e8ebe937d86252631edfd8d01369c5eead68d6ef56a3665ff58a65262e2"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/fullunit-overview-noon.png",
+  "bytes": 764090,
+  "sha256": "9280ea956dc7cce510a673bdfe02526f744fc8807acb667b52b076f9b5e3500f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix-kitchen-morning.png",
+  "bytes": 517529,
+  "sha256": "40c6df7e0889078bc8cfd16b5a6ce4c64ed822e5f2ba951f47298c9278d894ee"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix-lounge-golden.png",
+  "bytes": 946794,
+  "sha256": "0472e4161a47e64f5bb23fca86a4ec74fcd8d42e42951f91899614754e58d2ea"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix-lounge-morning.png",
+  "bytes": 1037728,
+  "sha256": "99820a0ba3d5fb776a50db80f2250ceb7616487c85da7514b6fb32a16de0e56b"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix2-kitchen-golden.png",
+  "bytes": 470517,
+  "sha256": "bdd046fb759ca182fd68a002962ca110c853ab6abb4d3c37b23c66e4e756021f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix2-kitchen-morning.png",
+  "bytes": 480487,
+  "sha256": "629d764d6afda478b28db59c9c68eae8429c85b2586656970f1be02b936c3a67"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix2-lounge-golden.png",
+  "bytes": 552260,
+  "sha256": "02ee21dc8961e2dd065a62c89088a89ce45e777feea15a9b608c4cabc4a9a4f6"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/holdfix2-lounge-morning.png",
+  "bytes": 606169,
+  "sha256": "7497d330a4ee9a7ec2348c6c3c90be1fe089fa292db96757a8a83b2bad34c805"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/locked-kitchen-golden.png",
+  "bytes": 536573,
+  "sha256": "d8fec475c547786a1197a2ee55faa4c6dad2769999d7c164771d6985fe6f55e2"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/locked-kitchen-morning.png",
+  "bytes": 535108,
+  "sha256": "76fa911275227e7558cb225fbc3dc8d15a7696641b09245b283466cc71c7dcb5"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/locked-lounge-golden.png",
+  "bytes": 647785,
+  "sha256": "a60ee7b389d20eda7ca5cc117d67ef9b99c7b90935b9816633ac188823f8665d"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/locked-lounge-morning.png",
+  "bytes": 653046,
+  "sha256": "7fb04301db4fdbeda0b42fffa6377840b66c5f6e1f97faba670068a37fbad7ba"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/material-swatch-worktop-sofa.jpg",
+  "bytes": 181982,
+  "sha256": "2b4fa0f03d3d0850163f12c8712e6c5a26f4b4a79cda2952ba1e38d5ed987c3e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/matlight-kitchen-golden.png",
+  "bytes": 853928,
+  "sha256": "4519360f851790427e86e90b0e728caa62acc82386ca5c98df66228142469d0e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/matlight-kitchen-morning.png",
+  "bytes": 830080,
+  "sha256": "bf6b27c19c43d666e070548fef6066ffaa2ed8d86d99a670b5df39c023399e40"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/matlight-lounge-golden.png",
+  "bytes": 1029502,
+  "sha256": "5ad1c3c3cf15de6e6873e067aa7daeabb02f9d87c3e166528954885cd997b8dc"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/matlight-lounge-morning.png",
+  "bytes": 1050965,
+  "sha256": "0307b004a20c72a319616ef3143cab3c171a27d3543aa3a27f6b1e19a8e86f83"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/matlight2-lounge-morning.png",
+  "bytes": 601453,
+  "sha256": "83ae3404f990bbb7409971b586124a27bdbd633ab0abdd2339e76be8d24dc254"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/polefix-kitchen-noon.png",
+  "bytes": 868201,
+  "sha256": "fc60de1a17b8033f121c272afa91d839c0c8ae406a00373247df1e3ae775bc44"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/polefix2-kitchen-noon.png",
+  "bytes": 869899,
+  "sha256": "f9ad5f39c4bffb2a326a9cd7cc97607d401d14a31164cb6d7f1b93756fc5d229"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/restore-kitchen-morning.png",
+  "bytes": 521930,
+  "sha256": "c205449d561b6d23604e2a0e8d1e0226c6e72c1f49aa7d5a69db6fe6483f1c55"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/sofa2-lounge-noon.png",
+  "bytes": 846453,
+  "sha256": "98d3b953f2efeffec97eae8a34d2c08bafd498301d9cf9077802b29ed4d9bc1f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/sofa3-kitchen-noon.png",
+  "bytes": 805421,
+  "sha256": "615d80bcff2bb37e71f9d50f458f689096ae0ac3bf08fd3de1be95ab22f92e3e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/sofa3-lounge-noon.png",
+  "bytes": 968483,
+  "sha256": "a5c1fb2545f57d1845c08ba87db126124198decee402896baa9e44eba8928f81"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop-acceptance-proof.jpg",
+  "bytes": 202694,
+  "sha256": "7f75d43a26be4bfe1d5c9ab1f97a7b2dd302931bacd0c9147604ac3768fa2712"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop-kitchen-golden.png",
+  "bytes": 911592,
+  "sha256": "58bd8894c3ae2226311cc7ed3c586bc9f9251a57c99fc1319217298345c9cba0"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop-kitchen-morning.png",
+  "bytes": 831357,
+  "sha256": "80dd26c80acfea2da9d45ac6604be787baaf9c1ae7a61c27fb74a553649b158e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop2-acceptance-proof.jpg",
+  "bytes": 108582,
+  "sha256": "fd9b4ef4158f33d96b04c9cf50323217cea484eea1394eb10f6aa9d6049a26e8"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop2-kitchen-golden.png",
+  "bytes": 504249,
+  "sha256": "a9a78694094234ede84e8f15d72ba4955b4b1415038a6b950487879d8a64504e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop2-kitchen-morning.png",
+  "bytes": 897111,
+  "sha256": "8f0982a853d7a260e0e59529cde6f19dffefe9eb1df06df8cc0b2a9705beb5b4"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/shots/worktop2-swatch.jpg",
+  "bytes": 88520,
+  "sha256": "d61450fbcadce0da03d31fac9cd5429f010916816897076369c0bdb09b15f957"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/build_cycles.py",
+  "bytes": 12324,
+  "sha256": "7362ce2bab772ac4f4f8d32419a939844ba000d05f10c0a4b4724ad9cc72bce4"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/patch-cycles-contact.jpg",
+  "bytes": 184794,
+  "sha256": "489b18ba68adde544594e8a6f1a2038ec876e3c5b28dbcd5743f3c1a714b1664"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/curtain_d.jpg",
+  "bytes": 68521,
+  "sha256": "34e535e83372dbe3161668dd1ec320affe388454b3b1fbefb7e023987a298f0f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/curtain_n.jpg",
+  "bytes": 29059,
+  "sha256": "18d9a85958c240c55ceef2988aa40004711d59b14a45a0b03752731a1f498a28"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/curtain_r.jpg",
+  "bytes": 23055,
+  "sha256": "802bd496567521eceef5445d54c6d69f53d10ceced5113f9b3d7c151cbb38a9f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/floor_d.jpg",
+  "bytes": 195017,
+  "sha256": "1fc4b5c79e3400c6f1b93d647ed5597081957587dd4d51be82d0368cddfb70a9"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/floor_n.jpg",
+  "bytes": 148998,
+  "sha256": "bf18b42191a8662991fdeedd06993a45141126d78ee9fa28548541f688f11792"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/floor_r.jpg",
+  "bytes": 18441,
+  "sha256": "901877e6ef7cb51e282a085a5f31b2058794d3f1b3a1d9251089f697f354928f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/plaster_d.jpg",
+  "bytes": 128824,
+  "sha256": "1f0bb6c3e5c56a9647d33860beb50b46bbd80d75c1c49b420585fd619a8083ec"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/plaster_n.jpg",
+  "bytes": 44416,
+  "sha256": "5de546f550b01853fc7528f1235221280ba071e64563c36378f0ef3461d26d3a"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/plaster_r.jpg",
+  "bytes": 13965,
+  "sha256": "59e8e9d3639f727340d9c9d026d60ed370da856254749e808bfbe0f22f6c0dc5"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/rug_d.jpg",
+  "bytes": 82854,
+  "sha256": "8d7fd2144bb5b9e27df05948fa07558f78b7135ee4f86baf340c00d3599fdf40"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/rug_n.jpg",
+  "bytes": 177015,
+  "sha256": "45b6889fb50006ab53bee880e7c411329ec092d673ce872fced46cb2eef50c99"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/rug_r.jpg",
+  "bytes": 88688,
+  "sha256": "d9a7300df583c9454a9142f3f73fff4df613c9fb4a28acbe9974e76e129241ce"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/stone_d.jpg",
+  "bytes": 109626,
+  "sha256": "46640c0b13a4ac43f18bcf7b13ec0351cdfa3c34db818c6fd439693779edc7a6"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/stone_n.jpg",
+  "bytes": 58492,
+  "sha256": "489c42f0f0c61f205ed2382bd39328e9b6ad2c306f0f090c1cb8d4f492be07a9"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/stone_r.jpg",
+  "bytes": 17264,
+  "sha256": "f47c603b0e360e4743e69efa105ad7566c3a1ba09b3398a9e844df89b1d39647"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/teddy_d.jpg",
+  "bytes": 161181,
+  "sha256": "f3ae099e5720ee74515321ea5b2cdce093af84de877f2e31f8a97e234a0f9d8b"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/teddy_n.jpg",
+  "bytes": 87956,
+  "sha256": "4438cb06f3a039be5b24c57224b3979d6c2da1376531fdf6c5fad2797905c477"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/teddy_r.jpg",
+  "bytes": 21983,
+  "sha256": "d37f6637fd0a6dfdd70cd141ab46d738d1f2b954bbe2d211bc6474710e8ab570"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/tile_d.jpg",
+  "bytes": 52780,
+  "sha256": "1729031ffea5e22531e60d77d964569827bc0f17e37c284a8c40ee862fdeeb51"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/tile_n.jpg",
+  "bytes": 38059,
+  "sha256": "5f1878b5d17a36629278844219a4a051994ee71a9a7b55e5babb22982b9fa102"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/tile_r.jpg",
+  "bytes": 11429,
+  "sha256": "091154ec40b1a8d80f80cf92b0f69478c5575d771c4907cb578c086a164b9c57"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/wood_d.jpg",
+  "bytes": 95804,
+  "sha256": "776dff6f6b35a491dd333f24a56939bbfe1c8968c9a3a0770c2f00c0f1bf34dd"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/wood_n.jpg",
+  "bytes": 38540,
+  "sha256": "1ad423edfde369bc02c28ccb81b99cb0470e5ec967d273a5bfeee8169a52676f"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/tex/wood_r.jpg",
+  "bytes": 7599,
+  "sha256": "a3231949a7c77e74b0d60a9a2821043238a19d8b3af2c596198796aa2379f9ac"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/g13-floor-ao.png",
+  "bytes": 354742,
+  "sha256": "b4d9b2c09b7dd6f3e7e220491e9864d59cd1f9a1a90dbad0e43125413c2e62bc"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/g13-kitchen-living-cycles.blend",
+  "bytes": 253856,
+  "sha256": "f90957ee0dccaa327e6ecf19cd889602d9b2f8c0a0e56038d68d4dad88605a95"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/g13-kitchen-living-cycles.blend1",
+  "bytes": 251515,
+  "sha256": "7b7710e378c8eebe30fbda726ea9c0be2f633ae7a03afe63bf65bd3d7447d26a"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/patch-kitchen-golden.png",
+  "bytes": 1966875,
+  "sha256": "bd2648d93acd29c7f6ad2401d1a53e38595c85e89dd11dd3cca7a1a3d096046c"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/patch-kitchen-morning.png",
+  "bytes": 1970459,
+  "sha256": "323a204d456c97a6fd161ce4e5756d73bc20594a167e48edccd343362c9ca20e"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/patch-lounge-golden.png",
+  "bytes": 1951776,
+  "sha256": "16b68254f90825c310d21f5701f8a38fbb1fbeca49f2933f294a2f0421b855a9"
+ },
+ {
+  "path": "barclay-takeover/kirivara-g13/patch-cycles/dl/out/patch-lounge-morning.png",
+  "bytes": 1974402,
+  "sha256": "4955ec2544d83745c875bcd91723434fbfc7267dd159c15e77adecf27e35259b"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/ENGINEERING_PLAYBOOK.md",
+  "bytes": 2275,
+  "sha256": "6ed0f568ee946466b36fe33b9d39c6a6ef64bc9769959f2f106d2779395b3175"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/LICENCES.md",
+  "bytes": 6689,
+  "sha256": "555e8cf6d0558df8ac189ef64436bb42bc4c3b2974b0f9ced96bb9efa82a5e6b"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/current_sprint.md",
+  "bytes": 8132,
+  "sha256": "8f9e984c7bfcee9cb637475db17692c1162004ba93734d15a65489101e1482fc"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/kirivara-fab-expand-manifest.json",
+  "bytes": 18115,
+  "sha256": "eabb16024ecf55263cde4a03225bdf24654271632e474ebdbf0ef2750d3e3b72"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/kirivara-fab-manifest.json",
+  "bytes": 5427,
+  "sha256": "a4e77ab98cdff6890528d35bf5230b8c26927ec6c708b1975efb06317b4fd9ce"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/kirivara-g13-sprint1-2026-12-24.md",
+  "bytes": 8276,
+  "sha256": "7df67cddbf12aa458740a9fab9b2009ce8aaa7fed53725708062d82284dbddb0"
+ },
+ {
+  "path": "gemini-handover-2026-12-24/kirivara-materials-manifest.json",
+  "bytes": 23573,
+  "sha256": "03098df92dc79882db6fc970e8aca88d3e93c6f7b7fe67b2ce8e1a6b8f1f50a1"
+ }
+]

@@ -119,3 +119,12 @@ test('hall and Bed1 art are small, flush to real walls, no duplicate floating ar
   assert.deepEqual(bed1.targetDimsOverride, [0.58, 0.72, 0.04]);
   assert.equal(console_.position[0], 0.24);
 });
+
+test('G.13 fridge present, collidable, core loading (HOLD 2026-12-24: missing in Golden shot was load race, never delete)', () => {
+  const fridge = LOWER_GF_EXTRA_PLACEMENTS.find(p => p.id === 'g13_fridge_freezer');
+  assert.ok(fridge, 'g13_fridge_freezer placement missing');
+  assert.equal(fridge!.assetKey, 'fridge_freezer');
+  assert.equal(fridge!.collidable, true);
+  assert.deepEqual(fridge!.position, [-4.584, -0.7, 0.207]);
+  assert.ok(MASTER_ASSET_CATALOG.fridge_freezer.url.endsWith('fridge-freezer.glb'));
+});

@@ -1,4 +1,5 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
+import { createTurnHold } from '../utils/interiorHoldControls';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
@@ -6,6 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { RectAreaLightUniformsLib } from 'three/examples/jsm/lights/RectAreaLightUniformsLib.js';
+import { KIRIVARA_LIGHTING, createKirivaraHdriScene, isKirivaraCandidate } from '../three/kirivaraG13';
 import {
   TIME_OF_DAY_PRESETS,
   type TimeOfDayKey,
@@ -167,6 +170,25 @@ export function ThreeLowerGfViewer({
 
   const joyVectorRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const turnRateRef = useRef<number>(0);
+  // Pointer-owned Turn L/R presses: releasing one finger (or a late
+  // lostpointercapture) must not zero a press another finger still holds.
+  const turnHoldRef = useRef(createTurnHold());
+  type TurnPointerEvent = { preventDefault: () => void; pointerId: number; currentTarget: HTMLButtonElement };
+  const pressTurn = (e: TurnPointerEvent, rate: number) => {
+    e.preventDefault();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* press still tracked; up/cancel/blur clears it */ }
+    turnRateRef.current = turnHoldRef.current.press(e.pointerId, rate, performance.now());
+    sceneApiRef.current?.pokeWalk();
+  };
+  const releaseTurn = (e: TurnPointerEvent, tapRate: number | null) => {
+    try {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch { /* capture already gone */ }
+    const { rate, heldMs } = turnHoldRef.current.release(e.pointerId, performance.now());
+    turnRateRef.current = rate;
+    if (tapRate !== null && heldMs !== null && heldMs < 160) sceneApiRef.current?.turnBy(tapRate);
+    sceneApiRef.current?.pokeWalk();
+  };
   const sceneApiRef = useRef<{
     applyPreset: (k: LowerGfPresetKey) => void;
     setWalkMode: (on: boolean) => void;
@@ -276,8 +298,13 @@ export function ThreeLowerGfViewer({
         new THREE.Vector3(0, -1, 0),
         sectionHeightRef.current ?? 20
       );
-      renderer.shadowMap.enabled = !isSoftwareGl;
-      renderer.shadowMap.type = THREE.PCFShadowMap;
+      const kirivara = isKirivaraCandidate(window.location.search);
+      if (kirivara) {
+        document.documentElement.dataset.kirivara = '1';
+        RectAreaLightUniformsLib.init();
+      }
+      renderer.shadowMap.enabled = !isSoftwareGl || kirivara;
+      renderer.shadowMap.type = kirivara ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
       renderer.domElement.style.display = 'block';
       renderer.domElement.style.width = '100%';
       renderer.domElement.style.height = '100%';
@@ -307,6 +334,14 @@ export function ThreeLowerGfViewer({
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envTarget.texture;
+      // Kirivara: per-TOD HDRI (Morning cool/pale vs Golden deep warm),
+      // swapped in applyTimeOfDay. Non-kirivara path unchanged.
+      const kirivaraEnv: Record<string, THREE.Texture> = {};
+      if (kirivara) {
+        for (const k of ['morning', 'noon', 'golden', 'night'] as const) {
+          kirivaraEnv[k] = pmrem.fromScene(createKirivaraHdriScene(k), 0.04).texture;
+        }
+      }
       scene.environmentIntensity = 0.28;
       pmrem.dispose();
 
@@ -326,7 +361,7 @@ export function ThreeLowerGfViewer({
 
     const sunLight = new THREE.DirectionalLight(0xfff4e0, 1.25);
     sunLight.castShadow = !isSoftwareGl;
-    const shadowRes = isMobile ? 512 : 1024;
+    const shadowRes = kirivara ? (isMobile ? 1024 : 2048) : isMobile ? 512 : 1024;
     sunLight.shadow.mapSize.set(shadowRes, shadowRes);
     sunLight.shadow.camera.left = -16;
     sunLight.shadow.camera.right = 16;
@@ -352,6 +387,7 @@ export function ThreeLowerGfViewer({
       onTextureLoad: requestRenderWhenReady,
       onAsyncAssetLoaded: requestRenderWhenReady,
       isDisposed: () => disposed,
+      kirivara,
     });
     scene.add(resources.root);
     resources.setWallTypeOverlay(showWallTypesRef.current);
@@ -705,7 +741,7 @@ export function ThreeLowerGfViewer({
     const applyTimeOfDay = (todKey: TimeOfDayKey, customHour: number | null) => {
       const { effectiveKey, elevDeg, azimDeg } = resolveSolarAngleAndKey(todKey, customHour);
       const tod = TIME_OF_DAY_PRESETS[effectiveKey];
-      const profile = lgfLightingProfiles[effectiveKey];
+      const profile = kirivara ? KIRIVARA_LIGHTING[effectiveKey] : lgfLightingProfiles[effectiveKey];
       const elev = (Math.max(10, elevDeg) * Math.PI) / 180;
       const azim = (azimDeg * Math.PI) / 180;
       const dist = 26;
@@ -723,13 +759,23 @@ export function ThreeLowerGfViewer({
       hemi.groundColor.setHex(tod.hemiGround);
       hemi.intensity = currentMainLightsOn ? profile.hemi : profile.hemi * 0.24;
 
+      if (kirivara && kirivaraEnv[effectiveKey]) scene.environment = kirivaraEnv[effectiveKey];
       scene.environmentIntensity = currentMainLightsOn ? profile.env : profile.env * 0.24;
-      (scene.background as THREE.Color).setHex(tod.sceneBg);
-      fog.color.setHex(tod.sceneBg);
+      (scene.background as THREE.Color).setHex(
+        kirivara
+          ? { morning: 0xb9c9d4, noon: 0xc4d2da, golden: 0x8a5a3c, night: 0x141a26 }[effectiveKey]
+          : tod.sceneBg,
+      ); // Kirivara: real sky shift Morning pale-blue vs Golden amber
+      fog.color.copy(scene.background as THREE.Color);
       renderer.toneMappingExposure = profile.exposure;
 
       fillLight.color.setHex(profile.rectColor);
       fillLight.intensity = currentMainLightsOn ? profile.fill : profile.fill * 0.22;
+
+      for (const portal of resources.windowRectLights) {
+        portal.color.setHex(profile.rectColor);
+        portal.intensity = currentMainLightsOn ? profile.rect : 0;
+      }
 
       for (const em of resources.emissiveMaterials) {
         em.emissiveIntensity = profile.emissive;
@@ -759,7 +805,11 @@ export function ThreeLowerGfViewer({
       }
 
       for (const bd of resources.backdropMaterials) {
-        bd.color.setHex(tod.backdropTint).multiplyScalar(profile.backdropScale);
+        bd.color.setHex(
+          kirivara
+            ? { morning: 0xe8eef2, noon: 0xe4e8ea, golden: 0xd9905a, night: 0x8a97ad }[effectiveKey]
+            : tod.backdropTint,
+        ).multiplyScalar(profile.backdropScale);
       }
 
       const lampsDefaultOn = effectiveKey === 'golden' || effectiveKey === 'night';
@@ -1179,11 +1229,11 @@ export function ThreeLowerGfViewer({
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       keys[e.code] = true;
-      if (e.code === 'KeyE' && fp && !measureModeRef.current && !inspectModeRef.current) {
+      if (e.code === 'KeyE' && !e.repeat && fp && !measureModeRef.current && !inspectModeRef.current) {
         interactAt(0, 0, 3.2, false);
-      } else if (e.code === 'KeyM') {
+      } else if (e.code === 'KeyM' && !e.repeat) {
         callbacksRef.current.onMeasureModeChange(!measureModeRef.current);
-      } else if (e.code === 'KeyI') {
+      } else if (e.code === 'KeyI' && !e.repeat) {
         callbacksRef.current.onInspectModeChange(!inspectModeRef.current);
       } else if (e.code === 'Enter' && measureModeRef.current && measureToolModeRef.current === 'area') {
         measureTool.completeAreaPolygon();
@@ -1207,12 +1257,14 @@ export function ThreeLowerGfViewer({
       fpPts.clear();
       pinch0 = 0;
       for (const k of Object.keys(keys)) keys[k] = false;
-      turnRateRef.current = 0;
+      turnRateRef.current = turnHoldRef.current.reset();
       joyVectorRef.current = { x: 0, y: 0 };
     };
+    const onVisibilityChange = () => { if (document.hidden) onWindowBlur(); };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', onWindowBlur);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     const fpPts = new Map<number, [number, number]>();
     let pinch0 = 0;
@@ -1224,7 +1276,7 @@ export function ThreeLowerGfViewer({
       tapTracker.down(e);
       if (fp) {
         fpPts.set(e.pointerId, [e.clientX, e.clientY]);
-        renderer.domElement.setPointerCapture(e.pointerId);
+        try { renderer.domElement.setPointerCapture(e.pointerId); } catch { /* drag still tracked; buttons guard below unsticks it */ }
         if (fpPts.size === 2) {
           const pts = [...fpPts.values()];
           pinch0 = Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]);
@@ -1234,6 +1286,14 @@ export function ThreeLowerGfViewer({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      // Missed pointerup (released outside the window): a buttonless
+      // mouse/pen move must end the look-drag, not keep rotating on hover.
+      if (e.pointerType !== 'touch' && e.buttons === 0 && fpPts.has(e.pointerId)) {
+        tapTracker.cancel(e.pointerId);
+        fpPts.delete(e.pointerId);
+        if (fpPts.size < 2) pinch0 = 0;
+        return;
+      }
       tapTracker.move(e);
       if (measureModeRef.current && e.pointerType !== 'touch' && e.buttons === 0 && !flying && fpPts.size === 0) {
         const now = performance.now();
@@ -1440,6 +1500,7 @@ export function ThreeLowerGfViewer({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', onWindowBlur);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerup', onPointerUp);
@@ -1567,7 +1628,7 @@ export function ThreeLowerGfViewer({
     const knob = joyKnobRef.current;
     if (!ring || !knob || !walkMode || !ready) {
       joyVectorRef.current = { x: 0, y: 0 };
-      turnRateRef.current = 0;
+      turnRateRef.current = turnHoldRef.current.reset();
       return;
     }
 
@@ -1591,11 +1652,15 @@ export function ThreeLowerGfViewer({
     };
 
     if (interiorPointerOwnerRequested(window.location.search)) {
-      return bindInteriorPointerOwner(ring, updateStick, () => {
+      const unbindOwner = bindInteriorPointerOwner(ring, updateStick, () => {
         joyVectorRef.current = { x: 0, y: 0 };
         knob.style.transform = 'translate(0px, 0px)';
         sceneApiRef.current?.pokeWalk();
       });
+      return () => {
+        unbindOwner();
+        turnRateRef.current = turnHoldRef.current.reset();
+      };
     }
 
     const onDown = (e: PointerEvent) => {
@@ -1631,6 +1696,7 @@ export function ThreeLowerGfViewer({
       ring.removeEventListener('pointerup', onUp);
       ring.removeEventListener('pointercancel', onUp);
       joyVectorRef.current = { x: 0, y: 0 };
+      turnRateRef.current = turnHoldRef.current.reset();
     };
   }, [walkMode, ready]);
 
@@ -1822,26 +1888,11 @@ export function ThreeLowerGfViewer({
             <div className="flex gap-1">
               <button
                 type="button"
-                onPointerDown={(e) => {
-                  e.preventDefault();
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  e.currentTarget.dataset.downAt = String(performance.now());
-                  turnRateRef.current = 2.4;
-                  sceneApiRef.current?.pokeWalk();
-                }}
-                onPointerUp={(e) => {
-                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                    e.currentTarget.releasePointerCapture(e.pointerId);
-                  }
-                  const heldMs = performance.now() - Number(e.currentTarget.dataset.downAt || 0);
-                  turnRateRef.current = 0;
-                  if (heldMs < 160) sceneApiRef.current?.turnBy(0.32);
-                }}
-                onPointerCancel={() => {
-                  turnRateRef.current = 0;
-                }}
+                onPointerDown={(e) => pressTurn(e, 2.4)}
+                onPointerUp={(e) => releaseTurn(e, 0.32)}
+                onPointerCancel={(e) => releaseTurn(e, null)}
                 className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white active:border-amber-400 active:bg-amber-500/20"
-                onLostPointerCapture={() => { turnRateRef.current = 0; }}
+                onLostPointerCapture={(e) => releaseTurn(e, null)}
                 onClick={(e) => { if (e.detail === 0) sceneApiRef.current?.turnBy(0.32); }}
                 aria-label="Turn left"
                 title="Tap or hold to turn left"
@@ -1850,26 +1901,11 @@ export function ThreeLowerGfViewer({
               </button>
               <button
                 type="button"
-                onPointerDown={(e) => {
-                  e.preventDefault();
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                  e.currentTarget.dataset.downAt = String(performance.now());
-                  turnRateRef.current = -2.4;
-                  sceneApiRef.current?.pokeWalk();
-                }}
-                onPointerUp={(e) => {
-                  if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-                    e.currentTarget.releasePointerCapture(e.pointerId);
-                  }
-                  const heldMs = performance.now() - Number(e.currentTarget.dataset.downAt || 0);
-                  turnRateRef.current = 0;
-                  if (heldMs < 160) sceneApiRef.current?.turnBy(-0.32);
-                }}
-                onPointerCancel={() => {
-                  turnRateRef.current = 0;
-                }}
+                onPointerDown={(e) => pressTurn(e, -2.4)}
+                onPointerUp={(e) => releaseTurn(e, -0.32)}
+                onPointerCancel={(e) => releaseTurn(e, null)}
                 className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 select-none hover:border-amber-400/60 hover:text-white active:border-amber-400 active:bg-amber-500/20"
-                onLostPointerCapture={() => { turnRateRef.current = 0; }}
+                onLostPointerCapture={(e) => releaseTurn(e, null)}
                 onClick={(e) => { if (e.detail === 0) sceneApiRef.current?.turnBy(-0.32); }}
                 aria-label="Turn right"
                 title="Tap or hold to turn right"
@@ -1880,7 +1916,7 @@ export function ThreeLowerGfViewer({
             <button
               type="button"
               onClick={() => sceneApiRef.current?.toggleNearestDoor()}
-              className="border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-amber-200 hover:border-amber-400 hover:bg-amber-500/20 active:bg-amber-500/30"
+              className="touch-none border border-zinc-700 bg-zinc-950/90 px-2.5 py-1.5 text-[11px] font-medium text-amber-200 select-none hover:border-amber-400 hover:bg-amber-500/20 active:bg-amber-500/30"
             >
               Toggle Door (E)
             </button>

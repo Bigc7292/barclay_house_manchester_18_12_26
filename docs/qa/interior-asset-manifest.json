@@ -2009,6 +2009,342 @@
       "bytes": 166853,
       "sha256": "f7cc9caee902b81f92a1c3c6a14c09b6203a566369a51c127a75283956648394",
       "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/curtain_d.jpg",
+      "status": 200,
+      "bytes": 68521,
+      "sha256": "34e535e83372dbe3161668dd1ec320affe388454b3b1fbefb7e023987a298f0f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/curtain_d_m.jpg",
+      "status": 200,
+      "bytes": 16247,
+      "sha256": "ccda6a4cc33351bab3244a3f820482c62e45b87186aaf41637ad875ed6b3450f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/curtain_n.jpg",
+      "status": 200,
+      "bytes": 29059,
+      "sha256": "18d9a85958c240c55ceef2988aa40004711d59b14a45a0b03752731a1f498a28",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/curtain_n_m.jpg",
+      "status": 200,
+      "bytes": 3777,
+      "sha256": "b9f8e5eda63dc8139b9d088a8b8252cff7543543db1a9f831a1e1f13202b380f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/curtain_r.jpg",
+      "status": 200,
+      "bytes": 23055,
+      "sha256": "802bd496567521eceef5445d54c6d69f53d10ceced5113f9b3d7c151cbb38a9f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/curtain_r_m.jpg",
+      "status": 200,
+      "bytes": 35576,
+      "sha256": "4db950e33985ebec8e35c3d456d9c5ec263c4d02a10052b3b43d0323b68a6438",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/floor_d.jpg",
+      "status": 200,
+      "bytes": 269761,
+      "sha256": "ec3894bec0a89186a5c80e2ad8f996ef7bdab9fb0012462fbafaef79ff1567f8",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/floor_d_m.jpg",
+      "status": 200,
+      "bytes": 42443,
+      "sha256": "0529f6a40f4a7f63957b134f118ae87076f8d0307c100870657ed9c0d628ce5c",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/floor_n.jpg",
+      "status": 200,
+      "bytes": 35507,
+      "sha256": "27eb604059940a3396491e419c3f202cabb268c94678eb2d36266b2a9f86bb02",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/floor_n_m.jpg",
+      "status": 200,
+      "bytes": 4737,
+      "sha256": "3b7802cf9e60e90376a751f04104921190c2efd3cfbc7479b7e156aa9a01967d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/floor_r.jpg",
+      "status": 200,
+      "bytes": 20230,
+      "sha256": "8a1ba3d5942bd480dbb7b6dd9bf4921856fd37a89427a7e238648d303a93cf2f",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/floor_r_m.jpg",
+      "status": 200,
+      "bytes": 4250,
+      "sha256": "8d6a5fdaf76737665f3e72a0da46bb77476295f518faa2ca2c92d4edae05f149",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/plaster_d.jpg",
+      "status": 200,
+      "bytes": 8137,
+      "sha256": "2d1f84d860fa2a41f7d240a45be60ec03986c5f889cd177e29cb96700dabd285",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/plaster_d_m.jpg",
+      "status": 200,
+      "bytes": 2602,
+      "sha256": "ca62a61dbcfd8f8ce4ac0719050d0ff83ef0a432bc492a37a3d0f0d939773524",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/plaster_n.jpg",
+      "status": 200,
+      "bytes": 60380,
+      "sha256": "65b8672d56cd899c1125e007e3eae2cc609e8c3c714486646ff4ec16a586e5dd",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/plaster_n_m.jpg",
+      "status": 200,
+      "bytes": 4956,
+      "sha256": "f7f4d22c5b17132787f19df039ecb32cb7998375f5cd6a3ff6842c6a323e3043",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/plaster_r.jpg",
+      "status": 200,
+      "bytes": 21005,
+      "sha256": "f6bad2db1ab4ef4acdcff00f113a7c6e709bab822e4dff22588273d5ba036b28",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/plaster_r_m.jpg",
+      "status": 200,
+      "bytes": 3186,
+      "sha256": "9e2cd858fff651b52dda6e16e6c31fafbeaf4fc3d20655db5aef2e935d1d5883",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/rug_d.jpg",
+      "status": 200,
+      "bytes": 97505,
+      "sha256": "697e2d3e5d351b25eaca64ca9aafc3d88dc3ccbe3471c7e4857b0171054f5414",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/rug_d_m.jpg",
+      "status": 200,
+      "bytes": 13130,
+      "sha256": "986db0a6ac8e1f52b8f2af1314c097f682e2766b72279035e70591646cdbe1f5",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/rug_n.jpg",
+      "status": 200,
+      "bytes": 70685,
+      "sha256": "1984a0e46d1dd1fbb7fa7a80e54df3df577af8faf3ec6b418a5575e61e40d6fd",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/rug_n_m.jpg",
+      "status": 200,
+      "bytes": 6920,
+      "sha256": "1998e9fd41e726098e5d9044db234faebc189e15bb751c80203afdc06f59f0fe",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/rug_r.jpg",
+      "status": 200,
+      "bytes": 7965,
+      "sha256": "aa193f2c78e7d0965accd6b4ecc0bbc84f53661615980e9cb5cf0643175eb003",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/rug_r_m.jpg",
+      "status": 200,
+      "bytes": 787,
+      "sha256": "da58ec9c10bf52f8da05bc48d169377166ebcb1d0937e35d88c54c354d600ba8",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/stone_d.jpg",
+      "status": 200,
+      "bytes": 99170,
+      "sha256": "4bac9d9480f78c1072fa3117a73f6c4d1f7f1a45d066c14da80f8550afbfcf00",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/stone_d_m.jpg",
+      "status": 200,
+      "bytes": 20371,
+      "sha256": "a110e937ecb5258ebd1387b702b7d65003082c06d6e665ea815003d5ea94e080",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/stone_n.jpg",
+      "status": 200,
+      "bytes": 6467,
+      "sha256": "64c4f526610822b1beea9a969c8fd20e6b8006fc1ac3a57c2529a65bbf7f9fe6",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/stone_n_m.jpg",
+      "status": 200,
+      "bytes": 1823,
+      "sha256": "1c79c42d26d23f5d5ce4993c516b4556616a5c46e63659f008fb3498a747cfa6",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/stone_r.jpg",
+      "status": 200,
+      "bytes": 3213,
+      "sha256": "0537dd4fcce9fbb9e29221d68bb2e203f1944aceaf6411dc0fa0394e64921d4e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/stone_r_m.jpg",
+      "status": 200,
+      "bytes": 5175,
+      "sha256": "aff43a84abe28a20c90795d6361aa4e41378e9eba72fe072ce983b3a9ff16c18",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/teddy_d.jpg",
+      "status": 200,
+      "bytes": 161181,
+      "sha256": "f3ae099e5720ee74515321ea5b2cdce093af84de877f2e31f8a97e234a0f9d8b",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/teddy_d_m.jpg",
+      "status": 200,
+      "bytes": 42951,
+      "sha256": "aaf405aac19d6403f21cd370f22c70d94150923cb82c9436126a424fc359df27",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/teddy_n.jpg",
+      "status": 200,
+      "bytes": 87956,
+      "sha256": "4438cb06f3a039be5b24c57224b3979d6c2da1376531fdf6c5fad2797905c477",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/teddy_n_m.jpg",
+      "status": 200,
+      "bytes": 24651,
+      "sha256": "811a491936289cc4e8a2bfaaaeea5e37c2b80e2182f20bb181f7de42e169dd61",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/teddy_r.jpg",
+      "status": 200,
+      "bytes": 23527,
+      "sha256": "0ca7c18a1cd66fd0ea5f9ebc906e0bc95a46ffeb3bcd2a2849170ac4fd69be4c",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/teddy_r_m.jpg",
+      "status": 200,
+      "bytes": 6018,
+      "sha256": "6745170537ff1a25e0b1cccee65d9567ad4453399b070d4e202b16601108d9bf",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/tile_d.jpg",
+      "status": 200,
+      "bytes": 90203,
+      "sha256": "dbd4c47ef61803db6dbee5a053285bec01c00802e2926723acef816f15e603ce",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/tile_d_m.jpg",
+      "status": 200,
+      "bytes": 16987,
+      "sha256": "5598ca78dd14e678becd38e5d336c994ffd651a5ef80c0245de52b6388833d5a",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/tile_n.jpg",
+      "status": 200,
+      "bytes": 8181,
+      "sha256": "35fa23fa83e4f2cce43d99ebc68d94993d9f8ee61d05e51f12d1f1e68a6dbe8e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/tile_n_m.jpg",
+      "status": 200,
+      "bytes": 2168,
+      "sha256": "de5a03d23bf275c89e77f37cb91b9b1a6955c34b25f7b08e077ffec64a41858e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/tile_r.jpg",
+      "status": 200,
+      "bytes": 9455,
+      "sha256": "d59ae3103b30bc070c35a5d852ee6339cd980361bd6973b7dbb6dc06fd36f092",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/tile_r_m.jpg",
+      "status": 200,
+      "bytes": 3092,
+      "sha256": "253313780163a8b3b7eef4253497a3362a102848c550fd1f4f5e2be58b475d5d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/wood_d.jpg",
+      "status": 200,
+      "bytes": 136370,
+      "sha256": "dbef3d4573765f44fd88cf633861b7928cda1bf4ce5244c4768832b369dbbbc9",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/wood_d_m.jpg",
+      "status": 200,
+      "bytes": 26703,
+      "sha256": "729e527dc99725c205c539ad28445cffd62bc79b71c726eea098b97b09089679",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/wood_n.jpg",
+      "status": 200,
+      "bytes": 19024,
+      "sha256": "118ebd64853d00c28cf63f5951cfdd94dd8900a5a9dc3b6256b348180a80a6e2",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/wood_n_m.jpg",
+      "status": 200,
+      "bytes": 2407,
+      "sha256": "bc456fd4dc773133bb004596a4d2e5b29cb39281309f4e2ccbf663a3bd3f6fda",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/wood_r.jpg",
+      "status": 200,
+      "bytes": 13976,
+      "sha256": "20b78eeb10f4829a11e09d337266acb888d94d485ec1ef49606a8bca4dcc50e3",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "/tex/kirivara/wood_r_m.jpg",
+      "status": 200,
+      "bytes": 2982,
+      "sha256": "234ef2a1a6d94e9c4ea6a620a3e210280543a8515b3a8e8af597a8281172f024",
+      "contentType": "image/jpeg"
     }
   ],
   "generated": "2026-12-24",

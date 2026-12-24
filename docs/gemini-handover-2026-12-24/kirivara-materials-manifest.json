@@ -1,0 +1,683 @@
+{
+  "date": "2026-12-24",
+  "licence": "CC0 https://polyhaven.com/license",
+  "sets": {
+    "floor": {
+      "slug": "laminate_floor_02",
+      "name": "Laminate Floor 02",
+      "authors": {
+        "Dario Barresi": "Processing",
+        "Charlotte Baglioni": "photography"
+      },
+      "dimensions_mm": [
+        1699.9999284744263,
+        1700.0000476837158
+      ],
+      "page": "https://polyhaven.com/a/laminate_floor_02",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/laminate_floor_02/laminate_floor_02_diff_2k.jpg",
+          "source_bytes": 3225117,
+          "source_sha256": "2a1e6519309b369f749f06aaf241ac67ea762c686b6a848c1a79331b18a30521",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/floor_d.jpg",
+              "px": 1280,
+              "bytes": 269761,
+              "sha256": "ec3894bec0a89186a5c80e2ad8f996ef7bdab9fb0012462fbafaef79ff1567f8"
+            },
+            "_m": {
+              "file": "/tex/kirivara/floor_d_m.jpg",
+              "px": 640,
+              "bytes": 42443,
+              "sha256": "0529f6a40f4a7f63957b134f118ae87076f8d0307c100870657ed9c0d628ce5c"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/laminate_floor_02/laminate_floor_02_nor_gl_2k.jpg",
+          "source_bytes": 2420220,
+          "source_sha256": "49aa58c34c6770d209e63f9bdb4d16326f5dab24474cfeb18433e63fc54456de",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/floor_n.jpg",
+              "px": 768,
+              "bytes": 35507,
+              "sha256": "27eb604059940a3396491e419c3f202cabb268c94678eb2d36266b2a9f86bb02"
+            },
+            "_m": {
+              "file": "/tex/kirivara/floor_n_m.jpg",
+              "px": 384,
+              "bytes": 4737,
+              "sha256": "3b7802cf9e60e90376a751f04104921190c2efd3cfbc7479b7e156aa9a01967d"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/laminate_floor_02/laminate_floor_02_rough_2k.jpg",
+          "source_bytes": 2545321,
+          "source_sha256": "f547988692d1b53274b3023e9ed89d8280087a5ff1018cd64f83e77440ab54c4",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/floor_r.jpg",
+              "px": 512,
+              "bytes": 20230,
+              "sha256": "8a1ba3d5942bd480dbb7b6dd9bf4921856fd37a89427a7e238648d303a93cf2f"
+            },
+            "_m": {
+              "file": "/tex/kirivara/floor_r_m.jpg",
+              "px": 256,
+              "bytes": 4250,
+              "sha256": "8d6a5fdaf76737665f3e72a0da46bb77476295f518faa2ca2c92d4edae05f149"
+            }
+          }
+        }
+      }
+    },
+    "plaster": {
+      "slug": "beige_wall_001",
+      "name": "Beige Wall 001",
+      "authors": {
+        "Dimitrios Savva": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "dimensions_mm": [
+        3000,
+        3000.000238418579
+      ],
+      "page": "https://polyhaven.com/a/beige_wall_001",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_diff_2k.jpg",
+          "source_bytes": 235868,
+          "source_sha256": "222d4d2e7d5c425c97e5a66790852388cec7706714d773f769fba6bfe08cea4e",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/plaster_d.jpg",
+              "px": 1024,
+              "bytes": 8137,
+              "sha256": "2d1f84d860fa2a41f7d240a45be60ec03986c5f889cd177e29cb96700dabd285"
+            },
+            "_m": {
+              "file": "/tex/kirivara/plaster_d_m.jpg",
+              "px": 512,
+              "bytes": 2602,
+              "sha256": "ca62a61dbcfd8f8ce4ac0719050d0ff83ef0a432bc492a37a3d0f0d939773524"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_nor_gl_2k.jpg",
+          "source_bytes": 815507,
+          "source_sha256": "7f5cbecd6766f44034f3b78b4addb1559e12bdd5a77501bd418a736609e7cedc",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/plaster_n.jpg",
+              "px": 768,
+              "bytes": 60380,
+              "sha256": "65b8672d56cd899c1125e007e3eae2cc609e8c3c714486646ff4ec16a586e5dd"
+            },
+            "_m": {
+              "file": "/tex/kirivara/plaster_n_m.jpg",
+              "px": 384,
+              "bytes": 4956,
+              "sha256": "f7f4d22c5b17132787f19df039ecb32cb7998375f5cd6a3ff6842c6a323e3043"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/beige_wall_001/beige_wall_001_rough_2k.jpg",
+          "source_bytes": 656368,
+          "source_sha256": "a76e2307d8ec47d1be1d4710851fc4545db7aecfa176333738a6756358b64767",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/plaster_r.jpg",
+              "px": 512,
+              "bytes": 21005,
+              "sha256": "f6bad2db1ab4ef4acdcff00f113a7c6e709bab822e4dff22588273d5ba036b28"
+            },
+            "_m": {
+              "file": "/tex/kirivara/plaster_r_m.jpg",
+              "px": 256,
+              "bytes": 3186,
+              "sha256": "9e2cd858fff651b52dda6e16e6c31fafbeaf4fc3d20655db5aef2e935d1d5883"
+            }
+          }
+        }
+      }
+    },
+    "stone": {
+      "slug": "marble_01",
+      "name": "Marble 01",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensions_mm": [
+        1500,
+        1500
+      ],
+      "page": "https://polyhaven.com/a/marble_01",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_diff_2k.jpg",
+          "source_bytes": 1269188,
+          "source_sha256": "d403786171716f86718bdd67eba923d4fb6125c0636bacef0e6a21dd5d623a48",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/stone_d.jpg",
+              "px": 1024,
+              "bytes": 97286,
+              "sha256": "e970528fe0ba8f2656c81d2fb8490c1fe76125099fdd23315f13a9dc9cbc0c4b"
+            },
+            "_m": {
+              "file": "/tex/kirivara/stone_d_m.jpg",
+              "px": 512,
+              "bytes": 17595,
+              "sha256": "28c0bc9dcfb42c9b27c7e891832880e3c2bb93dc82df1f8ff42281365b217ebf"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_nor_gl_2k.jpg",
+          "source_bytes": 409581,
+          "source_sha256": "d5e17ccb2913adbf28fcb781fddf0aa711259ddea6c1c918442f9a3589aa4660",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/stone_n.jpg",
+              "px": 512,
+              "bytes": 5101,
+              "sha256": "e8d73e72f845a81cddae7737d1c47f0ebe32e696a8063e7a517390e750f91793"
+            },
+            "_m": {
+              "file": "/tex/kirivara/stone_n_m.jpg",
+              "px": 256,
+              "bytes": 1068,
+              "sha256": "e29e4387588d4bdf27f50f66ce401e998bd3cd99ea6a28e3b31fac898afdabeb"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/marble_01/marble_01_rough_2k.jpg",
+          "source_bytes": 281388,
+          "source_sha256": "1b970e033856c93ee7390d947da5340e101b489fc8c1463354ea9e6655ce039a",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/stone_r.jpg",
+              "px": 512,
+              "bytes": 7511,
+              "sha256": "54fbd135feadf998c81dcfec1882a557117e90d5f350ab35891d4c828b53f2fa"
+            },
+            "_m": {
+              "file": "/tex/kirivara/stone_r_m.jpg",
+              "px": 256,
+              "bytes": 2620,
+              "sha256": "8b1dc3a075aa54a2644ab46810b8a6a82fe0bd1dd032e1e31864018a868fa6bb"
+            }
+          }
+        }
+      }
+    },
+    "tile": {
+      "slug": "floor_tiles_04",
+      "name": "Floor Tiles 04",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensions_mm": [
+        4000,
+        4000
+      ],
+      "page": "https://polyhaven.com/a/floor_tiles_04",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_04/floor_tiles_04_diff_2k.jpg",
+          "source_bytes": 1252211,
+          "source_sha256": "600591dc78b9afdf72f0970f8fd451a84da54f9846cf808dd3c992db7f1e5986",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/tile_d.jpg",
+              "px": 1024,
+              "bytes": 90203,
+              "sha256": "dbd4c47ef61803db6dbee5a053285bec01c00802e2926723acef816f15e603ce"
+            },
+            "_m": {
+              "file": "/tex/kirivara/tile_d_m.jpg",
+              "px": 512,
+              "bytes": 16987,
+              "sha256": "5598ca78dd14e678becd38e5d336c994ffd651a5ef80c0245de52b6388833d5a"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_04/floor_tiles_04_nor_gl_2k.jpg",
+          "source_bytes": 600247,
+          "source_sha256": "3ddf10a1b828ee854777ceefcb071f10e4c15182d10ae521d618e7c7a01be789",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/tile_n.jpg",
+              "px": 512,
+              "bytes": 8181,
+              "sha256": "35fa23fa83e4f2cce43d99ebc68d94993d9f8ee61d05e51f12d1f1e68a6dbe8e"
+            },
+            "_m": {
+              "file": "/tex/kirivara/tile_n_m.jpg",
+              "px": 256,
+              "bytes": 2168,
+              "sha256": "de5a03d23bf275c89e77f37cb91b9b1a6955c34b25f7b08e077ffec64a41858e"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floor_tiles_04/floor_tiles_04_rough_2k.jpg",
+          "source_bytes": 260462,
+          "source_sha256": "72f03a32d1e36dc26ead18236ff1b7cf30d4454a7953cd8b02547a88a9fb4693",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/tile_r.jpg",
+              "px": 512,
+              "bytes": 9455,
+              "sha256": "d59ae3103b30bc070c35a5d852ee6339cd980361bd6973b7dbb6dc06fd36f092"
+            },
+            "_m": {
+              "file": "/tex/kirivara/tile_r_m.jpg",
+              "px": 256,
+              "bytes": 3092,
+              "sha256": "253313780163a8b3b7eef4253497a3362a102848c550fd1f4f5e2be58b475d5d"
+            }
+          }
+        }
+      }
+    },
+    "teddy": {
+      "slug": "curly_teddy_natural",
+      "name": "Curly Teddy Natural",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "dimensions_mm": [
+        335.804452696631,
+        330.90004324913025
+      ],
+      "page": "https://polyhaven.com/a/curly_teddy_natural",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/curly_teddy_natural/curly_teddy_natural_diff_2k.jpg",
+          "source_bytes": 2266933,
+          "source_sha256": "512aa3bf7839190eb805f5d095860622c84417449929dd8c5370880d4989b7c6",
+          "source_px": [
+            2048,
+            2018
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/teddy_d.jpg",
+              "px": 1024,
+              "bytes": 161181,
+              "sha256": "f3ae099e5720ee74515321ea5b2cdce093af84de877f2e31f8a97e234a0f9d8b"
+            },
+            "_m": {
+              "file": "/tex/kirivara/teddy_d_m.jpg",
+              "px": 512,
+              "bytes": 42951,
+              "sha256": "aaf405aac19d6403f21cd370f22c70d94150923cb82c9436126a424fc359df27"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/curly_teddy_natural/curly_teddy_natural_nor_gl_2k.jpg",
+          "source_bytes": 1952612,
+          "source_sha256": "b3cfafe1e053c704b022bafb919889e465723db03da4d91494a7c5472805935f",
+          "source_px": [
+            2048,
+            2018
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/teddy_n.jpg",
+              "px": 768,
+              "bytes": 87956,
+              "sha256": "4438cb06f3a039be5b24c57224b3979d6c2da1376531fdf6c5fad2797905c477"
+            },
+            "_m": {
+              "file": "/tex/kirivara/teddy_n_m.jpg",
+              "px": 384,
+              "bytes": 24651,
+              "sha256": "811a491936289cc4e8a2bfaaaeea5e37c2b80e2182f20bb181f7de42e169dd61"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/curly_teddy_natural/curly_teddy_natural_rough_2k.jpg",
+          "source_bytes": 2896347,
+          "source_sha256": "501cab3f6882f5e74d9026f6b3ddf0c53b533cf07e32027236e581864c1b61d7",
+          "source_px": [
+            2048,
+            2018
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/teddy_r.jpg",
+              "px": 256,
+              "bytes": 23527,
+              "sha256": "0ca7c18a1cd66fd0ea5f9ebc906e0bc95a46ffeb3bcd2a2849170ac4fd69be4c"
+            },
+            "_m": {
+              "file": "/tex/kirivara/teddy_r_m.jpg",
+              "px": 128,
+              "bytes": 6018,
+              "sha256": "6745170537ff1a25e0b1cccee65d9567ad4453399b070d4e202b16601108d9bf"
+            }
+          }
+        }
+      }
+    },
+    "rug": {
+      "slug": "hessian_380",
+      "name": "Hessian 380",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "dimensions_mm": [
+        273.86577004511844,
+        273.79998564720154
+      ],
+      "page": "https://polyhaven.com/a/hessian_380",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_380/hessian_380_diff_2k.jpg",
+          "source_bytes": 3680469,
+          "source_sha256": "14a21d84cdd20cb3c64457b070d1ce220496e25652de063709ceed2ab453ee09",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/rug_d.jpg",
+              "px": 768,
+              "bytes": 97505,
+              "sha256": "697e2d3e5d351b25eaca64ca9aafc3d88dc3ccbe3471c7e4857b0171054f5414"
+            },
+            "_m": {
+              "file": "/tex/kirivara/rug_d_m.jpg",
+              "px": 384,
+              "bytes": 13130,
+              "sha256": "986db0a6ac8e1f52b8f2af1314c097f682e2766b72279035e70591646cdbe1f5"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_380/hessian_380_nor_gl_2k.jpg",
+          "source_bytes": 3932047,
+          "source_sha256": "822d1e1df6b9d9cf362db09ddc6b99eb31f56215e32dc1afe1a983979e3db982",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/rug_n.jpg",
+              "px": 512,
+              "bytes": 70685,
+              "sha256": "1984a0e46d1dd1fbb7fa7a80e54df3df577af8faf3ec6b418a5575e61e40d6fd"
+            },
+            "_m": {
+              "file": "/tex/kirivara/rug_n_m.jpg",
+              "px": 256,
+              "bytes": 6920,
+              "sha256": "1998e9fd41e726098e5d9044db234faebc189e15bb751c80203afdc06f59f0fe"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hessian_380/hessian_380_rough_2k.jpg",
+          "source_bytes": 3956545,
+          "source_sha256": "a881d7b583bd582dde151eab55cf4476a6103b7019fe6d82941905149e39073c",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/rug_r.jpg",
+              "px": 256,
+              "bytes": 7965,
+              "sha256": "aa193f2c78e7d0965accd6b4ecc0bbc84f53661615980e9cb5cf0643175eb003"
+            },
+            "_m": {
+              "file": "/tex/kirivara/rug_r_m.jpg",
+              "px": 128,
+              "bytes": 787,
+              "sha256": "da58ec9c10bf52f8da05bc48d169377166ebcb1d0937e35d88c54c354d600ba8"
+            }
+          }
+        }
+      }
+    },
+    "curtain": {
+      "slug": "rough_linen",
+      "name": "Rough Linen",
+      "authors": {
+        "colormass": "Photography",
+        "Rico Cilliers": "Processing"
+      },
+      "dimensions_mm": [
+        270.7081392676629,
+        271.29998803138733
+      ],
+      "page": "https://polyhaven.com/a/rough_linen",
+      "source_resolution": "1k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_diff_1k.jpg",
+          "source_bytes": 835801,
+          "source_sha256": "04897d7611d7390ddf5b2c6f7273f448dfc48341fdbd1f4f207fa30b331d7f57",
+          "source_px": [
+            1024,
+            1026
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/curtain_d.jpg",
+              "px": 512,
+              "bytes": 6997,
+              "sha256": "39e5f885d18bafd8ba6ee3d3ab7cc14ea7f62109870f0b968034b57d5e38d262"
+            },
+            "_m": {
+              "file": "/tex/kirivara/curtain_d_m.jpg",
+              "px": 256,
+              "bytes": 1011,
+              "sha256": "8dd26be47a502d450ceb72b12ce97cb4599fff294f87d71953a4b6dc8c34d1df"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+          "source_bytes": 916843,
+          "source_sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53",
+          "source_px": [
+            1024,
+            1026
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/curtain_n.jpg",
+              "px": 512,
+              "bytes": 27832,
+              "sha256": "47cfb1068b5b5faaabdf3554b2556452d53b76857327733a267012f782051e82"
+            },
+            "_m": {
+              "file": "/tex/kirivara/curtain_n_m.jpg",
+              "px": 256,
+              "bytes": 2046,
+              "sha256": "7c19b0c580b5774c94435421b25d7377ae34067fde061f91f35f3540970a80cb"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg",
+          "source_bytes": 1083725,
+          "source_sha256": "734ad6718841a6e296aacaa6e9ee2e1686eed5f62bb8d71c915c5605e162bcb4",
+          "source_px": [
+            1024,
+            1026
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/curtain_r.jpg",
+              "px": 256,
+              "bytes": 8497,
+              "sha256": "a56542955d0b8d57fe6ca112e610f0e93c49ee929c5e1e49f1663c97cfae95cb"
+            },
+            "_m": {
+              "file": "/tex/kirivara/curtain_r_m.jpg",
+              "px": 128,
+              "bytes": 1053,
+              "sha256": "8f38d18c0c75e1f0718fa6295ad6c05a17b946d431b98ef3db58db94547b11f2"
+            }
+          }
+        }
+      }
+    },
+    "wood": {
+      "slug": "kitchen_wood",
+      "name": "Kitchen Wood",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "dimensions_mm": [
+        600.0000238418579,
+        600.0000238418579
+      ],
+      "page": "https://polyhaven.com/a/kitchen_wood",
+      "source_resolution": "2k",
+      "maps": {
+        "d": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/kitchen_wood/kitchen_wood_diff_2k.jpg",
+          "source_bytes": 3557700,
+          "source_sha256": "da11d51f48e4a85959b6c45ac6a6f50e78bc0aac73f094ddbe1040d71633c4e6",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/wood_d.jpg",
+              "px": 768,
+              "bytes": 136370,
+              "sha256": "dbef3d4573765f44fd88cf633861b7928cda1bf4ce5244c4768832b369dbbbc9"
+            },
+            "_m": {
+              "file": "/tex/kirivara/wood_d_m.jpg",
+              "px": 384,
+              "bytes": 26703,
+              "sha256": "729e527dc99725c205c539ad28445cffd62bc79b71c726eea098b97b09089679"
+            }
+          }
+        },
+        "n": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/kitchen_wood/kitchen_wood_nor_gl_2k.jpg",
+          "source_bytes": 2817756,
+          "source_sha256": "4b861a9f40d9f3570cdf023ea873c8da74d710982406884e6f718769f1fac5f6",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/wood_n.jpg",
+              "px": 512,
+              "bytes": 19024,
+              "sha256": "118ebd64853d00c28cf63f5951cfdd94dd8900a5a9dc3b6256b348180a80a6e2"
+            },
+            "_m": {
+              "file": "/tex/kirivara/wood_n_m.jpg",
+              "px": 256,
+              "bytes": 2407,
+              "sha256": "bc456fd4dc773133bb004596a4d2e5b29cb39281309f4e2ccbf663a3bd3f6fda"
+            }
+          }
+        },
+        "r": {
+          "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/kitchen_wood/kitchen_wood_rough_2k.jpg",
+          "source_bytes": 3520436,
+          "source_sha256": "1e50a610725aa193a9b2f25daf3892d13121b02d8f290085f9d613d3a8c4a86d",
+          "source_px": [
+            2048,
+            2048
+          ],
+          "shipped": {
+            "desktop": {
+              "file": "/tex/kirivara/wood_r.jpg",
+              "px": 256,
+              "bytes": 13976,
+              "sha256": "20b78eeb10f4829a11e09d337266acb888d94d485ec1ef49606a8bca4dcc50e3"
+            },
+            "_m": {
+              "file": "/tex/kirivara/wood_r_m.jpg",
+              "px": 128,
+              "bytes": 2982,
+              "sha256": "234ef2a1a6d94e9c4ea6a620a3e210280543a8515b3a8e8af597a8281172f024"
+            }
+          }
+        }
+      }
+    }
+  }
+}

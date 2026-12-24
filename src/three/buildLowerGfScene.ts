@@ -37,6 +37,14 @@ import {
 
 import { resolveWindowBackdropSide } from './interactiveProps';
 import {
+  createKirivaraContactShadows,
+  createKirivaraPortals,
+  createKirivaraWallAo,
+  inKirivaraG13,
+  KIRIVARA_SOFA_TINT,
+  polishKirivaraSlotMaterials,
+} from './kirivaraG13';
+import {
   applyTvChannelState,
   getCanalBackdropTexture,
   registerLampInteractiveGroup,
@@ -86,6 +94,8 @@ export function buildLowerGfScene(options: {
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   isDisposed?: () => boolean;
+  /** Kirivara Sprint 1 opt-in candidate (?kirivara=1), G.13 living only. */
+  kirivara?: boolean;
 }): LowerGfSceneResources {
   const {
     isMobile,
@@ -95,6 +105,7 @@ export function buildLowerGfScene(options: {
     onTextureLoad,
     onAsyncAssetLoaded,
     isDisposed,
+    kirivara = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -710,6 +721,175 @@ export function buildLowerGfScene(options: {
     })
   );
 
+  // ─── KIRIVARA SPRINT 1 VARIANTS (G.13 kitchen/living only, opt-in) ───
+  // Clones of the shared singletons with double-tint removed (albedo once,
+  // colour near-white), PBR response raised toward the Cycles target.
+  // Other units/rooms keep the base materials untouched.
+  // Poly Haven CC0 PBR sets (KIRIVARA_TEXTURE_SETS; hashes in
+  // docs/qa/kirivara-materials-manifest.json). Loaded only when opted in;
+  // mobile gets the _m variants. Colour multiplier stays white unless a
+  // documented tint is noted at the variant.
+  const kirivaraSet = (surface: string, rep: number) => ({
+    d: loadTex(`/tex/kirivara/${surface}_d${mSuffix}.jpg`, true, rep),
+    n: loadTex(`/tex/kirivara/${surface}_n${mSuffix}.jpg`, false, rep),
+    r: loadTex(`/tex/kirivara/${surface}_r${mSuffix}.jpg`, false, rep),
+  });
+  const kirivaraTex = kirivara
+    ? {
+        floor: kirivaraSet('floor', 3), // world UV 0.22/m x3 => 1.52m tile, ~190mm planks
+        plaster: kirivaraSet('plaster', 1.5),
+        stone: kirivaraSet('stone', 0.8),
+        tile: kirivaraSet('tile', 1),
+        teddy: kirivaraSet('teddy', 6),
+        rug: kirivaraSet('rug', 4),
+        curtain: kirivaraSet('curtain', 3),
+        wood: kirivaraSet('wood', 1.5),
+      }
+    : null;
+  if (kirivaraTex) {
+    // Splashback plane UV is 0..1 across the run: repeat to ~300mm tiles.
+    for (const t of [kirivaraTex.tile.d, kirivaraTex.tile.n, kirivaraTex.tile.r]) {
+      t.repeat.set(2.2, 0.42);
+    }
+  }
+  const kirivaraTileMat = kirivaraTex
+    ? track(new THREE.MeshStandardMaterial({
+        name: 'Kirivara_SplashbackTile',
+        map: kirivaraTex.tile.d, normalMap: kirivaraTex.tile.n,
+        roughnessMap: kirivaraTex.tile.r, normalScale: new THREE.Vector2(0.7, 0.7),
+        color: 0xffffff, roughness: 0.55, metalness: 0, envMapIntensity: 0.7,
+      }))
+    : null;
+  const kirivaraVariants = new Map<THREE.Material, THREE.Material>();
+  if (kirivara) {
+    const applySet = (
+      m: THREE.MeshStandardMaterial,
+      set: { d: THREE.Texture; n: THREE.Texture; r: THREE.Texture },
+      normal = 0.6,
+    ) => {
+      m.map = set.d; m.normalMap = set.n; m.roughnessMap = set.r;
+      m.normalScale.set(normal, normal); m.color.set(0xffffff); m.roughness = 1;
+    };
+    const variant = <T extends THREE.MeshStandardMaterial>(
+      base: T,
+      adjust: (m: T) => void,
+    ): T => {
+      const m = track(base.clone()) as T;
+      m.name = `Kirivara_${base.name || 'mat'}`;
+      adjust(m);
+      m.needsUpdate = true;
+      kirivaraVariants.set(base, m);
+      return m;
+    };
+    variant(floorOakMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.floor, 0.55); // softer normal: stripey bands read as tonal seams
+      m.color.set(0xefe3cb); // lighter neutral tint unifies kitchen threshold/lounge tone
+      m.roughness = 0.88; m.envMapIntensity = 0.38;
+    });
+    for (const wt of Object.keys(wallMaterialsByType) as WallTypeId[]) {
+      variant(wallMaterialsByType[wt], (m) => {
+        if (kirivaraTex) applySet(m, kirivaraTex.plaster, 0.22);
+        m.color.set(0xffffff); m.roughness = 0.92; m.envMapIntensity = 0.55;
+      });
+    }
+    variant(skirtingMat, (m) => { m.color.set(0xf2ede3); m.roughness = 0.45; });
+    variant(windowFrameMat, (m) => { m.roughness = 0.3; m.metalness = 0.82; m.envMapIntensity = 0.9; });
+    variant(windowGlassMat, (m) => {
+      m.opacity = 0.12; m.roughness = 0.04; m.metalness = 0; m.envMapIntensity = 1.6;
+    });
+    variant(curtainMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.curtain, 0.5);
+      m.roughness = 0.94;
+    });
+    variant(sofaFabricMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.teddy, 0.85);
+      m.color.set(KIRIVARA_SOFA_TINT);
+      m.roughness = 1; m.sheen = 1; m.sheenRoughness = 0.42; m.sheenColor.set(0x7fa3cc); m.envMapIntensity = 0.5;
+    });
+    variant(accentFabricMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.teddy, 0.85);
+      m.color.set(0x5a7196); // documented tint: navy accent cushions
+      m.roughness = 0.94; m.sheen = 0.95;
+    });
+    variant(pillowFabricMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.teddy, 0.55);
+      m.color.set(0xdccdb9); // warm ivory, lighter than sofa, not white
+      m.roughness = 0.94; m.envMapIntensity = 0.35;
+    });
+    variant(throwFabricMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.rug, 0.6);
+      m.color.set(0xc08a68); // documented tint: terracotta throw over hessian weave
+      m.roughness = 0.95;
+    });
+    variant(rugMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.rug, 0.7);
+      m.color.set(0xe8dcc4); // documented tint: pale woven rug, distinct from floor, reads against oak
+      m.roughness = 0.97;
+    });
+    variant(walnutMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.wood, 0.45);
+      m.color.set(0xd8bfa4); // documented tint: warm the grey-brown kitchen_wood
+      m.roughness = 0.55; m.envMapIntensity = 0.65;
+    });
+    variant(stairOakMat, (m) => {
+      m.color.set(0xf0dcbc); m.normalScale.set(0.3, 0.3); m.roughness = 0.55;
+      m.envMapIntensity = 0.6;
+    });
+    variant(doorTimberMat, (m) => { m.color.set(0xe6cda8); m.roughness = 0.6; });
+    variant(kitchenCabMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.plaster, 0.12); // fine MDF grain
+      m.color.set(0x828c96); m.roughness = 0.5; m.metalness = 0.05; m.envMapIntensity = 0.7;
+    });
+    variant(kitchenDoorMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.plaster, 0.12);
+      m.color.set(0x6d7782); m.roughness = 0.45; m.metalness = 0.05; m.envMapIntensity = 0.75;
+    });
+    variant(quartzCounterMat, (m) => {
+      if (kirivaraTex) applySet(m, kirivaraTex.stone, 0.5);
+      m.color.set(0xf3e9dc); // warm quartz tint: kills cool/flat Morning read
+      m.roughness = 1; m.metalness = 0; m.envMapIntensity = 1.5; // roughnessMap carries 0.24-0.38 stone band
+    });
+    variant(brushedSteelMat, (m) => { m.roughness = 0.25; m.metalness = 1; m.envMapIntensity = 1.3; });
+    variant(chromeMat, (m) => { m.roughness = 0.14; m.metalness = 1; m.envMapIntensity = 1.4; });
+    variant(brassAccentMat, (m) => { m.roughness = 0.26; m.metalness = 1; m.envMapIntensity = 1.25; });
+    variant(ceramicWhiteMat, (m) => { m.roughness = 0.14; m.envMapIntensity = 1.25; });
+    variant(glassClearMat, (m) => { m.opacity = 0.2; m.roughness = 0.05; m.envMapIntensity = 1.5; });
+    variant(bathTileMat, (m) => { if (kirivaraTex) applySet(m, kirivaraTex.tile, 0.5); m.color.set(0xe8e2d6); m.roughness = 0.42; m.envMapIntensity = 0.9; });
+    variant(bedLinenMat, (m) => { if (kirivaraTex) applySet(m, kirivaraTex.curtain, 0.35); m.color.set(0xf3eee4); m.roughness = 0.94; });
+    variant(towelMat, (m) => { if (kirivaraTex) applySet(m, kirivaraTex.teddy, 0.7); m.color.set(0xe9eef2); m.roughness = 0.97; });
+    variant(wardrobePanelMat, (m) => { if (kirivaraTex) applySet(m, kirivaraTex.plaster, 0.1); m.color.set(0xd8cfbf); m.roughness = 0.55; m.envMapIntensity = 0.6; });
+    variant(ceramicSageMat, (m) => { m.roughness = 0.18; m.envMapIntensity = 1.3; });
+    variant(mirrorMat, (m) => { m.roughness = 0.03; m.metalness = 1; m.envMapIntensity = 1.7; });
+    variant(doormatMat, (m) => { if (kirivaraTex) applySet(m, kirivaraTex.rug, 0.8); m.color.set(0x6b5d4c); m.roughness = 0.98; });
+    variant(ceilingMat, (m) => { if (kirivaraTex) applySet(m, kirivaraTex.plaster, 0.08); m.color.set(0xf5f1e8); m.roughness = 0.96; });
+  }
+
+    // Clearcoat upgrades (physical copies): satin oak floor + polished stone
+    // worktop response to window light. Same maps/tints, no geometry change.
+    for (const [base, clearcoat, ccRough] of [
+      [floorOakMat, 0.08, 0.5],
+      [quartzCounterMat, 0.35, 0.28], // subtle clearcoat: softer hotspot, stone not plastic (critic 2026-12-24)
+    ] as const) {
+      const src = kirivaraVariants.get(base) as THREE.MeshStandardMaterial | undefined;
+      if (!src) continue;
+      // NOTE: MeshPhysicalMaterial.copy(standard) throws (sheenColor etc.
+      // undefined on the source) — copy fields manually.
+      const phys = track(new THREE.MeshPhysicalMaterial({
+        map: src.map, normalMap: src.normalMap, roughnessMap: src.roughnessMap,
+        aoMap: src.aoMap, color: src.color.clone(), roughness: src.roughness,
+        metalness: src.metalness, envMapIntensity: src.envMapIntensity,
+        transparent: src.transparent, opacity: src.opacity, side: src.side,
+      }));
+      phys.normalScale.copy(src.normalScale);
+      phys.name = src.name;
+      phys.clearcoat = clearcoat;
+      phys.clearcoatRoughness = ccRough;
+      phys.needsUpdate = true;
+      kirivaraVariants.set(base, phys);
+    }
+  const kirivaraMat = (mat: THREE.Material): THREE.Material =>
+    kirivara ? (kirivaraVariants.get(mat) ?? mat) : mat;
+
   const collidableMeshes: THREE.Object3D[] = [];
   const interactiveMeshes: THREE.Object3D[] = [];
   const tvHandles: InteractiveTvHandle[] = [];
@@ -1066,7 +1246,18 @@ export function buildLowerGfScene(options: {
     [-10.2, northFacadeZ(-10.2)],
   ];
 
-  buildPolygonSlab(footprintPts, -0.7, 0.25, floorOakMat, 'FloorSlab_LevelMinus0700');
+  // Kirivara HOLD fix (Colin 2026-12-24): ONE continuous floor slab.
+  // Previously a 4mm-proud overlay on the g13_living polygon + a tone
+  // variation overlay read as a seam/mismatched tiles at the kitchen
+  // junction. Now the single -0.700 slab itself carries the Kirivara oak
+  // (candidate only; default path byte-identical), world-space UV
+  // (buildPolygonSlab: 0.22/m) so plank scale/direction never break
+  // across kitchen+living. No overlay, no variation patch, no step edge.
+  buildPolygonSlab(
+    footprintPts, -0.7, 0.25,
+    kirivara ? kirivaraMat(floorOakMat) : floorOakMat,
+    'FloorSlab_LevelMinus0700',
+  );
 
   const roomById = new Map(LOWER_GF_ROOMS.map((r) => [r.id, r]));
   const buildRoomSlab = (roomId: string, topY: number, thickness: number, mat: THREE.Material, name: string) => {
@@ -1480,6 +1671,20 @@ export function buildLowerGfScene(options: {
       segGroup.add(cap);
     }
 
+    if (kirivara) {
+      segGroup.updateMatrixWorld(true);
+      const wp = new THREE.Vector3();
+      segGroup.traverse((obj) => {
+        const mesh = obj as THREE.Mesh;
+        if (!mesh.isMesh || Array.isArray(mesh.material)) return;
+        mesh.getWorldPosition(wp);
+        // Interior faces only: exterior brick clad keeps base material.
+        if (mesh.material === brickMat) return;
+        if (inKirivaraG13(wp.x, wp.y, wp.z)) {
+          mesh.material = kirivaraMat(mesh.material as THREE.Material);
+        }
+      });
+    }
     root.add(segGroup);
   }
 
@@ -1588,7 +1793,10 @@ export function buildLowerGfScene(options: {
       z: number,
       collide = false
     ) => {
-      const m = new THREE.Mesh(track(geo), mat);
+      const m = new THREE.Mesh(
+        track(geo),
+        kirivara && f.roomId.startsWith('g13_') ? kirivaraMat(mat) : mat,
+      );
       m.position.set(x, y, z);
       m.castShadow = true;
       m.receiveShadow = true;
@@ -2164,14 +2372,35 @@ export function buildLowerGfScene(options: {
             );
           }
 
-          // Limestone upstand
-          addPart(
-            createBevelBoxGeo(topLen + 0.01, 0.09, 0.02, 0.004, 0.003),
-            quartzCounterMat,
-            topCx,
-            0.945,
-            -0.315
-          );
+          // Limestone upstand (skip worktop slivers beside cooker slots:
+          // a 4cm nub reads as an odd socket, Colin 2026-12-24)
+          if (topLen >= 0.1) {
+            addPart(
+              createBevelBoxGeo(topLen + 0.01, 0.09, 0.02, 0.004, 0.003),
+              quartzCounterMat,
+              topCx,
+              0.945,
+              -0.315
+            );
+          }
+
+          // Kirivara candidate: ceramic-tile splashback between upstand and
+          // wall cabinets (visual only, never collidable, G.13 living only).
+          // Guard topLen: the 4cm worktop sliver beside the range cooker
+          // otherwise gets a 0.04x0.46 tile plane seen edge-on as an odd
+          // wooden pole (Colin 2026-12-24). Splashback only on real runs.
+          if (kirivara && f.roomId.startsWith('g13_') && kirivaraTileMat && topLen >= 0.3) {
+            const splash = addPart(
+              new THREE.PlaneGeometry(topLen, 0.46),
+              kirivaraTileMat,
+              topCx,
+              1.215,
+              -0.323
+            );
+            splash.castShadow = false;
+            splash.userData.kirivaraDecal = true;
+            splash.userData.collidable = false;
+          }
 
           // Upper wall cabinets + under-cabinet LED task strip along sink run (clear of tall cooker hood bay)
           if (hasSink && topLen >= 0.48) {
@@ -2183,6 +2412,22 @@ export function buildLowerGfScene(options: {
               1.72,
               -0.155
             );
+            if (kirivara && f.roomId.startsWith('g13_')) {
+              // Door divisions on the wall cabinet (visual only).
+              const doorCount = Math.max(2, Math.round(cabLen / 0.55));
+              for (let di = 1; di < doorCount; di++) {
+                const seam = addPart(
+                  new THREE.BoxGeometry(0.008, 0.52, 0.006),
+                  windowFrameMat,
+                  topCx - cabLen / 2 + (di * cabLen) / doorCount,
+                  1.72,
+                  -0.002
+                );
+                seam.castShadow = false;
+                seam.userData.kirivaraDecal = true;
+                seam.userData.collidable = false;
+              }
+            }
             addPart(
               new THREE.BoxGeometry(Math.max(0.32, cabLen - 0.06), 0.012, 0.03),
               ledStripMat,
@@ -2606,7 +2851,7 @@ export function buildLowerGfScene(options: {
     if (furn.kind === 'double_bed') {
       const bedRug = new THREE.Mesh(
         track(createBevelBoxGeo(2.05, 0.014, 1.55, 0.03, 0.005)),
-        rugMat
+        kirivara && furn.roomId.startsWith('g13_') ? kirivaraMat(rugMat) : rugMat
       );
       const fwdX = Math.sin(furn.rotY);
       const fwdZ = Math.cos(furn.rotY);
@@ -2640,6 +2885,11 @@ export function buildLowerGfScene(options: {
         hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
         isDisposed,
         onLoaded: (slotGroup, _spec, fittedSize) => {
+          if (kirivara && furn.roomId.startsWith('g13_')) {
+            const disposables: Array<{ dispose: () => void }> = [];
+            polishKirivaraSlotMaterials(slotGroup, kirivaraTex ? { teddy: kirivaraTex.teddy, wood: kirivaraTex.wood } : null, disposables);
+            disposables.forEach((d) => track(d));
+          }
           if (coreRule.decorProps) {
             coreRule.decorProps.forEach((dp, dpIdx) => {
               const mountedY = dp.groundOnParentTop
@@ -2823,6 +3073,13 @@ export function buildLowerGfScene(options: {
       showWirePlaceholderIfNoFallback:
         MASTER_ASSET_CATALOG[extra.assetKey].renderMode === 'placeholder',
       onLoaded: (slotGroup, spec, size) => {
+        if (
+          kirivara && extra.space === 'g13' && extra.assetKey !== 'kitchen_range_cooker' && extra.assetKey !== 'kitchen_cooker_hood'
+        ) {
+          const disposables: Array<{ dispose: () => void }> = [];
+          polishKirivaraSlotMaterials(slotGroup, kirivaraTex ? { teddy: kirivaraTex.teddy, wood: kirivaraTex.wood } : null, disposables);
+          disposables.forEach((d) => track(d));
+        }
         if (extra.assetKey === 'kitchen_range_cooker') {
           hideKitchenProcProp(extra.space, 'range_cooker');
         } else if (extra.assetKey === 'kitchen_kettle') {
@@ -3287,6 +3544,26 @@ export function buildLowerGfScene(options: {
     pl.castShadow = false;
     root.add(pl);
     pointLights.push(pl);
+  }
+
+  if (kirivara) {
+    const contact = createKirivaraContactShadows([
+      { id: 'g13_sofa', position: [-8.65, -0.7, -1.95], rotY: 0.26, dims: [2.1, 0.95] },
+      { id: 'g13_ctable', position: [-8.65, -0.7, -0.55], rotY: 0, dims: [1.1, 0.6] },
+      { id: 'g13_dining', position: [-6.35, -0.7, -0.45], rotY: 0, dims: [1.5, 1.5] },
+      { id: 'g13_kitchen', position: [-4.75, -0.7, -0.7], rotY: 0, dims: [0.75, 2.7] },
+      { id: 'g13_fridge', position: [-4.584, -0.7, 0.207], rotY: -1.4154, dims: [0.64, 0.65] },
+      { id: 'g13_tv', position: [-8.45, -0.7, 1.55], rotY: 0, dims: [1.8, 0.5] },
+    ]);
+    contact.disposables.forEach((d) => track(d));
+    root.add(contact.group);
+    const wallAo = createKirivaraWallAo();
+    wallAo.disposables.forEach((d) => track(d));
+    root.add(wallAo.group);
+    for (const portal of createKirivaraPortals()) {
+      root.add(portal);
+      windowRectLights.push(portal);
+    }
   }
 
   const setWallTypeOverlay = (enabled: boolean) => {

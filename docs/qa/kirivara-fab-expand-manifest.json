@@ -1,0 +1,513 @@
+[
+ {
+  "surface": "floor_clean_wood",
+  "uid": "4ba98236-2af8-4fc2-854f-eaa7218067de",
+  "title": "Clean Wood Planks",
+  "url": "https://www.fab.com/listings/4ba98236-2af8-4fc2-854f-eaa7218067de",
+  "format": "texture-set",
+  "file": "clean_wood_planks_te4ldacl_2k.zip",
+  "bytes": 23856103,
+  "sha256": "fb6da77a20476133756d48828e91c4eaa2c2649f7b5221ba35e174903b549710",
+  "contents": [
+   "Clean_Wood_Planks_te4ldacl_2K_AO.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_BaseColor.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Bump.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Cavity.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Displacement.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Gloss.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Normal.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Roughness.jpg",
+   "Clean_Wood_Planks_te4ldacl_2K_Specular.jpg",
+   "te4ldacl.json"
+  ],
+  "basecolor_mean": [
+   209,
+   190,
+   161
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "floor_wood_planks_alt",
+  "uid": "2f3201b4-93a0-4c86-a154-ee31e35b2781",
+  "title": "Wood Planks",
+  "url": "https://www.fab.com/listings/2f3201b4-93a0-4c86-a154-ee31e35b2781",
+  "format": "texture-set",
+  "file": "wood_planks_throbglfw_2k.zip",
+  "bytes": 18063056,
+  "sha256": "97874fe93a6be99b368361660dbc68aa0fa44902ee87e9f6210edf894e7509c8",
+  "contents": [
+   "Wood_Planks_throbglfw_2K_AO.jpg",
+   "Wood_Planks_throbglfw_2K_BaseColor.jpg",
+   "Wood_Planks_throbglfw_2K_Bump.jpg",
+   "Wood_Planks_throbglfw_2K_Cavity.jpg",
+   "Wood_Planks_throbglfw_2K_Displacement.jpg",
+   "Wood_Planks_throbglfw_2K_Gloss.jpg",
+   "Wood_Planks_throbglfw_2K_Normal.jpg",
+   "Wood_Planks_throbglfw_2K_Roughness.jpg",
+   "Wood_Planks_throbglfw_2K_Specular.jpg",
+   "throbglfw.json"
+  ],
+  "basecolor_mean": [
+   111,
+   104,
+   91
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "floor_light_board",
+  "uid": "2b1576ca-ac59-4683-906a-cef714f910ee",
+  "title": "Light Wood Board",
+  "url": "https://www.fab.com/listings/2b1576ca-ac59-4683-906a-cef714f910ee",
+  "format": "texture-set",
+  "file": "light_wood_board_uceneh1fw_2k.zip",
+  "bytes": 23334391,
+  "sha256": "936673a979f2dcab732439746859a30c4fc2aa7027bcf26d2036e9b67bc07538",
+  "contents": [
+   "Light_Wood_Board_uceneh1fw_2K_AO.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_BaseColor.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Bump.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Cavity.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Displacement.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Gloss.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Normal.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Roughness.jpg",
+   "Light_Wood_Board_uceneh1fw_2K_Specular.jpg",
+   "uceneh1fw.json"
+  ],
+  "basecolor_mean": [
+   155,
+   146,
+   140
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "plaster_drywall",
+  "uid": "ae4e496b-fd5a-4a3f-aaf7-6002839b927c",
+  "title": "Drywall Plaster",
+  "url": "https://www.fab.com/listings/ae4e496b-fd5a-4a3f-aaf7-6002839b927c",
+  "format": "texture-set",
+  "file": "drywall_plaster_qjpnjfp0_2k.zip",
+  "bytes": 19429793,
+  "sha256": "7421cd0d221bcf4f57529363a1e808486f9b89e892512999652ada41ccdf0eb1",
+  "contents": [
+   "Drywall_Plaster_qjpnjfp0_2K_AO.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_BaseColor.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Bump.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Cavity.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Displacement.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Gloss.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Normal.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Roughness.jpg",
+   "Drywall_Plaster_qjpnjfp0_2K_Specular.jpg",
+   "qjpnjfp0.json"
+  ],
+  "basecolor_mean": [
+   184,
+   171,
+   152
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "plaster_fresh",
+  "uid": "fe79b8de-1e58-4e11-b160-206b4224a80d",
+  "title": "Fresh Plaster",
+  "url": "https://www.fab.com/listings/fe79b8de-1e58-4e11-b160-206b4224a80d",
+  "format": "texture-set",
+  "file": "fresh_plaster_ti1nebpfw_2k.zip",
+  "bytes": 32665907,
+  "sha256": "99f099aa85acc45724615763594ca9ffa92320812d069cc44376705ccae38cf7",
+  "contents": [
+   "Fresh_Plaster_ti1nebpfw_2K_AO.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_BaseColor.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Bump.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Cavity.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Displacement.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Gloss.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Normal.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Roughness.jpg",
+   "Fresh_Plaster_ti1nebpfw_2K_Specular.jpg",
+   "ti1nebpfw.json"
+  ],
+  "basecolor_mean": [
+   176,
+   174,
+   170
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "plaster_wall_c1",
+  "uid": "c1de409a-2577-4c4e-ae73-0a7b7cf81162",
+  "title": "Wall Plaster",
+  "url": "https://www.fab.com/listings/c1de409a-2577-4c4e-ae73-0a7b7cf81162",
+  "format": "texture-set",
+  "file": "wall_plaster_thbmaign_2k.zip",
+  "bytes": 19099313,
+  "sha256": "5da257ae3dcbc539b8cf4a11fc5aba2727fba5ac3edfe9255348cceb60d9fb26",
+  "contents": [
+   "Wall_Plaster_thbmaign_2K_AO.jpg",
+   "Wall_Plaster_thbmaign_2K_BaseColor.jpg",
+   "Wall_Plaster_thbmaign_2K_Bump.jpg",
+   "Wall_Plaster_thbmaign_2K_Cavity.jpg",
+   "Wall_Plaster_thbmaign_2K_Displacement.jpg",
+   "Wall_Plaster_thbmaign_2K_Gloss.jpg",
+   "Wall_Plaster_thbmaign_2K_Normal.jpg",
+   "Wall_Plaster_thbmaign_2K_Roughness.jpg",
+   "Wall_Plaster_thbmaign_2K_Specular.jpg",
+   "thbmaign.json"
+  ],
+  "basecolor_mean": [
+   177,
+   176,
+   175
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "rug_plush",
+  "uid": "aea27a63-30ce-43fe-b7ec-cb9070f0ef31",
+  "title": "Plush Carpet",
+  "url": "https://www.fab.com/listings/aea27a63-30ce-43fe-b7ec-cb9070f0ef31",
+  "format": "texture-set",
+  "file": "plush_carpet_umonbbqdy_2k.zip",
+  "bytes": 44942928,
+  "sha256": "8deb10c1f3ac24c39ad76f9048fbc842e25a8e197cbb6e02a3f3bde4a6e09d3d",
+  "contents": [
+   "Plush_Carpet_umonbbqdy_2K_AO.jpg",
+   "Plush_Carpet_umonbbqdy_2K_BaseColor.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Bump.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Cavity.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Displacement.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Fuzz.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Gloss.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Normal.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Roughness.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Specular.jpg",
+   "Plush_Carpet_umonbbqdy_2K_Transmission.jpg",
+   "umonbbqdy.json"
+  ],
+  "basecolor_mean": [
+   65,
+   64,
+   61
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "rug_carpet_tiles",
+  "uid": "3e2faac6-060c-4a5f-9d1a-be8063a2a6d6",
+  "title": "Carpet Tiles",
+  "url": "https://www.fab.com/listings/3e2faac6-060c-4a5f-9d1a-be8063a2a6d6",
+  "format": "texture-set",
+  "file": "carpet_tiles_tesqqbl_2k.zip",
+  "bytes": 31207704,
+  "sha256": "9a8ee98ceccf95fb74924337b99bbce0c17bf7d96a7e9f07a84646cb546f923f",
+  "contents": [
+   "Carpet_Tiles_tesqqbl_2K_AO.jpg",
+   "Carpet_Tiles_tesqqbl_2K_BaseColor.jpg",
+   "Carpet_Tiles_tesqqbl_2K_Bump.jpg",
+   "Carpet_Tiles_tesqqbl_2K_Cavity.jpg",
+   "Carpet_Tiles_tesqqbl_2K_Gloss.jpg",
+   "Carpet_Tiles_tesqqbl_2K_Normal.jpg",
+   "Carpet_Tiles_tesqqbl_2K_Roughness.jpg",
+   "Carpet_Tiles_tesqqbl_2K_Specular.jpg",
+   "tesqqbl.json"
+  ],
+  "basecolor_mean": [
+   79,
+   66,
+   57
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "tile_offwhite",
+  "uid": "c278b1e0-b2b3-4a83-8837-ccddc33a85c5",
+  "title": "Off White Ceramic Tiles",
+  "url": "https://www.fab.com/listings/c278b1e0-b2b3-4a83-8837-ccddc33a85c5",
+  "format": "texture-set",
+  "file": "off_white_ceramic_tiles_sfzm2gl_2k.zip",
+  "bytes": 16992353,
+  "sha256": "098f9fce25b0a64d18eb0dc5d9bd05c3c8e632df8b76e5e5df7b559e5e0f2f38",
+  "contents": [
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_AO.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_BaseColor.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_Bump.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_Cavity.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_Gloss.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_Normal.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_Roughness.jpg",
+   "Off_White_Ceramic_Tiles_sfzm2gl_2K_Specular.jpg",
+   "sfzm2gl.json"
+  ],
+  "basecolor_mean": [
+   163,
+   144,
+   105
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "tile_white",
+  "uid": "2cabb880-1929-4e69-9a72-5c148c8a45a8",
+  "title": "White Ceramic Tiles",
+  "url": "https://www.fab.com/listings/2cabb880-1929-4e69-9a72-5c148c8a45a8",
+  "format": "texture-set",
+  "file": "white_ceramic_tiles_uhrjcdaew_2k.zip",
+  "bytes": 17354752,
+  "sha256": "b98a8276c9d6caecdd7b6e8e0dccc0e77094a4f935b60f28575ef3e12cdcfc80",
+  "contents": [
+   "White_Ceramic_Tiles_uhrjcdaew_2K_AO.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_BaseColor.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Bump.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Cavity.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Displacement.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Gloss.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Normal.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Roughness.jpg",
+   "White_Ceramic_Tiles_uhrjcdaew_2K_Specular.jpg",
+   "uhrjcdaew.json"
+  ],
+  "basecolor_mean": [
+   219,
+   220,
+   221
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "tile_cleanwhite",
+  "uid": "dcacef7c-432d-4a4b-b7ef-a1b027dda100",
+  "title": "Clean White Tiles",
+  "url": "https://www.fab.com/listings/dcacef7c-432d-4a4b-b7ef-a1b027dda100",
+  "format": "texture-set",
+  "file": "clean_white_tiles_sfvwsin_2k.zip",
+  "bytes": 9226423,
+  "sha256": "0301f889ce98f6be3bd77f8099cdeed058c3085c2c6338d8f06378e88da61529",
+  "contents": [
+   "Clean_White_Tiles_sfvwsin_2K_AO.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_BaseColor.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_Bump.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_Cavity.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_Gloss.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_Normal.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_Roughness.jpg",
+   "Clean_White_Tiles_sfvwsin_2K_Specular.jpg",
+   "sfvwsin.json"
+  ],
+  "basecolor_mean": [
+   212,
+   205,
+   197
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "fabric_furn_2ad",
+  "uid": "2ad48ece-311c-41e1-9526-357b8f5ce41d",
+  "title": "Furniture Fabric",
+  "url": "https://www.fab.com/listings/2ad48ece-311c-41e1-9526-357b8f5ce41d",
+  "format": "texture-set",
+  "file": "furniture_fabric_sjfvcgnc_2k.zip",
+  "bytes": 24319571,
+  "sha256": "5e9a89e6bc396f1fbbe20fcf06de3b036402680acc2df463a9f69d654fa31d1a",
+  "contents": [
+   "Furniture_Fabric_sjfvcgnc_2K_BaseColor.jpg",
+   "Furniture_Fabric_sjfvcgnc_2K_Cavity.jpg",
+   "Furniture_Fabric_sjfvcgnc_2K_Gloss.jpg",
+   "Furniture_Fabric_sjfvcgnc_2K_Normal.jpg",
+   "Furniture_Fabric_sjfvcgnc_2K_Roughness.jpg",
+   "Furniture_Fabric_sjfvcgnc_2K_Specular.jpg",
+   "sjfvcgnc.json"
+  ],
+  "basecolor_mean": [
+   37,
+   56,
+   71
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "fabric_furn_83f",
+  "uid": "83ff7c89-d525-4fae-bd8c-4f18dac106a8",
+  "title": "Furniture Fabric",
+  "url": "https://www.fab.com/listings/83ff7c89-d525-4fae-bd8c-4f18dac106a8",
+  "format": "texture-set",
+  "file": "furniture_fabric_sjfvce3c_2k.zip",
+  "bytes": 26147999,
+  "sha256": "30512c898e07b5269f9c17e8e2d422beaf10d82fe9f2e0f9c30049799bbebca5",
+  "contents": [
+   "Furniture_Fabric_sjfvce3c_2K_BaseColor.jpg",
+   "Furniture_Fabric_sjfvce3c_2K_Cavity.jpg",
+   "Furniture_Fabric_sjfvce3c_2K_Gloss.jpg",
+   "Furniture_Fabric_sjfvce3c_2K_Normal.jpg",
+   "Furniture_Fabric_sjfvce3c_2K_Roughness.jpg",
+   "Furniture_Fabric_sjfvce3c_2K_Specular.jpg",
+   "sjfvce3c.json"
+  ],
+  "basecolor_mean": [
+   90,
+   112,
+   123
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "fabric_furn_39e",
+  "uid": "39efec97-9999-47db-90d9-609cc29280df",
+  "title": "Furniture Fabric",
+  "url": "https://www.fab.com/listings/39efec97-9999-47db-90d9-609cc29280df",
+  "format": "texture-set",
+  "file": "furniture_fabric_sjfvcbtc_2k.zip",
+  "bytes": 25295519,
+  "sha256": "d8c2d81607320cf1480c1ec1fcd6b130cabf97253e36378f3678322a2f8162b2",
+  "contents": [
+   "Furniture_Fabric_sjfvcbtc_2K_BaseColor.jpg",
+   "Furniture_Fabric_sjfvcbtc_2K_Cavity.jpg",
+   "Furniture_Fabric_sjfvcbtc_2K_Gloss.jpg",
+   "Furniture_Fabric_sjfvcbtc_2K_Normal.jpg",
+   "Furniture_Fabric_sjfvcbtc_2K_Roughness.jpg",
+   "Furniture_Fabric_sjfvcbtc_2K_Specular.jpg",
+   "sjfvcbtc.json"
+  ],
+  "basecolor_mean": [
+   96,
+   96,
+   96
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "fabric_jute",
+  "uid": "60b9ca37-09eb-4393-b90e-f1d9c474f8b9",
+  "title": "Fabric Generic Jute Plain Weave",
+  "url": "https://www.fab.com/listings/60b9ca37-09eb-4393-b90e-f1d9c474f8b9",
+  "format": "texture-set",
+  "file": "fabric_generic_jute_plain_weave_xjviejd_2k.zip",
+  "bytes": 40621336,
+  "sha256": "b0bc35f7fab0398bd8246e4c8c567c2cf87476ecca8db92fb0ff42e22b431fd7",
+  "contents": [
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_AO.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_BaseColor.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Bump.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Cavity.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Displacement.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Gloss.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Normal.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Opacity.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Roughness.jpg",
+   "Fabric_Generic_Jute_Plain_Weave_xjviejd_2K_Specular.jpg",
+   "xjviejd.json"
+  ],
+  "basecolor_mean": [
+   209,
+   190,
+   150
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "fabric_wool_brown",
+  "uid": "100cc139-f92f-4068-a369-0576899a480d",
+  "title": "Fabric Clothes Wool Plain Weave Brown",
+  "url": "https://www.fab.com/listings/100cc139-f92f-4068-a369-0576899a480d",
+  "format": "texture-set",
+  "file": "fabric_clothes_wool_plain_weave_brown_xicdcjeqx_2k.zip",
+  "bytes": 30271615,
+  "sha256": "b0b394c82d71931e54c453047eb5aadfc19818b44b7a17c78b8dc2660690aba1",
+  "contents": [
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_AO.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_BaseColor.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Bump.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Cavity.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Displacement.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Gloss.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Normal.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Opacity.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Roughness.jpg",
+   "Fabric_Clothes_Wool_Plain_Weave_Brown_xicdcjeqx_2K_Specular.jpg",
+   "xicdcjeqx.json"
+  ],
+  "basecolor_mean": [
+   46,
+   35,
+   29
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ },
+ {
+  "surface": "marble_ziarat",
+  "uid": "3a50ef74-5bf8-442a-ad74-37e31c53683c",
+  "title": "Ziarat White Marble",
+  "url": "https://www.fab.com/listings/3a50ef74-5bf8-442a-ad74-37e31c53683c",
+  "format": "texture-set",
+  "file": "ziarat_white_marble_tgzkdehv_2k.zip",
+  "bytes": 3912212,
+  "sha256": "dcfdf1c8b33c724f195a437e8b784cb00ee3e2fe6b8e0e8e7d11e1d57664f374",
+  "contents": [
+   "Ziarat_White_Marble_tgzkdehv_2K_BaseColor.jpg",
+   "Ziarat_White_Marble_tgzkdehv_2K_Cavity.jpg",
+   "Ziarat_White_Marble_tgzkdehv_2K_Gloss.jpg",
+   "Ziarat_White_Marble_tgzkdehv_2K_Normal.jpg",
+   "Ziarat_White_Marble_tgzkdehv_2K_Roughness.jpg",
+   "Ziarat_White_Marble_tgzkdehv_2K_Specular.jpg",
+   "tgzkdehv.json"
+  ],
+  "basecolor_mean": [
+   153,
+   153,
+   152
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24",
+  "applied": "2026-12-24 worktop rework: derived stone_{d,n,r}[_m].jpg (gamma-lift pale warm, veins deepened, normal+roughness derived in-project, roughness 0.25-0.35 mean 0.286); shipped sha256 d=46640c0b13a4ac43f18bcf7b13ec0351cdfa3c34db818c6fd439693779edc7a6 n=489c42f0f0c61f205ed2382bd39328e9b6ad2c306f0f090c1cb8d4f492be07a9 r=f47c603b0e360e4743e69efa105ad7566c3a1ba09b3398a9e844df89b1d39647"
+ },
+ {
+  "surface": "marble_beige_tiles",
+  "uid": "4bfb7265-39f4-4c96-a953-28e7ab1e812e",
+  "title": "Beige Marble Tiles",
+  "url": "https://www.fab.com/listings/4bfb7265-39f4-4c96-a953-28e7ab1e812e",
+  "format": "texture-set",
+  "file": "beige_marble_tiles_sfoacwn_2k.zip",
+  "bytes": 18384357,
+  "sha256": "ca9c685c173cbb3e9850372d3d5ca856fb1bcbb089ec3fa4670af111986eb379",
+  "contents": [
+   "Beige_Marble_Tiles_sfoacwn_2K_AO.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_BaseColor.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_Bump.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_Cavity.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_Gloss.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_Normal.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_Roughness.jpg",
+   "Beige_Marble_Tiles_sfoacwn_2K_Specular.jpg",
+   "sfoacwn.json"
+  ],
+  "basecolor_mean": [
+   168,
+   151,
+   126
+  ],
+  "licence": "Fab Standard Personal+Professional free; EULA accepted by Colin 2026-12-24",
+  "date": "2026-12-24"
+ }
+]
