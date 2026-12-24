@@ -83,12 +83,14 @@ export function buildLowerGfScene(options: {
   isMobile: boolean;
   isSoftwareGl: boolean;
   maxAnisotropy: number;
+  g13GroundingReview?: boolean;
   clipPlane?: THREE.Plane;
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   isDisposed?: () => boolean;
 }): LowerGfSceneResources {
   const {
+    g13GroundingReview = false,
     isMobile,
     isSoftwareGl,
     maxAnisotropy,
@@ -2595,7 +2597,7 @@ export function buildLowerGfScene(options: {
   for (const furn of LOWER_GF_FURNITURE) {
     const furnGroup = buildFurnitureGroup(furn);
     root.add(furnGroup);
-    if (furn.id === 'g13_ctable') {
+    if (g13GroundingReview && furn.id === 'g13_ctable') {
       const rug = root.getObjectByName('Furn_g13_rug');
       if (rug) groundG13VisibleBase(furnGroup, rug);
     }
@@ -2645,10 +2647,10 @@ export function buildLowerGfScene(options: {
         hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
         isDisposed,
         onLoaded: (slotGroup, _spec, fittedSize) => {
-          if (furn.id === 'g13_ctable') {
+          if (g13GroundingReview && furn.id === 'g13_ctable') {
             const rug = root.getObjectByName('Furn_g13_rug');
             if (rug) groundG13VisibleBase(slotGroup, rug);
-          } else if (furn.id === 'g13_plant') {
+          } else if (g13GroundingReview && furn.id === 'g13_plant') {
             const floor = root.getObjectByName('FloorSlab_LevelMinus0700');
             if (floor) groundG13VisibleBase(slotGroup, floor, 'potted_plant_01_pot');
           }
@@ -2835,8 +2837,8 @@ export function buildLowerGfScene(options: {
       showWirePlaceholderIfNoFallback:
         MASTER_ASSET_CATALOG[extra.assetKey].renderMode === 'placeholder',
       onLoaded: (slotGroup, spec, size) => {
-        if ((extra.id === 'g13_washing_machine' && slotGroup.getObjectByName('Washing_Machine_4')) ||
-            (extra.id === 'g13_dishwasher' && slotGroup.getObjectByName('dishwasher-integrated_0'))) {
+        if (g13GroundingReview && ((extra.id === 'g13_washing_machine' && slotGroup.getObjectByName('Washing_Machine_4')) ||
+            (extra.id === 'g13_dishwasher' && slotGroup.getObjectByName('dishwasher-integrated_0')))) {
           // Existing G13 worktop underside: 0.864m - 0.004m bevel = 0.860m.
           // X/Z untouched: the cabinet slots are already centred and clear.
           fitG13UndercounterHeight(slotGroup, size.y, spec.targetDimsM[1], 0.860);

@@ -19,6 +19,7 @@ import {
   type WallTypeId,
 } from '../data/lowerGfPlan';
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
+import { g13GroundingReviewRequested } from '../three/g13Grounding';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
   MeasureTool3D,
@@ -345,6 +346,7 @@ export function ThreeLowerGfViewer({
     scene.add(fillLight);
 
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      g13GroundingReview: g13GroundingReviewRequested(window.location.search),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
