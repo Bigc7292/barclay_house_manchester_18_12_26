@@ -14,7 +14,7 @@ for(const p of LOWER_GF_EXTRA_PLACEMENTS.filter(p=>p.space==='g13'))if(MASTER_AS
 const unitPoints = LOWER_GF_ROOMS.filter(r => r.unit === 'g13').flatMap(r=>r.polygonXZ);
 const limits = new THREE.Box3(); for(const [x,z] of unitPoints) {limits.expandByPoint(new THREE.Vector3(x-.35,-1,z-.35));limits.expandByPoint(new THREE.Vector3(x+.35,2.7,z+.35));}
 const sharedWalls = new Set(['Wall_ext_south_corridor','Wall_ext_west_wall','Wall_ext_north_canal']);
-function hasActualSlot(root:THREE.Object3D,id:string){const slot=root.getObjectByName('AssetSlot_'+id);if(!slot)return false;let actual=false;slot.traverse(x=>{const m=x as THREE.Mesh;if(m.isMesh&&m.userData.slotId===id&&m.geometry?.getAttribute('position'))actual=true;});return actual;}
+function hasActualSlot(root:THREE.Object3D,id:string){const slot=root.getObjectByName('AssetSlot_'+id);if(!slot || slot.userData.localCaptureStatus!=='loaded')return false;let actual=false;slot.traverse(x=>{const m=x as THREE.Mesh;if(m.isMesh&&m.userData.slotId===id&&m.geometry?.getAttribute('position'))actual=true;});return actual;}
 function allowedMeshTextures(m:THREE.Mesh){for(const mat of ([] as THREE.Material[]).concat(m.material)){for(const [key,tex] of Object.entries(mat as any)){if(!(tex instanceof THREE.Texture)||key==='envMap')continue;if(!tex.image || (typeof tex.image.complete==='boolean'&&!tex.image.complete))throw Error('Incomplete texture on '+m.name+' '+key);if((tex.image.src||'').includes('/tex/whitworth.jpg'))throw Error('Excluded outside imagery');}}}
 
 /** Local-only evidence module. It must never be imported by public production code. */

@@ -135,6 +135,7 @@ class RetryingGltfTextureLoader extends THREE.Loader<THREE.Texture> {
         this.manager.itemEnd(resolvedUrl);
       })
       .catch((err) => {
+
         onError?.(err);
         this.manager.itemError(resolvedUrl);
         this.manager.itemEnd(resolvedUrl);
@@ -606,6 +607,17 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     slotGroup.userData.interactiveId = opts.slotId;
   }
 
+  const localCapture = Boolean(import.meta.env?.DEV && typeof window !== 'undefined' &&
+    ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname) &&
+    window.location.search.slice(1).split('&').includes('g13CanonicalExport=1'));
+  const captureState = (state: string, error?: unknown) => {
+    if (localCapture) {
+      slotGroup.userData.localCaptureStatus = state;
+      slotGroup.userData.localCaptureAtMs = performance.now();
+      if (error) slotGroup.userData.localCaptureError = String(error);
+    }
+  };
+  captureState('registered');
   opts.parent.add(slotGroup);
 
   const dims = opts.targetDimsOverride ?? spec.targetDimsM;
@@ -634,10 +646,12 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       opts.proceduralFallback.visible = false;
     }
     opts.onLoaded?.(slotGroup, spec, size);
+    captureState('loaded');
     return slotGroup;
   }
 
   if (spec.renderMode !== 'model' || !spec.url) {
+    captureState('no-model');
     if (!opts.proceduralFallback && opts.showWirePlaceholderIfNoFallback) {
       slotGroup.add(createPendingAssetPlaceholder(dims, spec.anchorMode));
     }
@@ -650,6 +664,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     slotGroup.add(placeholder);
   }
 
+  captureState('pending');
   loadNormalizedMasterAsset({
     url: spec.url,
     alternateUrls: spec.alternateUrls,
@@ -698,8 +713,10 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       }
 
       opts.onLoaded?.(slotGroup, spec, size);
+      captureState('loaded');
     })
     .catch((err) => {
+      captureState('failed',err);
       // Keep procedural fallback or clean architectural placeholder if an asset fails to fetch
       if (import.meta.env.DEV) {
         console.warn(`[barclayAssetLoader] Keeping fallback for ${opts.slotId} (${spec.url}):`, err);

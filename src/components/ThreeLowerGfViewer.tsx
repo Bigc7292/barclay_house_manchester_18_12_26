@@ -1432,9 +1432,19 @@ export function ThreeLowerGfViewer({
     };
 
     // Local evidence-only hook; import excluded from public production builds.
-    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown };
+    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown };
     if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
         location.search.slice(1).split('&').includes('g13CanonicalExport=1')) {
+      captureWindow.__bhG13SlotLedger = () => {
+        const ids=['g13_range_cooker','g13_washing_machine','g13_dishwasher','g13_fridge_freezer','g13_ctable','g13_plant'];
+        return {preset:activePresetRef.current,route:location.search,slots:ids.map(id=>{
+          const slot=resources.root.getObjectByName('AssetSlot_'+id); const names:string[]=[];
+          slot?.traverse(o=>{if((o as THREE.Mesh).isMesh&&o.userData.slotId===id)names.push(o.name);});
+          const fallback=resources.root.getObjectByName('Furn_'+id);
+          return {id,state:slot?.userData.localCaptureStatus??(slot?'unknown':'missing'),stateTime:slot?.userData.localCaptureAtMs,
+            error:slot?.userData.localCaptureError,names,childCount:slot?.children.length??0,fallbackVisible:fallback?.visible};
+        })};
+      };
       captureWindow.__bhG13GroundingProbe = () => {
         const ids=['g13_range_cooker','g13_washing_machine','g13_dishwasher','g13_fridge_freezer','g13_ctable','g13_plant'];
         resources.root.updateMatrixWorld(true);camera.updateWorldMatrix(true,false);
@@ -1459,7 +1469,7 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
-      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; }
+      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; }
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
