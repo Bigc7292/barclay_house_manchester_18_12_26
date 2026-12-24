@@ -20,6 +20,7 @@ import {
 } from '../data/lowerGfPlan';
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
 import { g13GroundingReviewRequested } from '../three/g13Grounding';
+import type { PilotHandle, PilotPayload } from '../three/localG13IndirectPilot';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
   MeasureTool3D,
@@ -262,6 +263,10 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
+      // Local-only pilot state, never shared with production materials.
+      let localIndirectPilot: PilotHandle | null = null;
+      let localPilotCheck: (() => boolean) | null = null;
+      let localPilotStatus: Record<string, unknown> = {active:false};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
         () => sceneReady && !disposed,
         () => requestRender()
@@ -286,6 +291,7 @@ export function ThreeLowerGfViewer({
       host.appendChild(renderer.domElement);
 
       const onContextLost = (e: Event) => {
+        if (import.meta.env.DEV && localIndirectPilot) { localIndirectPilot.restore(); localIndirectPilot=null; localPilotCheck=null; localPilotStatus={active:false,reason:'WebGL context lost'}; }
         e.preventDefault();
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
@@ -547,6 +553,9 @@ export function ThreeLowerGfViewer({
         sectionHeightRef.current !== null
       );
 
+      if (import.meta.env.DEV && localIndirectPilot && !localPilotCheck?.()) {
+        localIndirectPilot.restore();localIndirectPilot=null;localPilotCheck=null;localPilotStatus={active:false,reason:'Captured lighting or camera state changed'};
+      }
       renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
@@ -1432,7 +1441,7 @@ export function ThreeLowerGfViewer({
     };
 
     // Local evidence-only hook; import excluded from public production builds.
-    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown; __bhG13CanonicalReadiness?: () => Promise<unknown> };
+    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown; __bhG13CanonicalReadiness?: () => Promise<unknown>; __bhG13IndirectPilotInstall?: (payload:PilotPayload)=>Promise<unknown>; __bhG13IndirectPilotStatus?: ()=>unknown; __bhG13IndirectPilotRestore?: ()=>void };
     if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
         location.search.slice(1).split('&').includes('g13CanonicalExport=1')) {
       captureWindow.__bhG13SlotLedger = () => {
@@ -1470,10 +1479,34 @@ export function ThreeLowerGfViewer({
         return captureG13Runtime(resources, scene, camera, renderer, controls.target, activePresetRef.current);
       };
     }
+    if (import.meta.env.DEV && ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
+        location.search.slice(1).split('&').includes('g13IndirectPilot=1')) {
+      captureWindow.__bhG13IndirectPilotInstall = async (payload) => {
+        if (localIndirectPilot) throw Error('Local pilot already installed');
+        const { installG13IndirectPilot, g13IndirectPilotRequested, exactPilotCamera }=await import('../three/localG13IndirectPilot');
+        const valid = () => !disposed && sceneReady && fp && walkModeRef.current && currentPreset==='g13_kitchen' && activePresetRef.current==='g13_kitchen' &&
+          timeOfDayRef.current==='noon' && solarHourRef.current===null && currentMainLightsOn && sectionHeightRef.current===null && !showWallTypesRef.current &&
+          resources.doors.filter(d=>d.def.id.startsWith('g13_')).every(d=>d.open===d.def.initialOpen&&Math.abs(d.curRotY-(d.def.initialOpen?d.openRotY:d.closedRotY))<1e-6) &&
+          resources.curtainHandles.filter(c=>c.unitId==='g13').every(c=>c.open&&c.panels.every(p=>Math.abs(p.curFactor-1)<1e-6)) &&
+          resources.tvHandles.filter(t=>t.unitId==='g13').every(t=>t.channel==='off') && resources.lampHandles.filter(l=>l.unitId==='g13').every(l=>!l.on&&!l.manualOverride) &&
+          g13IndirectPilotRequested(location.search,location.hostname,Boolean(import.meta.env.DEV)) && exactPilotCamera(camera,controls.target);
+        if (!valid()) throw Error('Pilot requires exact captured G13 kitchen camera and default noon interaction state');
+        const {g13CanonicalReadiness}=await import('../three/localG13CanonicalCapture');
+        const missing=g13CanonicalReadiness(resources).filter(s=>!s.actual);
+        if(missing.length)throw Error('G13 canonical donor readiness incomplete: '+missing.map(s=>s.id).join(','));
+        try {
+          const installed=await installG13IndirectPilot({root:resources.root,scene,camera,renderer,payload,stillValid:valid});
+          if(!valid()){installed.restore();throw Error('Viewer changed while installing pilot');}
+          localIndirectPilot=installed;localPilotCheck=valid;localPilotStatus={active:true,...installed.proof};requestRender();return localPilotStatus;
+        }catch(err){localPilotStatus={active:false,error:String(err)};throw err;}
+      };
+      captureWindow.__bhG13IndirectPilotStatus=()=>localPilotStatus;
+      captureWindow.__bhG13IndirectPilotRestore=()=>{localIndirectPilot?.restore();localIndirectPilot=null;localPilotCheck=null;localPilotStatus={active:false,reason:'Explicit restore'};requestRender();};
+    }
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
-      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; delete captureWindow.__bhG13CanonicalReadiness; }
+      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; delete captureWindow.__bhG13CanonicalReadiness; delete captureWindow.__bhG13IndirectPilotInstall; delete captureWindow.__bhG13IndirectPilotStatus; delete captureWindow.__bhG13IndirectPilotRestore; localIndirectPilot?.restore(); localIndirectPilot=null; localPilotCheck=null; }
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
