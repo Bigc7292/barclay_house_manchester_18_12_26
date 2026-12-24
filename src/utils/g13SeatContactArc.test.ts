@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { makeG13ModernSofa } from '../three/g13ModernSofa';
 import { LOWER_GF_FURNITURE, LOWER_GF_WALLS, lowerGfFloorYAt } from '../data/lowerGfPlan';
 import { MASTER_ASSET_CATALOG } from '../data/furnishingManifest';
-import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, modernSeatApproachLaneClear, modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
+import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, modernSeatApproachLaneClear, modernSeatContactWaypoint, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPoint } from './g13Seat';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
 function actualFixture() {
@@ -125,10 +125,17 @@ test('max-min arc selector rejects fragile actual start and small variations, ac
 });
 
 
-test('actual near click has a short, robust, reversible ordinary-standing approach before contact',()=>{
+for(const lateral of [false,true])test(lateral ? 'observed lateral overrun enters strict guard and returns safely' : 'actual near click has a short, robust, reversible ordinary-standing approach before contact',()=>{
   const f=actualFixture(),boxes=actualTableAndWalls();
-  const clicked:[number,number,number]=[-7.58,.85,-.98];
-  const local=new THREE.Vector3().fromArray(clicked).applyMatrix4(f.inv).toArray(),seat=sofaSeatLocalPose(local,f.sofa)!;
+  const clicked:[number,number,number]=lateral?[-7.49,.85,-1.05]:[-7.58,.85,-.98];
+  const local=new THREE.Vector3().fromArray(clicked).applyMatrix4(f.inv).toArray();
+  const strict=sofaSeatLocalPose(local,f.sofa);
+  const seat=strict??modernSeatLateralIntent(local,f.sofa);
+  assert.ok(seat);
+  if(lateral){
+    assert.equal(strict,null);
+    assert.equal(chooseModernSeatContactArc(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,-.7),null);
+  }else assert.ok(strict);
   const floor=lowerGfFloorYAt(clicked[0],clicked[2]);
   const outer=new THREE.Group();outer.matrixAutoUpdate=false;outer.matrix.copy(f.matrix);outer.add(f.prototype.content);outer.updateMatrixWorld(true);
   const sofaBoxes:WalkCollisionBox[]=[];
@@ -150,10 +157,15 @@ test('actual near click has a short, robust, reversible ordinary-standing approa
     }
     return true;
   };
-  const solve=()=>chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,ordinary,lowerGfFloorYAt);
+  const solve=()=>chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,ordinary,lowerGfFloorYAt,lateral);
   const plan=solve();
   assert.ok(plan);
   assert.deepEqual(plan,solve());
+  assert.deepEqual(sofaSeatLocalPose(plan.entry,f.sofa),seat);
+  if(lateral){
+    assert.ok(plan.entry[0]<local[0]);
+    assert.equal(chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,ordinary,lowerGfFloorYAt),null);
+  }
   const entry=f.world(plan.entry),waypoint=f.world(plan.waypoint),target=f.world(seat);
   assert.ok(Math.hypot(entry[0]-clicked[0],entry[2]-clicked[2])<=.20);
   assert.ok(plan.clearance>=SEAT_ARC_MIN_EXTRA_CLEARANCE_M);
@@ -164,9 +176,29 @@ test('actual near click has a short, robust, reversible ordinary-standing approa
   assert.ok(calls.length>1);
   // A fresh reverse-route obstruction must stop the approach/return.
   assert.equal(modernSeatApproachLaneClear(clicked,entry,standing,floor,(a)=>Math.abs(a[0]-clicked[0])<1e-6),false);
-  assert.equal(chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>false,lowerGfFloorYAt),null);
+  assert.equal(chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>false,lowerGfFloorYAt,lateral),null);
   const far:[number,number,number]=[local[0],local[1],3];
-  assert.equal(chooseModernSeatAutoApproach(far,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>true,lowerGfFloorYAt),null);
+  assert.equal(chooseModernSeatAutoApproach(far,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,()=>true,lowerGfFloorYAt,lateral),null);
   assert.equal(modernSeatApproachLaneClear(clicked,[clicked[0]+.201,clicked[1],clicked[2]],[],floor,()=>true),false);
+  for(const r of f.prototype.resources)r.dispose();
+});
+
+
+test('lateral intent is at most 60mm beyond both old guard and outer edge, with original front and floor limits',()=>{
+  const f=actualFixture(),b=f.sofa;
+  const center=(b.xMin+b.xMax)/2,x=center+(b.xMax-b.xMin)*.22,z=b.zMax+.5;
+  const valid:SeatPoint=[x+.50,1.55,z];
+  assert.ok(modernSeatLateralIntent(valid,b));
+  assert.equal(sofaSeatLocalPose(valid,b),null);
+  assert.equal(modernSeatLateralIntent([x+.521,1.55,z],b),null);
+  assert.equal(modernSeatLateralIntent([b.xMax+.061,1.55,z],b),null);
+  // A narrower (but valid) sofa isolates the independent outer-edge cap.
+  const edgeBound={...b,xMin:-.78,xMax:.78};
+  assert.ok(modernSeatLateralIntent([.839,1.55,z],edgeBound));
+  assert.equal(modernSeatLateralIntent([.841,1.55,z],edgeBound),null); // within .52 from seat, but >60mm outside edge
+  assert.equal(modernSeatLateralIntent([valid[0],1.55,b.zMax+.851],b),null);
+  assert.equal(modernSeatLateralIntent([valid[0],1.55,b.zMax+.339],b),null);
+  assert.equal(modernSeatLateralIntent([valid[0],1.55,b.zMin-.2],b),null);
+  assert.equal(modernSeatLateralIntent([valid[0],1.44,z],b),null);
   for(const r of f.prototype.resources)r.dispose();
 });

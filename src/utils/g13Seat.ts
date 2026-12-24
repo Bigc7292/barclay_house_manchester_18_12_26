@@ -23,6 +23,21 @@ export function sofaSeatLocalPose(localCamera: SeatPoint, bounds: { xMin: number
   return [seatX, Math.max(1.18, bounds.yMax + .15), seatZ];
 }
 
+/** Narrow intent only, never a direct contact pose. Called only for explicit
+ * Sit on the visible modern G13 sofa. The entry still has to move inward
+ * into the original strict guard by an ordinary reversible standing sweep. */
+export function modernSeatLateralIntent(localCamera: SeatPoint, bounds: SeatContactBounds): SeatPoint | null {
+  if (sofaSeatLocalPose(localCamera,bounds) || Math.abs(localCamera[1]-1.55)>.10) return null;
+  const width=bounds.xMax-bounds.xMin;
+  if(width<1.35 || width>2.35 || bounds.zMax-bounds.zMin<.55 || bounds.yMax>1.05) return null;
+  const center=(bounds.xMin+bounds.xMax)/2;
+  const seatX=center+(localCamera[0]>=center?1:-1)*width*.22;
+  const lateral=Math.abs(localCamera[0]-seatX);
+  const edgeOverrun=Math.max(0,bounds.xMin-localCamera[0],localCamera[0]-bounds.xMax);
+  if(lateral<=.46 || lateral>.52 || edgeOverrun>.06 || localCamera[2]<bounds.zMax+.34 || localCamera[2]>bounds.zMax+.85) return null;
+  return [seatX,Math.max(1.18,bounds.yMax+.15),bounds.zMin+(bounds.zMax-bounds.zMin)*.61];
+}
+
 /** Horizontal body sweep, excluding only the identified sofa being sat on. */
 export function seatPathClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number) {
   if (Math.abs(from[1] - (floorY + 1.55)) > .10 && Math.abs(to[1] - (floorY + 1.55)) > .10) return false;
@@ -158,14 +173,19 @@ export function chooseModernSeatAutoApproach(
   arms: readonly SeatContactBounds[], toWorld: (pose: SeatPoint) => SeatPoint,
   contactObstacles: readonly WalkCollisionBox[], standingObstacles: readonly WalkCollisionBox[],
   floorY: number, ordinaryWalkClear: (a: SeatPoint,b: SeatPoint)=>boolean,
-  floorAt: (x:number,z:number)=>number,
+  floorAt: (x:number,z:number)=>number, allowLateralIntent = false,
 ): {entry:SeatPoint;waypoint:SeatPoint;clearance:number} | null {
-  const initial=sofaSeatLocalPose(stand,sofa);
+  const strict=sofaSeatLocalPose(stand,sofa);
+  const initial=strict ?? (allowLateralIntent ? modernSeatLateralIntent(stand,sofa) : null);
   // A far/behind-camera click can never initiate an automatic approach.
   if(!initial || initial.some((v,i)=>Math.abs(v-seat[i])>.005))return null;
   const from=toWorld(stand),side=seat[0]>=(sofa.xMin+sofa.xMax)/2?1:-1;
   let best:{entry:SeatPoint;waypoint:SeatPoint;clearance:number;distance:number}|null=null;
-  for(const outward of [0,.02,.04,.06,.08,.10,.14,.18])for(const dz of [0,.03,.06,.10,.14,-.03,-.06]){
+  // Lateral intent must move inward to a strict same-cushion entry. It
+  // cannot initiate either contact leg directly. Strict initial poses retain
+  // their existing outward search, including the prior camera behavior.
+  const lateralOffsets = strict ? [0,.02,.04,.06,.08,.10,.14,.18] : [-.02,-.04,-.06,-.08,-.10,-.12];
+  for(const outward of lateralOffsets)for(const dz of [0,.03,.06,.10,.14,-.03,-.06]){
     if(Math.hypot(outward,dz)<1e-5 || Math.hypot(outward,dz)>SEAT_AUTO_APPROACH_MAX_M)continue;
     const entryLocal:SeatPoint=[stand[0]+side*outward,stand[1],stand[2]+dz];
     const sameSeat=sofaSeatLocalPose(entryLocal,sofa);

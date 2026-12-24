@@ -3,7 +3,7 @@ import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
 import { g13DarkLinenRequested, g13LinenRequested } from '../three/g13ScannedLinen';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
+import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
@@ -1398,7 +1398,10 @@ export function ThreeLowerGfViewer({
       });
       const local = sofa.worldToLocal(camera.position.clone()).toArray();
       const sofaBounds = {xMin:bounds.min.x,xMax:bounds.max.x,zMin:bounds.min.z,zMax:bounds.max.z,yMax:bounds.max.y};
-      const seat = bounds.isEmpty() ? null : sofaSeatLocalPose(local, sofaBounds);
+      const strictSeat = bounds.isEmpty() ? null : sofaSeatLocalPose(local, sofaBounds);
+      const lateralIntent = !strictSeat && !bounds.isEmpty() && sofa.userData.provisionalModernSofa === true
+        ? modernSeatLateralIntent(local,sofaBounds) : null;
+      const seat = strictSeat ?? lateralIntent;
       if (!seat) { showHint('Move close to the front of either sofa cushion to sit.'); return; }
       const toWorld = (pose: readonly [number,number,number]) =>
         sofa.localToWorld(new THREE.Vector3().fromArray(pose)).toArray();
@@ -1411,7 +1414,7 @@ export function ThreeLowerGfViewer({
       const from = camera.position.toArray();
       let waypoint: [number,number,number] | null = null;
       let entry: [number,number,number] | null = null;
-      const directClear = seatPathClear(from,p,obstacles,floor) && seatPathClear(p,from,obstacles,floor);
+      const directClear = !!strictSeat && seatPathClear(from,p,obstacles,floor) && seatPathClear(p,from,obstacles,floor);
       if (!directClear && sofa.userData.provisionalModernSofa === true) {
         const localBounds = (name:string): SeatContactBounds | null => {
           const mesh=sofa.getObjectByName(name);
@@ -1425,14 +1428,14 @@ export function ThreeLowerGfViewer({
         const cushion=localBounds(seat[0]>=0?'Sofa_Seat_R':'Sofa_Seat_L');
         const leftArm=localBounds('Sofa_Arm_L'),rightArm=localBounds('Sofa_Arm_R');
         if(cushion&&leftArm&&rightArm){
-          const arc=chooseModernSeatContactArc(local,seat,sofaBounds,cushion,[leftArm,rightArm],toWorld,obstacles,floor);
+          const arc=strictSeat ? chooseModernSeatContactArc(local,seat,sofaBounds,cushion,[leftArm,rightArm],toWorld,obstacles,floor) : null;
           if(arc){
             const candidate=toWorld(arc.waypoint);
             if(Math.abs(lowerGfFloorYAt(candidate[0],candidate[2])-floor)<=.01)waypoint=candidate;
           }
           if(!waypoint){
             const approach=chooseModernSeatAutoApproach(local,seat,sofaBounds,cushion,[leftArm,rightArm],toWorld,
-              obstacles,seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt);
+              obstacles,seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt,!!lateralIntent);
             if(approach){entry=toWorld(approach.entry);waypoint=toWorld(approach.waypoint);}
           }
         }
@@ -1466,6 +1469,10 @@ export function ThreeLowerGfViewer({
       const beginContact=()=>{
         if(entry&&!robustStandingEntry(camera.position.toArray(),floor)){abortStanding();return;}
         if(!canUseG13Seat(currentPreset,fp,measureModeRef.current,inspectModeRef.current)){abortStanding();return;}
+        if(lateralIntent){
+          const currentEntry=sofaSeatLocalPose(sofa.worldToLocal(camera.position.clone()).toArray(),sofaBounds);
+          if(!isObjectVisible(sofa)||!currentEntry||currentEntry.some((v,i)=>Math.abs(v-seat[i])>.005)){abortStanding();return;}
+        }
         const current=camera.position.toArray();
         if(waypoint){
           if(!robustContactLegClear(current,waypoint,floor,false)||!robustContactLegClear(waypoint,p,floor,true)){
