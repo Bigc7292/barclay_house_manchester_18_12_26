@@ -79,9 +79,10 @@ export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: 
       float facingCanal = upright * smoothstep(0.56, 0.88, -vRearNormal.z);
       vec3 render = diffuseColor.rgb;
       float renderLuma = dot(render, vec3(0.2126, 0.7152, 0.0722));
-      // Preserve local tonal contrast and texture; take the warm cast off the gray render.
-      vec3 grayRender = mix(render, vec3(renderLuma), 0.65) * vec3(0.85, 0.87, 0.89);
+      // Preserve local tonal contrast and texture; soften (not strip) the warm
+      // cast so the canal casing sits with the warm stone-grey render tint.
+      vec3 grayRender = mix(render, vec3(renderLuma), 0.35) * vec3(0.89, 0.87, 0.84);
       diffuseColor.rgb = mix(render, grayRender, facingCanal);` : ''}`);
   };
-  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v2-canal' : 'barclay-rear-render-v2';
+  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v3-canal' : 'barclay-rear-render-v3';
 }

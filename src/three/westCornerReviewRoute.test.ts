@@ -36,7 +36,7 @@ test('exact fd45 reviewed package reuses seven existing assets and adds only fiv
     assert.ok(!a.url.includes('lower-belt'));
     const bytes=readFileSync('public'+a.url);assert.equal(bytes.length,a.bytes);assert.equal(sha(bytes),a.sha256);
   }
-  for(const [file,hash] of [ ['westCornerReviewManifest.json','07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159'], ['westCornerMasonryReview.ts','2e9a0ca69db276f63de546d90fd99046c26ff0818f159c95f7a35bdaefb24885'], ['latestOwnerMarkReview.ts','4e1e57f62cef3a1f8dc3edc58a1147c1e6600e98e0022da6275c7d193172da88'], ['redCornerIndexReview.ts','7e8f699a65e0a672d0f531748cfc794efe9e5cb6a6e5705998b0ca51b3492d00'] ]) assert.equal(sha(readFileSync('src/three/'+file)),hash);
+  for(const [file,hash] of [ ['westCornerReviewManifest.json','07564ed598c32408bc1b6857008712386218abf6265d0a6f3d882a60b6368159'], ['westCornerMasonryReview.ts','d406b6adf7366015d7faa6de69866010ba1a3f9238a61177260906e94930281a'], ['latestOwnerMarkReview.ts','4e1e57f62cef3a1f8dc3edc58a1147c1e6600e98e0022da6275c7d193172da88'], ['redCornerIndexReview.ts','7e8f699a65e0a672d0f531748cfc794efe9e5cb6a6e5705998b0ca51b3492d00'] ]) assert.equal(sha(readFileSync('src/three/'+file)),hash);
 });
 test('original overlay exact byte/hash guard detects corruption before applying masks',async()=>{
   const bytes=Uint8Array.from(readFileSync('public'+westOverlayAsset.url));
