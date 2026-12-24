@@ -4,9 +4,12 @@ import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/b
 
 // Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
 export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
-export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v3-packed.glb';
+// Versioned Maps parity bake of Building 71484c1 (scripts/maps-parity-bake.mjs,
+// generated in prepare-map). Original native-scene-v3-packed.glb stays in repo
+// as rollback; ?canonicalOriginal selects the legacy asset below.
+export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
 export function canonicalNativeAssetForSearch(search:string){
-  return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22511836,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
+  return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22517428,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
 }
 export const nativeAsset = '/hybrid/heritage-depth.glb';
 export const footprint = BARCLAY_FOOTPRINT_XZ.map(([x,z])=>{

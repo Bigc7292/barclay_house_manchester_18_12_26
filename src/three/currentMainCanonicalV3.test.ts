@@ -26,9 +26,9 @@ test('canonical Building assembles exactly seven V3 add-ins, including four comp
 });
 
 test('canonical native asset is the exact V3 pack and approved material is limited to the four carvings',()=>{
-  assert.equal(canonical.bytes,22511836);
+  assert.equal(canonical.bytes,22517428);
   assert.equal(raw.length,canonical.bytes);
-  assert.equal(sha(raw),'6910f02cff4c4cc11f48f7397b20565db26cd0ba5b07e37664b50d7eee1e9e03');
+  assert.equal(sha(raw),'dd6e5eea3ccf3f5acaa354ce59d86c0e1b2254e7833e2be340797011ec7caea1');
   const doc=JSON.parse(raw.subarray(20,20+raw.readUInt32LE(12)).toString('utf8'));
   assert.equal(doc.materials[17].normalTexture,undefined);
   assert.equal(doc.materials[17].pbrMetallicRoughness.baseColorTexture.index,1);
