@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useInteriorPlanDialog } from '../utils/interiorPlanDialog';
 import { FileText, Layers, MapPin, X } from 'lucide-react';
 import {
   LOWER_GF_PRESETS,
@@ -30,9 +31,13 @@ export function LowerGfPlanModal({
     .map((k) => LOWER_GF_PRESETS[k])
     .filter((p) => Boolean(p.planPinPct));
 
+  const dialogRef = useInteriorPlanDialog(onClose);
+
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-2 sm:p-5"
+    <dialog
+      ref={dialogRef}
+      data-interior-plan-dialog
+      className="fixed inset-0 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-transparent p-2 text-zinc-100 backdrop:bg-black/80 sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-label="Lower Ground Floor 2D Plan & CAD Drawing"
@@ -54,7 +59,7 @@ export function LowerGfPlanModal({
               <button
                 type="button"
                 onClick={() => setTab('plan2d')}
-                className={`flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
+                className={`flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                   tab === 'plan2d'
                     ? 'bg-amber-500 text-zinc-950'
                     : 'text-zinc-300 hover:text-white'
@@ -66,7 +71,7 @@ export function LowerGfPlanModal({
               <button
                 type="button"
                 onClick={() => setTab('cad')}
-                className={`flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
+                className={`flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
                   tab === 'cad'
                     ? 'bg-amber-500 text-zinc-950'
                     : 'text-zinc-300 hover:text-white'
@@ -80,7 +85,7 @@ export function LowerGfPlanModal({
             <button
               type="button"
               onClick={onToggleWallTypes}
-              className={`hidden items-center gap-1 border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition sm:flex ${
+              className={`hidden min-h-[44px] items-center gap-1 border px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition sm:flex ${
                 showWallTypes
                   ? 'border-amber-400 bg-amber-500/20 text-amber-200'
                   : 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white'
@@ -94,7 +99,8 @@ export function LowerGfPlanModal({
               type="button"
               onClick={onClose}
               aria-label="Close floor plan"
-              className="flex h-7 w-7 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white"
+              data-plan-dialog-close
+              className="flex h-11 w-11 shrink-0 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -164,9 +170,19 @@ export function LowerGfPlanModal({
           ) : (
             <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
               <div className="min-h-[420px] overflow-hidden border border-zinc-800 bg-zinc-900">
+                <a
+                  href="/assets/aistudio/12_982-4001-A-PROPOSED_LOWER_GF_PLAN-A1_2bcc0e7b.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  className="flex min-h-[44px] w-fit items-center px-3 text-xs text-amber-200 underline focus-visible:outline focus-visible:outline-amber-400"
+                >
+                  Open architect CAD PDF in new tab
+                </a>
                 <iframe
                   title="Howard & Seddon Proposed Lower Ground Floor Plan CAD PDF"
                   src="/assets/aistudio/12_982-4001-A-PROPOSED_LOWER_GF_PLAN-A1_2bcc0e7b.pdf"
+                  loading="lazy"
+                  tabIndex={-1}
                   className="h-[62vh] w-full border-0 bg-white"
                 />
               </div>
@@ -217,6 +233,6 @@ export function LowerGfPlanModal({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

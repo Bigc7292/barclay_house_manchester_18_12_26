@@ -143,13 +143,15 @@ export function InternalSpacesDrawer({
         key={vp.id}
         type="button"
         onClick={() => handleSelectViewpoint(vp)}
-        className={`group flex min-h-10 items-center justify-between gap-2 border px-2.5 py-2 text-left transition ${
+        title={vp.label}
+        aria-label={vp.label}
+        className={`group flex min-h-[44px] min-w-0 flex-col items-start justify-center gap-0.5 border px-2 py-2 text-left transition sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:px-2.5 ${
           active
             ? 'border-amber-400 bg-amber-500/18 text-white'
             : 'border-zinc-800 bg-zinc-900/75 text-zinc-200 hover:border-zinc-600 hover:bg-zinc-900 hover:text-white'
         }`}
       >
-        <div className="flex min-w-0 items-center gap-2">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           {isOrbit ? (
             <Compass
               className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-amber-300' : 'text-zinc-400 group-hover:text-zinc-200'}`}
@@ -159,9 +161,9 @@ export function InternalSpacesDrawer({
               className={`h-3.5 w-3.5 shrink-0 ${active ? 'text-teal-300' : 'text-zinc-400 group-hover:text-teal-300'}`}
             />
           )}
-          <span className="truncate text-xs font-medium">{vp.shortLabel}</span>
+          <span className="min-w-0 break-words text-xs font-medium leading-snug">{vp.shortLabel}</span>
         </div>
-        <span className="shrink-0 font-mono text-[10px] text-zinc-400 tabular-nums">
+        <span className="pl-[20px] font-mono text-[10px] leading-tight text-zinc-400 tabular-nums sm:shrink-0 sm:pl-0">
           {isOrbit ? 'Orbit' : vp.elevationLabel ? vp.elevationLabel : 'Walk'}
         </span>
       </button>

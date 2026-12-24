@@ -1600,9 +1600,9 @@ export default function App() {
                   open or closed.
                 </p>
                 <p>
-                  <strong className="text-white">Sourced:</strong> 63 m² average, ground floor, 2
-                  bedrooms + separate living. Floor-to-floor GF→1st 3.663 m (Howard &amp; Seddon
-                  E05, 128804/FO/2020).
+                  <strong className="text-white">Model reference:</strong> Approximate 63 m², ground floor,
+                  2 bedrooms + separate living. Model floor-to-floor 3.663 m; apartment measurements
+                  are not independently verified.
                 </p>
                 <p className="text-zinc-400">
                   Layout scaled from Rightmove Apt 02/03 marketing floor plan (approximate, no
@@ -1610,7 +1610,7 @@ export default function App() {
                 </p>
                 <div className="pt-1">
                   <div className="mb-1.5 text-[11px] font-medium text-zinc-400">
-                    Floor Plan (Click to Open Interactive CAD Sheet)
+                    Floor Plan (Click to Open Room Schematic)
                   </div>
                   <button
                     type="button"
