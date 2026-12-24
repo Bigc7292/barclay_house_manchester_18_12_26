@@ -57,6 +57,7 @@ export function coffeeMetricUv(geo: THREE.BufferGeometry, w: number, h: number, 
   if (!uv || geo.index || geo.groups.length !== 6) return false;
   const sizes = [[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
   for (const group of geo.groups) {
+    if (group.materialIndex === undefined) return false;
     const dims = sizes[group.materialIndex];
     if (!dims) return false;
     for (let i=group.start; i<group.start+group.count; i++) {

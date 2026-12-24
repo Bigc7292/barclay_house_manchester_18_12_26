@@ -32,8 +32,8 @@ test('unchanged authored placement and true rug contact exactly once',()=>{
   const table=LOWER_GF_FURNITURE.find(f=>f.id==='g13_ctable')!, rug=LOWER_GF_FURNITURE.find(f=>f.id==='g13_rug')!;
   assert.deepEqual(table.position,[-8.65,-.7,-.55]);assert.equal(table.rotY,rug.rotY);assert.ok(!table.collidable);
   const root=new THREE.Group(), outer=new THREE.Group(), receiver=new THREE.Group();
-  outer.name='Furn_g13_ctable';outer.position.set(...table.position);outer.rotation.y=table.rotY;
-  receiver.name='Furn_g13_rug';receiver.position.set(...rug.position);receiver.rotation.y=rug.rotY;receiver.scale.set(...rug.scale!);
+  outer.name='Furn_g13_ctable';outer.position.set(table.position[0],table.position[1],table.position[2]);outer.rotation.y=table.rotY;
+  receiver.name='Furn_g13_rug';receiver.position.set(rug.position[0],rug.position[1],rug.position[2]);receiver.rotation.y=rug.rotY;receiver.scale.set(rug.scale![0],rug.scale![1],rug.scale![2]);
   const slab=new THREE.Mesh(new THREE.BoxGeometry(1,.014,1),new THREE.MeshBasicMaterial());slab.position.y=.008;receiver.add(slab);
   const p=makeG13CoffeeStyle();outer.add(p.group);root.add(receiver,outer);root.updateMatrixWorld(true);
   close(groundG13VisibleBase(outer,receiver)!, .015);

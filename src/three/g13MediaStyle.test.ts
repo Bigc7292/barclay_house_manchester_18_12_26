@@ -52,7 +52,7 @@ test('exact grounded cabinet envelope, metric wood, structural clips and current
   assert.equal(wood.color.getHex(),0xffffff);
   const f=LOWER_GF_FURNITURE.find(x=>x.id==='g13_tv')!;
   assert.deepEqual(f.position,[-8.45,-.7,1.549]);close(Math.abs(f.rotY),Math.PI);assert.equal(f.collidable,true);
-  p.group.position.set(...f.position);p.group.rotation.y=f.rotY;
+  p.group.position.set(f.position[0],f.position[1],f.position[2]);p.group.rotation.y=f.rotY;
   const world=new THREE.Box3().setFromObject(p.group);
   close(world.min.y,-.7);close(world.max.y,-.7+h);
   close((1.85-.132/2)-world.max.z,.015);
