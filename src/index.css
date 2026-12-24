@@ -62,3 +62,52 @@ gmp-map-3d {
     bottom: max(4rem, var(--two-bed-dock-clearance, 0px));
   }
 }
+
+/* Independent Lower GF canary, never applies to Building, Maps or typical two-bed. */
+[data-lower-gf-dock-layout="true"] > .lower-gf-dock-viewport {
+  bottom: calc(2.25rem + env(safe-area-inset-bottom, 0px));
+  padding-left: max(.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(.75rem, env(safe-area-inset-right, 0px));
+}
+[data-lower-gf-dock-layout="true"] .two-bed-dock-compact {
+  max-width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+[data-lower-gf-walk="true"] .lower-gf-walk-controls {
+  bottom: max(11rem, var(--lower-gf-dock-clearance, 0px));
+  left: max(.75rem, env(safe-area-inset-left, 0px));
+}
+@media (min-width: 768px) {
+  [data-lower-gf-dock-layout="true"] > .lower-gf-dock-viewport {
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+  [data-lower-gf-walk="true"] .lower-gf-walk-controls {
+    bottom: max(12rem, var(--lower-gf-dock-clearance, 0px));
+    left: max(1.25rem, env(safe-area-inset-left, 0px));
+  }
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 480px) {
+  [data-lower-gf-dock-layout="true"] .two-bed-dock-expanded {
+    max-height: min(42dvh, 19rem);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  [data-lower-gf-dock-layout="true"] .two-bed-dock-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: rgb(9 9 11 / .98);
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  [data-lower-gf-dock-layout="true"] .two-bed-dock-expanded {
+    max-height: 6rem;
+  }
+  [data-lower-gf-walk="true"] .lower-gf-walk-controls {
+    bottom: max(4rem, var(--lower-gf-dock-clearance, 0px));
+  }
+}
