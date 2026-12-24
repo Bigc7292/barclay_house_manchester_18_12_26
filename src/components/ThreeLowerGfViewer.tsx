@@ -1,4 +1,7 @@
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
+import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
+import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
+import {withDeferredMirrorRefresh} from '../three/mirrorPass';
 import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
@@ -227,6 +230,7 @@ export function ThreeLowerGfViewer({
     toggleNearestDoor: () => void;
     cycleActiveTv: () => void;
     toggleSeat: () => void;
+  jumpToSeat: () => void;
     toggleWardrobe: (side:WardrobeSide) => void;
     exitSeatForTool: () => void;
     selectLocalTvAudio: (file: File) => void;
@@ -325,6 +329,11 @@ export function ThreeLowerGfViewer({
       let animFrameFly = 0;
       let swTimerId = 0;
       let renderBusy = false;
+      let frameStarted = false;
+      const overviewMirrorTrial = new URLSearchParams(window.location.search).get('lgfOrbitPerf')==='1';
+      let lastOrbitChangeAt=-Infinity,mirrorRefreshTimer=0;
+      let firstDrawComplete=false;
+      const coalesceQueuedFrames = releasedInteriorFeature(window.location.search,'lgfRenderCoalesce') || new URLSearchParams(window.location.search).get('lgfRenderCoalesce')==='1';
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
@@ -661,7 +670,16 @@ export function ThreeLowerGfViewer({
       );
 
       measureTool.group.visible = !hudHiddenRef.current;
-      renderer.render(scene, camera);
+      // The dollhouse mirrors are tiny; retain existing reflection textures
+      // only while the orbit camera is actively moving. Restore a complete
+      // reflection pass as soon as movement settles; walk views unchanged.
+      const deferMirrors=overviewMirrorTrial&&firstDrawComplete&&isOverview&&!fp&&!flying&&now-lastOrbitChangeAt<140;
+      withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera));
+      firstDrawComplete=true;
+      if(deferMirrors){
+        if(mirrorRefreshTimer)window.clearTimeout(mirrorRefreshTimer);
+        mirrorRefreshTimer=window.setTimeout(()=>{mirrorRefreshTimer=0;requestRender();},Math.max(1,145-(performance.now()-lastOrbitChangeAt)));
+      }
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -688,15 +706,17 @@ export function ThreeLowerGfViewer({
     const scheduleRenderFrame = (continuing: boolean) => {
       if (disposed || !sceneReady) return;
       if (renderBusy) {
-        renderDirty = true;
+        // Every mutation before the queued RAF is already seen by that draw.
+        // Keep all invalidations during rendering and software GPU completion.
+        if(!coalesceQueuedFrames||frameStarted)renderDirty = true;
         return;
       }
-      renderBusy = true;
+      renderBusy = true;frameStarted=false;
       if (!continuing && !loopActive) {
         prevTime = performance.now();
       }
       rafId = requestAnimationFrame((now) => {
-        rafId = 0;
+        rafId = 0;frameStarted=true;
         if (disposed) {
           renderBusy = false;
           loopActive = false;
@@ -734,7 +754,8 @@ export function ThreeLowerGfViewer({
       scheduleRenderFrame(false);
     };
 
-    controls.addEventListener('change', requestRender);
+    const onOrbitChange=()=>{lastOrbitChangeAt=performance.now();requestRender();};
+    controls.addEventListener('change', onOrbitChange);
 
     const lgfLightingProfiles: Record<
       TimeOfDayKey,
@@ -1324,7 +1345,7 @@ export function ThreeLowerGfViewer({
         if (bb.isEmpty()) continue;
         bb.getSize(size); bb.getCenter(centre);
         if (size.x > 4 || size.z > 4 || size.y > 3) continue;
-        boxes.push({ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
+        boxes.push((sharedInteractions?donorSofaWalkBox(obj):null)??{ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
       }
       furnitureBoxes = boxes;
     };
@@ -1417,7 +1438,7 @@ export function ThreeLowerGfViewer({
         // Only the explicit G13 seating sweeps get the exact authored
         // lower canal masonry OBB. Ordinary Walk boxes/rays are unchanged.
         const preciseWall=seatEnabled&&currentPreset==='g13_lounge' ? g13SeatFirstCanalWallObb(obj) : null;
-        boxes.push(preciseWall??{ id: obj.name, cx: c.x, cz: c.z, hx: size.x / 2, hz: size.z / 2, minY: b.min.y, maxY: b.max.y });
+        boxes.push(preciseWall??(sharedInteractions?donorSofaWalkBox(obj):null)??{ id: obj.name, cx: c.x, cz: c.z, hx: size.x / 2, hz: size.z / 2, minY: b.min.y, maxY: b.max.y });
       }
       return boxes;
     };
@@ -1508,9 +1529,10 @@ export function ThreeLowerGfViewer({
       else seatPhaseFlight(restore,500,
         ()=>seatContactSegmentClear(camera.position.toArray(),restore.p,seatObstacles(),floor),freezeContact,finishStanding);
     };
-    const toggleSeat = () => {
+    const toggleSeat = (allowLoungeApproach = true, jumpToSeat = false) => {
       const unit=lowerGfSeatUnit(currentPreset,sharedInteractions,fp,measureModeRef.current,inspectModeRef.current);
-      if (!seatEnabled || !unit || flying) return;
+      if (!seatEnabled || !unit) return;
+      if(flying){showHint('Wait for the lounge view to finish moving.');return;}
       if (seatPhaseLocal === 'seated') { restoreStanding(); return; }
       if (seatPhaseLocal !== 'standing') return;
       const [fallbackName,donorName]=sofaSlotNames(unit);
@@ -1533,11 +1555,37 @@ export function ThreeLowerGfViewer({
       const lateralIntent = !strictSeat && !bounds.isEmpty() && sofa.userData.provisionalModernSofa === true
         ? modernSeatLateralIntent(local,sofaBounds) : null;
       const seat = strictSeat ?? lateralIntent;
-      if (!seat) { showHint('Move close to the front of either sofa cushion to sit.'); return; }
       const toWorld = (pose: readonly [number,number,number]) =>
         sofa.localToWorld(new THREE.Vector3().fromArray(pose)).toArray();
-      const p = toWorld(seat);
       const floor = lowerGfFloorYAt(camera.position.x, camera.position.z);
+      if(jumpToSeat&&sharedInteractions&&sofa.userData.provisionalModernSofa!==true&&!bounds.isEmpty()){
+        const entry=chooseLoungeSeatEntry(camera.position.toArray(),local,sofaBounds,toWorld,seatObstacles(),seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt);
+        if(!entry){showHint('No safe sofa viewpoint is available right now. Try another cushion or room.');return;}
+        clearSeatInput();camera.position.fromArray(entry);
+        const target=sofa.getWorldPosition(new THREE.Vector3());target.y=floor+1.0;
+        controls.target.copy(target);camera.lookAt(target);syncEulerFromCamera();requestRender();
+        toggleSeat(false);return;
+      }
+      const approachLounge = () => {
+        if(!allowLoungeApproach||!sharedInteractions||sofa.userData.provisionalModernSofa===true||bounds.isEmpty())return false;
+        const from=camera.position.toArray(),route=chooseLoungeSeatRoute(from,local,sofaBounds,toWorld,seatObstacles(),seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt);
+        if(!route?.length)return false;
+        const legClear=(a:readonly[number,number,number],b:readonly[number,number,number])=>loungeStandingLegClear(a,b,seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt);
+        clearSeatInput();updateSeatPhase('sitting');showHint('Moving to the sofa along a clear route…');
+        controls.target.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
+        const stopped=()=>{finishStanding();showHint('Sofa approach is obstructed. Walk a little closer and try again.');};
+        const step=(i:number)=>{
+          if(i===route.length){finishStanding();toggleSeat(false);return;}
+          const p=route[i],a=camera.position.toArray();
+          if(!lowerGfSeatUnit(currentPreset,sharedInteractions,fp,measureModeRef.current,inspectModeRef.current)||!legClear(a,p)){stopped();return;}
+          const forward=new THREE.Vector3().fromArray(sofa.getWorldPosition(new THREE.Vector3()).toArray());forward.y=p[1]-.25;
+          seatPhaseFlight({p,t:forward.toArray(),f:camera.fov},Math.max(250,Math.min(1350,Math.hypot(p[0]-a[0],p[2]-a[2])*650)),
+            ()=>legClear(camera.position.toArray(),p),stopped,()=>step(i+1));
+        };
+        step(0);return true;
+      };
+      if (!seat) { if(!approachLounge())showHint('No clear path from here. Move closer or choose Jump to sofa & sit.'); return; }
+      const p = toWorld(seat);
       if (Math.abs(lowerGfFloorYAt(p[0], p[2]) - floor) > .01) {
         showHint('No clear route to the sofa from here. Try the other cushion.'); return;
       }
@@ -1576,6 +1624,7 @@ export function ThreeLowerGfViewer({
         if(approach)entry=toWorld(approach.entry);
       }
       if(!directClear&&!waypoint&&!entry){
+        if(approachLounge())return;
         showHint(sofa.userData.provisionalModernSofa===true
           ? 'No clear route. Step slightly toward the open outer edge of the cushion, or try the other cushion.'
           : 'No clear route to the sofa from here. Try the other cushion.');
@@ -1871,7 +1920,8 @@ export function ThreeLowerGfViewer({
         if (fp && seatPhaseLocal !== 'sitting' && seatPhaseLocal !== 'rising') interactAt(0, 0, 3.2, true);
       },
       cycleActiveTv,
-      toggleSeat,
+      toggleSeat:()=>toggleSeat(),
+      jumpToSeat:()=>toggleSeat(false,true),
       toggleWardrobe,
       exitSeatForTool,
       selectLocalTvAudio: file => { if (useLocalTv()) localTvAudio.select(file); },
@@ -1927,7 +1977,8 @@ export function ThreeLowerGfViewer({
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
-      controls.removeEventListener('change', requestRender);
+      if(mirrorRefreshTimer)window.clearTimeout(mirrorRefreshTimer);
+      controls.removeEventListener('change', onOrbitChange);
       ro.disconnect();
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
@@ -2297,6 +2348,10 @@ export function ThreeLowerGfViewer({
               {seatPhase === 'seated' ? 'Stand from sofa' : seatPhase === 'sitting' ? 'Sitting...' : seatPhase === 'rising' ? 'Standing...' : 'Sit on sofa'}
             </button>
           ) : undefined}
+          {seatEnabled&&sharedInteractions&&seatPhase==='standing'&&lowerGfSeatUnit(activePreset,sharedInteractions,walkMode,measureMode,inspectMode)&&(
+            <button type="button" aria-label="Jump to sofa and sit" title="Jump to a checked sofa viewing point and sit; not a walking route" onClick={()=>sceneApiRef.current?.jumpToSeat()}
+              className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400">Jump &amp; sit</button>
+          )}
           {localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset))) && (
             <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-zinc-200">
               <label className="flex min-h-[44px] cursor-pointer items-center rounded border border-zinc-600 px-2 focus-within:ring-2 focus-within:ring-cyan-400">

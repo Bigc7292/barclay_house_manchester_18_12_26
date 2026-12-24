@@ -215,7 +215,7 @@ export const LOWER_GF_PRESETS: Record<LowerGfPresetKey, LowerGfPreset> = {
     unit: 'g12',
     label: 'G.12 Lounge & Dining',
     shortLabel: 'Lounge',
-    p: [1.95, 0.85, -0.10], // Clear standing point between console and lounge.
+    p: [1.75, 0.85, 0.40], // Clear capsule after the shared-interaction coffee table move.
     t: [3.05, 0.15, -1.45],
     f: 70,
     floorLevel: '-0.700',
@@ -279,7 +279,7 @@ export const LOWER_GF_PRESETS: Record<LowerGfPresetKey, LowerGfPreset> = {
     unit: 'g11',
     label: 'G.11 Lounge & Dining',
     shortLabel: 'Lounge',
-    p: [6.5, 0.85, -0.6],
+    p: [7.0, 0.85, -0.6], // Clear of the fitted dining chairs; previous position overlapped them.
     t: [8.4, 0.15, -2.0],
     f: 72,
     floorLevel: '-0.700',
