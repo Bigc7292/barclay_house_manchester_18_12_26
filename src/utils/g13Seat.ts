@@ -1,3 +1,4 @@
+import { seatObstacleSnapshot, seatSampledMinimum, seatSweepCandidates, type SeatObstacleSnapshot } from './g13SeatBroadphase';
 import { circleBoxPenetration, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
 export type SeatPhase = 'standing' | 'sitting' | 'seated' | 'rising';
@@ -39,15 +40,15 @@ export function modernSeatLateralIntent(localCamera: SeatPoint, bounds: SeatCont
 }
 
 /** Horizontal body sweep, excluding only the identified sofa being sat on. */
-export function seatPathClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number) {
+export function seatPathClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number, snapshot?:SeatObstacleSnapshot) {
   if (Math.abs(from[1] - (floorY + 1.55)) > .10 && Math.abs(to[1] - (floorY + 1.55)) > .10) return false;
-  return seatHorizontalSweepClear(from, to, obstacles, floorY);
+  return seatHorizontalSweepClear(from, to, obstacles, floorY,snapshot);
 }
 
 // Same collision radius, endpoint checks and swept obstacle test used by the
 // standing-to-seat path. Never used for ordinary camera walking.
-function seatHorizontalSweepClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number) {
-  const near = obstacles.filter(o => (o.maxY === undefined || o.maxY >= floorY + .22) && (o.minY === undefined || o.minY <= floorY + 1.72));
+function seatHorizontalSweepClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number, snapshot?:SeatObstacleSnapshot) {
+  const near = seatSweepCandidates(from,to,obstacles,floorY,.34,snapshot);
   if (near.some(o => circleBoxPenetration(from[0], from[2], .34, o) > .005 || circleBoxPenetration(to[0], to[2], .34, o) > .005)) return false;
   return !walkMoveBlocked(from[0], from[2], to[0] - from[0], to[2] - from[2], near, .34, floorY);
 }
@@ -55,9 +56,9 @@ function seatHorizontalSweepClear(from: SeatPoint, to: SeatPoint, obstacles: rea
 
 /** Second contact-only leg, after a verified explicit seating approach: eye
  * stays at seated height and the full existing .34m non-sofa sweep applies. */
-export function seatContactSegmentClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number) {
+export function seatContactSegmentClear(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number, snapshot?:SeatObstacleSnapshot) {
   if (Math.min(from[1], to[1]) < floorY + 1.12 || Math.max(from[1], to[1]) > floorY + 1.65) return false;
-  return seatHorizontalSweepClear(from, to, obstacles, floorY);
+  return seatHorizontalSweepClear(from, to, obstacles, floorY,snapshot);
 }
 
 export interface SeatContactBounds {
@@ -110,16 +111,10 @@ export function modernSeatContactWaypoint(
 /** Dense conservative lower bound of extra clearance beyond the existing
  * .34m body radius. The signed circle/box distance is 1-Lipschitz, so
  * subtract half the sample spacing instead of trusting a lucky sampled gap. */
-export function seatSegmentExtraClearance(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number) {
-  const near = obstacles.filter(o => (o.maxY === undefined || o.maxY >= floorY + .22) && (o.minY === undefined || o.minY <= floorY + 1.72));
+export function seatSegmentExtraClearance(from: SeatPoint, to: SeatPoint, obstacles: readonly WalkCollisionBox[], floorY: number, snapshot?:SeatObstacleSnapshot) {
   const length = Math.hypot(to[0] - from[0], to[2] - from[2]);
   const steps = Math.max(1, Math.ceil(length / .005));
-  let clearance = Infinity;
-  for (const o of near) for (let i = 0; i <= steps; i++) {
-    const x = from[0] + (to[0] - from[0]) * i / steps;
-    const z = from[2] + (to[2] - from[2]) * i / steps;
-    clearance = Math.min(clearance, -circleBoxPenetration(x, z, .34, o));
-  }
+  const clearance=seatSampledMinimum(from,to,obstacles,floorY,.34,steps,snapshot);
   return clearance - length / steps / 2;
 }
 
@@ -129,10 +124,17 @@ export const SEAT_ARC_MIN_EXTRA_CLEARANCE_M = .02;
  * envelope. All old radius/endpoint/sweep checks stay mandatory both ways;
  * the additional threshold is stricter, not a collision relaxation. */
 export function chooseModernSeatContactArc(
+  stand:SeatPoint,seat:SeatPoint,sofa:SeatContactBounds,cushion:SeatContactBounds,arms:readonly SeatContactBounds[],
+  toWorld:(pose:SeatPoint)=>SeatPoint,obstacles:readonly WalkCollisionBox[],floorY:number,
+): {waypoint:SeatPoint;clearance:number}|null {
+  return chooseModernSeatContactArcSnapshot(stand,seat,sofa,cushion,arms,toWorld,obstacles,floorY,seatObstacleSnapshot(obstacles,floorY),new Map());
+}
+function chooseModernSeatContactArcSnapshot(
   stand: SeatPoint, seat: SeatPoint, sofa: SeatContactBounds,
   cushion: SeatContactBounds, arms: readonly SeatContactBounds[],
   toWorld: (pose: SeatPoint) => SeatPoint, obstacles: readonly WalkCollisionBox[],
-  floorY: number,
+  floorY: number,snapshot:SeatObstacleSnapshot,
+  slideMemo:Map<string,{clear:boolean;clearance?:number}>,
 ): { waypoint: SeatPoint; clearance: number } | null {
   const from = toWorld(stand), to = toWorld(seat);
   let best: { waypoint: SeatPoint; clearance: number; length: number } | null = null;
@@ -141,10 +143,17 @@ export function chooseModernSeatContactArc(
       const waypoint = modernSeatContactWaypoint(stand, seat, sofa, cushion, arms, edge, shift);
       if (!waypoint) continue;
       const mid = toWorld(waypoint);
-      if (!seatPathClear(from, mid, obstacles, floorY) || !seatPathClear(mid, from, obstacles, floorY) ||
-          !seatContactSegmentClear(mid, to, obstacles, floorY) || !seatContactSegmentClear(to, mid, obstacles, floorY)) continue;
-      const clearance = Math.min(seatSegmentExtraClearance(from, mid, obstacles, floorY),
-        seatSegmentExtraClearance(mid, to, obstacles, floorY));
+      if (!seatPathClear(from,mid,obstacles,floorY,snapshot)||!seatPathClear(mid,from,obstacles,floorY,snapshot))continue;
+      // Repeated contact slide options use identical points and immutable
+      // obstacle snapshots during this explicit synchronous search only.
+      // Ordinary Walk and all later runtime revalidation remain fresh.
+      const key=[...mid,...to].map(n=>Object.is(n,-0)?'-0':String(n)).join(',');
+      let slide=slideMemo.get(key);
+      if(!slide){slide={clear:seatContactSegmentClear(mid,to,obstacles,floorY,snapshot)&&seatContactSegmentClear(to,mid,obstacles,floorY,snapshot)};slideMemo.set(key,slide);}
+      if(!slide.clear)continue;
+      const entryClearance=seatSegmentExtraClearance(from,mid,obstacles,floorY,snapshot);
+      if(slide.clearance===undefined)slide.clearance=seatSegmentExtraClearance(mid,to,obstacles,floorY,snapshot);
+      const clearance=Math.min(entryClearance,slide.clearance);
       const length = Math.hypot(mid[0] - from[0], mid[2] - from[2]) + Math.hypot(to[0] - mid[0], to[2] - mid[2]);
       if (clearance < SEAT_ARC_MIN_EXTRA_CLEARANCE_M) continue;
       if (!best || clearance > best.clearance + 1e-6 || (Math.abs(clearance - best.clearance) <= 1e-6 && length < best.length)) best = { waypoint, clearance, length };
@@ -158,13 +167,13 @@ export function chooseModernSeatContactArc(
 export const SEAT_AUTO_APPROACH_MAX_M = .20;
 export function modernSeatApproachLaneClear(
   from: SeatPoint, to: SeatPoint, standingObstacles: readonly WalkCollisionBox[],
-  floorY: number, ordinaryWalkClear: (a: SeatPoint, b: SeatPoint) => boolean,
+  floorY: number, ordinaryWalkClear: (a: SeatPoint, b: SeatPoint) => boolean, snapshot?:SeatObstacleSnapshot,
 ) {
   const distance=Math.hypot(to[0]-from[0],to[2]-from[2]);
   return distance > 1e-5 && distance <= SEAT_AUTO_APPROACH_MAX_M + 1e-6 &&
     Math.abs(from[1]-to[1]) <= .005 &&
     Math.abs(from[1]-(floorY+1.55)) <= .10 && Math.abs(to[1]-(floorY+1.55)) <= .10 &&
-    seatPathClear(from,to,standingObstacles,floorY) && seatPathClear(to,from,standingObstacles,floorY) &&
+    seatPathClear(from,to,standingObstacles,floorY,snapshot) && seatPathClear(to,from,standingObstacles,floorY,snapshot) &&
     ordinaryWalkClear(from,to) && ordinaryWalkClear(to,from);
 }
 
@@ -180,6 +189,8 @@ export function chooseModernSeatAutoApproach(
   // A far/behind-camera click can never initiate an automatic approach.
   if(!initial || initial.some((v,i)=>Math.abs(v-seat[i])>.005))return null;
   const from=toWorld(stand),side=seat[0]>=(sofa.xMin+sofa.xMax)/2?1:-1;
+  const standingSnapshot=seatObstacleSnapshot(standingObstacles,floorY),contactSnapshot=seatObstacleSnapshot(contactObstacles,floorY);
+  const slideMemo=new Map<string,{clear:boolean;clearance?:number}>();
   let best:{entry:SeatPoint;waypoint:SeatPoint;clearance:number;distance:number}|null=null;
   // Lateral intent must move inward to a strict same-cushion entry. It
   // cannot initiate either contact leg directly. Strict initial poses retain
@@ -193,10 +204,10 @@ export function chooseModernSeatAutoApproach(
     const entry=toWorld(entryLocal);
     if(Math.abs(floorAt(entry[0],entry[2])-floorY)>.01 ||
        Math.hypot(entry[0]-from[0],entry[2]-from[2])>SEAT_AUTO_APPROACH_MAX_M+1e-6)continue;
-    const standClearance=seatSegmentExtraClearance(entry,entry,standingObstacles,floorY);
+    const standClearance=seatSegmentExtraClearance(entry,entry,standingObstacles,floorY,standingSnapshot);
     if(standClearance<SEAT_ARC_MIN_EXTRA_CLEARANCE_M || (best && standClearance<best.clearance-1e-6))continue;
-    if(!modernSeatApproachLaneClear(from,entry,standingObstacles,floorY,ordinaryWalkClear))continue;
-    const arc=chooseModernSeatContactArc(entryLocal,seat,sofa,cushion,arms,toWorld,contactObstacles,floorY);
+    if(!modernSeatApproachLaneClear(from,entry,standingObstacles,floorY,ordinaryWalkClear,standingSnapshot))continue;
+    const arc=chooseModernSeatContactArcSnapshot(entryLocal,seat,sofa,cushion,arms,toWorld,contactObstacles,floorY,contactSnapshot,slideMemo);
     if(!arc)continue;
     const waypoint=toWorld(arc.waypoint);
     if(Math.abs(floorAt(waypoint[0],waypoint[2])-floorY)>.01)continue;
