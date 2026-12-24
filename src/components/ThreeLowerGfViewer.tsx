@@ -1244,7 +1244,13 @@ export function ThreeLowerGfViewer({
     };
     const seatObstacles = () => {
       const boxes = wallBoxes.slice();
-      const meshBoxes = resources.collidableMeshes.concat(resources.doors.map(d => d.hitMesh));
+      const meshBoxes = new Set<THREE.Object3D>(resources.collidableMeshes.concat(resources.doors.map(d => d.hitMesh)));
+      // Even furnishings that ordinary Walk ignores (coffee table, plants,
+      // etc.) must not be crossed by the deliberate seat camera transition.
+      resources.root.traverse(obj => {
+        if (!/^(Furn_g13_|AssetSlot_g13_)/.test(obj.name) || isSofaObject(obj)) return;
+        obj.traverse(mesh => { if (mesh instanceof THREE.Mesh) meshBoxes.add(mesh); });
+      });
       for (const obj of meshBoxes) {
         if (isSofaObject(obj) || !isObjectVisible(obj)) continue;
         const b = new THREE.Box3().setFromObject(obj);
