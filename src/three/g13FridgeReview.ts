@@ -160,7 +160,7 @@ export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,c
     syncVisibility();
   };
   const transitionBoxes=()=>compartments.filter(which=>motions[which]!==null).map(which=>{
-    const b=sweep[which];return {id:'g13_'+which+'_sweep',cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,hx:(b.max.x-b.min.x)/2,hz:(b.max.z-b.min.z)/2};
+    const b=sweep[which];return {id:slot.name+'_'+which+'_sweep',cx:(b.min.x+b.max.x)/2,cz:(b.min.z+b.max.z)/2,hx:(b.max.x-b.min.x)/2,hz:(b.max.z-b.min.z)/2};
   });
   const advance=(dt:number,walker:THREE.Vector3|null)=>{
     let changed=false,continuing=false,completed=false;

@@ -1,3 +1,4 @@
+import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
 import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
@@ -14,7 +15,7 @@ import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
 import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
 import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
+import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { g12BedroomPassageRequested, resolveG12WalkClearance } from '../utils/g12BedroomPassage';
@@ -148,8 +149,12 @@ export function ThreeLowerGfViewer({
   const [lampsOn, setLampsOn] = useState<boolean>(false);
   const [mainLightsOn, setMainLightsOn] = useState<boolean>(true);
   const [curtainsOpen, setCurtainsOpen] = useState<boolean>(true);
-  const [fridgeReady,setFridgeReady]=useState(false);
-  const [fridgeOpen,setFridgeOpen]=useState({fridge:false,freezer:false});
+  const sharedInteractions=sharedUnitInteractionsRequested(window.location.search);
+  const [fridgeReadyByUnit,setFridgeReadyByUnit]=useState<Partial<Record<LowerGfInteractionUnit,boolean>>>({});
+  const [fridgeOpenByUnit,setFridgeOpenByUnit]=useState<Partial<Record<LowerGfInteractionUnit,{fridge:boolean;freezer:boolean}>>>({});
+  const kitchenUnit=lowerGfKitchenUnit(activePreset);
+  const fridgeReady=!!(kitchenUnit&&fridgeReadyByUnit[kitchenUnit]);
+  const fridgeOpen=(kitchenUnit&&fridgeOpenByUnit[kitchenUnit])||{fridge:false,freezer:false};
   const fridgeEnabled=g13FridgeRequested(typeof window==='undefined'?'':window.location.search,activePreset)||releasedG13Room(window.location.search,'g13FridgeReview',activePreset);
   const [currentDatum, setCurrentDatum] = useState<'0.000' | '-0.700'>('-0.700');
   const [inspectSpec, setInspectSpec] = useState<InspectSpecResult | null>(null);
@@ -244,7 +249,7 @@ export function ThreeLowerGfViewer({
     setReady(false);
     setSeatPhase('standing');
     setAudioState('empty');
-    setFridgeReady(false);setFridgeOpen({fridge:false,freezer:false});
+    setFridgeReadyByUnit({});setFridgeOpenByUnit({});
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -422,7 +427,8 @@ export function ThreeLowerGfViewer({
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomStyleReview'),
       g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomSoftReview'),
       g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),
-      onG13FridgeReady:()=>setFridgeReady(true),
+      sharedUnitInteractions:sharedInteractions,
+      onUnitFridgeReady:unit=>setFridgeReadyByUnit(old=>({...old,[unit]:true})),
       g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13ShowerReview'),
       isMobile,
       isSoftwareGl,
@@ -625,9 +631,11 @@ export function ThreeLowerGfViewer({
       if (animateCurtains(resources.curtainHandles, cosmeticDt)) {
         keepLooping = true;
       }
-      const fridgeMotion=resources.fridgeHandle.current?.advance(cosmeticDt,fp?camera.position:null);
-      if(fridgeMotion?.completed){furnitureBoxSourceCount=-1;seatObstacleRevision++;}
-      if(fridgeMotion?.continuing)keepLooping=true;
+      for(const handle of Object.values(resources.fridgeHandles)) {
+        const fridgeMotion=handle.advance(cosmeticDt,fp?camera.position:null);
+        if(fridgeMotion.completed){furnitureBoxSourceCount=-1;seatObstacleRevision++;}
+        if(fridgeMotion.continuing)keepLooping=true;
+      }
 
 
       resources.canalNormalTex.offset.x = (now * 0.000018) % 1;
@@ -934,7 +942,7 @@ export function ThreeLowerGfViewer({
 
     const applyPreset = (k: LowerGfPresetKey) => {
       if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
-      if (localAudioEnabled && k !== 'g13_lounge') localTvAudio.clear();
+      if (localAudioEnabled && k !== currentPreset) localTvAudio.clear();
       currentPreset = k;
       syncInteractiveUi();
       const v = LOWER_GF_PRESETS[k];
@@ -1059,7 +1067,7 @@ export function ThreeLowerGfViewer({
       setCurtainsOpen(curtains.length ? curtains.some((c) => c.open) : true);
     };
 
-    const useLocalTv = () => localAudioEnabled && currentPreset === 'g13_lounge' && fp;
+    const useLocalTv = () => localAudioEnabled && (currentPreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(currentPreset))) && fp;
     const localTvAudio = createLocalTvAudio({
       createPlayer: () => new Audio(),
       createUrl: file => URL.createObjectURL(file),
@@ -1069,7 +1077,7 @@ export function ThreeLowerGfViewer({
         setAudioState(state);
         const channel = state === 'playing' ? 'music' : 'off';
         for (const tv of resources.tvHandles) {
-          if (tv.unitId === 'g13' && tv.channel !== channel) applyTvChannelState(tv, channel);
+          if (tv.unitId === lowerGfLoungeUnit(currentPreset) && tv.channel !== channel) applyTvChannelState(tv, channel);
         }
         syncInteractiveUi();
         requestRender();
@@ -1213,7 +1221,7 @@ export function ThreeLowerGfViewer({
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
           resources.tvHandles[0];
         if (tv) {
-          if (useLocalTv() && tv.unitId === 'g13') { toggleLocalTvAudio(); return true; }
+          if (useLocalTv() && tv.unitId === lowerGfLoungeUnit(currentPreset)) { toggleLocalTvAudio(); return true; }
           const nextCh = nextTvChannel(tv.channel);
           applyTvChannelState(tv, nextCh);
           syncInteractiveUi();
@@ -1303,12 +1311,13 @@ export function ThreeLowerGfViewer({
       furnitureBoxes = boxes;
     };
     const toggleFridge=(which:G13Compartment)=>{
-      const h=resources.fridgeHandle.current;
-      if(!h||currentPreset!=='g13_kitchen'||measureModeRef.current||inspectModeRef.current)return;
+      const unit=lowerGfKitchenUnit(currentPreset);
+      const h=unit&&resources.fridgeHandles[unit];
+      if(!h||!unit||measureModeRef.current||inspectModeRef.current)return;
       if(fp&&!h.sweepClear(which,camera.position,.36)){showHint('Step back from the appliance before moving its door');return;}
       h.setOpen(which,!h.open[which]);
       furnitureBoxSourceCount=-1;seatObstacleRevision++;
-      setFridgeOpen({...h.open});requestRender();
+      setFridgeOpenByUnit(old=>({...old,[unit]:{...h.open}}));requestRender();
       showHint(which==='fridge'?(h.open.fridge?'Fridge opened':'Fridge closed'):(h.open.freezer?'Freezer opened':'Freezer closed'));
     };
     const g12PassageReview = g12BedroomPassageRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g12BedroomPassageReview');
@@ -1318,7 +1327,7 @@ export function ThreeLowerGfViewer({
       const clearance = resolveG12WalkClearance(g12PassageReview,currentPreset,x,z,dx,dz);
       if (walkMoveBlocked(x, z, dx, dz, wallBoxes, clearance.wallRadius, floorY0)) return true;
       if (walkMoveBlocked(x, z, dx, dz, furnitureBoxes, clearance.furnitureRadius, floorY0)) return true;
-      const fridgeSweep=resources.fridgeHandle.current?.transitionBoxes();
+      const fridgeSweep=Object.values(resources.fridgeHandles).flatMap(h=>h.transitionBoxes());
       if(fridgeSweep?.length&&walkMoveBlocked(x,z,dx,dz,fridgeSweep,.36,floorY0))return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
@@ -1361,8 +1370,10 @@ export function ThreeLowerGfViewer({
       updateSeatPhase('standing');
     };
     const isSofaObject = (obj: THREE.Object3D) => {
+      const unit=lowerGfLoungeUnit(currentPreset);if(!unit)return false;
+      const names=sofaSlotNames(unit);
       for (let o: THREE.Object3D | null = obj; o; o = o.parent) {
-        if (o.name === 'Furn_g13_sofa' || o.name === 'AssetSlot_g13_sofa') return true;
+        if (names.some(name=>name===o!.name)) return true;
       }
       return false;
     };
@@ -1372,7 +1383,8 @@ export function ThreeLowerGfViewer({
       // Even furnishings that ordinary Walk ignores (coffee table, plants,
       // etc.) must not be crossed by the deliberate seat camera transition.
       resources.root.traverse(obj => {
-        if (!/^(Furn_g13_|AssetSlot_g13_)/.test(obj.name) || (!includeSofa && isSofaObject(obj))) return;
+        const unit=lowerGfLoungeUnit(currentPreset);
+        if (!unit||!(obj.name.startsWith('Furn_'+unit+'_')||obj.name.startsWith('AssetSlot_'+unit+'_')) || (!includeSofa && isSofaObject(obj))) return;
         obj.traverse(mesh => { if (mesh instanceof THREE.Mesh) meshBoxes.add(mesh); });
       });
       for (const obj of meshBoxes) {
@@ -1477,11 +1489,13 @@ export function ThreeLowerGfViewer({
         ()=>seatContactSegmentClear(camera.position.toArray(),restore.p,seatObstacles(),floor),freezeContact,finishStanding);
     };
     const toggleSeat = () => {
-      if (!seatEnabled || !canUseG13Seat(currentPreset, fp, measureModeRef.current, inspectModeRef.current) || flying) return;
+      const unit=lowerGfSeatUnit(currentPreset,sharedInteractions,fp,measureModeRef.current,inspectModeRef.current);
+      if (!seatEnabled || !unit || flying) return;
       if (seatPhaseLocal === 'seated') { restoreStanding(); return; }
       if (seatPhaseLocal !== 'standing') return;
-      const fallback = scene.getObjectByName('Furn_g13_sofa');
-      const donor = scene.getObjectByName('AssetSlot_g13_sofa');
+      const [fallbackName,donorName]=sofaSlotNames(unit);
+      const fallback = scene.getObjectByName(fallbackName);
+      const donor = scene.getObjectByName(donorName);
       const sofa = fallback && isObjectVisible(fallback) ? fallback : donor;
       if (!sofa || !isObjectVisible(sofa)) { showHint('Sofa is still loading. Try again shortly.'); return; }
       scene.updateMatrixWorld(true);
@@ -1565,7 +1579,7 @@ export function ThreeLowerGfViewer({
       };
       const beginContact=()=>{
         if(entry&&!robustStandingEntry(camera.position.toArray(),floor)){abortStanding();return;}
-        if(!canUseG13Seat(currentPreset,fp,measureModeRef.current,inspectModeRef.current)){abortStanding();return;}
+        if(!lowerGfSeatUnit(currentPreset,sharedInteractions,fp,measureModeRef.current,inspectModeRef.current)){abortStanding();return;}
         if(lateralIntent){
           const currentEntry=sofaSeatLocalPose(sofa.worldToLocal(camera.position.clone()).toArray(),sofaBounds);
           if(!isObjectVisible(sofa)||!currentEntry||currentEntry.some((v,i)=>Math.abs(v-seat[i])>.005)){abortStanding();return;}
@@ -2231,7 +2245,7 @@ export function ThreeLowerGfViewer({
           onToggleLamps={() => sceneApiRef.current?.toggleActiveLamps()}
           onToggleMainLights={() => sceneApiRef.current?.toggleMainLights()}
           onToggleCurtains={() => sceneApiRef.current?.toggleCurtains()}
-          tvLocalAudioLabel={localAudioEnabled && walkMode && activePreset === 'g13_lounge'
+          tvLocalAudioLabel={localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset)))
             ? audioState === 'playing' ? 'Music On' : audioState === 'starting' ? 'Starting...' : 'Music Off'
             : undefined}
           extraControl={<>{wardrobeAvailable && wardrobeEnabled && activePreset === 'g13_bed1' && (['left','right'] as const).map(side=>(
@@ -2241,14 +2255,14 @@ export function ThreeLowerGfViewer({
               {wardrobeOpen[side]?'Close':'Open'} {side} wardrobe
             </button>
           ))}
-{fridgeEnabled&&activePreset==='g13_kitchen'&&(['fridge','freezer'] as const).map(which=><button
+{kitchenUnit&&(kitchenUnit==='g13'?fridgeEnabled:sharedInteractions)&&(['fridge','freezer'] as const).map(which=><button
             key={which} type="button" disabled={!fridgeReady}
             aria-pressed={fridgeOpen[which]}
             aria-label={fridgeOpen[which]?'Close '+which:'Open '+which}
             onClick={()=>sceneApiRef.current?.toggleFridge(which)}
             className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50">
             {fridgeOpen[which]?'Close ':'Open '}{which}
-          </button>)}{seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
+          </button>)}{seatEnabled && lowerGfSeatUnit(activePreset,sharedInteractions,walkMode,measureMode,inspectMode) ? (
             <button type="button"
               aria-label={seatPhase === 'seated' ? 'Stand from sofa' : 'Sit on sofa'}
               disabled={seatPhase === 'sitting' || seatPhase === 'rising'}
@@ -2257,7 +2271,7 @@ export function ThreeLowerGfViewer({
               {seatPhase === 'seated' ? 'Stand from sofa' : seatPhase === 'sitting' ? 'Sitting...' : seatPhase === 'rising' ? 'Standing...' : 'Sit on sofa'}
             </button>
           ) : undefined}
-          {localAudioEnabled && walkMode && activePreset === 'g13_lounge' && (
+          {localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset))) && (
             <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-zinc-200">
               <label className="flex min-h-[44px] cursor-pointer items-center rounded border border-zinc-600 px-2 focus-within:ring-2 focus-within:ring-cyan-400">
                 Choose local audio

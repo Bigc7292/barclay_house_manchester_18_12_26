@@ -1,3 +1,4 @@
+import type {LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {makeG12WallSconce} from './g12WallSconce';
 import {blueG13DonorSofa} from './g13BlueDonorSofa';
 import {makeG13Wardrobe,useG13Wardrobe,type WardrobeLeaf} from './g13Wardrobe';
@@ -82,6 +83,7 @@ export interface LowerGfSceneResources {
   lampHandles: InteractiveLampHandle[];
   curtainHandles: InteractiveCurtainHandle[];
   fridgeHandle: {current:G13FridgeHandle|null};
+  fridgeHandles: Partial<Record<LowerGfInteractionUnit,G13FridgeHandle>>;
   streetTex: THREE.Texture;
   pointLights: THREE.PointLight[];
   exteriorLights: THREE.PointLight[];
@@ -122,6 +124,8 @@ export function buildLowerGfScene(options: {
   g13BedroomSoftReview?: boolean;
   g13FridgeReview?: boolean;
   onG13FridgeReady?: () => void;
+  sharedUnitInteractions?: boolean;
+  onUnitFridgeReady?: (unit:LowerGfInteractionUnit) => void;
   g13ShowerReview?: boolean;
 }): LowerGfSceneResources {
   const {
@@ -149,6 +153,8 @@ export function buildLowerGfScene(options: {
     g13BedroomSoftReview = false,
     g13FridgeReview = false,
     onG13FridgeReady,
+    sharedUnitInteractions=false,
+    onUnitFridgeReady,
     g13ShowerReview = false,
   } = options;
   const root = new THREE.Group();
@@ -790,6 +796,7 @@ export function buildLowerGfScene(options: {
   const lampHandles: InteractiveLampHandle[] = [];
   const curtainHandles: InteractiveCurtainHandle[] = [];
   const fridgeHandle: {current:G13FridgeHandle|null} = {current:null};
+  const fridgeHandles: Partial<Record<LowerGfInteractionUnit,G13FridgeHandle>> = {};
   const pointLights: THREE.PointLight[] = [];
   const exteriorLights: THREE.PointLight[] = [];
   const backdropMaterials: THREE.MeshBasicMaterial[] = [];
@@ -2773,7 +2780,14 @@ export function buildLowerGfScene(options: {
     }
   };
 
-  for (const furn of LOWER_GF_FURNITURE) {
+  for (const originalFurniture of LOWER_GF_FURNITURE) {
+    // Test-only seating clearance. Preserve the same donor and move away from
+    // G12 bedroom opening / G11 sofa; no other furniture is repositioned.
+    const reviewPosition = sharedUnitInteractions
+      ? originalFurniture.id==='g12_ctable' ? [2.511,-.7,-.490] as const
+        : originalFurniture.id==='g11_ctable' ? [7.590,-.7,-1.902] as const : null
+      : null;
+    const furn=reviewPosition?{...originalFurniture,position:reviewPosition}:originalFurniture;
     if (useG13Shower(furn.id,g13ShowerReview)) {
       // A separate proposed shower furnishing. Default source bath/donor remains intact.
       const shower=makeG13Shower();
@@ -3072,15 +3086,18 @@ export function buildLowerGfScene(options: {
       showWirePlaceholderIfNoFallback:
         MASTER_ASSET_CATALOG[extra.assetKey].renderMode === 'placeholder',
       onLoaded: (slotGroup, spec, size) => {
-        if (g13FridgeReview && extra.id === 'g13_fridge_freezer') {
+        const fridgeUnit = /^(g13|g12|g11)_fridge_freezer$/.exec(extra.id)?.[1] as LowerGfInteractionUnit|undefined;
+        if (fridgeUnit && ((fridgeUnit==='g13'&&g13FridgeReview) || (fridgeUnit!=='g13'&&sharedUnitInteractions))) {
           const handle=createG13FridgeHandle(slotGroup,track,clipPlane);
           if(handle){
-            fridgeHandle.current=handle;
+            fridgeHandles[fridgeUnit]=handle;
+            if(fridgeUnit==='g13')fridgeHandle.current=handle;
             // Preserve the fitted donor envelope for walk broadphase even while
             // its exact original visual meshes are hidden during opening.
             for(const original of handle.original)original.userData.g13FridgeCollisionProxy=true;
             collidableMeshes.push(...handle.movingMeshes);
-            onG13FridgeReady?.();
+            if(fridgeUnit==='g13')onG13FridgeReady?.();
+            onUnitFridgeReady?.(fridgeUnit);
           }
         }
         if (g13GroundingReview && ((extra.id === 'g13_washing_machine' && slotGroup.getObjectByName('Washing_Machine_4')) ||
@@ -3587,6 +3604,7 @@ export function buildLowerGfScene(options: {
     lampHandles,
     curtainHandles,
     fridgeHandle,
+    fridgeHandles,
     streetTex,
     pointLights,
     exteriorLights,
