@@ -1,0 +1,8 @@
+# Asset licences (interior/exterior furnishings)
+Source of truth per item: `attribution` in src/data/furnishingManifest.ts.
+- Poly Haven models/textures: CC0 (https://polyhaven.com/license) — no attribution required, credited anyway.
+- Vinish models: CC BY 4.0 — attribution required; keep Vinish credit in app Sources panel + this file.
+- Procedural in-app items: project-owned.
+- 3DAssets items (soundbar, dishwasher, hob, LED strips): licence NOT yet documented — HOLD: prove licence or replace before commercial client use.
+- /tex/* (teddy/oak/whitworth), env.hdr, plan images (apt02_fp.png, assets/aistudio/*): provenance NOT yet documented — HOLD as above; plan PDF is architect drawing, internal/demo use only until rights confirmed.
+Manifest with bytes+sha256: docs/qa/interior-asset-manifest.json. Guard: scripts/check-assets.mjs.
