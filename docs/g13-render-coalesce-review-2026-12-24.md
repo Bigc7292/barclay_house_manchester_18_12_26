@@ -1,0 +1,15 @@
+# G.13 pre-RAF render invalidation review canary
+
+Base `f3f25741360d3533b91a64ae9c7fb7da693d2e49`. Source-only, opt-in, not a performance or production release.
+
+Actual G.13 audit showed multi-second delays around startup and first novel room view, including after expected resource responses completed, while many settled controls responded normally. A prior bounded CPU sample strongly localized early sampled time to WebGLProgram first-use synchronization; no single causal attribution for late room transitions is established.
+
+The existing on-demand renderer sets its dirty bit every time it is busy, even when a RAF is only queued and the first draw has not started. Several preceding asset/control state changes are already included in that queued full draw. This strictly scoped candidate distinguishes scheduled from actually drawing. It suppresses only those redundant pre-start dirty requests, retaining the existing busy/dirty logic through the draw, animation loop, and deferred software afterDraw. Input handlers, user state mutations, initial render gate, asset load/activation ordering, visibility/colliders, all shadows/materials/textures, frame quality and room transitions remain unchanged. It does not introduce any input throttling, timer, delayed asset queue, shader warmup, or other-unit/exterior change.
+
+Only an initially selected G.13 LowerGF local HTTP route with unique raw `g13RenderCoalesceReview=1` activates it. It dynamically returns to legacy invalidations on route exit. An opt-in-only canvas data status and cumulative count of coalesced pre-frame requests allow actual QA without a per-request DOM update; default markers are absent. Cleanup disposes phase bookkeeping while retaining existing cancellation and afterDraw behavior.
+
+Six focused tests and five existing initialization-gate tests passed. The exact deterministic duplicate fixture issues three mutations before one RAF: legacy draws twice, canary draws once with the same latest scene version. During-draw/afterDraw invalidations still cause a follow-up, held animation repeats, idle input immediately schedules, stale route restores legacy, and disposed queue cannot draw. Source wiring verifies existing texture/asset callbacks.
+
+## Actual next acceptance
+
+A/B same exact source build, independent browser launches and order balancing, only flag difference, same G.13 input/asset states. Record coalesced count, actual main draws, request chronology and first changed camera/frame; count suppression is not automatically responsiveness. Compare early/settled TV/lamp/curtain, joystick/key/pinch, previous/next and first novel room transition, trusted input dispatch/handler/label vs first changed frame and completion, asset response identity and camera/PBR visual parity, cleanup/route exit. Keep default unchanged unless actual user-visible latency improves without dropped animation/input, missing assets or geometry/material differences. A multi-second individual shader/driver stall can remain even with fewer redundant draws. Do not claim the user's delay fixed from source or fixture alone. No production change.

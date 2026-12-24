@@ -1,5 +1,6 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
+import { createRenderCoalescePhase, g13RenderCoalesceRequested } from '../utils/g13RenderCoalesceReview';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
 import { g13DarkLinenRequested, g13LinenRequested } from '../three/g13ScannedLinen';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
@@ -291,6 +292,15 @@ export function ThreeLowerGfViewer({
       let swTimerId = 0;
       let renderBusy = false;
       let renderDirty = false;
+      const renderCoalescePhase = createRenderCoalescePhase();
+      // Entry opt-in only; default path does not repeatedly parse URL or add DOM diagnostics.
+      const renderCoalesceEntry = g13RenderCoalesceRequested(window.location.href, currentPreset);
+      const renderCoalesceActive = () => renderCoalesceEntry &&
+        g13RenderCoalesceRequested(window.location.href, currentPreset);
+      if (renderCoalesceEntry) {
+        renderer.domElement.dataset.g13RenderCoalesceReview = 'active';
+        renderer.domElement.dataset.g13RenderCoalescedCount = '0';
+      }
       let cleaned = false;
       let sceneReady = false;
       let clearAudioOnContextLoss = () => {};
@@ -618,10 +628,13 @@ export function ThreeLowerGfViewer({
     const scheduleRenderFrame = (continuing: boolean) => {
       if (disposed || !sceneReady) return;
       if (renderBusy) {
-        renderDirty = true;
+        // Before an outstanding RAF starts, the scheduled draw already sees
+        // all state mutations. During draw/afterDraw preserve legacy dirty.
+        if (renderCoalescePhase.shouldMarkDirty(renderCoalesceActive())) renderDirty = true;
         return;
       }
       renderBusy = true;
+      renderCoalescePhase.queued();
       if (!continuing && !loopActive) {
         prevTime = performance.now();
       }
@@ -629,14 +642,17 @@ export function ThreeLowerGfViewer({
         rafId = 0;
         if (disposed) {
           renderBusy = false;
+          renderCoalescePhase.idle();
           loopActive = false;
           return;
         }
+        renderCoalescePhase.begin();
         let needMore = false;
         try {
           needMore = tickFrame(now);
         } catch (err) {
           renderBusy = false;
+          renderCoalescePhase.idle();
           loopActive = false;
           if (!disposed) {
             setWebglError(
@@ -647,6 +663,13 @@ export function ThreeLowerGfViewer({
         }
         const done = () => {
           renderBusy = false;
+          renderCoalescePhase.idle();
+          if (renderCoalesceEntry && !disposed) {
+            const state = renderCoalesceActive() ? 'active' : 'inactive';
+            const count = String(renderCoalescePhase.coalescedCount);
+            if (renderer.domElement.dataset.g13RenderCoalesceReview !== state) renderer.domElement.dataset.g13RenderCoalesceReview = state;
+            if (renderer.domElement.dataset.g13RenderCoalescedCount !== count) renderer.domElement.dataset.g13RenderCoalescedCount = count;
+          }
           if (needMore || renderDirty) {
             const keepGoing = needMore;
             renderDirty = false;
@@ -1788,6 +1811,7 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
+      renderCoalescePhase.dispose();
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
