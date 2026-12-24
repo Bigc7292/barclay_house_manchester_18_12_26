@@ -12,6 +12,7 @@ import {
 } from '../data/furnishingManifest';
 import { createTvAmbientTexture } from './lowerGfTextures';
 import { attachClipPlaneToRoot } from './viewerHelpers';
+import { promoteAssetLoadPriority, takeNextAssetJob, type AssetLoadPriorityToken } from './g13AssetPriorityReview';
 
 THREE.Cache.enabled = true;
 
@@ -21,28 +22,32 @@ interface NormalizedMasterEntry {
 }
 
 const masterPromiseCache = new Map<string, Promise<NormalizedMasterEntry>>();
+// Pending-only ordering token, separate from the existing normalized master identity/cache.
+const masterLoadPriority = new Map<string, AssetLoadPriorityToken>();
 const textureSourcePromiseCache = new Map<string, Promise<ImageBitmap | HTMLImageElement>>();
 
 const MAX_CONCURRENT_MODEL_LOADS = 4;
 let activeModelLoads = 0;
-const pendingModelQueue: Array<() => void> = [];
+const pendingModelQueue: Array<{ run: () => void; priority: AssetLoadPriorityToken }> = [];
 
-function withModelLoadSlot<T>(task: () => Promise<T>): Promise<T> {
+function withModelLoadSlot<T>(task: () => Promise<T>, priority: AssetLoadPriorityToken): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const run = () => {
+      priority.waiting = false;
       activeModelLoads++;
       task()
         .then(resolve, reject)
         .finally(() => {
           activeModelLoads--;
-          const next = pendingModelQueue.shift();
-          if (next) next();
+          const next = takeNextAssetJob(pendingModelQueue);
+          if (next) next.run();
         });
     };
     if (activeModelLoads < MAX_CONCURRENT_MODEL_LOADS) {
       run();
     } else {
-      pendingModelQueue.push(run);
+      priority.waiting = true;
+      pendingModelQueue.push({ run, priority });
     }
   });
 }
@@ -262,12 +267,12 @@ function normalizeLoadedScene(
   return { group: wrapper, size: finalSize };
 }
 
-async function loadGltfWithFallback(urls: readonly string[]) {
+async function loadGltfWithFallback(urls: readonly string[], priority: AssetLoadPriorityToken) {
   let lastError: unknown;
   for (const candidateUrl of urls) {
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        return await withModelLoadSlot(() => _sharedLoader.loadAsync(candidateUrl));
+        return await withModelLoadSlot(() => _sharedLoader.loadAsync(candidateUrl), priority);
       } catch (err) {
         lastError = err;
         if (attempt === 0) {
@@ -287,6 +292,7 @@ export async function loadNormalizedMasterAsset(opts: {
   anchorMode?: AssetAnchorMode;
   yawOffsetRad?: number;
   maxAnisotropy?: number;
+  loadPriority?: AssetLoadPriorityToken;
 }): Promise<{ group: THREE.Group; size: THREE.Vector3 }> {
   const {
     url,
@@ -296,13 +302,16 @@ export async function loadNormalizedMasterAsset(opts: {
     anchorMode = 'bottom_center',
     yawOffsetRad = 0,
     maxAnisotropy = 4,
+    loadPriority,
   } = opts;
 
   const key = makeCacheKey(url, targetDimsM, fitMode, anchorMode, yawOffsetRad);
   let pending = masterPromiseCache.get(key);
   if (!pending) {
     const candidates = [url, ...(alternateUrls ?? [])];
-    pending = loadGltfWithFallback(candidates).then((gltf) =>
+    const priority: AssetLoadPriorityToken = loadPriority ? { ...loadPriority } : { level: 0 };
+    masterLoadPriority.set(key, priority);
+    pending = loadGltfWithFallback(candidates, priority).then((gltf) =>
       normalizeLoadedScene(
         gltf.scene,
         targetDimsM,
@@ -315,7 +324,14 @@ export async function loadNormalizedMasterAsset(opts: {
     pending.catch(() => {
       masterPromiseCache.delete(key);
     });
+    const clearPriority = () => {
+      if (masterLoadPriority.get(key) === priority) masterLoadPriority.delete(key);
+    };
+    void pending.then(clearPriority, clearPriority);
     masterPromiseCache.set(key, pending);
+  } else {
+    const priority = masterLoadPriority.get(key);
+    if (priority) promoteAssetLoadPriority(priority, loadPriority);
   }
 
   const entry = await pending;
@@ -562,6 +578,8 @@ export interface PlaceAssetOptions {
   maxAnisotropy?: number;
   isSoftwareGl?: boolean;
   roomLabel?: string;
+  /** Optional local-only queue ordering token; never changes asset identity or transforms. */
+  loadPriority?: AssetLoadPriorityToken;
   /** Optional procedural fallback object kept visible until GLB finishes loading */
   proceduralFallback?: THREE.Object3D | null;
   hideFallbackOnLoad?: boolean;
@@ -658,6 +676,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     anchorMode: spec.anchorMode,
     yawOffsetRad: spec.yawOffsetRad,
     maxAnisotropy: opts.maxAnisotropy ?? 4,
+    loadPriority: opts.loadPriority,
   })
     .then(({ group: modelClone, size }) => {
       if (opts.isDisposed?.()) return;
