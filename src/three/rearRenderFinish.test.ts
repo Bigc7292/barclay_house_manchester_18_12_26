@@ -31,7 +31,7 @@ test('the rear treatment shares one map and leaves front stone and roof finish s
   assert.equal(a.material.bumpMap,b.material.roughnessMap);
   assert.equal(stone.material.bumpMap,null);
   assert.equal(tower.material.bumpMap,null);
-  assert.equal(a.material.customProgramCacheKey(),'barclay-rear-render-v3-canal');
+  assert.equal(a.material.customProgramCacheKey(),'barclay-rear-render-v5-canal');
   const shader={
     uniforms:{}, vertexShader:'#include <project_vertex>',
     fragmentShader:'#define STANDARD\n#include <color_fragment>',
@@ -39,12 +39,12 @@ test('the rear treatment shares one map and leaves front stone and roof finish s
   a.material.onBeforeCompile(shader as Parameters<T.MeshStandardMaterial["onBeforeCompile"]>[0], {} as T.WebGLRenderer);
   assert.match(shader.fragmentShader,/}\s*\n\s*#define STANDARD/);
   assert.match(shader.fragmentShader,/diffuseColor.rgb \*= 1\.0 - weather/);
-  assert.match(shader.fragmentShader,/upright \* smoothstep\(0\.56, 0\.88, -vRearNormal\.z\)/);
+  assert.match(shader.fragmentShader,/max\(smoothstep\(0\.56, 0\.88, abs\(vRearNormal\.z\)\), smoothstep\(0\.56, 0\.88, abs\(vRearNormal\.x\)\)\)/);
   // Canal casing only: gentler de-warming, warm stone-grey multiplier.
-  assert.match(shader.fragmentShader,/mix\(render, vec3\(renderLuma\), 0\.35\) \* vec3\(0\.89, 0\.87, 0\.84\)/);
+  assert.match(shader.fragmentShader,/mix\(render, vec3\(renderLuma\), 0\.50\) \* vec3\(0\.60, 0\.57, 0\.50\)/);
   // Plinth weathering term preserved exactly.
   assert.match(shader.fragmentShader,/float plinth = 1\.0 - smoothstep\(0\.05, 3\.35, vRearPos\.y/);
-  assert.equal(b.material.customProgramCacheKey(),'barclay-rear-render-v3');
+  assert.equal(b.material.customProgramCacheKey(),'barclay-rear-render-v5');
   const sideShader={uniforms:{}, vertexShader:'#include <project_vertex>', fragmentShader:'#include <color_fragment>'};
   b.material.onBeforeCompile(sideShader as Parameters<T.MeshStandardMaterial["onBeforeCompile"]>[0], {} as T.WebGLRenderer);
   assert.doesNotMatch(sideShader.fragmentShader,/facingCanal/);

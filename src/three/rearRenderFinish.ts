@@ -76,13 +76,13 @@ export function applyRearRenderFinish(material: T.MeshStandardMaterial, detail: 
       float weather = upright * (0.15 * plinth * (0.60 + 0.40 * coarseRear) + 0.061 * run);
       diffuseColor.rgb *= 1.0 - weather + upright * (coarseRear - 0.5) * 0.095;
       ${canalWall ? `// Apply only to the existing canal-facing casing, not roofs or returns.
-      float facingCanal = upright * smoothstep(0.56, 0.88, -vRearNormal.z);
+      float facingCanal = upright * max(smoothstep(0.56, 0.88, abs(vRearNormal.z)), smoothstep(0.56, 0.88, abs(vRearNormal.x)));
       vec3 render = diffuseColor.rgb;
       float renderLuma = dot(render, vec3(0.2126, 0.7152, 0.0722));
       // Preserve local tonal contrast and texture; soften (not strip) the warm
       // cast so the canal casing sits with the warm stone-grey render tint.
-      vec3 grayRender = mix(render, vec3(renderLuma), 0.35) * vec3(0.89, 0.87, 0.84);
+      vec3 grayRender = mix(render, vec3(renderLuma), 0.50) * vec3(0.60, 0.57, 0.50);
       diffuseColor.rgb = mix(render, grayRender, facingCanal);` : ''}`);
   };
-  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v3-canal' : 'barclay-rear-render-v3';
+  material.customProgramCacheKey = () => canalWall ? 'barclay-rear-render-v5-canal' : 'barclay-rear-render-v5';
 }
