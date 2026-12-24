@@ -1,5 +1,6 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
+import { g13ModernSofaRequested } from '../three/g13ModernSofa';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
 import { canUseG13Seat, g13SeatRequested, seatPathClear, sofaSeatLocalPose, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -362,6 +363,7 @@ export function ThreeLowerGfViewer({
     scene.add(fillLight);
 
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      g13ModernSofaReview: g13ModernSofaRequested(window.location.search),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),

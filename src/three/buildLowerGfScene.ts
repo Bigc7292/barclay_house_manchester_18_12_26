@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import {
   LOWER_GF_DOORS,
   LOWER_GF_FURNITURE,
@@ -86,6 +87,7 @@ export function buildLowerGfScene(options: {
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   isDisposed?: () => boolean;
+  g13ModernSofaReview?: boolean;
 }): LowerGfSceneResources {
   const {
     isMobile,
@@ -95,6 +97,7 @@ export function buildLowerGfScene(options: {
     onTextureLoad,
     onAsyncAssetLoaded,
     isDisposed,
+    g13ModernSofaReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1604,6 +1607,16 @@ export function buildLowerGfScene(options: {
       g.add(s);
     };
 
+    if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
+      const prototype = makeG13ModernSofa();
+      for (const resource of prototype.resources) track(resource);
+      g.add(prototype.content);
+      addShadow(G13_CURRENT_SOFA_ENVELOPE[0], G13_CURRENT_SOFA_ENVELOPE[2]);
+      if (f.collidable) collidableMeshes.push(...prototype.colliders);
+      // Exact outer named group is retained for seat pose and Inspect.
+      g.userData.provisionalModernSofa = true;
+      return g;
+    }
     switch (f.kind) {
       case 'rug':
         addPart(createBevelBoxGeo(1, 0.014, 1, 0.03, 0.005), rugMat, 0, 0.008, 0);
@@ -2622,7 +2635,7 @@ export function buildLowerGfScene(options: {
     }
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
-    if (coreRule) {
+    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview)) {
       mountFurnishingSlot({
         slotId: furn.id,
         assetKey: coreRule.assetKey,
