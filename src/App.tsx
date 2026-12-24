@@ -1,3 +1,4 @@
+import {pedestrianReviewRequested} from './utils/mapPedestrian';
 import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
@@ -223,6 +224,7 @@ export default function App() {
 
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
   const [params] = useState(() => new URLSearchParams(location.search));
+  const [mapPedestrianReview] = useState(()=>pedestrianReviewRequested(location.search));
   const [custom,setCustom] = useState(params.get('model') !== 'google');
   const [clear, setClear] = useState(false);
   const [trips,setTrips] = useState(5);
@@ -336,7 +338,7 @@ export default function App() {
 
   // UI Chrome state — mobile starts clean/retracted; all panels retractable at all times
   const [lookOpen, setLookOpen] = useState(false);
-  const [moveOpen, setMoveOpen] = useState(false);
+  const [moveOpen, setMoveOpen] = useState(()=>mapPedestrianReview && extPreset==='eye' && !exterior && viewMode==='map3d');
   const motionVectorRef = useRef<Map3DMotionVector>({
     panForward: 0,
     panRight: 0,
@@ -427,9 +429,15 @@ export default function App() {
     setBirdsEyeFlyPlaying(false);
     setSelectedLandmarkId(null);
     setExtPreset(custom && (k==='entrance'||k==='facade'||k==='canal')?'street':k);
+    if(mapPedestrianReview){
+      setMoveOpen(k==='eye');
+      setLookOpen(false);
+      setMotionActive(false);
+      Object.assign(motionVectorRef.current,{panForward:0,panRight:0,dHeading:0,dTilt:0,zoomRate:0});
+    }
     setOrbitActive(false);
     setPresetNonce((n) => n + 1);
-  }, [custom]);
+  }, [custom,mapPedestrianReview]);
 
   const handleSelectLandmark = useCallback((id: string | null) => {
     setBirdsEyeFlyActive(false);
@@ -1228,7 +1236,7 @@ export default function App() {
             aria-pressed={extPreset==='eye'} title="Switch between pedestrian height and the aerial overview"
             onClick={()=>selectExteriorPreset(extPreset==='eye'?'street':'eye')}
             className="absolute top-3 left-3 z-20 border border-zinc-700 bg-zinc-950/90 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-amber-400 hover:text-amber-200 aria-pressed:border-amber-400 aria-pressed:text-amber-200">
-            {extPreset==='eye'?'Back to overview':'Street level'}
+            {extPreset==='eye'?'Back to overview':mapPedestrianReview?'Walk surroundings':'Street level'}
           </button>
         )}
         {/* Split Draggable & Retractable Look + Move Pads (Google Maps 3D mode) */}
@@ -1236,6 +1244,8 @@ export default function App() {
           <ExploreFloatingPads
             dockRef={mapDockRef}
             camStats={camStats}
+            pedestrian={mapPedestrianReview && extPreset==='eye' && !selectedLandmarkId && !birdsEyeFlyActive}
+            onExitPedestrian={()=>selectExteriorPreset('street')}
             orbitActive={orbitActive}
             lookOpen={lookOpen}
             moveOpen={moveOpen}
