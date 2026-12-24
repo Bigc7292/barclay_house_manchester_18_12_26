@@ -7,6 +7,7 @@ import { g13DarkLinenRequested, g13LinenRequested } from '../three/g13ScannedLin
 import { g13CoffeeStyleRequested } from '../three/g13CoffeeStyle';
 import { g13MediaStyleRequested } from '../three/g13MediaStyle';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
+import { g13FridgeRequested, type G13Compartment } from '../three/g13FridgeReview';
 import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
 import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
@@ -138,6 +139,9 @@ export function ThreeLowerGfViewer({
   const [lampsOn, setLampsOn] = useState<boolean>(false);
   const [mainLightsOn, setMainLightsOn] = useState<boolean>(true);
   const [curtainsOpen, setCurtainsOpen] = useState<boolean>(true);
+  const [fridgeReady,setFridgeReady]=useState(false);
+  const [fridgeOpen,setFridgeOpen]=useState({fridge:false,freezer:false});
+  const fridgeEnabled=g13FridgeRequested(typeof window==='undefined'?'':window.location.search,activePreset);
   const [currentDatum, setCurrentDatum] = useState<'0.000' | '-0.700'>('-0.700');
   const [inspectSpec, setInspectSpec] = useState<InspectSpecResult | null>(null);
   const [measureToolMode, setMeasureToolMode] = useState<MeasureToolMode>('distance');
@@ -208,6 +212,7 @@ export function ThreeLowerGfViewer({
     toggleActiveLamps: () => void;
     toggleMainLights: () => void;
     toggleCurtains: () => void;
+    toggleFridge: (which:G13Compartment) => void;
     pokeWalk: () => void;
     setMeasureEnabled: (on: boolean) => void;
     setMeasureToolMode: (mode: MeasureToolMode) => void;
@@ -229,6 +234,7 @@ export function ThreeLowerGfViewer({
     setReady(false);
     setSeatPhase('standing');
     setAudioState('empty');
+    setFridgeReady(false);setFridgeOpen({fridge:false,freezer:false});
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -397,6 +403,8 @@ export function ThreeLowerGfViewer({
       g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current),
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current),
+      g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current),
+      onG13FridgeReady:()=>setFridgeReady(true),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
@@ -1229,7 +1237,7 @@ export function ThreeLowerGfViewer({
           if (/^(Furn_|AssetSlot_)/.test(cur.name)) { isFurniture = true; break; }
           cur = cur.parent;
         }
-        if (!isFurniture || !isObjectVisible(obj)) continue;
+        if (!isFurniture || (!isObjectVisible(obj)&&!obj.userData.g13FridgeCollisionProxy)) continue;
         bb.setFromObject(obj);
         if (bb.isEmpty()) continue;
         bb.getSize(size); bb.getCenter(centre);
@@ -1237,6 +1245,15 @@ export function ThreeLowerGfViewer({
         boxes.push({ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
       }
       furnitureBoxes = boxes;
+    };
+    const toggleFridge=(which:G13Compartment)=>{
+      const h=resources.fridgeHandle.current;
+      if(!h||currentPreset!=='g13_kitchen'||measureModeRef.current||inspectModeRef.current)return;
+      if(fp&&!h.sweepClear(which,camera.position,.36)){showHint('Step back from the appliance before moving its door');return;}
+      h.setOpen(which,!h.open[which]);
+      furnitureBoxSourceCount=-1;seatObstacleRevision++;
+      setFridgeOpen({...h.open});requestRender();
+      showHint(which==='fridge'?(h.open.fridge?'Fridge opened':'Fridge closed'):(h.open.freezer?'Freezer opened':'Freezer closed'));
     };
     const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
@@ -1762,6 +1779,7 @@ export function ThreeLowerGfViewer({
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
+      toggleFridge,
       pokeWalk: () => {
         if (fp) requestRender();
       },
@@ -2155,7 +2173,14 @@ export function ThreeLowerGfViewer({
           tvLocalAudioLabel={localAudioEnabled && walkMode && activePreset === 'g13_lounge'
             ? audioState === 'playing' ? 'Music On' : audioState === 'starting' ? 'Starting...' : 'Music Off'
             : undefined}
-          extraControl={<>{seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
+          extraControl={<>{fridgeEnabled&&activePreset==='g13_kitchen'&&(['fridge','freezer'] as const).map(which=><button
+            key={which} type="button" disabled={!fridgeReady}
+            aria-pressed={fridgeOpen[which]}
+            aria-label={fridgeOpen[which]?'Close '+which:'Open '+which}
+            onClick={()=>sceneApiRef.current?.toggleFridge(which)}
+            className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50">
+            {fridgeOpen[which]?'Close ':'Open '}{which}
+          </button>)}{seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
             <button type="button"
               aria-label={seatPhase === 'seated' ? 'Stand from sofa' : 'Sit on sofa'}
               disabled={seatPhase === 'sitting' || seatPhase === 'rising'}

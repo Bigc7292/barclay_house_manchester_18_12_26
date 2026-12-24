@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
+import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
@@ -74,6 +75,7 @@ export interface LowerGfSceneResources {
   tvHandles: InteractiveTvHandle[];
   lampHandles: InteractiveLampHandle[];
   curtainHandles: InteractiveCurtainHandle[];
+  fridgeHandle: {current:G13FridgeHandle|null};
   streetTex: THREE.Texture;
   pointLights: THREE.PointLight[];
   exteriorLights: THREE.PointLight[];
@@ -107,6 +109,8 @@ export function buildLowerGfScene(options: {
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
   g13BedroomStyleReview?: boolean;
+  g13FridgeReview?: boolean;
+  onG13FridgeReady?: () => void;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -126,6 +130,8 @@ export function buildLowerGfScene(options: {
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
     g13BedroomStyleReview = false,
+    g13FridgeReview = false,
+    onG13FridgeReady,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -758,6 +764,7 @@ export function buildLowerGfScene(options: {
   const tvHandles: InteractiveTvHandle[] = [];
   const lampHandles: InteractiveLampHandle[] = [];
   const curtainHandles: InteractiveCurtainHandle[] = [];
+  const fridgeHandle: {current:G13FridgeHandle|null} = {current:null};
   const pointLights: THREE.PointLight[] = [];
   const exteriorLights: THREE.PointLight[] = [];
   const backdropMaterials: THREE.MeshBasicMaterial[] = [];
@@ -3010,6 +3017,17 @@ export function buildLowerGfScene(options: {
       showWirePlaceholderIfNoFallback:
         MASTER_ASSET_CATALOG[extra.assetKey].renderMode === 'placeholder',
       onLoaded: (slotGroup, spec, size) => {
+        if (g13FridgeReview && extra.id === 'g13_fridge_freezer') {
+          const handle=createG13FridgeHandle(slotGroup,track,clipPlane);
+          if(handle){
+            fridgeHandle.current=handle;
+            // Preserve the fitted donor envelope for walk broadphase even while
+            // its exact original visual meshes are hidden during opening.
+            for(const original of handle.original)original.userData.g13FridgeCollisionProxy=true;
+            collidableMeshes.push(...handle.movingMeshes);
+            onG13FridgeReady?.();
+          }
+        }
         if (g13GroundingReview && ((extra.id === 'g13_washing_machine' && slotGroup.getObjectByName('Washing_Machine_4')) ||
             (extra.id === 'g13_dishwasher' && slotGroup.getObjectByName('dishwasher-integrated_0')))) {
           // Existing G13 worktop underside: 0.864m - 0.004m bevel = 0.860m.
@@ -3512,6 +3530,7 @@ export function buildLowerGfScene(options: {
     tvHandles,
     lampHandles,
     curtainHandles,
+    fridgeHandle,
     streetTex,
     pointLights,
     exteriorLights,
