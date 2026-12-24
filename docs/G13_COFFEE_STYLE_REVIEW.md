@@ -11,7 +11,7 @@ Status: opt-in, source-tested prototype; **not approved for production or verifi
 
 ## Oak Veneer 03 provenance
 
-Provider [Poly Haven asset](https://polyhaven.com/a/oak_veneer_03), author Jenelle van Heerden, [CC0 asset license](https://polyhaven.com/license), [official metadata](https://api.polyhaven.com/info/oak_veneer_03), [official file manifest](https://api.polyhaven.com/files/oak_veneer_03). The listing confirms a 1 m wide material; API dimensions 1000 × 1000 mm. Original photographs and CC0 maps, not the website's protected example renders. The material is smooth pale oak with horizontal grain, a plausible style match rather than literal matching to an unknown finish. Files unchanged from provider. Three JPEGs are 1024×1024; total 1,645,895 bytes. Color is sRGB; GL normal and roughness are linear. No AO/displacement or additional downloads in browser.
+Provider [Poly Haven asset](https://polyhaven.com/a/oak_veneer_03), author Jenelle van Heerden, [CC0 asset license](https://polyhaven.com/license), [official metadata](https://api.polyhaven.com/info/oak_veneer_03), [official file manifest](https://api.polyhaven.com/files/oak_veneer_03). The listing confirms a 1 m wide material; API dimensions 1000 × 1000 mm. Original CC0 provider maps, not the website's protected example renders; capture workflow has not been independently verified. The material is smooth pale oak with horizontal grain, a plausible style match rather than literal matching to an unknown finish. Files unchanged from provider. Three JPEGs are 1024×1024; total 1,645,895 bytes. Color is sRGB; GL normal and roughness are linear. No AO/displacement or additional downloads in browser.
 
 | Public asset filename | Bytes | Provider MD5 | SHA-256 |
 |---|---:|---|---|
