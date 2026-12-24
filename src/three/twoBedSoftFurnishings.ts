@@ -43,6 +43,79 @@ export function createTwoBedCushionGeometry(width: number, height: number, depth
   return geometry;
 }
 
+export const TWO_BED_MEASURED_SOFA_DECOR_Y = 0.42;
+export const TWO_BED_MEASURED_THROW_X = 0.38;
+export const TWO_BED_MEASURED_CUSHIONS = [
+  { x: -0.48, y: 0.155, z: -0.095, ry: 0.10, rx: -0.14, ochre: false },
+  { x: -0.08, y: 0.155, z: -0.085, ry: -0.10, rx: -0.14, ochre: true },
+  { x: 0.48, y: 0.155, z: -0.095, ry: -0.10, rx: -0.14, ochre: false },
+] as const;
+
+/** Explicit comparison flag. Omitted, duplicate or unknown values preserve live. */
+export function isTwoBedSoftRecoveryRequested(search: string): boolean {
+  const values = new URLSearchParams(search).getAll('twoBedSoftRecovery');
+  return values.length === 1 && values[0] === '1';
+}
+
+/** Continuous typical-sofa throw. Local coordinates relative to the 0.42m
+ * decor anchor and measured normalized Sofa_01 (seat ~0.40m, front z~0.347m). */
+export function createTwoBedThrowGeometry(): THREE.BufferGeometry {
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.008, 0.030),
+    new THREE.Vector3(0, -0.010, 0.150),
+    new THREE.Vector3(0, -0.017, 0.285),
+    new THREE.Vector3(0, -0.036, 0.323),
+    new THREE.Vector3(0, -0.075, 0.353),
+    new THREE.Vector3(0, -0.158, 0.366),
+    new THREE.Vector3(0, -0.306, 0.365),
+  ], false, 'centripetal');
+  const across = 18;
+  const along = 32;
+  const positions: number[] = [];
+  const uv: number[] = [];
+  const indices: number[] = [];
+  for (let r = 0; r <= along; r++) {
+    const t = r / along;
+    const p = curve.getPoint(t);
+    for (let c = 0; c <= across; c++) {
+      const u = c / across;
+      const drape = THREE.MathUtils.smoothstep(t, 0.55, 0.92);
+      const wave = Math.sin(u * Math.PI * 7 + t * 3.2) * (0.0017 + drape * 0.007);
+      const hem = t ** 9 * (0.007 * Math.sin(u * Math.PI * 3) + 0.003 * Math.sin(u * 18));
+      positions.push((u - 0.5) * 0.38 + 0.005 * Math.sin(t * 4 + u * Math.PI * 2), p.y + wave * (1 - drape) + hem, p.z + wave * drape);
+      uv.push(u, 1 - t);
+    }
+  }
+  for (let r = 0; r < along; r++) {
+    for (let c = 0; c < across; c++) {
+      const a = r * (across + 1) + c;
+      const b = a + across + 1;
+      indices.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+  return geometry;
+}
+
+/** The measured Poly Haven Sofa_01 used for the textile fit; fail closed
+ * for other donor shapes rather than floating decor on an alternate. */
+export function isMeasuredTwoBedSofa(group: THREE.Object3D, fittedSize: THREE.Vector3): boolean {
+  if (Math.abs(fittedSize.x - 1.65726) > 0.01 ||
+      Math.abs(fittedSize.y - 0.84) > 0.01 ||
+      Math.abs(fittedSize.z - 0.69394) > 0.01) return false;
+  let matches = 0;
+  group.traverse((child) => {
+    if ((child as THREE.Mesh).isMesh && child.name === 'Sofa_01') matches++;
+  });
+  return matches === 1;
+}
+
 export type TypicalPlantVariant = 'plant_floor_tall' | 'plant_floor_medium' | 'plant_shelf_small';
 
 export function isTypicalPlantVariant(key: string): key is TypicalPlantVariant {
