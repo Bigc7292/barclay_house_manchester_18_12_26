@@ -1,0 +1,17 @@
+# G13 soft upholstery visual prototype
+
+Colin rejected rigid box-shaped sofa cushions. The official Barclay House two-bedroom marketing photo suggests a lofted soft seat/back with gently sloped cushion silhouettes and subtle creases. This is an artistic G13 fixture comparison, not a measurement or claim of actual matching furniture: [reference](https://barclay-house.com/wp-content/uploads/2026/07/Two_Bed_Apartment_1-1024x683.jpg.webp).
+
+## Opt-in review only
+
+`g13SoftSofaReview=1` requires exact selected `g13_lounge`, `g13ModernSofaReview=1`, `g13LinenReview=1`, `g13DarkLinenReview=1` and the exact raw, nonduplicate soft flag. Default and other-room/other-unit entry are unchanged. No additional asset or map request. Rollback is removing the soft flag (the prior navy scanned linen version remains available).
+
+Eight source-owned lofted seat/back/arm/scatter visual shells use deterministic 14 x 14 six-face charts, rounded superelliptic profiles, small asymmetric sewn-fabric tucks and smooth normals across chart boundaries. Each visual vertex is clipped to the old source triangular convex hull, preserving the fitted donor envelope, placement, support plane and arm bounds. Six thin continuous seam tubes follow the lofted surface, rather than rigid rectangular box edges. The new visual surfaces total 18,816 triangles plus 2,688 seam triangles (21,504 total); the old internal collider shapes are not rendered. The unchanged base, back frame and feet remain.
+
+The existing material, physically measured blue CC0 scanned linen tile and dark tint remain identical; only the new fitted deformed chart edge lengths define the physical UV coordinates. Chart row/column arc lengths retain the tile scale (curvature still requires separate charts). Same three textures shared; procedural navy fallback remains until all existing maps are valid. No user photo is embedded. The actual fixture dimensions are not surveyed.
+
+## Collision and picking safety
+
+Original named structural mesh vertices, transforms, recursive world bounds and exact FrontSide ordinary ray intersections remain unchanged. The collision proxies remain Object3D-visible for existing Walk checks but their material disables rendering, color/depth writes and shadows. Visual shells and seams are separate, contained siblings. The original proxy-based seat local pose and precise canal masonry OBB remain. Interactive ray targets substitute only the actual visible soft shell for its hidden collision proxy; Measure already ignores invisible materials, and Inspect explicitly ignores these tagged proxies, identifies the existing sofa ancestor and labels the result a provisional review. No other selection/picking logic or other room is changed.
+
+CPU QA: 26/26 focused tests including strict gate/default/fallback, unchanged source position arrays/raycast hits and fitted bounds, real curved hull containment, finite normals and UVs, seating support within four millimetres at the source seat point, continuous seam within three millimetres of the actual visible tessellated shell, contained arm/seam bounds, exact texture/tint identity, physical chart edge scale, disposal, real Measure/Inspect visible hit and pick-target substitution. Exact G13 OBB source fixture with shared linen maps returns bit-identical entry, waypoint, clearance, seated pose and safe reverse for soft and original variants. No actual new visual/rendertime acceptance or browser Sit/Stand claim yet. This child is independent of the separate planner responsiveness checkpoint.

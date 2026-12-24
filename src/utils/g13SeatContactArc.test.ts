@@ -9,8 +9,10 @@ import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, modernSeatApp
 import { g13SeatFirstCanalWallObb } from './g13SeatWallCollision';
 import { circleBoxPenetration, segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from './walkCollision';
 
-function actualFixture() {
-  const prototype=makeG13ModernSofa();
+function actualFixture(soft:boolean|undefined=undefined) {
+  const prototype=soft===undefined?makeG13ModernSofa():makeG13ModernSofa(true,true,soft);
+  const tex=soft===undefined?[]:Array.from({length:3},()=>new THREE.Texture({width:1024,height:1026} as any));
+  if(tex.length){assert.ok(prototype.applyScannedLinen?.({diffuse:tex[0],normal:tex[1],roughness:tex[2]}));prototype.resources.push(...tex);}
   const toBounds=(b:THREE.Box3):SeatContactBounds=>({xMin:b.min.x,xMax:b.max.x,zMin:b.min.z,zMax:b.max.z,yMax:b.max.y});
   const toPart=(name:string)=>toBounds(new THREE.Box3().setFromObject(prototype.content.getObjectByName(name)!));
   const sofa=toBounds(new THREE.Box3().setFromObject(prototype.content));
@@ -264,4 +266,34 @@ test('lateral intent is at most 60mm beyond both old guard and outer edge, with 
   assert.equal(modernSeatLateralIntent([valid[0],1.55,b.zMin-.2],b),null);
   assert.equal(modernSeatLateralIntent([valid[0],1.44,z],b),null);
   for(const r of f.prototype.resources)r.dispose();
+});
+
+
+test('soft visual opt-in preserves exact G13 OBB seat route and original ordinary raycast, even after shared linen maps',()=>{
+  const start:SeatPoint=[-7.512843880472182,.85,-1.0482466813257567];
+  const wall=firstCanalWallFixture(),boxes=[...actualTableAndWalls(),wall.exact];
+  const solve=(soft:boolean)=>{
+    const f=actualFixture(soft),floor=lowerGfFloorYAt(start[0],start[2]),local=new THREE.Vector3().fromArray(start).applyMatrix4(f.inv).toArray();
+    const seat=modernSeatLateralIntent(local,f.sofa)!;assert.ok(seat);
+    const outer=new THREE.Group();outer.matrixAutoUpdate=false;outer.matrix.copy(f.matrix);outer.add(f.prototype.content);outer.updateMatrixWorld(true);
+    const sofaBoxes:WalkCollisionBox[]=[];
+    // Mirrors seatObstacles(true): existing proxies remain exact, all visible
+    // soft shells/seams are contained, and original named contact parts stay.
+    f.prototype.content.traverse(o=>{if(!(o instanceof THREE.Mesh)||!o.visible)return;const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3());sofaBoxes.push({id:o.name,cx:c.x,cz:c.z,hx:s.x/2,hz:s.z/2,minY:b.min.y,maxY:b.max.y});});
+    const standing=[...boxes,...sofaBoxes],wallBoxes=boxes.filter(o=>o.minY===undefined&&o.maxY===undefined),collidableBoxes=f.prototype.colliders.map(o=>{const b=new THREE.Box3().setFromObject(o),c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3());return{id:o.name,cx:c.x,cz:c.z,hx:s.x/2,hz:s.z/2,minY:b.min.y,maxY:b.max.y};});
+    const ordinary=(a:SeatPoint,b:SeatPoint)=>{
+      const dx=b[0]-a[0],dz=b[2]-a[2],len=Math.hypot(dx,dz);
+      if(walkMoveBlocked(a[0],a[2],dx,dz,wallBoxes,.36,floor)||walkMoveBlocked(a[0],a[2],dx,dz,collidableBoxes,.34,floor))return false;
+      if(len<1e-5)return true;const dir=new THREE.Vector3(dx/len,0,dz/len);
+      for(const h of [.25,.75,1.25,1.58])for(const side of [-.22,0,.22]){
+        const origin=new THREE.Vector3(a[0]-side*dir.z,floor+h,a[2]+side*dir.x);
+        if(new THREE.Raycaster(origin,dir,0,len+(side===0?.38:.30)).intersectObjects(f.prototype.colliders,false).length)return false;}
+      return true;
+    };
+    const plan=chooseModernSeatAutoApproach(local,seat,f.sofa,f.cushion,f.arms,f.world,boxes,standing,floor,ordinary,lowerGfFloorYAt,true);assert.ok(plan);
+    const entry=f.world(plan.entry),mid=f.world(plan.waypoint),to=f.world(seat);
+    assert.ok(modernSeatApproachLaneClear(entry,start,standing,floor,ordinary)&&seatPathClear(mid,entry,boxes,floor)&&seatContactSegmentClear(to,mid,boxes,floor));
+    const result={plan,entry,mid,to};for(const r of f.prototype.resources)r.dispose();return result;
+  };
+  assert.deepEqual(solve(true),solve(false));wall.mesh.geometry.dispose();
 });
