@@ -1,9 +1,16 @@
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
-import { LOWER_GF_ROOMS } from '../data/lowerGfPlan';
+import { LOWER_GF_ROOMS, LOWER_GF_FURNITURE } from '../data/lowerGfPlan';
+import { LOWER_GF_CORE_REPLACEMENTS, LOWER_GF_EXTRA_PLACEMENTS, MASTER_ASSET_CATALOG } from '../data/furnishingManifest';
 import type { LowerGfSceneResources } from './buildLowerGfScene';
 
-const requiredSlots = ['g13_sofa','g13_ctable','g13_tv','g13_plant','g13_dining','g13_range_cooker','g13_fridge_freezer','g13_washing_machine','g13_dishwasher'] as const;
+const requiredSlots = new Set<string>();
+for(const f of LOWER_GF_FURNITURE.filter(f=>f.roomId.startsWith('g13_'))){
+  const core=LOWER_GF_CORE_REPLACEMENTS[f.kind];if(!core)continue;
+  if(MASTER_ASSET_CATALOG[core.assetKey].renderMode==='model')requiredSlots.add(f.id);
+  core.decorProps?.forEach((p,i)=>{if(MASTER_ASSET_CATALOG[p.assetKey].renderMode==='model'||p.assetKey==='tv_display')requiredSlots.add(f.id+'_prop_'+i);});
+}
+for(const p of LOWER_GF_EXTRA_PLACEMENTS.filter(p=>p.space==='g13'))if(MASTER_ASSET_CATALOG[p.assetKey].renderMode==='model')requiredSlots.add(p.id);
 const unitPoints = LOWER_GF_ROOMS.filter(r => r.unit === 'g13').flatMap(r=>r.polygonXZ);
 const limits = new THREE.Box3(); for(const [x,z] of unitPoints) {limits.expandByPoint(new THREE.Vector3(x-.35,-1,z-.35));limits.expandByPoint(new THREE.Vector3(x+.35,2.7,z+.35));}
 const sharedWalls = new Set(['Wall_ext_south_corridor','Wall_ext_west_wall','Wall_ext_north_canal']);
@@ -14,7 +21,7 @@ function allowedMeshTextures(m:THREE.Mesh){for(const mat of ([] as THREE.Materia
 export async function captureG13Runtime(resources:LowerGfSceneResources,scene:THREE.Scene,camera:THREE.PerspectiveCamera,renderer:THREE.WebGLRenderer,controlsTarget:THREE.Vector3,preset:string){
   if(!import.meta.env.DEV || !['localhost','127.0.0.1','[::1]'].includes(location.hostname) || !['g13_lounge','g13_kitchen'].includes(preset)) throw Error('Loopback dev G13 preset required');
   if(!location.search.slice(1).split('&').includes('g13CanonicalExport=1') || new URLSearchParams(location.search).getAll('g13CanonicalExport').length!==1)throw Error('Explicit export opt-in required');
-  if(requiredSlots.some(id=>!hasActualSlot(resources.root,id)))throw Error('Primary G13 donor not ready: '+requiredSlots.filter(id=>!hasActualSlot(resources.root,id)).join(','));
+  const missing=[...requiredSlots].filter(id=>!hasActualSlot(resources.root,id));if(missing.length)throw Error('G13 donor not ready: '+missing.join(','));
   resources.root.updateMatrixWorld(true);camera.updateWorldMatrix(true,false);
   const dynamic=new Map<THREE.Object3D,string>();for(const d of resources.doors.filter(d=>d.def.id.startsWith('g13_'))) dynamic.set(d.pivot,'door:'+d.def.id);
   for(const c of resources.curtainHandles.filter(c=>c.unitId==='g13'))for(const p of c.panels) dynamic.set(p.mesh,'curtain:'+c.id);
@@ -46,6 +53,6 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
   const cam=camera.clone();cam.name='Matched_G13_camera';snapshot.add(cam);snapshot.updateMatrixWorld(true);
   const binary=await new GLTFExporter().parseAsync(snapshot,{binary:true,onlyVisible:true,trs:false});if(!(binary instanceof ArrayBuffer))throw Error('Expected GLB');
   const lightRecords:unknown[]=[];scene.traverse(o=>{const l=o as THREE.Light;if(!l.isLight)return;const p=l.getWorldPosition(new THREE.Vector3());if((l as any).isPointLight && !limits.containsPoint(p))return;lightRecords.push({name:l.name,type:l.type,world:l.matrixWorld.toArray(),intensity:l.intensity,color:l.color.toArray(),target:(l as any).target?.getWorldPosition(new THREE.Vector3()).toArray(),distance:(l as any).distance,decay:(l as any).decay,width:(l as any).width,height:(l as any).height,groundColor:(l as any).groundColor?.toArray(),castShadow:l.castShadow});});
-  const sidecar={lights:lightRecords,route:location.pathname+location.search,preset,viewport:[renderer.domElement.clientWidth,renderer.domElement.clientHeight],camera:{world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far,target:controlsTarget.toArray()},render:{toneMapping:renderer.toneMapping,exposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace},rows,omitted,notes:['Shared complete floor/ceiling and overlapping perimeter shell pieces are retained without modifying source geometry.','Outside backdrops and other units furniture excluded.','Reflectors and unsupported light types are not portable; source visual is not claimed equivalent.']};
+  const sidecar={requiredSlots:[...requiredSlots],lights:lightRecords,route:location.pathname+location.search,preset,viewport:[renderer.domElement.clientWidth,renderer.domElement.clientHeight],camera:{world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far,target:controlsTarget.toArray()},render:{toneMapping:renderer.toneMapping,exposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace},rows,omitted,notes:['Shared complete floor/ceiling and overlapping perimeter shell pieces are retained without modifying source geometry.','Outside backdrops and other units furniture excluded.','Reflectors and unsupported light types are not portable; source visual is not claimed equivalent.']};
   return {binary,sidecar};
 }
