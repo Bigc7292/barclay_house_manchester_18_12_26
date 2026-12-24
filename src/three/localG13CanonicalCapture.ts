@@ -3,6 +3,7 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 import { LOWER_GF_ROOMS, LOWER_GF_FURNITURE } from '../data/lowerGfPlan';
 import { LOWER_GF_CORE_REPLACEMENTS, LOWER_GF_EXTRA_PLACEMENTS, MASTER_ASSET_CATALOG } from '../data/furnishingManifest';
 import type { LowerGfSceneResources } from './buildLowerGfScene';
+import { convertRawTextureForExport,validateMetalRoughMerge,type RawConversionProof } from './localG13ExportTexture';
 
 const requiredSlots = new Set<string>();
 for(const f of LOWER_GF_FURNITURE.filter(f=>f.roomId.startsWith('g13_'))){
@@ -38,6 +39,23 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
   for(const l of resources.lampHandles.filter(l=>l.unitId==='g13'))dynamic.set(l.group,'lamp:'+l.id);
   const tv=resources.tvHandles.find(t=>t.unitId==='g13');if(tv){const r=resources.root.getObjectByName('AssetSlot_'+tv.id);if(r)dynamic.set(r,'tv:'+tv.id);}
   const snapshot=new THREE.Scene();snapshot.name='G13_canonical_runtime'; const rows:any[]=[]; const omitted:string[]=[];const proofs:Promise<void>[]=[];
+  const snapshotMaterials=new Map<THREE.Material,THREE.Material>();
+  const snapshotTextures=new Map<THREE.Texture,THREE.Texture>();
+  const rawTextureConversions:RawConversionProof[]=[];
+  function exportMaterial(source:THREE.Material,path:string){
+    const cached=snapshotMaterials.get(source);if(cached)return cached;
+    try{validateMetalRoughMerge(source);const copy=source.clone();
+      for(const [key,value] of Object.entries(source as any)){
+        if(!(value instanceof THREE.Texture)||key==='envMap')continue;
+        if((value as THREE.CompressedTexture).isCompressedTexture||(value as THREE.VideoTexture).isVideoTexture)throw Error('Unsupported export texture '+key);
+        if((value.image as any)?.data===undefined)continue;
+        let converted=snapshotTextures.get(value);
+        if(!converted){const c=convertRawTextureForExport(value);converted=c.texture;snapshotTextures.set(value,converted);rawTextureConversions.push(c.proof);proofs.push(c.ready);}
+        (copy as any)[key]=converted;
+      }
+      snapshotMaterials.set(source,copy);return copy;
+    }catch(err){throw Error(`Material export blocked at ${path} [${source.name||source.type}]: ${String(err)}`);}
+  }
   const intersects=(o:THREE.Object3D)=>new THREE.Box3().setFromObject(o,true).intersectsBox(limits);
   function copy(o:THREE.Object3D,parent:THREE.Object3D,path:string,context:boolean,dyn?:string){
     if(!o.visible){omitted.push(path+' hidden');return;}
@@ -45,7 +63,7 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
     if(context && (o as THREE.Mesh).isMesh && !intersects(o)){omitted.push(path+' outside G13 perimeter');return;}
     const tag=dynamic.get(o)||dyn;
     let c:THREE.Object3D;
-    const m=o as THREE.Mesh;if(m.isMesh){if((m as any).isSkinnedMesh||(m as any).isInstancedMesh)throw Error('Unsupported special mesh: '+path);if(m.type==='Reflector'){omitted.push(path+' renderer reflection plane');return;}allowedMeshTextures(m);c=new THREE.Mesh(m.geometry,m.material);(c as THREE.Mesh).castShadow=m.castShadow;(c as THREE.Mesh).receiveShadow=m.receiveShadow;}
+    const m=o as THREE.Mesh;if(m.isMesh){if((m as any).isSkinnedMesh||(m as any).isInstancedMesh)throw Error('Unsupported special mesh: '+path);if(m.type==='Reflector'){omitted.push(path+' renderer reflection plane');return;}allowedMeshTextures(m);c=new THREE.Mesh(m.geometry,Array.isArray(m.material)?m.material.map(t=>exportMaterial(t,path)):exportMaterial(m.material,path));(c as THREE.Mesh).castShadow=m.castShadow;(c as THREE.Mesh).receiveShadow=m.receiveShadow;}
     else if((o as THREE.Light).isLight){if((o as any).isRectAreaLight|| (o as any).isHemisphereLight){omitted.push(path+' renderer light not portable');return;}c=o.clone(false);}
     else c=new THREE.Group();
     c.name=o.name||path.split('/').at(-1)!;c.matrixAutoUpdate=false;c.matrix.copy(o.matrix);c.userData={canonicalPath:path,classification:tag?'dynamic':context?'shared-shell':'static',...(tag?{dynamicHandle:tag}:{})};parent.add(c);
@@ -64,6 +82,6 @@ export async function captureG13Runtime(resources:LowerGfSceneResources,scene:TH
   await Promise.all(proofs);
   const binary=await new GLTFExporter().parseAsync(snapshot,{binary:true,onlyVisible:true,trs:false});if(!(binary instanceof ArrayBuffer))throw Error('Expected GLB');
   const lightRecords:unknown[]=[];scene.traverse(o=>{const l=o as THREE.Light;if(!l.isLight)return;const p=l.getWorldPosition(new THREE.Vector3());if((l as any).isPointLight && !limits.containsPoint(p))return;lightRecords.push({name:l.name,type:l.type,world:l.matrixWorld.toArray(),intensity:l.intensity,color:l.color.toArray(),target:(l as any).target?.getWorldPosition(new THREE.Vector3()).toArray(),distance:(l as any).distance,decay:(l as any).decay,width:(l as any).width,height:(l as any).height,groundColor:(l as any).groundColor?.toArray(),castShadow:l.castShadow});});
-  const sidecar={requiredSlots:[...requiredSlots],lights:lightRecords,route:location.pathname+location.search,preset,viewport:[renderer.domElement.clientWidth,renderer.domElement.clientHeight],camera:{world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far,target:controlsTarget.toArray()},render:{toneMapping:renderer.toneMapping,exposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace},rows,omitted,notes:['Shared complete floor/ceiling and overlapping perimeter shell pieces are retained without modifying source geometry.','Outside backdrops and other units furniture excluded.','Reflectors and unsupported light types are not portable; source visual is not claimed equivalent.']};
+  const sidecar={rawTextureConversions,requiredSlots:[...requiredSlots],lights:lightRecords,route:location.pathname+location.search,preset,viewport:[renderer.domElement.clientWidth,renderer.domElement.clientHeight],camera:{world:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),fov:camera.fov,aspect:camera.aspect,near:camera.near,far:camera.far,target:controlsTarget.toArray()},render:{toneMapping:renderer.toneMapping,exposure:renderer.toneMappingExposure,outputColorSpace:renderer.outputColorSpace},rows,omitted,notes:['Shared complete floor/ceiling and overlapping perimeter shell pieces are retained without modifying source geometry.','Outside backdrops and other units furniture excluded.','Reflectors and unsupported light types are not portable; source visual is not claimed equivalent.']};
   return {binary,sidecar};
 }
