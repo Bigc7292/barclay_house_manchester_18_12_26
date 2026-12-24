@@ -8,7 +8,11 @@ export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
 // generated in prepare-map). Original native-scene-v3-packed.glb stays in repo
 // as rollback; ?canonicalOriginal selects the legacy asset below.
 export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
+export const geometryReviewAsset = {path:'/hybrid/canonical-review/native-scene-v3-geometry-noon-review-2d845743de30.glb',bytes:34282648,rangeBytes:425984 as const} as const;
+export const geometryReviewIntegrity={sha256:'2d845743de3059a1a1f54c48351f9d4452b5010b278ab434a8b4e7de88db01f1',rangeSha256:'6eb6fca02acbaab8aba73a35543ac82ac4555540d005e2c9c4d29f2c72b10c9b',bytes:34282648} as const;
 export function canonicalNativeAssetForSearch(search:string){
+  const q=new URLSearchParams(search),flags=q.getAll('nativeCombinedReview');
+  if(useCanonicalExterior(search)&&flags.length===1&&flags[0]==='1'&&!q.has('nativeWestReview'))return geometryReviewAsset;
   return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22517428,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
 }
 export const nativeAsset = '/hybrid/heritage-depth.glb';
@@ -206,12 +210,18 @@ export function assertNativeAsset(buffer:ArrayBuffer){
 
 // The native API loads the binary itself. Read only the GLB JSON and BIN header first
 // on servers that support byte ranges, and use the old full check everywhere else.
-export async function preflightNativeAsset(url:string, signal:AbortSignal,rangeBytes:131072|196608=131072){
+type NativeIdentity={sha256:string;rangeSha256:string;bytes:number};
+async function assertIdentity(bytes:ArrayBuffer,expected:string){
+  const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+  if(actual!==expected)throw Error('Native review digest mismatch');
+}
+export async function preflightNativeAsset(url:string, signal:AbortSignal,rangeBytes:131072|196608|425984=131072,identity?:NativeIdentity){
   const lastByte=rangeBytes-1;
   const response=await fetch(url,{signal,headers:{Range:'bytes=0-'+lastByte}});
   if(response.status===200){
     const bytes=await response.arrayBuffer();
     assertNativeAsset(bytes);
+    if(identity){if(bytes.byteLength!==identity.bytes)throw Error('Native review length mismatch');await assertIdentity(bytes,identity.sha256);}
     return bytes.byteLength;
   }
   if(response.status===206){
@@ -224,6 +234,7 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal,rangeB
         if(bytes.byteLength===end+1){
           try{
             assertNativeAssetMetadata(bytes,total);
+            if(identity){if(total!==identity.bytes)throw Error('Native review length mismatch');await assertIdentity(bytes,identity.rangeSha256);}
             return total;
           }catch{
             // Incomplete JSON or invalid range response: use the full check below.
@@ -241,5 +252,6 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal,rangeB
   if(full.status!==200) throw Error('Model unavailable');
   const bytes=await full.arrayBuffer();
   assertNativeAsset(bytes);
+  if(identity){if(bytes.byteLength!==identity.bytes)throw Error('Native review length mismatch');await assertIdentity(bytes,identity.sha256);}
   return bytes.byteLength;
 }

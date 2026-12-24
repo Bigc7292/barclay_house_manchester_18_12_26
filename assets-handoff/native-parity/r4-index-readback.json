@@ -1,0 +1,21 @@
+{
+  "status": "independent packed readback exact index tuples and BIN, structural PASS; actual SDK HOLD",
+  "sha": "eed6a92ae115d6a68937f48b5b0c7eecd4869591222b129b95e80faaae1e9676",
+  "changed_accessors": [
+    1655,
+    1656,
+    1658,
+    1659,
+    1666,
+    1676,
+    1682,
+    1688,
+    1694,
+    1699
+  ],
+  "all_primitive_indices_exact": 268,
+  "active_triangles": 157336,
+  "preexisting_active_clearance_checked": 157042,
+  "west_clearance_hits": [],
+  "free_after": 3460653056
+}

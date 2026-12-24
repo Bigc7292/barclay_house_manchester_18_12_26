@@ -7,9 +7,11 @@ import crypto from 'node:crypto';
 // Building runtime shader. Original native-scene-v3-packed.glb is untouched
 // and remains the ?canonicalOriginal rollback. Generated at build/test time
 // (prepare-map) so the 22MB binary is never pushed through snapshot sync.
-const src='public/hybrid/canonical-review/native-scene-v3-packed.glb';
-const out='public/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
+const full=process.argv.includes('--geometry-review');
+const src=full?'assets-handoff/native-parity/native-scene-v3-west-granite3gf-oriels-neutral-r4-eed6a92ae115.glb':'public/hybrid/canonical-review/native-scene-v3-packed.glb';
+const out=full?'public/hybrid/canonical-review/native-scene-v3-geometry-noon-review-2d845743de30.glb':'public/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
 const d=fs.readFileSync(src);
+if(full&&crypto.createHash('sha256').update(d).digest('hex')!=='eed6a92ae115d6a68937f48b5b0c7eecd4869591222b129b95e80faaae1e9676')throw Error('Native r4 source mismatch');
 const n=d.readUInt32LE(12);
 const j=JSON.parse(d.subarray(20,20+n).toString('utf8'));
 const bin0=d.subarray(28+n);
@@ -25,6 +27,15 @@ const factors={
 };
 for(const m of j.materials){
   if(factors[m.name]){m.pbrMetallicRoughness??={};m.pbrMetallicRoughness.baseColorFactor=factors[m.name];}
+}
+// Static Noon-only shade gains on the previously proven exact identity partitions.
+// Do not retune inherited front, weather atlas, or red shader factors by guess.
+if(full){
+  for(const [id,name,gain] of [[89,'Native REVIEW front lower matte neutral',0.65],[90,'Native REVIEW front dressed blocks neutral',0.65],[91,'Native REVIEW west lower matte plane neutral',0.76]]){
+    const m=j.materials[id]; if(m.name!==name)throw Error('Unexpected scoped shade identity');
+    const rgb=m.pbrMetallicRoughness.baseColorFactor;
+    m.pbrMetallicRoughness.baseColorFactor=[...rgb.slice(0,3).map(x=>x*gain),rgb[3]];
+  }
 }
 const west={};
 for(const [name,mult] of [['Rear review E9 wall',[0.564,0.472,0.399]],['Rear review E10 wall',[0.564,0.472,0.399]],['MAT_Canal_Render',[0.561,0.470,0.396]]]){
@@ -92,3 +103,4 @@ const binHead=Buffer.alloc(8);binHead.writeUInt32LE(binary.length,0);binHead.wri
 const glb=Buffer.concat([head,jsonHead,meta,binHead,binary]);
 fs.writeFileSync(out,glb);
 console.log(out,glb.length,crypto.createHash('sha256').update(glb).digest('hex'),'split',split,'materials',j.materials.length);
+if(full){const prefix=28+meta.length;const range=Math.ceil(prefix/32768)*32768;console.log('prefix',prefix,'range',range,'rangeSHA',crypto.createHash('sha256').update(glb.subarray(0,range)).digest('hex'));}

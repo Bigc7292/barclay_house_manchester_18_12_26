@@ -1,0 +1,116 @@
+{
+  "status": "PACKED index metadata correction + schema audit PASS, SDK and visual HOLD",
+  "base": "a75e07b45de50465f57822c11240c901d064c878c597cf2007de3b184ca157d7",
+  "sha256": "eed6a92ae115d6a68937f48b5b0c7eecd4869591222b129b95e80faaae1e9676",
+  "bytes": 34277192,
+  "prefixBytes": 397816,
+  "rangeBytes": 425984,
+  "rangeSha256": "be137aefbd93a0697d8deaaa5b4cec563d4a734dc79ce50be73c4280aa227e15",
+  "filename": "native-scene-v3-west-granite3gf-oriels-neutral-r4-eed6a92ae115.glb",
+  "exact_unchanged_BIN_SHA": "9cea2849f9d43cd288822403229466d632290be45782f5f9f5c83aee6f4dcefe",
+  "changed_accessors_only": [
+    {
+      "accessor": 1655,
+      "old_count": 116,
+      "new_count": 348,
+      "min": 4,
+      "max": 231,
+      "bin_offset": 33295352,
+      "bin_length": 1392
+    },
+    {
+      "accessor": 1656,
+      "old_count": 4,
+      "new_count": 12,
+      "min": 0,
+      "max": 11,
+      "bin_offset": 33296744,
+      "bin_length": 48
+    },
+    {
+      "accessor": 1658,
+      "old_count": 328,
+      "new_count": 984,
+      "min": 0,
+      "max": 671,
+      "bin_offset": 33298648,
+      "bin_length": 3936
+    },
+    {
+      "accessor": 1659,
+      "old_count": 8,
+      "new_count": 24,
+      "min": 168,
+      "max": 475,
+      "bin_offset": 33302584,
+      "bin_length": 96
+    },
+    {
+      "accessor": 1666,
+      "old_count": 1068,
+      "new_count": 3204,
+      "min": 0,
+      "max": 2477,
+      "bin_offset": 33378208,
+      "bin_length": 12816
+    },
+    {
+      "accessor": 1676,
+      "old_count": 2534,
+      "new_count": 7602,
+      "min": 0,
+      "max": 5915,
+      "bin_offset": 33468616,
+      "bin_length": 30408
+    },
+    {
+      "accessor": 1682,
+      "old_count": 338,
+      "new_count": 1014,
+      "min": 0,
+      "max": 1105,
+      "bin_offset": 33511696,
+      "bin_length": 4056
+    },
+    {
+      "accessor": 1688,
+      "old_count": 2474,
+      "new_count": 7422,
+      "min": 0,
+      "max": 5807,
+      "bin_offset": 33593128,
+      "bin_length": 29688
+    },
+    {
+      "accessor": 1694,
+      "old_count": 338,
+      "new_count": 1014,
+      "min": 0,
+      "max": 1147,
+      "bin_offset": 33635488,
+      "bin_length": 4056
+    },
+    {
+      "accessor": 1699,
+      "old_count": 11382,
+      "new_count": 34146,
+      "min": 0,
+      "max": 24959,
+      "bin_offset": 33742792,
+      "bin_length": 136584
+    }
+  ],
+  "schema": {
+    "index_accessors_used": 266,
+    "vertex_accessors_used": 1085,
+    "vertex_attribute_bindings": 1129,
+    "all_accessors": 1700,
+    "all_bufferViews": 1601,
+    "all_primitives": 268,
+    "active_meshes": 227,
+    "active_triangles": 157336,
+    "descriptor_triangles": 160156,
+    "max_index": 24959,
+    "no_invalid_active_index_types_counts_bounds": true
+  }
+}

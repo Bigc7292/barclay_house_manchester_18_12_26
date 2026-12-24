@@ -57,3 +57,6 @@ await import('./west-finish.mjs');
 await import('./native-exterior.mjs');
 await import('./side-rear-geometry.mjs');
 await import('./maps-parity-bake.mjs');
+// Candidate is generated from the immutable audited source. No default routing change.
+const {execFileSync}=await import('node:child_process');
+execFileSync(process.execPath,['scripts/maps-parity-bake.mjs','--geometry-review'],{stdio:'inherit'});
