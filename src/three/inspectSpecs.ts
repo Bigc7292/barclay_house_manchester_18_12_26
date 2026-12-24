@@ -50,6 +50,14 @@ function resolveAssetSlotResult(
     }
   }
 
+  if (slotAncestor.userData.provisionalG13BedStyle === true && (slotId === 'g13_bed1' || slotId === 'g13_bed2')) {
+    return {
+      title: slotId === 'g13_bed1' ? 'Double Bed — Navy Upholstery Study' : 'Single-width Bed — Navy Upholstery Study',
+      category: ASSET_CATEGORY_LABELS['bedrooms-storage'], badge: 'Source-owned visual prototype', roomContext,
+      dimensions: formatBoxSize(slotAncestor), materialSpec: 'Navy winged and fluted headboard, white bedding and navy draped runner',
+      acousticOrDatum: 'Existing model fitted envelope retained; official marketing style, not surveyed or installed specification', hitPoint: pt,
+    };
+  }
   if (!spec) return null;
 
   return {

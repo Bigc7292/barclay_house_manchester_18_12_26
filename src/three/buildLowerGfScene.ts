@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
@@ -99,6 +100,7 @@ export function buildLowerGfScene(options: {
   g13LinenReview?: boolean;
   g13DarkLinenReview?: boolean;
   g13PlasterReview?: boolean;
+  g13BedroomStyleReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -114,6 +116,7 @@ export function buildLowerGfScene(options: {
     g13LinenReview = false,
     g13DarkLinenReview = false,
     g13PlasterReview = false,
+    g13BedroomStyleReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1659,6 +1662,22 @@ export function buildLowerGfScene(options: {
       g.add(s);
     };
 
+    if (useG13BedroomStyle(f.id, g13BedroomStyleReview)) {
+      const prototype = makeG13BedroomStyle(f.id);
+      if (prototype) {
+        for (const resource of prototype.resources) track(resource);
+        const slot = new THREE.Group();
+        slot.name = `AssetSlot_${f.id}`;
+        slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
+        slot.add(prototype.mesh);
+        g.add(slot);
+        addShadow(G13_BED_DONOR_ENVELOPE[0], G13_BED_DONOR_ENVELOPE[2]);
+        if (f.collidable) collidableMeshes.push(prototype.mesh);
+        g.userData.provisionalG13BedStyle = true;
+        return g;
+      }
+      // If geometry construction fails, leave existing procedural/donor path untouched.
+    }
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
       const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
@@ -2708,7 +2727,7 @@ export function buildLowerGfScene(options: {
     }
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
-    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview)) {
+    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !furnGroup.userData.provisionalG13BedStyle) {
       mountFurnishingSlot({
         slotId: furn.id,
         assetKey: coreRule.assetKey,
