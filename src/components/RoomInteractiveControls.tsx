@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Blinds, Lightbulb, Power, Tv } from 'lucide-react';
 import {
   TV_CHANNEL_SHORT_LABELS,
@@ -6,6 +7,7 @@ import {
 
 interface RoomInteractiveControlsProps {
   tvChannel: TvChannelId;
+  extraControl?: ReactNode;
   lampsOn: boolean;
   mainLightsOn: boolean;
   curtainsOpen: boolean;
@@ -17,6 +19,7 @@ interface RoomInteractiveControlsProps {
 
 export function RoomInteractiveControls({
   tvChannel,
+  extraControl,
   lampsOn,
   mainLightsOn,
   curtainsOpen,
@@ -90,6 +93,7 @@ export function RoomInteractiveControls({
             Curtains · {curtainsOpen ? 'Open' : 'Closed'}
           </span>
         </button>
+        {extraControl}
       </div>
     </div>
   );

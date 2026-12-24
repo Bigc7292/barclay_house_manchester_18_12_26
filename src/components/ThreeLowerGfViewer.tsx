@@ -1,5 +1,6 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
+import { canUseG13Seat, g13SeatRequested, seatPathClear, sofaSeatLocalPose, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
@@ -110,6 +111,8 @@ export function ThreeLowerGfViewer({
   const [webglError, setWebglError] = useState<string | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
   const [doorHint, setDoorHint] = useState<string | null>(null);
+  const [seatPhase, setSeatPhase] = useState<SeatPhase>('standing');
+  const seatEnabled = g13SeatRequested(typeof window === 'undefined' ? '' : window.location.search);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const [lampsOn, setLampsOn] = useState<boolean>(false);
   const [mainLightsOn, setMainLightsOn] = useState<boolean>(true);
@@ -177,6 +180,8 @@ export function ThreeLowerGfViewer({
     turnBy: (yawDeltaRad: number) => void;
     toggleNearestDoor: () => void;
     cycleActiveTv: () => void;
+    toggleSeat: () => void;
+    exitSeatForTool: () => void;
     toggleActiveLamps: () => void;
     toggleMainLights: () => void;
     toggleCurtains: () => void;
@@ -199,6 +204,7 @@ export function ThreeLowerGfViewer({
     if (!host) return;
 
     setReady(false);
+    setSeatPhase('standing');
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -252,6 +258,9 @@ export function ThreeLowerGfViewer({
 
       let flying = false;
       let fp = false;
+      let seatPhaseLocal: SeatPhase = 'standing';
+      let standPose: { p: [number, number, number]; t: [number, number, number]; f: number } | null = null;
+      const updateSeatPhase = (phase: SeatPhase) => { seatPhaseLocal = phase; setSeatPhase(phase); };
       let yaw = 0;
       let pitch = 0;
       let currentPreset: LowerGfPresetKey = activePresetRef.current;
@@ -444,70 +453,72 @@ export function ThreeLowerGfViewer({
             keepLooping = true;
           }
 
-          camera.getWorldDirection(fw);
-          fw.y = 0;
-          fw.normalize();
-          rt.set(-fw.z, 0, fw.x);
-          mv.set(0, 0, 0);
+          if (seatPhaseLocal === 'standing') {
+            camera.getWorldDirection(fw);
+            fw.y = 0;
+            fw.normalize();
+            rt.set(-fw.z, 0, fw.x);
+            mv.set(0, 0, 0);
 
-          if (keys.KeyW || keys.ArrowUp) mv.add(fw);
-          if (keys.KeyS || keys.ArrowDown) mv.sub(fw);
-          if (keys.KeyD || keys.ArrowRight) mv.add(rt);
-          if (keys.KeyA || keys.ArrowLeft) mv.sub(rt);
+            if (keys.KeyW || keys.ArrowUp) mv.add(fw);
+            if (keys.KeyS || keys.ArrowDown) mv.sub(fw);
+            if (keys.KeyD || keys.ArrowRight) mv.add(rt);
+            if (keys.KeyA || keys.ArrowLeft) mv.sub(rt);
 
-          const j = joyVectorRef.current;
-          mv.addScaledVector(fw, -j.y).addScaledVector(rt, j.x);
+            const j = joyVectorRef.current;
+            mv.addScaledVector(fw, -j.y).addScaledVector(rt, j.x);
 
-          const rawMag = Math.min(1, mv.length());
-          let targetVx = 0;
-          let targetVz = 0;
-          if (rawMag >= 0.03) {
-            const sprintMult = keys.ShiftLeft || keys.ShiftRight ? 1.5 : 1.0;
-            const easedMag = 0.48 + 0.52 * Math.pow(rawMag, 0.78);
-            const speed = 3.6 * sprintMult * easedMag;
-            mv.normalize();
-            targetVx = mv.x * speed;
-            targetVz = mv.z * speed;
-          }
+            const rawMag = Math.min(1, mv.length());
+            let targetVx = 0;
+            let targetVz = 0;
+            if (rawMag >= 0.03) {
+              const sprintMult = keys.ShiftLeft || keys.ShiftRight ? 1.5 : 1.0;
+              const easedMag = 0.48 + 0.52 * Math.pow(rawMag, 0.78);
+              const speed = 3.6 * sprintMult * easedMag;
+              mv.normalize();
+              targetVx = mv.x * speed;
+              targetVz = mv.z * speed;
+            }
 
-          const accelLambda = rawMag >= 0.03 ? 22 : 16;
-          velX = THREE.MathUtils.damp(velX, targetVx, accelLambda, dt);
-          velZ = THREE.MathUtils.damp(velZ, targetVz, accelLambda, dt);
+            const accelLambda = rawMag >= 0.03 ? 22 : 16;
+            velX = THREE.MathUtils.damp(velX, targetVx, accelLambda, dt);
+            velZ = THREE.MathUtils.damp(velZ, targetVz, accelLambda, dt);
 
-          const speedSq = velX * velX + velZ * velZ;
-          if (rawMag >= 0.03 || speedSq > 0.0004) {
-            const stepX = velX * dt;
-            const stepZ = velZ * dt;
-            if (!blocked(stepX, 0)) {
-              camera.position.x += stepX;
-            } else if (!blocked(stepX * 0.45, 0)) {
-              camera.position.x += stepX * 0.45;
-              velX *= 0.4;
+            const speedSq = velX * velX + velZ * velZ;
+            if (rawMag >= 0.03 || speedSq > 0.0004) {
+              const stepX = velX * dt;
+              const stepZ = velZ * dt;
+              if (!blocked(stepX, 0)) {
+                camera.position.x += stepX;
+              } else if (!blocked(stepX * 0.45, 0)) {
+                camera.position.x += stepX * 0.45;
+                velX *= 0.4;
+              } else {
+                velX = 0;
+              }
+              if (!blocked(0, stepZ)) {
+                camera.position.z += stepZ;
+              } else if (!blocked(0, stepZ * 0.45)) {
+                camera.position.z += stepZ * 0.45;
+                velZ *= 0.4;
+              } else {
+                velZ = 0;
+              }
+              keepLooping = true;
             } else {
               velX = 0;
-            }
-            if (!blocked(0, stepZ)) {
-              camera.position.z += stepZ;
-            } else if (!blocked(0, stepZ * 0.45)) {
-              camera.position.z += stepZ * 0.45;
-              velZ *= 0.4;
-            } else {
               velZ = 0;
             }
-            keepLooping = true;
-          } else {
-            velX = 0;
-            velZ = 0;
-          }
 
-          // Split-level elevation damping between LEVEL 0.000 and LEVEL -0.700 across stairs
-          const targetEyeY = lowerGfFloorYAt(camera.position.x, camera.position.z) + EYE_OFFSET_M;
-          if (Math.abs(camera.position.y - targetEyeY) > 0.003) {
-            camera.position.y = THREE.MathUtils.damp(camera.position.y, targetEyeY, 12, dt);
-            keepLooping = true;
-          } else {
-            camera.position.y = targetEyeY;
-          }
+            // Split-level elevation damping between LEVEL 0.000 and LEVEL -0.700 across stairs
+            const targetEyeY = lowerGfFloorYAt(camera.position.x, camera.position.z) + EYE_OFFSET_M;
+            if (Math.abs(camera.position.y - targetEyeY) > 0.003) {
+              camera.position.y = THREE.MathUtils.damp(camera.position.y, targetEyeY, 12, dt);
+              keepLooping = true;
+            } else {
+              camera.position.y = targetEyeY;
+            }
+          } else { velX = 0; velZ = 0; }
           updateDatumBadge();
         } else if (controls.enabled && controls.enableDamping) {
           velX = 0;
@@ -839,6 +850,7 @@ export function ThreeLowerGfViewer({
     };
 
     const applyPreset = (k: LowerGfPresetKey) => {
+      if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
       currentPreset = k;
       syncInteractiveUi();
       const v = LOWER_GF_PRESETS[k];
@@ -910,6 +922,7 @@ export function ThreeLowerGfViewer({
               : LOWER_GF_PRESETS[currentPreset]?.unit === 'g11'
                 ? 'g11_overview'
                 : 'lgf_all';
+        if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
         currentPreset = unitOverview;
         callbacksRef.current.onActivePresetChange?.(unitOverview);
         exitFP(true);
@@ -1177,11 +1190,103 @@ export function ThreeLowerGfViewer({
     };
 
     const keys: Record<string, boolean> = {};
+    const clearSeatInput = () => {
+      for (const k of Object.keys(keys)) keys[k] = false;
+      velX = 0; velZ = 0;
+      joyVectorRef.current = { x: 0, y: 0 };
+      turnRateRef.current = 0;
+    };
+    const resetSeatForNavigation = () => {
+      clearSeatInput();
+      standPose = null;
+      updateSeatPhase('standing');
+    };
+    const isSofaObject = (obj: THREE.Object3D) => {
+      for (let o: THREE.Object3D | null = obj; o; o = o.parent) {
+        if (o.name === 'Furn_g13_sofa' || o.name === 'AssetSlot_g13_sofa') return true;
+      }
+      return false;
+    };
+    const seatObstacles = () => {
+      const boxes = wallBoxes.slice();
+      const meshBoxes = resources.collidableMeshes.concat(resources.doors.map(d => d.hitMesh));
+      for (const obj of meshBoxes) {
+        if (isSofaObject(obj) || !isObjectVisible(obj)) continue;
+        const b = new THREE.Box3().setFromObject(obj);
+        if (b.isEmpty()) continue;
+        // Large architectural mesh bounds are already handled by wallBoxes;
+        // never interpret a bounding box around a whole floor as furniture.
+        const size = b.getSize(new THREE.Vector3());
+        if (size.x > 4 || size.z > 4 || size.y > 3) continue;
+        const c = b.getCenter(new THREE.Vector3());
+        boxes.push({ id: obj.name, cx: c.x, cz: c.z, hx: size.x / 2, hz: size.z / 2, minY: b.min.y, maxY: b.max.y });
+      }
+      return boxes;
+    };
+    const restoreStanding = () => {
+      if (!standPose || seatPhaseLocal !== 'seated' || flying) return;
+      const restore = standPose;
+      const floor = lowerGfFloorYAt(restore.p[0], restore.p[2]);
+      if (!seatPathClear(camera.position.toArray(), restore.p, seatObstacles(), floor)) {
+        showHint('Standing path is obstructed. Close or move the obstruction, or choose Exit / another room.');
+        return;
+      }
+      controls.target.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
+      clearSeatInput();
+      updateSeatPhase('rising');
+      flyTo(restore, 500, () => {
+        clearSeatInput(); syncEulerFromCamera();
+        standPose = null; updateSeatPhase('standing');
+      });
+    };
+    const toggleSeat = () => {
+      if (!seatEnabled || !canUseG13Seat(currentPreset, fp, measureModeRef.current, inspectModeRef.current) || flying) return;
+      if (seatPhaseLocal === 'seated') { restoreStanding(); return; }
+      if (seatPhaseLocal !== 'standing') return;
+      const fallback = scene.getObjectByName('Furn_g13_sofa');
+      const donor = scene.getObjectByName('AssetSlot_g13_sofa');
+      const sofa = fallback && isObjectVisible(fallback) ? fallback : donor;
+      if (!sofa || !isObjectVisible(sofa)) { showHint('Sofa is still loading. Try again shortly.'); return; }
+      scene.updateMatrixWorld(true);
+      const bounds = new THREE.Box3();
+      const inv = sofa.matrixWorld.clone().invert();
+      sofa.traverse(obj => {
+        if (!(obj instanceof THREE.Mesh) || !isObjectVisible(obj)) return;
+        obj.geometry.computeBoundingBox();
+        if (!obj.geometry.boundingBox) return;
+        bounds.union(obj.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(obj.matrixWorld)));
+      });
+      const local = sofa.worldToLocal(camera.position.clone()).toArray();
+      const seat = bounds.isEmpty() ? null : sofaSeatLocalPose(local, {
+        xMin: bounds.min.x, xMax: bounds.max.x, zMin: bounds.min.z, zMax: bounds.max.z, yMax: bounds.max.y,
+      });
+      if (!seat) { showHint('Move close to the front of either sofa cushion to sit.'); return; }
+      const p = sofa.localToWorld(new THREE.Vector3().fromArray(seat)).toArray();
+      const floor = lowerGfFloorYAt(camera.position.x, camera.position.z);
+      if (Math.abs(lowerGfFloorYAt(p[0], p[2]) - floor) > .01 ||
+          !seatPathClear(camera.position.toArray(), p, seatObstacles(), floor)) {
+        showHint('No clear route to the sofa from here. Try the other cushion.'); return;
+      }
+      const startTarget = camera.position.clone().add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
+      standPose = { p: camera.position.toArray(), t: startTarget.toArray(), f: camera.fov };
+      controls.target.copy(startTarget);
+      const tv = scene.getObjectByName('Furn_g13_tv');
+      const target = tv?.getWorldPosition(new THREE.Vector3()) ?? sofa.localToWorld(new THREE.Vector3(seat[0], 1, 2.5));
+      target.y = floor + 1.05;
+      clearSeatInput(); updateSeatPhase('sitting');
+      flyTo({ p, t: target.toArray(), f: camera.fov }, 560, () => {
+        clearSeatInput(); syncEulerFromCamera(); updateSeatPhase('seated');
+        if (measureModeRef.current || inspectModeRef.current) restoreStanding();
+      });
+    };
+    const exitSeatForTool = () => {
+      if (seatPhaseLocal === 'seated') restoreStanding();
+    };
     const onKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       keys[e.code] = true;
-      if (e.code === 'KeyE' && fp && !measureModeRef.current && !inspectModeRef.current) {
+      if (e.code === 'KeyE' && fp && seatPhaseLocal !== 'sitting' && seatPhaseLocal !== 'rising' && !measureModeRef.current && !inspectModeRef.current) {
         interactAt(0, 0, 3.2, false);
       } else if (e.code === 'KeyM') {
         callbacksRef.current.onMeasureModeChange(!measureModeRef.current);
@@ -1255,7 +1360,7 @@ export function ThreeLowerGfViewer({
         }
       }
 
-      if (!fp || !fpPts.has(e.pointerId)) return;
+      if (!fp || !fpPts.has(e.pointerId) || seatPhaseLocal === 'sitting' || seatPhaseLocal === 'rising') return;
       const prev = fpPts.get(e.pointerId)!;
       if (fpPts.size === 1) {
         const s = (0.0062 * camera.fov) / 70;
@@ -1316,7 +1421,7 @@ export function ThreeLowerGfViewer({
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (!fp) return;
+      if (!fp || seatPhaseLocal === 'sitting' || seatPhaseLocal === 'rising') return;
       e.preventDefault();
       camera.fov = Math.max(30, Math.min(95, camera.fov * (1 + Math.sign(e.deltaY) * 0.08)));
       camera.updateProjectionMatrix();
@@ -1380,7 +1485,7 @@ export function ThreeLowerGfViewer({
         requestRender();
       },
       turnBy: (yawDeltaRad: number) => {
-        if (!fp) return;
+        if (!fp || seatPhaseLocal === 'sitting' || seatPhaseLocal === 'rising') return;
         yaw += yawDeltaRad;
         camera.rotation.set(pitch, yaw, 0, 'YXZ');
         requestRender();
@@ -1389,6 +1494,8 @@ export function ThreeLowerGfViewer({
         if (fp) interactAt(0, 0, 3.2, true);
       },
       cycleActiveTv,
+      toggleSeat,
+      exitSeatForTool,
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
@@ -1396,6 +1503,7 @@ export function ThreeLowerGfViewer({
         if (fp) requestRender();
       },
       setMeasureEnabled: (on: boolean) => {
+        if (on) exitSeatForTool();
         measureTool.setEnabled(on);
       },
       setMeasureToolMode: (mode: MeasureToolMode) => {
@@ -1541,6 +1649,10 @@ export function ThreeLowerGfViewer({
   useEffect(() => {
     sceneApiRef.current?.setWallTypes(showWallTypes);
   }, [showWallTypes]);
+
+  useEffect(() => {
+    if (inspectMode) sceneApiRef.current?.exitSeatForTool();
+  }, [inspectMode]);
 
   useEffect(() => {
     sceneApiRef.current?.setMeasureEnabled(measureMode);
@@ -1769,6 +1881,15 @@ export function ThreeLowerGfViewer({
           onToggleLamps={() => sceneApiRef.current?.toggleActiveLamps()}
           onToggleMainLights={() => sceneApiRef.current?.toggleMainLights()}
           onToggleCurtains={() => sceneApiRef.current?.toggleCurtains()}
+          extraControl={seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
+            <button type="button"
+              aria-label={seatPhase === 'seated' ? 'Stand from sofa' : 'Sit on sofa'}
+              disabled={seatPhase === 'sitting' || seatPhase === 'rising'}
+              onClick={() => sceneApiRef.current?.toggleSeat()}
+              className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50">
+              {seatPhase === 'seated' ? 'Stand from sofa' : seatPhase === 'sitting' ? 'Sitting...' : seatPhase === 'rising' ? 'Standing...' : 'Sit on sofa'}
+            </button>
+          ) : undefined}
         />
       )}
 
