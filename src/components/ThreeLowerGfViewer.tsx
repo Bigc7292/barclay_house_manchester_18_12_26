@@ -2,7 +2,7 @@ import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../util
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
 import { g13ModernSofaRequested } from '../three/g13ModernSofa';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import { canUseG13Seat, g13SeatRequested, seatPathClear, sofaSeatLocalPose, type SeatPhase } from '../utils/g13Seat';
+import { canUseG13Seat, g13SeatRequested, modernSeatContactWaypoint, seatContactSegmentClear, seatPathClear, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
@@ -277,6 +277,7 @@ export function ThreeLowerGfViewer({
       let fp = false;
       let seatPhaseLocal: SeatPhase = 'standing';
       let standPose: { p: [number, number, number]; t: [number, number, number]; f: number } | null = null;
+      let seatArcWaypoint: [number, number, number] | null = null;
       const updateSeatPhase = (phase: SeatPhase) => { seatPhaseLocal = phase; setSeatPhase(phase); };
       let yaw = 0;
       let pitch = 0;
@@ -1253,6 +1254,7 @@ export function ThreeLowerGfViewer({
     const resetSeatForNavigation = () => {
       clearSeatInput();
       standPose = null;
+      seatArcWaypoint = null;
       updateSeatPhase('standing');
     };
     const isSofaObject = (obj: THREE.Object3D) => {
@@ -1287,17 +1289,28 @@ export function ThreeLowerGfViewer({
       if (!standPose || seatPhaseLocal !== 'seated' || flying) return;
       const restore = standPose;
       const floor = lowerGfFloorYAt(restore.p[0], restore.p[2]);
-      if (!seatPathClear(camera.position.toArray(), restore.p, seatObstacles(), floor)) {
+      const obstacles = seatObstacles();
+      const waypoint = seatArcWaypoint;
+      const from = camera.position.toArray();
+      // A contact arc returns via the same validated waypoint; recheck every
+      // obstacle with the existing body radius, never swap in a blind teleport.
+      const clear = waypoint
+        ? seatContactSegmentClear(from, waypoint, obstacles, floor) && seatPathClear(waypoint, restore.p, obstacles, floor)
+        : seatPathClear(from, restore.p, obstacles, floor);
+      if (!clear) {
         showHint('Standing path is obstructed. Close or move the obstruction, or choose Exit / another room.');
         return;
       }
       controls.target.copy(camera.position).add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
       clearSeatInput();
       updateSeatPhase('rising');
-      flyTo(restore, 500, () => {
+      const finish = () => {
         clearSeatInput(); syncEulerFromCamera();
-        standPose = null; updateSeatPhase('standing');
-      });
+        standPose = null; seatArcWaypoint = null; updateSeatPhase('standing');
+      };
+      if (waypoint) {
+        flyTo({ ...restore, p: waypoint }, 230, () => flyTo(restore, 450, finish));
+      } else flyTo(restore, 500, finish);
     };
     const toggleSeat = () => {
       if (!seatEnabled || !canUseG13Seat(currentPreset, fp, measureModeRef.current, inspectModeRef.current) || flying) return;
@@ -1323,10 +1336,45 @@ export function ThreeLowerGfViewer({
       if (!seat) { showHint('Move close to the front of either sofa cushion to sit.'); return; }
       const p = sofa.localToWorld(new THREE.Vector3().fromArray(seat)).toArray();
       const floor = lowerGfFloorYAt(camera.position.x, camera.position.z);
-      if (Math.abs(lowerGfFloorYAt(p[0], p[2]) - floor) > .01 ||
-          !seatPathClear(camera.position.toArray(), p, seatObstacles(), floor)) {
+      if (Math.abs(lowerGfFloorYAt(p[0], p[2]) - floor) > .01) {
         showHint('No clear route to the sofa from here. Try the other cushion.'); return;
       }
+      const obstacles = seatObstacles();
+      const from = camera.position.toArray();
+      let waypoint: [number, number, number] | null = null;
+      const directClear = seatPathClear(from, p, obstacles, floor) && seatPathClear(p, from, obstacles, floor);
+      if (!directClear && sofa.userData.provisionalModernSofa === true) {
+        // Only this explicit authored prototype has named, measurable seat
+        // cushion and arm parts. Other sofa donors keep the original direct
+        // fail-closed behavior; ordinary walking collision is untouched.
+        const localBounds = (name: string): SeatContactBounds | null => {
+          const mesh = sofa.getObjectByName(name);
+          if (!(mesh instanceof THREE.Mesh) || !isObjectVisible(mesh)) return null;
+          mesh.geometry.computeBoundingBox();
+          if (!mesh.geometry.boundingBox) return null;
+          const b = mesh.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(mesh.matrixWorld));
+          if (b.isEmpty()) return null;
+          return { xMin: b.min.x, xMax: b.max.x, zMin: b.min.z, zMax: b.max.z, yMax: b.max.y };
+        };
+        const cushion = localBounds(seat[0] >= 0 ? 'Sofa_Seat_R' : 'Sofa_Seat_L');
+        const leftArm = localBounds('Sofa_Arm_L'), rightArm = localBounds('Sofa_Arm_R');
+        if (cushion && leftArm && rightArm) {
+          const localWaypoint = modernSeatContactWaypoint(local, seat, {
+            xMin: bounds.min.x, xMax: bounds.max.x, zMin: bounds.min.z, zMax: bounds.max.z, yMax: bounds.max.y,
+          }, cushion, [leftArm, rightArm]);
+          if (localWaypoint) {
+            const candidate = sofa.localToWorld(new THREE.Vector3().fromArray(localWaypoint)).toArray();
+            if (Math.abs(lowerGfFloorYAt(candidate[0], candidate[2]) - floor) <= .01 &&
+                seatPathClear(from, candidate, obstacles, floor) && seatPathClear(candidate, from, obstacles, floor) &&
+                seatContactSegmentClear(candidate, p, obstacles, floor) &&
+                seatContactSegmentClear(p, candidate, obstacles, floor)) waypoint = candidate;
+          }
+        }
+      }
+      if (!directClear && !waypoint) {
+        showHint('No clear route to the sofa from here. Try the other cushion.'); return;
+      }
+      seatArcWaypoint = waypoint;
       const startTarget = camera.position.clone().add(camera.getWorldDirection(new THREE.Vector3()).multiplyScalar(2));
       standPose = { p: camera.position.toArray(), t: startTarget.toArray(), f: camera.fov };
       controls.target.copy(startTarget);
@@ -1334,10 +1382,14 @@ export function ThreeLowerGfViewer({
       const target = tv?.getWorldPosition(new THREE.Vector3()) ?? sofa.localToWorld(new THREE.Vector3(seat[0], 1, 2.5));
       target.y = floor + 1.05;
       clearSeatInput(); updateSeatPhase('sitting');
-      flyTo({ p, t: target.toArray(), f: camera.fov }, 560, () => {
+      const view = { p, t: target.toArray(), f: camera.fov };
+      const finish = () => {
         clearSeatInput(); syncEulerFromCamera(); updateSeatPhase('seated');
         if (measureModeRef.current || inspectModeRef.current) restoreStanding();
-      });
+      };
+      if (waypoint) {
+        flyTo({ ...view, p: waypoint }, 450, () => flyTo(view, 230, finish));
+      } else flyTo(view, 560, finish);
     };
     const exitSeatForTool = () => {
       if (seatPhaseLocal === 'seated') restoreStanding();
