@@ -20,6 +20,10 @@ test('strict soft review gate and default/fallback geometry/material unchanged',
   assert.equal(g13SoftSofaRequested(gate,'g13_lounge'),true);
   for(const route of ['',gate.replace('&g13LinenReview=1',''),gate.replace('&g13DarkLinenReview=1',''),gate.replace('g13SoftSofaReview=1','g13SoftSofaReview=%31'),gate+'&g13SoftSofaReview=1'])assert.equal(g13SoftSofaRequested(route,'g13_lounge'),false);
   for(const preset of ['g13_bed1','g12_lounge','g11_lounge','lgf_all'])assert.equal(g13SoftSofaRequested(gate,preset),false);
+  const canonical=gate+'&space=lowergf&unit=g13';
+  for(const preset of ['g13_overview','g13_lounge','g13_kitchen','g13_bed1','g13_bed2','g13_bath'])assert.equal(g13SoftSofaRequested(canonical,preset),true);
+  for(const bad of [canonical.replace('unit=g13','unit=g12'),canonical+'&unit=g13',canonical.replace('space=lowergf','space=building')])assert.equal(g13SoftSofaRequested(bad,'g13_lounge'),false);
+  assert.equal(g13SoftSofaRequested(canonical,'g13_unknown'),false);
   const a=makeG13ModernSofa(true,true),b=makeG13ModernSofa(true,true,false),wrong=makeG13ModernSofa(false,true,true);
   assert.deepEqual(a.content.children.map(o=>o.name),b.content.children.map(o=>o.name));assert.equal(visualMeshes(a).length,0);assert.equal(visualMeshes(b).length,0);assert.equal(visualMeshes(wrong).length,0);
   for(const o of a.colliders){const q=get(b,o.name);assert.deepEqual(Array.from(o.geometry.getAttribute('position').array),Array.from(q.geometry.getAttribute('position').array));}

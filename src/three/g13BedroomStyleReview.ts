@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { loftPillow, makeBeddingPileNormal, makeFluffyFootRunner, useG13BedroomSoft, validTeddyMaps, type TeddyMaps } from './g13BedroomSoftReview';
 
 /** Measured fitted GothicBed_01 donor envelope before existing per-slot scale. Not survey. */
 export const G13_BED_DONOR_ENVELOPE = [1.4023641937621703, 1.44, 1.915192777180176] as const;
@@ -36,8 +37,9 @@ function cloth(width: number, zStart: number, zEnd: number, top: number, sideDro
 /** Original source-owned style study. One grouped visual mesh keeps the donor's
  * conservative one-mesh collision envelope and real surface ray intersections.
  * No extra image requests, no catalogue or shared material mutations. */
-export function makeG13BedroomStyle(id: string): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[] } | null {
+export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean } | null {
   if(!useG13BedroomStyle(id,true)) return null;
+  const soft = useG13BedroomSoft(id,softReview);
   const geometries: THREE.BufferGeometry[] = [], materials: THREE.Material[] = [], partNames: string[] = [];
   const navy=new THREE.MeshPhysicalMaterial({color:G13_BED_NAVY, roughness:.91, metalness:0, sheen:.58,sheenColor:new THREE.Color(0x5e7290),sheenRoughness:.78,specularIntensity:.36});
   navy.name='G13_Original_Navy_Upholstery';
@@ -47,6 +49,10 @@ export function makeG13BedroomStyle(id: string): { mesh: THREE.Mesh; resources: 
   const linen=white.clone();linen.name='G13_Original_Draped_Duvet';linen.side=THREE.DoubleSide;
   const foot=new THREE.MeshStandardMaterial({color:0x504033,roughness:.72});foot.name='G13_Original_Dark_Foot';
   const resources: Disposable[]=[navy,white,throwMat,linen,foot];
+  if(soft){
+    const pile=makeBeddingPileNormal();resources.push(pile);throwMat.normalMap=pile;throwMat.normalScale.set(.33,.33);throwMat.sheen=.95;throwMat.sheenColor.setHex(0x8094b0);throwMat.sheenRoughness=.9;throwMat.roughness=.96;throwMat.specularIntensity=.22;
+
+  }
   const add=(name:string,geo:THREE.BufferGeometry,mat:THREE.Material,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{
     const matrix=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(1,1,1));
     geo.applyMatrix4(matrix); const piece=geo.index?geo.toNonIndexed():geo; if(piece!==geo)geo.dispose();
@@ -59,13 +65,22 @@ export function makeG13BedroomStyle(id: string): { mesh: THREE.Mesh; resources: 
   for(const side of [-1,1])add('Wing '+side,round(.13,1.15,.28,.055),navy,side*.62,.77,-.75,0,side*-.11);
   for(let i=0;i<7;i++)add('Vertical upholstered channel '+i,round(.161,1.06,.075,.035),navy,(i-3)*.171,.82,-.79);
   add('White mattress',round(1.22,.23,1.64,.063),white,0,.443,.055);
+  // Same original base, four pillows and duvet; optional extra accents and
+  // thicker foot runner only, per owner feedback. Keep exact original extrema.
   add('White draped duvet',cloth(1.36,-.43,.92,.578,.125,.13,.013),linen);
   for(const side of [-1,1]){
     add('Soft euro pillow '+side,round(.51,.33,.13,.057),white,side*.29,.69,-.66,-.14,side*.03,side*.06);
     add('Soft sleeping pillow '+side,round(.49,.12,.29,.052),white,side*.29,.606,-.48,.115,side*.035);
   }
-  // Slightly thicker draped navy runner over the white duvet, open lower edge.
-  add('Navy foot throw',cloth(1.365,.40,.925,.604,.133,.14,.016),throwMat);
+  if(soft){
+    // Offset sizes, seams and rotations avoid a showroom-perfect stack. The
+    // original pillows remain behind, and the loose extras sit on the duvet.
+    add('Extra ivory loft pillow',loftPillow(.36,.16,.23,3.1),white,-.19,.67,-.21,.15,.23,-.055);
+    add('Extra navy loft pillow',loftPillow(.35,.145,.22,6.7),throwMat,.215,.653,-.17,.025,-.17,.044);
+    add('Navy foot throw',makeFluffyFootRunner(id==='g13_bed1'?1.2:2.8),throwMat);
+  }else{
+    add('Navy foot throw',cloth(1.365,.40,.925,.604,.133,.14,.016),throwMat);
+  }
   // Merge per material first: one collision mesh, only five material draws.
   const uniqueMaterials=[...new Set(materials)];
   const batches=uniqueMaterials.map(mat=>mergeGeometries(geometries.filter((_,i)=>materials[i]===mat),false));
@@ -80,5 +95,13 @@ export function makeG13BedroomStyle(id: string): { mesh: THREE.Mesh; resources: 
   geometry.scale(G13_BED_DONOR_ENVELOPE[0]/size.x,G13_BED_DONOR_ENVELOPE[1]/size.y,G13_BED_DONOR_ENVELOPE[2]/size.z);
   geometry.computeBoundingBox();geometry.computeBoundingSphere();resources.push(geometry);
   const mesh=new THREE.Mesh(geometry,uniqueMaterials);mesh.name='G13_Provisional_Upholstered_Bed';mesh.castShadow=mesh.receiveShadow=true;
-  return {mesh,resources,partNames};
+  let applied=false;
+  const applyTeddyMaps=soft?(maps:TeddyMaps)=>{
+    if(applied)return true;if(!validTeddyMaps(maps))return false;
+    // Beige scanned pile is tinted toward the existing navy direction; final
+    // color remains a visual-review choice, not a calibrated exact textile.
+    throwMat.color.setHex(0x556a86);throwMat.map=maps.diffuse;throwMat.normalMap=maps.normal;throwMat.roughnessMap=maps.roughness;
+    throwMat.normalScale.set(.85,.85);throwMat.roughness=1;throwMat.needsUpdate=true;applied=true;return true;
+  }:undefined;
+  return {mesh,resources,partNames,applyTeddyMaps};
 }

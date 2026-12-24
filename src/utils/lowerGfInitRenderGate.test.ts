@@ -67,7 +67,7 @@ test('actual viewer setup routes early callbacks through gate and retains explic
   assert(gate > 0 && gate < build && build < scheduler);
   const before = s.slice(build,scheduler);
   assert(before.includes('onTextureLoad: requestRenderWhenReady'));
-  assert.match(before, /onAsyncAssetLoaded:\s*\(\)\s*=>\s*\{\s*seatObstacleRevision\+\+;\s*requestRenderWhenReady\(\);\s*\},/);
+  assert.match(before, /onAsyncAssetLoaded:\s*\(\)\s*=>\s*\{\s*seatObstacleRevision\+\+;\s*wardrobeObstacleRevision\+\+;\s*requestRenderWhenReady\(\);\s*\},/);
   assert(before.includes('onRequestRender: requestRenderWhenReady'));
   assert(before.includes('if (savedMeasures) measureTool.importState(savedMeasures)'));
   assert(/sceneReady = true;\s*setReady\(true\);\s*requestRender\(\);/.test(s));

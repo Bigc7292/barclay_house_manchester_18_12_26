@@ -35,6 +35,11 @@ function resolveAssetSlotResult(
     (typeof slotAncestor.userData.slotId === 'string' && slotAncestor.userData.slotId) ||
     slotAncestor.name.slice('AssetSlot_'.length);
   const directKey = slotAncestor.userData.assetKey as MasterAssetKey | undefined;
+  if(slotAncestor.userData.provisionalG13Shower===true&&slotId==='g13_bath_shower')return {
+    title:'G.13 proposed walk-in shower',category:ASSET_CATEGORY_LABELS.bathrooms,badge:'Source-owned proposed visual alternative',roomContext,
+    dimensions:'0.90 m x 0.90 m tray; 2.0 m nominal glazing',materialSpec:'Grey low-profile tray, clear glass and illustrative matte-dark trim',
+    acousticOrDatum:'Existing model datum 0.000 m. Proposed layout only; drainage, waterproofing, accessibility and regulations not verified.',hitPoint:pt,
+  };
   let spec: MasterAssetSpec | undefined = directKey ? MASTER_ASSET_CATALOG[directKey] : undefined;
   let slotRoomLabel =
     typeof slotAncestor.userData.roomLabel === 'string' && slotAncestor.userData.roomLabel

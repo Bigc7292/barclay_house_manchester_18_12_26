@@ -1,9 +1,13 @@
+import {makeG13Wardrobe,useG13Wardrobe,type WardrobeLeaf} from './g13Wardrobe';
 import * as THREE from 'three';
 import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
+import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
+import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13BedroomSoftReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
+import { makeG13Shower, useG13Shower } from './g13ShowerReview';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
 import {
@@ -72,8 +76,10 @@ export interface LowerGfSceneResources {
   collidableMeshes: THREE.Object3D[];
   interactiveMeshes: THREE.Object3D[];
   tvHandles: InteractiveTvHandle[];
+  wardrobeLeaves: WardrobeLeaf[];
   lampHandles: InteractiveLampHandle[];
   curtainHandles: InteractiveCurtainHandle[];
+  fridgeHandle: {current:G13FridgeHandle|null};
   streetTex: THREE.Texture;
   pointLights: THREE.PointLight[];
   exteriorLights: THREE.PointLight[];
@@ -103,10 +109,16 @@ export function buildLowerGfScene(options: {
   g13LinenReview?: boolean;
   g13DarkLinenReview?: boolean;
   g13SoftSofaReview?: boolean;
+  g13SculptedSofaReview?: boolean;
   g13PlasterReview?: boolean;
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
+  g13WardrobeReview?: boolean;
   g13BedroomStyleReview?: boolean;
+  g13BedroomSoftReview?: boolean;
+  g13FridgeReview?: boolean;
+  onG13FridgeReady?: () => void;
+  g13ShowerReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -122,10 +134,16 @@ export function buildLowerGfScene(options: {
     g13LinenReview = false,
     g13DarkLinenReview = false,
     g13SoftSofaReview = false,
+    g13SculptedSofaReview = false,
     g13PlasterReview = false,
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
+    g13WardrobeReview = false,
     g13BedroomStyleReview = false,
+    g13BedroomSoftReview = false,
+    g13FridgeReview = false,
+    onG13FridgeReady,
+    g13ShowerReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -158,6 +176,12 @@ export function buildLowerGfScene(options: {
     }
     sceneOakCache.subscribe(subscriber);
   };
+  const bedroomTeddyCache=createTeddyCache((role,ready,failed)=>{
+    const texture=track(texLoader.load(G13_TEDDY_MAPS[role],loaded=>{
+      configureTeddyMap(loaded,role,isMobile?1:maxAnisotropy);
+      ready(loaded);
+    },undefined,failed));
+  },()=>!!isDisposed?.());
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
     const t = track(texLoader.load(url, onTextureLoad));
@@ -756,8 +780,10 @@ export function buildLowerGfScene(options: {
   const collidableMeshes: THREE.Object3D[] = [];
   const interactiveMeshes: THREE.Object3D[] = [];
   const tvHandles: InteractiveTvHandle[] = [];
+  const wardrobeLeaves: WardrobeLeaf[] = [];
   const lampHandles: InteractiveLampHandle[] = [];
   const curtainHandles: InteractiveCurtainHandle[] = [];
+  const fridgeHandle: {current:G13FridgeHandle|null} = {current:null};
   const pointLights: THREE.PointLight[] = [];
   const exteriorLights: THREE.PointLight[] = [];
   const backdropMaterials: THREE.MeshBasicMaterial[] = [];
@@ -1683,6 +1709,17 @@ export function buildLowerGfScene(options: {
       g.add(s);
     };
 
+    if (useG13Wardrobe(f.id, g13WardrobeReview)) {
+      const wardrobe = makeG13Wardrobe();
+      wardrobe.resources.forEach(resource=>track(resource));
+      g.add(wardrobe.group);
+      if(clipPlane)attachClipPlaneToRoot(wardrobe.group,clipPlane);
+      collidableMeshes.push(wardrobe.body,...wardrobe.leaves.map(leaf=>leaf.collider));
+      interactiveMeshes.push(...wardrobe.leaves.map(leaf=>leaf.pivot));
+      wardrobeLeaves.push(...wardrobe.leaves);
+      subscribeG13Oak({ready:maps=>{if(wardrobe.apply(maps))onTextureLoad?.();},failed:()=>{}});
+      return g;
+    }
     if (useG13CoffeeStyle(f.id, g13CoffeeStyleReview)) {
       const prototype = makeG13CoffeeStyle();
       for (const resource of prototype.resources) track(resource);
@@ -1698,13 +1735,16 @@ export function buildLowerGfScene(options: {
       return g;
     }
     if (useG13BedroomStyle(f.id, g13BedroomStyleReview)) {
-      const prototype = makeG13BedroomStyle(f.id);
+      const prototype = makeG13BedroomStyle(f.id, g13BedroomSoftReview);
       if (prototype) {
         for (const resource of prototype.resources) track(resource);
         const slot = new THREE.Group();
         slot.name = `AssetSlot_${f.id}`;
         slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
         slot.add(prototype.mesh);
+        if(prototype.applyTeddyMaps) bedroomTeddyCache.subscribe(maps=>{
+          if(!isDisposed?.() && prototype.applyTeddyMaps?.(maps))onTextureLoad?.();
+        });
         g.add(slot);
         addShadow(G13_BED_DONOR_ENVELOPE[0], G13_BED_DONOR_ENVELOPE[2]);
         if (f.collidable) collidableMeshes.push(prototype.mesh);
@@ -1714,7 +1754,7 @@ export function buildLowerGfScene(options: {
       // If geometry construction fails, leave existing procedural/donor path untouched.
     }
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
-      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview, g13SoftSofaReview);
+      const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview, g13SoftSofaReview, g13SculptedSofaReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
         const maps = {} as G13LinenMaps;
         let readyCount = 0;
@@ -2728,6 +2768,14 @@ export function buildLowerGfScene(options: {
   };
 
   for (const furn of LOWER_GF_FURNITURE) {
+    if (useG13Shower(furn.id,g13ShowerReview)) {
+      // A separate proposed shower furnishing. Default source bath/donor remains intact.
+      const shower=makeG13Shower();
+      for(const resource of shower.resources)track(resource);
+      root.add(shower.group);
+      collidableMeshes.push(...shower.colliders);
+      continue;
+    }
     const furnGroup = buildFurnitureGroup(furn);
     root.add(furnGroup);
     if ((g13GroundingReview || useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) && furn.id === 'g13_ctable') {
@@ -2762,7 +2810,7 @@ export function buildLowerGfScene(options: {
     }
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
-    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview) && !furnGroup.userData.provisionalG13BedStyle) {
+    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview) && !furnGroup.userData.provisionalG13BedStyle && !useG13Wardrobe(furn.id,g13WardrobeReview)) {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
@@ -3010,6 +3058,17 @@ export function buildLowerGfScene(options: {
       showWirePlaceholderIfNoFallback:
         MASTER_ASSET_CATALOG[extra.assetKey].renderMode === 'placeholder',
       onLoaded: (slotGroup, spec, size) => {
+        if (g13FridgeReview && extra.id === 'g13_fridge_freezer') {
+          const handle=createG13FridgeHandle(slotGroup,track,clipPlane);
+          if(handle){
+            fridgeHandle.current=handle;
+            // Preserve the fitted donor envelope for walk broadphase even while
+            // its exact original visual meshes are hidden during opening.
+            for(const original of handle.original)original.userData.g13FridgeCollisionProxy=true;
+            collidableMeshes.push(...handle.movingMeshes);
+            onG13FridgeReady?.();
+          }
+        }
         if (g13GroundingReview && ((extra.id === 'g13_washing_machine' && slotGroup.getObjectByName('Washing_Machine_4')) ||
             (extra.id === 'g13_dishwasher' && slotGroup.getObjectByName('dishwasher-integrated_0')))) {
           // Existing G13 worktop underside: 0.864m - 0.004m bevel = 0.860m.
@@ -3510,8 +3569,10 @@ export function buildLowerGfScene(options: {
     collidableMeshes,
     interactiveMeshes,
     tvHandles,
+    wardrobeLeaves,
     lampHandles,
     curtainHandles,
+    fridgeHandle,
     streetTex,
     pointLights,
     exteriorLights,

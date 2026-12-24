@@ -1,4 +1,5 @@
-import { g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
+import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
+import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
 import { g13SeatFirstCanalWallObb } from '../utils/g13SeatWallCollision';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { createLowerGfInitRenderGate } from '../utils/lowerGfInitRenderGate';
@@ -7,7 +8,10 @@ import { g13DarkLinenRequested, g13LinenRequested } from '../three/g13ScannedLin
 import { g13CoffeeStyleRequested } from '../three/g13CoffeeStyle';
 import { g13MediaStyleRequested } from '../three/g13MediaStyle';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
+import { g13FridgeRequested, type G13Compartment } from '../three/g13FridgeReview';
 import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
+import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
+import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
 import { canUseG13Seat, chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -132,12 +136,18 @@ export function ThreeLowerGfViewer({
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [audioState, setAudioState] = useState<LocalAudioState>('empty');
   const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search);
+  const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset);
+  const [wardrobeAvailable,setWardrobeAvailable]=useState(false);
+  const [wardrobeOpen,setWardrobeOpen]=useState<Record<WardrobeSide,boolean>>({left:false,right:false});
   const [seatPhase, setSeatPhase] = useState<SeatPhase>('standing');
   const seatEnabled = g13SeatRequested(typeof window === 'undefined' ? '' : window.location.search);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const [lampsOn, setLampsOn] = useState<boolean>(false);
   const [mainLightsOn, setMainLightsOn] = useState<boolean>(true);
   const [curtainsOpen, setCurtainsOpen] = useState<boolean>(true);
+  const [fridgeReady,setFridgeReady]=useState(false);
+  const [fridgeOpen,setFridgeOpen]=useState({fridge:false,freezer:false});
+  const fridgeEnabled=g13FridgeRequested(typeof window==='undefined'?'':window.location.search,activePreset);
   const [currentDatum, setCurrentDatum] = useState<'0.000' | '-0.700'>('-0.700');
   const [inspectSpec, setInspectSpec] = useState<InspectSpecResult | null>(null);
   const [measureToolMode, setMeasureToolMode] = useState<MeasureToolMode>('distance');
@@ -202,12 +212,14 @@ export function ThreeLowerGfViewer({
     toggleNearestDoor: () => void;
     cycleActiveTv: () => void;
     toggleSeat: () => void;
+    toggleWardrobe: (side:WardrobeSide) => void;
     exitSeatForTool: () => void;
     selectLocalTvAudio: (file: File) => void;
     clearLocalTvAudio: () => void;
     toggleActiveLamps: () => void;
     toggleMainLights: () => void;
     toggleCurtains: () => void;
+    toggleFridge: (which:G13Compartment) => void;
     pokeWalk: () => void;
     setMeasureEnabled: (on: boolean) => void;
     setMeasureToolMode: (mode: MeasureToolMode) => void;
@@ -229,6 +241,7 @@ export function ThreeLowerGfViewer({
     setReady(false);
     setSeatPhase('standing');
     setAudioState('empty');
+    setFridgeReady(false);setFridgeOpen({fridge:false,freezer:false});
     let disposed = false;
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -287,6 +300,8 @@ export function ThreeLowerGfViewer({
       let seatArcWaypoint: [number, number, number] | null = null;
       let seatApproachEntry: [number, number, number] | null = null;
       let seatObstacleRevision = 0;
+      let wardrobeObstacleRevision = 0;
+      const wardrobeObstacleCache = createWardrobeObstacleCache();
       const updateSeatPhase = (phase: SeatPhase) => { seatPhaseLocal = phase; setSeatPhase(phase); };
       let yaw = 0;
       let pitch = 0;
@@ -393,19 +408,27 @@ export function ThreeLowerGfViewer({
       g13LinenReview: g13LinenRequested(window.location.search, activePresetRef.current),
       g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
       g13SoftSofaReview: g13SoftSofaRequested(window.location.search, activePresetRef.current),
+      g13SculptedSofaReview: g13SculptedSofaRequested(window.location.search, activePresetRef.current),
       g13PlasterReview: g13PlasterRequested(window.location.search, activePresetRef.current),
       g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current),
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current),
+      g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current),
+      g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current),
+      g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current),
+      onG13FridgeReady:()=>setFridgeReady(true),
+      g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current),
       isMobile,
       isSoftwareGl,
       maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
       clipPlane,
       onTextureLoad: requestRenderWhenReady,
-      onAsyncAssetLoaded: () => { seatObstacleRevision++; requestRenderWhenReady(); },
+      onAsyncAssetLoaded: () => { seatObstacleRevision++; wardrobeObstacleRevision++; requestRenderWhenReady(); },
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
+    setWardrobeAvailable(resources.wardrobeLeaves.length===2);
+    setWardrobeOpen({left:false,right:false});
     resources.setWallTypeOverlay(showWallTypesRef.current);
     attachClipPlaneToRoot(resources.root, clipPlane);
 
@@ -577,13 +600,29 @@ export function ThreeLowerGfViewer({
         if (Math.abs(diff) > 0.002) {
           door.curRotY += diff * Math.min(1, cosmeticDt * 7);
           door.pivot.rotation.y = door.curRotY;
+          if(resources.wardrobeLeaves.length)wardrobeObstacleRevision++;
           keepLooping = true;
         }
       }
 
+      for(const leaf of resources.wardrobeLeaves){
+        const diff=leaf.target-leaf.angle;
+        if(Math.abs(diff)<.0001)continue;
+        const next=leaf.angle+Math.sign(diff)*Math.min(Math.abs(diff),Math.min(cosmeticDt,.06)*2.8);
+        if(!wardrobeSweepClear(leaf,next,wardrobeObstacles(leaf),fp?camera.position:null)){
+          leaf.target=leaf.angle;setWardrobeOpen(old=>({...old,[leaf.side]:leaf.angle>.001}));
+          showHint('Step clear of the wardrobe door before moving it.');continue;
+        }
+        setWardrobeAngle(leaf,next);furnitureBoxSourceCount=-1;seatObstacleRevision++;
+        keepLooping=true;
+      }
       if (animateCurtains(resources.curtainHandles, cosmeticDt)) {
         keepLooping = true;
       }
+      const fridgeMotion=resources.fridgeHandle.current?.advance(cosmeticDt,fp?camera.position:null);
+      if(fridgeMotion?.completed){furnitureBoxSourceCount=-1;seatObstacleRevision++;}
+      if(fridgeMotion?.continuing)keepLooping=true;
+
 
       resources.canalNormalTex.offset.x = (now * 0.000018) % 1;
       resources.canalNormalTex.offset.y = (now * 0.000011) % 1;
@@ -1112,6 +1151,29 @@ export function ThreeLowerGfViewer({
       showHint(`${scopeLabel} ${nextOpen ? 'drawn open' : 'completely closed'}`);
     };
 
+    const wardrobeObstacles=(leaf:typeof resources.wardrobeLeaves[number],refresh=false)=>wardrobeObstacleCache(leaf.side,wardrobeObstacleRevision,()=>{
+      const owner=leaf.pivot.parent;
+      const isOwn=(obj:THREE.Object3D)=>{for(let p:THREE.Object3D|null=obj;p;p=p.parent)if(p===owner)return true;return false;};
+      const obstacles:THREE.Box3[]=[];
+      const consider=(obj:THREE.Object3D)=>{if(isOwn(obj)||!isObjectVisible(obj))return;
+        const box=new THREE.Box3().setFromObject(obj);if(!box.isEmpty())obstacles.push(box);};
+      for(const obj of resources.collidableMeshes)consider(obj);
+      // Include decorative/non-Walk furnishings and room doors in the sweep.
+      resources.root.traverse(obj=>{
+        if(/^(Furn_g13_bed1|AssetSlot_g13_bed1)/.test(obj.name))consider(obj);
+      });
+      resources.doors.forEach(d=>consider(d.hitMesh));
+      return obstacles;
+    },refresh);
+    const toggleWardrobe=(side:WardrobeSide)=>{
+      if(currentPreset!=='g13_bed1')return;
+      const leaf=resources.wardrobeLeaves.find(l=>l.side===side);if(!leaf)return;
+      const target=leaf.target>.001?0:wardrobeMaxOpen(side);
+      if(!wardrobeSweepClear(leaf,target,wardrobeObstacles(leaf,true),fp?camera.position:null)){
+        showHint('Wardrobe door needs clearance. Step back or move away.');return;
+      }
+      leaf.target=target;setWardrobeOpen(old=>({...old,[side]:target>0}));requestRender();
+    };
     const interactiveRay = new THREE.Raycaster();
     // Only the opt-in soft sofa substitutes visibly rendered surfaces for
     // the exact hidden-material Walk proxies in user-facing ray picking.
@@ -1145,6 +1207,7 @@ export function ThreeLowerGfViewer({
 
       if (doorsOnly) return false;
 
+      if(resolved.kind==='wardrobe'){toggleWardrobe(resolved.side);return true;}
       if (resolved.kind === 'tv') {
         const tv =
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
@@ -1229,7 +1292,7 @@ export function ThreeLowerGfViewer({
           if (/^(Furn_|AssetSlot_)/.test(cur.name)) { isFurniture = true; break; }
           cur = cur.parent;
         }
-        if (!isFurniture || !isObjectVisible(obj)) continue;
+        if (!isFurniture || (!isObjectVisible(obj)&&!obj.userData.g13FridgeCollisionProxy)) continue;
         bb.setFromObject(obj);
         if (bb.isEmpty()) continue;
         bb.getSize(size); bb.getCenter(centre);
@@ -1238,11 +1301,22 @@ export function ThreeLowerGfViewer({
       }
       furnitureBoxes = boxes;
     };
+    const toggleFridge=(which:G13Compartment)=>{
+      const h=resources.fridgeHandle.current;
+      if(!h||currentPreset!=='g13_kitchen'||measureModeRef.current||inspectModeRef.current)return;
+      if(fp&&!h.sweepClear(which,camera.position,.36)){showHint('Step back from the appliance before moving its door');return;}
+      h.setOpen(which,!h.open[which]);
+      furnitureBoxSourceCount=-1;seatObstacleRevision++;
+      setFridgeOpen({...h.open});requestRender();
+      showHint(which==='fridge'?(h.open.fridge?'Fridge opened':'Fridge closed'):(h.open.freezer?'Freezer opened':'Freezer closed'));
+    };
     const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
       const floorY0 = lowerGfFloorYAt(x, z);
       if (walkMoveBlocked(x, z, dx, dz, wallBoxes, 0.36, floorY0)) return true;
       if (walkMoveBlocked(x, z, dx, dz, furnitureBoxes, 0.34, floorY0)) return true;
+      const fridgeSweep=resources.fridgeHandle.current?.transitionBoxes();
+      if(fridgeSweep?.length&&walkMoveBlocked(x,z,dx,dz,fridgeSweep,.36,floorY0))return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);
@@ -1756,12 +1830,14 @@ export function ThreeLowerGfViewer({
       },
       cycleActiveTv,
       toggleSeat,
+      toggleWardrobe,
       exitSeatForTool,
       selectLocalTvAudio: file => { if (useLocalTv()) localTvAudio.select(file); },
       clearLocalTvAudio: () => { if (useLocalTv()) localTvAudio.clear(); },
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
+      toggleFridge,
       pokeWalk: () => {
         if (fp) requestRender();
       },
@@ -2155,7 +2231,21 @@ export function ThreeLowerGfViewer({
           tvLocalAudioLabel={localAudioEnabled && walkMode && activePreset === 'g13_lounge'
             ? audioState === 'playing' ? 'Music On' : audioState === 'starting' ? 'Starting...' : 'Music Off'
             : undefined}
-          extraControl={<>{seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
+          extraControl={<>{wardrobeAvailable && wardrobeEnabled && activePreset === 'g13_bed1' && (['left','right'] as const).map(side=>(
+            <button key={side} type="button" aria-label={`${wardrobeOpen[side]?'Close':'Open'} ${side} wardrobe door`}
+              aria-pressed={wardrobeOpen[side]} onClick={()=>sceneApiRef.current?.toggleWardrobe(side)}
+              className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400">
+              {wardrobeOpen[side]?'Close':'Open'} {side} wardrobe
+            </button>
+          ))}
+{fridgeEnabled&&activePreset==='g13_kitchen'&&(['fridge','freezer'] as const).map(which=><button
+            key={which} type="button" disabled={!fridgeReady}
+            aria-pressed={fridgeOpen[which]}
+            aria-label={fridgeOpen[which]?'Close '+which:'Open '+which}
+            onClick={()=>sceneApiRef.current?.toggleFridge(which)}
+            className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400 disabled:opacity-50">
+            {fridgeOpen[which]?'Close ':'Open '}{which}
+          </button>)}{seatEnabled && walkMode && activePreset === 'g13_lounge' ? (
             <button type="button"
               aria-label={seatPhase === 'seated' ? 'Stand from sofa' : 'Sit on sofa'}
               disabled={seatPhase === 'sitting' || seatPhase === 'rising'}

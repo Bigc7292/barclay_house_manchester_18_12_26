@@ -91,7 +91,7 @@ test('wiring only lowerGF mounts; existing fallback, loaded callback, and guarde
   assert.match(viewer, /g13AssetPriorityReviewRequested\(window.location.href\)/);
   assert.match(viewer, /g13InitialPriorityActive\(\) \? \{ g13InitialPriorityActive \} : \{\}/);
   assert.match(viewer, /onTextureLoad: requestRenderWhenReady/);
-  assert.match(viewer, /onAsyncAssetLoaded:\s*\(\)\s*=>\s*\{\s*seatObstacleRevision\+\+;\s*requestRenderWhenReady\(\);\s*\},/);
+  assert.match(viewer, /onAsyncAssetLoaded:\s*\(\)\s*=>\s*\{\s*seatObstacleRevision\+\+;\s*wardrobeObstacleRevision\+\+;\s*requestRenderWhenReady\(\);\s*\},/);
   assert.equal([...scene.matchAll(/loadPriority: g13FurnishingPriority\(/g)].length, 3);
   assert.match(loader, /MAX_CONCURRENT_MODEL_LOADS = 4/);
   assert.match(loader, /const key = makeCacheKey\(url, targetDimsM, fitMode, anchorMode, yawOffsetRad\);/);
