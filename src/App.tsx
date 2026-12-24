@@ -2,6 +2,7 @@ import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
 import {readPose, viewportMapPreset} from './utils/mapPose';
 import {viewModeFor} from './utils/viewModes';
 import {twoBedDockLayoutRequested,twoBedDockClearance} from './utils/twoBedDockLayout';
+import {lowerGfDockLayoutRequested,lowerGfDockClearance} from './utils/lowerGfDockLayout';
 import {googleRouteFor} from './utils/routeDisplay';
 import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -315,6 +316,8 @@ export default function App() {
   const mainViewportRef = useRef<HTMLElement>(null);
   const [twoBedDockEnabled] = useState(()=>twoBedDockLayoutRequested(location.search));
   const twoBedDockLayout = twoBedDockEnabled && viewMode==='interior' && !exterior;
+  const [lowerGfDockEnabled] = useState(()=>lowerGfDockLayoutRequested(location.search));
+  const lowerGfDockLayout = lowerGfDockEnabled && viewMode==='lowergf' && !exterior;
   const [dockOpen, setDockOpen] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
@@ -326,6 +329,17 @@ export default function App() {
     const observer=new ResizeObserver(update);observer.observe(main);observer.observe(dock);update();
     return ()=>{observer.disconnect();main.style.removeProperty('--two-bed-dock-clearance');};
   },[twoBedDockLayout,walkMode,dockOpen,tourActive,clear]);
+
+  // Independent Lower GF canary. Measure the rendered dock after wrapping/scroll caps;
+  // keep the joystick's original stacking and pointer handling unchanged.
+  useLayoutEffect(()=>{
+    const main=mainViewportRef.current,dock=mapDockRef.current;
+    if(!main||!dock||!lowerGfDockLayout||!lgfWalkMode||tourActive||clear)return;
+    const update=()=> main.style.setProperty('--lower-gf-dock-clearance',lowerGfDockClearance(main.getBoundingClientRect().bottom,dock.getBoundingClientRect().top)+'px');
+    const observer=new ResizeObserver(update);
+    observer.observe(main);observer.observe(dock);window.addEventListener('resize',update);update();
+    return ()=>{observer.disconnect();window.removeEventListener('resize',update);main.style.removeProperty('--lower-gf-dock-clearance');};
+  },[lowerGfDockLayout,lgfWalkMode,dockOpen,tourActive,clear]);
 
   const selectedLandmark = useMemo(
     () =>
@@ -1075,7 +1089,7 @@ export default function App() {
       </header>}
 
       {/* Main 3D Viewport */}
-      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
+      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} data-lower-gf-dock-layout={lowerGfDockLayout?'true':undefined} data-lower-gf-walk={lowerGfDockLayout&&lgfWalkMode?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
         <section className={tourActive?'absolute inset-0 [&_canvas]:pointer-events-none [&_div[data-scene-ready=true]>:not(:first-child)]:hidden':'absolute inset-0'}>
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
         {exterior ? (
@@ -1727,7 +1741,7 @@ export default function App() {
         {/* Collapsible Bottom Architectural Control Dock — shrinks to a compact tab bar when retracted */}
         {!tourActive && !exterior && <div
           ref={mapDockRef}
-          className={`pointer-events-none absolute right-0 bottom-9 left-0 z-30 flex flex-col px-3 sm:bottom-8 sm:items-center sm:px-6 ${
+          className={`lower-gf-dock-viewport pointer-events-none absolute right-0 bottom-9 left-0 z-30 flex flex-col px-3 sm:bottom-8 sm:items-center sm:px-6 ${
             dockOpen ? 'items-center' : 'items-end'
           }`}
         >
@@ -2028,7 +2042,7 @@ export default function App() {
                     onClick={() => setDockOpen(false)}
                     className="flex items-center gap-1 text-zinc-400 hover:text-white"
                   >
-                    <span className={twoBedDockLayout?'' : 'hidden sm:inline'}>Minimize</span>
+                    <span className={twoBedDockLayout||lowerGfDockLayout?'' : 'hidden sm:inline'}>Minimize</span>
                     <ChevronDown className="h-3.5 w-3.5" />
                   </button>
                 </div>

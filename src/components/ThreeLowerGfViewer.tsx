@@ -1803,7 +1803,7 @@ export function ThreeLowerGfViewer({
 
       {/* Virtual Joystick + Turn & Door Controls in Walk Mode */}
       {walkMode && ready && (
-        <div className="pointer-events-auto absolute bottom-44 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
+        <div className="lower-gf-walk-controls pointer-events-auto absolute bottom-44 left-3 z-20 flex items-end gap-2.5 sm:bottom-48 sm:left-5">
           <div
             ref={joyRingRef}
             aria-label="Walk joystick"
