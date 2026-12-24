@@ -1441,7 +1441,7 @@ export function ThreeLowerGfViewer({
     };
 
     // Local evidence-only hook; import excluded from public production builds.
-    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown; __bhG13CanonicalReadiness?: () => Promise<unknown>; __bhG13IndirectPilotInstall?: (payload:PilotPayload)=>Promise<unknown>; __bhG13IndirectPilotStatus?: ()=>unknown; __bhG13IndirectPilotRestore?: ()=>void };
+    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown; __bhG13SlotLedger?: () => unknown; __bhG13CanonicalReadiness?: () => Promise<unknown>; __bhG13IndirectPilotInstall?: (payload:PilotPayload)=>Promise<unknown>; __bhG13IndirectPilotStatus?: ()=>unknown; __bhG13IndirectPilotRestore?: ()=>void; __bhG13LinearLightProbe?: ()=>Promise<unknown> };
     if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
         location.search.slice(1).split('&').includes('g13CanonicalExport=1')) {
       captureWindow.__bhG13SlotLedger = () => {
@@ -1480,6 +1480,27 @@ export function ThreeLowerGfViewer({
       };
     }
     if (import.meta.env.DEV && ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
+        location.search.slice(1).split('&').includes('g13LinearLightProbe=1')) {
+      let probeBusy=false;
+      captureWindow.__bhG13LinearLightProbe=async()=>{
+        if(probeBusy)throw Error('Local linear probe already running');probeBusy=true;
+        try{
+          const {g13LinearLightProbeRequested,measureG13LinearLight}=await import('../three/localG13LinearLightProbe');
+          const valid=()=>!disposed&&sceneReady&&fp&&walkModeRef.current&&currentPreset==='g13_kitchen'&&activePresetRef.current==='g13_kitchen'&&
+            timeOfDayRef.current==='noon'&&solarHourRef.current===null&&currentMainLightsOn&&sectionHeightRef.current===null&&!showWallTypesRef.current&&!localIndirectPilot&&
+            resources.doors.filter(d=>d.def.id.startsWith('g13_')).every(d=>d.open===d.def.initialOpen&&Math.abs(d.curRotY-(d.def.initialOpen?d.openRotY:d.closedRotY))<1e-6)&&
+            resources.curtainHandles.filter(c=>c.unitId==='g13').every(c=>c.open&&c.panels.every(p=>Math.abs(p.curFactor-1)<1e-6))&&
+            resources.tvHandles.filter(t=>t.unitId==='g13').every(t=>t.channel==='off')&&resources.lampHandles.filter(l=>l.unitId==='g13').every(l=>!l.on&&!l.manualOverride)&&
+            g13LinearLightProbeRequested(location.search,location.hostname,Boolean(import.meta.env.DEV));
+          if(!valid())throw Error('Probe requires exact default G13 kitchen/noon state');
+          const {g13CanonicalReadiness}=await import('../three/localG13CanonicalCapture');
+          const readiness=g13CanonicalReadiness(resources),missing=readiness.filter(s=>!s.actual);
+          if(readiness.length!==58||missing.length)throw Error('Canonical G13 donor readiness incomplete: '+missing.map(s=>s.id).join(','));
+          return await measureG13LinearLight({root:resources.root,scene,camera,target:controls.target,renderer,sun:sunLight,fill:fillLight,hemi,points:resources.pointLights,stillValid:valid});
+        }finally{probeBusy=false;if(!disposed)requestRender();}
+      };
+    }
+    if (import.meta.env.DEV && ['localhost','127.0.0.1','[::1]'].includes(location.hostname) &&
         location.search.slice(1).split('&').includes('g13IndirectPilot=1')) {
       captureWindow.__bhG13IndirectPilotInstall = async (payload) => {
         if (localIndirectPilot) throw Error('Local pilot already installed');
@@ -1506,7 +1527,7 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
-      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; delete captureWindow.__bhG13CanonicalReadiness; delete captureWindow.__bhG13IndirectPilotInstall; delete captureWindow.__bhG13IndirectPilotStatus; delete captureWindow.__bhG13IndirectPilotRestore; localIndirectPilot?.restore(); localIndirectPilot=null; localPilotCheck=null; }
+      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; delete captureWindow.__bhG13SlotLedger; delete captureWindow.__bhG13CanonicalReadiness; delete captureWindow.__bhG13IndirectPilotInstall; delete captureWindow.__bhG13IndirectPilotStatus; delete captureWindow.__bhG13IndirectPilotRestore; delete captureWindow.__bhG13LinearLightProbe; localIndirectPilot?.restore(); localIndirectPilot=null; localPilotCheck=null; }
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
