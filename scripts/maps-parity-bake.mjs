@@ -7,9 +7,10 @@ import crypto from 'node:crypto';
 // Building runtime shader. Original native-scene-v3-packed.glb is untouched
 // and remains the ?canonicalOriginal rollback. Generated at build/test time
 // (prepare-map) so the 22MB binary is never pushed through snapshot sync.
-const full=process.argv.includes('--geometry-review');
+const protectedFront=process.argv.includes('--protected-front-review');
+const full=process.argv.includes('--geometry-review')||protectedFront;
 const src=full?'assets-handoff/native-parity/native-scene-v3-west-granite3gf-oriels-neutral-r4-eed6a92ae115.glb':'public/hybrid/canonical-review/native-scene-v3-packed.glb';
-const out=full?'public/hybrid/canonical-review/native-scene-v3-geometry-noon-review-2d845743de30.glb':'public/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
+const out=protectedFront?'public/hybrid/canonical-review/native-scene-v3-geometry-front-protected-2e782e6ce0cb.glb':full?'public/hybrid/canonical-review/native-scene-v3-geometry-noon-review-2d845743de30.glb':'public/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
 const d=fs.readFileSync(src);
 if(full&&crypto.createHash('sha256').update(d).digest('hex')!=='eed6a92ae115d6a68937f48b5b0c7eecd4869591222b129b95e80faaae1e9676')throw Error('Native r4 source mismatch');
 const n=d.readUInt32LE(12);
@@ -34,6 +35,13 @@ if(full){
   for(const [id,name,gain] of [[89,'Native REVIEW front lower matte neutral',0.65],[90,'Native REVIEW front dressed blocks neutral',0.65],[91,'Native REVIEW west lower matte plane neutral',0.76]]){
     const m=j.materials[id]; if(m.name!==name)throw Error('Unexpected scoped shade identity');
     const rgb=m.pbrMetallicRoughness.baseColorFactor;
+    if(protectedFront&&(id===89||id===90)){
+      const inherited={...m,name:j.materials[1].name};
+      if(JSON.stringify(inherited)!==JSON.stringify(j.materials[1]))throw Error('Expected exact original limestone material clone');
+      // Actual native review showed double-darkened lower facade. Restore the prior
+      // native material, not the standalone renderer-specific .65 gain.
+      continue;
+    }
     m.pbrMetallicRoughness.baseColorFactor=[...rgb.slice(0,3).map(x=>x*gain),rgb[3]];
   }
 }

@@ -10,9 +10,14 @@ export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
 export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
 export const geometryReviewAsset = {path:'/hybrid/canonical-review/native-scene-v3-geometry-noon-review-2d845743de30.glb',bytes:34282648,rangeBytes:425984 as const} as const;
 export const geometryReviewIntegrity={sha256:'2d845743de3059a1a1f54c48351f9d4452b5010b278ab434a8b4e7de88db01f1',rangeSha256:'6eb6fca02acbaab8aba73a35543ac82ac4555540d005e2c9c4d29f2c72b10c9b',bytes:34282648} as const;
+export const frontProtectedAsset={path:'/hybrid/canonical-review/native-scene-v3-geometry-front-protected-2e782e6ce0cb.glb',bytes:34282640,rangeBytes:425984 as const} as const;
+export const frontProtectedIntegrity={sha256:'2e782e6ce0cbeb795c7e7230d287488ccf4aefa8aa2ca2027087b7a5bc6b52b6',rangeSha256:'601f6f56a54d29df70adda469c1bb08b76047316cbd04f58df9f22da3386fedb',bytes:34282640} as const;
 export function canonicalNativeAssetForSearch(search:string){
   const q=new URLSearchParams(search),flags=q.getAll('nativeCombinedReview');
-  if(useCanonicalExterior(search)&&flags.length===1&&flags[0]==='1'&&!q.has('nativeWestReview'))return geometryReviewAsset;
+  if(useCanonicalExterior(search)&&flags.length===1&&!q.has('nativeWestReview')){
+    if(flags[0]==='1')return geometryReviewAsset;
+    if(flags[0]==='2')return frontProtectedAsset;
+  }
   return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22517428,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
 }
 export const nativeAsset = '/hybrid/heritage-depth.glb';
