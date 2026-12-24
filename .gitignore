@@ -21,3 +21,22 @@ coverage/
 /public/hybrid/project-side-rear-geometry-v4.glb
 /public/hybrid/side-rear-geometry-overlay.glb
 /public/hybrid/side-rear-one-bay.glb
+
+# Raw licensed assets — never commit (Fab/Quixel raw redistribution barred)
+fab-raw/
+**/fab-raw/
+*.zip
+
+# Secrets / credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*
+*secret*
+.netrc

@@ -28,3 +28,34 @@ The two historic reference photos supplied on 22 December 2026 show the distinct
 For any visible façade, colour, or lighting change, the PR must show the source photo(s), exact tested view and lighting, and side-by-side current/candidate captures from matching cameras in the affected viewers (Maps 3D and/or Building). Check the real stone/faience and its relationship to the sky, windows, and adjacent buildings in daylight before checking Night as a distinct lighting state. Check Front and Entrance, plus the relevant corner or Canal when affected, and check a narrow screen. Use comparable photos and account for exposure and white balance; a JPEG eyedropper number is not a material specification.
 
 If a candidate loses the building's material identity or the source is too uncertain, keep the last reviewed appearance and do not release the new colour. For a disputed colour or an unmeasured reference, share the comparison for Colin's visual sign-off before promotion. Unit tests and successful downloads do not replace looking at the actual render. Record what was verified and what was not.
+
+## Cold takeover (any model/agent) — read HANDOFF.md first
+
+- Baseline `5086516b472898899956a377ced894e76b39c844`, rollback `e727dfc`.
+  Candidate work stays on a candidate branch; never push to `main` without
+  Colin's visual confirmation and a gated release (Building + Maps parity,
+  live-browser verification of both, one explained approval per milestone).
+- PR #12 "Muse coordination inbox — DO NOT MERGE" is coordination only.
+  Never merge it; leave untouched unless coordinating.
+- Gates locked: Floor/Worktop/Sofa/Lighting Conditional Pass, Bake
+  Incomplete, **Overall HOLD**. Critic mandatory with HOLD authority;
+  PASS = ≥85/100, zero P0, Colin confirms. Never self-promote.
+- Scope: G.13 kitchen + living only, canonical straight-run layout.
+  Kirivara candidate is opt-in `?kirivara=1` only; default live model
+  must stay unchanged. Preserve Walk/collision/joystick/toggles/loading,
+  front stone, entrance granite, exact Smeg-slot cooker, blue sofa.
+- Screenshots: locked cameras, controls hidden, full load + 2s
+  (network-quiet 8–10s in practice), identical props Morning/Golden.
+- Assets: derived textures/Patch blend/QA shots are non-Git local binaries
+  (see HANDOFF.md for paths). Verified backup
+  `~/workspace/backups/barclay-kirivara-2026-12-24/` (197 files),
+  `BACKUP_HASHES.json` SHA-256
+  `5e308a367e19b06def3d497ddb92bc039f37ec79602f3b90e88565c9c43739aa`.
+  Git LFS 9.01/10 GB at last check (~0.99 GB headroom) — do not push large
+  binaries. Raw Fab/Quixel (`fab-raw/`) and secrets never enter Git;
+  `.gitignore` must keep excluding them. Repo visibility was PUBLIC at
+  last audit vs private expectation — verify before pushing.
+- Fab/Poly Haven: CC0 first; Fab free only, licence shown + approval,
+  log URL/date/hash/licence in `LICENCES.md`, never commit raw assets.
+- Report plainly: what is live/viewable vs still missing, fresh stable
+  link + version, no speculative estimates, no PASS from local checks.
