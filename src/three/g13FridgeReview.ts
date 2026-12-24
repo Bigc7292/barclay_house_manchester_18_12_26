@@ -15,6 +15,7 @@ export interface G13FridgeHandle {
   body: THREE.Group;
   doors: Record<G13Compartment,THREE.Group>;
   open: Record<G13Compartment,boolean>;
+  openingAngles: Readonly<Record<G13Compartment,number>>;
   movingMeshes: THREE.Mesh[];
   setOpen:(which:G13Compartment,open:boolean)=>void;
   compartmentAt:(point:THREE.Vector3)=>G13Compartment;
@@ -61,7 +62,9 @@ function subset(geo:THREE.BufferGeometry,tris:Triangle[]) {
   g.computeBoundingBox();g.computeBoundingSphere();return g;
 }
 const close=(a:number,b:number)=>Math.abs(a-b)<.00002;
-export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,clipPlane?:THREE.Plane):G13FridgeHandle|null {
+export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,clipPlane?:THREE.Plane,angles?:Partial<Record<G13Compartment,number>>):G13FridgeHandle|null {
+  const openingAngles={fridge:angles?.fridge??G13_FRIDGE_OPEN_RAD,freezer:angles?.freezer??G13_FRIDGE_OPEN_RAD};
+  if(Object.values(openingAngles).some(a=>!Number.isFinite(a)||a<G13_FRIDGE_OPEN_RAD||a>-25*Math.PI/180))return null;
   const donor:THREE.Mesh[]=[];
   slot.traverse(o=>{const m=o as THREE.Mesh;if(m.isMesh&&!Array.isArray(m.material))donor.push(m);});
   // Fail closed if provenance/geometry changes. Do not replace another donor.
@@ -142,7 +145,7 @@ export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,c
   // expand slightly to cover the angular sample interval; no per-frame geometry scan.
   for(const which of compartments){
     const pivot=doors[which];
-    for(let i=0;i<=75;i++){pivot.rotation.y=G13_FRIDGE_OPEN_RAD*i/75;pivot.updateWorldMatrix(true,true);sweep[which].union(new THREE.Box3().setFromObject(pivot));}
+    for(let i=0;i<=75;i++){pivot.rotation.y=openingAngles[which]*i/75;pivot.updateWorldMatrix(true,true);sweep[which].union(new THREE.Box3().setFromObject(pivot));}
     sweep[which].expandByScalar(.005);pivot.rotation.y=0;pivot.updateWorldMatrix(true,true);
   }
   const sweepClear=(which:G13Compartment,position:THREE.Vector3,radius:number)=>{
@@ -156,8 +159,8 @@ export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,c
   const setOpen=(which:G13Compartment,value:boolean)=>{
     if(open[which]===value)return;
     open[which]=value;
-    const from=doors[which].rotation.y,to=value?G13_FRIDGE_OPEN_RAD:0;
-    motions[which]={from,to,elapsed:0,duration:Math.max(.08,.42*Math.abs(to-from)/Math.abs(G13_FRIDGE_OPEN_RAD))};
+    const from=doors[which].rotation.y,to=value?openingAngles[which]:0;
+    motions[which]={from,to,elapsed:0,duration:Math.max(.08,.42*Math.abs(to-from)/Math.abs(openingAngles[which]))};
     syncVisibility();
   };
   const transitionBoxes=()=>compartments.filter(which=>motions[which]!==null).map(which=>{
@@ -180,5 +183,5 @@ export function createG13FridgeHandle(slot:THREE.Group,track:(r:Tracked)=>void,c
     return {changed,continuing,completed};
   };
   const compartmentAt=(point:THREE.Vector3):G13Compartment=>donor[0].parent!.worldToLocal(point.clone()).y>=1.2075?'freezer':'fridge';
-  return {original:donor,body,doors,open,movingMeshes,setOpen,compartmentAt,sweepClear,transitionBoxes,advance};
+  return {original:donor,body,doors,open,openingAngles,movingMeshes,setOpen,compartmentAt,sweepClear,transitionBoxes,advance};
 }

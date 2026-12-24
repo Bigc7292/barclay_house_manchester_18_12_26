@@ -1,6 +1,13 @@
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
+import { typicalWalkBoxes,typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan } from '../three/typicalUnitInteractions';
+import { authoredWardrobeLeaves,availableWardrobeAngle } from '../three/authoredWardrobe';
+import { wardrobeMeshObstacle,wardrobeSweepClear,setWardrobeAngle,createWardrobeObstacleCache,type WardrobeLeaf,type WardrobeSide,type WardrobeObstacle } from '../three/g13Wardrobe';
+import { OBB } from 'three/examples/jsm/math/OBB.js';
+import { createG13FridgeHandle,type G13FridgeHandle,type G13Compartment } from '../three/g13FridgeReview';
+import { createLocalTvAudio,type LocalAudioState } from '../utils/localTvAudio';
+import { seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPhase,type SeatPoint } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
-import { placementCollisionBox, segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
+import { placementCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -135,6 +142,13 @@ export function ThreeBarclayViewer({
   const [webglError, setWebglError] = useState<string | null>(null);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
+  const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
+  const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
+  const [fridgeState,setFridgeState]=useState({fridge:false,freezer:false});
+  const [wardrobeLeavesUi,setWardrobeLeavesUi]=useState<readonly {id:string;side:WardrobeSide;open:boolean}[]>([]);
+  const [seatAvailable,setSeatAvailable]=useState(false);
+  const [seatPhase,setSeatPhase]=useState<SeatPhase>('standing');
+  const [audioState,setAudioState]=useState<LocalAudioState>('empty');
   const [lampsOn, setLampsOn] = useState<boolean>(false);
   const [mainLightsOn, setMainLightsOn] = useState<boolean>(true);
   const [curtainsOpen, setCurtainsOpen] = useState<boolean>(true);
@@ -193,6 +207,11 @@ export function ThreeBarclayViewer({
     turnBy: (yawDeltaRad: number) => void;
     toggleNearestDoor: () => void;
     cycleActiveTv: () => void;
+    toggleFridge:(which:G13Compartment)=>void;
+    toggleWardrobe:(side:WardrobeSide)=>void;
+    toggleSeat:()=>void;
+    selectAudio:(file:File)=>void;
+    clearAudio:()=>void;
     toggleActiveLamps: () => void;
     toggleMainLights: () => void;
     toggleCurtains: () => void;
@@ -214,6 +233,7 @@ export function ThreeBarclayViewer({
     if (!host) return;
 
     let disposed = false;
+    setFridgeAvailable([]);setFridgeState({fridge:false,freezer:false});setWardrobeLeavesUi([]);setSeatAvailable(false);setSeatPhase('standing');setAudioState('empty');
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
 
@@ -392,43 +412,36 @@ export function ThreeBarclayViewer({
     const collidableWalls: THREE.Object3D[] = [];
     // Analytic collision volumes (93a975d raycast missed single-sided
     // partition/furniture faces and the Living->Bed2 east gap).
-    const walkBoxes: WalkCollisionBox[] = [
-      // Bed2 south partition incl. sealed east window/partition gap; door gap x -0.36..0.47 stays open
-      segmentCollisionBox('bed2-south-stub', -0.51, -1.13, -0.36, -1.13, 0.18),
-      segmentCollisionBox('bed2-south', 0.47, -1.36, 2.3, -1.36, 0.18),
-      segmentCollisionBox('bed2-south-east-seal', 2.3, -1.36, 3.58, -1.02, 0.22),
-      // Bed1/Bed2 + Bed1 south (door gap -1.49..-0.72)
-      segmentCollisionBox('bed1-bed2', -0.78, -4.25, -0.46, -1.11, 0.2),
-      segmentCollisionBox('bed1-south', -3.52, -0.82, -1.49, -0.14, 0.18),
-      segmentCollisionBox('bed1-south-stub', -0.72, -1.09, -0.46, -1.09, 0.18),
-      // Exterior envelope / windows solid
-      segmentCollisionBox('ext-north-west', -3.69, -3.86, -1.32, -4.08, 0.24),
-      segmentCollisionBox('ext-north-mid', -1.32, -4.08, -0.02, -4.5, 0.24),
-      segmentCollisionBox('ext-north-bed2', -0.02, -4.68, 2.69, -4.88, 0.24),
-      segmentCollisionBox('ext-east-bed2', 2.69, -4.88, 3.63, -0.82, 0.24),
-      segmentCollisionBox('ext-east', 3.68, -0.82, 3.68, 4.56, 0.24),
-      segmentCollisionBox('ext-south', -3.5, 4.56, 3.68, 4.56, 0.24),
-      segmentCollisionBox('ext-west-south', -3.5, 4.56, -3.5, -0.15, 0.24),
-      segmentCollisionBox('ext-west-bed1', -3.59, -0.15, -3.69, -3.86, 0.24),
-      // Bath/storage partitions with door gaps
-      segmentCollisionBox('bath-east-a', -1.5, 2.35, -1.5, 3.25, 0.16),
-      segmentCollisionBox('bath-east-b', -1.5, 4.1, -1.5, 4.56, 0.16),
-      segmentCollisionBox('bath-north', -3.5, 2.35, -1.38, 2.35, 0.16),
-      segmentCollisionBox('storage-east-a', -1.38, 0.29, -1.38, 0.9, 0.16),
-      segmentCollisionBox('storage-east-b', -1.38, 1.75, -1.38, 2.35, 0.16),
-      segmentCollisionBox('storage-north', -3.5, 0.29, -1.38, 0.29, 0.16),
-      // Hall/kitchen wall (art/console flush on hall face x=0.45)
-      segmentCollisionBox('hall-kitchen', 0.45, 2.65, 0.45, 4.75, 0.16),
-      // Kitchen peninsula + east counter run
-      placementCollisionBox('peninsula', [2.12, 0, 1.77], [1.84, 0.93, 0.64], 0),
-      placementCollisionBox('kitchen-counter', [3.31, 0, 3.0], [0.62, 0.9, 3.0], 0),
-      ...TWOBED_FURNISHING_PLACEMENTS.filter((pl) => pl.collidable).map((pl) =>
-        placementCollisionBox(pl.id, pl.position, pl.targetDimsOverride ?? MASTER_ASSET_CATALOG[pl.assetKey].targetDimsM, pl.rotY),
-      ),
-    ];
+    const walkBoxes=typicalWalkBoxes();
     const ceilingPendantSlots: THREE.Object3D[] = [];
     const interactiveMeshes: THREE.Object3D[] = [];
     const tvHandles: InteractiveTvHandle[] = [];
+    let fridge:G13FridgeHandle|null=null;
+    let fridgeSafe:readonly G13Compartment[]=[];
+    let sofaSlot:THREE.Group|null=null;
+    let fridgeSlot:THREE.Group|null=null;
+    const measuredAppliances=new Map<string,WalkCollisionBox>();
+    const wardrobeLeaves:WardrobeLeaf[]=[];
+    const loadedSlots=new Set<string>();
+    let wardrobeRevision=0;
+    const wardrobeCache=createWardrobeObstacleCache();
+    let interiorRoot:THREE.Object3D|null=null;
+    const syncWardrobeUi=()=>setWardrobeLeavesUi(wardrobeLeaves.map(l=>({id:l.wardrobeId!,side:l.side,open:l.target>.001})));
+    const fridgeObstacleBoxes=()=>walkBoxes.map(o=>measuredAppliances.get(o.id)??o);
+    const refreshFridge=()=>{
+      if(!fridgeSlot)return;
+      if(!fridge)fridge=createG13FridgeHandle(fridgeSlot,r=>extraDisposables.push(r),clipPlane,{fridge:-30*Math.PI/180});
+      if(!fridge)return;
+      const actualReady=['tb_sofa','tb_bar_stool_0','tb_bar_stool_1'].every(id=>measuredAppliances.has(id));
+      fridgeSafe=(['fridge','freezer'] as const).filter(which=>(which==='freezer'||actualReady)&&typicalFridgeSweepBlockers(fridge!,which,fridgeObstacleBoxes()).length===0);
+      setFridgeAvailable(fridgeSafe);
+    };
+    let interactionRevision=0;
+    let seatPhaseLocal:SeatPhase='standing';
+    let seatRestore:{position:THREE.Vector3;quaternion:THREE.Quaternion;target:THREE.Vector3;fov:number}|null=null;
+    let clearSeatForNavigation=()=>{};
+    let clearAudioForNavigation=()=>{};
+    const updateSeatPhase=(p:SeatPhase)=>{seatPhaseLocal=p;setSeatPhase(p);};
     const lampHandles: InteractiveLampHandle[] = [];
     const curtainHandles: InteractiveCurtainHandle[] = [];
     const extraDisposables: Array<{ dispose: () => void }> = [];
@@ -466,6 +479,7 @@ export function ThreeBarclayViewer({
     scene.add(measureTool.group);
 
     const prepInterior = (root: THREE.Object3D) => {
+      interiorRoot=root;
       root.updateMatrixWorld(true);
       root.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
@@ -1058,6 +1072,21 @@ export function ThreeBarclayViewer({
           proceduralFallback: plantFallback,
           showWirePlaceholderIfNoFallback: spec.renderMode === 'placeholder',
           onLoaded: (loadedSlot, loadedSpec, loadedSize) => {
+            if(unitInteractionsEnabled){
+              interactionRevision++;wardrobeRevision++;loadedSlots.add(p.id);
+              if(p.id==='tb_sofa'&&isMeasuredTwoBedSofa(loadedSlot,loadedSize)){
+                sofaSlot=loadedSlot;setSeatAvailable(true);measuredAppliances.set(p.id,placementCollisionBox(p.id,p.position,[loadedSize.x,loadedSize.y,loadedSize.z],p.rotY,1));
+              }
+              if(p.id==='tb_bar_stool_0'||p.id==='tb_bar_stool_1'){
+                if(loadedSize.x>0&&loadedSize.y>0&&loadedSize.z>0)measuredAppliances.set(p.id,placementCollisionBox(p.id,p.position,[loadedSize.x,loadedSize.y,loadedSize.z],p.rotY,1));
+              }
+              if(p.id==='tb_fridge_freezer')fridgeSlot=loadedSlot;
+              if(p.id==='tb_bed1_wardrobe'||p.id==='tb_bed2_wardrobe'){
+                const leaves=authoredWardrobeLeaves(loadedSlot,p.id);
+                if(leaves){wardrobeLeaves.push(...leaves);syncWardrobeUi();}
+              }
+              if(['tb_sofa','tb_bar_stool_0','tb_bar_stool_1','tb_fridge_freezer'].includes(p.id))refreshFridge();
+            }
             if (plantFallback && !hasCataloguePlantFoliage(loadedSlot)) {
               // The shared loader may fall back to an empty pot. This is an
               // instance-local visibility decision, never a shared asset mutation.
@@ -1302,6 +1331,7 @@ export function ThreeBarclayViewer({
     };
 
     const applyInteriorPreset = (k: InteriorPresetKey) => {
+      if(unitInteractionsEnabled){clearSeatForNavigation();if(k!=='i_living')clearAudioForNavigation();}
       currentPreset = k;
       const v = INTERIOR_PRESETS[k];
       if (!v) return;
@@ -1350,6 +1380,7 @@ export function ThreeBarclayViewer({
           enterFP(true);
         }
       } else {
+        if(unitInteractionsEnabled){clearSeatForNavigation();clearAudioForNavigation();}
         currentPreset = 'interior';
         callbacksRef.current.onActivePresetChange?.('interior');
         exitFP(true);
@@ -1376,7 +1407,24 @@ export function ThreeBarclayViewer({
       hintTimerId = window.setTimeout(() => setDoorHint(null), 3200);
     };
 
+    const localTvAudio=createLocalTvAudio({
+      createPlayer:()=>new Audio(),createUrl:f=>URL.createObjectURL(f),revokeUrl:u=>URL.revokeObjectURL(u),
+      onState:state=>{
+        if(disposed)return;setAudioState(state);const channel=state==='playing'?'music':'off';
+        for(const tv of tvHandles)if(tv.channel!==channel)applyTvChannelState(tv,channel);
+        setTvChannel(channel);requestRender();
+        if(state==='error')showHint('Choose a supported local audio file you are authorized to play.');
+      }
+    });
+    clearAudioForNavigation=()=>localTvAudio.clear();
+    const onAudioContextLoss=()=>localTvAudio.clear();
+    if(unitInteractionsEnabled){renderer.domElement.addEventListener('webglcontextlost',onAudioContextLoss);window.addEventListener('pagehide',onAudioContextLoss);}
+    const useLocalTv=()=>unitInteractionsEnabled&&currentPreset==='i_living'&&fp;
     const cycleActiveTv = () => {
+      if(useLocalTv()){
+        if(localTvAudio.getState()==='empty'||localTvAudio.getState()==='error'){showHint('Choose an authorized local audio file before pressing TV.');return;}
+        void localTvAudio.toggle();return;
+      }
       if (!tvHandles.length) return;
       const nextCh = nextTvChannel(tvHandles[0].channel);
       for (const t of tvHandles) applyTvChannelState(t, nextCh);
@@ -1413,18 +1461,73 @@ export function ThreeBarclayViewer({
       showHint(`Apartment curtains ${nextOpen ? 'drawn open' : 'completely closed'}`);
     };
 
+    const toggleFridge=(which:G13Compartment)=>{
+      if(!unitInteractionsEnabled||!fridge||!fridgeSafe.includes(which)||!fp||flying||currentPreset!=='i_kitchen'||measureModeRef.current||inspectModeRef.current||sectionHeightRef.current!==null||seatPhaseLocal!=='standing')return;
+      // Do not operate remotely or while the walker occupies the full reserved sweep.
+      const center=fridge.body.getWorldPosition(new THREE.Vector3());
+      if(Math.hypot(camera.position.x-center.x,camera.position.z-center.z)>3.2||!fridge.sweepClear(which,camera.position,.36)){
+        showHint('Step clear of the '+which+' door swing.');return;
+      }
+      if(typicalFridgeSweepBlockers(fridge,which,fridgeObstacleBoxes()).length){showHint('This door swing is blocked by nearby furniture.');return;}
+      fridge.setOpen(which,!fridge.open[which]);setFridgeState({...fridge.open});interactionRevision++;requestRender();
+    };
+    const wardrobeId=()=>currentPreset==='i_bed1'?'tb_bed1_wardrobe':currentPreset==='i_bed2'?'tb_bed2_wardrobe':null;
+    const wardrobeObstacles=(leaf:WardrobeLeaf,refresh=false)=>wardrobeCache(leaf.wardrobeId+':'+leaf.side,wardrobeRevision,()=>{
+      const owner=leaf.pivot.parent;
+      const own=(o:THREE.Object3D)=>{for(let q:THREE.Object3D|null=o;q;q=q.parent)if(q===owner)return true;return false;};
+      const result:WardrobeObstacle[]=[],seen=new Set<THREE.Object3D>();
+      const consider=(o:THREE.Object3D)=>{o.traverse(m=>{if(m instanceof THREE.Mesh&&!seen.has(m)&&!own(m)&&isObjectVisible(m)){seen.add(m);result.push(wardrobeMeshObstacle(m));}});};
+      collidableWalls.forEach(consider);carvedDoors.forEach(d=>consider(d.mesh));
+      const room=leaf.wardrobeId==='tb_bed1_wardrobe'?'tb_bed1_':'tb_bed2_';
+      interiorRoot?.traverse(o=>{if(o.name.startsWith('AssetSlot_'+room))consider(o);});
+      // Reserve pending furniture by its existing conservative placement volume.
+      for(const b of walkBoxes.filter(o=>o.id.startsWith(room)&&o.id!==leaf.wardrobeId)){
+        if(loadedSlots.has(b.id))continue;
+        const min=b.minY??0,max=b.maxY??2.5,co=Math.cos(b.rotY??0),si=Math.sin(b.rotY??0);
+        result.push(new OBB(new THREE.Vector3(b.cx,(min+max)/2,b.cz),new THREE.Vector3(b.hx,(max-min)/2,b.hz),new THREE.Matrix3().set(co,0,si,0,1,0,-si,0,co)));
+      }
+      return result;
+    },refresh);
+    const toggleWardrobe=(side:WardrobeSide)=>{
+      if(!unitInteractionsEnabled||!fp||flying||seatPhaseLocal!=='standing'||measureModeRef.current||inspectModeRef.current||sectionHeightRef.current!==null)return;
+      const id=wardrobeId(),leaf=wardrobeLeaves.find(l=>l.wardrobeId===id&&l.side===side);if(!leaf)return;
+      const origin=leaf.pivot.getWorldPosition(new THREE.Vector3());if(Math.hypot(origin.x-camera.position.x,origin.z-camera.position.z)>3.2){showHint('Move nearer the wardrobe.');return;}
+      const obstacles=wardrobeObstacles(leaf,true),target=leaf.target>.001?0:availableWardrobeAngle(leaf,obstacles,camera.position);
+      if((leaf.target<=.001&&target===0)||!wardrobeSweepClear(leaf,target,obstacles,camera.position)){showHint('Wardrobe door needs clearance. Step back or move away.');return;}
+      leaf.target=target;syncWardrobeUi();requestRender();
+    };
+    const wardrobeWalkBoxes=()=>{
+      const boxes:WalkCollisionBox[]=[];
+      for(const leaf of wardrobeLeaves){if(leaf.angle<.001&&leaf.target<.001)continue;const b=new THREE.Box3().setFromObject(leaf.pivot),c=b.getCenter(new THREE.Vector3()),size=b.getSize(new THREE.Vector3());boxes.push({id:leaf.wardrobeId+leaf.side,cx:c.x,cz:c.z,hx:size.x/2+.005,hz:size.z/2+.005,minY:b.min.y,maxY:b.max.y});}
+      return boxes;
+    };
     // Interactive pick (Door, TV, Lamp, or Curtain)
     const interactiveRay = new THREE.Raycaster();
     const interactAt = (ndcX: number, ndcY: number, maxDist: number, doorsOnly = false) => {
       interactiveRay.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
       const targets = doorsOnly
         ? collidableWalls.concat(carvedDoors.map((d) => d.mesh))
-        : [...collidableWalls, ...carvedDoors.map((d) => d.mesh), ...interactiveMeshes];
+        : [...collidableWalls, ...carvedDoors.map((d) => d.mesh), ...interactiveMeshes,...(fridge?.body.visible?[fridge.body]:[])];
       const hits = interactiveRay.intersectObjects(targets, true);
+      if(unitInteractionsEnabled&&!doorsOnly&&fp&&!flying&&seatPhaseLocal==='standing'){
+        const hit=hits.find(h=>isObjectVisible(h.object));if(hit&&hit.distance<=Math.min(maxDist,3.2)){
+          for(let o:THREE.Object3D|null=hit.object;o;o=o.parent){
+            if(fridge&&fridge.original.includes(o as THREE.Mesh)&&currentPreset==='i_kitchen'){
+              const local=fridge.body.worldToLocal(hit.point.clone());const compartment=local.y>=1.21?'freezer':'fridge';
+              if(fridgeSafe.includes(compartment)){toggleFridge(compartment);return true;}
+            }
+            if(fridge&&currentPreset==='i_kitchen'&&(o===fridge.doors.fridge||o===fridge.doors.freezer)){
+              const compartment=o===fridge.doors.fridge?'fridge':'freezer';if(fridgeSafe.includes(compartment)){toggleFridge(compartment);return true;}
+            }
+            const l=wardrobeLeaves.find(l=>l.pivot===o&&l.wardrobeId===wardrobeId());if(l){toggleWardrobe(l.side);return true;}
+          }
+        }
+      }
       const resolved = resolveInteractiveHit(hits, isObjectVisible, maxDist);
       if (!resolved) return false;
 
       if (resolved.kind === 'door') {
+        if(flying||seatPhaseLocal!=='standing')return false;
         const door = carvedDoors[resolved.doorIdx];
         if (door) {
           door.open = !door.open;
@@ -1481,7 +1584,7 @@ export function ThreeBarclayViewer({
       return false;
     };
     const blocked = (dx: number, dz: number): boolean => {
-      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, walkBoxes, 0.34, 0)) return true;
+      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, unitInteractionsEnabled?[...walkBoxes,...typicalFridgeWalkBoxes(fridge),...wardrobeWalkBoxes()]:walkBoxes, 0.34, 0)) return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);
@@ -1506,6 +1609,64 @@ export function ThreeBarclayViewer({
       return false;
     };
 
+    const seatBoxes=()=>[...walkBoxes,...typicalFridgeWalkBoxes(fridge),...wardrobeWalkBoxes()];
+    const actualSeatRayClear=(from:SeatPoint,to:SeatPoint)=>{
+      if(!sofaSlot)return false;
+      const dx=to[0]-from[0],dz=to[2]-from[2],len=Math.hypot(dx,dz);if(len<1e-5)return true;
+      const excludes=(obj:THREE.Object3D)=>{let cur:THREE.Object3D|null=obj;while(cur){if(cur===sofaSlot)return true;cur=cur.parent;}return false;};
+      const targets=[...collidableWalls.filter(o=>!excludes(o)),...carvedDoors.map(d=>d.mesh)];
+      const ray=new THREE.Raycaster(),dir=new THREE.Vector3(dx/len,0,dz/len),origin=new THREE.Vector3();
+      ray.far=len+.34;
+      for(const height of [.25,.75,1.25,1.58])for(const side of [-.22,0,.22]){
+        origin.set(from[0]-side*dir.z,height,from[2]+side*dir.x);ray.set(origin,dir);
+        if(hasSolidHit(ray.intersectObjects(targets,false)))return false;
+      }
+      return true;
+    };
+    const seatSweepClear=(from:SeatPoint,to:SeatPoint)=>{
+      const obstacles=seatBoxes().filter(o=>o.id!=='tb_sofa');
+      return seatPathClear(from,to,obstacles,0)&&seatPathClear(to,from,obstacles,0)&&seatSegmentExtraClearance(from,to,obstacles,0)>=SEAT_ARC_MIN_EXTRA_CLEARANCE_M&&actualSeatRayClear(from,to)&&actualSeatRayClear(to,from);
+    };
+    const seatInputClear=()=>{
+      for(const k of Object.keys(keys))keys[k]=false;
+      joyVectorRef.current={x:0,y:0};turnRateRef.current=0;velX=velZ=0;fpPts.clear();pinch0=0;tapTracker.reset();
+    };
+    clearSeatForNavigation=()=>{
+      if(seatPhaseLocal==='standing')return;
+      cancelAnimationFrame(animFrameFly);flying=false;seatRestore=null;seatInputClear();updateSeatPhase('standing');
+    };
+    const seatFlight=(target:{position:THREE.Vector3;quaternion:THREE.Quaternion;target:THREE.Vector3;fov:number},phase:SeatPhase,done:()=>void)=>{
+      const origin={position:camera.position.clone(),quaternion:camera.quaternion.clone(),target:controls.target.clone(),fov:camera.fov};
+      const started=performance.now(),initialRevision=interactionRevision;let revision=initialRevision;
+      updateSeatPhase(phase);flying=true;seatInputClear();
+      const step=()=>{
+        if(disposed)return;
+        if(revision!==interactionRevision){
+          revision=interactionRevision;
+          if(!seatSweepClear(origin.position.toArray(),target.position.toArray())){
+            flying=false;updateSeatPhase('seated');syncEulerFromCamera();showHint('Seat path changed. Stand only when the path is clear.');requestRender();return;
+          }
+        }
+        const t=Math.min(1,(performance.now()-started)/520),k=ease(t);
+        camera.position.lerpVectors(origin.position,target.position,k);camera.quaternion.copy(origin.quaternion).slerp(target.quaternion,k);controls.target.lerpVectors(origin.target,target.target,k);camera.fov=origin.fov+(target.fov-origin.fov)*k;camera.updateProjectionMatrix();requestRender();
+        if(t<1)animFrameFly=requestAnimationFrame(step);else{camera.position.copy(target.position);camera.quaternion.copy(target.quaternion);controls.target.copy(target.target);camera.fov=target.fov;camera.updateProjectionMatrix();flying=false;syncEulerFromCamera();seatInputClear();done();}
+      };animFrameFly=requestAnimationFrame(step);
+    };
+    const toggleSeat=()=>{
+      if(!unitInteractionsEnabled||!sofaSlot||!fp||flying||currentPreset!=='i_living'||measureModeRef.current||inspectModeRef.current||sectionHeightRef.current!==null)return;
+      if(carvedDoors.some(d=>Math.abs(d.curRotY-(d.open?d.openRotY:d.closedRotY))>.002)||fridge?.transitionBoxes().length||wardrobeLeaves.some(l=>Math.abs(l.target-l.angle)>.001)){showHint('Wait for moving doors to stop.');return;}
+      if(seatPhaseLocal==='seated'&&seatRestore){
+        const restore=seatRestore;if(!seatSweepClear(camera.position.toArray(),restore.position.toArray())){showHint('Standing path is blocked.');return;}
+        seatFlight(restore,'rising',()=>{seatRestore=null;updateSeatPhase('standing');requestRender();});return;
+      }
+      if(seatPhaseLocal!=='standing')return;
+      const from=camera.position.toArray(),p=typicalSeatPlan(sofaSlot,from,seatBoxes());
+      if(!p||!seatSweepClear(from,p)){showHint('Move to the clear front corner of the sofa, then try again.');return;}
+      seatRestore={position:camera.position.clone(),quaternion:camera.quaternion.clone(),target:controls.target.clone(),fov:camera.fov};
+      const position=new THREE.Vector3().fromArray(p),target=new THREE.Vector3(.64,1.04,.15);
+      const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(position,target,camera.up));
+      seatFlight({position,quaternion:q,target,fov:camera.fov},'sitting',()=>{updateSeatPhase('seated');requestRender();});
+    };
     // Keyboard WASD / Arrow keys + E to toggle door + M/Esc for measure
     const keys: Record<string, boolean> = {};
     const hudReleasedKeys = new Set<string>();
@@ -1515,7 +1676,7 @@ export function ThreeBarclayViewer({
       if(hudReleasedKeys.has(e.code)){if(e.repeat)return;hudReleasedKeys.delete(e.code);}
       if (hudHiddenRef.current && ['KeyM','KeyI','Enter','Escape'].includes(e.code)) return;
       keys[e.code] = true;
-      if (e.code === 'KeyE' && fp && !measureModeRef.current && !inspectModeRef.current) {
+      if (e.code === 'KeyE' && !flying && seatPhaseLocal==='standing' && fp && !measureModeRef.current && !inspectModeRef.current) {
         interactAt(0, 0, 3.2, false);
       } else if (e.code === 'KeyM') {
         callbacksRef.current.onMeasureModeChange(!measureModeRef.current);
@@ -1603,7 +1764,7 @@ export function ThreeBarclayViewer({
         }
       }
 
-      if (!fp || !fpPts.has(e.pointerId)) return;
+      if (!fp || !fpPts.has(e.pointerId)||seatPhaseLocal==='sitting'||seatPhaseLocal==='rising') return;
       const prev = fpPts.get(e.pointerId)!;
       if (fpPts.size === 1) {
         const s = (0.0062 * camera.fov) / 70;
@@ -1664,7 +1825,7 @@ export function ThreeBarclayViewer({
     };
 
     const onWheel = (e: WheelEvent) => {
-      if (!fp) return;
+      if (!fp||seatPhaseLocal==='sitting'||seatPhaseLocal==='rising') return;
       e.preventDefault();
       camera.fov = Math.max(30, Math.min(95, camera.fov * (1 + Math.sign(e.deltaY) * 0.08)));
       camera.updateProjectionMatrix();
@@ -1718,15 +1879,16 @@ export function ThreeBarclayViewer({
         requestRender();
       },
       turnBy: (yawDeltaRad: number) => {
-        if (!fp) return;
+        if (!fp||seatPhaseLocal==='sitting'||seatPhaseLocal==='rising') return;
         yaw += yawDeltaRad;
         camera.rotation.set(pitch, yaw, 0, 'YXZ');
         requestRender();
       },
       toggleNearestDoor: () => {
-        if (fp) interactAt(0, 0, 3.2, true);
+        if (fp&&!flying&&seatPhaseLocal==='standing') interactAt(0, 0, 3.2, true);
       },
-      cycleActiveTv,
+      cycleActiveTv,toggleFridge,toggleWardrobe,toggleSeat,
+      selectAudio:file=>{if(useLocalTv())localTvAudio.select(file);},clearAudio:()=>localTvAudio.clear(),
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
@@ -1821,7 +1983,7 @@ export function ThreeBarclayViewer({
           const rawMag = Math.min(1, mv.length());
           let targetVx = 0;
           let targetVz = 0;
-          if (rawMag >= 0.03) {
+          if (rawMag >= 0.03 && seatPhaseLocal==='standing') {
             const sprintMult = keys.ShiftLeft || keys.ShiftRight ? 1.5 : 1.0;
             const easedMag = 0.48 + 0.52 * Math.pow(rawMag, 0.78);
             const speed = 3.2 * sprintMult * easedMag;
@@ -1834,8 +1996,9 @@ export function ThreeBarclayViewer({
           velX = THREE.MathUtils.damp(velX, targetVx, accelLambda, dt);
           velZ = THREE.MathUtils.damp(velZ, targetVz, accelLambda, dt);
 
+          if(seatPhaseLocal!=='standing')velX=velZ=0;
           const speedSq = velX * velX + velZ * velZ;
-          if (rawMag >= 0.03 || speedSq > 0.0004) {
+          if (seatPhaseLocal==='standing'&&(rawMag >= 0.03 || speedSq > 0.0004)) {
             const stepX = velX * dt;
             const stepZ = velZ * dt;
             if (!blocked(stepX, 0)) {
@@ -1869,13 +2032,20 @@ export function ThreeBarclayViewer({
         velZ = 0;
       }
 
+      if(fridge){const movement=fridge.advance(cosmeticDt,fp?camera.position:null);if(movement.continuing)keepLooping=true;if(movement.completed)interactionRevision++;}
+      for(const leaf of wardrobeLeaves){
+        const diff=leaf.target-leaf.angle;if(Math.abs(diff)<.0001)continue;
+        const next=leaf.angle+Math.sign(diff)*Math.min(Math.abs(diff),Math.min(cosmeticDt,.06)*2.8);
+        if(!wardrobeSweepClear(leaf,next,wardrobeObstacles(leaf),fp?camera.position:null)){leaf.target=leaf.angle;syncWardrobeUi();showHint('Step clear of the wardrobe door.');continue;}
+        setWardrobeAngle(leaf,next);interactionRevision++;keepLooping=true;
+      }
       // Smoothly animate hinged interior doors & window curtains
       for (const door of carvedDoors) {
         const tg = door.open ? door.openRotY : door.closedRotY;
         const diff = tg - door.curRotY;
         if (Math.abs(diff) > 0.002) {
           door.curRotY += diff * Math.min(1, cosmeticDt * 7);
-          door.pivot.rotation.y = door.curRotY;
+          door.pivot.rotation.y = door.curRotY;if(unitInteractionsEnabled){interactionRevision++;wardrobeRevision++;}
           keepLooping = true;
         }
       }
@@ -1968,6 +2138,7 @@ export function ThreeBarclayViewer({
     scheduleFrame(false);
 
     cleanupFn = () => {
+      if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
@@ -2021,7 +2192,7 @@ export function ThreeBarclayViewer({
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
     };
-  }, [isMobile]);
+  }, [isMobile,unitInteractionsEnabled]);
 
   // Sync preset clicks
   const didMountPresetRef = useRef(false);
@@ -2265,6 +2436,13 @@ export function ThreeBarclayViewer({
         <RoomInteractiveControls
           hudCollapsible={hudControlsEnabled}
           tvChannel={tvChannel}
+          tvLocalAudioLabel={unitInteractionsEnabled&&walkMode&&activePreset==='i_living'?(audioState==='playing'?'Music':audioState==='starting'?'Starting':audioState==='ready'?'Ready':'Off'):undefined}
+          extraControl={unitInteractionsEnabled&&!hudHidden&&walkMode&&<>
+            {activePreset==='i_living'&&seatAvailable&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" disabled={seatPhase==='sitting'||seatPhase==='rising'} onClick={()=>sceneApiRef.current?.toggleSeat()}>{seatPhase==='seated'?'Stand from sofa':seatPhase==='sitting'?'Sitting...':seatPhase==='rising'?'Standing...':'Sit on sofa'}</button>}
+            {activePreset==='i_living'&&<><label className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200 cursor-pointer">Choose local audio<input aria-label="Choose authorized local audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" className="sr-only" onChange={e=>{const file=e.currentTarget.files?.[0];if(file)sceneApiRef.current?.selectAudio(file);e.currentTarget.value='';}} /></label>{audioState!=='empty'&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" onClick={()=>sceneApiRef.current?.clearAudio()}>Clear audio</button>}</>}
+            {activePreset==='i_kitchen'&&fridgeAvailable.map(which=><button type="button" key={which} className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" aria-pressed={fridgeState[which]} onClick={()=>sceneApiRef.current?.toggleFridge(which)}>{fridgeState[which]?'Close':'Open'} {which}{which==='fridge'?' (30°)':''}</button>)}
+            {(activePreset==='i_bed1'||activePreset==='i_bed2')&&wardrobeLeavesUi.filter(l=>l.id===(activePreset==='i_bed1'?'tb_bed1_wardrobe':'tb_bed2_wardrobe')).map(l=><button type="button" key={l.id+l.side} className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" onClick={()=>sceneApiRef.current?.toggleWardrobe(l.side)} aria-pressed={l.open}>{l.open?'Close':'Open'} {l.side} wardrobe</button>)}
+          </>}
           lampsOn={lampsOn}
           mainLightsOn={mainLightsOn}
           curtainsOpen={curtainsOpen}
