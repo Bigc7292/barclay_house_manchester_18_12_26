@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
+import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
@@ -105,6 +106,7 @@ export function buildLowerGfScene(options: {
   g13PlasterReview?: boolean;
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
+  g13BedroomStyleReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -123,6 +125,7 @@ export function buildLowerGfScene(options: {
     g13PlasterReview = false,
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
+    g13BedroomStyleReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -1694,6 +1697,22 @@ export function buildLowerGfScene(options: {
       }
       return g;
     }
+    if (useG13BedroomStyle(f.id, g13BedroomStyleReview)) {
+      const prototype = makeG13BedroomStyle(f.id);
+      if (prototype) {
+        for (const resource of prototype.resources) track(resource);
+        const slot = new THREE.Group();
+        slot.name = `AssetSlot_${f.id}`;
+        slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
+        slot.add(prototype.mesh);
+        g.add(slot);
+        addShadow(G13_BED_DONOR_ENVELOPE[0], G13_BED_DONOR_ENVELOPE[2]);
+        if (f.collidable) collidableMeshes.push(prototype.mesh);
+        g.userData.provisionalG13BedStyle = true;
+        return g;
+      }
+      // If geometry construction fails, leave existing procedural/donor path untouched.
+    }
     if (useG13ModernSofa(f.id, g13ModernSofaReview)) {
       const prototype = makeG13ModernSofa(g13LinenReview, g13LinenReview && g13DarkLinenReview, g13SoftSofaReview);
       if (g13LinenReview && prototype.applyScannedLinen) {
@@ -2743,7 +2762,7 @@ export function buildLowerGfScene(options: {
     }
 
     const coreRule = LOWER_GF_CORE_REPLACEMENTS[furn.kind];
-    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) {
+    if (coreRule && !useG13ModernSofa(furn.id, g13ModernSofaReview) && !useG13CoffeeStyle(furn.id, g13CoffeeStyleReview) && !furnGroup.userData.provisionalG13BedStyle) {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
