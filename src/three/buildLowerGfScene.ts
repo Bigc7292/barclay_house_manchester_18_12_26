@@ -3,6 +3,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
+import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13BedroomSoftReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
 import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
@@ -107,6 +108,7 @@ export function buildLowerGfScene(options: {
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
   g13BedroomStyleReview?: boolean;
+  g13BedroomSoftReview?: boolean;
 }): LowerGfSceneResources {
   const {
     g13GroundingReview = false,
@@ -126,6 +128,7 @@ export function buildLowerGfScene(options: {
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
     g13BedroomStyleReview = false,
+    g13BedroomSoftReview = false,
   } = options;
   const root = new THREE.Group();
   root.name = 'LowerGroundFloor_CAD';
@@ -158,6 +161,12 @@ export function buildLowerGfScene(options: {
     }
     sceneOakCache.subscribe(subscriber);
   };
+  const bedroomTeddyCache=createTeddyCache((role,ready,failed)=>{
+    const texture=track(texLoader.load(G13_TEDDY_MAPS[role],loaded=>{
+      configureTeddyMap(loaded,role,isMobile?1:maxAnisotropy);
+      ready(loaded);
+    },undefined,failed));
+  },()=>!!isDisposed?.());
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
     const t = track(texLoader.load(url, onTextureLoad));
@@ -1698,13 +1707,16 @@ export function buildLowerGfScene(options: {
       return g;
     }
     if (useG13BedroomStyle(f.id, g13BedroomStyleReview)) {
-      const prototype = makeG13BedroomStyle(f.id);
+      const prototype = makeG13BedroomStyle(f.id, g13BedroomSoftReview);
       if (prototype) {
         for (const resource of prototype.resources) track(resource);
         const slot = new THREE.Group();
         slot.name = `AssetSlot_${f.id}`;
         slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
         slot.add(prototype.mesh);
+        if(prototype.applyTeddyMaps) bedroomTeddyCache.subscribe(maps=>{
+          if(!isDisposed?.() && prototype.applyTeddyMaps?.(maps))onTextureLoad?.();
+        });
         g.add(slot);
         addShadow(G13_BED_DONOR_ENVELOPE[0], G13_BED_DONOR_ENVELOPE[2]);
         if (f.collidable) collidableMeshes.push(prototype.mesh);

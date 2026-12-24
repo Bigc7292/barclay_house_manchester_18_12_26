@@ -44,7 +44,7 @@ test('unchanged bed anchors, rotation, floor and exact world collision envelope;
 test('default donor/fallback and bounds untouched; actual successful prototype alone suppresses donor and preserves Inspect',()=>{
  const viewer=read('../components/ThreeLowerGfViewer.tsx'),scene=read('./buildLowerGfScene.ts'),inspection=read('./inspectSpecs.ts');
  assert.match(viewer,/g13BedroomStyleRequested\(window.location.search, activePresetRef.current\)/);assert.match(scene,/g13BedroomStyleReview = false/);
- assert.match(scene,/if \(useG13BedroomStyle\(f.id, g13BedroomStyleReview\)\) \{\s*const prototype = makeG13BedroomStyle\(f.id\);\s*if \(prototype\)/);
+ assert.match(scene,/if \(useG13BedroomStyle\(f.id, g13BedroomStyleReview\)\) \{\s*const prototype = makeG13BedroomStyle\(f.id, g13BedroomSoftReview\);\s*if \(prototype\)/);
  assert.match(scene,/slot.name = `AssetSlot_\$\{f.id\}`/);assert.match(scene,/if \(f.collidable\) collidableMeshes.push\(prototype.mesh\)/);
  assert.match(scene,/!furnGroup.userData.provisionalG13BedStyle/);assert.match(scene,/proceduralFallback: furnGroup/);assert.match(scene,/hideFallbackOnLoad: coreRule.hideProceduralGroup !== false/);
  assert.equal(LOWER_GF_CORE_REPLACEMENTS.double_bed.assetKey,'double_bed');assert.match(MASTER_ASSET_CATALOG.double_bed.url!,/GothicBed_01_1k.gltf$/);
