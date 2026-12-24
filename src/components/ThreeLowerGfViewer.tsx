@@ -1432,9 +1432,22 @@ export function ThreeLowerGfViewer({
     };
 
     // Local evidence-only hook; import excluded from public production builds.
-    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown> };
+    const captureWindow = window as Window & { __bhG13CanonicalCapture?: () => Promise<unknown>; __bhG13GroundingProbe?: () => unknown };
     if (import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
         location.search.slice(1).split('&').includes('g13CanonicalExport=1')) {
+      captureWindow.__bhG13GroundingProbe = () => {
+        const ids=['g13_range_cooker','g13_washing_machine','g13_dishwasher','g13_fridge_freezer','g13_ctable','g13_plant'];
+        resources.root.updateMatrixWorld(true);camera.updateWorldMatrix(true,false);
+        return {preset:activePresetRef.current, camera:camera.matrixWorld.toArray(),projection:camera.projectionMatrix.toArray(),
+          target:controls.target.toArray(),route:location.search,slots:ids.map(id=>{
+            const slot=resources.root.getObjectByName('AssetSlot_'+id);const names:string[]=[];
+            slot?.traverse(o=>{if((o as THREE.Mesh).isMesh&&o.userData.slotId===id) names.push(o.name);});
+            const pot=id==='g13_plant'?slot?.getObjectByName('potted_plant_01_pot'):undefined;
+            const box=slot?new THREE.Box3().setFromObject(pot||slot,true):undefined;
+            return {id,names,position:slot?.position.toArray(),scale:slot?.scale.toArray(),min:box?.min.toArray(),max:box?.max.toArray()};}),
+          renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),
+          rugTop: new THREE.Box3().setFromObject(resources.root.getObjectByName('Furn_g13_rug')!,true).max.y};
+      };
       captureWindow.__bhG13CanonicalCapture = async () => {
         const before = camera.matrixWorld.elements.slice();
         await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
@@ -1446,7 +1459,7 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
-      if (import.meta.env.DEV) delete captureWindow.__bhG13CanonicalCapture;
+      if (import.meta.env.DEV) { delete captureWindow.__bhG13CanonicalCapture; delete captureWindow.__bhG13GroundingProbe; }
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
