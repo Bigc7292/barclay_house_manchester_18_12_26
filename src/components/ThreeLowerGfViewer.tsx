@@ -25,6 +25,7 @@ import {
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
 import { g13GroundingReviewRequested } from '../three/g13Grounding';
 import { g13AssetPriorityReviewRequested } from '../three/g13AssetPriorityReview';
+import { canWarmInitialG13Shaders, g13ShaderWarmupRequested, startInitialG13ShaderWarmup } from '../three/g13ShaderWarmupReview';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
   MeasureTool3D,
@@ -290,6 +291,8 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
+      let cancelInitialShaderWarmup: (() => void) | null = null;
+      let shaderWarmupInFlight = false;
       let clearAudioOnContextLoss = () => {};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
         () => sceneReady && !disposed,
@@ -319,6 +322,12 @@ export function ThreeLowerGfViewer({
         clearAudioOnContextLoss();
         if (!disposed) {
           setWebglError('3D graphics context was interrupted. Click Retry or switch tabs to restore.');
+          // Only the opt-in async experiment needs disposal here: Three r187
+          // compileAsync has no abort signal and otherwise polls the lost context.
+          if (shaderWarmupInFlight) {
+            disposed = true;
+            cleanupFn?.();
+          }
         }
       };
       const onContextRestored = () => {
@@ -1679,6 +1688,8 @@ export function ThreeLowerGfViewer({
     const cleanupScene = () => {
       if (cleaned) return;
       cleaned = true;
+      cancelInitialShaderWarmup?.();
+      cancelInitialShaderWarmup = null;
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
       if (swTimerId) clearTimeout(swTimerId);
@@ -1717,6 +1728,66 @@ export function ThreeLowerGfViewer({
     resources.setWallTypeOverlay(showWallTypesRef.current);
     applyTimeOfDay(timeOfDayRef.current, solarHourRef.current);
 
+    const finishInitialScene = () => {
+      if (disposed || cleaned) {
+        cleanupScene();
+        return;
+      }
+      if (sceneReady) return;
+      sceneReady = true;
+      setReady(true);
+      requestRender();
+    };
+    const isInitialWarmupEntry = () =>
+      activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
+      timeOfDayRef.current === 'noon' && g13ShaderWarmupRequested(window.location.href);
+
+    const exactWarmupEntry = isInitialWarmupEntry();
+    if (exactWarmupEntry) renderer.domElement.dataset.g13ShaderWarmupReview = 'unsupported';
+    if (exactWarmupEntry && canWarmInitialG13Shaders({
+      href: window.location.href,
+      isSoftwareGl,
+      hasCompileAsync: typeof renderer.compileAsync === 'function',
+      hasParallelCompile: () => renderer.extensions.has('KHR_parallel_shader_compile'),
+    })) {
+      renderer.domElement.dataset.g13ShaderWarmupReview = 'pending';
+      const gate = startInitialG13ShaderWarmup({
+        compile: () => {
+          shaderWarmupInFlight = true;
+          try {
+            // Initial shell/fallback materials only. Do not stop or defer
+            // existing asynchronous assets, and never start donor compiles here.
+            return renderer.compileAsync(scene, camera).finally(() => {
+              shaderWarmupInFlight = false;
+            });
+          } catch (err) {
+            shaderWarmupInFlight = false;
+            throw err;
+          }
+        },
+        isAlive: () => !disposed && !cleaned && !renderer.getContext().isContextLost(),
+        isCurrent: isInitialWarmupEntry,
+        onFinish: outcome => {
+          renderer.domElement.dataset.g13ShaderWarmupReview = outcome;
+          // On failure, timeout or stale entry, normal first draw handles any
+          // unready programs. No second compile, altered lighting or hidden donors.
+          try { finishInitialScene(); } catch (err) {
+            if (!disposed && !cleaned) {
+              setWebglError(
+                `Could not initialize Lower Ground Floor 3D scene (${err instanceof Error ? err.message : 'unknown error'})`
+              );
+              disposed = true;
+              cleanupScene();
+            }
+          }
+        },
+      });
+      cancelInitialShaderWarmup = gate.cancel;
+      return;
+    }
+
+    // Original synchronous path: unflagged, other route, unsupported extension
+    // or software WebGL must behave exactly as before.
     if (!isSoftwareGl) {
       try {
         renderer.compile(scene, camera);
@@ -1725,14 +1796,7 @@ export function ThreeLowerGfViewer({
       }
     }
 
-    if (disposed) {
-      cleanupScene();
-      return;
-    }
-
-    sceneReady = true;
-    setReady(true);
-    requestRender();
+    finishInitialScene();
     };
 
     initRafId = requestAnimationFrame(() => {
