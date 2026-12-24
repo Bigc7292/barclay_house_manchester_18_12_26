@@ -1,6 +1,7 @@
 import { MAP_STARTUP_SLOW_MS } from '../utils/nativeStartup';
 /// <reference types="google.maps" />
 import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
+import {keyboardMotion,isPedestrianKey,pedestrianMotion,pedestrianReviewRequested,walkEye,zeroMotion,type PedestrianKey} from '../utils/mapPedestrian';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -153,6 +154,40 @@ function BarclayMapController({
   onEnterInterior,
 }: BarclayMapControllerProps) {
   const map3d = useMap3D();
+  const pedestrian = pedestrianReviewRequested(window.location.search) && activePreset==='eye' && !selectedLandmark && !birdsEyeFlyActive;
+  const heldKeys = useRef(new Set<PedestrianKey>());
+  const [keyMotionActive,setKeyMotionActive] = useState(false);
+  useEffect(()=>{
+    if(!pedestrian) return;
+    const blocked = (event:KeyboardEvent) => !!document.querySelector('dialog[open]') || event.composedPath().some(node => node instanceof HTMLElement &&
+      (node.isContentEditable || ['INPUT','TEXTAREA','SELECT'].includes(node.tagName) || !!node.closest('dialog,[role="dialog"],[role="menu"],[role="listbox"]')));
+    const stop = () => { heldKeys.current.clear(); setKeyMotionActive(false); };
+    const down = (event:KeyboardEvent) => {
+      if(event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || blocked(event) || !isPedestrianKey(event.code)) return;
+      event.preventDefault();
+      heldKeys.current.add(event.code);
+      setKeyMotionActive(true);
+    };
+    const up = (event:KeyboardEvent) => {
+      if(!isPedestrianKey(event.code) || !heldKeys.current.delete(event.code)) return;
+      event.preventDefault();
+      if(!heldKeys.current.size) setKeyMotionActive(false);
+    };
+    const visibility = () => {if(document.hidden) stop();};
+    window.addEventListener('keydown',down);
+    window.addEventListener('keyup',up);
+    window.addEventListener('blur',stop);
+    document.addEventListener('visibilitychange',visibility);
+    document.addEventListener('focusin',stop);
+    return ()=>{
+      window.removeEventListener('keydown',down);
+      window.removeEventListener('keyup',up);
+      window.removeEventListener('blur',stop);
+      document.removeEventListener('visibilitychange',visibility);
+      document.removeEventListener('focusin',stop);
+      stop();
+    };
+  },[pedestrian]);
   const didMountFlyRef = useRef(false);
   const lastStatsRef = useRef<Map3DCameraStats>(viewportMapPreset('street', window.innerWidth, window.innerHeight));
 
@@ -453,6 +488,18 @@ function BarclayMapController({
 
     onOrbitStateChange?.(false);
 
+    if(pedestrian && (navCommand.type==='tilt'||navCommand.type==='pan') && el.cameraPosition){
+      map3dRef.current.stopCameraAnimation();
+      const eye=el.cameraPosition.toJSON();
+      if(navCommand.type==='tilt') el.tilt=Math.max(15,Math.min(90,curTilt+navCommand.delta));
+      // For discrete travel, translate from the actual eye, not the distant target.
+      let next=eye;
+      if(navCommand.type==='pan'){
+        for(let i=0;i<10;i++) next=walkEye(next,curHeading,navCommand.forward,navCommand.right,.08);
+      }
+      el.cameraPosition=next;
+      return;
+    }
     if(activePreset==='eye' && navCommand.type==='rotate' && el.cameraPosition) {
       map3dRef.current.stopCameraAnimation();
       const eye=el.cameraPosition;
@@ -524,11 +571,11 @@ function BarclayMapController({
       },
       durationMillis: navCommand.type === 'birdseye' ? 750 : 420,
     });
-  }, [navCommand, map3d, map3dRef, onOrbitStateChange, activePreset]);
+  }, [navCommand, map3d, map3dRef, onOrbitStateChange, activePreset,pedestrian]);
 
   // Continuous 60fps camera glide driven by single-finger Touchpad / Virtual Joystick
   useEffect(() => {
-    if (!motionActive || !motionVectorRef || !map3d) return;
+    if ((!motionActive && !(pedestrian && keyMotionActive)) || !motionVectorRef || !map3d) return;
     const el = map3d as unknown as google.maps.maps3d.Map3DElement;
     map3dRef.current?.stopCameraAnimation();
     onOrbitStateChange?.(false);
@@ -536,10 +583,23 @@ function BarclayMapController({
     let rafId = 0;
     let lastTime = performance.now();
     const step = (now: number) => {
-      const dt = Math.min(0.08, Math.max(0.004, (now - lastTime) / 1000));
+      const dt = Math.min(0.08, Math.max(pedestrian?0:0.004, (now - lastTime) / 1000));
       lastTime = now;
 
       const v = motionVectorRef.current;
+      if(pedestrian){
+        const input=pedestrianMotion(motionActive?v:zeroMotion(),keyboardMotion(heldKeys.current));
+        const eye=el.cameraPosition?.toJSON();
+        if(eye && (input.dHeading || input.dTilt || input.panForward || input.panRight)){
+          const heading=(((el.heading??10)+input.dHeading*dt)%360+360)%360;
+          if(input.dHeading) el.heading=heading;
+          if(input.dTilt) el.tilt=Math.max(15,Math.min(90,(el.tilt??90)+input.dTilt*dt));
+          el.cameraPosition=walkEye(eye,heading,input.panForward,input.panRight,dt);
+        }
+        if(input.zoomRate) el.fov=Math.max(35,Math.min(80,(el.fov??65)*Math.exp(input.zoomRate*dt)));
+        rafId=window.requestAnimationFrame(step);
+        return;
+      }
       if (v.dHeading !== 0) {
         const curH = el.heading ?? 10;
         const eye=activePreset==='eye'?el.cameraPosition:undefined;
@@ -586,7 +646,7 @@ function BarclayMapController({
     return () => {
       window.cancelAnimationFrame(rafId);
     };
-  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange, activePreset]);
+  }, [motionActive, motionVectorRef, map3d, map3dRef, onOrbitStateChange, activePreset,pedestrian,keyMotionActive]);
 
   const routePath = useMemo(() => {
     if (!selectedLandmark || resolvedRoute?.landmarkId !== selectedLandmark.id || resolvedRoute.travelMode !== routeTravelMode) return [];

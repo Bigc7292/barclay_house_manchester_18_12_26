@@ -19,6 +19,8 @@ interface Pos {
 interface ExploreFloatingPadsProps {
   dockRef: React.RefObject<HTMLDivElement | null>;
   camStats: Map3DCameraStats;
+  pedestrian?: boolean;
+  onExitPedestrian?:()=>void;
   orbitActive: boolean;
   lookOpen: boolean;
   moveOpen: boolean;
@@ -128,6 +130,7 @@ function useDraggablePad(
 export function ExploreFloatingPads({
   dockRef,
   camStats,
+  pedestrian,onExitPedestrian,
   orbitActive,
   lookOpen,
   moveOpen,
@@ -465,7 +468,7 @@ export function ExploreFloatingPads({
 
 
             {/* Quick 360° Orbit & District Overview */}
-            <div className="grid grid-cols-2 gap-1">
+            {pedestrian ? <button type="button" onClick={onExitPedestrian} className="border border-zinc-800 bg-zinc-900 py-1.5 text-[11px] text-zinc-200">Back to overview</button> : <div className="grid grid-cols-2 gap-1">
               <button
                 type="button"
                 onClick={onToggleOrbit}
@@ -484,7 +487,7 @@ export function ExploreFloatingPads({
               >
                 Overview
               </button>
-            </div>
+            </div>}
           </div>
         )}
       </div>
@@ -539,6 +542,7 @@ export function ExploreFloatingPads({
               </button>
             </div>
 
+            {pedestrian && <div className="text-[10px] leading-tight text-zinc-200">Explore 3D imagery · WASD to walk, arrows to look. Approximate eye height.</div>}
             {/* 1-Finger Virtual Move Joystick */}
             <div className="flex justify-center py-0.5">
               <div
