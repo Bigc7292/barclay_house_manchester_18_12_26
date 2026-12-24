@@ -1,5 +1,5 @@
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
-import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
+import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
 import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
@@ -1477,7 +1477,7 @@ export function ThreeLowerGfViewer({
       const reverseContactClear = () => waypoint
         ? robustContactLegClear(camera.position.toArray(), waypoint, floor, true) &&
           robustContactLegClear(waypoint, entry, floor, false)
-        : seatPathClear(camera.position.toArray(), restore.p, seatObstacles(), floor);
+        : seatPathClear(camera.position.toArray(), entry, seatObstacles(), floor);
       const reverseLaneClear = () => !seatApproachEntry || (robustStandingEntry(entry,floor) && standingSeatLaneClear(entry, restore.p, floor));
       if (!reverseContactClear() || !reverseLaneClear()) {
         showHint('Standing path is obstructed. Choose Exit or another room if the path does not clear.');
@@ -1503,7 +1503,9 @@ export function ThreeLowerGfViewer({
             seatPhaseFlight({...restore,p:entry},450,
               ()=>robustContactLegClear(camera.position.toArray(),entry,floor,true),freezeContact,atEntry);
           });
-      } else seatPhaseFlight(restore,500,
+      } else if(seatApproachEntry) seatPhaseFlight({...restore,p:entry},500,
+        ()=>seatContactSegmentClear(camera.position.toArray(),entry,seatObstacles(),floor),freezeContact,atEntry);
+      else seatPhaseFlight(restore,500,
         ()=>seatContactSegmentClear(camera.position.toArray(),restore.p,seatObstacles(),floor),freezeContact,finishStanding);
     };
     const toggleSeat = () => {
@@ -1569,7 +1571,11 @@ export function ThreeLowerGfViewer({
           }
         }
       }
-      if(!directClear&&!waypoint){
+      if(!directClear&&!waypoint&&sharedInteractions&&strictSeat&&sofa.userData.provisionalModernSofa!==true){
+        const approach=chooseDonorSeatApproach(local,sofaBounds,toWorld,obstacles,seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt);
+        if(approach)entry=toWorld(approach.entry);
+      }
+      if(!directClear&&!waypoint&&!entry){
         showHint(sofa.userData.provisionalModernSofa===true
           ? 'No clear route. Step slightly toward the open outer edge of the cushion, or try the other cushion.'
           : 'No clear route to the sofa from here. Try the other cushion.');
@@ -1579,7 +1585,8 @@ export function ThreeLowerGfViewer({
       const original={p:from,t:startTarget.toArray(),f:camera.fov};
       standPose=original;seatArcWaypoint=waypoint;seatApproachEntry=entry;
       controls.target.copy(startTarget);
-      const tv=scene.getObjectByName('Furn_g13_tv');
+      const [tvDonorName,tvFallbackName]=tvSlotNames(unit);
+      const tv=scene.getObjectByName(tvDonorName)??scene.getObjectByName(tvFallbackName);
       const target=tv?.getWorldPosition(new THREE.Vector3())??sofa.localToWorld(new THREE.Vector3(seat[0],1,2.5));
       target.y=floor+1.05;
       clearSeatInput();updateSeatPhase('sitting');
