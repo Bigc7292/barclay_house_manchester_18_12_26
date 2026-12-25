@@ -78,3 +78,44 @@ blocked. One bounded run. No actual map/API charges.
   Three private actual screenshots preserved (Building, first partial
   dollhouse, orbit). Test browser and dedicated server 5436 stopped.
   No deployment, unchanged public main. Parent chooses future experiments.
+
+## CPU shader-key follow-up (no GPU or source edits)
+
+The installed Three.js r187 WebGLPrograms function shows that program
+identity depends on shader/defines/custom key, output/tone, map type and
+UV channel, physical feature flags, geometry attribute features, lights,
+clipping, sidedness and shadow configuration. It does **not** include
+material/geometry UUID, color/roughness values, or receiveShadow (uniform
+updated in WebGLRenderer). The warm scheduler mistakenly used exact
+object identity, including UUID/version and receiveShadow, rather than
+program identity. Large runs of walls, flooring and similar materials
+consume repeated jobs. It also excludes basic/unlit, grouped multi-material,
+transparent double-sided and child-bearing renderables, and late arrivals
+remain uncovered until seen.
+
+CPU-only fixture invoked actual installed r187 WebGLPrograms.getParameters
+and getProgramCacheKey with matched representative feature groups (not
+actual measured source identities). 49 distinct material/geometry identities
+produced 3 cache keys; 8 representative distinct classes (TV clearcoat,
+glass front/back, basic, normal-only, UV1, packed normal, instanced) increased
+57 rows to 11 keys. Tiny target and real 512 target cache keys were identical
+for all 57 rows given fixed environment/light/shadow/clipping state.
+Main vs target parameter differences were only outputColorSpace and
+toneMapping. Reflected camera clone preserves perspective/layers; oblique
+projection changes uniforms/frustum, not shader key; shadow autoUpdate
+does not select a key. This demonstrates the equivalence condition, not
+actual full-app coverage. Actual prior +23 program IDs lack captured keys
+and cannot be classified individually retrospectively.
+
+Next bounded investigation: use an isolated trace-only build preserving
+the exact 3caf95f runtime point implementation. Capture actual successful
+renderBufferDirect program.cacheKey/currentProgram IDs per render target
+and source mesh/material/group. Record first new mirror key delta,
+shader first-use logs/uniform/attribute GL calls versus texture/buffer/
+VAO/draw categories. No extra GL queries or draws. r187 isReady checks
+KHR completion only, while lazy onFirstUse builds uniform/attribute tables;
+compile alone does not prove a first physical frame. Use unique actual
+main shader keys as representative queue only after exact trace coverage,
+including grouped and double-sided paths, not another speculative
+UUID-ordered prewarm. If full key coverage still stalls, isolate physical
+first-use/renderer architecture instead of broad load-delay.
