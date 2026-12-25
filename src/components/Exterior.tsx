@@ -10,7 +10,8 @@ import { frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOri
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { installSideRearPaletteReview, sideRearPaletteRequested } from '../three/sideRearPaletteReview';
 import { nativeAsset } from '../utils/nativeReplacement';
-import { loadExteriorRelease } from '../three/exteriorRelease';
+import { loadExteriorRelease, exteriorReleaseFiles } from '../three/exteriorRelease';
+import { browserBuildingCoreDiskSession, buildingCoreDiskRequested, BUILDING_CORE_DISK_CAP, type BuildingCoreDiskSession } from '../three/buildingCoreDiskReview';
 import { buildingCompileRequested, scheduleBuildingCompile } from '../three/buildingCompile';
 import { createExteriorPerf, exteriorPerfRequested } from '../utils/exteriorPerf';
 import { useEffect, useRef, useState } from 'react';
@@ -174,6 +175,7 @@ export function Exterior({
       frame = 0,
       selected: BuildingView = 'building',
       tod: TimeOfDayKey = 'noon';
+    let coreDisk:BuildingCoreDiskSession|undefined;
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     let applyMasonryTime = setExteriorMasonryTime;
@@ -201,6 +203,7 @@ export function Exterior({
           }
           if(first&&!contextLost){
             drawn=true;
+            coreDisk?.afterFirstDraw();
             perf('first-model-render-submitted');
             if(compileUsed)setStatus('');
             if(!trace)return;
@@ -372,6 +375,10 @@ export function Exterior({
     perf('model-load-start');
     const useTextureSpeed = reviewTextureSpeedRequested(location.search);
     const westRequested = westCornerReviewRequested(location.search, true) && !westRejected.current;
+    if(buildingCoreDiskRequested(search,westRequested)){
+      coreDisk=browserBuildingCoreDiskSession({sha256:exteriorReleaseFiles.model[1],bytes:BUILDING_CORE_DISK_CAP},s=>{renderer.domElement.dataset.buildingCoreDiskState=s;});
+      renderer.domElement.dataset.buildingCoreDiskReview=coreDisk?'active':'unavailable';
+    }
     let westReady = false;
     setReviewFallback(westRejected.current);
     if(westRequested)renderer.domElement.dataset.westCornerReview='loading';
@@ -387,7 +394,7 @@ export function Exterior({
     westManifestPromise?.catch(() => {});
     const textureSpeedPromise = useTextureSpeed ? import('../three/reviewTextureSpeed') : null;
     textureSpeedPromise?.catch(() => {});
-    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,coreDisk)
       .catch((error: unknown) => {
         if (disposed) throw error;
         if(westRequested)throw error; // retry the exact canonical route, never a partial west scene
@@ -533,6 +540,7 @@ export function Exterior({
       });
     return () => {
       disposed = true;
+      coreDisk?.dispose();
       perf('unmount',{drawn});
       load.abort();
       compileAttempt.abort();
