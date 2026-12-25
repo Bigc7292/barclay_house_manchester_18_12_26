@@ -584,6 +584,9 @@ export interface PlaceAssetOptions {
   proceduralFallback?: THREE.Object3D | null;
   hideFallbackOnLoad?: boolean;
   isDisposed?: () => boolean;
+  /** Optional standalone decorative admission and actual terminal outcome; legacy callers unchanged. */
+  deferModelLoad?: (start:()=>void)=>void;
+  onModelSettled?: (loaded:boolean)=>void;
   onLoaded?: (slotGroup: THREE.Group, spec: MasterAssetSpec, fittedSize: THREE.Vector3) => void;
   showWirePlaceholderIfNoFallback?: boolean;
 }
@@ -668,8 +671,11 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     slotGroup.add(placeholder);
   }
 
+  const modelUrl=spec.url;
+  const startModelLoad=()=>{
+  if(opts.isDisposed?.())return;
   loadNormalizedMasterAsset({
-    url: spec.url,
+    url: modelUrl,
     alternateUrls: spec.alternateUrls,
     targetDimsM: dims,
     fitMode: spec.fitMode,
@@ -717,13 +723,17 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       }
 
       opts.onLoaded?.(slotGroup, spec, size);
+      opts.onModelSettled?.(true);
     })
     .catch((err) => {
+      if(!opts.isDisposed?.())opts.onModelSettled?.(false);
       // Keep procedural fallback or clean architectural placeholder if an asset fails to fetch
       if (import.meta.env.DEV) {
         console.warn(`[barclayAssetLoader] Keeping fallback for ${opts.slotId} (${spec.url}):`, err);
       }
     });
+  };
+  if(opts.deferModelLoad)opts.deferModelLoad(startModelLoad);else startModelLoad();
 
   return slotGroup;
 }

@@ -1,3 +1,5 @@
+import {createLowerGfInitRenderGate} from '../utils/lowerGfInitRenderGate';
+import {standaloneStartupReviewRequested,standaloneDeferredArt,createStandaloneDetailProgress,createStandaloneDeferredAdmission,type DetailProgress} from '../utils/standaloneStartupReview';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { typicalWalkBoxes,typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan } from '../three/typicalUnitInteractions';
 import { authoredWardrobeLeaves,availableWardrobeAngle } from '../three/authoredWardrobe';
@@ -139,6 +141,8 @@ export function ThreeBarclayViewer({
   const [loadMsg, setLoadMsg] = useState<string>('Loading Two Bed apartment…');
   const [loadPct, setLoadPct] = useState<number>(0);
   const [modelsReady, setModelsReady] = useState<boolean>(false);
+  const [startupReview]=useState(()=>standaloneStartupReviewRequested(typeof window==='undefined'?'':window.location.search));
+  const [detailProgress,setDetailProgress]=useState<DetailProgress|null>(null);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
@@ -233,6 +237,7 @@ export function ThreeBarclayViewer({
     if (!host) return;
 
     let disposed = false;
+    if(startupReview){setModelsReady(false);setLoadPct(0);setLoadMsg('Loading Two Bed apartment.');setDetailProgress(null);}
     setFridgeAvailable([]);setFridgeState({fridge:false,freezer:false});setWardrobeLeavesUi([]);setSeatAvailable(false);setSeatPhase('standing');setAudioState('empty');
     let initRafId = 0;
     let cleanupFn: (() => void) | null = null;
@@ -291,9 +296,10 @@ export function ThreeBarclayViewer({
       let renderBusy = false;
       let renderDirty = false;
       let scheduleFrame = (_continuing?: boolean) => {};
-      const requestRender = () => {
-        scheduleFrame(false);
-      };
+      let shellPrepared=false,firstShellDraw=false;
+      const detailAdmission=createStandaloneDeferredAdmission(fn=>requestAnimationFrame(fn),id=>cancelAnimationFrame(id));
+      const detailTracker=startupReview?createStandaloneDetailProgress(TWOBED_FURNISHING_PLACEMENTS.filter(p=>{const spec=MASTER_ASSET_CATALOG[p.assetKey];return spec?.renderMode==='model'&&!!spec.url;}).map(p=>p.id),setDetailProgress):null;
+      const requestRender = startupReview?createLowerGfInitRenderGate(()=>shellPrepared&&!disposed,()=>scheduleFrame(false)):()=>scheduleFrame(false);
 
     const dprMax = isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5, Math.max(0.85, Math.sqrt(2800000 / (innerWidth * innerHeight))));
     renderer.setPixelRatio(dprMax);
@@ -1070,6 +1076,8 @@ export function ThreeBarclayViewer({
           roomLabel: p.roomLabel,
           isDisposed: () => disposed,
           proceduralFallback: plantFallback,
+          deferModelLoad: startupReview&&standaloneDeferredArt(p.id,p.collidable,!!plantFallback)?detailAdmission.defer:undefined,
+          onModelSettled: detailTracker?loaded=>detailTracker.settle(p.id,loaded):undefined,
           showWirePlaceholderIfNoFallback: spec.renderMode === 'placeholder',
           onLoaded: (loadedSlot, loadedSpec, loadedSize) => {
             if(unitInteractionsEnabled){
@@ -1253,8 +1261,7 @@ export function ThreeBarclayViewer({
         prepInterior(gltf.scene);
         applyTimeOfDay(timeOfDayRef.current, solarHourRef.current);
         setLoadPct(100);
-        setModelsReady(true);
-        setLoadMsg('');
+        if(startupReview){shellPrepared=true;setLoadMsg('Preparing first 3D view…');}else{setModelsReady(true);setLoadMsg('');}
         requestRender();
       },
       (evt) => {
@@ -2066,6 +2073,7 @@ export function ThreeBarclayViewer({
 
       measureTool.group.visible = !hudHiddenRef.current;
       renderer.render(scene, camera);
+      if(startupReview&&shellPrepared&&!firstShellDraw){firstShellDraw=true;setModelsReady(true);setLoadMsg('');detailAdmission.afterFirstDraw();}
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -2126,7 +2134,7 @@ export function ThreeBarclayViewer({
     };
 
     scheduleFrame = (continuing = false) => {
-      if (disposed) return;
+      if (disposed || (startupReview&&!shellPrepared)) return;
       if (renderBusy) {
         renderDirty = true;
         return;
@@ -2135,9 +2143,10 @@ export function ThreeBarclayViewer({
       if (!continuing && !loopActive) prevTime = performance.now();
       rafId = requestAnimationFrame(tick);
     };
-    scheduleFrame(false);
+    if(!startupReview)scheduleFrame(false);
 
     cleanupFn = () => {
+      detailAdmission.dispose();detailTracker?.dispose();
       if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;
       cancelAnimationFrame(animFrameFly);
@@ -2343,7 +2352,7 @@ export function ThreeBarclayViewer({
   }
 
   return (
-    <div data-scene-ready={modelsReady} data-interior-hud-layout={hudControlsEnabled?"true":undefined} className="relative h-full w-full overflow-hidden bg-zinc-950">
+    <div data-scene-ready={modelsReady} data-standalone-startup-review={startupReview?'true':undefined} data-standalone-details={startupReview&&detailProgress?`${detailProgress.loaded}:${detailProgress.failed}:${detailProgress.total}`:undefined} data-interior-hud-layout={hudControlsEnabled?"true":undefined} className="relative h-full w-full overflow-hidden bg-zinc-950">
       <div
         ref={containerRef}
         className={`h-full w-full ${measureMode ? 'cursor-crosshair' : inspectMode ? 'cursor-help' : ''}`}
@@ -2362,6 +2371,8 @@ export function ThreeBarclayViewer({
           </div>
         </div>
       )}
+
+      {startupReview&&modelsReady&&detailProgress&&!hudHidden&&(detailProgress.loaded+detailProgress.failed<detailProgress.total||detailProgress.failed>0)&&(<div role="status" className="pointer-events-none absolute bottom-1 left-1 z-10 rounded bg-zinc-950/90 px-2 py-1 text-[10px] text-zinc-200">{detailProgress.loaded+detailProgress.failed<detailProgress.total?`Loading furnishing details · ${detailProgress.loaded+detailProgress.failed}/${detailProgress.total}`:`${detailProgress.failed} furnishing detail${detailProgress.failed===1?'':'s'} unavailable; base model remains`}</div>)}
 
       {/* Interactive Point-to-Point & Area Measurement Overlay */}
       {modelsReady && (
