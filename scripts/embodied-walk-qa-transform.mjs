@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-const expected='43ad1166f88c2e1e1b88ee863529f0ec814f028043a4f57833dfbe1a83a26964';
+const expected='ff960a31b53f470a74ce2e33f45c5441f4a39edd803ec1abf62c47db88cc9e95';
 export function instrumentLowerGfWalk(source){let s=source.replace(/\r\n/g,'\n');if(createHash('sha256').update(s).digest('hex')!==expected)throw Error('Unexpected Lower GF source hash, review instrumentation anchors before using');const r=(a,b)=>{if(s.split(a).length!==2)throw Error('Nonunique QA anchor '+a.slice(0,100));s=s.replace(a,b);};
  s="import {createEmbodiedWalkObserver,type Pose as QaPose} from '../qa/embodiedWalkObserver';\n"+s;
  r('let flying = false;','let flying = false;\n      let qaObserver:ReturnType<typeof createEmbodiedWalkObserver>=null;');

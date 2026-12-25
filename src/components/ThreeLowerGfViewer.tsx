@@ -1,3 +1,4 @@
+import {g12DeskTopObbRequested,g12DeskTopWalkBox} from '../utils/g12DeskTopWalkBox';
 import {g12DiningPassageRequested} from '../utils/g12DiningPassageReview';
 import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
@@ -1404,7 +1405,7 @@ export function ThreeLowerGfViewer({
         if (bb.isEmpty()) continue;
         bb.getSize(size); bb.getCenter(centre);
         if (size.x > 4 || size.z > 4 || size.y > 3) continue;
-        boxes.push((g12WardrobeBodyObbReview?g12WardrobeBodyWalkBox(obj):null)??(sharedInteractions?donorSofaWalkBox(obj):null)??{ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
+        boxes.push((g12DeskTopObbReview?g12DeskTopWalkBox(obj):null)??(g12WardrobeBodyObbReview?g12WardrobeBodyWalkBox(obj):null)??(sharedInteractions?donorSofaWalkBox(obj):null)??{ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
       }
       furnitureBoxes = boxes;
     };
@@ -1420,6 +1421,7 @@ export function ThreeLowerGfViewer({
     };
     const g12PassageReview = g12BedroomPassageRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g12BedroomPassageReview');
     const g12WardrobeBodyObbReview=sharedInteractions&&g12PassageReview&&g12WardrobeBodyObbRequested(window.location.search);
+    const g12DeskTopObbReview=sharedInteractions&&g12PassageReview&&g12DeskTopObbRequested(window.location.search);
     const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
       const floorY0 = lowerGfFloorYAt(x, z);
