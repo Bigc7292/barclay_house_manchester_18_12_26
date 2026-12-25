@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { BUILDING_CORE_DISK_CAP, BUILDING_CORE_DISK_NAME, CORE_DISK_HEADROOM, CORE_DISK_TTL_MS, buildingCoreDiskRequested, coreDiskBudgetAllows, createBuildingCoreDiskSession, type CoreDiskClock, type CoreDiskStorage } from './buildingCoreDiskReview';
+import { BUILDING_CORE_DISK_CAP, BUILDING_CORE_DISK_NAME, CORE_DISK_HEADROOM, CORE_DISK_TTL_MS, buildingCoreDiskRequested, buildingCoreDiskEligible, coreDiskBudgetAllows, createBuildingCoreDiskSession, type CoreDiskClock, type CoreDiskStorage } from './buildingCoreDiskReview';
+import { westCornerReviewRequested } from './westCornerReviewRoute';
+import { westUpperGfReviewRequested } from './westUpperGfReview';
 const original=new Uint8Array([1,2,3,4]), lock={bytes:4,sha256:createHash('sha256').update(original).digest('hex')};
 const origin='https://example.test',key=origin+'/stage/plain.glb?bh-core-disk-entry=1',now=1_800_000_000_000;
 const copy=()=>original.slice().buffer;
@@ -35,17 +37,19 @@ function fakeClock(){
  const run=(m:Map<number,()=>void>)=>{for(const [id,cb] of [...m]){m.delete(id);cb();}};
  return {clock,frames,idle,timers,frame:()=>run(frames),idleNow:()=>run(idle),expire:()=>run(timers),hide:()=>{visible=false}};
 }
-function setup(fs=fakeStorage(),budget=allowed,ms=200){
+// Correctness fixtures are not GPU/CPU timing benchmarks; explicit timeout test still uses 10 ms.
+function setup(fs=fakeStorage(),budget=allowed,ms=2000){
  const fc=fakeClock(),states:string[]=[];
- const session=createBuildingCoreDiskSession({lock,origin,storage:fs.storage,estimate:async()=>budget,clock:fc.clock,state:s=>states.push(s),readMs:ms,writeMs:200});
+ const session=createBuildingCoreDiskSession({lock,origin,storage:fs.storage,estimate:async()=>budget,clock:fc.clock,state:s=>states.push(s),readMs:ms,writeMs:2000});
  return {...fs,...fc,states,session};
 }
 async function until(check:()=>boolean){
- for(let i=0;i<100;i++){if(check())return;await new Promise(r=>setTimeout(r,5));}
+ for(let i=0;i<200;i++){if(check())return;await new Promise(r=>setTimeout(r,10));}
  assert.fail('asynchronous state missing');
 }
-test('strict opt-in and conservative storage quota plus exact cap',()=>{
- for(const q of ['', '?buildingCoreDiskReview=0','?buildingCoreDiskReview=1&buildingCoreDiskReview=1','?buildingCoreDiskReview=true'])assert.equal(buildingCoreDiskRequested(q,true),false);
+test('guarded default, strict rollback/invalid, conservative quota plus exact cap',()=>{
+ for(const q of ['?buildingCoreDiskReview=0','?buildingCoreDiskReview=1&buildingCoreDiskReview=1','?buildingCoreDiskReview=true'])assert.equal(buildingCoreDiskRequested(q,true),false);
+ assert.equal(buildingCoreDiskRequested('',false),false);assert.equal(buildingCoreDiskRequested('',true),true);
  assert.equal(buildingCoreDiskRequested('?buildingCoreDiskReview=1',false),false);assert.equal(buildingCoreDiskRequested('?buildingCoreDiskReview=1',true),true);
  assert.equal(coreDiskBudgetAllows(allowed,BUILDING_CORE_DISK_CAP),true);
  assert.equal(coreDiskBudgetAllows(allowed,BUILDING_CORE_DISK_CAP+1),false);
@@ -129,5 +133,25 @@ test('browser quota failure after estimate does not retry, change UI, or add ext
  assert.deepEqual(new Uint8Array(await x.session.load(async()=>copy(),sig())),original);
  x.session.afterFirstDraw();x.frame();x.frame();x.idleNow();await until(()=>x.states.includes('write-unavailable'));
  assert.equal(puts,1);assert.equal(x.items.size,0);
+});
+
+test('guarded automatic storage only in exact modern desktop eligibility',()=>{
+ const ok={secure:true,visible:true,width:1280,coarse:false,mobile:false,memoryGiB:8,saveData:false,storageSupported:true,idleSupported:true};
+ assert.equal(buildingCoreDiskEligible(ok),true);
+ for(const change of [{secure:false},{visible:false},{width:899},{width:NaN},{coarse:true},{mobile:true},{memoryGiB:undefined},{memoryGiB:4},{memoryGiB:Infinity},{saveData:true},{storageSupported:false},{idleSupported:false}]){
+  assert.equal(buildingCoreDiskEligible({...ok,...change}),false,JSON.stringify(change));
+ }
+});
+test('ordinary verified west upper-GF route only; prior/fallback/original/other mode do not access disk',()=>{
+ for(const [search,mountedBuilding,expected] of [
+  ['',true,true],['?buildingCoreDiskReview=1',true,true],['?buildingCoreDiskReview=0',true,false],
+  ['?buildingCoreDiskReview=1&buildingCoreDiskReview=1',true,false],['?buildingCoreDiskReview=broken',true,false],
+  ['?westCornerReview=0',true,false],['?westCornerReview=bad',true,false],['?westUpperGfReview=0',true,false],
+  ['?westUpperGfReview=1&westUpperGfReview=1',true,false],['?canonicalOriginal=1',true,false],
+  ['',false,false],['?buildingCoreDiskReview=1',false,false],
+ ] as const){
+  const west=westCornerReviewRequested(search,mountedBuilding);
+  assert.equal(buildingCoreDiskRequested(search,west&&westUpperGfReviewRequested(search,west)),expected,search);
+ }
 });
 

@@ -27,8 +27,18 @@ export type BuildingCoreDiskSession={
 };
 export function buildingCoreDiskRequested(search:string,verifiedWest:boolean) {
  const f=new URLSearchParams(search).getAll('buildingCoreDiskReview');
- return verifiedWest&&f.length===1&&f[0]==='1';
+ // Guarded default after exact-byte, visual and simulated warm route proof.
+ // Explicit rollback and invalid/duplicate values never access storage.
+ return verifiedWest&&(f.length===0||(f.length===1&&f[0]==='1'));
 }
+export type BuildingCoreDiskDevice={
+ secure:boolean;visible:boolean;width:number;coarse:boolean;mobile:boolean;memoryGiB?:number;saveData:boolean;storageSupported:boolean;idleSupported:boolean;
+};
+export function buildingCoreDiskEligible(d:BuildingCoreDiskDevice) {
+ return d.secure&&d.visible&&Number.isFinite(d.width)&&d.width>=900&&!d.coarse&&!d.mobile&&
+  Number.isFinite(d.memoryGiB)&&(d.memoryGiB??0)>=8&&!d.saveData&&d.storageSupported&&d.idleSupported;
+}
+
 export function coreDiskBudgetAllows(estimate:Estimate|undefined,bytes:number) {
  const {usage,quota}=estimate??{};
  return Number.isFinite(usage)&&Number.isFinite(quota)&&usage! >= 0&&quota! >= usage!&&
@@ -189,9 +199,12 @@ export function createBuildingCoreDiskSession({
 export function browserBuildingCoreDiskSession(lock:AssetLock,state:(s:string)=>void):BuildingCoreDiskSession|undefined{
  try{
   const nav=navigator as Navigator&{deviceMemory?:number;connection?:{saveData?:boolean}};
-  if(!window.isSecureContext||document.hidden||(nav.deviceMemory??0)<8||
-     matchMedia('(pointer: coarse)').matches||nav.connection?.saveData||!navigator.storage?.estimate||
-     !window.caches||!window.requestIdleCallback||!window.cancelIdleCallback||!validLock(lock))return undefined;
+  if(!buildingCoreDiskEligible({
+   secure:window.isSecureContext,visible:!document.hidden,width:window.innerWidth,
+   coarse:matchMedia('(pointer: coarse)').matches,mobile:/Android|iPhone|iPad|iPod|Mobi|Samsung|Windows Phone/i.test(nav.userAgent),
+   memoryGiB:nav.deviceMemory,saveData:!!nav.connection?.saveData,storageSupported:typeof navigator.storage?.estimate==='function'&&typeof window.caches?.open==='function'&&typeof window.caches?.has==='function',
+   idleSupported:typeof window.requestIdleCallback==='function'&&typeof window.cancelIdleCallback==='function',
+  })||!validLock(lock))return undefined;
   return createBuildingCoreDiskSession({lock,origin:location.origin,storage:window.caches,estimate:()=>navigator.storage.estimate(),state,
    clock:{now:()=>Date.now(),visible:()=>!document.hidden,requestFrame:cb=>requestAnimationFrame(cb),cancelFrame:id=>cancelAnimationFrame(id),
     requestIdle:cb=>window.requestIdleCallback(()=>cb()),cancelIdle:id=>window.cancelIdleCallback(id),

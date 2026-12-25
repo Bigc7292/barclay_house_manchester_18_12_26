@@ -375,7 +375,7 @@ export function Exterior({
     perf('model-load-start');
     const useTextureSpeed = reviewTextureSpeedRequested(location.search);
     const westRequested = westCornerReviewRequested(location.search, true) && !westRejected.current;
-    if(buildingCoreDiskRequested(search,westRequested)){
+    if(buildingCoreDiskRequested(search,westRequested&&westUpperGfReviewRequested(search,westRequested))){
       coreDisk=browserBuildingCoreDiskSession({sha256:exteriorReleaseFiles.model[1],bytes:BUILDING_CORE_DISK_CAP},s=>{renderer.domElement.dataset.buildingCoreDiskState=s;});
       renderer.domElement.dataset.buildingCoreDiskReview=coreDisk?'active':'unavailable';
     }
@@ -498,6 +498,10 @@ export function Exterior({
         windows=new Set([...finishes.values()].flat());
         if ((tiltRequested || zoomUiEnabled) && verifiedCanonical && westReady) { const verifiedBounds = new T.Box3().setFromObject(model); if (validTiltBounds(verifiedBounds)) { if(tiltRequested)tiltBounds=verifiedBounds; if(zoomUiEnabled)zoomBounds=verifiedBounds; if(selected!=='entrance') aim(selected); else if(zoomUiEnabled && !entranceRequested)setZoomAvailable(!!zoomBounds); } }
         if (entranceRequested && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
+        if(coreDisk&&renderer.domElement.dataset.westUpperGfReview!=='ready'){
+          // If the selected verified package rejected, don't persist on fallback.
+          coreDisk.dispose();coreDisk=undefined;renderer.domElement.dataset.buildingCoreDiskReview='fallback';
+        }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
         const extension=desktop&&renderer.extensions.has('KHR_parallel_shader_compile');
