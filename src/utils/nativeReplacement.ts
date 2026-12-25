@@ -12,11 +12,14 @@ export const geometryReviewAsset = {path:'/hybrid/canonical-review/native-scene-
 export const geometryReviewIntegrity={sha256:'2d845743de3059a1a1f54c48351f9d4452b5010b278ab434a8b4e7de88db01f1',rangeSha256:'6eb6fca02acbaab8aba73a35543ac82ac4555540d005e2c9c4d29f2c72b10c9b',bytes:34282648} as const;
 export const frontProtectedAsset={path:'/hybrid/canonical-review/native-scene-v3-geometry-front-protected-2e782e6ce0cb.glb',bytes:34282640,rangeBytes:425984 as const} as const;
 export const frontProtectedIntegrity={sha256:'2e782e6ce0cbeb795c7e7230d287488ccf4aefa8aa2ca2027087b7a5bc6b52b6',rangeSha256:'601f6f56a54d29df70adda469c1bb08b76047316cbd04f58df9f22da3386fedb',bytes:34282640} as const;
+export const sideRearNativeAsset={path:'/hybrid/canonical-review/native-scene-v3-approved-side-rear-de38ef62b3d2.glb',bytes:34290216,rangeBytes:425984 as const} as const;
+export const sideRearNativeIntegrity={sha256:'de38ef62b3d23a52389722be90d3f02f4a9fd341e74a8d01a5f3fd56906c4f26',rangeSha256:'c667d62930f2dfbf01fecc3288845a816b9f5edf18eb2143714587f272c677e7',bytes:34290216} as const;
 export function canonicalNativeAssetForSearch(search:string){
   const q=new URLSearchParams(search),flags=q.getAll('nativeCombinedReview');
   if(useCanonicalExterior(search)&&flags.length===1&&!q.has('nativeWestReview')){
     if(flags[0]==='1')return geometryReviewAsset;
     if(flags[0]==='2')return frontProtectedAsset;
+    if(flags[0]==='3')return sideRearNativeAsset;
   }
   return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22517428,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
 }

@@ -62,3 +62,5 @@ const {execFileSync}=await import('node:child_process');
 execFileSync(process.execPath,['scripts/maps-parity-bake.mjs','--geometry-review'],{stdio:'inherit'});
 
 execFileSync(process.execPath,['scripts/maps-parity-bake.mjs','--protected-front-review'],{stdio:'inherit'});
+
+execFileSync(process.execPath,['scripts/native-side-rear-palette.mjs'],{stdio:'inherit'});
