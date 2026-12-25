@@ -313,7 +313,7 @@ export function ThreeBarclayViewer({
     }
     const staticConnection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
     const staticCap={preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,saveData:staticConnection?.saveData,effectiveType:staticConnection?.effectiveType};
-    const staticRequested=window.location.search.includes('typicalStaticScreenCompile=1')&&typicalStaticScreenCompileRequested(window.location.href,staticCap);
+    const staticRequested=window.location.search.includes('typicalFourStaticScreenCompile=1')&&typicalStaticScreenCompileRequested(window.location.href,staticCap);
     const staticCompileTrial=staticRequested&&supportsStaticScreenCompile(renderer);
     let staticModelMounted=false,staticShowerMounted=false,staticAttempted=false,staticPending=false,staticFirstReturned=false;
     let staticAbort:AbortController|null=null,staticCurrent:(()=>boolean)|null=null;

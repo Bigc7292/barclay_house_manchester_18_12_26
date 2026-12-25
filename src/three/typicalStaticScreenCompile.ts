@@ -5,7 +5,7 @@ import {scheduleBuildingCompile,type CompileClock} from './buildingCompile';
 const specs=[
  {name:'Floor_bathroom_tile',mat:'Tile_grey_600x1200',maps:['aoMap','map'],attrs:['normal','position','uv','uv1'],receive:true},
  {name:'Floor_continuous_oak',mat:'Floor_light_oak',maps:['aoMap','map','normalMap','roughnessMap'],attrs:['normal','position','uv','uv1'],receive:true},
- {name:'Ceiling',mat:'PaletteMaterial002',maps:['aoMap','map','metalnessMap','roughnessMap'],attrs:['normal','position','uv','uv1'],receive:false},
+ // Ceiling is deliberately excluded: exact source node95 has 55 children.
  {name:'Mirror_black_frame',mat:'PaletteMaterial001',maps:['map','metalnessMap','roughnessMap'],attrs:['normal','position','uv'],receive:true},
  {name:'wooden_display_shelves_01001',mat:'wooden_display_shelves_01',maps:['map','metalnessMap','normalMap','roughnessMap'],attrs:['normal','position','uv'],receive:true},
 ] as const;
@@ -14,7 +14,7 @@ export const STATIC_SCREEN_COMPILE_TIMEOUT_MS=3500;
 export type StaticCompileCap=Parameters<typeof typicalShowerPrefetchRequested>[1];
 
 export function typicalStaticScreenCompileRequested(href:string,cap:StaticCompileCap){
- try{const u=new URL(href);return typicalShowerPrefetchRequested(href,cap)&&u.search.slice(1).split('&').filter(p=>p==='typicalStaticScreenCompile=1').length===1;}catch{return false;}
+ try{const u=new URL(href);return typicalShowerPrefetchRequested(href,cap)&&u.search.slice(1).split('&').filter(p=>p==='typicalFourStaticScreenCompile=1').length===1;}catch{return false;}
 }
 export function supportsStaticScreenCompile(renderer:T.WebGLRenderer){
  try{return T.REVISION==='187'&&(renderer as T.WebGLRenderer&{isWebGLRenderer?:boolean}).isWebGLRenderer===true&&typeof renderer.compileAsync==='function'&&!!renderer.extensions.get('KHR_parallel_shader_compile')&&renderer.getRenderTarget()===null&&!renderer.xr.enabled&&renderer.outputColorSpace===T.SRGBColorSpace&&renderer.toneMapping===T.ACESFilmicToneMapping&&renderer.shadowMap.enabled&&renderer.shadowMap.type===T.PCFShadowMap;}catch{return false;}

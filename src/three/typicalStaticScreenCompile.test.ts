@@ -3,13 +3,14 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {typicalStaticScreenCompileRequested,supportsStaticScreenCompile,selectStaticScreenLeaves,staticCompileGroup,staticScreenSignature,scheduleStaticScreenCompile,STATIC_SCREEN_COMPILE_TIMEOUT_MS} from './typicalStaticScreenCompile';
 import type {CompileClock} from './buildingCompile';
+import {readFileSync} from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
 import {typicalShowerPrefetchRequested} from './typicalShowerPrefetch';
 
-const url='http://127.0.0.1:5487/?space=interior&preset=i_bath&walk=1&model=project&tod=noon&typicalShowerPrefetch=1&typicalStaticScreenCompile=1',cap={preset:'i_bath',walk:true,isMobile:false,isSoftwareGl:false};
+const url='http://127.0.0.1:5487/?space=interior&preset=i_bath&walk=1&model=project&tod=noon&typicalShowerPrefetch=1&typicalFourStaticScreenCompile=1',cap={preset:'i_bath',walk:true,isMobile:false,isSoftwareGl:false};
 test('compile-only local route requires prefetch, desktop, single exact flags',()=>{
  assert.equal(typicalStaticScreenCompileRequested(url,cap),true);assert.equal(typicalShowerPrefetchRequested(url,cap),true);
- assert.equal(typicalStaticScreenCompileRequested(url.replace('&typicalStaticScreenCompile=1',''),cap),false);
- for(const h of [url.replace('&typicalShowerPrefetch=1',''),url+'&typicalStaticScreenCompile=1',url.replace('Compile=1','Compile=%31'),url.replace('i_bath','i_living'),url.replace('127.0.0.1','example.com'),url+'&mode=pro'])assert.equal(typicalStaticScreenCompileRequested(h,cap),false);
+ assert.equal(typicalStaticScreenCompileRequested(url.replace('&typicalFourStaticScreenCompile=1',''),cap),false);
+ for(const h of [url.replace('&typicalShowerPrefetch=1',''),url+'&typicalFourStaticScreenCompile=1',url.replace('Compile=1','Compile=%31'),url.replace('i_bath','i_living'),url.replace('127.0.0.1','example.com'),url+'&mode=pro'])assert.equal(typicalStaticScreenCompileRequested(h,cap),false);
  assert.equal(typicalStaticScreenCompileRequested(url,{...cap,isMobile:true}),false);
  assert.equal(typicalStaticScreenCompileRequested(url,{...cap,isSoftwareGl:true}),false);
 });
@@ -21,7 +22,6 @@ test('renderer capability requires exact supported physical path, no target, no 
 const rows=[
  ['Floor_bathroom_tile','Tile_grey_600x1200',['aoMap','map'],['uv','uv1'],true],
  ['Floor_continuous_oak','Floor_light_oak',['aoMap','map','normalMap','roughnessMap'],['uv','uv1'],true],
- ['Ceiling','PaletteMaterial002',['aoMap','map','metalnessMap','roughnessMap'],['uv','uv1'],false],
  ['Mirror_black_frame','PaletteMaterial001',['map','metalnessMap','roughnessMap'],['uv'],true],
  ['wooden_display_shelves_01001','wooden_display_shelves_01',['map','metalnessMap','normalMap','roughnessMap'],['uv'],true]
 ] as const;
@@ -31,9 +31,9 @@ function sceneFixture(){
  const hemi=new T.HemisphereLight(),sun=new T.DirectionalLight();sun.castShadow=true;scene.add(hemi,sun);for(let i=0;i<7;i++)scene.add(new T.PointLight(0xffffff,0));
  return{scene,camera,leaves};
 }
-test('exact five visible leaves, detached clones preserve object parameters, never reparent or change original scene',()=>{
+test('exact four visible leaves, detached clones preserve object parameters, never reparent or change original scene',()=>{
  const {scene,camera,leaves}=sceneFixture();const selected=selectStaticScreenLeaves(scene,camera)!;assert.deepEqual(selected,leaves);
- const before=scene.children.slice(),group=staticCompileGroup(selected);assert.equal(group.parent,null);assert.equal(group.children.length,5);
+ const before=scene.children.slice(),group=staticCompileGroup(selected);assert.equal(group.parent,null);assert.equal(group.children.length,4);
  group.children.forEach((o,i)=>{const m=o as T.Mesh;assert.notEqual(m,leaves[i]);assert.equal(m.geometry,leaves[i].geometry);assert.equal(m.material,leaves[i].material);assert.equal(m.castShadow,leaves[i].castShadow);assert.equal(m.receiveShadow,leaves[i].receiveShadow);assert.equal(m.layers.mask,leaves[i].layers.mask);assert.equal(leaves[i].parent,scene);});assert.deepEqual(scene.children,before);
  assert.ok(staticScreenSignature(scene,camera,selected));
 });
@@ -54,7 +54,14 @@ test('one bounded compile with correct timeout, stale/rejection/cleanup and no l
  const d=fake();scheduleStaticScreenCompile({clock:d.clock,signal:new AbortController().signal,compile:()=>Promise.resolve(),isCurrent:()=>true,finish:s=>results.push(s)});d.frame();d.frame();await Promise.resolve();assert.deepEqual(results,['timeout','stale','rejected','compiled']);
 });
 
-test('known nonleaf ceiling fixture reports children without permitting compile or changing source',()=>{
- const {scene,camera,leaves}=sceneFixture();const ceiling=leaves.find(o=>o.name==='Ceiling')!;for(let i=0;i<55;i++)ceiling.add(new T.Group());const reasons:string[]=[];
- assert.equal(selectStaticScreenLeaves(scene,camera,r=>reasons.push(r)),null);assert.deepEqual(reasons,['leaf:Ceiling:children=55']);assert.equal(ceiling.children.length,55);
+test('known nonleaf Ceiling deliberately excluded, four true leaves preserved without compiling descendants',()=>{
+ const {scene,camera,leaves}=sceneFixture();const ceiling=new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial({name:'PaletteMaterial002'}));ceiling.name='Ceiling';for(let i=0;i<55;i++)ceiling.add(new T.Group());scene.add(ceiling);const reasons:string[]=[];
+ const selected=selectStaticScreenLeaves(scene,camera,r=>reasons.push(r))!;assert.deepEqual(selected,leaves);assert.deepEqual(reasons,[]);assert.equal(ceiling.children.length,55);const group=staticCompileGroup(selected);assert.equal(group.children.length,4);assert.ok(group.children.every(o=>o.name!=='Ceiling'&&o.children.length===0));
+});
+
+test('verified actual source GLB confirms four exact leaves and excluded Ceiling 55 children',()=>{
+ const p=path.join(process.env.TYPICAL_RUNTIME_ASSET_ROOT??'public','twobed_v5.glb'),b=readFileSync(p);assert.equal(createHash('sha256').update(b).digest('hex'),'d194ffc13e586ec1bd8e44d36a5b3bbeeb804c417a9b627ba4320a016ed93ac0');
+ const j=JSON.parse(b.subarray(20,20+b.readUInt32LE(12)).toString());const names=rows.map(x=>x[0]);
+ for(const name of names){const found=j.nodes.filter((n:any)=>T.PropertyBinding.sanitizeNodeName(n.name)===name);assert.equal(found.length,1);assert.equal(found[0].children?.length??0,0);assert.equal(j.meshes[found[0].mesh].primitives.length,1);}
+ assert.equal(j.nodes[95].name,'Ceiling');assert.equal(j.nodes[95].children.length,55);
 });

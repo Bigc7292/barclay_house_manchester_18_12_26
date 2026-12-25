@@ -17,7 +17,7 @@ export function installShowerQa(r){
  const originalDirect=r.renderBufferDirect,originalRender=r.render,originalCompileAsync=r.compileAsync,glMethods=['compileShader','linkProgram','getProgramInfoLog','getShaderInfoLog','getProgramParameter','getActiveUniform','getActiveAttrib'];
  for(const name of glMethods){const old=gl[name];if(typeof old!=='function')continue;gl[name]=function(){if(!frame)return old.apply(this,arguments);const t=performance.now();try{return old.apply(this,arguments);}finally{const delta=performance.now()-t,v=frame.gl[name]??(frame.gl[name]={calls:0,ms:0});v.calls++;v.ms+=delta;if(activeDraw){const d=activeDraw[name]??(activeDraw[name]={calls:0,ms:0});d.calls++;d.ms+=delta;}}};}
  const observePrograms=()=> (r.info.programs??[]).map(x=>({id:x.id,key:x.cacheKey}));
- const exactNames=new Set(['Floor_bathroom_tile','Floor_continuous_oak','Ceiling','Mirror_black_frame','wooden_display_shelves_01001']);
+ const exactNames=new Set(['Floor_bathroom_tile','Floor_continuous_oak','Mirror_black_frame','wooden_display_shelves_01001']);
  r.compileAsync=function(group,camera,scene){
   const item={start:performance.now(),leaves:group.children.map(o=>({name:o.name,geometry:o.geometry?.uuid,material:o.material?.uuid})),before:observePrograms(),submitted:null,afterSubmit:null,completed:null,afterComplete:null};state.compile.push(item);
   try{const promise=originalCompileAsync.apply(this,arguments);item.submitted=performance.now();item.afterSubmit=observePrograms();void promise.then(()=>{item.completed=performance.now();item.afterComplete=observePrograms();},e=>{item.rejected=String(e);});return promise;}catch(e){item.rejected=String(e);throw e;}
