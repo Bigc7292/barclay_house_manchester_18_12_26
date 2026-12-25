@@ -1,3 +1,4 @@
+import {standaloneClearanceRequested,STANDALONE_CLEARANCE_GROUPS,standaloneClearanceOffset,standaloneClearanceBox,originalStandalonePlacement} from '../three/standaloneClearanceReview';
 import {standalonePhysicalInteractionsRequested,standalonePhysicalRoom,standaloneWardrobeId,standaloneFridgeRoom,type StandalonePhysicalRoom} from '../utils/standalonePhysicalInteractions';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { typicalWalkBoxes,typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan } from '../three/typicalUnitInteractions';
@@ -8,7 +9,7 @@ import { createG13FridgeHandle,type G13FridgeHandle,type G13Compartment } from '
 import { createLocalTvAudio,type LocalAudioState } from '../utils/localTvAudio';
 import { seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPhase,type SeatPoint } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
-import { placementCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
+import { circleBoxPenetration, placementCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -145,6 +146,7 @@ export function ThreeBarclayViewer({
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
   const physicalInteractions=unitInteractionsEnabled&&standalonePhysicalInteractionsRequested(typeof window==='undefined'?'':window.location.search);
+  const clearanceReview=unitInteractionsEnabled&&standaloneClearanceRequested(typeof window==='undefined'?'':window.location.search);
   const [physicalRoomUi,setPhysicalRoomUi]=useState<StandalonePhysicalRoom>(null);
   const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
   const [fridgeState,setFridgeState]=useState({fridge:false,freezer:false});
@@ -416,6 +418,8 @@ export function ThreeBarclayViewer({
     // Analytic collision volumes (93a975d raycast missed single-sided
     // partition/furniture faces and the Living->Bed2 east gap).
     const walkBoxes=typicalWalkBoxes();
+    const clearanceLoaded=new Map<string,THREE.Group>();
+    const clearanceApplied=new Set<number>();
     const ceilingPendantSlots: THREE.Object3D[] = [];
     const interactiveMeshes: THREE.Object3D[] = [];
     const tvHandles: InteractiveTvHandle[] = [];
@@ -1151,6 +1155,7 @@ export function ThreeBarclayViewer({
               lampHandles.push(lampHandle);
               interactiveMeshes.push(loadedSlot);
             }
+            if(clearanceReview&&standaloneClearanceOffset(p.id))clearanceLoaded.set(p.id,loadedSlot);
             requestRender();
           },
         });
@@ -1965,6 +1970,23 @@ export function ThreeBarclayViewer({
           : 0.05;
       loopActive = true;
       let keepLooping = false;
+      // Exact review groups switch atomically only after every donor mounted.
+      // If a visitor is already in the proposed footprint, defer; keep original
+      // visual placement and original collision boxes while waiting.
+      if(clearanceReview&&!flying&&clearanceApplied.size<STANDALONE_CLEARANCE_GROUPS.length){
+        STANDALONE_CLEARANCE_GROUPS.forEach((ids,idx)=>{
+          if(clearanceApplied.has(idx)||!ids.every(id=>clearanceLoaded.has(id)))return;
+          if(idx===0&&wardrobeLeaves.some(l=>l.wardrobeId==='tb_bed2_wardrobe'&&(l.angle>.001||l.target>.001)))return;
+          if(idx===0&&!clearanceLoaded.get('tb_bed2_wardrobe')?.getObjectByName('Body_1'))return;
+          if(idx===1&&!clearanceLoaded.get('tb_dining_table')?.getObjectByName('Dining_Table_1'))return;
+          const shifted=walkBoxes.map((box,i)=>ids.some(id=>id===box.id)?{i,box:standaloneClearanceBox(box)}:null).filter(o=>o!==null);
+          if(fp&&shifted.some(o=>circleBoxPenetration(camera.position.x,camera.position.z,.34,o.box)>.0001))return;
+          if(!ids.every(id=>{const slot=clearanceLoaded.get(id)!,original=originalStandalonePlacement(id);return original&&slot.position.distanceTo(new THREE.Vector3().fromArray(original.position))<.001;}))return;
+          for(const id of ids){const slot=clearanceLoaded.get(id)!,offset=standaloneClearanceOffset(id)!;slot.position.x+=offset[0];slot.position.z+=offset[1];slot.updateWorldMatrix(true,true);}
+          for(const o of shifted)walkBoxes[o.i]=o.box;
+          clearanceApplied.add(idx);interactionRevision++;wardrobeRevision++;
+        });
+      }
 
       if (!flying) {
         if (fp) {
