@@ -1232,7 +1232,7 @@ export default function App() {
               setInfoOpen((v) => !v);
             }}
             aria-label="Sources and floor plan"
-            title="Sources, architecture notes & floor plan"
+            title="Sources and floor plan"
             className={`flex h-7 w-7 items-center justify-center border transition sm:h-8 sm:w-8 ${
               infoOpen
                 ? 'border-amber-400 bg-amber-500/20 text-amber-200'
@@ -1705,7 +1705,7 @@ export default function App() {
                 {viewMode === 'interior'
                   ? 'Two Bed Apartment — Barclay House'
                   : viewMode === 'lowergf'
-                    ? 'Proposed Lower Ground Floor — 12,982 / 4001A'
+                    ? 'Lower Ground Floor — Barclay House'
                     : exterior ? 'Barclay House · 2026' : 'Barclay House · Neighbourhood'}
               </h2>
               <button
@@ -1744,10 +1744,7 @@ export default function App() {
             ) : viewMode === 'lowergf' ? (
               <div className="mt-3 space-y-2.5">
                 <p>
-                  <strong className="text-white">Proposed Lower Ground Floor:</strong> Based on Howard &amp; Seddon Drawing <code className="font-mono">12,982 / 4001 Rev A</code>{' '}
-                  (05.11.2024, Scale 1:50 A1), featuring <code className="font-mono">LEVEL 0.000m</code>{' '}
-                  south corridor lobbies stepping down to <code className="font-mono">LEVEL -0.700m</code>{' '}
-                  living spaces and <code className="font-mono">2.0m</code> acoustic screens.
+                  <strong className="text-white">Lower Ground Floor:</strong> Explore the three published apartment models. The 2D layout is illustrative and is not a measured survey.
                 </p>
                 <div className="divide-y divide-zinc-800/80 border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-[11px] tabular-nums">
                   {LOWER_GF_UNITS.map((u) => (
@@ -1761,7 +1758,7 @@ export default function App() {
                 </div>
                 <div className="pt-1">
                   <div className="mb-1.5 flex items-center justify-between text-[11px] font-medium text-zinc-400">
-                    <span>2D Floor Plan (Click to Open Interactive Sheet)</span>
+                    <span>2D floor plan</span>
                   </div>
                   <button
                     type="button"
@@ -1769,14 +1766,9 @@ export default function App() {
                       setInfoOpen(false);
                       setLgfPlanOpen(true);
                     }}
-                    className="block w-full border border-zinc-800 bg-white p-1 transition hover:border-amber-400"
+                    className="block min-h-[44px] w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-left font-medium text-zinc-100 transition hover:border-amber-400"
                   >
-                    <img
-                      src="/assets/aistudio/image_8341bce2.png"
-                      alt="Barclay House Proposed Lower Ground Floor Plan"
-                      referrerPolicy="no-referrer"
-                      className="w-full"
-                    />
+                    Open interactive 2D plan
                   </button>
                 </div>
               </div>
@@ -1800,7 +1792,7 @@ export default function App() {
                 </p>
                 <div className="pt-1">
                   <div className="mb-1.5 text-[11px] font-medium text-zinc-400">
-                    Floor Plan (Click to Open Room Schematic)
+                    2D floor plan
                   </div>
                   <button
                     type="button"
@@ -1808,13 +1800,9 @@ export default function App() {
                       setInfoOpen(false);
                       setTwoBedPlanOpen(true);
                     }}
-                    className="block w-full border border-zinc-800 bg-white p-1 transition hover:border-amber-400"
+                    className="block min-h-[44px] w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-left font-medium text-zinc-100 transition hover:border-amber-400"
                   >
-                    <img
-                      src="/apt02_fp.png"
-                      alt="Barclay House Two Bed Apartment Floor Plan"
-                      className="w-full"
-                    />
+                    Open interactive 2D plan
                   </button>
                 </div>
               </div>
@@ -1840,18 +1828,16 @@ export default function App() {
           />
         )}
 
-        {/* Interactive 2D Floor Plan & Architect CAD Sheet Modal */}
+        {/* Interactive visitor 2D floor plan modal */}
         {viewMode === 'lowergf' && lgfPlanOpen && (
           <LowerGfPlanModal
             activePreset={lgfPreset}
-            showWallTypes={showWallTypes}
-            onToggleWallTypes={() => setShowWallTypes((v) => !v)}
             onSelectRoom={(presetKey) => selectLgfPreset(presetKey)}
             onClose={() => setLgfPlanOpen(false)}
           />
         )}
 
-        {/* Interactive Two Bed Floor Plan & Area Schedule Modal */}
+        {/* Interactive Two Bed 2D floor plan modal */}
         {viewMode === 'interior' && twoBedPlanOpen && (
           <TwoBedPlanModal
             activePreset={intPreset}
@@ -2449,7 +2435,7 @@ export default function App() {
                       onClick={() => setLgfPlanOpen(true)}
                       className="border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs whitespace-nowrap text-zinc-200 hover:border-zinc-700"
                     >
-                      2D Plan &amp; CAD
+                      2D Plan
                     </button>
                     <button
                       type="button"
@@ -2520,7 +2506,7 @@ export default function App() {
                       onClick={() => setTwoBedPlanOpen(true)}
                       className="border border-zinc-800 bg-zinc-900 px-2.5 py-1 text-xs whitespace-nowrap text-zinc-200 hover:border-zinc-700"
                     >
-                      2D Plan &amp; Schedule
+                      2D Plan
                     </button>
                     <button
                       type="button"

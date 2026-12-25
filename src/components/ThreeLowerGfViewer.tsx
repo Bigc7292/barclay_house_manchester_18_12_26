@@ -2288,7 +2288,7 @@ export function ThreeLowerGfViewer({
               onClick={onOpenFloorPlan}
               className="mt-2 ml-2 border border-zinc-600 px-3 py-1.5 text-xs font-medium text-zinc-200 hover:border-amber-400"
             >
-              Open 2D Plan &amp; CAD
+              Open 2D Plan
             </button>
           )}
         </div>

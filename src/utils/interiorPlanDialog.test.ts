@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { readFileSync } from 'node:fs';
 import { bindInteriorPlanDialog, INTERIOR_PLAN_DIALOG_OPEN } from './interiorPlanDialog';
 import { LowerGfPlanModal } from '../components/LowerGfPlanModal';
-import { LOWER_GF_PRESETS } from '../data/lowerGfPlan';
+import { LOWER_GF_PRESETS, type LowerGfPresetKey } from '../data/lowerGfPlan';
 import { TwoBedPlanModal } from '../components/TwoBedPlanModal';
 import { InternalSpacesDrawer } from '../components/InternalSpacesDrawer';
 
@@ -114,25 +114,25 @@ test('typical plan clearly states approximate model dimensions and preserves roo
   assert.match(html, /Modeled room areas \(approximate\)/);
   assert.match(html, /Model total \(approx\.\)/);
   assert.match(html, /Room schematic/);
-  assert.match(html, /Marketing Plan/);
+  assert.match(html, /Marketing 2D Plan/);
   assert.match(html, /Bedroom 1 \(Principal\)/);
   assert.match(html, /63\.0 m²/);
   assert.doesNotMatch(html, /E05|Interactive CAD|Total Apartment NIA/);
 });
 
-test('lower ground plan preserves the sourced architect sheet identifier and all room controls', () => {
+test('lower ground visitor plan is a model-derived schematic without architecture sheet links', () => {
   const html = renderToStaticMarkup(createElement(LowerGfPlanModal, {
-    activePreset: 'g13_lounge', showWallTypes: false, onToggleWallTypes: () => {},
-    onSelectRoom: () => {}, onClose: () => {}
+    activePreset: 'lgf_all', onSelectRoom: () => {}, onClose: () => {}
   }));
   assert.match(html, /<dialog/);
-  assert.match(html, /Howard &amp; Seddon 12,982 \/ 4001 Rev A/);
-  assert.match(html, /Architect CAD PDF/);
-  assert.match(html, /Walk inside Unit G\.13|Walk inside G\.13/);
+  assert.match(html, /data-visitor-lgf-schematic/);
+  assert.match(html, /Illustrative 2D model layout/);
+  assert.match(html, /Walk inside G\.13/);
   assert.match(html, /data-plan-dialog-close/);
+  assert.doesNotMatch(html, /Howard|CAD|iframe|\.pdf|image_8341bce2/);
   const src = readFileSync(new URL('../components/LowerGfPlanModal.tsx',import.meta.url),'utf8');
-  assert.match(src, /12_982-4001-A-PROPOSED_LOWER_GF_PLAN-A1_2bcc0e7b\.pdf/);
-  assert.match(src, /Open architect CAD PDF in new tab/);
+  assert.doesNotMatch(src, /12_982-4001-A|image_8341bce2|Architect CAD PDF/);
+  assert.match(src,/LOWER_GF_ROOMS\.filter/);
 });
 
 test('drawer room button gives full title/name, 44px target and responsive metadata without label truncation', () => {
@@ -174,25 +174,17 @@ test('interior viewers attach and remove the modal-open release hook without cha
 });
 
 
-test('lower ground compact plan room list covers every existing pin without changing desktop anchors', () => {
-  const html = renderToStaticMarkup(createElement(LowerGfPlanModal, {
-    activePreset: 'g13_lounge', showWallTypes: false, onToggleWallTypes: () => {},
-    onSelectRoom: () => {}, onClose: () => {}
+test('lower ground visitor plan includes every existing room preset, with individual unit scoping and 44px controls', () => {
+  const render=(activePreset: LowerGfPresetKey)=>renderToStaticMarkup(createElement(LowerGfPlanModal,{
+    activePreset,onSelectRoom:()=>{},onClose:()=>{}
   }));
-  const pins = Object.values(LOWER_GF_PRESETS).filter((pin) => pin.planPinPct);
-  assert.equal((html.match(/data-lgf-plan-room="/g) ?? []).length, pins.length);
-  assert.match(html, /data-lgf-plan-room-list="true" class="space-y-3 sm:hidden"/);
-  for (const pin of pins) {
-    assert.match(html, new RegExp(`data-lgf-plan-room="${pin.key}"`));
-    assert.ok(html.includes(`title="Walk inside ${pin.label.replaceAll('&', '&amp;')}"`));
-    assert.ok(html.includes(`aria-label="Walk inside ${pin.label.replaceAll('&', '&amp;')}"`));
-    const [x, y] = pin.planPinPct!;
-    assert.ok(html.includes(`left:${x}%;top:${y}%`));
-  }
-  assert.match(html, /data-lgf-plan-room="g13_lounge"[^>]+aria-current="true"/);
-  assert.match(html, /min-h-\[44px\] min-w-0 break-words/);
-  const src = readFileSync(new URL('../components/LowerGfPlanModal.tsx',import.meta.url),'utf8');
-  assert.match(src, /absolute hidden items-center[^`]+sm:flex/);
-  assert.equal((src.match(/onClick=\{\(\) => selectRoom\(pin\.key\)\}/g) ?? []).length, 2);
-  assert.match(src, /const selectRoom = \(preset: LowerGfPresetKey\) => \{\s*onSelectRoom\(preset\);\s*onClose\(\);/);
+  const all=render('lgf_all'),g13=render('g13_lounge');
+  const pins=Object.values(LOWER_GF_PRESETS).filter(p=>p.planPinPct);
+  assert.equal((all.match(/data-lgf-plan-room="/g)??[]).length,pins.length);
+  for(const pin of pins)assert.match(all,new RegExp(`data-lgf-plan-room="${pin.key}"`));
+  assert.equal((g13.match(/data-lgf-plan-room="/g)??[]).length,pins.filter(p=>p.unit==='g13').length);
+  assert.match(g13,/data-lgf-plan-room="g13_lounge"[^>]+aria-current="true"/);
+  assert.doesNotMatch(g13,/data-lgf-plan-room="g12_/);
+  assert.match(g13,/min-h-\[44px\] min-w-0 break-words/);
+  assert.match(all,/All apartments/);
 });

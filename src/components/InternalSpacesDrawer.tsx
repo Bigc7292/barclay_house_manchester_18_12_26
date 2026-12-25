@@ -245,7 +245,7 @@ export function InternalSpacesDrawer({
               className="flex h-8 items-center gap-1.5 border border-zinc-700 bg-zinc-900 px-2.5 text-[11px] font-medium whitespace-nowrap text-zinc-200 transition hover:border-zinc-500 hover:text-white"
             >
               <MapIcon className="h-3.5 w-3.5 text-amber-300" />
-              <span>{space.hasCadPlanModal ? '2D Plan & CAD' : 'Floor Plan'}</span>
+              <span>2D Plan</span>
             </button>
             <button
               type="button"

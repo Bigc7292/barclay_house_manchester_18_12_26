@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {omitTechnicalPlanPlugin} from './scripts/visitor-plan-assets.mjs';
 import {unifiedOutputReviewPlugin,unifiedOutputSourceAlias} from './scripts/lgf-output-fixture-transform.mjs';
 
 export default defineConfig(() => {
@@ -14,6 +15,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       unifiedOutputReviewPlugin(unifiedOutputReview),
+      omitTechnicalPlanPlugin(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

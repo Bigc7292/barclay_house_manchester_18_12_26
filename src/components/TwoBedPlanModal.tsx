@@ -70,7 +70,7 @@ export function TwoBedPlanModal({
                 }`}
               >
                 <FileImage className="h-3.5 w-3.5" />
-                <span>Marketing Plan</span>
+                <span>Marketing 2D Plan</span>
               </button>
             </div>
 

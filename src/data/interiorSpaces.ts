@@ -44,7 +44,6 @@ export interface InteriorSpaceDef {
   floorHeightNote: string;
   description: string;
   defaultPresetKey: InteriorPresetKey | LowerGfPresetKey;
-  hasCadPlanModal?: boolean;
   units: ReadonlyArray<InteriorUnitDef>;
 }
 
@@ -169,9 +168,8 @@ const ALL_INTERIOR_SPACES: ReadonlyArray<InteriorSpaceDef> = [
     areaSqm: 173.5,
     floorHeightNote: '0.000m / -0.700m split-level',
     description:
-      'Howard & Seddon scheme 12,982 / 4001A featuring level 0.000m corridor lobbies stepping down 4 risers to -0.700m sunken living spaces and 2.0m acoustic screens.',
+      'Three modeled split-level apartments with step-down living areas. Illustrative layout, not a measured survey.',
     defaultPresetKey: 'lgf_all',
-    hasCadPlanModal: true,
     units: [
       {
         id: 'all',
