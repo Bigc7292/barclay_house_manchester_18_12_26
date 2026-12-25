@@ -9,6 +9,9 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
+import {gothicOwner} from './lgfGothicSource';
+import {createOriginalPillowCache,verifiedOriginalPillowBytes,createOriginalPillowMapCache,installOriginalDuvetPillows} from './lgfOriginalDuvetPillows';
+import {secondBedsideFurniture,isSecondBedsideId,verifySecondBedsideDonor,secondBedsideDecorPropsAllowed} from './lgfSecondBedsideTables';
 import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS} from './g13PaddedBedding';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13BedroomSoftReview';
@@ -126,6 +129,10 @@ export function buildLowerGfScene(options: {
   g13BedroomStyleReview?: boolean;
   g13BedroomSoftReview?: boolean;
   g13PaddedBeddingRelease?:boolean;
+  originalDuvetPillowsRelease?:boolean;
+  onOriginalDuvetPillowsReady?:(id:string)=>void;
+  secondBedsideRelease?:boolean;
+  onSecondBedsideReady?:(id:string)=>void;
   onG13PaddedBeddingReady?:(id:string)=>void;
   g13FridgeReview?: boolean;
   onG13FridgeReady?: () => void;
@@ -159,6 +166,8 @@ export function buildLowerGfScene(options: {
     g13BedroomStyleReview = false,
     g13BedroomSoftReview = false,
     g13PaddedBeddingRelease=false,
+    originalDuvetPillowsRelease=false,onOriginalDuvetPillowsReady,
+    secondBedsideRelease=false,onSecondBedsideReady,
     onG13PaddedBeddingReady,
     g13FridgeReview = false,
     onG13FridgeReady,
@@ -206,6 +215,9 @@ export function buildLowerGfScene(options: {
     },undefined,failed));
   },()=>!!isDisposed?.());
   const paddedBeddingCache=g13PaddedBeddingRelease?track(createPaddedBeddingCache(verifiedPaddedBytes,()=>!!isDisposed?.())):undefined;
+  const originalG12PillowCache=originalDuvetPillowsRelease?track(createOriginalPillowCache('g12',verifiedOriginalPillowBytes,()=>!!isDisposed?.())):undefined;
+  const originalG11PillowCache=originalDuvetPillowsRelease?track(createOriginalPillowCache('g11',verifiedOriginalPillowBytes,()=>!!isDisposed?.())):undefined;
+  const originalPillowMapCache=createOriginalPillowMapCache((role,ready,failed)=>{track(texLoader.load(PADDED_MAPS[role].path,loaded=>ready(configurePaddedMap(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));},()=>!!isDisposed?.());
   const paddedMapCache=createPaddedMapCache((role,ready,failed)=>{track(texLoader.load(PADDED_MAPS[role].path,loaded=>ready(configurePaddedMap(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));},()=>!!isDisposed?.());
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
@@ -2806,7 +2818,7 @@ export function buildLowerGfScene(options: {
     }
   };
 
-  for (const originalFurniture of LOWER_GF_FURNITURE) {
+  for (const originalFurniture of [...LOWER_GF_FURNITURE,...secondBedsideFurniture(secondBedsideRelease?'all':null)]) {
     // Test-only seating clearance. Preserve the same donor and move away from
     // G12 bedroom opening / G11 sofa; no other furniture is repositioned.
     const reviewPosition = g12DiningPassagePosition(originalFurniture.id,g12DiningPassageReview)??(sharedUnitInteractions
@@ -2822,7 +2834,9 @@ export function buildLowerGfScene(options: {
       collidableMeshes.push(...shower.colliders);
       continue;
     }
-    const furnGroup = buildFurnitureGroup(furn);
+    const newBedside=isSecondBedsideId(furn.id);
+    const furnGroup = buildFurnitureGroup(newBedside?{...furn,collidable:false}:furn);
+    if(newBedside)furnGroup.visible=false;
     root.add(furnGroup);
     if ((g13GroundingReview || useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) && furn.id === 'g13_ctable') {
       const rug = root.getObjectByName('Furn_g13_rug');
@@ -2860,6 +2874,17 @@ export function buildLowerGfScene(options: {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
+        const secondBedside=isSecondBedsideId(furn.id)&&verifySecondBedsideDonor(slotGroup,furn.id,fittedSize);
+        if(newBedside&&!secondBedside){for(let i=collidableMeshes.length-1;i>=0;i--){let node:THREE.Object3D|null=collidableMeshes[i];while(node&&node!==slotGroup)node=node.parent;if(node===slotGroup)collidableMeshes.splice(i,1);}slotGroup.removeFromParent();onAsyncAssetLoaded?.();return;}
+        if(secondBedside)onSecondBedsideReady?.(furn.id);
+        const originalCache=gothicOwner(furn.id,'g12')?originalG12PillowCache:gothicOwner(furn.id,'g11')?originalG11PillowCache:undefined;
+        if(originalCache&&(gothicOwner(furn.id,'g12')||gothicOwner(furn.id,'g11'))){const owner=furn.id;originalCache.subscribe(owner,parts=>{
+          const apply=(maps:import('./lgfOriginalDuvetPillows').OriginalPillowMaps)=>{if(isDisposed?.())return;const installed=installOriginalDuvetPillows(slotGroup,owner,parts,maps);if(!installed)return;installed.resources.forEach(track);if(clipPlane)attachClipPlaneToRoot(installed.group,clipPlane);onOriginalDuvetPillowsReady?.(owner);onTextureLoad?.();};
+          // Reuse exact same decoded atlas maps from accepted G13 bedding when
+          // active. With independent G13 rollback only the 3 pillow maps load.
+          if(g13PaddedBeddingRelease)paddedMapCache.subscribe(apply);else originalPillowMapCache.subscribe(apply);
+        });}
+
           if (g13BlueSofa && furn.id === 'g13_sofa') blueG13DonorSofa(slotGroup, mat=>track(mat));
           if(sharedUnitInteractions&&furn.kind==='wardrobe') {
             const leaves=authoredWardrobeLeaves(slotGroup,furn.id);
@@ -2872,7 +2897,7 @@ export function buildLowerGfScene(options: {
             const floor = root.getObjectByName('FloorSlab_LevelMinus0700');
             if (floor) groundG13VisibleBase(slotGroup, floor, 'potted_plant_01_pot');
           }
-          if (coreRule.decorProps) {
+          if (coreRule.decorProps && secondBedsideDecorPropsAllowed(furn.id)) {
             coreRule.decorProps.forEach((dp, dpIdx) => {
               const mountedY = dp.groundOnParentTop
                 ? Number((fittedSize.y + (dp.topSurfaceOffsetY ?? 0)).toFixed(4))

@@ -1,0 +1,15 @@
+{
+  "runs": [
+    [
+      12885,
+      246
+    ],
+    [
+      18551,
+      194
+    ]
+  ],
+  "retainedTriangles": 18305,
+  "sourceDuvetTriangles": 1809,
+  "sourceDuvetVertices": 981
+}
