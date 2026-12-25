@@ -1,0 +1,19 @@
+# Generic actual triangle camera gate (CPU-only)
+
+Run `python scripts/quality/triangle_camera_gate.py private-input.json private-output.json` with NumPy installed (one BLAS thread recommended for shared compute). Tests: `cd scripts/quality && python -m unittest -v test_triangle_camera_gate.py` (12 synthetic tests passed). This is an isolated supplemental quality gate atop strict v2. No runtime/UI/deploy changes.
+
+## Input contract
+
+The private JSON uses schemaVersion `triangle-camera-gate-v1`. Each asset has an id, role (scene/render-only-ceiling), local GLB path and exact SHA-256. Every actual generated scene asset must be listed, including render-only ceiling when used. Without a ceiling, explicit reason is required. Static triangles, embedded buffers/images, active scene tree only. No network. Unsupported animated/morphed/skinned/extension geometry fails closed. Camera axes x-right/y-up/z third dimension, coordinates exactly same as generated GLBs; lens and sensor width in mm, near/far along camera forward plane. Ray aspect ratio must equal actual planned output aspect ratio. A view specifies id, camera, sampled ray dimensions (80×45 or 96×54 recommended), per-view targets, and hash-bound source-safe stance evidence.
+
+Each target has unique id plus one or more selectors `{"assetId":"synthetic","nodeIndex":0,"expectedName":"Synthetic owner"}`. The explicit active node index and expected name select that entire actual descendant triangle subtree. This avoids guessing name patterns or counting unrelated windows. Asset SHA and selectors bind exact source. Thresholds default to visible fraction 1.0, in-frame fraction 1.0, screen coverage ≥0.01; lower limits constrained to ≥.90, ≥.95, ≥.001. Always choose strict defaults for primary full-target view. Distinct view coverage cannot use duplicate normalized pose or unique view IDs only. Zero targets, no target-only hit, missing selector or invalid camera/input hash never passes.
+
+Private stance evidence schemaVersion `source-safe-camera-stance-v1`, status PASS, exact `assetHashes` map (asset id → SHA), exact `cameraLocationXYZ` and explicit method; file SHA bound in view `stanceEvidence:{path,sha256}`. This only binds an independently performed **source-geometric** safety check; it is not actual native movement proof. Do not fabricate a receipt merely to run this test.
+
+## Outputs/readiness
+
+Receipt includes exact input and asset hashes, full active world triangle SHA and counts, target actual world triangle SHA, target-only ray hit count, nearest all-scene visible hit count, fraction and screen occupancy, all unique projected vertex full-frame fraction and clipped count, NDC bounds, named foreground blockers and distinct passed view ids. Rays are double-sided conservative, alpha surfaces treated opaque; whole active scene retained, no selective wall hiding. Camera geometry sample passing does not certify actual pixel render, shadow/color/light transport, source accuracy or survey, native walk/interactions, photo quality or rights. High-contrast tiny or irregular target might need finer sampling; increase bounded ray grid if uncertain. Target-only ray fraction alone cannot hide off-screen clipping, and geometric vertex projection alone cannot prove foreground occlusion. Both are required.
+
+Synthetic cases cover actual complete and partial occluder, cropped/offscreen or zero-hit target, wrong SHA, missing/empty target, distinct normalized camera poses, stance mismatch and explicit ceiling. No actual project source files or coordinates in this module. The implementation is portable Python+NumPy. Use one CPU worker and bounded ray grids; do not launch paid render before source correctness and camera gate, then actual multi-angle strict reviewer quality. HOLD for unresolved failures.
+
+Backup `backup/pre-triangle-camera-gate-8b628d5-2026-12-25` at `8b628d527f113d7c4b5103a0b46959459fcf8333`. No public app or private project asset changes.
