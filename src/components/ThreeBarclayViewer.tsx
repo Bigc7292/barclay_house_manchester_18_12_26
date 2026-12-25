@@ -147,9 +147,15 @@ export function ThreeBarclayViewer({
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
-  const physicalInteractions=unitInteractionsEnabled&&standalonePhysicalInteractionsRequested(typeof window==='undefined'?'':window.location.search);
-  const namedDoorReview=unitInteractionsEnabled&&standaloneNamedDoorsRequested(typeof window==='undefined'?'':window.location.search);
-  const clearanceReview=unitInteractionsEnabled&&standaloneClearanceRequested(typeof window==='undefined'?'':window.location.search);
+  // Preserve private review selection across organic room/UI re-renders and
+  // normal preset URL serialization. A fresh viewer mount or existing unified
+  // release rollback re-evaluates it; no stale React/runtime flag divergence.
+  const [physicalReviewRequested]=useState(()=>standalonePhysicalInteractionsRequested(typeof window==='undefined'?'':window.location.search));
+  const [namedDoorReviewRequested]=useState(()=>standaloneNamedDoorsRequested(typeof window==='undefined'?'':window.location.search));
+  const [clearanceReviewRequested]=useState(()=>standaloneClearanceRequested(typeof window==='undefined'?'':window.location.search));
+  const physicalInteractions=unitInteractionsEnabled&&physicalReviewRequested;
+  const namedDoorReview=unitInteractionsEnabled&&namedDoorReviewRequested;
+  const clearanceReview=unitInteractionsEnabled&&clearanceReviewRequested;
   const [physicalRoomUi,setPhysicalRoomUi]=useState<StandalonePhysicalRoom>(null);
   const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
   const [fridgeState,setFridgeState]=useState({fridge:false,freezer:false});
