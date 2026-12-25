@@ -73,3 +73,57 @@ markers. Vendor transform/registry/donor code exact cb99 source.
 Retain prior local and remote artifacts; only release-review branch
 committed and pushed. Root decides deployment after coordinated proof
 or expressly accepted bounded limitations.
+
+## Actual ordinary release entry and rollback (confirmed after CPU gate)
+
+Exact candidate aed0ab445c6515b38f1b72dcc93d80e36f282cd2 ordinary
+production dist, unmodified (no JavaScript/QA trace injection into
+bundle), physical Chrome on the user's Iris Xe laptop. Browser-only
+read-only dataset observation, trusted menu click and pointer inputs;
+external network blocked in this local test, 1280x720 viewport.
+Actual renderer reported ANGLE Intel Iris(R) Xe Graphics
+(0x00009A49) Direct3D11 vs_5_0 ps_5_0 D3D11, 1024 fragment uniform
+vectors, KHR_parallel_shader_compile present. No emulated adapter.
+
+* Ordinary Building Front query with no optimization flags; trusted
+  Interiors Lower GF click transitioned to
+  ?space=lowergf&preset=lgf_all&tod=noon&model=project&unit=all&walk=0
+  with both runtime points and unified output active, release reason
+  "verified desktop Lower GF release".
+* First actual render completed 4.910s from click (render 1776.9ms);
+  first visible screenshot 6.635s, partial assets still loading.
+  Trusted Main Off 1.829s, Lamp On .627s, Main On .491s, Lamp Off
+  1.305s to observed UI labels (not individual GPU frame latency).
+  Real pointer drag plus screenshot 1.928s; visibly different orbit.
+* Complete logical asset gate 14.267s: exact20 point sources, 12 lamp
+  handles, 3 TV handles, 289 registered materials/8 mirrors/0 skipped,
+  279 runtime patch materials, 47 programs, last observed render
+  35.9ms. 180 local requests, pending0, errors0. Settled screenshot
+  inspected: all three apartments visibly rendered, Main On/Lamp Off.
+* Same dist, separate fresh browser, explicit stock rollback query
+  lgfRuntimePoints=0 on ordinary Building, then same trusted menu
+  entry. At 4.557s actual renderer dataset marked both stock,
+  "explicit stock rollback", no runtime-point stats. Actual partially
+  furnished Dollhouse screenshot 14.432s; 60 local requests,
+  11 pending, 0 errors at bounded exit. This verifies real rollback
+  activation and visible stock frame, NOT fully settled or pixel
+  parity against stock. Other rollback flags verified by CPU tests.
+  Both Building screenshots exact same bytes.
+* Both browser processes and own local server closed. No source
+  modifications or deployment for this hardware verification.
+
+Private raw evidence SHA-256:
+- both Building: 9DEF75CCFEB6F10B0543E3CEFF0B90BCFF7AD0C4D91A2B32EAA985339550EC68
+- default first: 96353D2EB882920B337E1C81B1F93139EE4C8C7DF49A8D0AE8644DCB3A4464EA
+- default orbit: 8F000E86D9DC491D3F0C909C7A96DF69E6398E99D0AB9828014A74B3D1671BCD
+- default settled: 270518E39C991B972698C972BBE285EFE6552F0436AD577B00118F32712D6FC2
+- rollback partial: 03A633C65BA9E29009ACE47C11C5377AFC880FC6F914E8378A529CEEC50624A9
+- default event trace: 809F7312EA49D82CC315DCDFD93C960DD4ACA0D8EFF805666AE29F5987453422
+- rollback event trace: 641AAE6BDEEF6BD390994C385EBE84223B584F195883299214C2CEEF52A3C4B8
+
+Decision: bounded actual normal default activation and explicit rollback
+PASS on this verified hardware. User accepted same-source protected
+preview responsiveness; known limits remain earlier full true-stock
+settled-point parity timeout, existing Sit issue in both arms and
+standalone typical HOLD. No blanket device or feature speed claims.
+Root owns final release decision; no main write or deployment.
