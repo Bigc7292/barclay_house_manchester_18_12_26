@@ -12,6 +12,7 @@ interface RoomInteractiveControlsProps {
   tvChannel: TvChannelId;
   extraControl?: ReactNode;
   tvLocalAudioLabel?: string;
+  tvWelcomeMode?: boolean;
   lampsOn: boolean;
   mainLightsOn: boolean;
   curtainsOpen: boolean;
@@ -26,6 +27,7 @@ export function RoomInteractiveControls({
   tvChannel,
   extraControl,
   tvLocalAudioLabel,
+  tvWelcomeMode=false,
   lampsOn,
   mainLightsOn,
   curtainsOpen,
@@ -74,7 +76,7 @@ export function RoomInteractiveControls({
         <button
           type="button"
           onClick={onCycleTv}
-          title={tvLocalAudioLabel ? "Start or stop selected local TV audio" : "Turn TV on or switch channels (or click any TV in 3D)"}
+          title={tvWelcomeMode ? "Turn the Welcome TV on or off (original track or chosen local audio)" : tvLocalAudioLabel ? "Start or stop selected local TV audio" : "Turn TV on or switch channels (or click any TV in 3D)"}
           className={`flex items-center justify-center gap-1 border px-1.5 py-1 text-[10px] font-medium transition sm:px-2 sm:text-[11px] ${
             tvActive
               ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200'
