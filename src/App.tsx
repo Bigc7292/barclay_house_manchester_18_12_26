@@ -1,3 +1,6 @@
+import {GuidedGalleryHeader, GalleryNavigation} from './components/GuidedGalleryHeader';
+import {galleryDestination,guidedGalleryRequested,type GalleryDestination} from './utils/guidedGallery';
+import './components/GuidedGallery.css';
 import {BUILDING_HUD_RESET_EVENT,buildingHudEnabled} from './utils/buildingHud';
 import {pedestrianReviewRequested} from './utils/mapPedestrian';
 import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
@@ -226,6 +229,7 @@ export default function App() {
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
   const [params] = useState(() => new URLSearchParams(location.search));
   const [rendererReleaseSearch] = useState(() => typeof window==='undefined'?'':window.location.search);
+  const [guidedGallery] = useState(()=>guidedGalleryRequested(location.search));
   const [mapPedestrianReview] = useState(()=>pedestrianReviewRequested(location.search));
   const [custom,setCustom] = useState(params.get('model') !== 'google');
   const [clear, setClear] = useState(false);
@@ -386,6 +390,33 @@ export default function App() {
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
   const [infoOpen, setInfoOpen] = useState(false);
+  // Map-only clean mode. Preserve route, model, pose, lighting and panel state.
+  const canHideGalleryMap = guidedGallery && !exterior && viewMode==='map3d' && !tourActive && !clear;
+  const [hideGalleryMap,setHideGalleryMap] = useState(false);
+  const galleryMapHidden=canHideGalleryMap&&hideGalleryMap;
+  const galleryMapHideRef=useRef<HTMLButtonElement>(null),galleryMapShowRef=useRef<HTMLButtonElement>(null);
+  const galleryMapFocusRef=useRef(false);
+  const toggleGalleryMap = useCallback(()=>{
+    if(!canHideGalleryMap||(!galleryMapHidden&&(spacesDrawerOpen||document.querySelector('[role="dialog"]'))))return;
+    Object.assign(motionVectorRef.current,{panForward:0,panRight:0,dHeading:0,dTilt:0,zoomRate:0});
+    setMotionActive(false);galleryMapFocusRef.current=true;setHideGalleryMap(v=>!v);
+  },[canHideGalleryMap,galleryMapHidden,spacesDrawerOpen]);
+  useEffect(()=>{if(!canHideGalleryMap){setHideGalleryMap(false);galleryMapFocusRef.current=false;}},[canHideGalleryMap]);
+  useEffect(()=>{
+    if(!canHideGalleryMap)return;
+    const onKey=(event:KeyboardEvent)=>{
+      const target=event.target;
+      const editing=target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');
+      if(!interiorHudShortcutAllowed(event,editing,spacesDrawerOpen||!!document.querySelector('[role="dialog"]')))return;
+      event.preventDefault();event.stopPropagation();toggleGalleryMap();
+    };
+    window.addEventListener('keydown',onKey,true);return()=>window.removeEventListener('keydown',onKey,true);
+  },[canHideGalleryMap,spacesDrawerOpen,toggleGalleryMap]);
+  useLayoutEffect(()=>{
+    if(!galleryMapFocusRef.current)return;
+    galleryMapFocusRef.current=false;
+    (galleryMapHidden?galleryMapShowRef:galleryMapHideRef).current?.focus({preventScroll:true});
+  },[galleryMapHidden]);
   useLayoutEffect(()=>{
     const main=mainViewportRef.current,dock=mapDockRef.current;
     if(!main||!dock||!twoBedDockLayout||!walkMode||tourActive||clear||interiorHudHidden)return;
@@ -919,6 +950,26 @@ export default function App() {
     }, manualCopy);
   }, [getCurrentViewUrl]);
 
+  // Approved navigation remains a thin adapter over the existing view state.
+  const galleryActive=galleryDestination(viewMode,exterior);
+  const navigateGallery=(destination:GalleryDestination)=>{
+    if(destination==='building'){if(!exterior)switchMode('map3d',true);return;}
+    if(destination==='area'){if(viewMode!=='map3d'||exterior)switchMode('map3d');return;}
+    setInfoOpen(false);setSpacesDrawerOpen(true);
+  };
+  const changeGalleryMode=(mode:ReturnType<typeof viewModeFor>)=>{
+    if(mode==='presentation')return present();
+    setProfessional(mode==='professional');
+    if(mode==='explore'){
+      setMeasureMode(false);setInspectMode(false);setSectionPanelOpen(false);
+      setSectionHeightM(null);setSolarHour(null);setShowWallTypes(false);
+    }else if(viewMode!=='map3d')setDockOpen(true);
+  };
+  const galleryUiVisible=guidedGallery&&!clear&&!tourActive&&!interiorHudHidden&&!buildingHudHidden&&!galleryMapHidden;
+  const galleryHide=canHideBuildingHud?toggleBuildingHud:canHideInteriorHud?toggleInteriorHud:canHideGalleryMap?toggleGalleryMap:undefined;
+  const galleryHideRef=canHideBuildingHud?buildingHideRef:canHideInteriorHud?hideHudButtonRef:galleryMapHideRef;
+  const galleryHideLabel=canHideBuildingHud?'Hide Building controls':canHideInteriorHud?'Hide interior controls':'Hide area controls';
+
   const currentWaypoint =
     flyWaypoints[Math.max(0, Math.min(flyWaypoints.length - 1, birdsEyeFlyStep))] ?? null;
 
@@ -929,7 +980,7 @@ export default function App() {
     : 'Illustrative path only';
 
   return (
-    <div className="relative flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-100">
+    <div data-guided-gallery={guidedGallery?'true':undefined} className="relative flex h-dvh w-full flex-col overflow-hidden bg-zinc-950 text-zinc-100">
       {!exterior && viewMode === 'map3d' && authFailed && (
         <div role="alert" className="bg-amber-100 px-3 py-2 text-center text-sm text-zinc-900">
           Google Maps rejected this request. Check Maps JavaScript API access and the allowed website for {location.hostname}.
@@ -954,7 +1005,12 @@ export default function App() {
       )}
 
       {/* Top Architectural Header Bar — ultra-slim single row on mobile phones */}
-      {!clear && !tourActive && !interiorHudHidden && !buildingHudHidden && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
+      {galleryUiVisible && <GuidedGalleryHeader active={galleryActive} navigate={navigateGallery}
+        time={timeOfDay} onTime={setTimeOfDay} mode={experience} onMode={changeGalleryMode}
+        onShare={handleCopyShareLink} shareCopied={shareCopied} onHide={galleryHide} hideRef={galleryHideRef}
+        hideLabel={galleryHideLabel} onSources={()=>{setSpacesDrawerOpen(false);setInfoOpen(v=>!v)}} infoOpen={infoOpen}
+        custom={custom} onCustom={()=>setCustom(v=>!v)}/>}
+      {!guidedGallery && !clear && !tourActive && !interiorHudHidden && !buildingHudHidden && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
         <div className="hidden min-w-0 items-center gap-2 sm:flex sm:gap-3">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-amber-500/40 bg-amber-500/10 text-amber-300 sm:h-7 sm:w-7">
             <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -1255,7 +1311,8 @@ export default function App() {
         )}
 
         </Suspense></section>
-        {buildingHudHidden ? <button
+        {galleryMapHidden ? <button ref={galleryMapShowRef} type="button" onClick={toggleGalleryMap}
+          aria-label="Show area controls" aria-keyshortcuts="H" className="gallery-restore">Show controls</button> : buildingHudHidden ? <button
           ref={buildingShowRef} type="button" onClick={toggleBuildingHud}
           aria-label="Show Building controls" aria-keyshortcuts="H" title="Show Building controls (H)"
           className="building-hud-restore absolute z-40 flex h-11 w-11 items-center justify-center rounded border border-zinc-500/70 bg-zinc-950/65 text-white opacity-80 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-amber-400"
@@ -2460,6 +2517,7 @@ export default function App() {
         </div>}
         </>}
       </main>
+      {galleryUiVisible && <GalleryNavigation active={galleryActive} navigate={navigateGallery} mobile/>}
     </div>
   );
 }

@@ -1,0 +1,51 @@
+/* Guided Gallery review: UI chrome only. No canvas, WebGL, map tile or asset styling. */
+[data-guided-gallery="true"] {
+  --gallery-cream:#f7f6f1; --gallery-ink:#142b25; --gallery-green:#1f3a31;
+  --gallery-muted:#53665d; --gallery-line:#c6d0c4; --gallery-soft:#d8e5d8;
+  background:var(--gallery-cream);
+}
+.gallery-header {
+  position:relative; z-index:32; display:flex; align-items:center; justify-content:space-between;
+  gap:.8rem; padding:.5rem max(1rem,env(safe-area-inset-right,0px)) .5rem max(1rem,env(safe-area-inset-left,0px));
+  background:var(--gallery-cream); color:var(--gallery-ink); border-bottom:1px solid var(--gallery-line);
+}
+.gallery-brand {display:flex;align-items:center;gap:.5rem;flex-shrink:0;}
+.gallery-mark {display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--gallery-green);color:#fff;}
+.gallery-brand h1 {font-size:.95rem; font-weight:750;line-height:1.2;text-transform:uppercase;letter-spacing:.055em;}
+.gallery-brand p {font-size:.6rem;font-weight:600;color:var(--gallery-muted);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
+.gallery-nav {display:flex;align-items:stretch;gap:.25rem;}
+.gallery-nav button {min-height:44px;padding:.4rem .85rem;border-bottom:3px solid transparent;font-size:.82rem;font-weight:650;color:var(--gallery-muted);}
+.gallery-nav button[aria-current="page"] {border-bottom-color:var(--gallery-green);color:var(--gallery-ink);}
+.gallery-nav button:hover {background:var(--gallery-soft);}
+.gallery-top-tools {display:flex;align-items:center;gap:.35rem;min-width:0;}
+.gallery-icon-button,.gallery-select,.gallery-options summary {
+  min-height:44px;display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.4rem .65rem;
+  background:#fff;color:var(--gallery-ink);border:1px solid var(--gallery-line);border-radius:11px;font-size:.76rem;font-weight:700;white-space:nowrap;
+}
+.gallery-icon-button:hover,.gallery-options summary:hover {background:var(--gallery-soft);}
+.gallery-select {position:relative;padding-inline:.5rem;}
+.gallery-select select {min-width:0;font:inherit;background:transparent;color:inherit;cursor:pointer;}
+.gallery-options {position:relative;flex-shrink:0;}
+.gallery-options summary {list-style:none;cursor:pointer;}
+.gallery-options summary::-webkit-details-marker{display:none;}
+.gallery-options summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin-left:.25rem;}
+.gallery-options[open] summary::after{transform:rotate(225deg);}
+.gallery-options-panel {position:absolute;z-index:50;top:calc(100% + 6px);right:0;width:min(240px,calc(100vw - 20px));display:grid;gap:.5rem;padding:.6rem;border:1px solid var(--gallery-line);border-radius:12px;background:var(--gallery-cream);box-shadow:0 8px 25px #142b2533;color:var(--gallery-ink);font-size:.8rem;}
+.gallery-options-panel button,.gallery-options-panel select {min-height:44px;border:1px solid var(--gallery-line);border-radius:9px;background:#fff;color:var(--gallery-ink);padding:.5rem;display:flex;gap:.4rem;align-items:center;justify-content:center;width:100%;font-weight:650;}
+.gallery-options-panel label {display:grid;gap:.3rem;font-weight:700;}
+.gallery-header button:focus-visible,.gallery-header select:focus-visible,.gallery-header summary:focus-visible,.gallery-nav button:focus-visible{outline:3px solid #a47b2d;outline-offset:1px;}
+.gallery-mobile-nav {display:none;}
+.gallery-restore {position:absolute;z-index:40;right:max(.5rem,env(safe-area-inset-right,0px));top:max(.5rem,env(safe-area-inset-top,0px));min-height:44px;padding:.5rem .8rem;border-radius:12px;background:var(--gallery-cream);color:var(--gallery-ink);border:1px solid var(--gallery-line);font-size:.8rem;font-weight:700;box-shadow:0 2px 14px #142b2522;}
+@media(max-width:1100px){
+ .gallery-brand p{display:none}.gallery-nav button{padding-inline:.55rem}.gallery-top-tools{gap:.2rem}.gallery-header{gap:.4rem}.gallery-icon-button{padding-inline:.5rem}
+ .gallery-icon-button span{display:none}.gallery-select svg{display:none}
+}
+@media(max-width:767px),(orientation:landscape) and (max-height:480px){
+ .gallery-header{gap:.4rem;padding:.25rem max(.5rem,env(safe-area-inset-right,0px)) .25rem max(.5rem,env(safe-area-inset-left,0px));}
+ .gallery-brand h1{font-size:.74rem;letter-spacing:.025em;white-space:nowrap}.gallery-mark{display:none}.gallery-desktop-nav{display:none}
+ .gallery-top-tools{gap:.2rem;justify-content:flex-end}.gallery-icon-button{min-width:44px;padding-inline:.25rem}.gallery-options summary,.gallery-select{padding-inline:.35rem;font-size:.68rem}
+ .gallery-mobile-nav{display:flex;justify-content:space-around;gap:0;background:var(--gallery-cream);border-top:1px solid var(--gallery-line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:31;}
+ .gallery-mobile-nav button{flex:1;min-width:0;padding:.35rem .2rem;}
+}
+@media(max-width:370px){.gallery-brand h1{font-size:.65rem}.gallery-options summary{font-size:.65rem}.gallery-select{max-width:76px}}
+@media(prefers-reduced-motion:reduce){.gallery-header *,.gallery-nav *{transition:none!important;animation:none!important}}
