@@ -9,6 +9,7 @@ const ids=['g13_bed1','g13_bed2'];
 const query='?space=lowergf&unit=g13&preset=g13_bed1&g13TailoredBeddingReview=1';
 test('exact G13 scope and literal opt in; no other units or malformed duplicates',()=>{
  assert.equal(g13TailoredBeddingRequested(query,'g13_bed1'),true);
+ const overview=query.replace('preset=g13_bed1','preset=lgf_all')+'&walk=0';assert.equal(g13TailoredBeddingRequested(overview,'lgf_all'),true);assert.equal(g13TailoredBeddingRequested(overview.replace('unit=g13','unit=all'),'lgf_all'),false);assert.equal(g13TailoredBeddingRequested(overview.replace('walk=0','walk=1'),'lgf_all'),false);assert.equal(g13TailoredBeddingRequested(overview+'&walk=0','lgf_all'),false);
  for(const x of ['',query.replace('=1','=%31'),query+'&g13TailoredBeddingReview=1',query.replace('unit=g13','unit=g12'),query.replace('space=lowergf','space=building'),query.replace('preset=g13_bed1','preset=g13_bed2')])assert.equal(g13TailoredBeddingRequested(x,'g13_bed1'),false);
  for(const f of LOWER_GF_FURNITURE)assert.equal(useG13TailoredBedding(f.id,true),ids.includes(f.id));
 });
