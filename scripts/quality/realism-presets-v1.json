@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Illustrative initial material recipes; not measured as-built specifications. Per-layout review and receipt required.",
+  "colorSpaces": {
+    "baseColor": "sRGB",
+    "emissive": "sRGB",
+    "normal": "linear",
+    "roughness": "linear",
+    "metallic": "linear",
+    "occlusion": "linear",
+    "sheenColor": "sRGB",
+    "sheenRoughness": "linear",
+    "transmission": "linear",
+    "clearcoat": "linear"
+  },
+  "materials": {
+    "textile": {
+      "requiredRoles": [
+        "baseColor",
+        "normal",
+        "roughness"
+      ],
+      "roughnessRange": [
+        0.52,
+        0.95
+      ],
+      "metallicRange": [
+        0,
+        0
+      ],
+      "scaleMethod": "measure repeat against actual seat/bed/curtain width; preserve seam fit; use subtle textile-scale normal",
+      "review": [
+        "fiber-scale detail",
+        "restrained colored sheen",
+        "never white grazing sheen on navy",
+        "baked cloth pressure/seams and compressions"
+      ]
+    },
+    "oak": {
+      "requiredRoles": [
+        "baseColor",
+        "normal",
+        "roughness"
+      ],
+      "roughnessRange": [
+        0.28,
+        0.75
+      ],
+      "metallicRange": [
+        0,
+        0
+      ],
+      "scaleMethod": "individual wood grain direction, measured board width/stagger or cabinet-specific grain",
+      "review": [
+        "end grain where visible",
+        "board seams",
+        "orientation"
+      ]
+    },
+    "plaster": {
+      "requiredRoles": [
+        "baseColor",
+        "normal",
+        "roughness"
+      ],
+      "roughnessRange": [
+        0.58,
+        1
+      ],
+      "metallicRange": [
+        0,
+        0
+      ],
+      "scaleMethod": "micro-surface detail at wall metre scale, not oversized grain",
+      "review": [
+        "no exaggerated grit",
+        "neutral off-white bounce",
+        "retain texture"
+      ]
+    },
+    "stone": {
+      "requiredRoles": [
+        "baseColor",
+        "normal",
+        "roughness"
+      ],
+      "roughnessRange": [
+        0.25,
+        0.95
+      ],
+      "metallicRange": [
+        0,
+        0
+      ],
+      "scaleMethod": "match physical panel joint and stone grain scale; documented source material",
+      "review": [
+        "vein/aggregate",
+        "joints",
+        "existing weathering"
+      ]
+    },
+    "ceramic": {
+      "requiredRoles": [],
+      "roughnessRange": [
+        0.08,
+        0.45
+      ],
+      "metallicRange": [
+        0,
+        0
+      ],
+      "scaleMethod": "authored smooth glazed material or physically scaled pattern",
+      "review": [
+        "real thickness/edge",
+        "controlled glazed reflection",
+        "not generic plastic"
+      ]
+    },
+    "paintedMetal": {
+      "requiredRoles": [],
+      "roughnessRange": [
+        0.2,
+        0.8
+      ],
+      "metallicRange": [
+        0,
+        0.25
+      ],
+      "scaleMethod": "paint coat over actual geometry; bare chipped metal separately",
+      "review": [
+        "weld/joinery",
+        "edge rounding",
+        "painted surface is dielectric"
+      ]
+    },
+    "bareMetal": {
+      "requiredRoles": [],
+      "roughnessRange": [
+        0.1,
+        0.65
+      ],
+      "metallicRange": [
+        0.75,
+        1
+      ],
+      "scaleMethod": "brushing grain when reference supports it",
+      "review": [
+        "directional reflection",
+        "known finish"
+      ]
+    },
+    "glazing": {
+      "requiredRoles": [],
+      "roughnessRange": [
+        0,
+        0.18
+      ],
+      "metallicRange": [
+        0,
+        0
+      ],
+      "scaleMethod": "actual slab/thickness and IOR according to evidence; no guessed measurement",
+      "review": [
+        "visible through aperture",
+        "reflections",
+        "closed/open native state passes",
+        "runtime transmission parity"
+      ]
+    },
+    "screen": {
+      "requiredRoles": [],
+      "roughnessRange": [
+        0.05,
+        0.6
+      ],
+      "metallicRange": [
+        0,
+        0.3
+      ],
+      "scaleMethod": "physical display area; runtime emissive only when on",
+      "review": [
+        "off looks dark",
+        "native toggle",
+        "no permanent baked emission"
+      ]
+    }
+  },
+  "lighting": {
+    "neutralDaylight": {
+      "purpose": "neutral daylight through real aperture, representative interior fill, warm/neutral practicals separate",
+      "review": [
+        "same camera and exposure as baseline",
+        "no false blocked aperture",
+        "preserve whites/detail and navy chroma",
+        "soft coherent contact",
+        "window direction and plausible bounce"
+      ],
+      "settingsRequired": [
+        "renderer",
+        "colorTransform",
+        "exposure",
+        "whiteBalance",
+        "viewWidth",
+        "viewHeight",
+        "sampleCount",
+        "lightStates",
+        "cameraHash"
+      ]
+    },
+    "warmEvening": {
+      "purpose": "controlled warmer practical light, not globally tinted materials",
+      "review": [
+        "independent switches and fixture emission agree",
+        "avoid clipped white or blanket dark",
+        "restorable states"
+      ],
+      "settingsRequired": [
+        "renderer",
+        "colorTransform",
+        "exposure",
+        "whiteBalance",
+        "lightStates",
+        "cameraHash"
+      ]
+    }
+  },
+  "thresholds": {
+    "weightedRubric": {
+      "materials": 25,
+      "lighting": 25,
+      "geometry": 15,
+      "referenceFidelity": 20,
+      "browserPerformance": 15
+    },
+    "minimum": 90
+  },
+  "budgetPolicy": {
+    "required": [
+      "maxFileBytes",
+      "maxDrawTriangles",
+      "maxPrimitiveInstances",
+      "maxTextureDimension",
+      "maxDecodedRGBABytes"
+    ],
+    "note": "Choose and record against target devices and accepted baseline, before validation; no universal asset-size threshold or permission to cut quality."
+  }
+}

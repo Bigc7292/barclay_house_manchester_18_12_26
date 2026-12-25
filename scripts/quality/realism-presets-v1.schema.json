@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Photoreal preset registry v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "purpose",
+    "colorSpaces",
+    "materials",
+    "lighting",
+    "thresholds",
+    "budgetPolicy"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "colorSpaces": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "sRGB",
+          "linear"
+        ]
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "requiredRoles",
+          "roughnessRange",
+          "metallicRange",
+          "scaleMethod",
+          "review"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "requiredRoles": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "baseColor",
+                "normal",
+                "roughness",
+                "metallic",
+                "occlusion",
+                "emissive",
+                "sheenColor",
+                "sheenRoughness",
+                "transmission",
+                "clearcoat"
+              ]
+            }
+          },
+          "roughnessRange": {
+            "$ref": "#/$defs/unitRange"
+          },
+          "metallicRange": {
+            "$ref": "#/$defs/unitRange"
+          },
+          "scaleMethod": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review": {
+            "$ref": "#/$defs/stringArray"
+          }
+        }
+      }
+    },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "purpose",
+          "review",
+          "settingsRequired"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "review": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "settingsRequired": {
+            "$ref": "#/$defs/stringArray"
+          }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "required": [
+        "weightedRubric",
+        "minimum"
+      ],
+      "properties": {
+        "minimum": {
+          "const": 90
+        },
+        "weightedRubric": {
+          "const": {
+            "materials": 25,
+            "lighting": 25,
+            "geometry": 15,
+            "referenceFidelity": 20,
+            "browserPerformance": 15
+          }
+        }
+      }
+    },
+    "budgetPolicy": {
+      "type": "object",
+      "required": [
+        "required",
+        "note"
+      ],
+      "properties": {
+        "required": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "$defs": {
+    "unitRange": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
