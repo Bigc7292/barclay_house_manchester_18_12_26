@@ -1,5 +1,5 @@
 import {g12DeskTopObbReleased,g12DeskTopWalkBox} from '../utils/g12DeskTopWalkBox';
-import {g12DiningPassageReleased,g12KitchenDiningRequested} from '../utils/g12DiningPassageReview';
+import {g12DiningPassageReleased,g12KitchenDiningReleased} from '../utils/g12DiningPassageReview';
 import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
 import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
@@ -504,7 +504,7 @@ export function ThreeLowerGfViewer({
       g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),
       sharedUnitInteractions:sharedInteractions,
       g12DiningPassageReview:sharedInteractions&&g12DiningPassageReleased(rendererReleaseSearch??window.location.search),
-      g12KitchenDiningReview:sharedInteractions&&g12DiningPassageReleased(rendererReleaseSearch??window.location.search)&&g12KitchenDiningRequested(rendererReleaseSearch??window.location.search),
+      g12KitchenDiningReview:sharedInteractions&&g12DiningPassageReleased(rendererReleaseSearch??window.location.search)&&g12KitchenDiningReleased(rendererReleaseSearch??window.location.search),
       onUnitFridgeReady:unit=>setFridgeReadyByUnit(old=>({...old,[unit]:true})),
       onUnitWardrobeReady:id=>setSharedWardrobesReady(old=>({...old,[id]:true})),
       g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13ShowerReview'),

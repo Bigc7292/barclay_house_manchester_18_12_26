@@ -12,6 +12,9 @@ export const G12_KITCHEN_DINING_X=3.6;
 export const G12_KITCHEN_DINING_Z=.8;
 /** Strict separate review; default and rollback retain proven earlier table/pendant. */
 export function g12KitchenDiningRequested(search:string){const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&'),key='g12KitchenDiningReview';return q.getAll('space').length===1&&q.get('space')==='lowergf'&&q.getAll(key).length===1&&q.get(key)==='1'&&raw.includes(key+'=1');}
+/** Release only the verified final table location in the mounted LowerGF scene.
+ * An explicit 0 or malformed/duplicate value retains the prior placement. */
+export function g12KitchenDiningReleased(search:string){return new URLSearchParams(search).getAll('g12KitchenDiningReview').length===0||g12KitchenDiningRequested(search);}
 export function g12DiningPassagePosition(id:string,enabled:boolean,kitchenReview=false):readonly [number,number,number]|null {return enabled&&id==='g12_dining'?[g12DiningPendantX(true,kitchenReview),-.7,g12DiningPendantZ(true,kitchenReview)]:null;}
 export function g12DiningPendantX(enabled:boolean,kitchenReview=false){return enabled?(kitchenReview?G12_KITCHEN_DINING_X:G12_DINING_REVIEW_X):G12_DINING_ORIGINAL_X;}
 

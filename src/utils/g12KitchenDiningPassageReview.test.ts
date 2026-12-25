@@ -5,7 +5,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { LOWER_GF_FURNITURE, lowerGfFloorYAt } from '../data/lowerGfPlan';
 import { MASTER_ASSET_CATALOG, LOWER_GF_CORE_REPLACEMENTS } from '../data/furnishingManifest';
-import { g12KitchenDiningRequested, g12DiningPassageReleased, g12DiningPassagePosition,g12DiningPendantX,g12DiningPendantZ } from './g12DiningPassageReview';
+import { g12KitchenDiningRequested,g12KitchenDiningReleased, g12DiningPassageReleased, g12DiningPassagePosition,g12DiningPendantX,g12DiningPendantZ } from './g12DiningPassageReview';
 import { walkMoveBlocked, circleBoxPenetration, type WalkCollisionBox } from './walkCollision';
 import { resolveG12WalkClearance } from './g12BedroomPassage';
 const rawAsset=(key:'dining_table'|'dining_chair')=>readFileSync(path.join(process.env.BH_DINING_ASSET_ROOT??'public',MASTER_ASSET_CATALOG[key].url!.slice(1)));
@@ -36,4 +36,12 @@ test('exact donor envelope, real native blocked step, translated table and all f
  for(const group of [moved,...chairs])for(const x of [-1,1])for(const z of [-1,1])for(const b of [...walls,...other])assert.ok(circleBoxPenetration(group.cx+x*group.hx,group.cz+z*group.hz,.02,b)<=0,group.id+' overlaps '+b.id);
  const route:[number,number][]=[a,[2.1,1.2],[2.25,1.2],[2.4,1.2],[2.55,1.35],[2.7,1.5],[2.7,1.65],[2.7,1.8],[2.7,1.95],[2.85,2.1],[3,2.25],[3.15,2.4],[3.15,2.55],[3.3,2.7]];
  for(const seq of [route,route.slice().reverse()])for(let i=1;i<seq.length;i++){const p=seq[i-1],q=seq[i],dx=q[0]-p[0],dz=q[1]-p[1],r=resolveG12WalkClearance(true,'g12_lounge',...p,dx,dz);assert.equal(walkMoveBlocked(...p,dx,dz,walls,r.wallRadius,lowerGfFloorYAt(...p)),false);assert.equal(walkMoveBlocked(...p,dx,dz,[moved,...chairs,...other],r.furnitureRadius,lowerGfFloorYAt(...p)),false);}
+});
+
+test('ordinary mounted LowerGF releases only the proven final group; explicit rollback and malformed values fail closed',()=>{
+ for(const q of ['', '?space=lowergf', '?space=building', '?space=lowergf&g12KitchenDiningReview=1'])assert.equal(g12KitchenDiningReleased(q),true,q);
+ for(const q of ['?space=lowergf&g12KitchenDiningReview=0','?space=lowergf&g12KitchenDiningReview=%31','?space=lowergf&g12KitchenDiningReview=1&g12KitchenDiningReview=1','?space=lowergf&g12KitchenDiningReview=1&g12KitchenDiningReview=0','?space=interior&g12KitchenDiningReview=1','?space=lowergf&%6712KitchenDiningReview=1'])assert.equal(g12KitchenDiningReleased(q),false,q);
+ assert.deepEqual(g12DiningPassagePosition('g12_dining',true,g12KitchenDiningReleased('?space=lowergf')),[3.6,-.7,.8]);
+ assert.deepEqual(g12DiningPassagePosition('g12_dining',true,g12KitchenDiningReleased('?space=lowergf&g12KitchenDiningReview=0')),[2.98,-.7,1.22]);
+ assert.equal(g12DiningPassagePosition('g12_dining',g12DiningPassageReleased('?g12DiningPassageReview=0'),g12KitchenDiningReleased('')),null);
 });
