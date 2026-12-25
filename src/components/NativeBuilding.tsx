@@ -2,7 +2,7 @@ import { projectSceneReady } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import type {EarlyNativeProbe,NativeStartupTrace} from '../utils/nativeEarlyProbe';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset, nativeProjectAsset, geometryReviewAsset, geometryReviewIntegrity, frontProtectedAsset, frontProtectedIntegrity, isSideRearNativeAssetPath, sideRearNativeIntegrity } from '../utils/nativeReplacement';
+import { eastFrontSeamRequested, attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset, nativeProjectAsset, geometryReviewAsset, geometryReviewIntegrity, frontProtectedAsset, frontProtectedIntegrity, isSideRearNativeAssetPath, sideRearNativeIntegrity } from '../utils/nativeReplacement';
 
 // Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
@@ -63,7 +63,7 @@ export function NativeBuilding({onFailure,onReady,nativeProbe,nativeTrace}:{onFa
         if(!request.signal.aborted){
           installedAt=performance.now();
           nativeTrace?.('attach-start',{installedAt});
-          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial');
+          detach=attachReplacement(host,lib,url,onFailure,yardTrial,requestedNorth,new URLSearchParams(location.search).get('east')!=='off',new URLSearchParams(location.search).get('rearSeam')!=='off',new URLSearchParams(location.search).get('yardRear')==='trial',eastFrontSeamRequested(location.search));
           nativeTrace?.('attach-end');
         }
       }catch{if(!request.signal.aborted)onFailure();}
