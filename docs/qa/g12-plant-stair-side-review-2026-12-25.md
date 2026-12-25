@@ -11,3 +11,26 @@ Same exact g12_plant_lounge only, current public position[3.725,-.7,1.825] → `
 Route `?space=lowergf&g12PlantNookReview=1` exact literal initial query only. Ordinary/default, =0, malformed/duplicate remain corrected current public plant location. Existing `g12KitchenDiningReview=0` still rolls back both prior dining/plant, `g12DiningPassageReview=0` original path unchanged. No flag can move another plant or activate when prior dining release disabled. Remains isolated branch, private build; production no change.
 
 18/18 source tests including exact plant hull regression, strict opt-in, stair/door sweep, existing table/desk/wardrobe, ambient TypeScript passed, sparse production Vite build passed. Actual review still needed: matched G12 overview, near kitchen/plant view, actual kitchen + both bedroom entry returns, full native fridge/freezer opening/closing at proven safe stance, physical sink-side/cooker/washer observation and return, actual path clearance to plant; no fake movement or source-only visual approval. Confirm rollback/owner poses. If route or visual fails, hold current public release unchanged; ask Colin before downsizing or replacing original plant.
+
+## Actual opt-in versus independent rollback — PASS, 25 Dec
+
+Exact runtime 0026aa62a4eddf937c66e62b62589107c366e6c2; hash-pinned private QA overlay 25855d5cba4c44747e7179fbfb61a4aa04349786 (normalized viewer 46d07f64461209bfdd79a7361e2d5f58eb7b49583307dea194f82ec80fe53954). Fresh isolated actual Chrome 1280x720, same overview→native Walk, exact initial query lowergf/overview no other candidate settings except `g12PlantNookReview=1` or independent `=0` and private observer flag. The QA planner reserves exact projected planter envelope +.02m only in route suggestions; app native collider semantics unchanged. No teleport, no audio. No private observer shipped. Actual measured full exact plant hull to closest native standing trace position [2.828264108325066,.85,2.631504673127438] .437021m, also minimum adjacent pose chord; >.36 by .077021m. Every captured physical lower-floor path avoids plant. Not claiming regulatory clearance or exhaustive alternative routes.
+
+| Gate | Opt-in new wall-side plant | Explicit rollback |
+|---|---|---|
+| Actual table world pose / yaw | [3.6,-.7,.8]/0 | [3.6,-.7,.8]/0 |
+| Actual plant world pose / yaw | [2.585,-.7,3.195]/.4 | [3.725,-.7,1.825]/.4 |
+| Physical kitchen | PASS31.078s | PASS34.124s |
+| Living/kitchen→entry | PASS60.420s | PASS42.279s |
+| B1 actual in/return | PASS67.461/76.725s | Prior release evidence, not repeated |
+| B2 actual in/return | PASS84.900/92.088s | Prior release evidence, not repeated |
+| Bath actual in/return | PASS94.638/96.251s | Prior release evidence, not repeated |
+| Storage actual in/return | PASS106.175/110.960s, native E opened storage leaf | Prior release evidence, not repeated |
+| Poses/trusted inputs/blocked attempted steps | 514/361/16 | 142/82/5 |
+| Elapsed | 111.711s | 42.455s |
+
+Native appliance exact safe approach at34.163s actual camera [2.85186646344307,.85,2.38012043456026]; fridge -75°35.678s, closed0°37.052s, freezer -75°38.555s, closed0°39.893s. Actual side observation sink43.005s, washer/dishwasher44.252s, cooker46.692s, planter50.338s. All physically reached and visible. Washer/sink/cooker controls were not newly authored, only existing geometry physically reachable and visual observation; no claim of operation. Storage real door opened, bath already open on approach; not universal door toggle signoff. Both runs retain active runtime points/unified output, existing 20 source points and 12 lamp owners, 3 new bedside tables, bedding owners. Zero reported errors. Browser/server closed, GPU released.
+
+Exact matched overview p[1.5,10.6,8.800000000000002], quaternion[-.422525226882073,0,0,.9063511640905266], FOV45, settled g12_overview, no flight. Actual close screenshot shows plant intentionally on wall-side lower kitchen floor away from dining/fridge and no visible clipping/sink obstruction; overlay prior table/plant exact rollback comparison preserved. Both candidate and rollback actual public-equivalent source tested with existing flags, current public unchanged. Parent requested separately default flag selection candidate only; release exact runtime + default selection after CPU/build gate, preserve explicit =0 prior current table/plant. No other source changes.
+
+Private evidence hashes: opt-in ledger `6c523377ce0acc1bfeefe564e2cd4dfc529fbde5c4269011ea906aae81d9da85`, trace `8e1f6ce1ae66f8ccb92b2508ca6749767a79ad124dd1cde5c332b953e2f47ee2`, overview `9f29659341420eb21931409be774926c811128113d3029f2e1582c0cb28679a3`; rollback ledger `ce9deec051695597cbf1e1841eded8085fed33a02c302125680264b2ae8b4724`, trace `981c3c40b0cb67912921212b08a2069822b1d8c36de154a83034455cfc736034`, overview `9609db9b2e0160a1071f01510b768f534d7f5b5ddaff5e8f99fefaa497f32614`; visual contact sheet `cb67f892bfe8faf88cb0b4d3f0b4aa3575c8f7f1122e343b1cf8c3822266514d`. Raw files private, not committed.
