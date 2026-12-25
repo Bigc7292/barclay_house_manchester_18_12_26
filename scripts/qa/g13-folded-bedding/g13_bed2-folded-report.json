@@ -1,0 +1,15 @@
+{
+  "bed": "g13_bed2",
+  "changedVertices": 692,
+  "maxLift": 0.1249799132347107,
+  "maxDisplacement": 0.1260266706398385,
+  "pillowOverlapPairs": [
+    0,
+    0
+  ],
+  "runnerOverlapBefore": 10,
+  "runnerOverlapAfter": 10,
+  "frames": 24,
+  "seconds": 14.953439900000376,
+  "volumeRest": 0.08950500275876914
+}
