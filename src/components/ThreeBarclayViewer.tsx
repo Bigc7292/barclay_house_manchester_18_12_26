@@ -30,7 +30,7 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
-import {typicalProgressivePreviewRequested,createTypicalGeometryPreview,createProgressiveQualityGate,type PreviewStage,type NativePassProof} from '../three/typicalProgressivePreview';
+import {typicalProgressivePreviewRouteEligible,typicalProgressivePreviewEnabled,createTypicalGeometryPreview,createProgressiveQualityGate,type PreviewStage,type NativePassProof} from '../three/typicalProgressivePreview';
 import {nativeScreenTopology} from '../three/typicalProgressiveNativeScreen';
 import {warmExactTypicalNativePasses,nativePreparedKeysReady} from '../three/typicalProgressiveNativePassWarm';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
@@ -327,10 +327,11 @@ export function ThreeBarclayViewer({
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    // Explicit private, desktop-only canary. No other speed experiments combine.
-    const hasProgressiveFlag=window.location.search.includes('typicalProgressivePreview=1');
-    const progressiveConnection=hasProgressiveFlag?(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection:undefined;
-    const progressiveTrial=hasProgressiveFlag&&typicalProgressivePreviewRequested(window.location.href,{preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,parallelCompile:!!renderer.getContext().getExtension('KHR_parallel_shader_compile'),saveData:progressiveConnection?.saveData,effectiveType:progressiveConnection?.effectiveType});
+    // Narrow direct Dollhouse release, exact supported route only. Explicit zero
+    // retains original native renderer; no other speed experiments combine.
+    const progressiveRoute=typicalProgressivePreviewRouteEligible(window.location.href,{preset:activePreset,walk:walkMode});
+    const progressiveConnection=progressiveRoute?(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection:undefined;
+    const progressiveTrial=progressiveRoute&&typicalProgressivePreviewEnabled(window.location.href,{preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,parallelCompile:!!renderer.getContext().getExtension('KHR_parallel_shader_compile'),secureContext:window.isSecureContext,saveData:progressiveConnection?.saveData,effectiveType:progressiveConnection?.effectiveType});
     const progressiveGate=progressiveTrial?createProgressiveQualityGate():null;
     const progressiveView=progressiveTrial?createTypicalGeometryPreview():null;
     const progressiveExpected=progressiveTrial?new Set(TWOBED_FURNISHING_PLACEMENTS.filter(p=>MASTER_ASSET_CATALOG[p.assetKey]?.renderMode==='model'||p.assetKey==='tv_display').map(p=>p.id)):null;

@@ -1,5 +1,5 @@
 import * as T from 'three';
-type Cap={preset:string;walk:boolean;isMobile:boolean;isSoftwareGl:boolean;parallelCompile:boolean;saveData?:boolean;effectiveType?:string};
+type Cap={preset:string;walk:boolean;isMobile:boolean;isSoftwareGl:boolean;parallelCompile:boolean;secureContext?:boolean;saveData?:boolean;effectiveType?:string};
 
 /** Explicit local direct Dollhouse trial only. No default/remote or prior experimental flags. */
 export function typicalProgressivePreviewRequested(href:string,cap:Cap){
@@ -8,6 +8,26 @@ export function typicalProgressivePreviewRequested(href:string,cap:Cap){
   const u=new URL(href),raw=u.search.slice(1).split('&'),expected=['space=interior','preset=interior','model=project','tod=noon','typicalProgressivePreview=1',...(raw.includes('walk=0')?['walk=0']:[])];
   return u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname)&&u.pathname==='/'&&!u.username&&!u.password&&!u.hash&&raw.length===expected.length&&expected.every(k=>raw.filter(x=>x===k).length===1);
  }catch{return false;}
+}
+/** Narrow release route: exact supported physical desktop Dollhouse only.
+ * Public canonical host or local verification, optional sole walk=0. Explicit
+ * zero, duplicate/malformed/other query or view stays standard renderer.
+ * Do not silently activate other building/Maps/mobile/time-of-day routes. */
+export function typicalProgressivePreviewRouteEligible(href:string,cap:Pick<Cap,'preset'|'walk'>){
+ if(cap.preset!=='interior'||cap.walk)return false;
+ try{
+  const u=new URL(href),raw=u.search.slice(1).split('&');
+  if(u.pathname!=='/'||u.username||u.password||u.hash)return false;
+  const local=u.protocol==='http:'&&['127.0.0.1','localhost'].includes(u.hostname);
+  const publicHost=u.protocol==='https:'&&u.hostname==='barclayhousemanchestergf.vercel.app'&&!u.port;
+  if(!local&&!publicHost)return false;
+  const flag=u.searchParams.getAll('typicalProgressivePreview');if(flag.length>1||flag.length===1&&(flag[0]!=='1'||!local))return false;
+  const expected=['space=interior','preset=interior','model=project','tod=noon',...(raw.includes('walk=0')?['walk=0']:[]),...(flag.length===1?['typicalProgressivePreview=1']:[])];
+  return raw.length===expected.length&&expected.every(k=>raw.filter(x=>x===k).length===1);
+ }catch{return false;}
+}
+export function typicalProgressivePreviewEnabled(href:string,cap:Cap){
+ return cap.secureContext===true&&!cap.isMobile&&!cap.isSoftwareGl&&cap.parallelCompile&&!cap.saveData&&!['slow-2g','2g'].includes(cap.effectiveType??'')&&typicalProgressivePreviewRouteEligible(href,cap);
 }
 type Drawable=T.Mesh|T.Line;
 type MeshPreviewMat=T.MeshBasicMaterial|T.MeshLambertMaterial;
