@@ -6,7 +6,9 @@ import {defineConfig} from 'vite';
 import {unifiedOutputReviewPlugin,unifiedOutputSourceAlias} from './scripts/lgf-output-fixture-transform.mjs';
 
 export default defineConfig(() => {
-  const unifiedOutputReview = process.env.BH_LGF_UNIFIED_OUTPUT_REVIEW === '1';
+  // Pin the verified vendor transform in this release candidate; an explicit
+  // build-time =0 retains the completely stock source/bundle as a rollback.
+  const unifiedOutputReview = process.env.BH_LGF_UNIFIED_OUTPUT_REVIEW !== '0';
   return {
     plugins: [
       react(),

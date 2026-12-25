@@ -224,6 +224,7 @@ export default function App() {
 
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
   const [params] = useState(() => new URLSearchParams(location.search));
+  const [rendererReleaseSearch] = useState(() => typeof window==='undefined'?'':window.location.search);
   const [mapPedestrianReview] = useState(()=>pedestrianReviewRequested(location.search));
   const [custom,setCustom] = useState(params.get('model') !== 'google');
   const [clear, setClear] = useState(false);
@@ -1197,6 +1198,7 @@ export default function App() {
           />
         ) : (
           <ThreeLowerGfViewer
+            rendererReleaseSearch={rendererReleaseSearch}
             activePreset={lgfPreset}
             presetNonce={lgfPresetNonce}
             walkMode={lgfWalkMode}

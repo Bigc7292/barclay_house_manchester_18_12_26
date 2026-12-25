@@ -42,7 +42,7 @@ export type RuntimePointNotice={status:'active'|'rejected'|'failed';reason?:stri
  * Any preflight rejection restores all shader callbacks before stock draw.
  * Any exception after masking is reported as failed, rethrown and never
  * retried in that scope. No default path modifications. */
-export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNotice)=>void){
+export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNotice)=>void,options:{strictRelease?:boolean}={}){
  const expected=expectedRuntimeLightIds();
  if(expected.lamps.length!==12||expected.tv.length!==3)throw Error('Unknown authored source topology');
  const hooks=new Map<T.MeshStandardMaterial,StandardHook>(),cameraIds=new Set<string>();
@@ -95,6 +95,13 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
     if(stock&&m.vertexShader===stock.vertexShader&&m.fragmentShader===stock.fragmentShader&&m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&m.customProgramCacheKey===T.Material.prototype.customProgramCacheKey&&m.uniforms.tDiffuse?.value===obj.getRenderTarget().texture)outputReflectors.push(obj);
    }
    for(const mat of Array.isArray(candidate)?candidate:[candidate]){
+    if(options.strictRelease&&mat instanceof T.MeshStandardMaterial){
+     if((mat as T.MeshPhysicalMaterial).transmission>0||(mat as T.Material&{isNodeMaterial?:boolean}).isNodeMaterial)throw Error('Unsupported transmissive or node material in released Lower GF');
+     const h=hooks.get(mat),originalCompile=h?.compile??mat.onBeforeCompile,originalKey=h?.key??mat.customProgramCacheKey;
+     const defaultHook=originalCompile===T.Material.prototype.onBeforeCompile&&originalKey===T.Material.prototype.customProgramCacheKey;
+     if(h&&(mat.onBeforeCompile!==h.patchedCompile||mat.customProgramCacheKey!==h.patchedKey))throw Error('Released Lower GF material hook changed');
+     if(!defaultHook&&!isOutputSafeG13BlueDonorHook(mat,originalCompile,originalKey))throw Error('Unknown material hook in released Lower GF');
+    }
     if(outputCandidates&&(mat instanceof T.MeshStandardMaterial||mat instanceof T.MeshBasicMaterial))outputCandidates.add(mat);
     if(mat instanceof T.MeshStandardMaterial)materials.add(mat);
     else if(!allowedUnlit.has(mat.type)&&!((mat instanceof T.ShaderMaterial)&&!mat.lights))throw Error('Unsupported lit material: '+mat.type);

@@ -3,7 +3,8 @@ import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardr
 import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
 import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
-import {createLowerGfRuntimePointSession,lowerGfRuntimePointRequested} from '../three/lowerGfRuntimePointSession';
+import {createLowerGfRuntimePointSession} from '../three/lowerGfRuntimePointSession';
+import {resolveLowerGfRendererRelease} from '../three/lowerGfRendererReleasePolicy';
 import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
@@ -82,6 +83,7 @@ import { SectionSunPanel } from './SectionSunPanel';
 const STORAGE_KEY_LGF_MEASURES = 'barclay_measures_lowergf_v1';
 
 interface ThreeLowerGfViewerProps {
+  rendererReleaseSearch?: string;
   activePreset: LowerGfPresetKey;
   presetNonce: number;
   walkMode: boolean;
@@ -108,6 +110,7 @@ interface ThreeLowerGfViewerProps {
 const EYE_OFFSET_M = 1.55;
 
 export function ThreeLowerGfViewer({
+  rendererReleaseSearch,
   activePreset,
   presetNonce,
   walkMode,
@@ -339,9 +342,21 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
-      const runtimePointsTrial=window.location.search.includes('lgfRuntimePoints=1')&&lowerGfRuntimePointRequested(window.location.search,{isMobile,isSoftwareGl,
-        uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),
-        overview:activePresetRef.current==='lgf_all'&&!walkModeRef.current});
+      // Use actual renderer hardware, not the preliminary probe or a generic string.
+      const releaseGl=renderer.getContext();
+      let releaseGpu:string|null=null,releaseVectors=0,releaseKhr=false;
+      try{
+        const debugRenderer=releaseGl.getExtension('WEBGL_debug_renderer_info');
+        if(debugRenderer)releaseGpu=String(releaseGl.getParameter(debugRenderer.UNMASKED_RENDERER_WEBGL));
+        releaseVectors=Number(releaseGl.getParameter(releaseGl.MAX_FRAGMENT_UNIFORM_VECTORS));
+        releaseKhr=!!releaseGl.getExtension('KHR_parallel_shader_compile');
+      }catch{/* unknown capability remains stock */}
+      const rendererRelease=resolveLowerGfRendererRelease(rendererReleaseSearch??window.location.search,{
+        isMobile,isSoftwareGl,uniformVectors:releaseVectors,
+        overview:activePresetRef.current==='lgf_all'&&!walkModeRef.current,
+        buildAvailable:unifiedOutputBuildAvailable,gpuName:releaseGpu,parallelShaderCompile:releaseKhr,revision:THREE.REVISION,
+      });
+      const runtimePointsTrial=rendererRelease.runtimePoints;
       let runtimePointsTraceKey='',runtimePointsTraceCount=0;
       const runtimePointSession=runtimePointsTrial?createLowerGfRuntimePointSession(notice=>{
         renderer.domElement.dataset.lgfRuntimePoints=notice.status;
@@ -354,12 +369,12 @@ export function ThreeLowerGfViewer({
         const key=[x.stage,x.sourcePoints,x.visiblePoints,x.pointCount,x.programs,x.cameraCount].join('/');
         if(import.meta.env.DEV&&runtimePointsTraceCount<200&&(key!==runtimePointsTraceKey||x.duration>=200)){
           runtimePointsTraceKey=key;runtimePointsTraceCount++;console.info('[LGF POINT LOOP]',JSON.stringify(notice));}
-      }):null;
+      },{strictRelease:true}):null;
       if(runtimePointSession)renderer.domElement.dataset.lgfRuntimePoints='requested';
-      const outputParams=new URLSearchParams(window.location.search).getAll('lgfUnifiedOutput');
-      const outputRequested=outputParams.length===1&&outputParams[0]==='1'&&window.location.search.replace(/^\?/,'').split('&').includes('lgfUnifiedOutput=1');
-      const unifiedOutputTrial=unifiedOutputBuildAvailable&&!!runtimePointSession&&outputRequested;
-      if(outputRequested&&!unifiedOutputTrial)renderer.domElement.dataset.lgfUnifiedOutput='stock';
+      else renderer.domElement.dataset.lgfRuntimePoints='stock';
+      renderer.domElement.dataset.lgfRendererReleaseReason=rendererRelease.reason;
+      const unifiedOutputTrial=!!runtimePointSession&&rendererRelease.unifiedOutput;
+      if(!unifiedOutputTrial)renderer.domElement.dataset.lgfUnifiedOutput='stock';
       let outputNoticeKey='';
 
       let clearAudioOnContextLoss = () => {};

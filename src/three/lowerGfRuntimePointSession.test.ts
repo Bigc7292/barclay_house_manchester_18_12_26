@@ -83,3 +83,24 @@ test('runtime point source guard rejects before unified scope, original stock dr
  x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>draws++,(_p,draw)=>{collected++;draw();});
  assert.equal(collected,0);assert.equal(draws,1);assert.equal(x.q.enabled,false);
 });
+test('strict released session validates audited default hooks and late transmission fails closed without changing source',()=>{
+ const x=setup();x.original.onBeforeCompile=T.Material.prototype.onBeforeCompile;x.original.customProgramCacheKey=T.Material.prototype.customProgramCacheKey;
+ const notices:RuntimePointNotice[]=[];const q=createLowerGfRuntimePointSession(n=>notices.push(n),{strictRelease:true});
+ const original=x.original.onBeforeCompile,originalKey=x.original.customProgramCacheKey;
+ let draws=0;q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{draws++;assert.ok(x.sourcesAll().every(l=>l.layers.mask===0));});
+ assert.equal(q.enabled,true);assert.equal(notices.at(-1)?.status,'active');
+ const transmissive=new T.MeshPhysicalMaterial({transmission:.7});x.scene.add(new T.Mesh(new T.BoxGeometry(),transmissive));
+ q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{draws++;assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));});
+ assert.equal(q.enabled,false);assert.equal(notices.at(-1)?.status,'rejected');assert.match(notices.at(-1)?.reason??'',/transmissive/);
+ assert.equal(x.original.onBeforeCompile,original);assert.equal(x.original.customProgramCacheKey,originalKey);assert.equal(transmissive.transmission,.7);assert.equal(draws,2);
+});
+test('strict released session refuses unknown original or mutated hook without fake ready',()=>{
+ const x=setup(),notices:RuntimePointNotice[]=[];const q=createLowerGfRuntimePointSession(n=>notices.push(n),{strictRelease:true});
+ let draws=0;q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{draws++;assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));});
+ assert.equal(q.enabled,false);assert.match(notices.at(-1)?.reason??'',/Unknown material hook/);assert.equal(draws,1);
+ const y=setup();y.original.onBeforeCompile=T.Material.prototype.onBeforeCompile;y.original.customProgramCacheKey=T.Material.prototype.customProgramCacheKey;
+ const next=createLowerGfRuntimePointSession(n=>notices.push(n),{strictRelease:true});
+ next.scope(y.renderer,y.scene,y.cam,y.sources,'render',()=>{});
+ y.original.onBeforeCompile=()=>{};next.scope(y.renderer,y.scene,y.cam,y.sources,'render',()=>assert.ok(y.sourcesAll().every(l=>l.layers.mask===1)));
+ assert.equal(next.enabled,false);assert.match(notices.at(-1)?.reason??'',/hook changed/);
+});
