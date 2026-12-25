@@ -458,6 +458,11 @@ export function ThreeLowerGfViewer({
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
+    if(g13TailoredBeddingRequested(window.location.search,activePresetRef.current)){
+      const applied:string[]=[];
+      resources.root.traverse(o=>{if(o.userData.g13TailoredBedding===true&&typeof o.userData.slotId==='string')applied.push(o.userData.slotId);});
+      renderer.domElement.dataset.g13TailoredBedding=applied.sort().join(',')||'fallback';
+    }
     setWardrobeAvailable(resources.wardrobeLeaves.length===2);
     setWardrobeOpen({left:false,right:false});setSharedWardrobesReady({});setSharedWardrobesOpen({});
     resources.setWallTypeOverlay(showWallTypesRef.current);
