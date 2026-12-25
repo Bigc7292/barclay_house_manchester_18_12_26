@@ -139,6 +139,7 @@ export function buildLowerGfScene(options: {
   sharedUnitInteractions?: boolean;
   g12DiningPassageReview?: boolean;
   g12KitchenDiningReview?: boolean;
+  g12PlantNookReview?: boolean;
   onUnitFridgeReady?: (unit:LowerGfInteractionUnit) => void;
   onUnitWardrobeReady?: (id:string)=>void;
   g13ShowerReview?: boolean;
@@ -175,6 +176,7 @@ export function buildLowerGfScene(options: {
     sharedUnitInteractions=false,
     g12DiningPassageReview=false,
     g12KitchenDiningReview=false,
+    g12PlantNookReview=false,
     onUnitFridgeReady,
     onUnitWardrobeReady,
     g13ShowerReview = false,
@@ -3126,7 +3128,7 @@ export function buildLowerGfScene(options: {
       slotId: extra.id,
       assetKey: extra.assetKey,
       parent: parentTarget,
-      position: extra.id==='g12_dining_pendant'&&g12DiningPassageReview?[g12DiningPendantX(true,g12KitchenDiningReview),extra.position[1],g12DiningPendantZ(true,g12KitchenDiningReview)]:(g12KitchenDiningPlantPosition(extra.id,g12DiningPassageReview,g12KitchenDiningReview)??extra.position),
+      position: extra.id==='g12_dining_pendant'&&g12DiningPassageReview?[g12DiningPendantX(true,g12KitchenDiningReview),extra.position[1],g12DiningPendantZ(true,g12KitchenDiningReview)]:(g12KitchenDiningPlantPosition(extra.id,g12DiningPassageReview,g12KitchenDiningReview,g12PlantNookReview)??extra.position),
       rotY: extra.rotY,
       scale: extra.scale,
       targetDimsOverride: extra.targetDimsOverride,
