@@ -5,6 +5,8 @@ import { wardrobeMeshObstacle,wardrobeSweepClear,setWardrobeAngle,createWardrobe
 import { OBB } from 'three/examples/jsm/math/OBB.js';
 import { createG13FridgeHandle,type G13FridgeHandle,type G13Compartment } from '../three/g13FridgeReview';
 import { createLocalTvAudio,type LocalAudioState } from '../utils/localTvAudio';
+import {createWelcomeTv,welcomeTvRequested,insideWelcomeRoom} from '../utils/welcomeTv';
+import {TWO_BED_ROOMS} from '../data/twoBedPlan';
 import { seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPhase,type SeatPoint } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { placementCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
@@ -142,6 +144,8 @@ export function ThreeBarclayViewer({
   const [webglError, setWebglError] = useState<string | null>(null);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
+  const welcomeTvEnabled=welcomeTvRequested(typeof window==='undefined'?'':window.location.search);
+  const [welcomeSelected,setWelcomeSelected]=useState(false);
   const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
   const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
   const [fridgeState,setFridgeState]=useState({fridge:false,freezer:false});
@@ -1331,7 +1335,7 @@ export function ThreeBarclayViewer({
     };
 
     const applyInteriorPreset = (k: InteriorPresetKey) => {
-      if(unitInteractionsEnabled){clearSeatForNavigation();if(k!=='i_living')clearAudioForNavigation();}
+      if(unitInteractionsEnabled)clearSeatForNavigation();if((unitInteractionsEnabled||welcomeTvEnabled)&&k!=='i_living')clearAudioForNavigation();
       currentPreset = k;
       const v = INTERIOR_PRESETS[k];
       if (!v) return;
@@ -1380,7 +1384,7 @@ export function ThreeBarclayViewer({
           enterFP(true);
         }
       } else {
-        if(unitInteractionsEnabled){clearSeatForNavigation();clearAudioForNavigation();}
+        if(unitInteractionsEnabled)clearSeatForNavigation();if(unitInteractionsEnabled||welcomeTvEnabled)clearAudioForNavigation();
         currentPreset = 'interior';
         callbacksRef.current.onActivePresetChange?.('interior');
         exitFP(true);
@@ -1416,11 +1420,21 @@ export function ThreeBarclayViewer({
         if(state==='error')showHint('Choose a supported local audio file you are authorized to play.');
       }
     });
-    clearAudioForNavigation=()=>localTvAudio.clear();
-    const onAudioContextLoss=()=>localTvAudio.clear();
-    if(unitInteractionsEnabled){renderer.domElement.addEventListener('webglcontextlost',onAudioContextLoss);window.addEventListener('pagehide',onAudioContextLoss);}
-    const useLocalTv=()=>unitInteractionsEnabled&&currentPreset==='i_living'&&fp;
+    const welcomeRoom=TWO_BED_ROOMS.find(r=>r.id==='living')!;
+ const inWelcomeRoom=()=>fp&&!flying&&insideWelcomeRoom(camera.position.x,camera.position.z,welcomeRoom.polygonXZ);
+ const welcome=welcomeTvEnabled?createWelcomeTv({createPlayer:()=>new Audio(),createUrl:f=>URL.createObjectURL(f),revokeUrl:u=>URL.revokeObjectURL(u),
+   onState:state=>{if(disposed)return;setAudioState(state.audio);setWelcomeSelected(state.selected);const channel:TvChannelId=state.powered?'welcome':'off';
+   for(const tv of tvHandles)if(tv.channel!==channel)applyTvChannelState(tv,channel);setTvChannel(channel);requestRender();
+   if(state.powered&&state.audio==='error')showHint('Welcome TV is on, but the browser could not play the audio. Turn it off and on to retry.');}
+ }):null;
+ clearAudioForNavigation=()=>{if(welcome?.isPowered())welcome.stop();else if(!welcome)localTvAudio.clear();};
+ const welcomeVisibility=()=>{if(document.hidden)clearAudioForNavigation()};
+ if(welcome)document.addEventListener('visibilitychange',welcomeVisibility);
+    const onAudioContextLoss=()=>{if(welcome)welcome.stop();else localTvAudio.clear()};
+    if(unitInteractionsEnabled||welcomeTvEnabled){renderer.domElement.addEventListener('webglcontextlost',onAudioContextLoss);window.addEventListener('pagehide',onAudioContextLoss);}
+    const useLocalTv=()=>!welcomeTvEnabled&&unitInteractionsEnabled&&currentPreset==='i_living'&&fp;
     const cycleActiveTv = () => {
+ if(welcome){if(!inWelcomeRoom()){showHint('Walk into the living room to use its Welcome TV.');return;}if(!tvHandles.length){showHint('TV is still loading. Try again when available.');return;}void welcome.toggle();return;}
       if(useLocalTv()){
         if(localTvAudio.getState()==='empty'||localTvAudio.getState()==='error'){showHint('Choose an authorized local audio file before pressing TV.');return;}
         void localTvAudio.toggle();return;
@@ -1888,7 +1902,7 @@ export function ThreeBarclayViewer({
         if (fp&&!flying&&seatPhaseLocal==='standing') interactAt(0, 0, 3.2, true);
       },
       cycleActiveTv,toggleFridge,toggleWardrobe,toggleSeat,
-      selectAudio:file=>{if(useLocalTv())localTvAudio.select(file);},clearAudio:()=>localTvAudio.clear(),
+      selectAudio:file=>{if(welcome&&inWelcomeRoom())welcome.select(file);else if(useLocalTv())localTvAudio.select(file);},clearAudio:()=>{if(welcome)welcome.clearSelection();else localTvAudio.clear()},
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
@@ -2032,6 +2046,7 @@ export function ThreeBarclayViewer({
         velZ = 0;
       }
 
+      if(welcome?.isPowered()&&!inWelcomeRoom())welcome.stop();
       if(fridge){const movement=fridge.advance(cosmeticDt,fp?camera.position:null);if(movement.continuing)keepLooping=true;if(movement.completed)interactionRevision++;}
       for(const leaf of wardrobeLeaves){
         const diff=leaf.target-leaf.angle;if(Math.abs(diff)<.0001)continue;
@@ -2138,7 +2153,7 @@ export function ThreeBarclayViewer({
     scheduleFrame(false);
 
     cleanupFn = () => {
-      if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
+      if(welcome){welcome.dispose();document.removeEventListener('visibilitychange',welcomeVisibility)}if(unitInteractionsEnabled||welcomeTvEnabled){if(!welcome)localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;
       cancelAnimationFrame(animFrameFly);
       if (rafId) cancelAnimationFrame(rafId);
@@ -2192,7 +2207,7 @@ export function ThreeBarclayViewer({
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
     };
-  }, [isMobile,unitInteractionsEnabled]);
+  }, [isMobile,unitInteractionsEnabled,welcomeTvEnabled]);
 
   // Sync preset clicks
   const didMountPresetRef = useRef(false);
@@ -2436,12 +2451,13 @@ export function ThreeBarclayViewer({
         <RoomInteractiveControls
           hudCollapsible={hudControlsEnabled}
           tvChannel={tvChannel}
-          tvLocalAudioLabel={unitInteractionsEnabled&&walkMode&&activePreset==='i_living'?(audioState==='playing'?'Music':audioState==='starting'?'Starting':audioState==='ready'?'Ready':'Off'):undefined}
-          extraControl={unitInteractionsEnabled&&!hudHidden&&walkMode&&<>
-            {activePreset==='i_living'&&seatAvailable&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" disabled={seatPhase==='sitting'||seatPhase==='rising'} onClick={()=>sceneApiRef.current?.toggleSeat()}>{seatPhase==='seated'?'Stand from sofa':seatPhase==='sitting'?'Sitting...':seatPhase==='rising'?'Standing...':'Sit on sofa'}</button>}
-            {activePreset==='i_living'&&<><label className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200 cursor-pointer">Choose local audio<input aria-label="Choose authorized local audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" className="sr-only" onChange={e=>{const file=e.currentTarget.files?.[0];if(file)sceneApiRef.current?.selectAudio(file);e.currentTarget.value='';}} /></label>{audioState!=='empty'&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" onClick={()=>sceneApiRef.current?.clearAudio()}>Clear audio</button>}</>}
-            {activePreset==='i_kitchen'&&fridgeAvailable.map(which=><button type="button" key={which} className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" aria-pressed={fridgeState[which]} onClick={()=>sceneApiRef.current?.toggleFridge(which)}>{fridgeState[which]?'Close':'Open'} {which}{which==='fridge'?' (30°)':''}</button>)}
-            {(activePreset==='i_bed1'||activePreset==='i_bed2')&&wardrobeLeavesUi.filter(l=>l.id===(activePreset==='i_bed1'?'tb_bed1_wardrobe':'tb_bed2_wardrobe')).map(l=><button type="button" key={l.id+l.side} className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" onClick={()=>sceneApiRef.current?.toggleWardrobe(l.side)} aria-pressed={l.open}>{l.open?'Close':'Open'} {l.side} wardrobe</button>)}
+          tvWelcomeMode={welcomeTvEnabled}
+          tvLocalAudioLabel={welcomeTvEnabled?(tvChannel==='welcome'?(audioState==='playing'?'Music On':audioState==='starting'?'Starting...':audioState==='error'?'On · Audio unavailable':'On'):'Off'):unitInteractionsEnabled&&walkMode&&activePreset==='i_living'?(audioState==='playing'?'Music':audioState==='starting'?'Starting':audioState==='ready'?'Ready':'Off'):undefined}
+          extraControl={(unitInteractionsEnabled||welcomeTvEnabled)&&!hudHidden&&walkMode&&<>
+            {unitInteractionsEnabled&&activePreset==='i_living'&&seatAvailable&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" disabled={seatPhase==='sitting'||seatPhase==='rising'} onClick={()=>sceneApiRef.current?.toggleSeat()}>{seatPhase==='seated'?'Stand from sofa':seatPhase==='sitting'?'Sitting...':seatPhase==='rising'?'Standing...':'Sit on sofa'}</button>}
+            {activePreset==='i_living'&&<><label className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200 cursor-pointer">Choose local audio<input aria-label="Choose authorized local audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" className="sr-only" onChange={e=>{const file=e.currentTarget.files?.[0];if(file)sceneApiRef.current?.selectAudio(file);e.currentTarget.value='';}} /></label>{(welcomeTvEnabled?welcomeSelected:audioState!=='empty')&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" onClick={()=>sceneApiRef.current?.clearAudio()}>{welcomeTvEnabled?"Use original track":"Clear audio"}</button>}</>}
+            {unitInteractionsEnabled&&activePreset==='i_kitchen'&&fridgeAvailable.map(which=><button type="button" key={which} className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" aria-pressed={fridgeState[which]} onClick={()=>sceneApiRef.current?.toggleFridge(which)}>{fridgeState[which]?'Close':'Open'} {which}{which==='fridge'?' (30°)':''}</button>)}
+            {unitInteractionsEnabled&&(activePreset==='i_bed1'||activePreset==='i_bed2')&&wardrobeLeavesUi.filter(l=>l.id===(activePreset==='i_bed1'?'tb_bed1_wardrobe':'tb_bed2_wardrobe')).map(l=><button type="button" key={l.id+l.side} className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" onClick={()=>sceneApiRef.current?.toggleWardrobe(l.side)} aria-pressed={l.open}>{l.open?'Close':'Open'} {l.side} wardrobe</button>)}
           </>}
           lampsOn={lampsOn}
           mainLightsOn={mainLightsOn}

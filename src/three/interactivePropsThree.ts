@@ -16,7 +16,13 @@ export function getTvChannelTexture(channel: Exclude<TvChannelId, 'off'>): THREE
   canvas.height = 288;
   const ctx = canvas.getContext('2d')!;
 
-  if (channel === 'music') {
+  if (channel === 'welcome') {
+    const grad=ctx.createLinearGradient(0,0,512,288);grad.addColorStop(0,'#102335');grad.addColorStop(1,'#08131d');
+    ctx.fillStyle=grad;ctx.fillRect(0,0,512,288);ctx.strokeStyle='#d2b67c';ctx.lineWidth=2;ctx.strokeRect(22,22,468,244);
+    ctx.textAlign='center';ctx.fillStyle='#e7cd95';ctx.font='500 25px system-ui, sans-serif';ctx.fillText('Welcome to',256,100);
+    ctx.fillStyle='#f8f4e9';ctx.font='600 43px system-ui, sans-serif';ctx.fillText('Barclay House',256,155);
+    ctx.fillStyle='#d0d6d8';ctx.font='17px system-ui, sans-serif';ctx.fillText('Manchester',256,199);
+  } else if (channel === 'music') {
     // Quiet on-screen indicator only: audio is supplied by the visitor.
     ctx.fillStyle = '#111827';
     ctx.fillRect(0, 0, 512, 288);

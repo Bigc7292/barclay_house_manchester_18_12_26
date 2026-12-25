@@ -28,6 +28,8 @@ import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
 import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
 import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
+import {createWelcomeTv,welcomeTvRequested,insideWelcomeRoom} from '../utils/welcomeTv';
+import {LOWER_GF_ROOMS} from '../data/lowerGfPlan';
 import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
 import { segmentCollisionBox, walkMoveBlocked, type WalkCollisionBox } from '../utils/walkCollision';
@@ -154,6 +156,8 @@ export function ThreeLowerGfViewer({
   const [retryNonce, setRetryNonce] = useState(0);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [audioState, setAudioState] = useState<LocalAudioState>('empty');
+  const welcomeTvEnabled=welcomeTvRequested(typeof window==='undefined'?'':window.location.search);
+  const [welcomeSelected,setWelcomeSelected]=useState(false);
   const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search)||releasedInteriorFeature(window.location.search,'g13Audio');
   const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset)||releasedG13Room(window.location.search,'g13WardrobeReview',activePreset);
   const [wardrobeAvailable,setWardrobeAvailable]=useState(false);
@@ -383,7 +387,7 @@ export function ThreeLowerGfViewer({
       if(!unifiedOutputTrial)renderer.domElement.dataset.lgfUnifiedOutput='stock';
       let outputNoticeKey='';
 
-      let clearAudioOnContextLoss = () => {};
+      let clearAudioOnContextLoss = () => {},stopWelcomeForNavigation=()=>{},checkWelcomeRoom=()=>{};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
         () => sceneReady && !disposed,
         () => requestRender()
@@ -681,7 +685,7 @@ export function ThreeLowerGfViewer({
               camera.position.y = targetEyeY;
             }
           } else { velX = 0; velZ = 0; }
-          updateDatumBadge();
+          updateDatumBadge();if(welcomeTvEnabled)checkWelcomeRoom();
         } else if (controls.enabled && controls.enableDamping) {
           velX = 0;
           velZ = 0;
@@ -1043,7 +1047,8 @@ export function ThreeLowerGfViewer({
 
     const applyPreset = (k: LowerGfPresetKey) => {
       if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
-      if (localAudioEnabled && k !== currentPreset) localTvAudio.clear();
+      if (!welcomeTvEnabled&&localAudioEnabled && k !== currentPreset) localTvAudio.clear();
+      if(welcomeTvEnabled&&k!==currentPreset)stopWelcomeForNavigation();
       currentPreset = k;
       syncInteractiveUi();
       const v = LOWER_GF_PRESETS[k];
@@ -1116,7 +1121,8 @@ export function ThreeLowerGfViewer({
                 ? 'g11_overview'
                 : 'lgf_all';
         if (seatPhaseLocal !== 'standing') resetSeatForNavigation();
-        if (localAudioEnabled) localTvAudio.clear();
+        if (!welcomeTvEnabled&&localAudioEnabled) localTvAudio.clear();
+        if(welcomeTvEnabled)stopWelcomeForNavigation();
         currentPreset = unitOverview;
         callbacksRef.current.onActivePresetChange?.(unitOverview);
         exitFP(true);
@@ -1168,7 +1174,7 @@ export function ThreeLowerGfViewer({
       setCurtainsOpen(curtains.length ? curtains.some((c) => c.open) : true);
     };
 
-    const useLocalTv = () => localAudioEnabled && (currentPreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(currentPreset))) && fp;
+    const useLocalTv = () => !welcomeTvEnabled && localAudioEnabled && (currentPreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(currentPreset))) && fp;
     const localTvAudio = createLocalTvAudio({
       createPlayer: () => new Audio(),
       createUrl: file => URL.createObjectURL(file),
@@ -1185,7 +1191,29 @@ export function ThreeLowerGfViewer({
         if (state === 'error') showHint('Local audio unavailable. Choose a supported audio file you are authorized to play.');
       },
     });
-    clearAudioOnContextLoss = () => { if (localAudioEnabled) localTvAudio.clear(); };
+    let welcomeOwner:'g11'|'g12'|'g13'|null=null;
+ const welcomeRooms=welcomeTvEnabled?LOWER_GF_ROOMS.filter(r=>r.id.endsWith('_living')):[];
+ const roomHere=()=>fp&&!flying?welcomeRooms.find(r=>insideWelcomeRoom(camera.position.x,camera.position.z,r.polygonXZ))?.unit:null;
+ const welcome=welcomeTvEnabled?createWelcomeTv({
+   createPlayer:()=>new Audio(),createUrl:f=>URL.createObjectURL(f),revokeUrl:u=>URL.revokeObjectURL(u),
+   onState:state=>{if(disposed)return;setAudioState(state.audio);setWelcomeSelected(state.selected);
+     const channel:TvChannelId=state.powered?'welcome':'off';
+     for(const tv of resources.tvHandles)if(tv.unitId===welcomeOwner&&tv.channel!==channel)applyTvChannelState(tv,channel);
+     setTvChannel(channel);requestRender();if(state.powered&&state.audio==='error')showHint('Welcome TV is on, but the browser could not play the audio. Turn it off and on to retry.');
+   },
+ }):null;
+ stopWelcomeForNavigation=()=>{if(welcome?.isPowered())welcome.stop();welcomeOwner=null;};
+ checkWelcomeRoom=()=>{if(welcome?.isPowered()&&roomHere()!==welcomeOwner)stopWelcomeForNavigation()};
+ const welcomePageHide=()=>stopWelcomeForNavigation();
+ const welcomeVisibility=()=>{if(document.hidden)stopWelcomeForNavigation()};
+ if(welcome){window.addEventListener('pagehide',welcomePageHide);document.addEventListener('visibilitychange',welcomeVisibility)}
+ const toggleWelcome=(requestedUnit?:'g11'|'g12'|'g13'|'twobed')=>{
+   const unit=roomHere();if(!welcome||!unit||(unit!=='g11'&&unit!=='g12'&&unit!=='g13')||(requestedUnit&&unit!==requestedUnit)){showHint('Walk into the apartment living room to use its Welcome TV.');return}
+   if(!resources.tvHandles.some(t=>t.unitId===unit)){showHint('TV is still loading. Try again when available.');return}
+   if(welcome.isPowered()&&welcomeOwner!==unit)stopWelcomeForNavigation();
+   welcomeOwner=unit;void welcome.toggle();
+ };
+ clearAudioOnContextLoss = () => { if(!welcomeTvEnabled&&localAudioEnabled)localTvAudio.clear();if(welcome)stopWelcomeForNavigation(); };
     const toggleLocalTvAudio = () => {
       if (localTvAudio.getState() === 'empty' || localTvAudio.getState() === 'error') {
         showHint('Choose an authorized local audio file before playing TV music.');
@@ -1193,7 +1221,7 @@ export function ThreeLowerGfViewer({
       }
       void localTvAudio.toggle();
     };
-    const cycleActiveTv = () => {
+    const cycleActiveTv = () => { if(welcome){toggleWelcome();return;}
       if (useLocalTv()) { toggleLocalTvAudio(); return; }
       const activeUnit = resolveLowerGfUnitAtX(
         fp ? camera.position.x : controls.target.x,
@@ -1332,6 +1360,7 @@ export function ThreeLowerGfViewer({
           resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
           resources.tvHandles[0];
         if (tv) {
+          if(welcome){toggleWelcome(tv.unitId);return true;}
           if (useLocalTv() && tv.unitId === lowerGfLoungeUnit(currentPreset)) { toggleLocalTvAudio(); return true; }
           const nextCh = nextTvChannel(tv.channel);
           applyTvChannelState(tv, nextCh);
@@ -1998,8 +2027,8 @@ export function ThreeLowerGfViewer({
       jumpToSeat:()=>toggleSeat(false,true),
       toggleWardrobe,
       exitSeatForTool,
-      selectLocalTvAudio: file => { if (useLocalTv()) localTvAudio.select(file); },
-      clearLocalTvAudio: () => { if (useLocalTv()) localTvAudio.clear(); },
+      selectLocalTvAudio: file => { if(welcome&&roomHere())welcome.select(file);else if (useLocalTv()) localTvAudio.select(file); },
+      clearLocalTvAudio: () => { if(welcome)welcome.clearSelection();else if (useLocalTv()) localTvAudio.clear(); },
       toggleActiveLamps,
       toggleMainLights,
       toggleCurtains,
@@ -2071,7 +2100,8 @@ export function ThreeLowerGfViewer({
 
       scene.remove(measureTool.group);
       measureTool.dispose();
-      if (localAudioEnabled) localTvAudio.clear();
+      if(welcome){welcome.dispose();window.removeEventListener('pagehide',welcomePageHide);document.removeEventListener('visibilitychange',welcomeVisibility);}
+      if (!welcomeTvEnabled&&localAudioEnabled) localTvAudio.clear();
       runtimePointSession?.dispose();
       resources.dispose();
       envTarget.dispose();
@@ -2124,7 +2154,7 @@ export function ThreeLowerGfViewer({
       if (initRafId) cancelAnimationFrame(initRafId);
       cleanupFn?.();
     };
-  }, [isMobile, retryNonce]);
+  }, [isMobile, retryNonce,welcomeTvEnabled]);
 
   const didMountPresetRef = useRef(false);
   useEffect(() => {
@@ -2397,7 +2427,8 @@ export function ThreeLowerGfViewer({
           onToggleLamps={() => sceneApiRef.current?.toggleActiveLamps()}
           onToggleMainLights={() => sceneApiRef.current?.toggleMainLights()}
           onToggleCurtains={() => sceneApiRef.current?.toggleCurtains()}
-          tvLocalAudioLabel={localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset)))
+          tvWelcomeMode={welcomeTvEnabled}
+          tvLocalAudioLabel={welcomeTvEnabled?(tvChannel==='welcome'?(audioState==='playing'?'Music On':audioState==='starting'?'Starting...':audioState==='error'?'On · Audio unavailable':'On'):'Off'):localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset)))
             ? audioState === 'playing' ? 'Music On' : audioState === 'starting' ? 'Starting...' : 'Music Off'
             : undefined}
           extraControl={<>{wardrobeAvailable && wardrobeEnabled && activePreset === 'g13_bed1' && (['left','right'] as const).map(side=>(
@@ -2428,7 +2459,7 @@ export function ThreeLowerGfViewer({
             <button type="button" aria-label="Jump to sofa and sit" title="Jump to a checked sofa viewing point and sit; not a walking route" onClick={()=>sceneApiRef.current?.jumpToSeat()}
               className="min-h-[44px] rounded border border-zinc-600 bg-zinc-950 px-2 text-xs text-white focus-visible:ring-2 focus-visible:ring-cyan-400">Jump &amp; sit</button>
           )}
-          {localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset))) && (
+          {(localAudioEnabled||welcomeTvEnabled) && walkMode && (activePreset === 'g13_lounge'||((sharedInteractions||welcomeTvEnabled)&&!!lowerGfLoungeUnit(activePreset))) && (
             <div className="flex flex-wrap items-center gap-1 px-1 text-xs text-zinc-200">
               <label className="flex min-h-[44px] cursor-pointer items-center rounded border border-zinc-600 px-2 focus-within:ring-2 focus-within:ring-cyan-400">
                 Choose local audio
@@ -2440,9 +2471,9 @@ export function ThreeLowerGfViewer({
                     e.currentTarget.value = '';
                   }} />
               </label>
-              <span role="status">{audioState === 'empty' ? 'No track' : audioState === 'ready' ? 'Track ready' : audioState === 'error' ? 'Unable to play' : audioState === 'playing' ? 'Playing' : 'Starting'}</span>
-              {audioState !== 'empty' && <button type="button" className="min-h-[44px] px-2 text-zinc-200 underline"
-                onClick={() => sceneApiRef.current?.clearLocalTvAudio()}>Clear audio</button>}
+              <span role="status">{audioState === 'empty' ? (welcomeTvEnabled?'Original welcome track':'No track') : audioState === 'ready' ? 'Track ready' : audioState === 'error' ? 'Unable to play' : audioState === 'playing' ? 'Playing' : 'Starting'}</span>
+              {(welcomeTvEnabled?welcomeSelected:audioState !== 'empty') && <button type="button" className="min-h-[44px] px-2 text-zinc-200 underline"
+                onClick={() => sceneApiRef.current?.clearLocalTvAudio()}>{welcomeTvEnabled?"Use original track":"Clear audio"}</button>}
             </div>
           )}</>}
         />
