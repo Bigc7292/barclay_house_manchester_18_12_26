@@ -5,8 +5,10 @@ import * as T from 'three';
 import manifest from './westCornerReviewManifest.json';
 import { installSideRearPaletteReview, sideRearPaletteRequested, sideRearPaletteSpecs, sideRearTriangleAllowed, cloneSideRearPalette } from './sideRearPaletteReview';
 
-test('only exact opt-in on verified default west upper-GF route',()=>{
- for(const q of ['', '?sideRearPaletteReview=0','?sideRearPaletteReview=1&sideRearPaletteReview=1','?sideRearPaletteReview=true'])assert.equal(sideRearPaletteRequested(q,true),false);
+test('approved default only on verified west upper-GF route; explicit rollback and malformed values disable',()=>{
+ for(const q of ['?sideRearPaletteReview=0','?sideRearPaletteReview=1&sideRearPaletteReview=1','?sideRearPaletteReview=true','?sideRearPaletteReview='])assert.equal(sideRearPaletteRequested(q,true),false);
+ assert.equal(sideRearPaletteRequested('',false),false);
+ assert.equal(sideRearPaletteRequested('',true),true);
  assert.equal(sideRearPaletteRequested('?sideRearPaletteReview=1',false),false);
  assert.equal(sideRearPaletteRequested('?sideRearPaletteReview=1',true),true);
 });

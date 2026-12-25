@@ -27,7 +27,9 @@ export const sideRearPaletteSpecs:readonly Spec[] = [
 ];
 export function sideRearPaletteRequested(search:string,verifiedWestGf:boolean):boolean {
  const v=new URLSearchParams(search).getAll('sideRearPaletteReview');
- return verifiedWestGf&&v.length===1&&v[0]==='1';
+ // Owner-approved release. Explicit rollback =0; invalid/duplicate values
+ // fail closed. Verified standalone west-GF package remains mandatory.
+ return verifiedWestGf&&(v.length===0||(v.length===1&&v[0]==='1'));
 }
 // Root-local coordinates from the verified model and fixture. A conservative
 // setback excludes the curved right front return too. Left bay seam at

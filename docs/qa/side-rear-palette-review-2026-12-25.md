@@ -20,3 +20,14 @@ Same camera moves: settled Front preset then Playwright mouse down at (640,367),
 - Right: diff bbox [537,188,1149,595]; full-frame mean absolute RGB [1.0231,2.2240,4.4675]. A narrow warm curved front return remains deliberately retained at screen x≈490–536; do not change without clarifying ownership with Colin. Industrial wall palette is visibly cooler, grey, lighter; original streak texture remains, no invented geometry. 
 - Visual review **pending Colin approval**, not a final restoration sign-off. Exterior photos remain private. Live main and Maps default unchanged. The result is a conservative tonal change only and does not imply complete material realism or photorealistic source match.
 
+## Owner-approved standalone default release candidate
+
+Colin approved the shown before/after exterior palette comparison on 25 Dec 2026. Release candidate changes **only the route flag default**: when the already verified standalone west upper-GF package is ready, missing `sideRearPaletteReview` and exact `=1` enable the same approved 473-triangle palette. Explicit `=0`, empty/malformed/duplicate values, and unverified/fallback package disable it. No shader/material value, source signature, triangle mask, protected/front/bay geometry, texture, Maps 3D, or unrelated interior change. Recovery branch verified again at 5833e068fe0c36f179b069e0519d31aa033e8559. Previous public main still at same SHA at test start.
+
+Actual dedicated Playwright 1280×720 same Noon Front preset and +155px orbit drag, three fresh navigations: ordinary default, exact `=1`, exact `=0`. All three reached scene-ready and west-GF/granite/oriel/review-speed ready; ready palette 473 triangles in default and =1, palette dataset absent for =0. All 15 GLB requests returned HTTP 200 each, no page/shader exception; blocked external resource generic error each, additional generic first-load 404 unattributed. Six screenshot comparisons are **pixel-identical, difference bbox null**:
+- default vs explicit 1, Front and Left;
+- default vs previously owner-reviewed candidate, Front and Left;
+- explicit 0 vs previous unmodified baseline, Front and Left.
+
+Fourteen focused source/regression tests and ambient TypeScript pass. The earlier all-elevation comparison is still valid because no actual palette/shader geometry change was made. Existing protected single bay one isolated raster pixel note remains applicable to before/after original comparison. Release can use exact recoverable commit and ordinary public URL after independent deployment/alias verification by root. No public action taken by this worktree.
+
