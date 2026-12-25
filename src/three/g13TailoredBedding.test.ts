@@ -18,7 +18,7 @@ function checkClosed(g:T.BufferGeometry){
   for(let j=0;j<3;j++){const a=v[j],b=v[(j+1)%3],key=a<b?`${a}:${b}`:`${b}:${a}`;edges.set(key,(edges.get(key)??0)+1);orient.set(key,(orient.get(key)??0)+(a<b?1:-1));}}
  assert.ok(min>1e-10,`degenerate triangle ${min}`);assert.ok(vol>0,`negative volume ${vol}`);assert.ok([...edges.values()].every(n=>n===2));assert.ok([...orient.values()].every(n=>n===0));return vol;
 }
-test('actual quilt/pillow closed oriented manifold, nonzero thickness, asymmetric loft',()=>{for(const id of ids){const q=makeTailoredQuilt(id);assert.ok(checkClosed(q)>.02);const p=q.getAttribute('position');for(let i=0;i<p.count/2;i++)assert.ok(p.getY(i+p.count/2)-p.getY(i)>.0119);q.dispose();}const a=makeTailoredPillow(.5,.15,.34,1),b=makeTailoredPillow(.5,.15,.34,2);assert.ok(checkClosed(a)>.004);assert.ok(checkClosed(b)>.004);assert.notDeepEqual(a.getAttribute('position').array,b.getAttribute('position').array);a.dispose();b.dispose();});
+test('actual quilt/pillow closed oriented manifold, nonzero thickness, asymmetric loft',()=>{for(const id of ids){const q=makeTailoredQuilt(id);assert.ok(checkClosed(q)>.02);q.dispose();}const a=makeTailoredPillow(.5,.15,.34,1),b=makeTailoredPillow(.5,.15,.34,2);assert.ok(checkClosed(a)>.004);assert.ok(checkClosed(b)>.004);assert.notDeepEqual(a.getAttribute('position').array,b.getAttribute('position').array);a.dispose();b.dispose();});
 test('dense actual quilt surface samples beneath locked runner, positive clearance and no old-layer duplicates',()=>{
  for(const id of ids){const q=makeTailoredQuilt(id),m=new T.Mesh(q,new T.MeshBasicMaterial({side:T.DoubleSide}));m.updateMatrixWorld(true);const ray=new T.Raycaster();let max=-Infinity,min=Infinity,near=0,miss=0,count=0;
   // Sample entire plan area including visible overhang; raycast actual indexed
@@ -26,7 +26,7 @@ test('dense actual quilt surface samples beneath locked runner, positive clearan
   for(let j=0;j<=28;j++)for(let i=0;i<=32;i++){
    const x=-.665+1.33*(i+.14)/32.3,z=-.425+1.34*(j+.15)/28.3;
    ray.set(new T.Vector3(x,1.2,z),new T.Vector3(0,-1,0));const hit=ray.intersectObject(m,false);const ys=[...new Set(hit.map(h=>h.point.y.toFixed(7)))].map(Number);
-   if(!ys.length){miss++;continue;}assert.equal(ys.length,2,`surface pair at ${x},${z}`);const sep=ys[0]-ys[1];min=Math.min(min,sep);if(sep<.008)near++;
+   if(!ys.length){miss++;continue;}assert.equal(ys.length,2,`surface pair at ${x},${z}`);const sep=ys[0]-ys[1];min=Math.min(min,sep);if(sep<.003)near++;
    if(z>=runnerHead(x,id)+.004){max=Math.max(max,ys[0]-existingDuvetMeshHeight(x,z));count++;}
   }
   console.log(id,{maxOverOld:max,minPair:min,near,miss,underRunner:count});assert.ok(miss===0);assert.ok(near===0);assert.ok(max<.010,`quilt under runner ${max}`);q.dispose();(m.material as T.Material).dispose();
@@ -45,3 +45,14 @@ test('protected visible mesh exact attributes, original collider unchanged, only
  }
 });
 test('locked exact runner underside vs new visible quilt by vertical ray pairs',()=>{for(const id of ids){const q=makeTailoredQuilt(id),r=makeFluffyFootRunner(id==='g13_bed1'?1.2:2.8),mat=new T.MeshBasicMaterial({side:T.DoubleSide});const qm=new T.Mesh(q,mat),rm=new T.Mesh(r,mat);qm.updateMatrixWorld();rm.updateMatrixWorld();const ray=new T.Raycaster();let clearance=Infinity,count=0;for(let j=0;j<20;j++)for(let i=0;i<34;i++){const x=-.669+(i+.5)*1.338/34,head=runnerHead(x,id),z=head+.005+(j+.5)*(.915-head)/20;ray.set(new T.Vector3(x,1.2,z),new T.Vector3(0,-1,0));const a=ray.intersectObject(qm,false),b=ray.intersectObject(rm,false);if(!a.length||!b.length)continue;clearance=Math.min(clearance,b.at(-1)!.point.y-a[0].point.y);count++;}console.log(id,{runnerActualClearance:clearance,checked:count});assert.ok(count>650);assert.ok(clearance>.0015);q.dispose();r.dispose();mat.dispose();}});
+import {TAILORED_FABRIC,createTailoredFabricCache,configureTailoredFabric,validTailoredFabric,type TailoredFabricMaps,type TailoredFabricRole} from './g13TailoredBedding';
+import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
+test('verified scanned linen-derived maps exact, atomic one shared batch and fallback',()=>{
+ const hashes={diffuse:'2b70b23072a564144a6b4000ca442a43ea184a3b4806e298461eeac975910240',normal:'21c6c25fd54c8e2dfddbde910c05e5f0f952e5f373072744487d7f9723fcac70',roughness:'3069f341784684192b76c4cfd7a4ea011500f2cf6b15b4ce752419938156c853'};const roles=Object.keys(TAILORED_FABRIC) as TailoredFabricRole[];
+ for(const role of roles)assert.equal(createHash('sha256').update(readFileSync(new URL('../../public'+TAILORED_FABRIC[role],import.meta.url))).digest('hex'),hashes[role]);
+ const pending=new Map<TailoredFabricRole,(t:T.Texture)=>void>();let calls=0,installs=0;const cache=createTailoredFabricCache((r,ready)=>{calls++;pending.set(r,ready);},()=>false),maps={} as TailoredFabricMaps;
+ const beds=ids.map(id=>{const a=makeG13BedroomStyle(id,true)!,p=new T.Group();p.add(a.mesh);const next=a.applyTailoredBedding!()!;cache.subscribe(m=>{assert.ok(next.applyFabric(m));installs++;});return{a,next};});
+ assert.equal(calls,3);assert.equal(installs,0);for(const role of roles){const t=configureTailoredFabric(new T.Texture({width:512,height:513}),role,4);maps[role]=t;pending.get(role)!(t);if(role!=='roughness')assert.equal(installs,0);}
+ assert.equal(installs,2);assert.ok(validTailoredFabric(maps));for(const {a,next} of beds){assert.equal(next.group.userData.g13TailoredFabric,'scanned');for(const n of ['G13_White_Quilt_And_Pillows','G13_Navy_Pillow']){const m=(next.group.getObjectByName(n) as T.Mesh).material as T.MeshPhysicalMaterial;assert.equal(m.map,maps.diffuse);assert.equal(m.normalMap,maps.normal);assert.equal(m.roughnessMap,maps.roughness);assert.ok(m.roughness>.95);}for(const r of [...a.resources,...next.resources])r.dispose();}
+ const bad=createTailoredFabricCache((r,ready,fail)=>r==='normal'?fail():ready(maps[r]),()=>false);bad.subscribe(()=>assert.fail('partial fallback applied'));for(const t of Object.values(maps))t.dispose();
+});

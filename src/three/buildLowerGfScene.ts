@@ -8,7 +8,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
-import { useG13TailoredBedding } from './g13TailoredBedding';
+import { useG13TailoredBedding,TAILORED_FABRIC,configureTailoredFabric,createTailoredFabricCache } from './g13TailoredBedding';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13BedroomSoftReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
@@ -125,6 +125,7 @@ export function buildLowerGfScene(options: {
   g13BedroomStyleReview?: boolean;
   g13BedroomSoftReview?: boolean;
   g13TailoredBeddingReview?: boolean;
+  onG13TailoredFabricReady?:(id:string)=>void;
   g13FridgeReview?: boolean;
   onG13FridgeReady?: () => void;
   sharedUnitInteractions?: boolean;
@@ -156,6 +157,7 @@ export function buildLowerGfScene(options: {
     g13BedroomStyleReview = false,
     g13BedroomSoftReview = false,
     g13TailoredBeddingReview = false,
+    onG13TailoredFabricReady,
     g13FridgeReview = false,
     onG13FridgeReady,
     sharedUnitInteractions=false,
@@ -199,6 +201,9 @@ export function buildLowerGfScene(options: {
       configureTeddyMap(loaded,role,isMobile?1:maxAnisotropy);
       ready(loaded);
     },undefined,failed));
+  },()=>!!isDisposed?.());
+  const tailoredFabricCache=createTailoredFabricCache((role,ready,failed)=>{
+    const texture=track(texLoader.load(TAILORED_FABRIC[role],loaded=>ready(configureTailoredFabric(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));
   },()=>!!isDisposed?.());
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
@@ -1763,7 +1768,7 @@ export function buildLowerGfScene(options: {
         slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
         slot.add(prototype.mesh);
         if(useG13TailoredBedding(f.id,g13TailoredBeddingReview)){
-          const tailored=prototype.applyTailoredBedding?.();if(tailored)for(const resource of tailored.resources)track(resource);
+          const tailored=prototype.applyTailoredBedding?.();if(tailored){for(const resource of tailored.resources)track(resource);tailoredFabricCache.subscribe(maps=>{if(!isDisposed?.()&&tailored.applyFabric(maps)){onG13TailoredFabricReady?.(f.id);onTextureLoad?.();}});}
         }
         if(prototype.applyTeddyMaps) bedroomTeddyCache.subscribe(maps=>{
           if(!isDisposed?.() && prototype.applyTeddyMaps?.(maps))onTextureLoad?.();

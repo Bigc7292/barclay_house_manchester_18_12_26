@@ -467,6 +467,7 @@ export function ThreeLowerGfViewer({
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
     let currentMainLightsOn = true;
+    const g13TailoredFabricReady=new Set<string>();
     const resources: LowerGfSceneResources = buildLowerGfScene({
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
@@ -483,6 +484,7 @@ export function ThreeLowerGfViewer({
       g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13WardrobeReview'),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomStyleReview'),
       g13TailoredBeddingReview: g13TailoredBeddingRequested(window.location.search,activePresetRef.current),
+      onG13TailoredFabricReady:id=>{g13TailoredFabricReady.add(id);renderer.domElement.dataset.g13TailoredFabric=[...g13TailoredFabricReady].sort().join(',');},
       g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomSoftReview'),
       g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),
       sharedUnitInteractions:sharedInteractions,

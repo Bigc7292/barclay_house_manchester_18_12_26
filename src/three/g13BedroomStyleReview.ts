@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { buildTailoredBedding,makeCottonNormal } from './g13TailoredBedding';
+import { buildTailoredBedding,makeCottonNormal,neutralTailoredMap,validTailoredFabric,type TailoredFabricMaps } from './g13TailoredBedding';
 import { loftPillow, makeBeddingPileNormal, makeFluffyFootRunner, useG13BedroomSoft, validTeddyMaps, type TeddyMaps } from './g13BedroomSoftReview';
 
 /** Measured fitted GothicBed_01 donor envelope before existing per-slot scale. Not survey. */
@@ -38,7 +38,7 @@ function cloth(width: number, zStart: number, zEnd: number, top: number, sideDro
 /** Original source-owned style study. One grouped visual mesh keeps the donor's
  * conservative one-mesh collision envelope and real surface ray intersections.
  * No extra image requests, no catalogue or shared material mutations. */
-export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean; applyTailoredBedding?:()=>{group:THREE.Group;resources:Disposable[]}|null } | null {
+export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean; applyTailoredBedding?:()=>{group:THREE.Group;resources:Disposable[];applyFabric:(m:TailoredFabricMaps)=>boolean}|null } | null {
   if(!useG13BedroomStyle(id,true)) return null;
   const soft = useG13BedroomSoft(id,softReview);
   const geometries: THREE.BufferGeometry[] = [], materials: THREE.Material[] = [], partNames: string[] = [];
@@ -129,15 +129,17 @@ export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THR
     visibleGeometry.setIndex(indices);
     const group=new THREE.Group();group.name='G13_Tailored_Bedding_Review';
     const kept=new THREE.Mesh(visibleGeometry,uniqueMaterials);kept.name='G13_Approved_Frame_Mattress_And_Throw';kept.castShadow=kept.receiveShadow=true;group.add(kept);
-    const normal=makeCottonNormal();const fabric=linen.clone();fabric.name='G13_Tailored_Ivory_Cotton';fabric.color.setHex(0xf4f1e8);fabric.side=THREE.FrontSide;fabric.roughness=.88;fabric.sheen=.42;fabric.sheenRoughness=.88;fabric.specularIntensity=.32;fabric.normalMap=normal;fabric.normalScale.set(.26,.26);
-    const blue=fabric.clone();blue.name='G13_Tailored_Navy_Cotton';blue.color.setHex(0x303f59);blue.sheenColor.setHex(0x8292ac);
+    const normal=makeCottonNormal(),neutralColor=neutralTailoredMap(true),neutralRoughness=neutralTailoredMap(false);const fabric=linen.clone();fabric.name='G13_Tailored_Ivory_Cotton';fabric.color.setHex(0xf6f3eb);fabric.side=THREE.FrontSide;fabric.roughness=.99;fabric.sheen=.20;fabric.sheenRoughness=.95;fabric.specularIntensity=.18;fabric.map=neutralColor;fabric.roughnessMap=neutralRoughness;fabric.normalMap=normal;fabric.normalScale.set(.48,.48);
+    const blue=fabric.clone();blue.name='G13_Tailored_Navy_Cotton';blue.color.setHex(0x435572);blue.sheenColor.setHex(0x7c8da8);blue.sheen=.12;blue.specularIntensity=.10;
     for(const [piece,mat,name] of [[replacement.cotton,fabric,'G13_White_Quilt_And_Pillows'],[replacement.navy,blue,'G13_Navy_Pillow']] as const){const p=new THREE.Mesh(piece,mat);p.name=name;p.castShadow=p.receiveShadow=true;group.add(p);}
     // Existing collider's indexed geometry, ranges and per-material ray side
     // continue to be the exact ordinary bed. Do not alter its transform or raycast.
     const proxies=uniqueMaterials.map(original=>new THREE.MeshBasicMaterial({visible:false,colorWrite:false,depthWrite:false,side:original.side}));
     mesh.material=proxies;mesh.castShadow=mesh.receiveShadow=false;mesh.userData.g13BeddingCollisionProxy=true;
     mesh.parent.add(group);mesh.parent.userData.g13TailoredBedding=true;tailoredApplied=true;
-    return{group,resources:[visibleGeometry,...pieces,normal,fabric,blue,...proxies]};
+    let installed=false;group.userData.g13TailoredFabric='fallback';
+    const applyFabric=(m:TailoredFabricMaps)=>{if(installed)return true;if(!validTailoredFabric(m))return false;for(const mat of [fabric,blue]){mat.map=m.diffuse;mat.normalMap=m.normal;mat.roughnessMap=m.roughness;mat.normalScale.set(.90,.90);mat.needsUpdate=true;}installed=true;group.userData.g13TailoredFabric='scanned';return true;};
+    return{group,resources:[visibleGeometry,...pieces,normal,neutralColor,neutralRoughness,fabric,blue,...proxies],applyFabric};
   }:undefined;
   return {mesh,resources,partNames,applyTeddyMaps,applyTailoredBedding};
 }
