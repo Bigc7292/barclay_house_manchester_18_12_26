@@ -1,3 +1,4 @@
+import {BUILDING_HUD_RESET_EVENT,buildingHudEnabled} from './utils/buildingHud';
 import {pedestrianReviewRequested} from './utils/mapPedestrian';
 import {standaloneQueryHygiene} from './utils/standaloneQueryHygiene';
 import {readPose, viewportMapPreset} from './utils/mapPose';
@@ -309,6 +310,31 @@ export default function App() {
     window.dispatchEvent(new Event(INTERIOR_HUD_RESET_EVENT));
     if(interiorHudHidden||!document.querySelector('[role="dialog"]'))(interiorHudHidden?showHudButtonRef:hideHudButtonRef).current?.focus({preventScroll:true});
   },[interiorHudHidden]);
+  // Building-only clean view uses independent state and focus; no Maps/interior policy changes.
+  const canHideBuildingHud=buildingHudEnabled(rendererReleaseSearch,exterior,tourActive,clear);
+  const [hideBuildingHud,setHideBuildingHud]=useState(false);
+  const buildingHudHidden=canHideBuildingHud&&hideBuildingHud;
+  const buildingHideRef=useRef<HTMLButtonElement>(null),buildingShowRef=useRef<HTMLButtonElement>(null);
+  const buildingFocusRef=useRef(false);
+  const toggleBuildingHud=useCallback(()=>{
+    if(!canHideBuildingHud||(!buildingHudHidden&&(spacesDrawerOpen||document.querySelector('[role="dialog"]'))))return;
+    buildingFocusRef.current=true;setHideBuildingHud(hidden=>!hidden);
+  },[canHideBuildingHud,buildingHudHidden,spacesDrawerOpen]);
+  useEffect(()=>{if(!canHideBuildingHud){setHideBuildingHud(false);buildingFocusRef.current=false;}},[canHideBuildingHud]);
+  useEffect(()=>{
+    if(!canHideBuildingHud)return;
+    const onKey=(e:KeyboardEvent)=>{
+      const target=e.target,editing=target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"]');
+      if(!interiorHudShortcutAllowed(e,editing,(!buildingHudHidden&&spacesDrawerOpen)||!!document.querySelector('[role="dialog"]')))return;
+      e.preventDefault();e.stopPropagation();toggleBuildingHud();
+    };
+    window.addEventListener('keydown',onKey,true);return()=>window.removeEventListener('keydown',onKey,true);
+  },[canHideBuildingHud,buildingHudHidden,spacesDrawerOpen,toggleBuildingHud]);
+  useLayoutEffect(()=>{
+    if(!buildingFocusRef.current)return;
+    buildingFocusRef.current=false;window.dispatchEvent(new Event(BUILDING_HUD_RESET_EVENT));
+    (buildingHudHidden?buildingShowRef:buildingHideRef).current?.focus({preventScroll:true});
+  },[buildingHudHidden]);
   const [professional,setProfessional] = useState(params.get('mode')==='pro' || initialUrlState.showWallTypes || sectionPanelOpen);
   const experience = viewModeFor(tourActive,professional);
   const tourFullscreen = useRef(false);
@@ -928,7 +954,7 @@ export default function App() {
       )}
 
       {/* Top Architectural Header Bar — ultra-slim single row on mobile phones */}
-      {!clear && !tourActive && !interiorHudHidden && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
+      {!clear && !tourActive && !interiorHudHidden && !buildingHudHidden && <header className="z-30 flex flex-wrap items-center justify-center sm:justify-between gap-1.5 border-b border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
         <div className="hidden min-w-0 items-center gap-2 sm:flex sm:gap-3">
           <div className="flex h-6 w-6 shrink-0 items-center justify-center border border-amber-500/40 bg-amber-500/10 text-amber-300 sm:h-7 sm:w-7">
             <Building2 className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -1113,6 +1139,11 @@ export default function App() {
             <span className="hidden lg:inline">{shareCopied ? 'Copied' : 'Share'}</span>
           </button>
 
+          {canHideBuildingHud && <button
+            ref={buildingHideRef} type="button" onClick={toggleBuildingHud}
+            aria-label="Hide Building controls" aria-keyshortcuts="H" title="Hide Building controls (H)"
+            className="flex h-11 w-11 items-center justify-center border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-amber-400 hover:text-white sm:h-8 sm:w-8"
+          ><EyeOff className="h-3.5 w-3.5 sm:h-4 sm:w-4" /></button>}
           {canHideInteriorHud && <button
             ref={hideHudButtonRef}
             type="button"
@@ -1142,12 +1173,12 @@ export default function App() {
       </header>}
 
       {/* Main 3D Viewport */}
-      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} data-lower-gf-dock-layout={lowerGfDockLayout?'true':undefined} data-lower-gf-walk={lowerGfDockLayout&&lgfWalkMode?'true':undefined} data-interior-hud-hidden={interiorHudHidden?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
+      <main ref={mainViewportRef} data-two-bed-mobile-layout={twoBedDockLayout?'true':undefined} data-two-bed-walk={twoBedDockLayout&&walkMode?'true':undefined} data-lower-gf-dock-layout={lowerGfDockLayout?'true':undefined} data-lower-gf-walk={lowerGfDockLayout&&lgfWalkMode?'true':undefined} data-interior-hud-hidden={interiorHudHidden?'true':undefined} data-building-hud-hidden={buildingHudHidden?'true':undefined} className="relative min-h-0 flex-1 overflow-hidden">
         <section className={tourActive?'absolute inset-0 [&_canvas]:pointer-events-none [&_div[data-scene-ready=true]>:not(:first-child)]:hidden':'absolute inset-0'}>
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
         {exterior ? (
           <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
-            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive}/>
+            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive} hudHidden={buildingHudHidden}/>
         ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}
@@ -1224,7 +1255,11 @@ export default function App() {
         )}
 
         </Suspense></section>
-        {interiorHudHidden ? <button
+        {buildingHudHidden ? <button
+          ref={buildingShowRef} type="button" onClick={toggleBuildingHud}
+          aria-label="Show Building controls" aria-keyshortcuts="H" title="Show Building controls (H)"
+          className="building-hud-restore absolute z-40 flex h-11 w-11 items-center justify-center rounded border border-zinc-500/70 bg-zinc-950/65 text-white opacity-80 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-amber-400"
+        ><Eye className="h-4 w-4" /></button> : interiorHudHidden ? <button
           ref={showHudButtonRef}
           type="button"
           onClick={toggleInteriorHud}

@@ -1,3 +1,4 @@
+import {BUILDING_HUD_RESET_EVENT,preserveBuildingHudPose,resetBuildingHudInput} from '../utils/buildingHud';
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import { startExteriorReviewManifest, loadBaseReviewManifest } from '../three/exteriorReviewManifest';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
@@ -56,12 +57,14 @@ export function Exterior({
   onView,
   enter,
   touring,
+  hudHidden=false,
 }: {
   view: BuildingView;
   time: TimeOfDayKey;
   onView: (v: BuildingView) => void;
   enter: () => void;
   touring: boolean;
+  hudHidden?:boolean;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState('Loading Barclay House…');
@@ -71,6 +74,7 @@ export function Exterior({
   const [zoomUiEnabled] = useState(() => explicitZoomRequested(location.search));
   const [zoomAvailable,setZoomAvailable] = useState(false);
   const touringRef = useRef(touring); touringRef.current = touring;
+  const hudHiddenRef=useRef(hudHidden);hudHiddenRef.current=hudHidden;
   const [tiltFeedback, setTiltFeedback] = useState('');
   const westRejected = useRef(false);
   const [reviewFallback,setReviewFallback]=useState(false);
@@ -344,12 +348,20 @@ export function Exterior({
       window.addEventListener('pointerdown',onOutsideTapDown,true);
     }
     api.current = { aim, look, zoom, light, water: (enabled) => {waterRequested=enabled;if(selected==='canal') aim(selected);else syncWater();} };
+    const heldHudPointers=new Set<number>();
+    const rememberHudPointer=(e:PointerEvent)=>heldHudPointers.add(e.pointerId);
+    const forgetHudPointer=(e:PointerEvent)=>heldHudPointers.delete(e.pointerId);
+    const onResetHud=()=>resetBuildingHudInput(controls,renderer.domElement,heldHudPointers,clearDoubleTap);
+    renderer.domElement.addEventListener('pointerdown',rememberHudPointer,true);
+    window.addEventListener('pointerup',forgetHudPointer,true);
+    window.addEventListener('pointercancel',forgetHudPointer,true);
+    window.addEventListener(BUILDING_HUD_RESET_EVENT,onResetHud);
     reduce.addEventListener('change',syncWater);
     touch.addEventListener('change',syncWater);
     document.addEventListener('visibilitychange',syncWaterClock);
     if (tiltUiEnabled || zoomUiEnabled) controls.addEventListener('start', () => setTiltFeedback(''));
     controls.addEventListener('change', () => { if (entranceActive) constrainEntrancePose(camera,controls.target); else if (tiltActive && tiltBounds) constrainBuildingTilt(camera,controls.target,tiltBounds); render(); });
-    let previousPortrait: boolean | null = null;
+    let previousPortrait: boolean | null = null,previousHudHidden=hudHiddenRef.current;
     const resize = () => {
       if(disposed)return;
       if(compiling){pendingResize=true;return;}
@@ -359,7 +371,9 @@ export function Exterior({
       renderer.setSize(el.clientWidth, el.clientHeight);
       const portrait = matchMedia('(orientation: portrait)').matches;
       const reset = !tiltUiEnabled || (!entranceActive && !tiltActive) || shouldResetExteriorViewport(previousPortrait,portrait);
-      previousPortrait = portrait;
+      const preserveHudPose=preserveBuildingHudPose(previousHudHidden,hudHiddenRef.current);
+      previousHudHidden=hudHiddenRef.current;previousPortrait = portrait;
+      if(preserveHudPose){render();return;}
       if (reset) aim(selected);
       else {
         if (entranceActive) constrainEntrancePose(camera,controls.target);
@@ -549,6 +563,10 @@ export function Exterior({
       load.abort();
       compileAttempt.abort();
       renderer.domElement.removeEventListener('webglcontextlost',onContextLost);
+      renderer.domElement.removeEventListener('pointerdown',rememberHudPointer,true);
+      window.removeEventListener('pointerup',forgetHudPointer,true);
+      window.removeEventListener('pointercancel',forgetHudPointer,true);
+      window.removeEventListener(BUILDING_HUD_RESET_EVENT,onResetHud);
       renderer.domElement.removeEventListener('pointerdown',onTapDown);
       renderer.domElement.removeEventListener('pointermove',onTapMove);
       renderer.domElement.removeEventListener('pointerup',onTapUp);
@@ -584,7 +602,7 @@ export function Exterior({
   return (
     <section
       data-scene-ready={!status}
-      data-exterior-controls={!touring}
+      data-exterior-controls={!touring&&!hudHidden}
       className="exterior-layout absolute inset-0"
       style={{
         background:
@@ -600,7 +618,7 @@ export function Exterior({
         className="exterior-viewport absolute inset-0 cursor-grab active:cursor-grabbing"
         aria-label="Barclay House 3D model"
       />
-      {!touring && (
+      {!touring && !hudHidden && (
         <div
           className={
             'exterior-heading absolute top-5 left-5 sm:top-8 sm:left-9 ' + (tiltUiEnabled ? 'pointer-events-none ' : '') +
@@ -636,7 +654,7 @@ export function Exterior({
           )}
         </div>
       )}
-      {!touring && <div className={'exterior-controls absolute bottom-6 flex w-max max-w-[96vw] flex-col items-center gap-2 whitespace-nowrap' + (tiltUiEnabled ? ' pointer-events-none' : '')}>
+      {!touring && !hudHidden && <div className={'exterior-controls absolute bottom-6 flex w-max max-w-[96vw] flex-col items-center gap-2 whitespace-nowrap' + (tiltUiEnabled ? ' pointer-events-none' : '')}>
         <p
           className={
             'exterior-orbit-hint text-xs ' + (tiltUiEnabled ? 'pointer-events-none ' : '') + (time === 'night' ? 'text-white' : 'text-zinc-900')
