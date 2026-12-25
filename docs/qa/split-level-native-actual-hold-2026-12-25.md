@@ -1,0 +1,13 @@
+# Independent split-level actual browser qualification: HOLD
+
+This review is isolated. No public deployment, source geometry or collision radius modification, actual staircase certification or photoreal score is authorized or claimed.
+
+The exact V3 private viewer loaded using pinned packaged Chromium 158.0.1 and SwiftShader. The initial system Chromium wrapper failed before browser initialization because its executable was missing; preserve this prior failure. Actual private renderer first frame 2,763 ms with four HTTP 200 responses and no recorded console/request errors; two raw screenshots, overview and source entry, captured. Exact asset identity and 203 mesh ray targets/12 excluded source support owner identities validated. Ordinary trusted input moved 1.53956 m inside the upper level; the staircase down/up/return and deliberate guard refusal were not completed. No actual ray veto occurred. This is a partial browser trace and not proof of staircase traversability.
+
+Observed 27 distinct native pose timestamps, median interval 33.35 ms, max 4,599.772 ms, final interval 4,149.888 ms. Four zero-motion samples. Runtime deliberately starts with zero delta after idle. Prior external tester bounded pulse by poll count, which can expire before any new native frame during a software-renderer burst. A zero-displacement sample alone is not evidence of a physical blockage; preserve actual distinct-frame and veto evidence separately.
+
+The new generic external sampler reads native pose timestamps, handles duplicate snapshots and initial zero-delta frame, detects goal/overshoot/distinct stationary frames, and enforces absolute elapsed deadline. Five CPU-only unit tests pass. It has no browser state or pose setter. Commit 443eb8015c60337c942b733f9326a1d6b22d48fc and tests da7747efa82e2cdfa022a773c0b3877f526029c1. Next separately approved actual run can use 640×360 software QA viewport, not a substitute for desktop/mobile physical performance. Keep same geometry, materials, source walls, radii, ray policy and validated stair geometry. Require actual trusted trajectory, eye-height progression and source edge refusal; no teleport or forced pose.
+
+The managed cloud disconnected during subsequent CPU script preparation, so next browser harness variant is not yet verified. Prior exact browser evidence and source model are retained in private checkpoints. Public Git intentionally contains no private source pixels, coordinates or raw review images.
+
+No release. Previous successful CPU mesh-ray path remains a distinct CPU qualification, not a browser pass. Previous exact backup branch and all earlier generic adapter commits remain available.
