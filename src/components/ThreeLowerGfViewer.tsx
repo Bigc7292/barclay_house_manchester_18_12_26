@@ -16,6 +16,7 @@ import { g13MediaStyleRequested } from '../three/g13MediaStyle';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
 import { g13FridgeRequested, type G13Compartment } from '../three/g13FridgeReview';
 import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
+import { g13TailoredBeddingRequested } from '../three/g13TailoredBedding';
 import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
 import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
@@ -441,6 +442,7 @@ export function ThreeLowerGfViewer({
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13MediaStyleReview'),
       g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13WardrobeReview'),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomStyleReview'),
+      g13TailoredBeddingReview: g13TailoredBeddingRequested(window.location.search,activePresetRef.current),
       g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomSoftReview'),
       g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),
       sharedUnitInteractions:sharedInteractions,
