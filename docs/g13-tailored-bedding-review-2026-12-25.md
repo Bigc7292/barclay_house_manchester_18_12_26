@@ -16,3 +16,23 @@ Official [Barclay House apartments](https://barclay-house.com/two-bedroom-apartm
 ## Remaining release gates
 
 Actual same fixed bedroom1/bedroom2 images and close-up same light, actual properly settled assets; compare broad quilt loft/folds, natural corners and seams, matte-white fabric and navy pillow, absence of float/poke/dotted seams compared with exact ordinary route. Verify original frame/throw and collision, non-G13 routes unchanged, first-frame/interaction without quality cuts. If pillows remain thin/stiff or layering artifacts visible, HOLD and revisit properly tailored physical cloth workflow. No release without owner visual yes. No GPU used for this recorded source checkpoint.
+
+## Actual visual QA — HOLD (f8db713)
+
+Exact candidate `f8db7134dc5fb4c1669f41e47510e33aabc05b46`, isolated local static production build, real Intel Iris Xe ANGLE D3D11 Chrome, 1280x720. No user browser/profile or external DNS/API requests; disposable contexts closed. Both phases started from `?space=lowergf&unit=g13&preset=g13_bed1&walk=1&tod=noon&model=project&interiorHud=1&lowerGfDock=1`, candidate additionally `g13TailoredBeddingReview=1`. Ordinary no actual bedding dataset; candidate reports exact `g13_bed1,g13_bed2` constructed slots. Actual Bedroom2 through trusted navigation button; four trusted wheel steps in clean room view for each close-up. Before/after actual perspective eye/direction matched <1e-5, FOV room72.000002 / close51.580292; same fixed viewport. No missing required teddy texture, all 157 local responses200 per arm, pending0, no failed local request/page/shader error. Initial diagnostic preflight was stopped and camera init script invocation corrected; no application change or preflight image claim. Final actual eight captures all complete, browser/server closed.
+
+| Phase | Actual scene-ready | All observed local requests settled | Captures |
+|---|---:|---:|---:|
+| Ordinary baseline (first) | 12.453s | 107.672s | 4 |
+| Tailored review (second) | 12.359s | 35.563s | 4 |
+
+Order/driver/asset settling confounds, no performance improvement claim. Main-thread long tasks baseline21 max38.083s, candidate20 max8.479s; temporary instrumentation and run order make these observations non-causal. No production speed claim. Source mesh retained exact geometry and approved frame/throw materials; actual unmodified close-up crop equality:
+
+| Protected crop (x0,y0,x1,y1) | Exact matching pixels |
+| --- | ---: |
+| Bedroom1 headboard (705,215,985,335) | 33,600/33,600 |
+| Bedroom1 foot throw (285,591,510,660) | 15,525/15,525 |
+| Bedroom2 headboard (635,205,750,280) | 8,625/8,625 |
+| Bedroom2 foot throw (282,426,350,502) | 5,168/5,168 |
+
+The four matched full images differ in expected bedding and related shading/reflection areas; source protection and exact crop proof do not mean all frame/shadow pixels globally unchanged. The actual pillow shape is a meaningful visual improvement versus old upright rounded boxes: asymmetry, pinched seam/corners and folds are more evident, white pillow loft looks softer; navy accent has more fullness. New white quilt shows loft and an irregular drape, but broad surface still reads comparatively smooth. **Bed2 exposed side hem appears as a conspicuous dark, angular ridge/shadow; this is not acceptable final textile quality.** Actual source layer/runner sample tests passed, but the image shows a hard edge, so no visual clearance/photorealistic guarantee. Blue accent still slightly shiny/synthetic. Do not promote by source tests alone. The preferred next targeted improvement is a continuous tapered/rounded sewn side hem and less regular folds while maintaining exact runner-contact/top support, and more matte woven navy material; re-evaluate actual closeups in both beds. Preserve current isolated candidate as visual evidence and rollback. Private two comparative contact sheets (room and close-up) provided to parent for Colin, raw screenshots/report kept private and not committed. No main modification or production release.
