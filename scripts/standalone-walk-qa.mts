@@ -59,9 +59,29 @@ try{
  const inspectWardrobe=async(room:string)=>{const id='tb_'+room+'_wardrobe';const q=await state(),leaves=q.wardrobes.filter((x:any)=>x.id===id);if(!leaves.length){record({op:'wardrobe HOLD no source leaf',room});return;}
  for(const side of ['left','right']){let s=await state(),leaf=s.wardrobes.find((x:any)=>x.id===id&&x.side===side);if(!leaf?.projection)continue;const t=leaf.projection.position,origin=point(s);
  const preferred: XZ[]=room==='bed1'?[[-2,-1.15],[-2.15,side==='left'?-.95:-1.35],[-1.8,-1.45]]:[[.2,-2.55],[.4,-2.5],[0,-2.2]];const stances=[...preferred,...[.9,1.2,1.5,1.8].flatMap(r=>Array.from({length:16},(_,i)=>[t[0]+Math.cos(i*Math.PI/8)*r,t[2]+Math.sin(i*Math.PI/8)*r] as XZ))].filter(p=>roomAt(p)===room&&d(p,[t[0],t[2]])>=.8&&d(p,[t[0],t[2]])<2.3).sort((a,b)=>(preferred.includes(a)?preferred.indexOf(a)-10:d(origin,a))-(preferred.includes(b)?preferred.indexOf(b)-10:d(origin,b)));
- let found=false;for(const p of stances.slice(0,40)){if(route(point(s),room,s,[],p,.25)&&await go(room,p,.14)){found=true;break;}}
- if(!found){record({op:'wardrobe approach HOLD',room,side});continue;}s=await state();leaf=s.wardrobes.find((x:any)=>x.id===id&&x.side===side);await face(leaf.projection.position);await page.keyboard.press('e');await delay(850);let a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);record({op:'trusted wardrobe open',room,side,before:leaf,after:a,preset:(await state()).pose.preset,opened:a.angle>.15,evidence:await shot('wardrobe-open-'+room+'-'+side)});
- if(a.angle>.15){if(a.interior){await face(a.interior);record({op:'interior observation requires screenshot review',room,side,evidence:await shot('wardrobe-interior-'+room+'-'+side)});}await face(a.projection.position);await page.keyboard.press('e');await delay(850);a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);record({op:'trusted wardrobe close',room,side,closed:a.angle<.035,after:a});}
+ let found=false,a:any=null,attempts=0;
+ for(const p of stances.slice(0,40)){
+  s=await state();if(!route(point(s),room,s,[],p,.14)||!await go(room,p,.14))continue;
+  found=true;s=await state();leaf=s.wardrobes.find((x:any)=>x.id===id&&x.side===side);
+  await face(leaf.projection.position);await page.keyboard.press('e');await delay(850);a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);
+  record({op:'trusted wardrobe open',room,side,stance:point(await state()),before:leaf,after:a,preset:(await state()).pose.preset,opened:a.angle>.15,evidence:await shot('wardrobe-open-'+room+'-'+side+'-'+(++attempts))});
+  if(a.angle>.15)break;
+  if(attempts>=3){const open=page.getByRole('button',{name:'Open '+side+' wardrobe',exact:true});if(await open.isVisible()){await open.click({timeout:3000});await delay(850);a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);record({op:'trusted physical wardrobe HUD open fallback',room,side,opened:a.angle>.15,after:a,evidence:await shot('wardrobe-hud-open-'+room+'-'+side)});}break;}
+ }
+ if(!found||!a){record({op:'wardrobe approach HOLD',room,side});continue;}
+ if(a.angle>.15){
+ const openedAt=point(await state());
+ const probe=()=>page.evaluate(({id,side}:any)=>(window as any).__BH_STANDALONE_QA__?.probe(id,side),{id,side});
+ let sight=await probe();
+ const observeStances:XZ[]=room==='bed1'?[[-2.15,-1.15],[-1.85,-1.30],[-2.2,-1.45]]:[[.3,-2.5],[.1,-2.55],[0,-2.4]];
+ for(const p of observeStances){if(sight?.visible)break;const curr=await state();if(d(point(curr),p)<.15||!route(point(curr),room,curr,[],p,.13))continue;if(await go(room,p,.13))sight=await probe();}
+ if(sight?.visible&&sight.hits?.[0]?.target){await face(sight.hits[0].target);record({op:'actual inside rail/hanger ray and screenshot',room,side,sight:await probe(),evidence:await shot('wardrobe-interior-'+room+'-'+side)});}
+ else{if(a.interior)await face(a.interior);record({op:'interior observation HOLD no visible exact internal primitive',room,side,sight,evidence:await shot('wardrobe-interior-'+room+'-'+side)});}
+ if(d(point(await state()),openedAt)>.14)await go(room,openedAt,.12);
+ a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);await face(a.projection.position);await page.keyboard.press('e');await delay(850);a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);
+ if(a.angle>.035){const close=page.getByRole('button',{name:'Close '+side+' wardrobe',exact:true});if(await close.isVisible()){await close.click({timeout:3000});await delay(850);a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);record({op:'trusted physical wardrobe HUD close fallback',room,side,closed:a.angle<.035,after:a});}}
+ record({op:'trusted wardrobe close',room,side,closed:a.angle<.035,after:a});
+ }
  }
  };
  const controls=async()=>{for(const pair of [['Main Light','lamp'],['Lamp','lamp'],['Curtains','curtain']]){const b=page.getByRole('button',{name:new RegExp('^'+pair[0])}).first();if(!await b.isVisible()){record({op:'control HOLD not visible',name:pair[0]});continue;}const before=(await state()).features,text=await b.innerText();await b.click({timeout:5000});await delay(350);record({op:'trusted control toggle',name:pair[0],beforeText:text,afterText:await b.innerText(),before,after:(await state()).features});await b.click({timeout:5000});await delay(250);}};
@@ -82,11 +102,28 @@ try{
    if(!await go('living',[2.18303,-.90],.10)){record({op:'physical seat approach HOLD'});return;}
    const sit=page.getByRole('button',{name:'Sit on sofa',exact:true}).first();
    if(!await sit.isVisible()){record({op:'physical seat button HOLD',preset:(await state()).pose.preset});return;}
-   const before=(await state()).pose;await sit.click({timeout:5000});
-   let q:any=null;const deadline=now()+22000;
-   while(now()<deadline){try{q=await state();if(q.pose.seat==='seated')break;}catch{}await delay(180);}
-   record({op:'physical trusted Sit',before,after:q?.pose,evidence:await shot('physical-seat')});
+   const target:XZ=[2.18303,-.90];
+   let q:any=null,before:any=null;
+   for(let attempt=0;attempt<3;attempt++){
+    for(let n=0;n<5;n++){const curr=await state(),pos=point(curr),distance=d(pos,target);if(distance<.022)break;
+     await face([target[0],curr.pose.p[1],target[1]]);await pulse('w',Math.max(8,Math.min(32,distance/3.2*1000)));const after=await state();record({op:'trusted micro-align to source-known seat entry',before:curr.pose,after:after.pose,target});}
+    before=(await state()).pose;await sit.click({timeout:5000});q=null;
+    const deadline=now()+12000;while(now()<deadline){try{q=await state();if(q.pose.seat==='seated')break;}catch{}if(await page.getByText(/Move to the clear front corner/).first().isVisible())break;await delay(180);}
+    record({op:'physical trusted Sit',attempt,before,after:q?.pose,evidence:await shot('physical-seat-'+attempt)});
+    if(q?.pose.seat==='seated')break;
+   }
    if(q?.pose.seat!=='seated')return;
+   // A private synthetic SILENCE transport fixture, not music or user media.
+   // No fetch, no bundled audio; actual trusted TV click is exercised.
+   try{
+    const rate=8000,frames=rate*5,wav=Buffer.alloc(44+frames*2);
+    wav.write('RIFF',0);wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(rate,24);wav.writeUInt32LE(rate*2,28);wav.writeUInt16LE(2,32);wav.writeUInt16LE(16,34);wav.write('data',36);wav.writeUInt32LE(frames*2,40);
+    const fixture=path.join(out,'private-silent-transport.wav');await fs.writeFile(fixture,wav);
+    const input=page.getByLabel('Choose authorized local audio');await input.setInputFiles(fixture,{timeout:3000});await delay(350);
+    const tv=page.getByRole('button',{name:/^TV/}).first();const beforeTv=await tv.innerText();await tv.click({timeout:5000});await delay(500);const afterTv=await tv.innerText();
+    record({op:'trusted TV click after synthetic silent local file selection (transport only)',beforeTv,afterTv,features:(await state()).features.filter((f:any)=>f.kind==='tv'),evidence:await shot('physical-seat-tv')});
+    const clear=page.getByRole('button',{name:'Clear audio',exact:true});if(await clear.isVisible())await clear.click({timeout:3000});
+   }catch(e){record({op:'local silent transport test HOLD',error:String(e)});}
    const stand=page.getByRole('button',{name:'Stand from sofa',exact:true}).first();
    if(!await stand.isVisible())return;
    await stand.click({timeout:5000});q=null;const end=now()+22000;
@@ -105,6 +142,12 @@ try{
   if(await go('living',stance,.20)){const before=await state();await face([target[0],before.pose.p[1],target[1]]);await pulse('w',180);const after=await state();record({op:'actual native frontier diagnostic (not room pass)',room,stance,target,before:before.pose,after:after.pose,travel:d(point(before),point(after)),evidence:await shot('frontier-'+room+'-'+now())});}
   else record({op:'frontier stance HOLD',room,stance});
  }if(arrived&&room.startsWith('bed'))await inspectWardrobe(room);
+ if(arrived&&room==='bed2'){
+   let mirror=await page.evaluate(()=>(window as any).__BH_STANDALONE_QA__?.probe('tb_bed2_mirror'));
+   for(const p of [[.2,-2.55],[.5,-2.55],[.6,-2.65],[.1,-2.4]] as XZ[]){if(mirror?.visible)break;const curr=await state();if(route(point(curr),'bed2',curr,[],p,.14)&&await go('bed2',p,.14))mirror=await page.evaluate(()=>(window as any).__BH_STANDALONE_QA__?.probe('tb_bed2_mirror'));}
+   if(mirror?.target)await face(mirror.target);
+   record({op:mirror?.visible?'actual mirror direct ray (visual review required)':'mirror visibility HOLD',mirror,evidence:await shot('bed2-mirror')});
+ }
  if(arrived&&room==='kitchen'){const s=await state();record({op:'physical kitchen interaction gating',preset:s.pose.preset,fridge:s.features.find((x:any)=>x.kind==='fridge'),openFridgeButton:await page.getByRole('button',{name:/Open fridge/}).count()});await inspectFridge();}if(arrived&&room==='living')await inspectSeat();
  hall=await go('hall',[initial.pose.p[0],initial.pose.p[2]],.24);record({op:'reverse path to hall',from:room,arrived:hall});await save();}
  }else if(entry==='i_bed1'||entry==='i_bed2'){await inspectWardrobe(entry.slice(2));record({op:'direct room preset interaction only; not a round trip'});}
