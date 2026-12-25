@@ -1,0 +1,13 @@
+# Lower GF Gothic bedding V2 — source mattress head coverage correction
+
+V1 exact CPU-tested ed53a0f preserved backup/pre-lgf-gothic-head-coverage-2026-12-25. Actual native G12 baseline/candidate all eight room/close captures completed; exact pose across pairs, 157/164 local responses all 200 and no page/shader errors. Points and output active. Native Iris Xe, 1280x720. But dark strip behind the new pillows in both G12 beds showed original donor mattress head cap holes after replacing its old duvet. V1 HOLD. G11 baseline room+close captured, V1 candidate exact owner marker and assets loaded but local unrelated G13 coffee oak normal ERR_CONNECTION_REFUSED (162/163 expected responses) prevented valid candidate capture; no visual claim. Browser contexts closed. V1 screenshots private.
+
+Actual source donor geometry ray analysis: head mattress end component16 has surface missing across most x from -.48 through .48, raw z from -.91 to -.75 even though source head mattress top is .438. Original duvet/pillows concealed these incomplete donor surfaces. Fix is replacement bedding coverage only, not changing original mattress/frame or adding invented visible mattress: extend sewn quilt head rest pattern to raw z-.966; head width actual source mattress x center .035 +/- .640 tapering to original drape width, no head-edge drop; pin head seam and lower geometry against actual source support. First V2 pilot 576/576 ray cover passed, but small head side base-wood overlap in narrow bed; reject and preserve, increase tucked head hem rest height before physical solve. Rerun each actual owner in 30-frame two-thread Blender source-fit pressure/gravity workflow and exact source collision, refit original CC0 pillows and recompute local AO. Each revised owner zero protected wood intersections and exact pillow/quilt/source frame and pair overlap zero. Original mesh and source mask unchanged, original collision untouched, exact G13 assets unchanged, V4 fabric texture bytes unchanged.
+
+|Owner|solved volume m3|median central loft|wood overlap|original mattress contact pairs|
+|---|---:|---:|---:|---:|
+|G12 Bed1|.135598|80.4mm|0|414|
+|G12 Bed2 narrow|.098215|70.2mm|0|380|
+|G11 Bed|.142623|66.6mm|0|411|
+
+Revised exact geometry hashes and all source-fit reports in scripts/qa/lgf-gothic-head-coverage. Exact original mattress head region ray coverage independently tested, plus source runtime test. No code change beyond manifest exact three hashes and new test. Same opt-in routes, cache/asset bounds/geometry ownership as V1. Final actual recheck required against saved exact baseline camera. No production.
