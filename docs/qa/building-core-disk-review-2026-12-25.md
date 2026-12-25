@@ -17,3 +17,19 @@ Actual prior matched HTTP cache A/B found 16 small lock-verified revalidations r
 
 12 guard tests + 12 related source regressions (exact verified core/AO, KHR gating, owner palette473 etc.) pass, ambient TypeScript and Vite8.4.4 compiled build PASS. Generated existing native alias bytes exact; no additional models. Python optional scripts/qa/building-core-disk-browser.py syntax validated. Disposable local origin/Chrome profile only; test actual browser `navigator.storage.estimate`, one-entry exact body hash, cold write after draw/idle, warm hit eliminating repeated 17.15MB request, expired test fixture replacement then exact bytes, prior flag0 context no entry. Actual real first rendered+2RAF and identical 1280×720 screenshots; report encoded transfer and timings separately, repeat reversed pairs if possible. Actual warm revisit is not yet full interior↔Building route transition; conduct later if warranted. No GPU until root allocation. **HOLD** until actual quota/storage/write/read/eviction/performance/visual proof and release judgment.
 
+## Actual first isolated raw cache proof — warm transfer eliminated, loopback first-frame HOLD
+
+One actual Chrome/Playwright pair on exact compiled 2df2230, disposable private contexts, 1280×720 DPR1, local static Vercel-style max-age=0/conditional ETag server, no latency injection/external/Google requests. Flag0 cold/warm then Flag1 cold/warm and owned expired fixture. Ordinary navigations from about:blank, not yet actual mode-return. Actual `data-scene-ready=true`, actual submitted + two RAF marker; matching palette473. No page/shader exceptions. Cold/warm Front full frame each 921,600/921,600 pixels identical. Expiry result likewise exact same Front pixels as candidate warm. User's ordinary browser/cache untouched; disposable contexts/browser closed.
+
+| Flag/return | First-frame marker ms | Core network requests | Server model body bytes | Owned cache entries |
+| --- | ---: | ---: | ---: | ---: |
+| Off cold | 10679.5 | 1 | 32,635,311 | 0 |
+| Off warm | 5052.3 | 1 | 17,149,972 | 0 |
+| On cold | 5801.8 | 1 | 32,635,311 | 1 |
+| On warm | 5294.4 | 0 | 0 | 1 |
+| On expired test fixture | 5460.7 | 1 | 17,149,972 | 1 fresh |
+
+Actual CacheStorage independent probe: exactly one synthetic owned key, 17,149,972B body, exact SHA bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4 and exact metadata size/hash. Actual Chrome origin quota 10,754,568,545 B, usage17,150,305 B after write (333B metadata overhead); ordinary no entry and usage0. Warm dataset hit; 16 other conditional 304 requests, zero core HTTP and zero model body. Expired test deliberately replaced owned cache key with tiny old timestamp fixture only inside test context; next load required one core HTTP full body and restored one independently hash-verified current entry, no accumulated versions. Data not stored outside isolated browser. 
+
+Warm first-frame observed **+242.1ms** slower locally (5.052→5.294), core transport repeat body nonetheless eliminated17.15MB. Cold order warmed GPU/cache, no causal speed claim from 10.680→5.802. Network-limited return may benefit, but must measure. **HOLD** pending reversed matched simulated realistic connection route-return test and release review. GPU slot released after first bounded pair.
+
