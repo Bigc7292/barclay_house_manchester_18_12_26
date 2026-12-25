@@ -20,3 +20,30 @@ Source462bc3b trace harness5922579, candidate first then baseline separate Chrom
 ## Non-rendering instrumentation correction (QA only)
 
 First failed run could not establish whether the fixed Orbit camera actually rendered an exact native target or whether the direct-draw observer missed it. Replace QA-only native direct wrapper with observer at exact transformed endNativeOpaquePass lexical boundary, recording original target object and renderer-bound status before resolve, reading the resolved HDR buffer only after actual outer render return. This hook is injected only into private trace-build virtual module; default/review candidate actual rendering source unchanged. Capture records total events, exact/authorized/bound events and owner faults, saves raw screen/mirrors even if no native target; no parity pass without actual native targets and no faults. Independent CPU transform proof: both arms, exact owner target callback, invalid unsigned-byte target reported but not accepted, unregister, throw cleanup and registry rollback all pass (390 modules). Fresh private instrumented Vite2190 build pass, viewer chunk SHA A81F66D7DA158BD1079BBE4B1DC096D5450F0AE2B6B4A01050B8E96120BDBE40; source viewer unchanged. TypeScript and Node harness syntax pass. Failure paths now keep page variable in enclosing scope, persist first-render diagnostics and RAF/long tasks. Explicit direct authored i_bath preset (camera[-1.81,1.55,2.85] targeting[-3.18,1.25,4.01], source fov80) is permitted for same-camera test of actual shower/mirror; default Orbit remains first-load route reference, not guarantee of fresh native glass in later fixed capture. Known shower transmission1 source is visible in earlier actual trace; no new/transplanted geometry or camera manipulation. If chosen next, both arms must use the same exact preset and fresh browser; report separate from Orbit timings. No production or GPU activity on this correction.
+
+## Actual direct bathroom A/B: exact settled visible output, native progressive-only HOLD
+
+021037e observer trace, same source462bc3b; exact authored i_bath Walk camera fixed[-1.81,1.55,2.85], quaternion[-.03478343032877379,.9041386073692029,.0750289333696189,.41915886104967265], projection/world arrays exact. Both actual screen RGBA bytes equal hash748d29ac752bf9aa5eb83ea8df3f75252f6d131cb964593c4329a782a8cf7308; one freshly returned actual bath mirror512² f16 bytes equal hashc973dae0292b3e3b9f3179e70bcdf4bfd4bdd17fe08b7e022282e4d955fed683. No claim other three mirrors from this camera. Exact raw unnormalized stock key sets equal; actual trace 8 regular opaque native rows in each arm, 0 baseline and 8 candidate unified. True glass original Shower_glass_wall PaletteMaterial007 transmission1 stock native/screen rows in frame59 both arms. All129 paths, no local failures/page errors; one external blocked CSS as earlier. Native **raw target comparison HOLD**: both settled captures zero native targets because no fresh lexical native events (candidate34 before capture and34 afterward, baseline40 before/after, every event exact/bound, zero capture owner faults). Do not call 0/0 equality parity.
+
+Source-confirmed lifecycle: original twobed_v5.glb SHA d194ffc13e586ec1bd8e44d36a5b3bbeeb804c417a9b627ba4320a016ed93ac0 has only material18 PaletteMaterial007 KHR_materials_transmission factor1; actual trace explicitly identifies Shower_glass_wall. Furnishing manifest shower_enclosure replacement explicitly lists Shower_glass_wall, Shower_head, Shower_tray. ThreeBarclayViewer.onLoaded calls hideExplicitTwoBedLegacyMeshes only after replacement mounted; source helper uniquely resolves mesh and marks visible=false. Donor shower-enclosure.glb SHA 5aeb4013bc9279991b882e180af8ed9aa2a3aaa5f6b7c000430d034d14b77e28 has no transmission, Glass alphaMode BLEND. Therefore confirmed source and actual event counts explain native path only during progressive pre-donor phase at this camera. Do not alter glass quality, hide original early or add draw.
+
+| Actual metric | nested baseline | native candidate |
+|---|---:|---:|
+| ready |7488ms|3959ms|
+| first capture |7986ms|5021ms|
+| all paths |13130ms|10869ms|
+| first traced screen frame59 |4619.2ms|2138.5ms|
+| draw count frame59 |526|526|
+| fixed programs |31|23|
+| after Walk programs |43|35|
+| fixed measured draw including private capture |846.5ms|1007.9ms|
+| longest long task |5518ms|6036ms|
+| longest RAF gap |5533.6ms|6050ms|
+| trusted Main Off / On |204 /939ms|277 /1108ms|
+| trusted drag return |157ms|179ms|
+| Exit Walk / Walk reentry |5774 /656ms|215 /6207ms|
+| lamp |163ms|222ms|
+| TV acknowledgment |8s timeout|8s timeout|
+| Sit→Stand |6s timeout|6s timeout|
+
+Candidate-first, separate Chrome processes; no causal speed claim (driver cache/order/asset completion). Meaningful first-load/keys promising, worst stall/Walk regressions and TV/Sit unverified → HOLD. Private report SHA 30AB2875108FB7FA2825B13C5E1D80BE4A9466D1F449F6D34602CC0D2E379785; raw traces baseline941E8908D070CE5E917F7F7C5AA1D25FE54101396DC74704FE6F35C7F25701D6 candidate61F754DD2765DCD3F99C0A983B90BB23089230B615984CE07E51CD9A5E2149DC. Existing captured screen/mirror bins, snapshots and raw logs preserved. Browser and server closed after38.028/40.612s; GPU released. No runtime/default/production changes. If another targeted raw audit is warranted, collect earliest naturally returned source-visible frame while legacy Glass is present, verify exact camera, visible scene/material/light/donor signature before comparing raw native targets. Alternate independent performance hypothesis: prioritize existing shower donor admission to avoid redundant legacy compile if actual load is demonstrably faster (without hiding original early or extending first wait); no implementation or release yet.
