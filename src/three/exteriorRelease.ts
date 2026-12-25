@@ -2,6 +2,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import { currentExteriorModel } from '../data/exteriorAssets';
+import { fetchLockedBuildingAsset } from './buildingVerifiedCache';
 
 // Model is shared with native Maps; the AO files are standalone-only.
 export const exteriorReleaseFiles = {
@@ -72,7 +73,8 @@ export function applyExteriorReleaseAO(scene: T.Object3D, layout: unknown, bytes
   }
 }
 
-async function fetchVerified([url, hash]: readonly [string, string], signal: AbortSignal) {
+async function fetchVerified([url, hash]: readonly [string, string], signal: AbortSignal, useCache=false) {
+  if(useCache)return fetchLockedBuildingAsset({url,sha256:hash},signal,true);
   const response = await fetch(url, { signal });
   if (!response.ok) throw new Error('Standalone exterior asset HTTP ' + response.status);
   const bytes = await response.arrayBuffer();
@@ -84,12 +86,12 @@ async function fetchVerified([url, hash]: readonly [string, string], signal: Abo
 
 export async function loadExteriorRelease(
   signal: AbortSignal,
-  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void,
+  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void, useCache=false,
 ) {
   const [model, ao, metadata] = await Promise.all([
-    fetchVerified(exteriorReleaseFiles.model, signal),
-    fetchVerified(exteriorReleaseFiles.ao, signal),
-    fetchVerified(exteriorReleaseFiles.layout, signal),
+    fetchVerified(exteriorReleaseFiles.model, signal, useCache),
+    fetchVerified(exteriorReleaseFiles.ao, signal, useCache),
+    fetchVerified(exteriorReleaseFiles.layout, signal, useCache),
   ]);
   signal.throwIfAborted();
   const layout: unknown = JSON.parse(new TextDecoder().decode(metadata));

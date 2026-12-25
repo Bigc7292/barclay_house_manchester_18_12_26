@@ -1,4 +1,5 @@
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fetchLockedBuildingAsset } from './buildingVerifiedCache';
 import { useCanonicalExterior } from '../utils/canonicalRoute';
 
 // Default only inside the actually mounted standalone Building component.
@@ -19,7 +20,8 @@ export async function verifyWestOverlayBytes(bytes:ArrayBuffer) {
 }
 // Source ordinal ownership depends on the exact original overlay bytes. Keep
 // GLTF associations for masks; no fallback to unverified geometry.
-export async function loadVerifiedWestOverlay(signal:AbortSignal) {
+export async function loadVerifiedWestOverlay(signal:AbortSignal,useCache=false) {
+  if(useCache){const bytes=await fetchLockedBuildingAsset(westOverlayAsset,signal,true);signal.throwIfAborted();return new GLTFLoader().parseAsync(bytes,'/hybrid/');}
   const response=await fetch(westOverlayAsset.url,{signal});
   if(!response.ok)throw Error('West review overlay unavailable');
   const bytes=await response.arrayBuffer();

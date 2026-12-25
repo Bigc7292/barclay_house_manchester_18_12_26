@@ -2,6 +2,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { verifiedAsset, type ReviewAsset, type ReviewManifest } from './externalFirstReview';
 import { exteriorReleaseFiles } from './exteriorRelease';
+import { fetchLockedBuildingAsset } from './buildingVerifiedCache';
 import v3Manifest from './reviewTextureSpeedV3Manifest.json';
 
 
@@ -60,7 +61,7 @@ export function resolveReviewTextureUri(url:string,origin:string,expected:Readon
   return {url:blobs.get(u.pathname)!,sharedPath:u.pathname};
 }
 
-export async function createReviewTextureSpeed(bytes:ArrayBuffer,base:ReviewManifest,dispose:(root:T.Object3D)=>void,signal:AbortSignal) {
+export async function createReviewTextureSpeed(bytes:ArrayBuffer,base:ReviewManifest,dispose:(root:T.Object3D)=>void,signal:AbortSignal,useCache=false) {
   const packed=compactReviewManifest(base,v3Manifest);
   const slices=await verifiedCanonicalSlices(bytes,v3Manifest);signal.throwIfAborted();
   const blobs=new Map<string,string>();
@@ -72,12 +73,16 @@ export async function createReviewTextureSpeed(bytes:ArrayBuffer,base:ReviewMani
   async function load(asset:ReviewAsset,signal:AbortSignal):Promise<T.Group>{
     if(closed)throw Error('Review-speed session closed');
     const m=v3Manifest.assets.find(x=>x.derivative.url===asset.url);
-    if(!m)return verifiedAsset(asset,signal);
+    if(!m)return verifiedAsset(asset,signal,useCache);
     if(m.derivative.sha256!==asset.sha256||m.derivative.bytes!==asset.bytes)throw Error('Review-speed derivative mismatch');
-    const response=await fetch(asset.url,{signal});
-    if(!response.ok)throw Error('Candidate asset unavailable '+asset.url);
-    const raw=await response.arrayBuffer();
-    if(raw.byteLength!==asset.bytes||await sha256(raw)!==asset.sha256)throw Error('Review-speed derivative hash mismatch');
+    let raw:ArrayBuffer;
+    if(useCache)raw=await fetchLockedBuildingAsset(asset,signal,true);
+    else {
+      const response=await fetch(asset.url,{signal});
+      if(!response.ok)throw Error('Candidate asset unavailable '+asset.url);
+      raw=await response.arrayBuffer();
+      if(raw.byteLength!==asset.bytes||await sha256(raw)!==asset.sha256)throw Error('Review-speed derivative hash mismatch');
+    }
     signal.throwIfAborted();
     const expected=new Set(m.sharedUris),seen=new Set<string>(),errors:string[]=[];
     const manager=new T.LoadingManager();

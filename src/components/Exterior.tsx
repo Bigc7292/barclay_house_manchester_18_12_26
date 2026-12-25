@@ -4,7 +4,8 @@ import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/wes
 import { entranceGraniteReviewVariant, installGraniteLintelReview } from '../three/entranceGraniteReview';
 import { graniteJambReviewRequested, installGraniteJambReview } from '../three/entranceGraniteJambReview';
 import { westUpperGfReviewRequested, applyWestUpperGfOptIn } from '../three/westUpperGfReview';
-import { type ReviewManifest, type verifiedAsset } from '../three/externalFirstReview';
+import { type ReviewManifest, verifiedAsset } from '../three/externalFirstReview';
+import { buildingVerifiedCacheRequested } from '../three/buildingVerifiedCache';
 import { applyWestPlaneShadeTime, installLowerMatteShadeReview, shadeReviewRequested } from '../three/lowerMatteShadeReview';
 import { frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOrielReview } from '../three/frontTwinOrielReview';
 import { applyExteriorPatina } from '../three/exteriorPatina';
@@ -372,6 +373,8 @@ export function Exterior({
     perf('model-load-start');
     const useTextureSpeed = reviewTextureSpeedRequested(location.search);
     const westRequested = westCornerReviewRequested(location.search, true) && !westRejected.current;
+    const useVerifiedCache = buildingVerifiedCacheRequested(search,westRequested);
+    if(useVerifiedCache)renderer.domElement.dataset.buildingVerifiedCache='review';
     let westReady = false;
     setReviewFallback(westRejected.current);
     if(westRequested)renderer.domElement.dataset.westCornerReview='loading';
@@ -381,13 +384,13 @@ export function Exterior({
     // in parallel with the canonical model instead of in series after it.
     // Verification order and visibility gates below are unchanged; these
     // promises are only awaited at their original points.
-    const westOverlayPromise = westRequested ? loadVerifiedWestOverlay(load.signal) : null;
+    const westOverlayPromise = westRequested ? loadVerifiedWestOverlay(load.signal,useVerifiedCache) : null;
     westOverlayPromise?.catch(() => {});
     const westManifestPromise = westRequested ? import('../three/westCornerReviewManifest.json') : null;
     westManifestPromise?.catch(() => {});
     const textureSpeedPromise = useTextureSpeed ? import('../three/reviewTextureSpeed') : null;
     textureSpeedPromise?.catch(() => {});
-    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,useVerifiedCache)
       .catch((error: unknown) => {
         if (disposed) throw error;
         if(westRequested)throw error; // retry the exact canonical route, never a partial west scene
@@ -438,12 +441,12 @@ export function Exterior({
               if(useTextureSpeed){
                 if(!verifiedModelBytes)throw Error('Review-speed canonical bytes missing');
                 const {createReviewTextureSpeed}=await textureSpeedPromise!;
-                const speed=await createReviewTextureSpeed(verifiedModelBytes,selectedManifest,release,load.signal);
+                const speed=await createReviewTextureSpeed(verifiedModelBytes,selectedManifest,release,load.signal,useVerifiedCache);
                 verifiedModelBytes=undefined;
                 try {await applySelected(speed.manifest,speed.load);}
                 finally{speed.close();}
                 renderer.domElement.dataset.reviewSpeed='ready';
-              }else await applySelected(selectedManifest);
+              }else await applySelected(selectedManifest,useVerifiedCache?(a,signal)=>verifiedAsset(a,signal,true):undefined);
               renderer.domElement.dataset.externalLoad=String(reviewConcurrency);
               renderer.domElement.dataset.externalReview='ready';
               westReady=westRequested;

@@ -1,4 +1,5 @@
 import {useCanonicalExterior} from '../utils/canonicalRoute';
+import { fetchLockedBuildingAsset } from './buildingVerifiedCache';
 import * as T from 'three';
 import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -74,7 +75,8 @@ export function prepareMasks(gltf:GLTF, masks:ReviewMask[]) {
   }catch(e){prepared.forEach(p=>p.geometry.dispose());throw e;}
 }
 
-export async function verifiedAsset(asset: ReviewAsset, signal:AbortSignal) {
+export async function verifiedAsset(asset: ReviewAsset, signal:AbortSignal, useCache=false) {
+  if(useCache){const bytes=await fetchLockedBuildingAsset(asset,signal,true);signal.throwIfAborted();return (await new GLTFLoader().parseAsync(bytes,'/review-external-first/')).scene;}
   const response=await fetch(asset.url,{signal});
   if(!response.ok)throw Error('Candidate asset unavailable '+asset.url);
   const bytes=await response.arrayBuffer();
