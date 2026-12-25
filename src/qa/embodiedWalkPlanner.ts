@@ -11,8 +11,8 @@ export function candidateEdge(a:XZ,b:XZ,w:Obstacles){const dx=b[0]-a[0],dz=b[1]-
  * doors, the actual trusted keyboard path and final position are separate gates. */
 export function planCandidate(start:XZ,unit:LowerGfUnitId,target:string,w:Obstacles,avoid:readonly XZ[]=[],desired?:XZ,goalTolerance=.45){
  const room=LOWER_GF_ROOMS.find(r=>r.id===target&&r.unit===unit);if(!room)return null;
- const step=.15,round=(x:number)=>Math.round(x/step),node=(ix:number,iz:number):XZ=>[ix*step,iz*step],key=(ix:number,iz:number)=>`${ix},${iz}`;
- const allowed=(p:XZ)=>!!roomAt(p,unit)||(unit==='g12'&&p[0]>=.15&&p[0]<=.62&&p[1]>=1.35&&p[1]<=2.48)||LOWER_GF_STAIRS.some(s=>s.id===`stair_${unit}`&&p[0]>=s.x0-.18&&p[0]<=s.x1+.18&&p[1]>=Math.min(s.zStartZero,s.zEndMinus)-.18&&p[1]<=Math.max(s.zStartZero,s.zEndMinus)+.18);
+ const fineG13=unit==='g13'&&(target==='g13_bed2'||roomAt(start,unit)==='g13_bed2'||(start[0]>=-4.12&&start[0]<=-1.65&&start[1]>=.55&&start[1]<=1.5));const step=fineG13?.05:.15,round=(x:number)=>Math.round(x/step),node=(ix:number,iz:number):XZ=>[ix*step,iz*step],key=(ix:number,iz:number)=>`${ix},${iz}`;
+ const allowed=(p:XZ)=>!!roomAt(p,unit)||(unit==='g13'&&p[0]>=-4.12&&p[0]<=(p[1]<=1.35?-1.65:-2.75)&&p[1]>=.55&&p[1]<=1.5)||(unit==='g12'&&p[0]>=.15&&p[0]<=.62&&p[1]>=1.35&&p[1]<=2.48)||LOWER_GF_STAIRS.some(s=>s.id===`stair_${unit}`&&p[0]>=s.x0-.18&&p[0]<=s.x1+.18&&p[1]>=Math.min(s.zStartZero,s.zEndMinus)-.18&&p[1]<=Math.max(s.zStartZero,s.zEndMinus)+.18);
  const center: XZ=desired??[room.polygonXZ.reduce((a,p)=>a+p[0],0)/room.polygonXZ.length,room.polygonXZ.reduce((a,p)=>a+p[1],0)/room.polygonXZ.length];
  const inTarget=(p:XZ)=>pointInRoom(...p,room.polygonXZ)&&(!desired||dist(p,desired)<goalTolerance)&&Array.from({length:8},(_,i)=>[p[0]+Math.cos(i*Math.PI/4)*.24,p[1]+Math.sin(i*Math.PI/4)*.24] as XZ).every(a=>pointInRoom(...a,room.polygonXZ));
  const root=[round(start[0]),round(start[1])] as XZ;const opens=[{ix:root[0],iz:root[1],p:start,g:0,f:dist(start,center)}],parents=new Map<string,string>(),positions=new Map<string,XZ>([[key(...root),start]]),cost=new Map<string,number>([[key(...root),0]]),visited=new Set<string>();
