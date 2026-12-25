@@ -4,6 +4,7 @@ import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
 import {createLowerGfRuntimePointSession,lowerGfRuntimePointRequested} from '../three/lowerGfRuntimePointSession';
 import {createLowerGfMirrorWarm,mirrorWarmRequested} from '../three/lowerGfMirrorTargetWarm';
+import {createReflectedKeyWarm,reflectedKeyWarmRequested} from '../three/lowerGfReflectedKeyWarm';
 import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
@@ -538,7 +539,8 @@ export function ThreeLowerGfViewer({
     let velX = 0;
     let velZ = 0;
     let loopActive = false;
-    const mirrorWarmTrial=!!runtimePointSession&&mirrorWarmRequested(window.location.search)&&
+    const reflectedKeyTrial=!!runtimePointSession&&reflectedKeyWarmRequested(window.location.search)&&renderer.extensions.has('KHR_parallel_shader_compile')&&typeof window.requestIdleCallback==='function';
+    const mirrorWarmTrial=!reflectedKeyTrial&&!!runtimePointSession&&mirrorWarmRequested(window.location.search)&&
       renderer.extensions.has('KHR_parallel_shader_compile')&&typeof window.requestIdleCallback==='function';
     let mirrorTraceCount=0;
     const mirrorWarmer=mirrorWarmTrial?createLowerGfMirrorWarm({
@@ -554,6 +556,18 @@ export function ThreeLowerGfViewer({
       },
     }):null;
 
+    const reflectedKeyWarmer=reflectedKeyTrial?createReflectedKeyWarm({
+      renderer,scene,camera,
+      runtimeScope:draw=>runtimePointDraw('mirrorWarm',draw),
+      isEnabled:()=>!!runtimePointSession?.enabled,
+      isIdle:()=>!disposed&&firstDrawComplete&&!renderBusy&&!loopActive&&!fp&&!flying&&
+        /^(lgf_all|g13_overview|g12_overview|g11_overview)$/.test(currentPreset)&&performance.now()-lastOrbitChangeAt>180,
+      schedule:cb=>window.requestIdleCallback(cb),cancel:id=>window.cancelIdleCallback(id),
+      report:notice=>{
+        renderer.domElement.dataset.lgfMirrorKeyWarm=notice.status;
+        renderer.domElement.dataset.lgfMirrorKeyWarmStats=JSON.stringify(notice);
+      },
+    }):null;
     let prevTime = performance.now();
     let lastReportedDatum: '0.000' | '-0.700' = '-0.700';
 
@@ -719,7 +733,7 @@ export function ThreeLowerGfViewer({
       // This opt-in only marks ready after the actual first renderer return.
       if(runtimePointSession&&!firstDrawComplete)setReady(true);
       firstDrawComplete=true;
-      mirrorWarmer?.kick();
+      mirrorWarmer?.kick();reflectedKeyWarmer?.kick();
       if(deferMirrors){
         if(mirrorRefreshTimer)window.clearTimeout(mirrorRefreshTimer);
         mirrorRefreshTimer=window.setTimeout(()=>{mirrorRefreshTimer=0;requestRender();},Math.max(1,145-(performance.now()-lastOrbitChangeAt)));
@@ -2042,7 +2056,7 @@ export function ThreeLowerGfViewer({
       scene.remove(measureTool.group);
       measureTool.dispose();
       if (localAudioEnabled) localTvAudio.clear();
-      mirrorWarmer?.dispose();
+      mirrorWarmer?.dispose();reflectedKeyWarmer?.dispose();
       runtimePointSession?.dispose();
       resources.dispose();
       envTarget.dispose();
