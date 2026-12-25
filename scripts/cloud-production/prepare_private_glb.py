@@ -79,7 +79,12 @@ def prepare(config,out):
     r=config["render"];w,h=r["resolution"]
     if not 1<=w<=1280 or not 1<=h<=720 or not 1<=r["samples"]<=32:raise ValueError("bounded proof only")
     if not 1<=r["maxRenderCredits"]<=10 or not 1<=r["maxSessionSeconds"]<=300:raise ValueError("cost cap")
+    world=config.get("world")
+    if world is not None:
+        checked_vector(world['color'],'world color')
+        if not 0 <= world['strength'] <= 1 or not -2 <= world['exposureEV'] <= 1 or any(not 0 <= x <= 1 for x in world['color']):raise ValueError('invalid bounded world calibration')
     receipt={"schemaVersion":"private-cloud-render-prepared-v1","sourceReceiptSha256":config["canonicalReceiptSha256"],"inputs":inputs,"camera":camera,"lights":config["lights"],"render":r,"publicPublish":False,"paidExecution":False}
+    if world is not None:receipt["world"]=world
     (out/"prepared-receipt.json").write_text(json.dumps(receipt,indent=2))
     return receipt
 if __name__=="__main__":
