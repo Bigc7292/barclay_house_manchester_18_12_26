@@ -1,6 +1,8 @@
 import type {LocalAudioState} from './localTvAudio';
 export const WELCOME_TRACK_URL='/media/barclay-house-welcome.mp3';
 export const welcomeTvRequested=(search:string)=>{const v=new URLSearchParams(search).getAll('welcomeTvReview');return v.length===1&&v[0]==='1'};
+/** Released candidate defaults on only when no query is present; explicit zero or malformed values retain legacy. */
+export const welcomeTvReleased=(search:string)=>{const v=new URLSearchParams(search).getAll('welcomeTvReview');return v.length===0||(v.length===1&&v[0]==='1')};
 export type WelcomeTvState={powered:boolean;audio:LocalAudioState;selected:boolean};
 type Player=Pick<HTMLAudioElement,'src'|'preload'|'loop'|'currentTime'|'play'|'pause'|'load'|'onended'|'onerror'|'removeAttribute'>;
 type Dependencies={createPlayer:()=>Player;createUrl:(file:File)=>string;revokeUrl:(url:string)=>void;onState:(state:WelcomeTvState)=>void};

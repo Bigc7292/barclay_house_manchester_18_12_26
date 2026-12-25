@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWelcomeTv,welcomeTvRequested,WELCOME_TRACK_URL,insideWelcomeRoom, type WelcomeTvState} from './welcomeTv';
+import {createWelcomeTv,welcomeTvRequested,welcomeTvReleased,WELCOME_TRACK_URL,insideWelcomeRoom, type WelcomeTvState} from './welcomeTv';
 import {INTERIOR_PRESETS} from '../data/barclayGeo';
 import {LOWER_GF_ROOMS,LOWER_GF_PRESETS} from '../data/lowerGfPlan';
 import {TWO_BED_ROOMS} from '../data/twoBedPlan';
@@ -24,3 +24,5 @@ test('native source living polygons accept center and exclude known bedroom cent
 test('screen texture lazy on first actual welcome state only; same cached canvas, native material restores black off',()=>{const text:string[]=[];let canvases=0;const ctx={createLinearGradient:()=>({addColorStop:()=>{}}),fillRect:()=>{},strokeRect:()=>{},fillText:(s:string)=>text.push(s)};const original=(globalThis as any).document;(globalThis as any).document={createElement:()=>{canvases++;return{width:0,height:0,getContext:()=>ctx}}};try{const screenMat=new THREE.MeshStandardMaterial(),ledMat=new THREE.MeshStandardMaterial(),bounceLight=new THREE.PointLight();const h={id:'test',unitId:'g13' as const,label:'TV',screenMat,ledMat,bounceLight,channel:'off' as const};applyTvChannelState(h,'off');assert.equal(canvases,0);applyTvChannelState(h,'welcome');assert.equal(canvases,1);assert.deepEqual(text,['Welcome to','Barclay House','Manchester']);assert.equal(screenMat.map,getTvChannelTexture('welcome'));assert.equal(canvases,1);applyTvChannelState(h,'off');assert.equal(screenMat.map,null);assert.equal(bounceLight.intensity,0)}finally{(globalThis as any).document=original}});
 
 
+
+test('candidate defaults on, zero or malformed/duplicate query retains exact legacy',()=>{for(const s of ['','?space=interior','?welcomeTvReview=1'])assert.ok(welcomeTvReleased(s));for(const s of ['?welcomeTvReview=0','?welcomeTvReview=','?welcomeTvReview=2','?welcomeTvReview=1&welcomeTvReview=1','?welcomeTvReview=1&welcomeTvReview=0'])assert.ok(!welcomeTvReleased(s))});

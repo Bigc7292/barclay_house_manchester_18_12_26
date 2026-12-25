@@ -28,7 +28,7 @@ import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
 import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
 import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import {createWelcomeTv,welcomeTvRequested,insideWelcomeRoom} from '../utils/welcomeTv';
+import {createWelcomeTv,welcomeTvReleased,insideWelcomeRoom} from '../utils/welcomeTv';
 import {LOWER_GF_ROOMS} from '../data/lowerGfPlan';
 import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -156,7 +156,7 @@ export function ThreeLowerGfViewer({
   const [retryNonce, setRetryNonce] = useState(0);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [audioState, setAudioState] = useState<LocalAudioState>('empty');
-  const welcomeTvEnabled=welcomeTvRequested(typeof window==='undefined'?'':window.location.search);
+  const welcomeTvEnabled=welcomeTvReleased(typeof window==='undefined'?'':window.location.search);
   const [welcomeSelected,setWelcomeSelected]=useState(false);
   const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search)||releasedInteriorFeature(window.location.search,'g13Audio');
   const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset)||releasedG13Room(window.location.search,'g13WardrobeReview',activePreset);

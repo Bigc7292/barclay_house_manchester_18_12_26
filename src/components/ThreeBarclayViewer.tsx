@@ -5,7 +5,7 @@ import { wardrobeMeshObstacle,wardrobeSweepClear,setWardrobeAngle,createWardrobe
 import { OBB } from 'three/examples/jsm/math/OBB.js';
 import { createG13FridgeHandle,type G13FridgeHandle,type G13Compartment } from '../three/g13FridgeReview';
 import { createLocalTvAudio,type LocalAudioState } from '../utils/localTvAudio';
-import {createWelcomeTv,welcomeTvRequested,insideWelcomeRoom} from '../utils/welcomeTv';
+import {createWelcomeTv,welcomeTvReleased,insideWelcomeRoom} from '../utils/welcomeTv';
 import {TWO_BED_ROOMS} from '../data/twoBedPlan';
 import { seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPhase,type SeatPoint } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -144,7 +144,7 @@ export function ThreeBarclayViewer({
   const [webglError, setWebglError] = useState<string | null>(null);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
-  const welcomeTvEnabled=welcomeTvRequested(typeof window==='undefined'?'':window.location.search);
+  const welcomeTvEnabled=welcomeTvReleased(typeof window==='undefined'?'':window.location.search);
   const [welcomeSelected,setWelcomeSelected]=useState(false);
   const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
   const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
