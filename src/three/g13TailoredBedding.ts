@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { existingDuvetMeshHeight } from './g13BedroomSoftReview';
 
 const exact=(q:string,k:string,v:string)=>{const a=new URLSearchParams(q).getAll(k);return a.length===1&&a[0]===v&&q.replace(/^\?/,'').split('&').includes(`${k}=${v}`);};
-export function g13TailoredBeddingRequested(search:string,preset:string){return !new URLSearchParams(search).has('g13PhysicalBeddingReview')&&(/^g13_(overview|lounge|kitchen|bed1|bed2|bath)$/.test(preset)||(preset==='lgf_all'&&exact(search,'walk','0')))&&exact(search,'space','lowergf')&&exact(search,'unit','g13')&&exact(search,'preset',preset)&&exact(search,'g13TailoredBeddingReview','1');}
+export function g13TailoredBeddingRequested(search:string,preset:string){return !new URLSearchParams(search).has('g13PaddedBeddingReview')&&!new URLSearchParams(search).has('g13PhysicalBeddingReview')&&(/^g13_(overview|lounge|kitchen|bed1|bed2|bath)$/.test(preset)||(preset==='lgf_all'&&exact(search,'walk','0')))&&exact(search,'space','lowergf')&&exact(search,'unit','g13')&&exact(search,'preset',preset)&&exact(search,'g13TailoredBeddingReview','1');}
 export const useG13TailoredBedding=(id:string,enabled:boolean)=>enabled&&(id==='g13_bed1'||id==='g13_bed2');
 const clamp=(x:number,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const smooth=(x:number)=>{x=clamp(x);return x*x*(3-2*x);};

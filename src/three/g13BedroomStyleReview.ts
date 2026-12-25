@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import {buildPaddedBedding,validPaddedMaps,type PaddedBeddingParts,type PaddedMaps} from './g13PaddedBedding';
 import { buildPhysicalBedding,type PhysicalBeddingParts } from './g13PhysicalBedding';
 import { buildTailoredBedding,makeCottonNormal,neutralTailoredMap,validTailoredFabric,type TailoredFabricMaps } from './g13TailoredBedding';
 import { loftPillow, makeBeddingPileNormal, makeFluffyFootRunner, useG13BedroomSoft, validTeddyMaps, type TeddyMaps } from './g13BedroomSoftReview';
@@ -39,7 +40,7 @@ function cloth(width: number, zStart: number, zEnd: number, top: number, sideDro
 /** Original source-owned style study. One grouped visual mesh keeps the donor's
  * conservative one-mesh collision envelope and real surface ray intersections.
  * No extra image requests, no catalogue or shared material mutations. */
-export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean; applyTailoredBedding?:(physical?:PhysicalBeddingParts)=>{group:THREE.Group;resources:Disposable[];applyFabric:(m:TailoredFabricMaps)=>boolean}|null } | null {
+export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean; applyTailoredBedding?:(physical?:PhysicalBeddingParts,padded?:PaddedBeddingParts)=>{group:THREE.Group;resources:Disposable[];applyFabric:(m:TailoredFabricMaps)=>boolean;applyPaddedFabric?:(m:PaddedMaps)=>boolean}|null } | null {
   if(!useG13BedroomStyle(id,true)) return null;
   const soft = useG13BedroomSoft(id,softReview);
   const geometries: THREE.BufferGeometry[] = [], materials: THREE.Material[] = [], partNames: string[] = [];
@@ -111,10 +112,11 @@ export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THR
     throwMat.normalScale.set(.85,.85);throwMat.roughness=1;throwMat.needsUpdate=true;applied=true;return true;
   }:undefined;
   let tailoredApplied=false;
-  const applyTailoredBedding=soft?(physical?:PhysicalBeddingParts)=>{
+  const applyTailoredBedding=soft?(physical?:PhysicalBeddingParts,padded?:PaddedBeddingParts)=>{
     if(tailoredApplied||!mesh.parent)return null;
-    const replacement=physical?buildPhysicalBedding(physical):buildTailoredBedding(id);if(!replacement)return null;
-    const pieces=[replacement.cotton,replacement.navy];
+    const replacement=padded?buildPaddedBedding(padded):physical?buildPhysicalBedding(physical):buildTailoredBedding(id);if(!replacement)return null;
+    const whitePiece='white' in replacement?replacement.white as THREE.BufferGeometry:undefined;
+    const pieces=whitePiece?[replacement.cotton,whitePiece,replacement.navy]:[replacement.cotton,replacement.navy];
     for(const piece of pieces){piece.translate(...originalTranslate);piece.scale(...originalScale);piece.computeBoundingBox();piece.computeBoundingSphere();}
     const originalBounds=geometry.boundingBox!.clone().expandByScalar(.00001);
     if(pieces.some(g=>!g.boundingBox||!originalBounds.containsBox(g.boundingBox))){pieces.forEach(g=>g.dispose());return null;}
@@ -132,15 +134,27 @@ export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THR
     const kept=new THREE.Mesh(visibleGeometry,uniqueMaterials);kept.name='G13_Approved_Frame_Mattress_And_Throw';kept.castShadow=kept.receiveShadow=true;group.add(kept);
     const normal=makeCottonNormal(),neutralColor=neutralTailoredMap(true),neutralRoughness=neutralTailoredMap(false);const fabric=linen.clone();fabric.name='G13_Tailored_Ivory_Cotton';fabric.color.setHex(0xf6f3eb);fabric.side=THREE.FrontSide;fabric.roughness=.99;fabric.sheen=.20;fabric.sheenRoughness=.95;fabric.specularIntensity=.18;fabric.map=neutralColor;fabric.roughnessMap=neutralRoughness;fabric.normalMap=normal;fabric.normalScale.set(.48,.48);
     const blue=fabric.clone();blue.name='G13_Tailored_Navy_Cotton';blue.color.setHex(0x435572);blue.sheenColor.setHex(0x7c8da8);blue.sheen=.12;blue.specularIntensity=.10;
-    for(const [piece,mat,name] of [[replacement.cotton,fabric,'G13_White_Quilt_And_Pillows'],[replacement.navy,blue,'G13_Navy_Pillow']] as const){const p=new THREE.Mesh(piece,mat);p.name=name;p.castShadow=p.receiveShadow=true;group.add(p);}
+    let pillowWhite:THREE.MeshPhysicalMaterial|undefined;const newResources:Disposable[]=[];
+    if(padded&&whitePiece){
+      // Quilt keeps metric cotton UVs; pillow mesh preserves original CC0 baked
+      // UV atlas, transformed source normals and its own AO/roughness maps.
+      // Only new replacement materials get gently baked local AO vertex colors.
+      fabric.name='G13_Padded_White_Poplin';fabric.vertexColors=true;fabric.map=null;fabric.color.setHex(0xf7f5ef);fabric.normalScale.set(.7,.7);fabric.sheen=.25;fabric.specularIntensity=.18;
+      pillowWhite=fabric.clone();pillowWhite.name='G13_Authored_White_Pillow_Case';pillowWhite.normalScale.set(.75,.75);pillowWhite.sheen=.22;pillowWhite.aoMap=neutralRoughness;pillowWhite.aoMapIntensity=.54;
+      blue.name='G13_Authored_Navy_Pillow_Case';blue.vertexColors=true;blue.map=null;blue.normalScale.set(.8,.8);blue.aoMap=neutralRoughness;blue.aoMapIntensity=.50;blue.color.setHex(0x465a78);blue.roughness=.97;blue.sheen=.18;
+      newResources.push(pillowWhite);
+    }
+    const renderPieces:[THREE.BufferGeometry,THREE.Material,string][]=[[replacement.cotton,fabric,padded?'G13_Padded_Pressure_Quilt':'G13_White_Quilt_And_Pillows'],[replacement.navy,blue,'G13_Navy_Pillow']];if(pillowWhite&&whitePiece)renderPieces.push([whitePiece,pillowWhite,'G13_Authored_White_Pillows']);
+    for(const [piece,mat,name] of renderPieces){const p=new THREE.Mesh(piece,mat);p.name=name;p.castShadow=p.receiveShadow=true;group.add(p);}
     // Existing collider's indexed geometry, ranges and per-material ray side
     // continue to be the exact ordinary bed. Do not alter its transform or raycast.
     const proxies=uniqueMaterials.map(original=>new THREE.MeshBasicMaterial({visible:false,colorWrite:false,depthWrite:false,side:original.side}));
     mesh.material=proxies;mesh.castShadow=mesh.receiveShadow=false;mesh.userData.g13BeddingCollisionProxy=true;
-    mesh.parent.add(group);mesh.parent.userData.g13TailoredBedding=true;if(physical)mesh.parent.userData.g13PhysicalBedding=true;tailoredApplied=true;
+    mesh.parent.add(group);mesh.parent.userData.g13TailoredBedding=true;if(physical)mesh.parent.userData.g13PhysicalBedding=true;if(padded)mesh.parent.userData.g13PaddedBedding=true;tailoredApplied=true;
     let installed=false;group.userData.g13TailoredFabric='fallback';
     const applyFabric=(m:TailoredFabricMaps)=>{if(installed)return true;if(!validTailoredFabric(m))return false;for(const mat of [fabric,blue]){mat.map=m.diffuse;mat.normalMap=m.normal;mat.roughnessMap=m.roughness;mat.normalScale.set(.90,.90);mat.needsUpdate=true;}installed=true;group.userData.g13TailoredFabric='scanned';return true;};
-    return{group,resources:[visibleGeometry,...pieces,normal,neutralColor,neutralRoughness,fabric,blue,...proxies],applyFabric};
+    const applyPaddedFabric=padded&&pillowWhite?(m:PaddedMaps)=>{if(installed)return true;if(!validPaddedMaps(m))return false;fabric.normalMap=m.quiltNormal;fabric.roughnessMap=m.quiltRoughness;fabric.normalScale.set(1.35,1.35);fabric.needsUpdate=true;for(const mat of [pillowWhite!,blue]){mat.normalMap=m.pillowNormal;mat.roughnessMap=m.pillowRoughness;mat.aoMap=m.pillowAo;mat.normalScale.set(.86,.86);mat.needsUpdate=true;}installed=true;group.userData.g13PaddedFabric='scanned';return true;}:undefined;
+    return{group,resources:[visibleGeometry,...pieces,normal,neutralColor,neutralRoughness,fabric,blue,...newResources,...proxies],applyFabric,applyPaddedFabric};
   }:undefined;
   return {mesh,resources,partNames,applyTeddyMaps,applyTailoredBedding};
 }

@@ -8,6 +8,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
+import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS,type PaddedBeddingParts} from './g13PaddedBedding';
 import {isPhysicalBedId,createPhysicalBeddingCache,verifiedPhysicalBytes,type PhysicalBeddingParts} from './g13PhysicalBedding';
 import { useG13TailoredBedding,TAILORED_FABRIC,configureTailoredFabric,createTailoredFabricCache } from './g13TailoredBedding';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
@@ -127,6 +128,9 @@ export function buildLowerGfScene(options: {
   g13BedroomSoftReview?: boolean;
   g13TailoredBeddingReview?: boolean;
   g13PhysicalBeddingReview?: boolean;
+  g13PaddedBeddingReview?: boolean;
+  onG13PaddedBeddingReady?:(id:string)=>void;
+  onG13PaddedFabricReady?:(id:string)=>void;
   onG13PhysicalBeddingReady?:(id:string)=>void;
   onG13TailoredFabricReady?:(id:string)=>void;
   g13FridgeReview?: boolean;
@@ -161,6 +165,9 @@ export function buildLowerGfScene(options: {
     g13BedroomSoftReview = false,
     g13TailoredBeddingReview = false,
     g13PhysicalBeddingReview = false,
+    g13PaddedBeddingReview = false,
+    onG13PaddedBeddingReady,
+    onG13PaddedFabricReady,
     onG13PhysicalBeddingReady,
     onG13TailoredFabricReady,
     g13FridgeReview = false,
@@ -207,6 +214,8 @@ export function buildLowerGfScene(options: {
       ready(loaded);
     },undefined,failed));
   },()=>!!isDisposed?.());
+  const paddedBeddingCache=g13PaddedBeddingReview?track(createPaddedBeddingCache(verifiedPaddedBytes,()=>!!isDisposed?.())):undefined;
+  const paddedMapCache=createPaddedMapCache((role,ready,failed)=>{track(texLoader.load(PADDED_MAPS[role].path,loaded=>ready(configurePaddedMap(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));},()=>!!isDisposed?.());
   const physicalBeddingCache=g13PhysicalBeddingReview?track(createPhysicalBeddingCache(verifiedPhysicalBytes,()=>!!isDisposed?.())):undefined;
   const tailoredFabricCache=createTailoredFabricCache((role,ready,failed)=>{
     const texture=track(texLoader.load(TAILORED_FABRIC[role],loaded=>ready(configureTailoredFabric(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));
@@ -1773,10 +1782,11 @@ export function buildLowerGfScene(options: {
         slot.name = `AssetSlot_${f.id}`;
         slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
         slot.add(prototype.mesh);
-        const applyBedding=(physical?:PhysicalBeddingParts)=>{
-          if(isDisposed?.())return;const tailored=prototype.applyTailoredBedding?.(physical);if(tailored){for(const resource of tailored.resources)track(resource);if(clipPlane)attachClipPlaneToRoot(tailored.group,clipPlane);if(physical){onG13PhysicalBeddingReady?.(f.id);onTextureLoad?.();}tailoredFabricCache.subscribe(maps=>{if(!isDisposed?.()&&tailored.applyFabric(maps)){onG13TailoredFabricReady?.(f.id);onTextureLoad?.();}});}
+        const applyBedding=(physical?:PhysicalBeddingParts,padded?:PaddedBeddingParts)=>{
+          if(isDisposed?.())return;const tailored=prototype.applyTailoredBedding?.(physical,padded);if(tailored){for(const resource of tailored.resources)track(resource);if(clipPlane)attachClipPlaneToRoot(tailored.group,clipPlane);if(padded){onG13PaddedBeddingReady?.(f.id);onTextureLoad?.();paddedMapCache.subscribe(maps=>{if(!isDisposed?.()&&tailored.applyPaddedFabric?.(maps)){onG13PaddedFabricReady?.(f.id);onTextureLoad?.();}});}else{if(physical){onG13PhysicalBeddingReady?.(f.id);onTextureLoad?.();}tailoredFabricCache.subscribe(maps=>{if(!isDisposed?.()&&tailored.applyFabric(maps)){onG13TailoredFabricReady?.(f.id);onTextureLoad?.();}});}}
         };
-        if(physicalBeddingCache&&isPhysicalBedId(f.id))physicalBeddingCache.subscribe(f.id,applyBedding);
+        if(paddedBeddingCache&&isPaddedBedId(f.id))paddedBeddingCache.subscribe(f.id,parts=>applyBedding(undefined,parts));
+        else if(physicalBeddingCache&&isPhysicalBedId(f.id))physicalBeddingCache.subscribe(f.id,applyBedding);
         else if(useG13TailoredBedding(f.id,g13TailoredBeddingReview))applyBedding();
         if(prototype.applyTeddyMaps) bedroomTeddyCache.subscribe(maps=>{
           if(!isDisposed?.() && prototype.applyTeddyMaps?.(maps))onTextureLoad?.();

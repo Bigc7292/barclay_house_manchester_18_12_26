@@ -5,7 +5,7 @@ export type PhysicalBedId=keyof typeof PHYSICAL_BEDDING;
 type Part={positions:Float32Array;uv:Float32Array;indices:Uint16Array};
 export type PhysicalBeddingParts=readonly [Part,Part,Part];
 const exact=(q:string,k:string,v:string)=>{const a=new URLSearchParams(q).getAll(k);return a.length===1&&a[0]===v&&q.replace(/^\?/,'').split('&').includes(`${k}=${v}`);};
-export function g13PhysicalBeddingRequested(search:string,preset:string){return !new URLSearchParams(search).has('g13TailoredBeddingReview')&&(/^g13_(overview|lounge|kitchen|bed1|bed2|bath)$/.test(preset)||(preset==='lgf_all'&&exact(search,'walk','0')))&&exact(search,'space','lowergf')&&exact(search,'unit','g13')&&exact(search,'preset',preset)&&exact(search,'g13PhysicalBeddingReview','1');}
+export function g13PhysicalBeddingRequested(search:string,preset:string){return !new URLSearchParams(search).has('g13PaddedBeddingReview')&&!new URLSearchParams(search).has('g13TailoredBeddingReview')&&(/^g13_(overview|lounge|kitchen|bed1|bed2|bath)$/.test(preset)||(preset==='lgf_all'&&exact(search,'walk','0')))&&exact(search,'space','lowergf')&&exact(search,'unit','g13')&&exact(search,'preset',preset)&&exact(search,'g13PhysicalBeddingReview','1');}
 export const isPhysicalBedId=(id:string):id is PhysicalBedId=>id==='g13_bed1'||id==='g13_bed2';
 /** Geometry-only baked gravity cloth and licensed donor pillows. No dynamic solver,
  * nested external references, missing source regions or whole-bed rescaling. */

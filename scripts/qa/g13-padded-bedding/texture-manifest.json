@@ -1,0 +1,112 @@
+{
+  "pillow-normal": {
+    "sourceSHA": "074da9df1286aecf0d107bdd0839f0ec382fa99b16313626c7f6690d2765b4d7",
+    "sourceDimensions": [
+      1024,
+      1024
+    ],
+    "file": "pillow-normal.jpg",
+    "size": 404720,
+    "sha": "074da9df1286aecf0d107bdd0839f0ec382fa99b16313626c7f6690d2765b4d7",
+    "dimensions": [
+      1024,
+      1024
+    ],
+    "channelExtent": [
+      0,
+      0,
+      109,
+      255,
+      255,
+      255
+    ]
+  },
+  "pillow-roughness": {
+    "sourceSHA": "05518d80893cd4b0a1390ccf1330e94ecae7f386b60e2b55761a1e9856e29f9b",
+    "sourceDimensions": [
+      1024,
+      1024
+    ],
+    "file": "pillow-roughness.webp",
+    "size": 121338,
+    "sha": "8de02c9ca75153dda2d5d58b7db6bec2bf1d3a8746bd4b7715ac47cf45bf736f",
+    "dimensions": [
+      512,
+      512
+    ],
+    "channelExtent": [
+      221,
+      221,
+      221,
+      254,
+      254,
+      254
+    ]
+  },
+  "pillow-ao": {
+    "sourceSHA": "45d13741dcff3fd252c6edeb23c55040167a757d648d764441a94d93a2a63824",
+    "sourceDimensions": [
+      1024,
+      1024
+    ],
+    "file": "pillow-ao.webp",
+    "size": 155192,
+    "sha": "52119f4363e0986848969624691d8966878a572c4277930919be9831995c093c",
+    "dimensions": [
+      512,
+      512
+    ],
+    "channelExtent": [
+      0,
+      0,
+      0,
+      251,
+      251,
+      251
+    ]
+  },
+  "quilt-normal": {
+    "sourceSHA": "a94ae78f3e4726bc6ce7d4eee75dc6c54af270579ab26405a972814789fbe4cf",
+    "sourceDimensions": [
+      1024,
+      988
+    ],
+    "file": "quilt-normal.webp",
+    "size": 173508,
+    "sha": "c07f0c6840a866dac7f72c485beecc373bb03d1c05b7b65b855951d62a71765e",
+    "dimensions": [
+      512,
+      494
+    ],
+    "channelExtent": [
+      123,
+      120,
+      255,
+      133,
+      136,
+      255
+    ]
+  },
+  "quilt-roughness": {
+    "sourceSHA": "da4e8fd6176241d072616018c0ef8eec58880609658ed103f9f324d2b0331ad2",
+    "sourceDimensions": [
+      1024,
+      988
+    ],
+    "file": "quilt-roughness.webp",
+    "size": 59664,
+    "sha": "6f352fb18286193a5debda34bbb70d7c2da735b5f54268ec923c1d990a7ae835",
+    "dimensions": [
+      512,
+      494
+    ],
+    "channelExtent": [
+      237,
+      237,
+      237,
+      248,
+      248,
+      248
+    ]
+  }
+}
