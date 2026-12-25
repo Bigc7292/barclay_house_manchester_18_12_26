@@ -2,6 +2,7 @@ import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-outp
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
 import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
 import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
+import {g12WardrobeBodyObbRequested,g12WardrobeBodyWalkBox} from '../utils/g12WardrobeBodyWalkBox';
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
 import {createLowerGfRuntimePointSession} from '../three/lowerGfRuntimePointSession';
 import {resolveLowerGfRendererRelease} from '../three/lowerGfRendererReleasePolicy';
@@ -1401,7 +1402,7 @@ export function ThreeLowerGfViewer({
         if (bb.isEmpty()) continue;
         bb.getSize(size); bb.getCenter(centre);
         if (size.x > 4 || size.z > 4 || size.y > 3) continue;
-        boxes.push((sharedInteractions?donorSofaWalkBox(obj):null)??{ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
+        boxes.push((g12WardrobeBodyObbReview?g12WardrobeBodyWalkBox(obj):null)??(sharedInteractions?donorSofaWalkBox(obj):null)??{ id: obj.name || 'furniture', cx: centre.x, cz: centre.z, hx: Math.max(0.05, size.x / 2), hz: Math.max(0.05, size.z / 2), minY: bb.min.y, maxY: bb.max.y });
       }
       furnitureBoxes = boxes;
     };
@@ -1416,6 +1417,7 @@ export function ThreeLowerGfViewer({
       showHint(which==='fridge'?(h.open.fridge?'Fridge opened':'Fridge closed'):(h.open.freezer?'Freezer opened':'Freezer closed'));
     };
     const g12PassageReview = g12BedroomPassageRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g12BedroomPassageReview');
+    const g12WardrobeBodyObbReview=sharedInteractions&&g12PassageReview&&g12WardrobeBodyObbRequested(window.location.search);
     const blockedFrom = (x: number, z: number, dx: number, dz: number): boolean => {
       refreshFurnitureBoxes();
       const floorY0 = lowerGfFloorYAt(x, z);
