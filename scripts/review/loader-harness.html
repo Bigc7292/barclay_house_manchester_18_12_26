@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#26292d;color:white}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const begin=performance.now(),variant=new URLSearchParams(location.search).get('variant');
+const url=variant==='candidate'?'/candidate.glb':'/baseline.glb';
+const trace={variant,revision:T.REVISION,decoderSupported:MeshoptDecoder.supported};
+window.trace=trace;
+try{
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(1);renderer.toneMapping=T.ACESFilmicToneMapping;document.body.append(renderer.domElement);
+const gl=renderer.getContext();trace.renderer=gl.getParameter(gl.RENDERER);const debug=gl.getExtension('WEBGL_debug_renderer_info');if(debug)trace.unmaskedRenderer=gl.getParameter(debug.UNMASKED_RENDERER_WEBGL);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.2,500);camera.position.set(-6,10,89);scene.add(new T.HemisphereLight(0xffffff,0x505050,2));
+const sun=new T.DirectionalLight(0xffffff,3);sun.position.set(-20,40,30);scene.add(sun);scene.background=new T.Color(0x999999);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,10,15);controls.enablePan=false;controls.update();controls.addEventListener('change',()=>renderer.render(scene,camera));
+const fetchStart=performance.now();const response=await fetch(url);trace.status=response.status;trace.contentEncoding=response.headers.get('content-encoding');const bytes=await response.arrayBuffer();trace.fetchMs=performance.now()-fetchStart;trace.bytes=bytes.byteLength;
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);const parse=performance.now();const gltf=await loader.parseAsync(bytes,'/');trace.parseMs=performance.now()-parse;
+const model=gltf.scene;const origin=model.getObjectByName('Barclay_project_origin')??model.getObjectByName('Barclay project origin');if(origin)model.position.sub(origin.position);
+scene.add(model);renderer.render(scene,camera);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));trace.firstMeaningfulMs=performance.now()-begin;
+const entry=performance.getEntriesByName(new URL(url,location.href).href).at(-1);if(entry)trace.resource={encodedBodySize:entry.encodedBodySize,decodedBodySize:entry.decodedBodySize,transferSize:entry.transferSize,duration:entry.duration};
+const hash=async arr=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new Uint8Array(arr.buffer,arr.byteOffset,arr.byteLength))),x=>x.toString(16).padStart(2,'0')).join('');
+let all=[];model.traverse(o=>{if(o.isMesh)all.push(o)});
+trace.meshes=[];for(const o of all){
+ const attributes={};for(const [key,a] of Object.entries(o.geometry.attributes)){attributes[key]={count:a.count,itemSize:a.itemSize,normalized:a.normalized,array:a.array.constructor.name,sha:await hash(a.array)}}
+ trace.meshes.push({name:o.name,geometry:o.geometry.name,material:Array.isArray(o.material)?o.material.map(x=>x.name):o.material.name,attributes,index:o.geometry.index?{count:o.geometry.index.count,sha:await hash(o.geometry.index.array)}:null,matrix:o.matrixWorld.toArray()});
+}
+window.getPose=()=>({position:camera.position.toArray(),target:controls.target.toArray()});trace.initialPose=getPose();window.ready=true;
+}catch(e){trace.error=String(e.stack||e);window.ready=false;window.failed=true;console.error(e)}
+</script></body></html>
