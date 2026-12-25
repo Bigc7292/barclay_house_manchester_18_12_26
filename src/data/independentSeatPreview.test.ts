@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as T from 'three';import {verifyCoffeeCover,seatPreviewRequested,verifyPrivateSeat} from './independentSeatPreview';
+const hull:[number,number][]=[[-1,-1],[1,-1],[1,1],[-1,1]],verts=hull.map(p=>new T.Vector3(p[0],0,p[1]));const strips=[{id:'coffee/actualHullStrip-0',cx:0,cz:-.5,hx:1,hz:.5,minY:0,maxY:.5},{id:'coffee/actualHullStrip-1',cx:0,cz:.5,hx:1,hz:.5,minY:0,maxY:.5}];
+test('explicit unique private opt-in',()=>{assert.ok(seatPreviewRequested('?seatPreview=1'));for(const q of ['','?seatPreview=0','?seatPreview=1&seatPreview=1','?seatPreview=1&seatPreview=0'])assert.ok(!seatPreviewRequested(q))});
+test('verified complete conservative band cover',()=>assert.ok(verifyCoffeeCover(hull,strips,verts,4)));
+test('reject gap between bands even if every vertex covered',()=>assert.ok(!verifyCoffeeCover(hull,[{...strips[0],hz:.4,cz:-.6},{...strips[1],hz:.4,cz:.6}],verts,4)));
+test('reject undersized strip inside convex triangle, even if supplied hull vertex count matches',()=>assert.ok(!verifyCoffeeCover(hull,[strips[0],{...strips[1],hx:.9}],verts,4)));
+test('reject unknown or altered vertex and wrong count',()=>{assert.ok(!verifyCoffeeCover(hull,strips,verts,3));assert.ok(!verifyCoffeeCover(hull,strips,[...verts.slice(1),new T.Vector3(1.1,0,0)],4));});
+test('reject invalid strip/radius metadata and invalid hull',()=>{assert.ok(!verifyCoffeeCover(hull,[{...strips[0],rotY:.01},strips[1]],verts,4));assert.ok(!verifyCoffeeCover([...hull].reverse(),strips,verts,4));assert.ok(!verifyCoffeeCover(hull,[{...strips[0],minY:.1},strips[1]],verts,4))});
+test('malformed private receipt fails closed',async()=>{assert.equal(await verifyPrivateSeat('{}','not-a-digest','',{} as never,[],new T.Group(),{} as never),null)});

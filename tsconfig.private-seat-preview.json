@@ -1,0 +1,7 @@
+{
+ "extends":"./tsconfig.json",
+ "compilerOptions":{"noEmit":true,"types":["vite/client","node"]},
+ "include":["private-shell-preview/**/*.tsx","src/components/IndependentShellPrototype.tsx","src/data/independentSeatPreview.ts","src/data/independentSeatPreview.test.ts"],
+ "exclude":[]
+}
+
