@@ -327,7 +327,7 @@ export function ThreeBarclayViewer({
     const progressiveGate=progressiveTrial?createProgressiveQualityGate():null;
     const progressiveView=progressiveTrial?createTypicalGeometryPreview():null;
     const progressiveExpected=progressiveTrial?new Set(TWOBED_FURNISHING_PLACEMENTS.filter(p=>MASTER_ASSET_CATALOG[p.assetKey]?.renderMode==='model'||p.assetKey==='tv_display').map(p=>p.id)):null;
-    const progressiveLoaded=new Set<string>();let progressiveRootReady=false,progressiveDeadline=0,progressiveTimer=0,progressiveWarmScheduled=false,progressiveFirstRaf=0,progressiveSecondRaf=0,progressiveLastInput=0,progressiveRetryTimer=0,progressiveWarmAttempts=0,progressiveStableToken='',progressiveStableSince=0,progressivePreparedToken='';
+    const progressiveLoaded=new Set<string>();let progressiveRootReady=false,progressiveDeadline=0,progressiveTimer=0,progressiveWarmScheduled=false,progressiveFirstRaf=0,progressiveSecondRaf=0,progressiveLastInput=0,progressiveRetryTimer=0,progressiveWarmAttempts=0,progressiveStableToken='',progressiveStableSince=0,progressivePreparedToken='',progressiveLastCheck=0;
     const noteProgressiveInput=(e:Event)=>{if(e.type!=='pointermove'||(e as PointerEvent).buttons!==0)progressiveLastInput=performance.now();};
     if(progressiveTrial){for(const type of ['pointerdown','pointermove','pointerup','keydown','wheel'])window.addEventListener(type,noteProgressiveInput,{capture:true,passive:true});}
     const showProgressive=()=>{
@@ -355,7 +355,10 @@ export function ThreeBarclayViewer({
     const camera = new THREE.PerspectiveCamera(45, 1, 0.03, 200);
     const maybePrepareProgressive=()=>{
       if(!progressiveGate||!progressiveExpected||!progressiveGate.previewReturnedAtLeastOnce||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete'||progressiveLoaded.size!==progressiveExpected.size||![...progressiveExpected].every(id=>progressiveLoaded.has(id)))return;
-      const now=performance.now(),token=nativeScreenTopology(scene,camera);
+      const now=performance.now();if(progressiveRetryTimer||progressiveWarmScheduled&&!progressivePreparedToken)return;
+      if(now-progressiveLastInput<350){progressiveRetryTimer=window.setTimeout(()=>{progressiveRetryTimer=0;requestRender();},Math.ceil(350-(now-progressiveLastInput)));return;}
+      if(progressivePreparedToken&&now-progressiveLastCheck<120)return;progressiveLastCheck=now;let token:string;
+      try{token=nativeScreenTopology(scene,camera);}catch{renderer.domElement.dataset.typicalProgressiveNative='semantic-snapshot-failed';return;}
       if(progressiveWarmScheduled){
         if(!progressivePreparedToken||progressivePreparedToken===token)return;
         progressiveWarmScheduled=false;progressivePreparedToken='';
@@ -364,14 +367,14 @@ export function ThreeBarclayViewer({
       if(progressiveStableToken!==token){progressiveStableToken=token;progressiveStableSince=now;}
       const quiet=Math.max(350-(now-progressiveStableSince),350-(now-progressiveLastInput));
       if(quiet>0){if(!progressiveRetryTimer)progressiveRetryTimer=window.setTimeout(()=>{progressiveRetryTimer=0;requestRender();},Math.ceil(quiet));return;}
-      progressiveWarmScheduled=true;progressiveWarmAttempts++;
+      progressiveWarmScheduled=true;progressiveWarmAttempts++;const inputEpoch=progressiveLastInput;
       progressiveFirstRaf=requestAnimationFrame(()=>{progressiveSecondRaf=requestAnimationFrame(()=>{
         if(disposed||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete')return;
         progressiveGate.preparing();showProgressive();
         const yieldToInput=async()=>{
           do{await new Promise<void>(resolve=>window.setTimeout(resolve,20));}while(!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete'&&performance.now()<progressiveDeadline&&performance.now()-progressiveLastInput<150);
         };
-        void warmExactScreenBatches({renderer,source:scene,camera,deadline:progressiveDeadline,alive:()=>!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete',yieldToInput,
+        void warmExactScreenBatches({renderer,source:scene,camera,deadline:progressiveDeadline,alive:()=>!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete'&&progressiveLastInput===inputEpoch,yieldToInput,
           onBatch:(done,total)=>{if(!disposed)renderer.domElement.dataset.typicalProgressiveWarm=done+'/'+total;}
         }).then(result=>{
           if(disposed||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete')return;

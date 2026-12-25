@@ -24,3 +24,13 @@ test('light topology change during native preparation invalidates proof, no rend
  const result=await warmExactScreenBatches({renderer,source:f.source,camera:f.cam,deadline:performance.now()+1000,alive:()=>true,yieldToInput:async()=>{}});
  assert.equal(result.proof,null);assert.equal(result.reason,'stale-or-deadline');
 });
+
+test('real r187 DoubleSide transparent prepareMaterial version increments do not invalidate unchanged semantic topology; true shader changes do',()=>{
+ const f=fixture();f.mat.transparent=true;f.mat.side=T.DoubleSide;const start=nativeScreenTopology(f.source,f.cam),v=f.mat.version;
+ // Exact temporary side sequence from pinned WebGLRenderer.prepareMaterial.
+ f.mat.side=T.BackSide;f.mat.needsUpdate=true;f.mat.side=T.FrontSide;f.mat.needsUpdate=true;f.mat.side=T.DoubleSide;assert.equal(f.mat.version,v+2);assert.equal(nativeScreenTopology(f.source,f.cam),start);
+ f.mat.side=T.FrontSide;assert.notEqual(nativeScreenTopology(f.source,f.cam),start);f.mat.side=T.DoubleSide;assert.equal(nativeScreenTopology(f.source,f.cam),start);
+ const tex=new T.Texture();f.mat.map=tex;assert.notEqual(nativeScreenTopology(f.source,f.cam),start);const mapToken=nativeScreenTopology(f.source,f.cam);tex.channel=1;assert.notEqual(nativeScreenTopology(f.source,f.cam),mapToken);
+ f.mat.map=null;f.mat.alphaTest=.5;assert.notEqual(nativeScreenTopology(f.source,f.cam),start);f.mat.alphaTest=0;assert.equal(nativeScreenTopology(f.source,f.cam),start);
+ const light=f.source.children.find(o=>(o as T.PointLight).isPointLight) as T.PointLight;light.intensity=2;assert.notEqual(nativeScreenTopology(f.source,f.cam),start);
+});

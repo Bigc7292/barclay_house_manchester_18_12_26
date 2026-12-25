@@ -4,17 +4,35 @@ type Draw=T.Mesh|T.Line;
 type Program={cacheKey?:string;isReady?:()=>boolean};
 const isDraw=(o:T.Object3D):o is Draw=>(o as T.Mesh).isMesh===true||(o as T.Line).isLine===true;
 const matSet=(o:Draw)=>Array.isArray(o.material)?o.material:[o.material];
-/** Pinned screen-only readiness snapshot. Includes true visible light identities
- * and shader relevant mesh/material identity/version/layer and shadow features.
- * This is not a frustum/history or raw native key proof by itself. */
+const mapNames=['map','matcap','envMap','aoMap','lightMap','bumpMap','normalMap','displacementMap','emissiveMap','metalnessMap','roughnessMap','anisotropyMap','clearcoatMap','clearcoatNormalMap','clearcoatRoughnessMap','diffuseRoughnessMap','iridescenceMap','iridescenceThicknessMap','sheenColorMap','sheenRoughnessMap','specularMap','specularColorMap','specularIntensityMap','transmissionMap','thicknessMap','gradientMap','alphaMap'] as const;
+const shaderFields=['side','shadowSide','transparent','forceSinglePass','alphaTest','alphaHash','alphaToCoverage','blending','combine','normalMapType','wireframe','flatShading','vertexColors','fog','sizeAttenuation','toneMapped','dithering','premultipliedAlpha','depthPacking','depthWrite','depthTest','colorWrite','precision','index0AttributeName','isRawShaderMaterial','glslVersion','anisotropy','clearcoat','diffuseRoughness','dispersion','retroreflectivity','iridescence','sheen','transmission','opacity','visible','clipShadows','clipIntersection','vertexShader','fragmentShader'] as const;
+const textureFingerprint=(t:T.Texture|null|undefined)=>t?[t.uuid,t.channel,t.mapping,t.format,t.type,t.colorSpace,(t as T.VideoTexture).isVideoTexture===true,(t as T.Texture&{isPMREMTexture?:boolean}).isPMREMTexture===true]:null;
+/** Pinned r187 prepareMaterial temporarily flips transparent DoubleSide to
+ * BackSide/FrontSide and increments material.version twice, then restores side.
+ * Version-only changes must not invalidate a semantically identical native
+ * batch. All original identities and shader-affecting actual fields remain. */
+export function nativeMaterialSemantics(m:T.Material){
+ const x=m as unknown as Record<string,unknown>,planes=m.clippingPlanes?.map(p=>[...p.normal.toArray(),p.constant])??null;
+ const sorted=(v:unknown)=>v&&typeof v==='object'?Object.entries(v).sort(([a],[b])=>a.localeCompare(b)):null;
+ return [m.uuid,m.type,shaderFields.map(k=>x[k]??null),mapNames.map(k=>textureFingerprint(x[k] as T.Texture|null|undefined)),planes,sorted(x.defines),sorted(x.extensions),m.customProgramCacheKey(),m.onBeforeCompile.toString()];
+}
+const geometrySemantics=(g:T.BufferGeometry)=>[g.uuid,Object.entries(g.attributes).map(([k,a])=>[k,a.itemSize,a.normalized]),Object.entries(g.morphAttributes).map(([k,a])=>[k,a?.length??0]),g.morphTargetsRelative];
+/** Exact pinned source object/material identity+shader semantic snapshot.
+ * Native key equivalence is still measured on actual GPU; this is not a
+ * normalize-keys workaround or prediction of every native pass. */
 export function nativeScreenTopology(source:T.Scene,camera:T.Camera){
- const items:string[]=[];
+ const items:unknown[]=[],mats=new Map<T.Material,unknown>(),geos=new Map<T.BufferGeometry,unknown>();
+ source.updateMatrixWorld(true);
  source.traverseVisible(o=>{
-  if((o as T.Light).isLight){const l=o as T.Light;items.push(['light',l.uuid,l.type,l.castShadow,l.layers.mask].join(':'));return;}
+  if((o as T.Light).isLight){const l=o as T.Light,p=l as T.PointLight,d=l as T.DirectionalLight,shadow=d.shadow;
+   items.push(['light',l.uuid,l.type,l.castShadow,l.layers.mask,l.intensity,l.color.toArray(),p.distance??null,p.decay??null,Array.from(l.matrixWorld.elements),shadow?[shadow.camera.type,shadow.mapSize.toArray(),shadow.map?.texture.uuid??null,shadow.bias,shadow.normalBias,shadow.radius]:null]);return;}
   if(!isDraw(o))return;
-  items.push(['draw',o.uuid,o.type,o.geometry.uuid,o.castShadow,o.receiveShadow,o.layers.mask,...matSet(o).map(m=>m.uuid+':'+m.version)].join(':'));
+  let mirror:unknown=null;
+  if(o.userData.isMirrorReflector){const reflector=o as Draw&{getRenderTarget?:()=>T.WebGLRenderTarget};const t=reflector.getRenderTarget?.();mirror=t?[t.texture.uuid,t.width,t.height,t.samples,t.texture.type,t.texture.colorSpace]:['non-native-mirror'];}
+  if(!geos.has(o.geometry))geos.set(o.geometry,geometrySemantics(o.geometry));for(const m of matSet(o))if(!mats.has(m))mats.set(m,nativeMaterialSemantics(m));
+  items.push(['draw',o.uuid,o.type,o.geometry.uuid,o.castShadow,o.receiveShadow,o.layers.mask,matSet(o).map(m=>m.uuid),mirror]);
  });
- return JSON.stringify([camera.type,camera.layers.mask,source.environment?.uuid??null,source.fog?.constructor.name??null,items]);
+ return JSON.stringify([camera.type,camera.layers.mask,textureFingerprint(source.environment),source.fog?.constructor.name??null,[...geos.values()],[...mats.values()],items]);
 }
 function cloneExact(obj:Draw):Draw{
  let leaf:Draw;
