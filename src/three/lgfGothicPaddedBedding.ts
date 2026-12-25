@@ -7,7 +7,7 @@ export type GothicPaddedUnit='g12'|'g11';
 export const GOTHIC_SOURCE={vertices:17068,triangles:18745,masked:2249,retained:16496,positionFNV:3489000268,normalFNV:769158678,uvFNV:3671450802,indexFNV:907463663,runs:[[5342,984],[12885,246],[15426,825],[18551,194]]} as const;
 const exact=(search:string,key:string,value:string)=>{const q=new URLSearchParams(search).getAll(key);return q.length===1&&q[0]===value&&search.replace(/^\?/,'').split('&').includes(key+'='+value);};
 export function gothicPaddedUnitRequested(search:string,preset:string):GothicPaddedUnit|null{
- const q=new URLSearchParams(search);if(!exact(search,'lgfPaddedBeddingReview','1')||!exact(search,'space','lowergf')||!exact(search,'preset',preset)||q.has('g13PaddedBeddingReview')||q.has('g13PhysicalBeddingReview')||q.has('g13TailoredBeddingReview'))return null;
+ const q=new URLSearchParams(search);if(!exact(search,'lgfPaddedBeddingReview','1')||!exact(search,'space','lowergf')||!exact(search,'preset',preset)||q.has('lgfOriginalDuvetPillowsReview')||q.has('g13PaddedBeddingReview')||q.has('g13PhysicalBeddingReview')||q.has('g13TailoredBeddingReview'))return null;
  const unit=exact(search,'unit','g12')?'g12':exact(search,'unit','g11')?'g11':null;if(!unit)return null;
  return ((preset==='lgf_all'&&exact(search,'walk','0'))||(unit==='g12'?/^g12_(overview|lounge|kitchen|bed1|bed2|bath)$/.test(preset):/^g11_(overview|lounge|kitchen|bed|bath)$/.test(preset)))?unit:null;
 }
