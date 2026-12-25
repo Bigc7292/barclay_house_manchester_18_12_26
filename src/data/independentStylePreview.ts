@@ -1,9 +1,10 @@
 import * as T from 'three';
 import {shellContains,type ShellPlan} from './independentShellPlan';
+import {deriveNeutralCalibration,type NeutralCalibrationInput} from './independentNeutralCalibration';
 import type {XZ} from './independentLayout';
-export type PrivateStyleReceipt={sageWallId:string;cushion:{owner:string;material:string;file:string;modelSha256:string;meshCount:number}};
+export type PrivateStyleReceipt={sageWallId:string;neutralCalibration?:NeutralCalibrationInput;cushion:{owner:string;material:string;file:string;modelSha256:string;meshCount:number}};
 export function validatePrivateStyleReceipt(s:PrivateStyleReceipt,p:ShellPlan,files:readonly {id:string;sha256:string}[],models:readonly {file:string;owners:{id:string}[]}[]){
- const w=p.layout.walls.find(x=>x.id===s.sageWallId);if(!w||w.role!=='perimeter')throw Error('Style wall not a source perimeter ID');
+ const w=p.layout.walls.find(x=>x.id===s.sageWallId);if(!w||w.role!=='perimeter')throw Error('Style wall not a source perimeter ID');if(s.neutralCalibration)deriveNeutralCalibration(s.neutralCalibration);
  const m=models.find(x=>x.owners.some(x=>x.id===s.cushion.owner));if(!m||files.find(x=>x.id===m.file)?.sha256!==s.cushion.modelSha256||!files.some(x=>x.id===s.cushion.file)||s.cushion.meshCount!==2||!s.cushion.material)throw Error('Cushion material receipt mismatch');
 }
 type InteriorFace={a:XZ;b:XZ;normalXZ:XZ};
