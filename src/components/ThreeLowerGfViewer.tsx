@@ -42,6 +42,7 @@ import {
 import { buildLowerGfScene, type LowerGfSceneResources } from '../three/buildLowerGfScene';
 import { g13GroundingReviewRequested } from '../three/g13Grounding';
 import { g13AssetPriorityReviewRequested } from '../three/g13AssetPriorityReview';
+import {readApartmentAdmissionEntry,sameApartmentAdmissionEntry,type ApartmentAdmissionScope} from '../three/apartmentAssetAdmission';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
 import {
   MeasureTool3D,
@@ -425,8 +426,13 @@ export function ThreeLowerGfViewer({
     const g13InitialPriorityActive = () =>
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
+    const initialEntry=readApartmentAdmissionEntry(window.location.href);
+    const apartmentInitialAdmission:ApartmentAdmissionScope|undefined=initialEntry?.space==='lowergf'&&walkModeRef.current&&activePresetRef.current===initialEntry.preset?{
+      entry:initialEntry,active:()=>!disposed&&walkModeRef.current&&activePresetRef.current===initialEntry.preset&&sameApartmentAdmissionEntry(initialEntry,window.location.href),
+    }:undefined;
     let currentMainLightsOn = true;
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      apartmentInitialAdmission,
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),

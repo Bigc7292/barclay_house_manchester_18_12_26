@@ -28,6 +28,7 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
+import {readApartmentAdmissionEntry,sameApartmentAdmissionEntry,apartmentFurnishingPriority,type ApartmentAdmissionScope} from '../three/apartmentAssetAdmission';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -285,6 +286,8 @@ export function ThreeBarclayViewer({
       let yaw = 0;
       let pitch = 0;
       let currentPreset: InteriorPresetKey = activePreset;
+      const initialEntry=readApartmentAdmissionEntry(window.location.href);
+      const apartmentInitialAdmission:ApartmentAdmissionScope|undefined=initialEntry?.space==='interior'&&currentPreset===initialEntry.preset?{entry:initialEntry,active:()=>!disposed&&currentPreset===initialEntry.preset&&sameApartmentAdmissionEntry(initialEntry,window.location.href)}:undefined;
       let ceilMesh: THREE.Object3D | null = null;
       let rafId = 0;
       let swTimerId = 0;
@@ -1068,6 +1071,7 @@ export function ThreeBarclayViewer({
           maxAnisotropy: maxAniso,
           isSoftwareGl,
           roomLabel: p.roomLabel,
+          initialAdmissionPriority: apartmentFurnishingPriority(apartmentInitialAdmission,p.id,p.roomLabel,p.assetKey,p.collidable),
           isDisposed: () => disposed,
           proceduralFallback: plantFallback,
           showWirePlaceholderIfNoFallback: spec.renderMode === 'placeholder',

@@ -12,7 +12,8 @@ import {
 } from '../data/furnishingManifest';
 import { createTvAmbientTexture } from './lowerGfTextures';
 import { attachClipPlaneToRoot } from './viewerHelpers';
-import { promoteAssetLoadPriority, takeNextAssetJob, type AssetLoadPriorityToken } from './g13AssetPriorityReview';
+import { promoteAssetLoadPriority, type AssetLoadPriorityToken } from './g13AssetPriorityReview';
+import { AssetLoadAdmissionQueue } from './assetLoadAdmissionQueue';
 
 THREE.Cache.enabled = true;
 
@@ -27,29 +28,10 @@ const masterLoadPriority = new Map<string, AssetLoadPriorityToken>();
 const textureSourcePromiseCache = new Map<string, Promise<ImageBitmap | HTMLImageElement>>();
 
 const MAX_CONCURRENT_MODEL_LOADS = 4;
-let activeModelLoads = 0;
-const pendingModelQueue: Array<{ run: () => void; priority: AssetLoadPriorityToken }> = [];
+const modelLoadAdmission=new AssetLoadAdmissionQueue(MAX_CONCURRENT_MODEL_LOADS);
 
-function withModelLoadSlot<T>(task: () => Promise<T>, priority: AssetLoadPriorityToken): Promise<T> {
-  return new Promise<T>((resolve, reject) => {
-    const run = () => {
-      priority.waiting = false;
-      activeModelLoads++;
-      task()
-        .then(resolve, reject)
-        .finally(() => {
-          activeModelLoads--;
-          const next = takeNextAssetJob(pendingModelQueue);
-          if (next) next.run();
-        });
-    };
-    if (activeModelLoads < MAX_CONCURRENT_MODEL_LOADS) {
-      run();
-    } else {
-      priority.waiting = true;
-      pendingModelQueue.push({ run, priority });
-    }
-  });
+function withModelLoadSlot<T>(task:()=>Promise<T>,priority:AssetLoadPriorityToken):Promise<T>{
+ return modelLoadAdmission.enqueue(task,priority);
 }
 
 function sleepMs(ms: number): Promise<void> {
@@ -580,6 +562,8 @@ export interface PlaceAssetOptions {
   roomLabel?: string;
   /** Optional local-only queue ordering token; never changes asset identity or transforms. */
   loadPriority?: AssetLoadPriorityToken;
+  /** Independent, local apartment initial-admission token; absent in default and old G13 review. */
+  initialAdmissionPriority?: AssetLoadPriorityToken;
   /** Optional procedural fallback object kept visible until GLB finishes loading */
   proceduralFallback?: THREE.Object3D | null;
   hideFallbackOnLoad?: boolean;
@@ -676,7 +660,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     anchorMode: spec.anchorMode,
     yawOffsetRad: spec.yawOffsetRad,
     maxAnisotropy: opts.maxAnisotropy ?? 4,
-    loadPriority: opts.loadPriority,
+    loadPriority: opts.initialAdmissionPriority ?? opts.loadPriority,
   })
     .then(({ group: modelClone, size }) => {
       if (opts.isDisposed?.()) return;

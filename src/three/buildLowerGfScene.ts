@@ -35,6 +35,7 @@ import {
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from './barclayAssetLoader';
 import { g13FurnishingPriority } from './g13AssetPriorityReview';
+import { apartmentFurnishingPriority,type ApartmentAdmissionScope } from './apartmentAssetAdmission';
 import {
   createArtCanvasTexture,
   createCanalNormalTexture,
@@ -111,6 +112,7 @@ export function buildLowerGfScene(options: {
   isDisposed?: () => boolean;
   /** Local G.13 lounge queue experiment only; absent for ordinary scene creation. */
   g13InitialPriorityActive?: () => boolean;
+  apartmentInitialAdmission?: ApartmentAdmissionScope;
   g13BlueSofa?: boolean;
   g13ModernSofaReview?: boolean;
   g13LinenReview?: boolean;
@@ -141,6 +143,7 @@ export function buildLowerGfScene(options: {
     getMainLightsOn,
     isDisposed,
     g13InitialPriorityActive,
+    apartmentInitialAdmission,
     g13BlueSofa = false,
     g13ModernSofaReview = false,
     g13LinenReview = false,
@@ -2867,6 +2870,7 @@ export function buildLowerGfScene(options: {
                 isSoftwareGl,
                 roomLabel: furn.roomId,
                 loadPriority: g13FurnishingPriority(g13InitialPriorityActive, `${furn.id}_prop_${dpIdx}`, furn.roomId),
+                initialAdmissionPriority: apartmentFurnishingPriority(apartmentInitialAdmission,`${furn.id}_prop_${dpIdx}`,furn.roomId,dp.assetKey),
                 isDisposed,
                 onLoaded: (propSlot, propSpec, propSize) => {
                   if (dp.assetKey === 'tv_display') {
@@ -2931,6 +2935,7 @@ export function buildLowerGfScene(options: {
         isSoftwareGl,
         roomLabel: furn.roomId,
         loadPriority: g13FurnishingPriority(g13InitialPriorityActive, furn.id, furn.roomId),
+        initialAdmissionPriority: apartmentFurnishingPriority(apartmentInitialAdmission,furn.id,furn.roomId,coreRule.assetKey,furn.collidable),
         proceduralFallback: furnGroup,
         hideFallbackOnLoad: coreRule.hideProceduralGroup !== false,
         isDisposed,
@@ -3088,6 +3093,7 @@ export function buildLowerGfScene(options: {
       isSoftwareGl,
       roomLabel: extra.roomLabel,
       loadPriority: g13FurnishingPriority(g13InitialPriorityActive, extra.id, extra.roomLabel),
+      initialAdmissionPriority: apartmentFurnishingPriority(apartmentInitialAdmission,extra.id,extra.roomLabel,extra.assetKey,extra.collidable),
       proceduralFallback: fallbackGroup,
       hideFallbackOnLoad: Boolean(fallbackGroup),
       isDisposed,
@@ -3481,6 +3487,7 @@ export function buildLowerGfScene(options: {
       maxAnisotropy: isMobile ? 2 : 4,
       isSoftwareGl,
       roomLabel: 'Rochdale Canal Towpath',
+      initialAdmissionPriority: apartmentFurnishingPriority(apartmentInitialAdmission,ext.id,'Rochdale Canal Towpath',ext.assetKey),
       proceduralFallback: fallbackGroup,
       hideFallbackOnLoad: Boolean(fallbackGroup),
       isDisposed,

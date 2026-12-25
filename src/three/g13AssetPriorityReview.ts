@@ -1,10 +1,12 @@
 /** Local-only G.13 lounge initial asset-order experiment. No asset, pose, or renderer changes. */
-export type AssetLoadPriorityLevel = 0 | 1 | 2;
+export type AssetLoadPriorityLevel = 0 | 1 | 2 | 3;
 export interface AssetLoadPriorityToken {
   level: AssetLoadPriorityLevel;
   active?: () => boolean;
   /** Set only by the queue while a model job is waiting, never while active. */
   waiting?: boolean;
+  /** Separate strict single-room review: collect initial registrations before load admission. */
+  deferAdmission?: () => boolean;
 }
 
 const exactEntry: Record<string, string> = {
@@ -42,8 +44,14 @@ export function effectiveAssetLoadPriority(token: AssetLoadPriorityToken | undef
   try { return token.active() ? token.level : 0; } catch { return 0; }
 }
 
+export function effectiveAssetAdmission(token:AssetLoadPriorityToken|undefined):boolean {
+ if(!token?.deferAdmission)return false;
+ try{return token.deferAdmission();}catch{return false;}
+}
+
 /** Single-flight shared asset: only increase its waiting token; don't restart active loads. */
 export function promoteAssetLoadPriority(current: AssetLoadPriorityToken, candidate: AssetLoadPriorityToken | undefined): void {
+  if(current.waiting&&candidate&&effectiveAssetAdmission(candidate)&&!effectiveAssetAdmission(current))current.deferAdmission=candidate.deferAdmission;
   if (current.waiting && candidate && effectiveAssetLoadPriority(candidate) > effectiveAssetLoadPriority(current)) {
     current.level = candidate.level;
     current.active = candidate.active;
@@ -57,7 +65,7 @@ export function takeNextAssetJob<T extends { priority?: AssetLoadPriorityToken }
   for (let i = 0; i < jobs.length; i++) {
     const level = effectiveAssetLoadPriority(jobs[i].priority);
     if (level > highest) { highest = level; selected = i; }
-    if (highest === 2) break;
+    if (highest === 3) break;
   }
   return selected === 0 ? jobs.shift() : jobs.splice(selected, 1)[0];
 }
