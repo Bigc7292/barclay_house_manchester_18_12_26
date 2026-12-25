@@ -49,3 +49,68 @@
 }
 @media(max-width:370px){.gallery-brand h1{font-size:.65rem}.gallery-options summary{font-size:.65rem}.gallery-select{max-width:76px}}
 @media(prefers-reduced-motion:reduce){.gallery-header *,.gallery-nav *{transition:none!important;animation:none!important}}
+/* Native top-layer modal uses the existing plan-dialog focus trap and input-release. */
+.gallery-catalogue {position:fixed;inset:0;margin:auto;width:min(1080px,calc(100vw - 24px));height:min(800px,calc(100dvh - 24px));max-width:none;max-height:none;padding:0;border:1px solid #c6d0c4;border-radius:17px;background:#f7f6f1;color:#142b25;overflow:hidden;}
+.gallery-catalogue::backdrop{background:#10231dd9;}
+.gallery-catalogue-inner{height:100%;display:flex;flex-direction:column;min-height:0;}
+.gallery-catalogue-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.65rem 1.25rem;border-bottom:1px solid #c6d0c4;}
+.gallery-catalogue-top>span{display:flex;align-items:center;gap:.65rem;font-weight:750;}
+.gallery-catalogue button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid #c6d0c4;border-radius:10px;background:#fff;color:#142b25;padding:.45rem .7rem;font-size:.8rem;font-weight:700;line-height:1.25;}
+.gallery-catalogue button:hover,.gallery-catalogue button[aria-pressed="true"]{background:#d8e5d8;}
+.gallery-catalogue button:focus-visible{outline:3px solid #a47b2d;outline-offset:2px;}
+.gallery-catalogue-content{padding:1.3rem;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
+.gallery-detail-title{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:1.2rem;}
+.gallery-catalogue h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:780;line-height:1.15;margin:.25rem 0;}
+.gallery-catalogue p,.gallery-section-heading>span{color:#53665d;font-size:.87rem;line-height:1.45;}
+.gallery-catalogue .gallery-eyebrow{font-size:.72rem;font-weight:750;text-transform:uppercase;letter-spacing:.075em;color:#53665d;}
+.gallery-catalogue .gallery-chip{display:inline-flex;padding:.4rem .65rem;border-radius:20px;color:#1f3a31;background:#d8e5d8;white-space:nowrap;font-size:.73rem;font-weight:750;}
+.gallery-published{margin-bottom:1.5rem;}
+.gallery-section-heading{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem;}
+.gallery-catalogue h3{font-size:1rem;font-weight:760;line-height:1.3;}
+.gallery-live-grid,.gallery-layout-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:.75rem;}
+.gallery-card{border:1px solid #c6d0c4;border-radius:13px;background:#fff;padding:.85rem;display:flex;flex-direction:column;align-items:stretch;gap:.5rem;}
+.gallery-card-title{display:flex;align-items:center;gap:.4rem;}
+.gallery-card h4{font-size:1rem;font-weight:750;}
+.gallery-card button{margin-top:auto;justify-content:space-between;text-align:left;}
+.gallery-card button:hover{background:#1f3a31;color:#fff;}
+.gallery-layout-icon{height:64px;background:#e7ece4;color:#667c71;display:grid;place-items:center;border-radius:9px;}
+.gallery-catalogue-grid{display:grid;grid-template-columns:minmax(160px,220px) minmax(0,1fr);align-items:start;gap:1rem;}
+.gallery-catalogue-grid>aside{border:1px solid #c6d0c4;border-radius:13px;background:#fff;padding:.7rem;display:grid;gap:.3rem;}
+.gallery-catalogue-grid>aside h3{margin-bottom:.4rem;}
+.gallery-catalogue-grid>aside button{justify-content:space-between;text-align:left;}
+.gallery-catalogue-grid>aside button[aria-pressed="true"]{background:#d8e5d8;border-color:#a6bca7;}
+.gallery-catalogue .gallery-disclaimer{font-size:.76rem;margin:.7rem 0 0;}
+.gallery-back{margin-bottom:1rem;}
+.gallery-detail-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;}
+.gallery-detail-main,.gallery-room-list{background:#fff;border-radius:14px;border:1px solid #c6d0c4;padding:1rem;}
+.gallery-detail-main{display:grid;align-content:start;gap:1rem;}
+.gallery-detail-actions{display:flex;flex-wrap:wrap;gap:.5rem;}
+.gallery-detail-actions button{flex:1;}
+.gallery-catalogue .gallery-primary{background:#1f3a31;color:white;border-color:#1f3a31;}
+.gallery-room-list{display:grid;gap:.4rem;align-content:start;}
+.gallery-room-list button{justify-content:space-between;text-align:left;}
+.gallery-room-list button span{display:flex;align-items:center;gap:.35rem;}
+@media(max-width:767px){.gallery-catalogue{width:calc(100vw - 12px);height:calc(100dvh - 12px);border-radius:12px}.gallery-catalogue-top{padding:.5rem .7rem}.gallery-catalogue-content{padding:.8rem}.gallery-detail-title{flex-wrap:wrap;gap:.4rem}.gallery-catalogue-grid,.gallery-detail-grid{grid-template-columns:1fr}.gallery-catalogue-grid>aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}.gallery-catalogue-grid>aside h3,.gallery-catalogue-grid>aside .gallery-disclaimer{grid-column:1/-1}.gallery-live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-card{padding:.7rem}.gallery-card h4{font-size:.89rem}.gallery-published .gallery-section-heading{flex-wrap:wrap}.gallery-catalogue .gallery-chip{white-space:normal}}
+/* Target only actual mounted native HUD containers; renderer/canvas and map attribution untouched. */
+[data-guided-gallery="true"] :is(.exterior-view-dock,.exterior-tilt-controls,.exterior-water-control,.two-bed-dock-compact,.two-bed-dock-expanded,.interior-mini-map,.gallery-native-room-controls,.gallery-native-area-guide,.gallery-native-map-pad,.gallery-native-street-toggle) {
+  background:var(--gallery-cream)!important;color:var(--gallery-ink)!important;border:1px solid var(--gallery-line)!important;border-radius:12px;
+  box-shadow:0 5px 20px #142b2525;
+}
+[data-guided-gallery="true"] :is(.exterior-view-dock,.exterior-tilt-controls,.exterior-water-control,.two-bed-dock-compact,.two-bed-dock-expanded,.interior-mini-map,.gallery-native-room-controls,.gallery-native-area-guide,.gallery-native-map-pad) button {
+  color:var(--gallery-ink)!important;background:#fff!important;border-color:var(--gallery-line)!important;border-radius:8px;
+}
+[data-guided-gallery="true"] :is(.exterior-view-dock,.exterior-tilt-controls,.exterior-water-control,.two-bed-dock-compact,.two-bed-dock-expanded,.interior-mini-map,.gallery-native-room-controls,.gallery-native-area-guide,.gallery-native-map-pad) button:is(:hover,:focus-visible) {background:var(--gallery-soft)!important;color:var(--gallery-ink)!important;}
+[data-guided-gallery="true"] :is(.exterior-view-dock,.exterior-water-control,.two-bed-dock-compact,.two-bed-dock-expanded,.gallery-native-room-controls,.gallery-native-area-guide,.gallery-native-map-pad) button:is([aria-pressed="true"],[class*="bg-amber-500"],[class*="bg-cyan-500"],[class*="bg-teal-600"],[class*="bg-sky-500"]) {background:var(--gallery-green)!important;color:#fff!important;border-color:var(--gallery-green)!important;}
+[data-guided-gallery="true"] :is(.two-bed-dock-compact,.two-bed-dock-expanded,.gallery-native-area-guide,.gallery-native-map-pad) :is([class*="bg-zinc-900"],[class*="bg-zinc-950"]):not(button):not([class*="rounded-full"]) {background:var(--gallery-cream)!important;color:var(--gallery-ink)!important;border-color:var(--gallery-line)!important;}
+[data-guided-gallery="true"] :is(.two-bed-dock-expanded,.gallery-native-area-guide,.gallery-native-map-pad,.interior-mini-map-header,.gallery-native-room-controls) :is([class*="text-zinc-200"],[class*="text-zinc-300"],[class*="text-zinc-400"],[class*="text-zinc-500"],[class*="text-white"]):not(button):not(svg):not(button *){color:var(--gallery-muted)!important;}
+[data-guided-gallery="true"] :is(.two-bed-dock-header,.interior-mini-map-header){background:var(--gallery-cream)!important;border-color:var(--gallery-line)!important;}
+[data-guided-gallery="true"] .gallery-native-street-toggle[aria-pressed="true"]{background:var(--gallery-green)!important;color:#fff!important;}
+[data-guided-gallery="true"] :is(.interior-hud-restore,.building-hud-restore){background:var(--gallery-cream)!important;color:var(--gallery-ink)!important;border-color:var(--gallery-line)!important;border-radius:10px;min-height:44px;min-width:44px}
+@media(max-width:767px),(orientation:landscape) and (max-height:480px){
+ [data-guided-gallery="true"] :is(.exterior-view-dock,.exterior-tilt-controls,.two-bed-dock-compact,.two-bed-dock-expanded,.gallery-native-room-controls,.gallery-native-area-guide) button{min-height:44px;}
+ [data-guided-gallery="true"] .gallery-native-street-toggle{min-height:44px;}
+ [data-guided-gallery="true"] .gallery-native-room-controls{max-width:100%;max-height:40dvh;overflow:auto;}
+}
+@media(min-width:768px) and (min-height:481px){
+ [data-guided-gallery="true"] .exterior-view-dock{padding:.5rem;gap:.25rem}
+}

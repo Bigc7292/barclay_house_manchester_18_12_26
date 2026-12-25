@@ -330,7 +330,7 @@ export function ExploreFloatingPads({
             ? { left: lookPos.x, top: lookPos.y }
             : { right: 12, top: 12 }
         }
-        className="pointer-events-auto absolute max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
+        className="gallery-native-map-pad pointer-events-auto absolute max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
       >
         {!lookOpen ? (
           <div
@@ -500,7 +500,7 @@ export function ExploreFloatingPads({
             ? { left: movePos.x, top: movePos.y }
             : { left: 12, bottom: 48 }
         }
-        className="pointer-events-auto absolute max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
+        className="gallery-native-map-pad pointer-events-auto absolute max-h-[calc(100%-16px)] overflow-y-auto overscroll-contain border border-zinc-800 bg-zinc-950/92 shadow-xl"
       >
         {!moveOpen ? (
           <div

@@ -1,0 +1,14 @@
+# Guided Gallery UI review — 25 Dec 2026
+
+Colin approved the six desktop/mobile Guided Gallery page designs and requested implementation. This change is scope-limited UI, not new building geometry, licensed images, plan dimensions, rendering settings, asset load policy or a new backend.
+
+* Prior production: 8ee2878272a344731ab68494923a1047ccb7006f; exact recoverable branch backup/pre-guided-gallery-ui-8ee2878-2026-12-25.
+* Review route: add `guidedGallery=1`. Absent, zero, malformed and repeated flags preserve legacy header/catalogue/interaction styling. Existing share URL serialization retains the flag and all original recognized fields.
+* UI theme: cream/forest green/gold; desktop Building/Area/Apartments navigation, mobile separate footer, lighting, share, contextual More views (mode and sources, native model switch where relevant), existing Building/interior hide via existing callbacks plus map-only clean view retaining App route, camera, pin/model/lighting states. Map pad cleanup resets held motion. Restores focus; plain H only outside editing/dialogs.
+* Native viewer branch, canvas instances and lazy chunks unchanged. Native Exterior presets, area navigation/draggable pads and interior dock, room controls, mini-map, walk joystick, 2D plan modals, model routes and interactions remain the actual implementation, not screenshot mockups.
+* Catalogue is an accessible native dialog with the existing focus/input-release helper. It shows 30 UI slots from nine approved categories, distinct from the four currently published models. Bronze Studio 2 is a **private review**, not a public model. No plan/photo/geometry/coordinates from the private plan pack, no invented areas/floors/availability, no placeholders represented as real images. Existing models use their existing plan metadata and exact viewpoint lists; floor directory/shortlist/legacy homes URL remain accessible.
+* Native control panels get scoped UI style only; renderer content and Google attribution are not styled. All new modal actions delegate to native plan/viewpoint/room controls and the existing URL state. No promo or video work.
+
+## Gate
+
+CPU typecheck with existing Google ambient types, focused tests, production Vite build, native entry-point browser desktop 1440×900 / laptop / touch 390×844 / short landscape; verify click/keyboard/touch, exact camera and URL state; no public release without native performance/control evidence. Local no-key Maps shell may exercise the surrounding UI but cannot prove real Maps 3D imagery or attribution. The native GoogleMap3DSurroundings and model data are unchanged; require provider-permitted public smoke if released. Explicit `guidedGallery=0` rollback and prior deployment backup required before default routing. Status at source checkpoint: actual hardware verification pending.

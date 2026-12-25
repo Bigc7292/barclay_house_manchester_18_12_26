@@ -1,4 +1,6 @@
 import {GuidedGalleryHeader, GalleryNavigation} from './components/GuidedGalleryHeader';
+import {GuidedGalleryCatalogue} from './components/GuidedGalleryCatalogue';
+import type {GalleryLiveModel} from './data/guidedGalleryCatalogue';
 import {galleryDestination,guidedGalleryRequested,type GalleryDestination} from './utils/guidedGallery';
 import './components/GuidedGallery.css';
 import {BUILDING_HUD_RESET_EVENT,buildingHudEnabled} from './utils/buildingHud';
@@ -82,6 +84,7 @@ import {
   getSpaceById,
   getTwoBedViewpoints,
   type InteriorSpaceId,
+  type InteriorViewpointDef,
 } from './data/interiorSpaces';
 
 const Exterior = lazy(() => import('./components/Exterior').then(m => ({default:m.Exterior})));
@@ -255,6 +258,9 @@ export default function App() {
     initialUrlState.viewMode === 'map3d' ? 'lowergf' : initialUrlState.viewMode
   );
   const [spacesDrawerOpen, setSpacesDrawerOpen] = useState(params.has('homes'));
+  // Legacy shared shortlist URLs intentionally go straight to the native directory.
+  const [galleryLegacyDirectory,setGalleryLegacyDirectory]=useState(params.has('homes'));
+  useEffect(()=>{if(!spacesDrawerOpen)setGalleryLegacyDirectory(false);},[spacesDrawerOpen]);
   const [timeOfDay, setTimeOfDay] = useState<TimeOfDayKey>(initialUrlState.timeOfDay);
   const [extPreset, setExtPreset] = useState<ExteriorPresetKey>(initialUrlState.extPreset);
   const [intPreset, setIntPreset] = useState<InteriorPresetKey>(initialUrlState.intPreset);
@@ -955,7 +961,17 @@ export default function App() {
   const navigateGallery=(destination:GalleryDestination)=>{
     if(destination==='building'){if(!exterior)switchMode('map3d',true);return;}
     if(destination==='area'){if(viewMode!=='map3d'||exterior)switchMode('map3d');return;}
-    setInfoOpen(false);setSpacesDrawerOpen(true);
+    setGalleryLegacyDirectory(false);setInfoOpen(false);setSpacesDrawerOpen(true);
+  };
+  const galleryView=(view:InteriorViewpointDef)=>{
+    setSpacesDrawerOpen(false);
+    if(view.spaceId==='interior')handleSelectTwoBedFromDrawer(view.presetKey as InteriorPresetKey);
+    else handleSelectLgfFromDrawer(view.presetKey as LowerGfPresetKey,view.unitId as LowerGfUnitId);
+  };
+  const galleryPlan=(model:GalleryLiveModel)=>{
+    galleryView(model.overview);
+    if(model.spaceId==='lowergf')setLgfPlanOpen(true);
+    else setTwoBedPlanOpen(true);
   };
   const changeGalleryMode=(mode:ReturnType<typeof viewModeFor>)=>{
     if(mode==='presentation')return present();
@@ -1329,7 +1345,7 @@ export default function App() {
           <button type="button" data-testid="street-level-toggle"
             aria-pressed={extPreset==='eye'} title="Switch between pedestrian height and the aerial overview"
             onClick={()=>selectExteriorPreset(extPreset==='eye'?'street':'eye')}
-            className="absolute top-3 left-3 z-20 border border-zinc-700 bg-zinc-950/90 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-amber-400 hover:text-amber-200 aria-pressed:border-amber-400 aria-pressed:text-amber-200">
+            className="gallery-native-street-toggle absolute top-3 left-3 z-20 border border-zinc-700 bg-zinc-950/90 px-3 py-2 text-xs font-medium text-zinc-200 hover:border-amber-400 hover:text-amber-200 aria-pressed:border-amber-400 aria-pressed:text-amber-200">
             {extPreset==='eye'?'Back to overview':mapPedestrianReview?'Walk surroundings':'Street level'}
           </button>
         )}
@@ -1365,7 +1381,7 @@ export default function App() {
 
         {/* Student Routes Drawer — Bird's-Eye View with Walk Mode & Drive Mode (retractable) */}
         {!exterior && viewMode === 'map3d' && guideOpen && (
-          <aside className="pointer-events-auto absolute top-3 left-3 z-30 flex max-h-[calc(100%-96px)] w-[min(325px,calc(100vw-24px))] flex-col border border-zinc-800 bg-zinc-950/95 shadow-2xl sm:max-h-[calc(100%-175px)]">
+          <aside className="gallery-native-area-guide pointer-events-auto absolute top-3 left-3 z-30 flex max-h-[calc(100%-96px)] w-[min(325px,calc(100vw-24px))] flex-col border border-zinc-800 bg-zinc-950/95 shadow-2xl sm:max-h-[calc(100%-175px)]">
             <div className="flex items-center justify-between border-b border-zinc-800 px-3 py-2">
               <div>
                 <div className="text-xs font-semibold text-white">Student Routes (Bird&apos;s-Eye)</div>
@@ -1807,7 +1823,11 @@ export default function App() {
         )}
 
         {/* Scalable Building Directory — Floors, Apartments & Room Viewing Points */}
-        {spacesDrawerOpen && (
+        {spacesDrawerOpen && guidedGallery && !galleryLegacyDirectory && <GuidedGalleryCatalogue
+          onClose={()=>setSpacesDrawerOpen(false)}
+          onOpenDirectory={()=>setGalleryLegacyDirectory(true)}
+          onView={galleryView} onPlan={galleryPlan}/>}
+        {spacesDrawerOpen && (!guidedGallery||galleryLegacyDirectory) && (
           <InternalSpacesDrawer
             activeViewMode={viewMode}
             activeIntPreset={intPreset}

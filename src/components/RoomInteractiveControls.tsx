@@ -61,7 +61,7 @@ export function RoomInteractiveControls({
 
   return (
     <div ref={roomPanelRef} className="pointer-events-none absolute top-3 left-3 z-20 max-w-[calc(100vw-1.5rem)] sm:top-4 sm:left-5">
-      <div className="pointer-events-auto flex flex-wrap items-center gap-1 border border-zinc-800 bg-zinc-950/92 p-1 shadow-xl">
+      <div className="gallery-native-room-controls pointer-events-auto flex flex-wrap items-center gap-1 border border-zinc-800 bg-zinc-950/92 p-1 shadow-xl">
         {hudCollapsible && <button
           type="button"
           aria-expanded={!collapsed}
