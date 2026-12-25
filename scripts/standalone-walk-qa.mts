@@ -22,7 +22,7 @@ try{
  const mobile=process.env.BH_STANDALONE_MOBILE==='1',context=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1280,height:720},hasTouch:mobile,isMobile:mobile});
  await context.route('**/*',(r:any)=>r.request().url().startsWith(base)&&r.request().resourceType()!=='media'?r.continue():r.abort());
  page=await context.newPage();const pending=new Set<any>();let lastNet=now();page.on('pageerror',(e:any)=>report.errors.push(String(e)));page.on('request',(r:any)=>{if(r.url().startsWith(base)){pending.add(r);lastNet=now();}});page.on('response',(r:any)=>{if(r.url().startsWith(base)){report.responses.push({path:new URL(r.url()).pathname,status:r.status()});if(r.status()>=400)report.errors.push('HTTP '+r.status()+' '+r.url());}});page.on('requestfinished',(r:any)=>{pending.delete(r);lastNet=now();});page.on('requestfailed',(r:any)=>{pending.delete(r);if(r.url().startsWith(base))report.requestFailures.push({url:r.url(),failure:r.failure()});lastNet=now();});
- report.url=base+'/?space=interior&model=project&tod=noon&preset='+entry+'&walk='+(entry==='interior'?'0':'1')+'&standaloneWalkQa=1'+(process.env.BH_STANDALONE_CANDIDATE==='1'?'&standalonePhysicalInteractions=1&standaloneClearanceReview=1':'');
+ report.url=base+'/?space=interior&model=project&tod=noon&preset='+entry+'&walk='+(entry==='interior'?'0':'1')+'&standaloneWalkQa=1'+(process.env.BH_STANDALONE_CANDIDATE==='1'?'&standalonePhysicalInteractions=1&standaloneClearanceReview=1':'')+(process.env.BH_STANDALONE_NAMED_DOORS==='1'?'&standaloneNamedDoorsReview=1':'');
  await page.goto(report.url,{waitUntil:'domcontentloaded',timeout:30000});
  const snap=()=>ext<any>(page.evaluate(()=>((window as any).__BH_STANDALONE_QA__?.snapshot()??null)),10000);
  const state=async()=>{const q=await snap();if(!q?.pose?.fp||q.pose.flying)throw Error('Native Walk pose not settled');return q;};
@@ -46,10 +46,20 @@ try{
    const after=await state(),travel=d(pos,point(after));record({op:'trusted walk pulse',room,from:q.pose.p,to:after.pose.p,target:t,ms,travel});
    if(travel<.020||d(pos,t)-d(point(after),t)<.015){avoid.push(t);if(++stalls>=8){record({op:'actual walk blocked HOLD',room,pose:after.pose,evidence:await shot('blocked-'+room+'-'+now())});return false;}}else stalls=0;
  }record({op:'bounded route HOLD',room,pose:(await state()).pose,evidence:await shot('timeout-'+room+'-'+now())});return false;};
+ const inspectNamedDoor=async(id:string)=>{
+    const q=await state(),door=q.doors.find((x:any)=>x.id===id);if(!door){record({op:'named door HOLD source identity/geometry not applied',id});return false;}
+    if(!await go('hall',id==='Door_bath'?[-.75,3.75]:[-.75,3.05],.22)){record({op:'named door stance HOLD',id});return false;}
+    let before=(await state()).doors.find((x:any)=>x.id===id);await face(before.projection.position);await page.keyboard.press('e');await delay(1000);
+    let after=(await state()).doors.find((x:any)=>x.id===id);record({op:'named door trusted E',id,before,after,evidence:await shot('named-door-'+id+'-changed')});
+    if(before.open===after.open)return false;
+    await face(after.projection.position);await page.keyboard.press('e');await delay(1000);
+    let restored=(await state()).doors.find((x:any)=>x.id===id);record({op:'named door trusted restore',id,after:restored,restored:restored.open===before.open,evidence:await shot('named-door-'+id+'-restored')});
+    return restored.open===before.open;
+ };
  const inspectWardrobe=async(room:string)=>{const id='tb_'+room+'_wardrobe';const q=await state(),leaves=q.wardrobes.filter((x:any)=>x.id===id);if(!leaves.length){record({op:'wardrobe HOLD no source leaf',room});return;}
  for(const side of ['left','right']){let s=await state(),leaf=s.wardrobes.find((x:any)=>x.id===id&&x.side===side);if(!leaf?.projection)continue;const t=leaf.projection.position,origin=point(s);
- const stances=[origin,...[.9,1.2,1.5,1.8].flatMap(r=>Array.from({length:16},(_,i)=>[t[0]+Math.cos(i*Math.PI/8)*r,t[2]+Math.sin(i*Math.PI/8)*r] as XZ))].filter(p=>roomAt(p)===room&&d(p,[t[0],t[2]])>=.8&&d(p,[t[0],t[2]])<2.3).sort((a,b)=>d(origin,a)-d(origin,b));
- let found=false;for(const p of stances.slice(0,40)){if(route(point(s),room,s,[],p,.25)&&await go(room,p,.25)){found=true;break;}}
+ const preferred: XZ[]=room==='bed1'?[[-2,-1.15],[-2.15,side==='left'?-.95:-1.35],[-1.8,-1.45]]:[[.2,-2.55],[.4,-2.5],[0,-2.2]];const stances=[...preferred,...[.9,1.2,1.5,1.8].flatMap(r=>Array.from({length:16},(_,i)=>[t[0]+Math.cos(i*Math.PI/8)*r,t[2]+Math.sin(i*Math.PI/8)*r] as XZ))].filter(p=>roomAt(p)===room&&d(p,[t[0],t[2]])>=.8&&d(p,[t[0],t[2]])<2.3).sort((a,b)=>(preferred.includes(a)?preferred.indexOf(a)-10:d(origin,a))-(preferred.includes(b)?preferred.indexOf(b)-10:d(origin,b)));
+ let found=false;for(const p of stances.slice(0,40)){if(route(point(s),room,s,[],p,.25)&&await go(room,p,.14)){found=true;break;}}
  if(!found){record({op:'wardrobe approach HOLD',room,side});continue;}s=await state();leaf=s.wardrobes.find((x:any)=>x.id===id&&x.side===side);await face(leaf.projection.position);await page.keyboard.press('e');await delay(850);let a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);record({op:'trusted wardrobe open',room,side,before:leaf,after:a,preset:(await state()).pose.preset,opened:a.angle>.15,evidence:await shot('wardrobe-open-'+room+'-'+side)});
  if(a.angle>.15){if(a.interior){await face(a.interior);record({op:'interior observation requires screenshot review',room,side,evidence:await shot('wardrobe-interior-'+room+'-'+side)});}await face(a.projection.position);await page.keyboard.press('e');await delay(850);a=(await state()).wardrobes.find((x:any)=>x.id===id&&x.side===side);record({op:'trusted wardrobe close',room,side,closed:a.angle<.035,after:a});}
  }
@@ -85,7 +95,7 @@ try{
  };
  const targetList=(process.env.BH_STANDALONE_TARGETS??'bath,store,bed1,bed2,living,kitchen').split(',');
  if(entry==='i_hall'||entry==='interior'){
- let hall=roomAt(point(initial))==='hall'||await go('hall');record({op:'hall origin',pass:hall});if(hall)await controls();
+ let hall=roomAt(point(initial))==='hall'||await go('hall');record({op:'hall origin',pass:hall});if(hall)await controls();if(hall&&process.env.BH_STANDALONE_NAMED_DOORS==='1'){await inspectNamedDoor('Door_entrance');await inspectNamedDoor('Door_bath');hall=await go('hall',[initial.pose.p[0],initial.pose.p[2]],.24);}
  for(const room of targetList){if(!TWO_BED_ROOMS.some(r=>r.id===room)||room==='hall')continue;if(!hall){record({op:'room unverified, hall return failed',room});continue;}
  const arrived=await go(room,room==='kitchen'?[2.6,2.9]:undefined);record({op:'room verdict',room,arrived});
  if(!arrived&&(room==='bed2'||room==='kitchen')){

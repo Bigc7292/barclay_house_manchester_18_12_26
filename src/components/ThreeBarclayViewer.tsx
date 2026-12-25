@@ -1,3 +1,4 @@
+import {standaloneNamedDoorsRequested,identifyStandaloneNamedDoor,mountStandaloneNamedDoor,namedDoorWalkEnvelope,namedDoorSweepClear,namedDoorObstacles,type NamedDoorPlan} from '../three/standaloneNamedDoorsReview';
 import {standaloneClearanceRequested,STANDALONE_CLEARANCE_GROUPS,standaloneClearanceOffset,standaloneClearanceBox,originalStandalonePlacement,exactLegacyDiningChair} from '../three/standaloneClearanceReview';
 import {standalonePhysicalInteractionsRequested,standalonePhysicalRoom,standaloneWardrobeId,standaloneFridgeRoom,type StandalonePhysicalRoom} from '../utils/standalonePhysicalInteractions';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
@@ -105,6 +106,7 @@ interface CarvedDoor {
   closedRotY: number;
   curRotY: number;
   open: boolean;
+  named?:NamedDoorPlan;
 }
 
 export function ThreeBarclayViewer({
@@ -146,6 +148,7 @@ export function ThreeBarclayViewer({
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
   const physicalInteractions=unitInteractionsEnabled&&standalonePhysicalInteractionsRequested(typeof window==='undefined'?'':window.location.search);
+  const namedDoorReview=unitInteractionsEnabled&&standaloneNamedDoorsRequested(typeof window==='undefined'?'':window.location.search);
   const clearanceReview=unitInteractionsEnabled&&standaloneClearanceRequested(typeof window==='undefined'?'':window.location.search);
   const [physicalRoomUi,setPhysicalRoomUi]=useState<StandalonePhysicalRoom>(null);
   const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
@@ -414,6 +417,9 @@ export function ThreeBarclayViewer({
     };
 
     const carvedDoors: CarvedDoor[] = [];
+    let pendingNamedDoors:NamedDoorPlan[]=[];
+    let namedDoorApplied=false;
+    let namedDoorSafetyRevision=-1,namedDoorGeometrySafe=false;
     const collidableWalls: THREE.Object3D[] = [];
     // Analytic collision volumes (93a975d raycast missed single-sided
     // partition/furniture faces and the Living->Bed2 east gap).
@@ -797,6 +803,10 @@ export function ThreeBarclayViewer({
         nodes.push(o);
         nodeByName.set(o.name, nodes);
       });
+      if(namedDoorReview&&carvedDoors.length===0){
+        const bath=nodeByName.get('Door_-15')??[],entrance=nodeByName.get('Door_entrance')??[];
+        if(bath.length===1&&entrance.length===1){const b=identifyStandaloneNamedDoor(bath[0],'bath'),e=identifyStandaloneNamedDoor(entrance[0],'entrance');if(b&&e)pendingNamedDoors=[b,e];}
+      }
       if(clearanceReview)for(const id of STANDALONE_CLEARANCE_GROUPS[1]){const group=exactLegacyDiningChair(nodeByName,id);if(group)clearanceLegacyChairs.set(id,group);}
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
@@ -1515,6 +1525,13 @@ export function ThreeBarclayViewer({
       for(const leaf of wardrobeLeaves){if(leaf.angle<.001&&leaf.target<.001)continue;const b=new THREE.Box3().setFromObject(leaf.pivot),c=b.getCenter(new THREE.Vector3()),size=b.getSize(new THREE.Vector3());boxes.push({id:leaf.wardrobeId+leaf.side,cx:c.x,cz:c.z,hx:size.x/2+.005,hz:size.z/2+.005,minY:b.min.y,maxY:b.max.y});}
       return boxes;
     };
+    const namedDoorWalkBoxes=()=>carvedDoors.flatMap(d=>d.named?[namedDoorWalkEnvelope(d.named,d.curRotY+d.named.originalYaw,(d.open?d.openRotY:d.closedRotY)+d.named.originalYaw)]:[]);
+    const namedCanToggle=(door:CarvedDoor)=>{
+      if(!door.named)return true;
+      if(carvedDoors.some(d=>d!==door&&d.named&&Math.abs(d.curRotY-(d.open?d.openRotY:d.closedRotY))>.002))return false;
+      const p=door.named,obstacles=namedDoorObstacles(p,collidableWalls,new Set([door.mesh]),isObjectVisible);
+      return namedDoorSweepClear(p,door.curRotY+p.originalYaw,(door.open?door.closedRotY:door.openRotY)+p.originalYaw,obstacles,fp?camera.position:null);
+    };
     // Interactive pick (Door, TV, Lamp, or Curtain)
     const interactiveRay = new THREE.Raycaster();
     const interactAt = (ndcX: number, ndcY: number, maxDist: number, doorsOnly = false) => {
@@ -1544,6 +1561,7 @@ export function ThreeBarclayViewer({
         if(flying||seatPhaseLocal!=='standing')return false;
         const door = carvedDoors[resolved.doorIdx];
         if (door) {
+          if(!namedCanToggle(door)){showHint('Door swing blocked. Step clear or wait for the other door.');return false;}
           door.open = !door.open;
           requestRender();
           showHint(`${door.mesh.name.replace('Door_', '')} door ${door.open ? 'opened' : 'closed'}`);
@@ -1599,7 +1617,7 @@ export function ThreeBarclayViewer({
       return false;
     };
     const blocked = (dx: number, dz: number): boolean => {
-      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, unitInteractionsEnabled?[...walkBoxes,...typicalFridgeWalkBoxes(fridge),...wardrobeWalkBoxes()]:walkBoxes, 0.34, 0)) return true;
+      if (walkMoveBlocked(camera.position.x, camera.position.z, dx, dz, unitInteractionsEnabled?[...walkBoxes,...typicalFridgeWalkBoxes(fridge),...wardrobeWalkBoxes(),...namedDoorWalkBoxes()]:walkBoxes, 0.34, 0)) return true;
       const len = Math.hypot(dx, dz);
       if (len < 1e-5) return false;
       rayDir.set(dx / len, 0, dz / len);
@@ -1624,7 +1642,7 @@ export function ThreeBarclayViewer({
       return false;
     };
 
-    const seatBoxes=()=>[...walkBoxes,...typicalFridgeWalkBoxes(fridge),...wardrobeWalkBoxes()];
+    const seatBoxes=()=>[...walkBoxes,...typicalFridgeWalkBoxes(fridge),...wardrobeWalkBoxes(),...namedDoorWalkBoxes()];
     const actualSeatRayClear=(from:SeatPoint,to:SeatPoint)=>{
       if(!sofaSlot)return false;
       const dx=to[0]-from[0],dz=to[2]-from[2],len=Math.hypot(dx,dz);if(len<1e-5)return true;
@@ -1972,6 +1990,21 @@ export function ThreeBarclayViewer({
           : 0.05;
       loopActive = true;
       let keepLooping = false;
+      // Keep original static leaves until both exact source identities and
+      // all nearby catalogue fixtures are loaded and proposed initial poses
+      // are safe against real visible geometry and the walker.
+      if(namedDoorReview&&!flying&&!namedDoorApplied&&pendingNamedDoors.length===2&&['tb_shower','tb_vanity','tb_wc','tb_hall_console'].every(id=>loadedSlots.has(id))){
+        if(namedDoorSafetyRevision!==interactionRevision){
+          namedDoorSafetyRevision=interactionRevision;
+          const excluded=new Set<THREE.Object3D>(pendingNamedDoors.map(p=>p.mesh));
+          namedDoorGeometrySafe=pendingNamedDoors.every(p=>p.mesh.parent&&namedDoorSweepClear(p,p.closedYaw,p.openYaw,namedDoorObstacles(p,collidableWalls,excluded,isObjectVisible),null));
+        }
+        if(namedDoorGeometrySafe&&pendingNamedDoors.every(p=>namedDoorSweepClear(p,p.initialOpen?p.openYaw:p.closedYaw,p.initialOpen?p.openYaw:p.closedYaw,[],fp?camera.position:null))){
+          const built=pendingNamedDoors.map(mountStandaloneNamedDoor);
+          for(const d of built){if(!d)continue;d.mesh.userData.doorIdx=carvedDoors.length;carvedDoors.push(d);}
+          namedDoorApplied=built.every(Boolean);interactionRevision++;wardrobeRevision++;
+        }
+      }
       // Exact review groups switch atomically only after every donor mounted.
       // If a visitor is already in the proposed footprint, defer; keep original
       // visual placement and original collision boxes while waiting.
