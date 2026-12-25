@@ -12,6 +12,11 @@ const MAX_PENDING_MS=10_000;
 const DEFAULT_READ_MS=350;
 const DEFAULT_WRITE_MS=3_000;
 type AssetLock={sha256:string;bytes:number};
+export type CoreDiskTrace=(phase:string,detail?:Record<string,number|boolean>)=>void;
+export function buildingCoreDiskTraceRequested(search:string,hostname:string){
+ const flags=new URLSearchParams(search).getAll('buildingCoreDiskTrace');
+ return (hostname==='127.0.0.1'||hostname==='localhost'||hostname==='[::1]')&&flags.length===1&&flags[0]==='1';
+}
 type OwnCache=Pick<Cache,'match'|'put'|'delete'|'keys'>;
 export type CoreDiskStorage={has:(name:string)=>Promise<boolean>;open:(name:string)=>Promise<OwnCache>};
 type Estimate={usage?:number;quota?:number};
@@ -100,14 +105,15 @@ async function readCappedBody(response:Response,length:number,active:()=>boolean
 }
 
 export function createBuildingCoreDiskSession({
- lock,origin,storage,estimate,clock,state=()=>{},readMs=DEFAULT_READ_MS,writeMs=DEFAULT_WRITE_MS,pendingMs=MAX_PENDING_MS,
-}:{lock:AssetLock;origin:string;storage:CoreDiskStorage;estimate:()=>Promise<Estimate>;clock:CoreDiskClock;state?:(s:string)=>void;readMs?:number;writeMs?:number;pendingMs?:number}):BuildingCoreDiskSession{
+ lock,origin,storage,estimate,clock,state=()=>{},trace,readMs=DEFAULT_READ_MS,writeMs=DEFAULT_WRITE_MS,pendingMs=MAX_PENDING_MS,
+}:{lock:AssetLock;origin:string;storage:CoreDiskStorage;estimate:()=>Promise<Estimate>;clock:CoreDiskClock;state?:(s:string)=>void;trace?:CoreDiskTrace;readMs?:number;writeMs?:number;pendingMs?:number}):BuildingCoreDiskSession{
  const url=new URL(origin);
  if(!validLock(lock)||!/^https?:$/.test(url.protocol)||url.origin!==origin)throw new Error('Invalid Building core disk lock');
  const key=new URL(KEY_PATH,origin).href;
  let disposed=false,pending:ArrayBuffer|undefined,expiry:ReturnType<typeof setTimeout>|undefined;
  let frame:number|undefined,idle:number|undefined,drawn=false,loaded=false;
- const emit=(s:string)=>{if(!disposed)state(s);};
+ const note=(phase:string,detail?:Record<string,number|boolean>)=>{if(trace)try{trace(phase,detail)}catch{/* diagnostics cannot alter cache behavior */}};
+ const emit=(s:string)=>{if(!disposed){state(s);note('state-'+s);}};
  const clearPending=()=>{
   pending=undefined;
   if(expiry!==undefined){clock.clearTimeout(expiry);expiry=undefined;}
@@ -145,17 +151,26 @@ export function createBuildingCoreDiskSession({
  async function persist(raw:ArrayBuffer|undefined){
   try {
    if(disposed||!clock.visible())return emit('write-skipped-view');
+   note('quota-start');
    const budget=await bounded(()=>estimate(),readMs);
+   note('quota-end');
    if(!coreDiskBudgetAllows(budget,lock.bytes))return emit('write-skipped-budget');
    if(disposed||!clock.visible())return emit('write-skipped-view');
-   if(!await bounded(()=>exactBytes(raw!,lock),readMs)||disposed)return emit('write-skipped-hash');
+   note('hash-start');
+   const exact=await bounded(()=>exactBytes(raw!,lock),readMs);
+   note('hash-end',{exact:exact===true});
+   if(!exact||disposed)return emit('write-skipped-hash');
+   note('owner-start');
    const cache=await bounded(()=>storage.open(BUILDING_CORE_DISK_NAME),readMs);
    if(!cache||disposed||!await bounded(()=>owned(cache),readMs)||disposed)return emit('write-skipped-owner');
+   note('owner-end');
    if(!clock.visible())return emit('write-skipped-view');
    const response=new Response(raw,{headers:{'Content-Type':'model/gltf-binary',[HASH]:lock.sha256,[SIZE]:String(lock.bytes),[BORN]:String(Math.floor(clock.now()))}});
    raw=undefined; // Browser owns only the bounded response body now.
    emit('writing');
+   note('put-start');
    const stored=await bounded(async active=>{if(!active()||disposed)return false;await cache.put(key,response);return true;},writeMs);
+   note('put-end',{stored:stored===true});
    emit(stored?'stored':'write-timeout');
   } catch {emit('write-unavailable');}
   finally{raw=undefined;}
@@ -165,33 +180,40 @@ export function createBuildingCoreDiskSession({
    signal.throwIfAborted();
    if(loaded||disposed)return network(); // No second retained body or cache job.
    loaded=true;
+   note('read-start');
    const cached=await read(signal);signal.throwIfAborted();
+   note('read-end',{hit:!!cached});
    if(cached){emit('hit');return cached;}
    emit('miss');
+   note('network-start');
    const verified=await network();signal.throwIfAborted();
+   note('network-verified',{bytes:verified.byteLength});
    // Network callback is the original exact SHA verifier. Storage still
    // re-verifies independently, after presentation, before writing.
    if(!disposed&&verified.byteLength===lock.bytes){
     pending=verified;
-    expiry=clock.timeout(()=>{clearPending();emit('write-expired');},pendingMs);
+    expiry=clock.timeout(()=>{note('lease-expiry-fired');clearPending();emit('write-expired');},pendingMs);
+    note('lease-start',{leaseMs:pendingMs});
     emit('pending-first-frame');
    }
    return verified;
   },
   afterFirstDraw(){
+   note('after-first-draw',{pending:!!pending,drawn,disposed});
    if(drawn||disposed)return;drawn=true;
    if(!pending)return;
    if(!clock.visible()){clearPending();emit('write-skipped-view');return;}
-   frame=clock.requestFrame(()=>{frame=undefined;if(disposed||!pending)return;
-    frame=clock.requestFrame(()=>{frame=undefined;if(disposed||!pending)return;
-     idle=clock.requestIdle(()=>{idle=undefined;if(disposed||!pending)return;
+   frame=clock.requestFrame(()=>{frame=undefined;note('post-draw-raf-one');if(disposed||!pending)return;
+    frame=clock.requestFrame(()=>{frame=undefined;note('post-draw-raf-two');if(disposed||!pending)return;
+     note('idle-requested');
+     idle=clock.requestIdle(()=>{idle=undefined;note('idle-admitted');if(disposed||!pending)return;
       const bytes=pending;clearPending();
       void persist(bytes);
      });
     });
    });
   },
-  dispose(){disposed=true;clearPending();},
+  dispose(){note('disposed');disposed=true;clearPending();},
  };
 }
 /** Browser pilot only on a visible, secure, eligible desktop. No storage
@@ -205,7 +227,12 @@ export function browserBuildingCoreDiskSession(lock:AssetLock,state:(s:string)=>
    memoryGiB:nav.deviceMemory,saveData:!!nav.connection?.saveData,storageSupported:typeof navigator.storage?.estimate==='function'&&typeof window.caches?.open==='function'&&typeof window.caches?.has==='function',
    idleSupported:typeof window.requestIdleCallback==='function'&&typeof window.cancelIdleCallback==='function',
   })||!validLock(lock))return undefined;
-  return createBuildingCoreDiskSession({lock,origin:location.origin,storage:window.caches,estimate:()=>navigator.storage.estimate(),state,
+  let trace:CoreDiskTrace|undefined;
+  if(buildingCoreDiskTraceRequested(location.search,location.hostname)){
+   let count=0;
+   trace=(phase,detail)=>{if(++count<=48)performance.mark('bh-core-disk:'+phase,{detail});};
+  }
+  return createBuildingCoreDiskSession({lock,origin:location.origin,storage:window.caches,estimate:()=>navigator.storage.estimate(),state,trace,
    clock:{now:()=>Date.now(),visible:()=>!document.hidden,requestFrame:cb=>requestAnimationFrame(cb),cancelFrame:id=>cancelAnimationFrame(id),
     requestIdle:cb=>window.requestIdleCallback(()=>cb()),cancelIdle:id=>window.cancelIdleCallback(id),
     timeout:(cb,ms)=>setTimeout(cb,ms),clearTimeout:id=>clearTimeout(id)},
