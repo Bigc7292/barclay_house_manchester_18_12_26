@@ -24,3 +24,19 @@ Barclay House marketing Plan1 style (white/navy bedding, not certified dimension
 
 ## QA status
 Initial exact integration 28/28 focused tests, TypeScript, production build passed; final 0.5–3mm corrections rebake passed 4/4 focused tests plus TypeScript and production build. Actual browser fixed-angle room and close comparison MUST happen before judging realism or visual parity. Explicit opt-in only. Prior rejected visual retained separately; no marketing-grade claim.
+
+### Actual matched browser A/B (02bd2ea)
+Disposable local Chrome profile, native Iris Xe D3D11 hardware, 1280x720, prior rejected physical then V4 in separate isolated contexts. Same actual lower-GF G13 overview and trusted bedroom selects, four trusted wheel steps for close-up (FOV 72 room and 51.5803 close). Camera eye/direction component error <1e-5. All eight screenshots captured, no external requests allowed, local 162/164 responses all HTTP 200, pending zero, page/shader/request failures zero; verified actual two owner markers and both exact geometry assets plus intended respective fabric maps only. Faster points and unified output active before and after both runs.
+
+|Metric|Prior physical|V4 padded|
+|---|---:|---:|
+|Scene-ready|6.625s|6.829s|
+|All assets settled|13.625s|13.625s|
+|Trusted bedroom 1 select|734ms|750ms|
+|Trusted bedroom 2 select|828ms|844ms|
+|Wheel median/max|63/94ms|62/78ms|
+|Long task count/max|30/2340ms|36/1770ms|
+
+Single ordered matched run, no causal cold speed claim or performance extrapolation. Total run 52.7s; browser closed. Protected pixel crops each exact zero changed pixels: bed1 headboard 33,600 and foot throw 15,525; bed2 headboard 8,625 and foot throw 5,168. Whole image changed pixels room1 61,428, room2 28,233, close1 129,539 and close2 63,289; reflected bedding also changes naturally. Full screenshots and numerical report kept private; not public repo assets.
+
+**Visual assessment: HOLD.** Fuller actual authored pillow cuffs/creases and visible matte fabric texture, navy accent less uniform; quilt padded edge/drape visibly improved, but broad top flat under ambient light, bed2 near-head crease still slightly hard. Material improvement, not photo-real approval. Do not default or deploy to production. Owner review required. Next if rejected: a distinct better realistic sewn cloth source or materially improved cloth styling/detail, not another purely cosmetic shader tweak. 
