@@ -11,7 +11,7 @@ const donorUrl='/models/barclay-house/bathrooms/vinish-bathroom/bathroom/shower-
 export function typicalShowerPrefetchRequested(href:string,cap:Cap){
  if(cap.preset!=='i_bath'||!cap.walk||cap.isMobile||cap.isSoftwareGl||cap.saveData||['slow-2g','2g'].includes(cap.effectiveType??''))return false;
  try{const u=new URL(href);if(u.protocol!=='http:'||!['127.0.0.1','localhost'].includes(u.hostname)||u.pathname!=='/'||u.username||u.password||u.hash)return false;
- const raw=u.search.slice(1).split('&');return raw.length===exactEntry.length&&exactEntry.every(x=>raw.filter(y=>x===y).length===1);
+ const raw=u.search.slice(1).split('&'),expected=raw.includes('typicalPointReservation=1')?[...exactEntry,'typicalPointReservation=1']:exactEntry;return raw.length===expected.length&&expected.every(x=>raw.filter(y=>x===y).length===1);
  }catch{return false;}
 }
 

@@ -29,6 +29,7 @@ import {
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot, loadNormalizedMasterAsset } from '../three/barclayAssetLoader';
 import {startTypicalShowerPrefetch} from '../three/typicalShowerPrefetch';
+import {typicalPointReservationRequested,createTypicalPointReservation,POINT_RESERVATION_TIMEOUT_MS} from '../three/typicalPointReservation';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -360,6 +361,11 @@ export function ThreeBarclayViewer({
     const bakeTintUniform = { value: new THREE.Vector3(0.76, 0.76, 0.75) };
     const pointLights: THREE.PointLight[] = [];
     const streetLights: THREE.PointLight[] = [];
+    const reservationConnection=window.location.search.includes('typicalPointReservation=1')?(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection:undefined;
+    const reservationCap={preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,saveData:reservationConnection?.saveData,effectiveType:reservationConnection?.effectiveType};
+    const reservationTrial=window.location.search.includes('typicalPointReservation=1')&&typicalPointReservationRequested(window.location.href,reservationCap);
+    let reservation:ReturnType<typeof createTypicalPointReservation>=null,reservationTimer=0;
+    if(reservationTrial)renderer.domElement.dataset.typicalPointReservation='requested';
     const streetLampGlobeMat = new THREE.MeshStandardMaterial({
       color: 0xffebb8,
       emissive: 0xffb348,
@@ -1037,6 +1043,15 @@ export function ThreeBarclayViewer({
       };
       // Mount all Two Bed GLB/GLTF refurbishment placements via single-flight normalized loader
       const maxAniso = isMobile || isSoftwareGl ? 1 : 4;
+      // Construct only after the exact source GLB root is mounted and scanned,
+      // before the existing donor requests. No placeholder if ordinary route.
+      if(reservationTrial&&typicalPointReservationRequested(window.location.href,reservationCap)){
+        reservation=createTypicalPointReservation(scene,root,streetLights,pointLights,(status,detail)=>{
+          if(!disposed){renderer.domElement.dataset.typicalPointReservation=status;renderer.domElement.dataset.typicalPointReservationStats=JSON.stringify(detail);}
+          if(!['reserved','progress'].includes(status)&&reservationTimer){window.clearTimeout(reservationTimer);reservationTimer=0;}
+        });
+        if(reservation?.enabled)reservationTimer=window.setTimeout(()=>{reservation?.dispose('expired','pending-slot-deadline');requestRender();},POINT_RESERVATION_TIMEOUT_MS);
+      }
       for (const p of TWOBED_FURNISHING_PLACEMENTS) {
         const spec = MASTER_ASSET_CATALOG[p.assetKey];
         if (!spec || (spec.renderMode === 'procedural' && p.assetKey !== 'tv_display')) continue;
@@ -1121,6 +1136,7 @@ export function ThreeBarclayViewer({
                 };
                 applyTvChannelState(tvHandle, 'off');
                 tvHandles.push(tvHandle);
+                reservation?.replace(p.id,bounceLight,loadedSlot);
               }
               interactiveMeshes.push(loadedSlot);
             } else if (
@@ -1147,6 +1163,7 @@ export function ThreeBarclayViewer({
               trackExtra(lampHandle.bulbMat);
               lampHandle.shadeMaterials.forEach((s) => trackExtra(s.mat));
               lampHandles.push(lampHandle);
+              reservation?.replace(p.id,lampHandle.light,loadedSlot);
               interactiveMeshes.push(loadedSlot);
             }
             requestRender();
@@ -2075,6 +2092,10 @@ export function ThreeBarclayViewer({
       }
 
       measureTool.group.visible = !hudHiddenRef.current;
+      if(reservation?.enabled){
+        if(currentPreset!=='i_bath'||!fp||flying||sectionHeightRef.current!==null||timeOfDayRef.current!=='noon'||solarHourRef.current!==null||!typicalPointReservationRequested(window.location.href,reservationCap))reservation.dispose('departed','route-or-light-state');
+        else reservation.validate();
+      }
       renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
@@ -2148,6 +2169,7 @@ export function ThreeBarclayViewer({
     scheduleFrame(false);
 
     cleanupFn = () => {
+      if(reservationTimer)window.clearTimeout(reservationTimer);reservationTimer=0;reservation?.dispose();
       if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;
       cancelAnimationFrame(animFrameFly);
