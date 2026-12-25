@@ -1,5 +1,5 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
-import manifest from '../three/externalGeometryV3Manifest.json';
+import { startExteriorReviewManifest, loadBaseReviewManifest } from '../three/exteriorReviewManifest';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
 import { entranceGraniteReviewVariant, installGraniteLintelReview } from '../three/entranceGraniteReview';
 import { graniteJambReviewRequested, installGraniteJambReview } from '../three/entranceGraniteJambReview';
@@ -10,7 +10,8 @@ import { frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOri
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { installSideRearPaletteReview, sideRearPaletteRequested } from '../three/sideRearPaletteReview';
 import { nativeAsset } from '../utils/nativeReplacement';
-import { loadExteriorRelease } from '../three/exteriorRelease';
+import { loadExteriorRelease, exteriorReleaseFiles } from '../three/exteriorRelease';
+import { browserBuildingCoreDiskSession, buildingCoreDiskRequested, BUILDING_CORE_DISK_CAP, type BuildingCoreDiskSession } from '../three/buildingCoreDiskReview';
 import { buildingCompileRequested, scheduleBuildingCompile } from '../three/buildingCompile';
 import { createExteriorPerf, exteriorPerfRequested } from '../utils/exteriorPerf';
 import { useEffect, useRef, useState } from 'react';
@@ -174,6 +175,7 @@ export function Exterior({
       frame = 0,
       selected: BuildingView = 'building',
       tod: TimeOfDayKey = 'noon';
+    let coreDisk:BuildingCoreDiskSession|undefined;
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     let applyMasonryTime = setExteriorMasonryTime;
@@ -201,6 +203,7 @@ export function Exterior({
           }
           if(first&&!contextLost){
             drawn=true;
+            coreDisk?.afterFirstDraw();
             perf('first-model-render-submitted');
             if(compileUsed)setStatus('');
             if(!trace)return;
@@ -372,6 +375,10 @@ export function Exterior({
     perf('model-load-start');
     const useTextureSpeed = reviewTextureSpeedRequested(location.search);
     const westRequested = westCornerReviewRequested(location.search, true) && !westRejected.current;
+    if(buildingCoreDiskRequested(search,westRequested&&westUpperGfReviewRequested(search,westRequested))){
+      coreDisk=browserBuildingCoreDiskSession({sha256:exteriorReleaseFiles.model[1],bytes:BUILDING_CORE_DISK_CAP},s=>{renderer.domElement.dataset.buildingCoreDiskState=s;});
+      renderer.domElement.dataset.buildingCoreDiskReview=coreDisk?'active':'unavailable';
+    }
     let westReady = false;
     setReviewFallback(westRejected.current);
     if(westRequested)renderer.domElement.dataset.westCornerReview='loading';
@@ -383,11 +390,11 @@ export function Exterior({
     // promises are only awaited at their original points.
     const westOverlayPromise = westRequested ? loadVerifiedWestOverlay(load.signal) : null;
     westOverlayPromise?.catch(() => {});
-    const westManifestPromise = westRequested ? import('../three/westCornerReviewManifest.json') : null;
-    westManifestPromise?.catch(() => {});
+    const reviewManifestPromise = startExteriorReviewManifest(reviewRequested(location.search),westRequested);
+    reviewManifestPromise?.catch(() => {});
     const textureSpeedPromise = useTextureSpeed ? import('../three/reviewTextureSpeed') : null;
     textureSpeedPromise?.catch(() => {});
-    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,coreDisk)
       .catch((error: unknown) => {
         if (disposed) throw error;
         if(westRequested)throw error; // retry the exact canonical route, never a partial west scene
@@ -424,7 +431,7 @@ export function Exterior({
           model.add(detail.scene);
           if(reviewRequested(location.search)){
             try {
-              const selectedManifest=westManifestPromise ? (await westManifestPromise).default : manifest;
+              const selectedManifest=(await (reviewManifestPromise??loadBaseReviewManifest())).default;
               const reviewConcurrency=reviewLoadConcurrency(location.search);
               const gfReview=westUpperGfReviewRequested(location.search,westRequested);
               const applySelected=async(base:ReviewManifest,loader?:typeof verifiedAsset)=>{
@@ -491,6 +498,10 @@ export function Exterior({
         windows=new Set([...finishes.values()].flat());
         if ((tiltRequested || zoomUiEnabled) && verifiedCanonical && westReady) { const verifiedBounds = new T.Box3().setFromObject(model); if (validTiltBounds(verifiedBounds)) { if(tiltRequested)tiltBounds=verifiedBounds; if(zoomUiEnabled)zoomBounds=verifiedBounds; if(selected!=='entrance') aim(selected); else if(zoomUiEnabled && !entranceRequested)setZoomAvailable(!!zoomBounds); } }
         if (entranceRequested && verifiedCanonical && westReady) { entranceVerified=true; if(selected==='entrance') aim(selected); }
+        if(coreDisk&&renderer.domElement.dataset.westUpperGfReview!=='ready'){
+          // If the selected verified package rejected, don't persist on fallback.
+          coreDisk.dispose();coreDisk=undefined;renderer.domElement.dataset.buildingCoreDiskReview='fallback';
+        }
         if(westReady)model.visible=true; // All selected assets, masks, and local material identities passed.
         const desktop=verifiedCanonical&&desktopRequest();
         const extension=desktop&&renderer.extensions.has('KHR_parallel_shader_compile');
@@ -533,6 +544,7 @@ export function Exterior({
       });
     return () => {
       disposed = true;
+      coreDisk?.dispose();
       perf('unmount',{drawn});
       load.abort();
       compileAttempt.abort();

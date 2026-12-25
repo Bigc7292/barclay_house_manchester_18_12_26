@@ -2,6 +2,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import { currentExteriorModel } from '../data/exteriorAssets';
+import type { BuildingCoreDiskSession } from './buildingCoreDiskReview';
 
 // Model is shared with native Maps; the AO files are standalone-only.
 export const exteriorReleaseFiles = {
@@ -84,10 +85,10 @@ async function fetchVerified([url, hash]: readonly [string, string], signal: Abo
 
 export async function loadExteriorRelease(
   signal: AbortSignal,
-  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void,
+  dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void, coreDisk?:BuildingCoreDiskSession,
 ) {
   const [model, ao, metadata] = await Promise.all([
-    fetchVerified(exteriorReleaseFiles.model, signal),
+    coreDisk?coreDisk.load(()=>fetchVerified(exteriorReleaseFiles.model,signal),signal):fetchVerified(exteriorReleaseFiles.model,signal),
     fetchVerified(exteriorReleaseFiles.ao, signal),
     fetchVerified(exteriorReleaseFiles.layout, signal),
   ]);
