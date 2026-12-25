@@ -2,6 +2,7 @@ import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardr
 import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
 import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
+import {createLowerGfRuntimePointSession,lowerGfRuntimePointRequested} from '../three/lowerGfRuntimePointSession';
 import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
@@ -337,6 +338,23 @@ export function ThreeLowerGfViewer({
       let renderDirty = false;
       let cleaned = false;
       let sceneReady = false;
+      const runtimePointsTrial=window.location.search.includes('lgfRuntimePoints=1')&&lowerGfRuntimePointRequested(window.location.search,{isMobile,isSoftwareGl,
+        uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),
+        overview:activePresetRef.current==='lgf_all'&&!walkModeRef.current});
+      let runtimePointsTraceKey='',runtimePointsTraceCount=0;
+      const runtimePointSession=runtimePointsTrial?createLowerGfRuntimePointSession(notice=>{
+        renderer.domElement.dataset.lgfRuntimePoints=notice.status;
+        if(notice.reason){renderer.domElement.dataset.lgfRuntimePointsReason=notice.reason;
+          if(import.meta.env.DEV)console.warn('[LGF POINT LOOP]',JSON.stringify(notice));return;}
+        if(!notice.stats)return;
+        const x=notice.stats;
+        renderer.domElement.dataset.lgfRuntimePointStats=JSON.stringify(x);
+        const key=[x.stage,x.sourcePoints,x.visiblePoints,x.pointCount,x.programs,x.cameraCount].join('/');
+        if(import.meta.env.DEV&&runtimePointsTraceCount<200&&(key!==runtimePointsTraceKey||x.duration>=200)){
+          runtimePointsTraceKey=key;runtimePointsTraceCount++;console.info('[LGF POINT LOOP]',JSON.stringify(notice));}
+      }):null;
+      if(runtimePointSession)renderer.domElement.dataset.lgfRuntimePoints='requested';
+
       let clearAudioOnContextLoss = () => {};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
         () => sceneReady && !disposed,
@@ -456,6 +474,11 @@ export function ThreeLowerGfViewer({
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
+    const runtimePointDraw=(stage:'compile'|'render',draw:()=>void)=>{
+      if(runtimePointSession)runtimePointSession.scope(renderer,scene,camera,resources,stage,draw);
+      else draw();
+    };
+
     setWardrobeAvailable(resources.wardrobeLeaves.length===2);
     setWardrobeOpen({left:false,right:false});setSharedWardrobesReady({});setSharedWardrobesOpen({});
     resources.setWallTypeOverlay(showWallTypesRef.current);
@@ -674,7 +697,10 @@ export function ThreeLowerGfViewer({
       // only while the orbit camera is actively moving. Restore a complete
       // reflection pass as soon as movement settles; walk views unchanged.
       const deferMirrors=overviewMirrorTrial&&firstDrawComplete&&isOverview&&!fp&&!flying&&now-lastOrbitChangeAt<140;
-      withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera));
+      if(runtimePointSession)runtimePointDraw('render',()=>withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera)));
+      else withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera));
+      // This opt-in only marks ready after the actual first renderer return.
+      if(runtimePointSession&&!firstDrawComplete)setReady(true);
       firstDrawComplete=true;
       if(deferMirrors){
         if(mirrorRefreshTimer)window.clearTimeout(mirrorRefreshTimer);
@@ -1998,6 +2024,7 @@ export function ThreeLowerGfViewer({
       scene.remove(measureTool.group);
       measureTool.dispose();
       if (localAudioEnabled) localTvAudio.clear();
+      runtimePointSession?.dispose();
       resources.dispose();
       envTarget.dispose();
       controls.dispose();
@@ -2015,7 +2042,8 @@ export function ThreeLowerGfViewer({
 
     if (!isSoftwareGl) {
       try {
-        renderer.compile(scene, camera);
+        if(runtimePointSession)runtimePointDraw('compile',()=>renderer.compile(scene,camera));
+        else renderer.compile(scene, camera);
       } catch {
         // Non-fatal: first render will compile visible materials
       }
@@ -2027,7 +2055,7 @@ export function ThreeLowerGfViewer({
     }
 
     sceneReady = true;
-    setReady(true);
+    if(!runtimePointSession)setReady(true);
     requestRender();
     };
 

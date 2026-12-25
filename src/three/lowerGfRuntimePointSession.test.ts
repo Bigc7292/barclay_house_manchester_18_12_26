@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {createLowerGfRuntimePointSession,expectedRuntimeLightIds,lowerGfRuntimePointRequested,type RuntimePointNotice} from './lowerGfRuntimePointSession';
+const cap={isMobile:false,isSoftwareGl:false,uniformVectors:1024,overview:true};
+test('strict desktop all-floor opt-in only, malformed and rollback off',()=>{
+ for(const q of ['', '?lgfRuntimePoints=0','?lgfRuntimePoints=1&lgfRuntimePoints=1','?lgfRuntimePoints=01','?lgfRuntimePoints=%31'])assert.equal(lowerGfRuntimePointRequested(q,cap),false);
+ assert.equal(lowerGfRuntimePointRequested('?space=lowergf&lgfRuntimePoints=1',cap),true);
+ for(const d of [{isMobile:true},{isSoftwareGl:true},{uniformVectors:128},{overview:false}])assert.equal(lowerGfRuntimePointRequested('?lgfRuntimePoints=1',{...cap,...d}),false);
+});
+function setup(){
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(),mirrorCam=new T.PerspectiveCamera();
+ const make=()=>{const l=new T.PointLight(0xffffff,1,4.2,2);scene.add(l);return l;};
+ scene.add(new T.DirectionalLight(0xffffff,1),new T.DirectionalLight(0xffffff,1));
+ const ids=expectedRuntimeLightIds();
+ assert.equal(ids.lamps.length,12);assert.equal(ids.tv.length,3);
+ const sources={pointLights:[make(),make(),make()],exteriorLights:[make(),make()],lampHandles:[{id:ids.lamps[0],light:make()}],tvHandles:[] as {id:string;bounceLight:T.PointLight}[]};
+ const original=new T.MeshStandardMaterial();let prior=0;
+ original.onBeforeCompile=shader=>{prior++;shader.fragmentShader='// original sofa hook\n'+shader.fragmentShader;};
+ original.customProgramCacheKey=()=> 'ORIGINAL';
+ const mesh=new T.Mesh(new T.BoxGeometry(1,1,1),original);scene.add(mesh);
+ const renderer={debug:{onShaderError:null},info:{programs:[]}} as unknown as T.WebGLRenderer;
+ const notices:RuntimePointNotice[]=[];const q=createLowerGfRuntimePointSession(n=>notices.push(n));
+ const sourcesAll=()=>[...sources.pointLights,...sources.exteriorLights,...sources.lampHandles.map(x=>x.light),...sources.tvHandles.map(x=>x.bounceLight)];
+ return {scene,cam,mirrorCam,mesh,original,renderer,notices,q,sources,sourcesAll,make,ids,priorCalls:()=>prior};
+}
+test('real THREE objects: scoped masks only, actual previous hook retained, main and mirror camera, late assets, stable program key, disposal restores',()=>{
+ const x=setup(),oldCompile=x.original.onBeforeCompile,oldCache=x.original.customProgramCacheKey;
+ const draw=()=>{
+  assert.ok(x.sourcesAll().every(l=>l.layers.mask===0));
+  assert.equal(x.original.customProgramCacheKey(),'ORIGINAL|BH-LGF-runtime-points-v1');
+  const shader={fragmentShader:'#include <lights_pars_begin>\n#include <lights_fragment_begin>',uniforms:{}} as any;
+  x.original.onBeforeCompile(shader,x.renderer);
+  assert.match(shader.fragmentShader,/original sofa hook/);assert.match(shader.fragmentShader,/bhPointCount/);assert.equal(shader.uniforms.bhPointCount.value,x.sourcesAll().filter(l=>l.visible&&l.intensity!==0).length);
+  x.original.onBeforeRender(x.renderer,x.scene,x.cam,x.mesh.geometry,x.mesh,null as any);
+  x.original.onBeforeRender(x.renderer,x.scene,x.mirrorCam,x.mesh.geometry,x.mesh,null as any);
+ };
+ x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',draw);
+ assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));assert.equal(x.priorCalls(),1);assert.equal(x.notices[0].stats?.cameraCount,2);
+ const late=new T.MeshPhysicalMaterial({clearcoat:.9});x.scene.add(new T.Mesh(new T.BoxGeometry(1,1,1),late));
+ x.sources.lampHandles.push({id:x.ids.lamps[1],light:x.make()});x.sources.tvHandles.push({id:x.ids.tv[0],bounceLight:x.make()});
+ x.sources.lampHandles[0].light.intensity=0;
+ x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{
+  draw();assert.notEqual(late.customProgramCacheKey(),T.Material.prototype.customProgramCacheKey.call(new T.MeshPhysicalMaterial()));
+ });
+ assert.equal(x.notices[1].stats?.patchedMaterials,2);assert.equal(x.notices[1].stats?.sourcePoints,8);
+ assert.equal(x.notices[1].stats?.pointCount,7);
+ x.q.dispose();assert.equal(x.original.onBeforeCompile,oldCompile);assert.equal(x.original.customProgramCacheKey,oldCache);assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));
+});
+test('unknown point and unsupported material reject before draw, callbacks and original masks restored before stock fallback',()=>{
+ const x=setup(),old=x.original.onBeforeCompile;x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{});
+ const unknown=x.make();x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{
+  assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));assert.equal(unknown.layers.mask,1);assert.equal(x.original.onBeforeCompile,old);
+ });
+ assert.equal(x.notices[1].status,'rejected');assert.equal(x.q.enabled,false);
+ const y=setup();y.scene.add(new T.Mesh(new T.BoxGeometry(),new T.MeshPhongMaterial()));y.q.scope(y.renderer,y.scene,y.cam,y.sources,'render',()=>assert.ok(y.sourcesAll().every(l=>l.layers.mask===1)));assert.equal(y.notices[0].status,'rejected');
+});
+test('draw exception or unexpected virtual-camera layer never leaves masks, shader handler or material hooks changed',()=>{
+ const x=setup(),old=x.original.onBeforeCompile;x.mirrorCam.layers.enable(2);
+ assert.throws(()=>x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>x.original.onBeforeRender(x.renderer,x.scene,x.mirrorCam,x.mesh.geometry,x.mesh,null as any)),/camera layer/);
+ assert.equal(x.notices[0].status,'failed');assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));assert.equal(x.renderer.debug.onShaderError,null);assert.equal(x.original.onBeforeCompile,old);
+});
