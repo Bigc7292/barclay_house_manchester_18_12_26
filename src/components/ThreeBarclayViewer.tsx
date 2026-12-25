@@ -27,7 +27,8 @@ import {
   TWOBED_FURNISHING_PLACEMENTS,
   type MasterAssetKey,
 } from '../data/furnishingManifest';
-import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
+import { disposeMirrorReflectors, mountFurnishingSlot, loadNormalizedMasterAsset } from '../three/barclayAssetLoader';
+import {startTypicalDollhouseShowerPrefetch} from '../three/typicalDollhouseShowerPrefetch';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -1268,6 +1269,15 @@ export function ThreeBarclayViewer({
         setLoadMsg('Unable to load the Two Bed apartment model.');
       }
     );
+
+    // Isolated direct Dollhouse prefetch-only canary. Base GLB request is
+    // already submitted; ordinary donor mount/visibility/failover remains original.
+    if(window.location.search.includes('typicalDollhouseShowerPrefetch=1')){
+      const connection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+      startTypicalDollhouseShowerPrefetch(window.location.href,{preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,saveData:connection?.saveData,effectiveType:connection?.effectiveType},loadNormalizedMasterAsset,status=>{
+        if(!disposed)renderer.domElement.dataset.typicalDollhouseShowerPrefetch=status;
+      });
+    }
 
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let animFrameFly = 0;
