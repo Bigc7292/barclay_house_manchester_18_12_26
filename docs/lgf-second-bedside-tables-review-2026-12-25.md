@@ -1,6 +1,6 @@
 # G12/G11 matching second bedside tables: opt-in review
 
-Owner requested a second matching bedside table on each side of the three pictured G12/G11 beds. G13 Bedroom1 already has two; G13 Bedroom2 and accepted G13 bedding not edited. Existing beds, wardrobes, existing nightstands, and all existing room/other-unit assets unchanged. This branch follows verified original scan duvet/pillow alternative docs 2d444f6; original alternative remains separate review. No default or production. 
+Owner requested a second matching bedside table on each side of the three pictured G12/G11 beds. G13 Bedroom1 already has two; G13 Bedroom2 and accepted G13 bedding not edited. Existing beds, wardrobes, existing nightstands, and all existing room/other-unit assets unchanged. This branch follows verified original scan duvet/pillow alternative docs 2d444f6; original alternative remains separate review. No default or production.
 Review flag `lgfSecondBedsideReview=1` on selected unit (G12 or G11) named overview or room; combine with optional bedding review flag independently. Example `/?space=lowergf&unit=g12&preset=lgf_all&walk=0&tod=noon&model=project&interiorHud=1&lowerGfDock=1&lgfOriginalDuvetPillowsReview=1&lgfSecondBedsideReview=1` and unit=g11. Exact literal only, no duplicate/malformed, G13 not supported.
 
 ## Exact existing donor / positions and room clearance
