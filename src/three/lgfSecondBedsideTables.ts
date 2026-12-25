@@ -26,3 +26,6 @@ export function secondBedsideFurniture(unit:GothicPaddedUnit|null,source:Readonl
 }
 export function isSecondBedsideId(id:string):id is SecondBedsideId{return id==='g12_bed1_ns2'||id==='g12_bed2_ns2'||id==='g11_bed_ns2';}
 export function verifySecondBedsideDonor(slot:T.Group,id:SecondBedsideId,size:T.Vector3){const room=id.slice(0,-4) as Room,p=PLACEMENTS[room];if(!p||slot.userData.slotId!==id||slot.userData.assetKey!=='bedside_nightstand'||slot.position.distanceTo(new T.Vector3(...p.new))>1e-6||Math.abs(slot.rotation.y-p.yaw)>1e-6||!slot.scale.equals(new T.Vector3(1,1,1))||!size.toArray().every((x,i)=>Math.abs(x-MATCHING_BEDSIDE_SIZE[i])<.002))return false;let count=0,exactName=false;slot.traverse(o=>{if(o instanceof T.Mesh){count++;if(o.name==='ClassicNightstand_01')exactName=true;}});return count===1&&exactName;}
+/** Table-only review: original lamps and runtime point topology stay intact.
+ * Do not create a new lamp, point source, or non-interactive dummy light. */
+export function secondBedsideDecorPropsAllowed(id:string){return !isSecondBedsideId(id);}

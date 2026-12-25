@@ -8,7 +8,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
-import {secondBedsideFurniture,isSecondBedsideId,verifySecondBedsideDonor} from './lgfSecondBedsideTables';
+import {secondBedsideFurniture,isSecondBedsideId,verifySecondBedsideDonor,secondBedsideDecorPropsAllowed} from './lgfSecondBedsideTables';
 import {createOriginalPillowCache,verifiedOriginalPillowBytes,createOriginalPillowMapCache,installOriginalDuvetPillows} from './lgfOriginalDuvetPillows';
 import {gothicOwner,createGothicPaddedCache,verifiedGothicPaddedBytes,installGothicPaddedBedding,type GothicPaddedUnit} from './lgfGothicPaddedBedding';
 import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS,type PaddedBeddingParts} from './g13PaddedBedding';
@@ -137,7 +137,6 @@ export function buildLowerGfScene(options: {
   originalDuvetPillowUnit?:GothicPaddedUnit|null;
   secondBedsideUnit?:GothicPaddedUnit|null;
   onSecondBedsideReady?:(id:string)=>void;
-  onSecondBedsideLampReady?:(id:string)=>void;
   onOriginalDuvetPillowsReady?:(id:string)=>void;
   onGothicPaddedReady?:(id:string)=>void;
   onG13PaddedFabricReady?:(id:string)=>void;
@@ -179,7 +178,7 @@ export function buildLowerGfScene(options: {
     onG13PaddedBeddingReady,
     gothicPaddedUnit=null,onGothicPaddedReady,
     originalDuvetPillowUnit=null,onOriginalDuvetPillowsReady,
-    secondBedsideUnit=null,onSecondBedsideReady,onSecondBedsideLampReady,
+    secondBedsideUnit=null,onSecondBedsideReady,
     onG13PaddedFabricReady,
     onG13PhysicalBeddingReady,
     onG13TailoredFabricReady,
@@ -2903,7 +2902,7 @@ export function buildLowerGfScene(options: {
             const floor = root.getObjectByName('FloorSlab_LevelMinus0700');
             if (floor) groundG13VisibleBase(slotGroup, floor, 'potted_plant_01_pot');
           }
-          if (coreRule.decorProps) {
+          if (coreRule.decorProps && secondBedsideDecorPropsAllowed(furn.id)) {
             coreRule.decorProps.forEach((dp, dpIdx) => {
               const mountedY = dp.groundOnParentTop
                 ? Number((fittedSize.y + (dp.topSurfaceOffsetY ?? 0)).toFixed(4))
@@ -2961,7 +2960,6 @@ export function buildLowerGfScene(options: {
                     track(lampHandle.bulbMat);
                     lampHandle.shadeMaterials.forEach((s) => track(s.mat));
                     lampHandles.push(lampHandle);
-                    if(secondBedside)onSecondBedsideLampReady?.(furn.id);
                     interactiveMeshes.push(propSlot);
                   }
                   onAsyncAssetLoaded?.();
