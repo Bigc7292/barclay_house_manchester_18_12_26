@@ -41,7 +41,19 @@ function pillowGeometry(p:OriginalPillowParts[0]){const g=new T.BufferGeometry()
 export function installOriginalDuvetPillows(slot:T.Group,id:GothicPaddedId,parts:OriginalPillowParts,maps:OriginalPillowMaps){
  if(slot.userData.slotId!==id||slot.userData.assetKey!=='double_bed'||slot.userData.gothicPaddedBedding||slot.userData.gothicOriginalDuvetPillows||!validOriginalPillowMaps(maps))return null;
  const owner=LOWER_GF_FURNITURE.find(f=>f.id===id&&f.kind==='double_bed');if(!owner||!slot.position.equals(new T.Vector3(...owner.position))||slot.rotation.y!==owner.rotY||!slot.scale.equals(new T.Vector3(...(owner.scale??[1,1,1]))))return null;
+ return installExactOriginalDuvetPillows(slot,id,parts,maps,false);
+}
+/** Shared source-only implementation. Standalone caller must establish exact
+ * normalized donor transform as well as explicit owner and package identity. */
+export function installExactOriginalDuvetPillows(slot:T.Group,id:string,parts:OriginalPillowParts,maps:OriginalPillowMaps,requireUniformNormalizedFit:boolean){
  const meshes:T.Mesh[]=[];slot.traverse(o=>{if(o instanceof T.Mesh)meshes.push(o);});if(meshes.length!==1)return null;const donor=meshes[0],g=donor.geometry,original=donor.material;if(!donor.parent||Array.isArray(original)||original.name!=='GothicBed_01'||!isExactGothicSource(g))return null;
+ if(requireUniformNormalizedFit){
+  const raw=new T.Box3().setFromBufferAttribute(g.getAttribute('position') as T.BufferAttribute),size=raw.getSize(new T.Vector3()),center=raw.getCenter(new T.Vector3());
+  const k=Math.min(1.52/size.x,1.44/size.y,2.02/size.z);
+  const expected=new T.Matrix4().makeScale(k,k,k);expected.setPosition(-center.x*k,-raw.min.y*k,-center.z*k);
+  slot.updateWorldMatrix(true,true);const relative=slot.matrixWorld.clone().invert().multiply(donor.matrixWorld);
+  if(!relative.elements.every((n,i)=>Number.isFinite(n)&&Math.abs(n-expected.elements[i])<1e-6))return null;
+ }
  const pillowGeoms=parts.map(pillowGeometry),bounds=new T.Box3().setFromBufferAttribute(g.getAttribute('position') as T.BufferAttribute).expandByScalar(.0001);if(pillowGeoms.some(p=>!p.boundingBox||!bounds.containsBox(p.boundingBox))){pillowGeoms.forEach(x=>x.dispose());return null;}
  const visible=g.clone();visible.clearGroups();visible.setIndex(retainedOriginalDuvetIndices(g.index!.array));const group=new T.Group();group.name='Gothic_Original_Duvet_Pillows_Review_'+id;group.position.copy(donor.position);group.quaternion.copy(donor.quaternion);group.scale.copy(donor.scale);
  const kept=new T.Mesh(visible,original);kept.name='Gothic_Exact_Original_Duvet_Frame_Mattress';kept.castShadow=kept.receiveShadow=true;kept.userData={...donor.userData,sharedAssetClone:true};group.add(kept);

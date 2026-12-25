@@ -1207,6 +1207,7 @@ export default function App() {
           />
         ) : viewMode === 'interior' ? (
           <ThreeBarclayViewer
+            rendererReleaseSearch={rendererReleaseSearch}
             activePreset={intPreset}
             presetNonce={presetNonce}
             walkMode={walkMode}

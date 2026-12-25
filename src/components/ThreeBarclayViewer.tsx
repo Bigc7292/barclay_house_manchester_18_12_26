@@ -1,3 +1,4 @@
+import {typicalOriginalDuvetPillowsRequested,createTypicalOriginalDuvetPillowSession} from '../three/typicalOriginalDuvetPillows';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { typicalWalkBoxes,typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan } from '../three/typicalUnitInteractions';
 import { authoredWardrobeLeaves,availableWardrobeAngle } from '../three/authoredWardrobe';
@@ -75,6 +76,7 @@ import { SectionSunPanel } from './SectionSunPanel';
 const STORAGE_KEY_TWOBED_MEASURES = 'barclay_measures_twobed_v1';
 
 interface ThreeBarclayViewerProps {
+  rendererReleaseSearch?: string;
   activePreset: InteriorPresetKey;
   presetNonce: number;
   walkMode: boolean;
@@ -106,6 +108,7 @@ interface CarvedDoor {
 }
 
 export function ThreeBarclayViewer({
+  rendererReleaseSearch,
   activePreset,
   presetNonce,
   walkMode,
@@ -445,6 +448,8 @@ export function ThreeBarclayViewer({
     const lampHandles: InteractiveLampHandle[] = [];
     const curtainHandles: InteractiveCurtainHandle[] = [];
     const extraDisposables: Array<{ dispose: () => void }> = [];
+    const typicalPillowSession=typicalOriginalDuvetPillowsRequested(rendererReleaseSearch??window.location.search)?createTypicalOriginalDuvetPillowSession({texLoader,maxAniso:isMobile||isSoftwareGl?1:4,disposed:()=>disposed,track:d=>extraDisposables.push(d),clipPlane,onReady:id=>{const marks=new Set((renderer.domElement.dataset.typicalOriginalDuvetPillows??'').split(',').filter(Boolean));marks.add(id);renderer.domElement.dataset.typicalOriginalDuvetPillows=[...marks].sort().join(',');requestRender();}}):null;
+    if(typicalPillowSession)extraDisposables.push(typicalPillowSession);
     const downlightMat = new THREE.MeshStandardMaterial({
       color: 0xfff5e4,
       emissive: 0xffc680,
@@ -1072,6 +1077,7 @@ export function ThreeBarclayViewer({
           proceduralFallback: plantFallback,
           showWirePlaceholderIfNoFallback: spec.renderMode === 'placeholder',
           onLoaded: (loadedSlot, loadedSpec, loadedSize) => {
+            typicalPillowSession?.subscribe(p.id,loadedSlot,loadedSize);
             if(unitInteractionsEnabled){
               interactionRevision++;wardrobeRevision++;loadedSlots.add(p.id);
               if(p.id==='tb_sofa'&&isMeasuredTwoBedSofa(loadedSlot,loadedSize)){
