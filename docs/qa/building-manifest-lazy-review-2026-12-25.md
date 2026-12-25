@@ -26,3 +26,18 @@ Baseline and candidate separately compiled; temporary nonignored output dirs cau
 
 **HOLD actual browser QA**: scripts/qa/building-manifest-browser.py compares two fixed compiled dist directories, actual scene-ready and first-model-post-two-RAF markers, resource timing confirms ordinary candidate does NOT request new base manifest, fixed front/orbit screenshots, Playwright trusted orbit, isolated warm/cold contexts, optional explicit prior rollback comparison. Chrome host resolver blocks all external DNS, no Playwright routing (which would disable browser cache), no Google API. GPU slot reserved to root's other tasks; no browser started on this branch. Measure actual cold/cold and warm/warm matched pair/reversed order where feasible; preserve failure and evidence. Do not claim actual frame speed or promote without visual/route/release gate.
 
+## Actual compiled browser A/B — verified route-selective download reduction
+
+One matched pair completed on connected Windows Chrome/Playwright 1280×720 DPR1, actual `data-scene-ready=true` and `bh-exterior:building:first-model-post-two-raf` after real renderer submission (not GPU fence). Two fixed local server origins with Vercel-observed max-age=0 and conditional ETag; no external DNS/Google calls. Baseline before, candidate after; cold context then warm revisit; explicit prior westCornerReview=0 in separate context. Actual no-page/no-shader errors, expected west/canonical/side palette473 ready and prior rollback no west/side palette dataset. Fixed initial Front and actual +155px trusted mouse orbit; **six matched 921,600-pixel image pairs all exactly identical** (difference bbox null): default cold/warm Front and orbit, explicit prior cold Front and orbit.
+
+| Side/route | Actual +2RAF ms | JS response bodies B | JS transfer B | JS resources | Model transfer B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Before default cold | 11470.7 | 1,358,748 | 1,360,848 | 7 | 32,640,411 |
+| After default cold | 6096.0 | 1,275,221 | 1,277,321 | 7 | 32,640,411 |
+| Before default warm | 5650.1 | 0 | 2,100 | 7 | 17,155,072 |
+| After default warm | 5387.8 | 0 | 2,100 | 7 | 17,155,072 |
+| Before prior cold | 3765.8 | 1,262,458 | 1,263,958 | 5 | 23,788,831 |
+| After prior cold | 3846.0 | 1,262,764 | 1,264,564 | 6 | 23,788,831 |
+
+**Actual deterministic normal cold JS transfer/body reduction 83,527 B** confirms built chunk savings. Candidate ordinary route loaded west manifest and did not load base; explicit prior route loaded base and not west; no model body/transfer regression. Warm JS revalidated, no body transferred both; warm core 17,150,272B transfer unchanged (separate disk cache experiment). First-render durations shown honestly: order and prior GPU shader state are confounders, so 11.471→6.096s is NOT a measured causal gain, warm difference minor, prior +80ms not causal. **GO for deterministic unused JS removal and actual pixel/route parity**, not full app speed fix. Local controlled loopback not Vercel/cellular/mobile; no regression evidence from screenshots. Browser closed; twelve private screenshots and report retained and not public.
+
