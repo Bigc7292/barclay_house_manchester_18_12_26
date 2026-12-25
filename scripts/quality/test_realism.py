@@ -1,4 +1,4 @@
-import json, tempfile, unittest, struct, copy
+import json, tempfile, unittest, struct, copy, zlib
 from pathlib import Path
 from inspect_glb import inspect,digest,image_size
 from validate_realism import validate,CHECKS,ENGINES,SCORE_KEYS,REGISTRY
@@ -21,12 +21,17 @@ class Gate(unittest.TestCase):
         self.glb=self.root/'synthetic.glb';self.glb.write_bytes(glb_bytes())
         proof=self.root/'test-evidence.txt';proof.write_bytes(b'Synthetic unit test only, not a real review')
         self.p=dict(path=proof.name,sha256=digest(proof.read_bytes()))
+        def chunk(t,b):return struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b))
+        png=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',1280,720,8,2,0,0,0))+chunk(b'IDAT',zlib.compress((b'\x00'*(1280*3+1))*720))+chunk(b'IEND',b'')
+        image=self.root/'test.png';image.write_bytes(png)
+        self.image=dict(path=image.name,sha256=digest(png))
+        report=self.root/'validator.json';report.write_text(json.dumps({'issues':{'numErrors':0}}));self.report=dict(path=report.name,sha256=digest(report.read_bytes()))
         self.o=inspect(self.glb);self.r=self.fixture()
     def tearDown(self):self.temp.cleanup()
     def fixture(self):
         p=self.p;r=template(self.glb)
         r.update(layoutId='synthetic-layout',revision='synthetic-v1',parentDigest='a'*64,representationBasis='Synthetic',
-          sourcePhotoRedistributed=False,sourceRightsLedger=p,author='test author',assetFitLedger=p,gltfValidation=p,gltfErrors=0)
+          sourcePhotoRedistributed=False,sourceRightsLedger=p,author='test author',assetFitLedger=p,gltfValidation=self.report,gltfErrors=0)
         r['budgets'].update(targetDevice='test',baselineRevision='test',**{k:100000 for k in REGISTRY['budgetPolicy']['required']})
         m=r['materials'][0]
         m.update(status='final-candidate',preset='textile',scaleBasis='illustrative',scaleMethod='synthetic UV',
@@ -42,7 +47,9 @@ class Gate(unittest.TestCase):
         for camera in v['requiredCameras']:
             for engine in ENGINES:v['captures'].append(dict(engine=engine,camera=camera,cameraHash='b'*64,raw=True,
                 artifactSha256=self.o['artifactSha256'],rendererVersion='synthetic',colorTransform='test',exposure=0,
-                whiteBalance='test',width=1280,height=720,lightState='test',image=p,baselineImage=p))
+                whiteBalance='test',width=1280,height=720,lightState='test',image=self.image,baselineImage=self.image,
+                baselineCameraHash='b'*64, baselineSettings=dict(rendererVersion='synthetic',colorTransform='test',exposure=0,
+                whiteBalance='test',width=1280,height=720,lightState='test')))
         for k in CHECKS:v['checks'][k]=dict(status='pass',evidence=p)
         for k in v['performance']:v['performance'][k]=dict(nonRegressing=True,nativeControlsPass=True,firstMeaningfulFrameMs=1,
           worstFrameMs=1,interactionP95Ms=1,evidence=p)
@@ -80,8 +87,15 @@ class Gate(unittest.TestCase):
         self.r['review']['ownerEvidence']={'path':'test-evidence.txt','sha256':'a'*64};self.assertEqual(self.check()['status'],'HOLD')
     def test_path_escape(self):
         self.r['review']['ownerEvidence']={'path':'../outside','sha256':'a'*64};self.assertEqual(self.check()['status'],'HOLD')
+    def test_baseline_exposure_mismatch(self):
+        self.r['review']['captures'][0]['baselineSettings']['exposure']=1;self.assertEqual(self.check()['status'],'HOLD')
+    def test_report_actual_errors(self):
+        report=self.root/'invalid-report.json';report.write_text(json.dumps({'issues':{'numErrors':1}}))
+        self.r['gltfValidation']={'path':report.name,'sha256':digest(report.read_bytes())};self.assertEqual(self.check()['status'],'HOLD')
+    def test_image_actual_size_mismatch(self):
+        self.r['review']['captures'][0]['width']=1279;self.r['review']['captures'][0]['baselineSettings']['width']=1279
+        self.assertEqual(self.check()['status'],'HOLD')
     def test_score_below_90(self):
         self.r['review']['scores']['materials']['points']=10;self.assertEqual(self.check()['status'],'HOLD')
 
 if __name__=='__main__':unittest.main()
-

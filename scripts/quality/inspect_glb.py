@@ -45,6 +45,7 @@ def inspect(path):
         nonlocal tris,draws
         if ni in ancestors: raise ValueError('node cycle')
         node=j['nodes'][ni]
+        if 'EXT_mesh_gpu_instancing' in node.get('extensions',{}): issues.append('GPU instancing requires expanded measured primitive budget')
         if 'mesh' in node:
             for p in j['meshes'][node['mesh']]['primitives']:
                 draws+=1
@@ -113,4 +114,3 @@ if __name__=='__main__':
     try: print(json.dumps(inspect(args.glb),indent=2))
     except (OSError,ValueError,KeyError,IndexError,struct.error,TypeError) as ex:
         print(json.dumps({'status':'HOLD','error':str(ex)}));raise SystemExit(2)
-

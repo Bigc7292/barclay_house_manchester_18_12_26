@@ -30,4 +30,3 @@ def template(glb):
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('glb');a=p.parse_args()
     print(json.dumps(template(a.glb),indent=2))
-

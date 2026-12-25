@@ -9,4 +9,3 @@ description: CPU preflight and evidence-gated quality review of existing individ
 4. Use 3d-worldbuilding skill Workbench/EEVEE/Cycles sequence, matched hero/reverse/close cameras, and actual browser. For cloud Blender use installed Patch skill only when cost/rights authorized. No placeholder final claims.
 5. Compare local raw image crops via compare_crops.py; measurements do not auto-score photoreal realism.
 6. Independent reviewer verifies rights, actual capture content, fit and native all-room walking/controls, performance, owner approval and exact rollback. Run validate_realism.py; HOLD if any missing. Eligible evidence packet is not publication approval.
-

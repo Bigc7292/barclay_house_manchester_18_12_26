@@ -1,7 +1,7 @@
 """Fail-closed photorealism receipts. PASS means evidence packet eligible for independent release review, not automatic publication."""
 import argparse, json, math, re
 from pathlib import Path
-from inspect_glb import inspect,digest
+from inspect_glb import inspect,digest,image_size
 
 HERE=Path(__file__).resolve().parent
 REGISTRY=json.loads((HERE/'realism-presets-v1.json').read_text(encoding='utf-8-sig'))
@@ -24,7 +24,9 @@ def validate(r, glb, evidence_root):
         p=(evidence_root/ref['path']).resolve()
         if Path(ref['path']).is_absolute() or not p.is_relative_to(evidence_root):
             errors.append(label+': proof must be inside private evidence root');return
-        try: need(p.is_file() and digest(p.read_bytes())==ref['sha256'],label+': missing or digest mismatch')
+        try:
+            if p.is_file() and digest(p.read_bytes())==ref['sha256']: return p
+            errors.append(label+': missing or digest mismatch')
         except OSError: errors.append(label+': unreadable proof')
     observed=inspect(glb)
     need(r.get('schemaVersion')==1,'unsupported receipt version')
@@ -112,7 +114,10 @@ def validate(r, glb, evidence_root):
             proof(a.get('clothEvidence'),str(owner)+' seam/cloth evidence')
         else:need(a.get('softBody') is False,str(owner)+': soft-body declaration absent')
     proof(r.get('assetFitLedger'),'all active asset owner mapping / fit ledger')
-    proof(r.get('gltfValidation'),'Khronos validation report')
+    report=proof(r.get('gltfValidation'),'Khronos validation report')
+    if report is not None:
+        try: need(json.loads(report.read_text(encoding='utf-8-sig'))['issues']['numErrors']==0,'actual validator report has no zero-error result')
+        except (OSError, ValueError, KeyError, TypeError): errors.append('Khronos validation report unreadable/malformed')
     need(r.get('gltfErrors')==0,'gltf validation errors unknown/nonzero')
     review=r.get('review',{})
     need(nonempty(review.get('independentReviewer')) and review.get('independentReviewer')!=r.get('author'),'independent reviewer absent')
@@ -133,8 +138,13 @@ def validate(r, glb, evidence_root):
         need(nonempty(c.get('rendererVersion')) and nonempty(c.get('colorTransform')) and number(c.get('exposure')) and nonempty(c.get('whiteBalance')),'capture settings missing')
         need(type(c.get('width'))==int and c['width']>0 and type(c.get('height'))==int and c['height']>0,'capture resolution missing')
         need(nonempty(c.get('lightState')),'capture light state missing')
-        proof(c.get('image'),'raw '+str(engine)+' '+str(cam))
-        proof(c.get('baselineImage'),'baseline '+str(engine)+' '+str(cam))
+        need(c.get('baselineCameraHash')==c.get('cameraHash'),'baseline camera mismatch')
+        need(c.get('baselineSettings')=={k:c.get(k) for k in ('rendererVersion','colorTransform','exposure','whiteBalance','width','height','lightState')},'baseline render settings mismatch')
+        for field in ('image','baselineImage'):
+            image=proof(c.get(field),field+' '+str(engine)+' '+str(cam))
+            if image is not None:
+                try: need(image_size(image.read_bytes())==(c.get('width'),c.get('height')),field+': image dimensions do not match receipt')
+                except (OSError, ValueError): errors.append(field+': raw image header unreadable')
     for cam in required_cameras if isinstance(required_cameras,list) else []:
         keys=[camera_keys.get((engine,cam)) for engine in ENGINES]
         need(all(sha(k) for k in keys) and len(set(keys))==1,'incomplete or mismatched fixed camera sequence '+str(cam))
@@ -177,4 +187,3 @@ if __name__=='__main__':
         result={'status':'HOLD','issues':['malformed or unreadable receipt/artifact: '+str(ex)],'releaseAuthorized':False}
     print(json.dumps(result,indent=2))
     raise SystemExit(0 if result['status']=='EVIDENCE_PACKET_ELIGIBLE_FOR_REVIEW' else 2)
-

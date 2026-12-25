@@ -43,4 +43,3 @@ if __name__=='__main__':
     try:print(json.dumps(compare(a.baseline,a.candidate,json.loads(Path(a.regions).read_text(encoding='utf-8-sig'))),indent=2))
     except (ValueError,OSError,TypeError,AttributeError) as ex:
         print(json.dumps({'status':'HOLD','error':str(ex)}));raise SystemExit(2)
-
