@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-export const PHYSICAL_BEDDING={g13_bed1:{path:'/review-g13-physical-bedding/g13_bed1-physical-bedding.bin',bytes:674328,sha:'818ebfa05e2df02aa2a94dc8481b73d44810d12522beaf4fb1effe8ea7e55460',counts:[[11522,69120],[7934,47544],[1621,9714]]},g13_bed2:{path:'/review-g13-physical-bedding/g13_bed2-physical-bedding.bin',bytes:674328,sha:'dc9c635585f866e80adce06936a41bb578d546ef34e675686bb7476ac3ca5d28',counts:[[11522,69120],[7991,47886],[1564,9372]]}} as const;
+export const PHYSICAL_BEDDING={g13_bed1:{path:'/review-g13-physical-bedding/g13_bed1-physical-bedding.bin',bytes:674328,sha:'818ebfa05e2df02aa2a94dc8481b73d44810d12522beaf4fb1effe8ea7e55460',counts:[[11522,69120],[7934,47544],[1621,9714]]},g13_bed2:{path:'/review-g13-physical-bedding/g13_bed2-physical-bedding.bin',bytes:674328,sha:'ed69221b9ae23f63f8360302456485cb9f4eb987baf9b1c12ed6162ef52b990a',counts:[[11522,69120],[7991,47886],[1564,9372]]}} as const;
 export type PhysicalBedId=keyof typeof PHYSICAL_BEDDING;
 type Part={positions:Float32Array;uv:Float32Array;indices:Uint16Array};
 export type PhysicalBeddingParts=readonly [Part,Part,Part];
@@ -23,3 +23,4 @@ export function buildPhysicalBedding(parts:PhysicalBeddingParts){const gs=parts.
 /** Load both exact G13 source packages, validate before applying either. Same scene
  * subscribers are retained only until terminal result; explicit abort on disposal. */
 export function createPhysicalBeddingCache(load:(id:PhysicalBedId,signal:AbortSignal)=>Promise<ArrayBuffer>,disposed:()=>boolean){const c=new AbortController();let pending:Promise<Record<PhysicalBedId,PhysicalBeddingParts>|null>|undefined;return{subscribe(id:PhysicalBedId,onReady:(p:PhysicalBeddingParts)=>void){if(disposed()||c.signal.aborted)return;pending??=Promise.all((["g13_bed1","g13_bed2"] as const).map(async key=>parsePhysicalBedding(await load(key,c.signal),key))).then(([a,b])=>a&&b?{g13_bed1:a,g13_bed2:b}:null,()=>null);void pending.then(parts=>{if(parts&&!disposed()&&!c.signal.aborted)onReady(parts[id]);});},dispose(){c.abort();}};}
+

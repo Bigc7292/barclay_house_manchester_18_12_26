@@ -96,7 +96,7 @@ for bed in ['g13_bed1','g13_bed2']:
  for k,side in enumerate([-1,1]):
   g=fit((l+k+1)%2,.48,.14,.315,side*.285,-.365,.12+.06*k,.08*side,.025*side,su);front.append(g)
  supports=su+[Surface(x) for x in front]
- ivory=fit(l,.35,.14,.265,-.18,-.13,.10,.18,-.05,supports);navy=fit(1-l,.34,.135,.26,.205,-.10,.15,-.20,.045,supports)
+ ivory=fit(l,.35,.14,.265,-.18,.025,.04,.18,-.05,su) if bed=='g13_bed2' else fit(l,.35,.14,.265,-.18,-.13,.10,.18,-.05,supports);navy=fit(1-l,.34,.135,.26,.205,-.10,.15,-.20,.045,supports)
  white=merge(rear+front+[ivory]);cotton=white
  stats=[qstats,closed(white,bed+' donor white pillows'),closed(navy,bed+' donor navy pillow')];print(stats)
  # Compact geometry-only per bed, three record parts. Raw authored fit unchanged.
