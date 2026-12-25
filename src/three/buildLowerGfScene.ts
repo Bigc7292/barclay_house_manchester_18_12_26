@@ -1,3 +1,4 @@
+import {g12DiningPassagePosition,g12DiningPendantX,g12DiningPendantZ} from '../utils/g12DiningPassageReview';
 import {authoredWardrobeLeaves} from './authoredWardrobe';
 import type {LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {makeG12WallSconce} from './g12WallSconce';
@@ -129,6 +130,7 @@ export function buildLowerGfScene(options: {
   g13FridgeReview?: boolean;
   onG13FridgeReady?: () => void;
   sharedUnitInteractions?: boolean;
+  g12DiningPassageReview?: boolean;
   onUnitFridgeReady?: (unit:LowerGfInteractionUnit) => void;
   onUnitWardrobeReady?: (id:string)=>void;
   g13ShowerReview?: boolean;
@@ -161,6 +163,7 @@ export function buildLowerGfScene(options: {
     g13FridgeReview = false,
     onG13FridgeReady,
     sharedUnitInteractions=false,
+    g12DiningPassageReview=false,
     onUnitFridgeReady,
     onUnitWardrobeReady,
     g13ShowerReview = false,
@@ -2806,10 +2809,10 @@ export function buildLowerGfScene(options: {
   for (const originalFurniture of LOWER_GF_FURNITURE) {
     // Test-only seating clearance. Preserve the same donor and move away from
     // G12 bedroom opening / G11 sofa; no other furniture is repositioned.
-    const reviewPosition = sharedUnitInteractions
+    const reviewPosition = g12DiningPassagePosition(originalFurniture.id,g12DiningPassageReview)??(sharedUnitInteractions
       ? originalFurniture.id==='g12_ctable' ? [2.511,-.7,-.490] as const
         : originalFurniture.id==='g11_ctable' ? [7.590,-.7,-1.902] as const : null
-      : null;
+      : null);
     const furn=reviewPosition?{...originalFurniture,position:reviewPosition}:originalFurniture;
     if (useG13Shower(furn.id,g13ShowerReview)) {
       // A separate proposed shower furnishing. Default source bath/donor remains intact.
@@ -3038,7 +3041,7 @@ export function buildLowerGfScene(options: {
   const pendantShadeGeo = track(new THREE.LatheGeometry(pendantShadePts, 24));
   const diningPendantDefs: ReadonlyArray<{ id: string; x: number; z: number }> = [
     { id: 'g13_dining_pendant', x: -6.35, z: -0.45 }, // G.13 Dining
-    { id: 'g12_dining_pendant', x: 2.82, z: 1.02 },   // G.12 Dining
+    { id: 'g12_dining_pendant', x: g12DiningPendantX(g12DiningPassageReview), z: g12DiningPendantZ(g12DiningPassageReview) },   // G.12 Dining
     { id: 'g11_dining_pendant', x: 5.85, z: -0.35 },  // G.11 Dining
   ];
   const procPendantById = new Map<string, THREE.Group>();
@@ -3096,7 +3099,7 @@ export function buildLowerGfScene(options: {
       slotId: extra.id,
       assetKey: extra.assetKey,
       parent: parentTarget,
-      position: extra.position,
+      position: extra.id==='g12_dining_pendant'&&g12DiningPassageReview?[g12DiningPendantX(true),extra.position[1],g12DiningPendantZ(true)]:extra.position,
       rotY: extra.rotY,
       scale: extra.scale,
       targetDimsOverride: extra.targetDimsOverride,
