@@ -1,0 +1,16 @@
+# Diamond Studio independent private cloud production
+
+Date 25 December 2026. This is a rights-safe method note only: no source drawings, plan pixels, coordinates, derived layout or assets are published. Existing production remains unchanged. Rollback branch `backup/pre-diamond1-cloud-8efa83a-2026-12-25` preserves the exact preceding project state.
+
+## Pipeline
+1. Select an independently distinct marketing drawing and hash exact private inputs. Trace concave envelope, wall centerlines, observed openings, partitions and furniture symbols in a canonical metric frame. Never infer rectangular geometry from a bounding box.
+2. Compare supplied detector calibration to traced polygon area; retain nominal untouched and a separate conditional illustration using category average as an assumed inner-envelope area. Significant discrepancy remains an explicit HOLD on actual dimensions. Do not change radii, geometry, or scale just to force walking clearance.
+3. Build two independent raw shells from that trace with unknown heights represented as illustrative values. Materialize only the conditional case, retaining source-derived shape. The render candidate uses source-style grey plank, plaster, ceramic tiles and black window framing, independently fitted pressure-authored bed and sofa, padded chairs, storage/bath/media donors, and original joinery. No source photo pixels are embedded. A shape-fit uses area centroid and actual transformed donor vertices, tested against the clipped source symbol; preserve donor materials and original binaries.
+4. Native collision CPU checks across all seven functional areas show leaf-omitted conditional shell and furnished routes reach all seven; source-pose leaf checks keep storage on HOLD, while all main areas remain accessible. Nominal scale remains HOLD. No native collision radius change. Geometry fitting accepted all 15 donor owners with no emitted vertices outside source footprints, and source-fitted round dining table and L kitchen also showed zero outside vertices. Five sink-downward rays hit actual recessed basin. Kitchen appliance existences may be sourced from public marketing, but unmarked placements remain unresolved.
+5. Private generated candidate inspection: 143,358 active draw triangles, 177 primitive instances, maximum active texture dimension 1680, ~64.2 MB decoded RGBA. These are CPU inspection counts, not browser FPS, first-frame or actual realism evidence. No local GPU or paid render was used. Fixed camera angles prepare controlled visual QA.
+
+## Gates remaining
+- Actual surveyed dimensions/verticals, source door motion and storage route; original geometry remains recoverable. Visual static render omits door leaves and roof and is not an interaction-ready release.
+- Native trusted robot walkthrough with every interaction, door sweeps, inspectable wardrobes, fridge/freezer, TV, seating, lighting, roller shade, and mobile/desktop performance.
+- Controlled fixed-camera photoreal review, compare reference style and reject visible failures; no claims of acceptance based solely on mesh counts.
+- Exact private checkpoint and licensed donors retained outside publication. Only after these gates may a reversible individual clickable unit be reviewed for public publication. No runtime or deployment changes in this branch.
