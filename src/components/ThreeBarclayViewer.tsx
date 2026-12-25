@@ -1,4 +1,4 @@
-import {standaloneClearanceRequested,STANDALONE_CLEARANCE_GROUPS,standaloneClearanceOffset,standaloneClearanceBox,originalStandalonePlacement} from '../three/standaloneClearanceReview';
+import {standaloneClearanceRequested,STANDALONE_CLEARANCE_GROUPS,standaloneClearanceOffset,standaloneClearanceBox,originalStandalonePlacement,exactLegacyDiningChair} from '../three/standaloneClearanceReview';
 import {standalonePhysicalInteractionsRequested,standalonePhysicalRoom,standaloneWardrobeId,standaloneFridgeRoom,type StandalonePhysicalRoom} from '../utils/standalonePhysicalInteractions';
 import { bindInteriorPointerOwner, interiorPointerOwnerRequested } from '../utils/interiorPointerOwner';
 import { typicalWalkBoxes,typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan } from '../three/typicalUnitInteractions';
@@ -420,6 +420,7 @@ export function ThreeBarclayViewer({
     const walkBoxes=typicalWalkBoxes();
     const clearanceLoaded=new Map<string,THREE.Group>();
     const clearanceApplied=new Set<number>();
+    const clearanceLegacyChairs=new Map<string,THREE.Group>();
     const ceilingPendantSlots: THREE.Object3D[] = [];
     const interactiveMeshes: THREE.Object3D[] = [];
     const tvHandles: InteractiveTvHandle[] = [];
@@ -796,6 +797,7 @@ export function ThreeBarclayViewer({
         nodes.push(o);
         nodeByName.set(o.name, nodes);
       });
+      if(clearanceReview)for(const id of STANDALONE_CLEARANCE_GROUPS[1]){const group=exactLegacyDiningChair(nodeByName,id);if(group)clearanceLegacyChairs.set(id,group);}
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.isMesh && m !== ceilMesh && !/backdrop/i.test(m.name)) {
@@ -1978,12 +1980,13 @@ export function ThreeBarclayViewer({
           if(clearanceApplied.has(idx)||!ids.every(id=>clearanceLoaded.has(id)))return;
           if(idx===0&&wardrobeLeaves.some(l=>l.wardrobeId==='tb_bed2_wardrobe'&&(l.angle>.001||l.target>.001)))return;
           if(idx===0&&!clearanceLoaded.get('tb_bed2_wardrobe')?.getObjectByName('Body_1'))return;
-          if(idx===1&&!clearanceLoaded.get('tb_dining_table')?.getObjectByName('Dining_Table_1'))return;
+          if(idx===1&&(!clearanceLoaded.get('tb_dining_table')?.getObjectByName('Dining_Table_1')||clearanceLegacyChairs.size!==4))return;
           const shifted=walkBoxes.map((box,i)=>ids.some(id=>id===box.id)?{i,box:standaloneClearanceBox(box)}:null).filter(o=>o!==null);
           if(fp&&shifted.some(o=>circleBoxPenetration(camera.position.x,camera.position.z,.34,o.box)>.0001))return;
           if(!ids.every(id=>{const slot=clearanceLoaded.get(id)!,original=originalStandalonePlacement(id);return original&&slot.position.distanceTo(new THREE.Vector3().fromArray(original.position))<.001;}))return;
           for(const id of ids){const slot=clearanceLoaded.get(id)!,offset=standaloneClearanceOffset(id)!;slot.position.x+=offset[0];slot.position.z+=offset[1];slot.updateWorldMatrix(true,true);}
           for(const o of shifted)walkBoxes[o.i]=o.box;
+          if(idx===1)for(const group of clearanceLegacyChairs.values())group.visible=false;
           clearanceApplied.add(idx);interactionRevision++;wardrobeRevision++;
         });
       }
