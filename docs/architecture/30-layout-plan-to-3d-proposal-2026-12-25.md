@@ -23,3 +23,14 @@ MIT code permits commercial reuse with required copyright/license notices; inspe
 
 ## Pilot recommendation pending Colin selection
 Bronze Studio layout 2 (narrow 23m² marketed average, approximate bbox 3.09 x 7.44m): compact rectilinear stress case with entry, bath/shower, galley, living/dining, bed/wardrobe and slanted window. Alternative Bronze layout 1 angled wedge, one-bed separate bedroom, or two-bed first. One pilot then one contrasting geometry sample; no parallel 30-layout builds until conversion and acceptance workflow proven. 
+
+## Colin decisions — 16:10 GST, 25 Dec
+- Delegated pilot choice; Bronze Studio layout 2 is the agreed first pilot. Exact coloured sheet SHA256 8244f994d63172bb18e5b1355a6dbf5085abee5a370ca988d9516ead05a08b44, 2480×1754 A3 landscape, 1:50 calibrated scale, approx 3.09×7.44m footprint, marketed average 23m². Exact original marketing source SHA256 4e663ff2073b83fdf98929ec9dbc4f1cbab72a49c24605759a93a834d8a5b50a, 2560×1991. Use original and coloured as internal geometry comparisons; only approved coloured plan displayed subject to rights.
+- Colin accepts approximate dimensional workflow using existing 2D drawings and verified LowerGF geometry as reference/sanity guidance. Do not apply a direct G-floor scale to unrelated plans; each calibrated sheet has its own pixel-to-metre transform. Ground-floor room heights, opening styles and measured furniture/clearances may guide assumptions, not establish exact dimensions for other units. Unknowns clearly labelled. No surveyed-precision claim.
+- All 30 layouts become individually clickable models under unit type; do not assign them to dedicated floors or actual numbered flats without verified mapping. Maintain unique layout IDs, own model, plan view and metadata, shared assets and reusable logical interactions.
+- Authenticated Muse email received 11:54 UTC with both download links. All three original downloads verified SHA256 and safely archived locally in source-packs. Source ZIPs:
+  - Coloured: 11,899,636 bytes, SHA256 9577e11bdaa6c6f747beb5940f6788c376741a7756bd5454258df23ae5c38c54, 37 extracted files including 30 coloured plans.
+  - Unit data: 19,220,825 bytes, SHA256 2a524699020c67234e08e08e314fb1760164ba25945940257f8f3785dbbae76f, 164 extracted files including 61 reference images, 30 marketing plans, 30 scaled plans.
+  - Handover MD 104,604 bytes, SHA256 fea835fd478edf2639a2b9d96b821baa9ad33648ad117e05a887580900436a4b.
+  - Internal source manifest 91/91 file hashes and byte sizes verified; coloured manifest 30/30 verified. Archive entry paths checked, no overwrite; source receipts retained. Keep the images and exact download links private; no property media has been committed to the public repo. Publication permission still unresolved.
+- Colin's latest direction remains planning and organisation only; approval of decisions and obtaining assets is not approval to begin modelling. Await explicit start instruction.
