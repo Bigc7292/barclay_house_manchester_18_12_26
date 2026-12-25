@@ -27,7 +27,7 @@ test('actual line source preserved, unsupported visible sprite fails closed befo
  source.add(new T.Sprite());assert.equal(p.sync(source).ok,false);assert.equal(p.scene.children.filter(o=>(o as T.Line).isLine).length,1);p.dispose();
 });
 test('never admits full quality before actual returned preview, matching all native passes and final actual return',()=>{
- const q=createProgressiveQualityGate(),all={topology:'exact',screen:true,shadow:true,mirror:true,transmission:true,pointVariant:true};
+ const q=createProgressiveQualityGate(),all={topology:'exact',screen:true,shadow:true,mirror:true,transmission:true,pointVariant:true,rawKeys:['actual-program']};
  assert.equal(q.admit(all,'exact'),false);q.previewReturned();q.preparing();assert.equal(q.stage,'preparing');
  assert.equal(q.admit({...all,shadow:false},'exact'),false);assert.equal(q.admit(all,'changed'),false);assert.equal(q.stockPermitted,false);
  assert.equal(q.admit(all,'exact'),true);assert.equal(q.stage,'preparing');q.originalReturned();assert.equal(q.stage,'full');

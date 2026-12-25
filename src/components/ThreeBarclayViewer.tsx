@@ -28,8 +28,9 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
-import {typicalProgressivePreviewRequested,createTypicalGeometryPreview,createProgressiveQualityGate,type PreviewStage} from '../three/typicalProgressivePreview';
-import {warmExactScreenBatches,nativeScreenTopology} from '../three/typicalProgressiveNativeScreen';
+import {typicalProgressivePreviewRequested,createTypicalGeometryPreview,createProgressiveQualityGate,type PreviewStage,type NativePassProof} from '../three/typicalProgressivePreview';
+import {nativeScreenTopology} from '../three/typicalProgressiveNativeScreen';
+import {warmExactTypicalNativePasses,nativePreparedKeysReady} from '../three/typicalProgressiveNativePassWarm';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -327,7 +328,7 @@ export function ThreeBarclayViewer({
     const progressiveGate=progressiveTrial?createProgressiveQualityGate():null;
     const progressiveView=progressiveTrial?createTypicalGeometryPreview():null;
     const progressiveExpected=progressiveTrial?new Set(TWOBED_FURNISHING_PLACEMENTS.filter(p=>MASTER_ASSET_CATALOG[p.assetKey]?.renderMode==='model'||p.assetKey==='tv_display').map(p=>p.id)):null;
-    const progressiveLoaded=new Set<string>();let progressiveRootReady=false,progressiveDeadline=0,progressiveTimer=0,progressiveWarmScheduled=false,progressiveFirstRaf=0,progressiveSecondRaf=0,progressiveLastInput=0,progressiveRetryTimer=0,progressiveWarmAttempts=0,progressiveStableToken='',progressiveStableSince=0,progressivePreparedToken='',progressiveLastCheck=0;
+    const progressiveLoaded=new Set<string>(),progressiveOwnedDepth=progressiveTrial?new Set<THREE.MeshDepthMaterial>():null;let progressivePreparedProof:NativePassProof|null=null,progressivePreparedInput=0,progressiveRootReady=false,progressiveDeadline=0,progressiveTimer=0,progressiveWarmScheduled=false,progressiveFirstRaf=0,progressiveSecondRaf=0,progressiveLastInput=0,progressiveRetryTimer=0,progressiveWarmAttempts=0,progressiveStableToken='',progressiveStableSince=0,progressivePreparedToken='',progressiveLastCheck=0;
     const noteProgressiveInput=(e:Event)=>{if(e.type!=='pointermove'||(e as PointerEvent).buttons!==0)progressiveLastInput=performance.now();};
     if(progressiveTrial){for(const type of ['pointerdown','pointermove','pointerup','keydown','wheel'])window.addEventListener(type,noteProgressiveInput,{capture:true,passive:true});}
     const showProgressive=()=>{
@@ -374,16 +375,23 @@ export function ThreeBarclayViewer({
         const yieldToInput=async()=>{
           do{await new Promise<void>(resolve=>window.setTimeout(resolve,20));}while(!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete'&&performance.now()<progressiveDeadline&&performance.now()-progressiveLastInput<150);
         };
-        void warmExactScreenBatches({renderer,source:scene,camera,deadline:progressiveDeadline,alive:()=>!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete'&&progressiveLastInput===inputEpoch,yieldToInput,
-          onBatch:(done,total)=>{if(!disposed)renderer.domElement.dataset.typicalProgressiveWarm=done+'/'+total;}
+        if(!interiorRoot||!ceilMesh||ceilingPendantSlots.length!==1||!progressiveOwnedDepth){renderer.domElement.dataset.typicalProgressiveNative='native-source-refs-unproven';return;}
+        void warmExactTypicalNativePasses({renderer,source:scene,root:interiorRoot,ceiling:ceilMesh,pendant:ceilingPendantSlots[0],camera,ownedDepth:progressiveOwnedDepth,deadline:progressiveDeadline,alive:()=>!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete'&&progressiveLastInput===inputEpoch,yieldToInput,
+          onBatch:(pass,done,total)=>{if(!disposed){renderer.domElement.dataset.typicalProgressiveWarm=done+'/'+total;renderer.domElement.dataset.typicalProgressivePass=pass;}}
         }).then(result=>{
           if(disposed||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete')return;
           renderer.domElement.dataset.typicalProgressiveNative=result.reason;renderer.domElement.dataset.typicalProgressiveKeys=String(result.keys.length);renderer.domElement.dataset.typicalProgressiveAttempts=String(progressiveWarmAttempts);
-          if(result.proof){progressivePreparedToken=result.proof.topology;if(progressiveGate.admit(result.proof,nativeScreenTopology(scene,camera))){progressiveView?.dispose();requestRender();}}
+          renderer.domElement.dataset.typicalProgressivePasses=String(Object.keys(result.passes).length);
+          if(result.proof){
+            progressivePreparedToken=result.proof.topology;
+            if(result.proof.rawKeys&&nativePreparedKeysReady(renderer,result.proof.rawKeys)&&progressiveGate.admit(result.proof,nativeScreenTopology(scene,camera))){
+              progressivePreparedProof=result.proof;progressivePreparedInput=inputEpoch;requestRender();
+            }else {progressivePreparedToken='';progressiveWarmScheduled=false;progressiveStableToken='';requestRender();}
+          }
           else if(result.reason==='stale-or-deadline'&&performance.now()<progressiveDeadline&&progressiveWarmAttempts<5){
             progressiveWarmScheduled=false;progressiveStableToken='';if(!progressiveRetryTimer)progressiveRetryTimer=window.setTimeout(()=>{progressiveRetryTimer=0;requestRender();},400);
           }
-        },()=>{if(!disposed)renderer.domElement.dataset.typicalProgressiveNative='screen-preparation-rejected';});
+        },()=>{if(!disposed)renderer.domElement.dataset.typicalProgressiveNative='native-preparation-rejected';});
       });});
     };
 
@@ -2128,6 +2136,10 @@ export function ThreeBarclayViewer({
 
       measureTool.group.visible = !hudHiddenRef.current;
       let drewProgressive=false;
+      if(progressiveGate?.stockPermitted&&progressiveGate.stage==='preparing'){
+        let valid=false;try{valid=!!progressivePreparedProof?.rawKeys&&progressivePreparedInput===progressiveLastInput&&progressivePreparedProof.topology===nativeScreenTopology(scene,camera)&&nativePreparedKeysReady(renderer,progressivePreparedProof.rawKeys);}catch{}
+        if(!valid){progressiveGate.revoke('native-cache-stale-before-render');progressivePreparedProof=null;progressivePreparedToken='';progressiveWarmScheduled=false;progressiveStableToken='';showProgressive();}
+      }
       if(progressiveGate&&progressiveView&&progressiveRootReady&&!progressiveGate.stockPermitted){
         const snapshot=progressiveView.sync(scene);
         if(!snapshot.ok)fallbackProgressive(snapshot.reason);
@@ -2144,7 +2156,7 @@ export function ThreeBarclayViewer({
       if(!drewProgressive){
         renderer.render(scene,camera);
         if(progressiveGate?.stockPermitted&&progressiveGate.stage==='preparing'){
-          progressiveGate.originalReturned();renderer.domElement.dataset.typicalProgressiveFullReturn=String(performance.now());showProgressive();
+          progressiveGate.originalReturned();renderer.domElement.dataset.typicalProgressiveFullReturn=String(performance.now());if(progressiveTimer)clearTimeout(progressiveTimer);progressiveView?.dispose();showProgressive();
         }
       }
       measureTool.syncLabelPositions(
@@ -2220,7 +2232,7 @@ export function ThreeBarclayViewer({
 
     cleanupFn = () => {
       if(progressiveTrial){for(const type of ['pointerdown','pointermove','pointerup','keydown','wheel'])window.removeEventListener(type,noteProgressiveInput,true);}
-      if(progressiveFirstRaf)cancelAnimationFrame(progressiveFirstRaf);if(progressiveSecondRaf)cancelAnimationFrame(progressiveSecondRaf);if(progressiveTimer)clearTimeout(progressiveTimer);if(progressiveRetryTimer)clearTimeout(progressiveRetryTimer);if(progressiveTrial)progressiveFallbackRef.current=null;progressiveView?.dispose();
+      if(progressiveFirstRaf)cancelAnimationFrame(progressiveFirstRaf);if(progressiveSecondRaf)cancelAnimationFrame(progressiveSecondRaf);if(progressiveTimer)clearTimeout(progressiveTimer);if(progressiveRetryTimer)clearTimeout(progressiveRetryTimer);if(progressiveTrial)progressiveFallbackRef.current=null;progressiveView?.dispose();if(progressiveOwnedDepth){for(const m of progressiveOwnedDepth)m.dispose();progressiveOwnedDepth.clear();}
 
       if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;

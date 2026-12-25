@@ -84,7 +84,7 @@ export function createTypicalGeometryPreview(){
  return{scene,sync,dispose};
 }
 
-export type NativePassProof={topology:string;screen:boolean;shadow:boolean;mirror:boolean;transmission:boolean;pointVariant:boolean};
+export type NativePassProof={topology:string;screen:boolean;shadow:boolean;mirror:boolean;transmission:boolean;pointVariant:boolean;rawKeys?:readonly string[]};
 export type PreviewStage='requested'|'enhancing'|'preparing'|'incomplete'|'fallback'|'full';
 /** State gate: actual preview first, exact all native pass evidence, current
  * topology, actual original renderer return before full quality claim. */
@@ -94,9 +94,10 @@ export function createProgressiveQualityGate(){
   previewReturned(){if(stage==='requested'){previewReturned=true;stage='enhancing';}},
   preparing(){if(previewReturned&&stage==='enhancing')stage='preparing';},
   admit(proof:NativePassProof,currentTopology:string){
-   if(!previewReturned||stage!=='preparing'||!proof.topology||proof.topology!==currentTopology||!(proof.screen&&proof.shadow&&proof.mirror&&proof.transmission&&proof.pointVariant))return false;
+   if(!previewReturned||stage!=='preparing'||!proof.topology||proof.topology!==currentTopology||!(proof.screen&&proof.shadow&&proof.mirror&&proof.transmission&&proof.pointVariant)||!proof.rawKeys?.length)return false;
    stockPermitted=true;return true;
   },
+  revoke(why:string){if(stage==='preparing'&&stockPermitted){stockPermitted=false;reason=why;}},
   incomplete(why:string){if(stage==='full'||stockPermitted)return;reason=why;stage='incomplete';},
   fallback(why:string){if(stage==='full')return;reason=why;stockPermitted=true;stage='fallback';},
   originalReturned(){if(stockPermitted&&stage==='preparing')stage='full';},

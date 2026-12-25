@@ -34,12 +34,12 @@ export function exactTypicalPointCompileContexts(source:T.Scene,root:T.Object3D,
  if(authored.size!==7||!ids.every(id=>authored.has(id)))return null;
  const pendant=authored.get('tb_dining_pendant')!,currentCount=visible(pendant)?13:12;
  const ordered:T.Light[]=[];source.traverse(o=>{if((o as T.Light).isLight)ordered.push(o as T.Light);});
- function make(includePendant:boolean){
-  const s=new T.Scene();s.environment=source.environment;s.environmentIntensity=source.environmentIntensity;s.environmentRotation.copy(source.environmentRotation);s.fog=source.fog;
+ function make(includePendant:boolean,depth=false){
+  const s=new T.Scene();if(!depth){s.environment=source.environment;s.environmentIntensity=source.environmentIntensity;s.environmentRotation.copy(source.environmentRotation);s.fog=source.fog;}
   for(const l of ordered)if(l!==pendant||includePendant)s.add(cloneLightWorld(l));
   s.updateMatrixWorld(true);return s;
  }
- return{currentCount,pendant,orbit:make(false),walk:make(true),shadowLight:other.find(l=>l.type==='DirectionalLight') as T.DirectionalLight};
+ return{currentCount,pendant,orbit:make(false),walk:make(true),orbitDepth:make(false,true),walkDepth:make(true,true),shadowLight:other.find(l=>l.type==='DirectionalLight') as T.DirectionalLight};
 }
 type ReflectorNative=T.Mesh&{getRenderTarget:()=>T.WebGLRenderTarget;getReflectionCamera:(c:T.Camera)=>T.Camera};
 /** Only exact source real mirror owners and existing actual HDR target. */
