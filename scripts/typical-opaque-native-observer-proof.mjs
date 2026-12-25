@@ -1,0 +1,11 @@
+import * as T from 'three';import assert from 'node:assert/strict';
+import {runUnifiedOutputScope,beginNestedTransmission,endNestedTransmission,beginNativeOpaquePass,endNativeOpaquePass,opaqueTransmissionState,setNativeCaptureObserver} from 'virtual:bh-output-fixture-guard';
+let rt=null;const renderer={getRenderTarget:()=>rt,isWebGLRenderer:true,toneMapping:T.ACESFilmicToneMapping,outputColorSpace:T.SRGBColorSpace,xr:{enabled:false}};
+const target=()=>new T.WebGLRenderTarget(1280,671,{samples:4,type:T.HalfFloatType,generateMipmaps:true,colorSpace:T.LinearSRGBColorSpace,minFilter:T.LinearMipmapLinearFilter,stencilBuffer:false,resolveDepthBuffer:false,resolveStencilBuffer:false});
+const tx=target(),bad=target();bad.texture.type=T.UnsignedByteType;const material=new T.MeshStandardMaterial(),events=[];const unregister=setNativeCaptureObserver(renderer,e=>events.push(e));
+function pass(t,expected){rt=t;const token=beginNestedTransmission(renderer,t,renderer.toneMapping);renderer.toneMapping=T.NoToneMapping;beginNativeOpaquePass(renderer,token,t);assert.equal(opaqueTransmissionState(renderer,t).exactNativeOpaque,expected);endNativeOpaquePass(renderer,token);assert.equal(opaqueTransmissionState(renderer,t).exactNativeOpaque,false);renderer.toneMapping=T.ACESFilmicToneMapping;endNestedTransmission(renderer,token);rt=null;assert.equal(opaqueTransmissionState(renderer,t).depth,0);}
+for(const enabled of [false,true])runUnifiedOutputScope(renderer,[material],[],()=>{pass(tx,true);pass(bad,false);},undefined,true,enabled);
+assert.equal(events.length,4);for(let i=0;i<4;i++){const e=events[i],ok=i%2===0;assert.equal(e.target,ok?tx:bad);assert.equal(e.exactOpaque,ok);assert.equal(e.bound,true);assert.equal(e.depth,1);}
+unregister();runUnifiedOutputScope(renderer,[material],[],()=>pass(tx,true),undefined,true,true);assert.equal(events.length,4);
+const remove=setNativeCaptureObserver(renderer,()=>{throw Error('observer failure')});assert.throws(()=>runUnifiedOutputScope(renderer,[material],[],()=>pass(tx,true),undefined,true,true),/observer failure/);remove();rt=null;renderer.toneMapping=T.ACESFilmicToneMapping;assert.equal(opaqueTransmissionState(renderer,tx).depth,0);
+console.log(JSON.stringify({nativeObservers:4,exactOwners:2,invalidShapeReportedNotAccepted:2,bothArms:true,unregister:true,rollback:true}));

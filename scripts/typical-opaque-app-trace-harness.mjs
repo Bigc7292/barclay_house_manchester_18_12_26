@@ -1,4 +1,4 @@
-import {opaqueTransmissionState} from 'virtual:bh-output-fixture-guard';
+import {opaqueTransmissionState,setNativeCaptureObserver} from 'virtual:bh-output-fixture-guard';
 /* QA-only injected by private local build. No source edits/no additional draws. */
 export function installProgramKeyTrace(renderer,label='lgf'){
  const started=performance.now(), MAX_FRAMES=600, MAX_FRAME_LOG=180, MAX_KEYS=300, MAX_SLOW=72, MAX_CHARS=512000, MAX_MS=85000;
@@ -108,20 +108,22 @@ export function installLocalTrace(renderer,label){
 function base64(bytes){let s='';for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(s);}
 function installActualCapture(renderer){
  const gl=renderer.getContext();let pending=false,latest=null,depth=0,rendered=new Map(),targets=new Map(),nativeTargets=new Map(),chain=[],phaseRequest=null;
- const original=renderer.render,originalDirect=renderer.renderBufferDirect;
- renderer.renderBufferDirect=function(){
-  if(pending){const t=renderer.getRenderTarget(),state=opaqueTransmissionState(renderer,t);if(state.exactTransmissionTarget){
-   const owner=chain.at(-1),label=owner===null?'main':targets.get(owner)?.name;
-   if(!label)throw Error('Unknown exact native transmission owner');
-   const prev=nativeTargets.get(t);if(prev&&prev.name!==label)throw Error('Native target owner changed');
-   nativeTargets.set(t,{name:label,width:t.width,height:t.height});
-  }}
-  return originalDirect.apply(this,arguments);
- };
+ const original=renderer.render;let nativeEvents=0,exactEvents=0,boundEvents=0,captureEvents=[],captureFaults=[];
+ // The exact lexical endNativeOpaquePass observer points to the original
+ // native target before resolve. Record identity only, never read here.
+ setNativeCaptureObserver(renderer,event=>{
+  nativeEvents++;if(event.exactOpaque)exactEvents++;if(event.bound)boundEvents++;
+  if(!pending)return;
+  const {target,authorized,exactOpaque,depth,bound}=event,owner=chain.at(-1),label=owner===null?'main':targets.get(owner)?.name;
+  if(captureEvents.length<100)captureEvents.push({authorized,exactOpaque,depth,bound,owner:label??null,width:target?.width??null,height:target?.height??null});
+  if(!authorized||!exactOpaque||!bound||!target||!label){captureFaults.push('Unknown/unbound native lexical capture owner or target');return;}
+  const prev=nativeTargets.get(target);if(prev&&prev.name!==label){captureFaults.push('Native target owner changed');return;}
+  nativeTargets.set(target,{name:label,width:target.width,height:target.height});
+ });
  renderer.render=function(scene,camera){
   const outer=depth===0,capture=pending;let phaseRestore=null;
   if(outer&&capture){
-   rendered=new Map();targets=new Map();nativeTargets=new Map();
+   rendered=new Map();targets=new Map();nativeTargets=new Map();captureEvents=[];captureFaults=[];
    scene.traverse?.(o=>{if(o.isReflector&&o.userData?.isMirrorReflector&&o.getRenderTarget){
     const rt=o.getRenderTarget(),p=o.matrixWorld?.elements??[];
     let names=[];for(let x=o;x&&names.length<5;x=x.parent)if(x.name)names.push(x.name);
@@ -160,11 +162,11 @@ function installActualCapture(renderer){
       }finally{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,old);}
      }
      return result.sort((a,b)=>a.name.localeCompare(b.name));};
-     const mirrors=readTargets(rendered),native=readTargets(nativeTargets);if(!native.length)throw Error('No exact native target captured');if(new Set(native.map(x=>x.name)).size!==native.length)throw Error('Duplicate native owner name');
-     latest={status:'captured',phase:phaseRestore?{requested:phaseRequest,previous:phaseRestore.old}:null,width,height,screen:base64(screen),mirrors,native,camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),projection:Array.from(camera.projectionMatrix.elements)},world:Array.from(camera.matrixWorld.elements)};
+     const mirrors=readTargets(rendered),native=readTargets(nativeTargets);if(new Set(native.map(x=>x.name)).size!==native.length)throw Error('Duplicate native owner name');
+     latest={status:'captured',phase:phaseRestore?{requested:phaseRequest,previous:phaseRestore.old}:null,width,height,screen:base64(screen),mirrors,native,nativeCapture:{nativeEvents,exactEvents,boundEvents,captureEvents,captureFaults},camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),projection:Array.from(camera.projectionMatrix.elements)},world:Array.from(camera.matrixWorld.elements)};
     }catch(e){latest={status:'HOLD',error:String(e)};}finally{if(phaseRestore){phaseRestore.tex.offset.y=phaseRestore.old;phaseRestore.tex.updateMatrix();}}
    }
   }
  };
- Object.defineProperty(window,'__BH_ACTUAL_CAPTURE__',{configurable:true,value:{request(phase=null){latest=null;phaseRequest=phase;pending=true;},get(){return latest;}}});
+ Object.defineProperty(window,'__BH_ACTUAL_CAPTURE__',{configurable:true,value:{request(phase=null){latest=null;phaseRequest=phase;pending=true;},get(){return latest;},getNativeDiagnostics(){return{nativeEvents,exactEvents,boundEvents,captureEvents,captureFaults};}}});
 }
