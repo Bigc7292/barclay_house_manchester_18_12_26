@@ -39,3 +39,42 @@ Exact GPU benchmark pending: new Building→LGF desktop session, first
 actual renderer return/capture, early trusted Main/Lamp toggles, warm
 dispatch/poll, genuine drag first mirror, all late assets and 12/3 handles;
 compare same prior evidence, no parity claim without matched stock.
+
+## Actual combined run — HOLD
+
+Candidate 6dccea7644fcc220479c3b20fae711117b521c7c, stock physical Chrome
+Iris Xe D3D11, 1280x720 trusted Building→Lower GF click, exact query
+space=lowergf&preset=lgf_all&tod=noon&model=project&lgfRuntimePoints=1&lgfMirrorWarm=1&unit=all&walk=0.
+Production-mode local static Vite build with fresh browser. External calls
+blocked. One bounded run. No actual map/API charges.
+
+* Initial compile dispatch 1.939s. First returned draw 6.374s wall /1.990s
+  renderer, first actual screenshot 10.857s; partial assets. Prior
+  runtime-only 9.015s wall/3.721s renderer and 13.549s screenshot.
+  Different load timing, not evidence the post-first-draw warm caused
+  faster first draw.
+* Actual early Main Off 2096ms, Lamp On645ms, Main On1004ms, Lamp Off
+  791ms click+label correctly toggled. Prior runtime-only 1914/697/1015/776ms.
+* Added deliberate 1800ms stationary window after controls. Idle source
+  prewarm reached 49 jobs, only 3 unique new/reflected programs ready
+  at last observed warm, zero pending. Dispatch 1.4–11.4ms per observed
+  job; no per-job bound hit. 49 representatives did not imply 49
+  distinct shader variants. Remaining source was still arriving.
+* Genuine orbit first mirror: 9.3563s renderer, 12.401s from drag to
+  screenshot, cameras1→2, programs48→71, source14/emitting3 unchanged.
+  Prior runtime-only 12.0547s renderer, 15.335s capture, 45→71. Three
+  fewer novel programs consistent with warm evidence; timing comparison
+  confounded by loading and deliberate idle window. A 9s stall remains
+  unacceptable; no claim of solved orbit.
+* All 20 point source objects, 12 exact lamp IDs, 3 exact TV IDs observed;
+  2 cameras. Last observed renderer duration 100.9ms. Two exterior
+  overlay network requests (east-return-overlay.glb, upper-registration-e1-v3.glb)
+  aborted on navigation and harness conservatively counted them as errors;
+  no shader/GPU/page error. Source/asset gate stopped at pending4/152
+  requests. No full settled screenshot, no late interaction or stock
+  exact visual proof. Do not imply either exterior cancellation is a
+  proven bug: both were in-flight loads from the screen being left.
+* Trace SHA256 A1F5C475B8630D3D80D90DFAC746FDF870FAD8141B3AAE0ECD788B2D120178D4.
+  Three private actual screenshots preserved (Building, first partial
+  dollhouse, orbit). Test browser and dedicated server 5436 stopped.
+  No deployment, unchanged public main. Parent chooses future experiments.
