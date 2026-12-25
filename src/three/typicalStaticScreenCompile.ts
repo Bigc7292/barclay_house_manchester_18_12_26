@@ -19,20 +19,25 @@ export function typicalStaticScreenCompileRequested(href:string,cap:StaticCompil
 export function supportsStaticScreenCompile(renderer:T.WebGLRenderer){
  try{return T.REVISION==='187'&&(renderer as T.WebGLRenderer&{isWebGLRenderer?:boolean}).isWebGLRenderer===true&&typeof renderer.compileAsync==='function'&&!!renderer.extensions.get('KHR_parallel_shader_compile')&&renderer.getRenderTarget()===null&&!renderer.xr.enabled&&renderer.outputColorSpace===T.SRGBColorSpace&&renderer.toneMapping===T.ACESFilmicToneMapping&&renderer.shadowMap.enabled&&renderer.shadowMap.type===T.PCFShadowMap;}catch{return false;}
 }
-export function selectStaticScreenLeaves(scene:T.Scene,camera:T.Camera):T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]|null{
- try{if(camera.layers.mask!==1)return null;
+export function selectStaticScreenLeaves(scene:T.Scene,camera:T.Camera,report:(reason:string)=>void=()=>{}):T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]|null{
+ const reject=(reason:string)=>{try{report(reason);}catch{}return null;};
+ try{if(camera.layers.mask!==1)return reject('camera-layers');
  scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
  const frustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
  const selected:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[];
  for(const spec of specs){
   const matches:T.Mesh[]=[];scene.traverseVisible(obj=>{if(obj.name===spec.name&&obj.type==='Mesh'&&obj.layers.test(camera.layers))matches.push(obj as T.Mesh);});
-  if(matches.length!==1)return null;const m=matches[0],mat=m.material;
-  if(m.children.length||m.receiveShadow!==spec.receive||!m.geometry?.isBufferGeometry||m.geometry.groups.length||Object.keys(m.geometry.morphAttributes).length||m.morphTargetInfluences?.length||Array.isArray(mat)||mat.type!=='MeshStandardMaterial')return null;
+  if(matches.length!==1)return reject('leaf:'+spec.name+':visible-count='+matches.length);const m=matches[0],mat=m.material;
+  if(m.children.length)return reject('leaf:'+spec.name+':children='+m.children.length);
+  if(m.receiveShadow!==spec.receive||!m.geometry?.isBufferGeometry||m.geometry.groups.length||Object.keys(m.geometry.morphAttributes).length||m.morphTargetInfluences?.length||Array.isArray(mat)||mat.type!=='MeshStandardMaterial')return reject('leaf:'+spec.name+':geometry-or-class');
   const st=mat as T.MeshStandardMaterial;
-  if(st.name!==spec.mat||st.transparent||st.side!==T.DoubleSide||st.onBeforeCompile!==T.Material.prototype.onBeforeCompile||st.customProgramCacheKey!==T.Material.prototype.customProgramCacheKey||Object.keys(st.defines??{}).some(k=>k!=='STANDARD')||mapSlots.filter(k=>!!st[k]).join()!==spec.maps.join()||Object.keys(m.geometry.attributes).sort().join()!==spec.attrs.join()||m.frustumCulled&&!frustum.intersectsObject(m))return null;
+  if(st.name!==spec.mat||st.transparent||st.side!==T.DoubleSide||st.onBeforeCompile!==T.Material.prototype.onBeforeCompile||st.customProgramCacheKey!==T.Material.prototype.customProgramCacheKey||Object.keys(st.defines??{}).some(k=>k!=='STANDARD'))return reject('leaf:'+spec.name+':material-identity');
+  if(mapSlots.filter(k=>!!st[k]).join()!==spec.maps.join())return reject('leaf:'+spec.name+':maps');
+  if(Object.keys(m.geometry.attributes).sort().join()!==spec.attrs.join())return reject('leaf:'+spec.name+':attributes');
+  if(m.frustumCulled&&!frustum.intersectsObject(m))return reject('leaf:'+spec.name+':frustum');
   selected.push(m as T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>);
  }
- return selected;}catch{return null;}
+ return selected;}catch{return reject('selection-exception');}
 }
 /** Use true source geometry/material and same flags; shallow ordinary Mesh
  * clones in a detached compile-only group, never added to rendered scene.

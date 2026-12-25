@@ -2098,8 +2098,13 @@ export function ThreeBarclayViewer({
       if(staticCompileTrial&&staticModelMounted&&!staticAttempted){
         staticAttempted=true;
         const validPose=()=>!disposed&&!document.hidden&&currentPreset==='i_bath'&&fp&&!flying&&typicalStaticScreenCompileRequested(window.location.href,staticCap)&&sectionHeightRef.current===null&&timeOfDayRef.current==='noon'&&solarHourRef.current===null&&supportsStaticScreenCompile(renderer);
-        const leaves=staticShowerMounted&&validPose()?selectStaticScreenLeaves(scene,camera):null;
+        let skipReason='';const poseOk=validPose();
+        const leaves=staticShowerMounted&&poseOk?selectStaticScreenLeaves(scene,camera,reason=>{skipReason=reason;}):null;
         const signature=leaves?staticScreenSignature(scene,camera,leaves):null;
+        if(!staticShowerMounted)skipReason='donor-not-verified';
+        else if(!poseOk)skipReason='pose-or-route-or-capability';
+        else if(!leaves&&!skipReason)skipReason='selection';
+        else if(leaves&&!signature)skipReason='light-or-camera-signature';
         if(leaves&&signature){
           try{
             const group=staticCompileGroup(leaves);staticAbort=new AbortController();staticPending=true;
@@ -2109,9 +2114,9 @@ export function ThreeBarclayViewer({
             renderBusy=false;loopActive=false;
             scheduleStaticScreenCompile({signal:staticAbort.signal,compile:()=>renderer.compileAsync(group,camera,scene),isCurrent:()=>staticCurrent?.()===true,finish:status=>releaseStatic(status)});
             return;
-          }catch{staticPending=false;staticAbort?.abort();staticAbort=null;staticCurrent=null;}
+          }catch{skipReason='detached-compile-setup';staticPending=false;staticAbort?.abort();staticAbort=null;staticCurrent=null;}
         }
-        renderer.domElement.dataset.typicalStaticScreenCompile='skipped';
+        renderer.domElement.dataset.typicalStaticScreenCompile='skipped';renderer.domElement.dataset.typicalStaticScreenSkipReason=skipReason;
       }
       renderer.render(scene, camera);
       if(staticCompileTrial&&staticModelMounted&&!staticFirstReturned){staticFirstReturned=true;setModelsReady(true);setLoadMsg('');}

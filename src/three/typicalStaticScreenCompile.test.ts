@@ -53,3 +53,8 @@ test('one bounded compile with correct timeout, stale/rejection/cleanup and no l
  const c=fake();scheduleStaticScreenCompile({clock:c.clock,signal:new AbortController().signal,compile:()=>Promise.reject(Error('unsupported')),isCurrent:()=>true,finish:s=>results.push(s)});c.frame();c.frame();await Promise.resolve();assert.deepEqual(results,['timeout','stale','rejected']);
  const d=fake();scheduleStaticScreenCompile({clock:d.clock,signal:new AbortController().signal,compile:()=>Promise.resolve(),isCurrent:()=>true,finish:s=>results.push(s)});d.frame();d.frame();await Promise.resolve();assert.deepEqual(results,['timeout','stale','rejected','compiled']);
 });
+
+test('known nonleaf ceiling fixture reports children without permitting compile or changing source',()=>{
+ const {scene,camera,leaves}=sceneFixture();const ceiling=leaves.find(o=>o.name==='Ceiling')!;for(let i=0;i<55;i++)ceiling.add(new T.Group());const reasons:string[]=[];
+ assert.equal(selectStaticScreenLeaves(scene,camera,r=>reasons.push(r)),null);assert.deepEqual(reasons,['leaf:Ceiling:children=55']);assert.equal(ceiling.children.length,55);
+});
