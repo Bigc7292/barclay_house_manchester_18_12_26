@@ -43,3 +43,78 @@ fixed pose screenshot/raw screen + HDR where possible, then Walk/Sit
 if bounded. A/B fails full release gate if material/visual mismatch,
 unverified parity, critical interaction stall, unexpected point fallback,
 or unknown target/diagnostic errors.
+
+## Actual same-source full Dollhouse paired mechanism PASS / visual HOLD
+
+Exact cb99f9a87de0143c068568ca23b4f571d50b3a43 review build +
+private trace hook; both arms physical Iris Xe D3D11 1280x720 and exact
+same Building→LowerGF source, runtime point flag1, output flag0 vs1.
+Natural trusted early controls and genuine orbit (no artificial wait).
+
+| Measure | Stock output | Unified output |
+|---|---:|---:|
+| Initial actual wall | 2828ms | 3049ms |
+| Initial actual renderer | 1541.3ms | 1958.0ms |
+| First visible partial capture | 4262ms | 5102ms |
+| First nested mirror | 4480.3ms | 41.8ms |
+| First enclosing render | 4531.5ms | 116.9ms |
+| First mirror new keys | 26 | 0 |
+| Mirror getProgramInfoLog | 26 /4329.5ms | 0 /0ms |
+| Actual drag/capture | 5625ms | 2005ms |
+| All source settled capture | 14238ms | 11668ms |
+| All-source programs | 74 | 47 |
+| Last observed settled draw | 36.5ms | 46.3ms |
+
+Full actual first mirror all27 unified keys share same existing screen
+program IDs and marker; normalized raw-key comparison covers ALL26
+stock mirror keys + one additional due later asset timing. Program count
+45→71 stock vs45→45 unified; 567 vs549 nested direct draws because the
+asset/first-mirror camera timing differs. No shader feature omission.
+Actual ready before/after source14/20 varied. Both arms 180 local requests,
+0 errors, pending0, exact20 points/12 lamp/3 TV. Unified all source289
+approved materials/8 actual mirrors, skipped0. First draw / early
+Main/Lamp labels comparable, no causal startup speed claim. Real Walk
+entered G13 Lounge, immediate Sit label unchanged; not a seated-state
+pass. Driver/cache/load timings vary; measured removal of actual
+duplicate key/diagnostic wait is decisive. Trace no overflow, observed
+bookkeeping271.7/344.5ms. Raw trace SHA stock
+3E35AE3B43DE4875BA0DBB47F6686FD599A7FFCBE2099E385B4D7768E66DD46E,
+unified 151315990CE51CD1A69A58F84DF36AF771A8E25E7B705B96264803529F4FC15E;
+timing logs FD33C51477A54C90DC995B527D722C6B6CE849BB855986616041ED0807DF93FA
+and DD9ED94AEAF4ABAD076BCA4F0FEEB91BBD00F8C0E5FE2BC5A1450D5255798000.
+
+Initial G13 fixed screenshot/readback camera position differed
+40.7mm due preceding real orbit damping, so raw comparison invalid.
+
+### Targeted direct same-preset visual pair (HOLD pending exact phase)
+
+Same review build two direct lgf_all sessions; no initial orbit.
+Both exact all20 points/12 lamp/3 TV, pending0/157 requests/zero errors;
+stock settled12.641s, unified9.119s (not independent speed benchmark).
+Same trusted G13 View preset; all Lamp/Main Off/On labels toggled.
+Exact camera position [-6,10.2,8.600000000000001], quaternion,
+projection and world matrices equal, identical G13 bath vanity actual
+512² linear HalfFloat mirror identity and world position. QA-only
+canal normal Y=.125 synchronized and restored, but subsequent CPU
+source audit found X also animated and left unmatched.
+
+Raw screen 3,435,520 channels: 306,797 changed, max226, 194,878 >1,
+mean .957. All changed screen pixels within top rows0–249, exactly
+zero differences rows250–670 (2,155,520 channels). Raw HDR mirror
+1,048,576 half samples: 20,645 changed, max absolute .25701904,
+HDR maxima both1.1416015625; 20,532 changes in top100 rows, all
+changed in top0–167, lower168–511 bit-identical. Difference heatmap
+shows water specular highlights and north-window view of same water
+only; remaining building surfaces bit-identical outside that region.
+Camera equality is real, but full-frame parity not yet established.
+Source ThreeLowerGfViewer.tsx:690–691 animates offset.x=.000018*now
+and offset.y=.000011*now. QA fixed Y only; previous actual Y values
+.1608299 / .122370226 imply different X phases (~.2631762/.2002422).
+This explains localization as plausible mismatched animation input,
+not a proven shader error or a pass. Next exact QA-only capture must
+synchronize BOTH X/Y and restore immediately, include same stock repeat
+at identical pose/phase to establish deterministic baseline. No app
+source change or masking water. Both trusted Walk entered G13 Lounge;
+ordinary Sit did not reach true Stand from sofa within 10s in BOTH
+arms from same entry, so pre-existing approach issue, not proven
+unified regression; do not call Sit fixed. Both browser/server stopped.
