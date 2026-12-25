@@ -9,7 +9,7 @@ export interface NamedDoorPlan{
  minY:number;maxY:number; closedYaw:number;openYaw:number;initialOpen:boolean;
 }
 const EXPECTED={
- bath:{sourceName:'Door_-15',center:[-1.1027697325,1.05,3.2196662426],yaw:.0872664775,width:.7998925456,hinge:[-1.5011940884,0,3.2545238630],shiftZ:0,closedYaw:-Math.PI/2,openYaw:-Math.PI,initialOpen:true},
+ bath:{sourceName:'Door_-15',center:[-1.1027697325,1.05,3.2196662426],yaw:.0872664775,width:.7998925456,hinge:[-1.5011940884,0,3.2545238630],shiftZ:0,closedYaw:-Math.PI/2,openYaw:.0872664775,initialOpen:true},
  entrance:{sourceName:'Door_entrance',center:[-1.0109987259,1.05,4.1194519997],yaw:1.3962637791,width:.8999347572,hinge:[-1.0891345739,0,4.5625833922],shiftZ:-.09704,closedYaw:0,openYaw:1.3962637791,initialOpen:false},
 } as const;
 export function standaloneNamedDoorsRequested(search:string){

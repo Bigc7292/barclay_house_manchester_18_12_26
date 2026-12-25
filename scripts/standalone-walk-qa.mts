@@ -48,7 +48,7 @@ try{
  }record({op:'bounded route HOLD',room,pose:(await state()).pose,evidence:await shot('timeout-'+room+'-'+now())});return false;};
  const inspectNamedDoor=async(id:string)=>{
     const q=await state(),door=q.doors.find((x:any)=>x.id===id);if(!door){record({op:'named door HOLD source identity/geometry not applied',id});return false;}
-    if(!await go('hall',id==='Door_bath'?[-.75,3.75]:[-.75,3.05],.22)){record({op:'named door stance HOLD',id});return false;}
+    if(!await go('hall',id==='Door_bath'?[-.75,2.75]:[-.30,3.05],.16)){record({op:'named door stance HOLD',id});return false;}
     let before=(await state()).doors.find((x:any)=>x.id===id);await face(before.projection.position);await page.keyboard.press('e');await delay(1000);
     let after=(await state()).doors.find((x:any)=>x.id===id);record({op:'named door trusted E',id,before,after,evidence:await shot('named-door-'+id+'-changed')});
     if(before.open===after.open)return false;
@@ -58,7 +58,7 @@ try{
  };
  const inspectWardrobe=async(room:string)=>{const id='tb_'+room+'_wardrobe';const q=await state(),leaves=q.wardrobes.filter((x:any)=>x.id===id);if(!leaves.length){record({op:'wardrobe HOLD no source leaf',room});return;}
  for(const side of ['left','right']){let s=await state(),leaf=s.wardrobes.find((x:any)=>x.id===id&&x.side===side);if(!leaf?.projection)continue;const t=leaf.projection.position,origin=point(s);
- const preferred: XZ[]=room==='bed1'?[[-2,-1.15],[-2.15,side==='left'?-.95:-1.35],[-1.8,-1.45]]:[[.2,-2.55],[.4,-2.5],[0,-2.2]];const stances=[...preferred,...[.9,1.2,1.5,1.8].flatMap(r=>Array.from({length:16},(_,i)=>[t[0]+Math.cos(i*Math.PI/8)*r,t[2]+Math.sin(i*Math.PI/8)*r] as XZ))].filter(p=>roomAt(p)===room&&d(p,[t[0],t[2]])>=.8&&d(p,[t[0],t[2]])<2.3).sort((a,b)=>(preferred.includes(a)?preferred.indexOf(a)-10:d(origin,a))-(preferred.includes(b)?preferred.indexOf(b)-10:d(origin,b)));
+ const preferred: XZ[]=room==='bed1'?[[-2,-1.15],[-2.15,side==='left'?-.95:-1.35],[-1.8,-1.45]]:side==='left'?[[.5,-2.6],[.5,-2.7],[.6,-2.5]]:[[1.1,-2.4],[1.2,-2.4],[1,-2.5]];const stances=[...preferred,...[.9,1.2,1.5,1.8].flatMap(r=>Array.from({length:16},(_,i)=>[t[0]+Math.cos(i*Math.PI/8)*r,t[2]+Math.sin(i*Math.PI/8)*r] as XZ))].filter(p=>roomAt(p)===room&&d(p,[t[0],t[2]])>=.5&&d(p,[t[0],t[2]])<2.3).sort((a,b)=>(preferred.includes(a)?preferred.indexOf(a)-10:d(origin,a))-(preferred.includes(b)?preferred.indexOf(b)-10:d(origin,b)));
  let found=false,a:any=null,attempts=0;
  for(const p of stances.slice(0,40)){
   s=await state();if(!route(point(s),room,s,[],p,.14)||!await go(room,p,.14))continue;
@@ -73,7 +73,7 @@ try{
  const openedAt=point(await state());
  const probe=()=>page.evaluate(({id,side}:any)=>(window as any).__BH_STANDALONE_QA__?.probe(id,side),{id,side});
  let sight=await probe();
- const observeStances:XZ[]=room==='bed1'?[[-2.15,-1.15],[-1.85,-1.30],[-2.2,-1.45]]:[[.3,-2.5],[.1,-2.55],[0,-2.4]];
+ const observeStances:XZ[]=room==='bed1'?[[-2.15,-1.15],[-1.85,-1.30],[-2.2,-1.45]]:side==='left'?[[.5,-2.6],[.5,-2.7],[.6,-2.5]]:[[1.1,-2.4],[1.2,-2.4],[1.3,-2.4]];
  for(const p of observeStances){if(sight?.visible)break;const curr=await state();if(d(point(curr),p)<.15||!route(point(curr),room,curr,[],p,.13))continue;if(await go(room,p,.13))sight=await probe();}
  if(sight?.visible&&sight.hits?.[0]?.target){await face(sight.hits[0].target);record({op:'actual inside rail/hanger ray and screenshot',room,side,sight:await probe(),evidence:await shot('wardrobe-interior-'+room+'-'+side)});}
  else{if(a.interior)await face(a.interior);record({op:'interior observation HOLD no visible exact internal primitive',room,side,sight,evidence:await shot('wardrobe-interior-'+room+'-'+side)});}
@@ -144,13 +144,13 @@ try{
  }if(arrived&&room.startsWith('bed'))await inspectWardrobe(room);
  if(arrived&&room==='bed2'){
    let mirror=await page.evaluate(()=>(window as any).__BH_STANDALONE_QA__?.probe('tb_bed2_mirror'));
-   for(const p of [[.2,-2.55],[.5,-2.55],[.6,-2.65],[.1,-2.4]] as XZ[]){if(mirror?.visible)break;const curr=await state();if(route(point(curr),'bed2',curr,[],p,.14)&&await go('bed2',p,.14))mirror=await page.evaluate(()=>(window as any).__BH_STANDALONE_QA__?.probe('tb_bed2_mirror'));}
+   for(const p of [[0,-2.3],[.1,-2.4],[.3,-2.5],[.5,-2.6]] as XZ[]){if(mirror?.visible)break;const curr=await state();if(route(point(curr),'bed2',curr,[],p,.14)&&await go('bed2',p,.14))mirror=await page.evaluate(()=>(window as any).__BH_STANDALONE_QA__?.probe('tb_bed2_mirror'));}
    if(mirror?.target)await face(mirror.target);
    record({op:mirror?.visible?'actual mirror direct ray (visual review required)':'mirror visibility HOLD',mirror,evidence:await shot('bed2-mirror')});
  }
  if(arrived&&room==='bath'){
   const deep=await go('bath',[-2.05,3.65],.18);record({op:'actual deeper bathroom approach',arrived:deep,pose:(await state()).pose});
-  if(deep)for(const id of ['tb_shower','tb_vanity','tb_wc']){const sight=await page.evaluate((id)=>(window as any).__BH_STANDALONE_QA__?.probe(id),id);if(sight?.target)await face(sight.target);record({op:'actual bath fixture observation',id,sight,evidence:await shot('bath-fixture-'+id)});}
+  if(deep)for(const id of ['tb_shower','tb_vanity','tb_wc']){if(id==='tb_vanity'){const available=await go('bath',[-2.15,3.2],.16);record({op:'actual vanity-side standing approach',arrived:available,pose:(await state()).pose});}const sight=await page.evaluate((id:string)=>(window as any).__BH_STANDALONE_QA__?.probe(id),id);if(sight?.target)await face(sight.target);record({op:'actual bath fixture observation',id,sight,evidence:await shot('bath-fixture-'+id)});}
  }if(arrived&&room==='kitchen'){const s=await state();record({op:'physical kitchen interaction gating',preset:s.pose.preset,fridge:s.features.find((x:any)=>x.kind==='fridge'),openFridgeButton:await page.getByRole('button',{name:/Open fridge/}).count()});await inspectFridge();const dining=await page.evaluate(()=>(window as any).__BH_STANDALONE_QA__?.probe('tb_dining_table'));if(dining?.target)await face(dining.target);record({op:'actual dining donors and exact original duplicate visibility',dining:(await state()).dining,evidence:await shot('dining-clearance-actual')});}if(arrived&&room==='living')await inspectSeat();
  hall=await go('hall',[initial.pose.p[0],initial.pose.p[2]],.24);record({op:'reverse path to hall',from:room,arrived:hall});await save();}
  }else if(entry==='i_bed1'||entry==='i_bed2'){await inspectWardrobe(entry.slice(2));record({op:'direct room preset interaction only; not a round trip'});}

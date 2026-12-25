@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 export const SOURCE_HASH='986a4e20e59d8b77fb1a46622e89b164eca88141132433b4247c03c4b30a2ba6';
 export function instrumentStandaloneWalk(source){
  let s=source.replace(/\r\n/g,'\n');
- if(![SOURCE_HASH,'e2790b16c135105d6df07fa895b984e460aa04354047766feb906d21ef27a32a','75130b2236f55c3bd7f48965ebfe0095233dbc927bdbdad582c6459aa38a4844','c17295c4933a4836009276e94434543b9b11458c2d34dc00f81a71ad1f2d196d'].includes(createHash('sha256').update(s).digest('hex')))throw Error('Unexpected standalone viewer source hash; review QA anchors');
+ if(![SOURCE_HASH,'e2790b16c135105d6df07fa895b984e460aa04354047766feb906d21ef27a32a','75130b2236f55c3bd7f48965ebfe0095233dbc927bdbdad582c6459aa38a4844','c17295c4933a4836009276e94434543b9b11458c2d34dc00f81a71ad1f2d196d','f6c19e53d5ef5573a34afc49d61e59b179a4bbb93c2290c35a3f161a65cbbfa9'].includes(createHash('sha256').update(s).digest('hex')))throw Error('Unexpected standalone viewer source hash; review QA anchors');
  const r=(a,b)=>{if(s.split(a).length!==2)throw Error('Nonunique QA anchor '+a.slice(0,100));s=s.replace(a,b);};
  s="import {createStandaloneWalkObserver,type Pose as QaPose} from '../qa/standaloneWalkObserver';\n"+s;
  r('let flying = false;','let flying = false;\n      let qaObserver:ReturnType<typeof createStandaloneWalkObserver>=null;');
