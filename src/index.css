@@ -155,6 +155,26 @@ gmp-map-3d {
   }
 }
 
+/* Guidance-only seat toast; no transform utility on this exact text, so the
+ * existing measured mobile HUD can position it without translating offscreen. */
+.interior-seat-guidance-hint {
+  transform: translateX(-50%);
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 480px) {
+  [data-interior-hud-layout="true"] .interior-room-hint.interior-seat-guidance-hint {
+    left: max(.75rem, env(safe-area-inset-left, 0px));
+    transform: none;
+    translate: none;
+    max-width: max(7rem, calc(100% - 184px - 2.25rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 768px) and (orientation: landscape) and (max-height: 480px) {
+  [data-interior-hud-layout="true"] .interior-room-hint.interior-seat-guidance-hint {
+    max-width: calc(100% - 218px - 2.75rem);
+  }
+}
 /* Building clean view restore is a separate full-size touch target. */
 [data-building-hud-hidden="true"] .building-hud-restore {
  top:max(.5rem,env(safe-area-inset-top,0px));right:max(.5rem,env(safe-area-inset-right,0px));
