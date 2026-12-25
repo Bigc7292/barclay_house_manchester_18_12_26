@@ -114,3 +114,14 @@
 @media(min-width:768px) and (min-height:481px){
  [data-guided-gallery="true"] .exterior-view-dock{padding:.5rem;gap:.25rem}
 }
+/* Keep the brand and compact utility row disjoint, including 360px and safe-area widths. */
+@media(max-width:767px),(orientation:landscape) and (max-height:480px){
+ .gallery-header{gap:.25rem;}
+ .gallery-brand{min-width:0;flex:1 1 auto;}
+ .gallery-brand h1{white-space:normal;overflow-wrap:normal;}
+ .gallery-top-tools{flex:0 0 auto;min-width:0;}
+ .gallery-select{width:82px;max-width:82px;min-width:0;}
+ .gallery-select select{width:100%;max-width:100%;min-width:0;}
+ .gallery-options summary{padding-inline:.3rem;}
+}
+@media(max-width:370px){.gallery-select{width:74px;max-width:74px}.gallery-brand h1{font-size:.68rem}.gallery-options summary{padding-inline:.25rem}}
