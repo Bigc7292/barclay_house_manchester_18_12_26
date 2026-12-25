@@ -5,7 +5,7 @@ import path from 'node:path';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {createG13FridgeHandle,G13_FRIDGE_OPEN_RAD} from './g13FridgeReview';
-import {typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan,typicalWalkBoxes} from './typicalUnitInteractions';
+import {typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan,typicalSeatNearApproach,typicalWalkBoxes} from './typicalUnitInteractions';
 import {placementCollisionBox} from '../utils/walkCollision';
 import {MASTER_ASSET_CATALOG,TWOBED_FURNISHING_PLACEMENTS,type MasterAssetKey} from '../data/furnishingManifest';
 import { authoredWardrobeLeaves,availableWardrobeAngle } from './authoredWardrobe';
@@ -70,4 +70,25 @@ test('actual wardrobe donor pivots validated, static conservative typical boxes 
   const boxes=typicalWalkBoxes().filter(b=>b.id!==id).map(b=>{const min=b.minY??0,max=b.maxY??2.5,co=Math.cos(b.rotY??0),si=Math.sin(b.rotY??0);return new OBB(new THREE.Vector3(b.cx,(min+max)/2,b.cz),new THREE.Vector3(b.hx,(max-min)/2,b.hz),new THREE.Matrix3().set(co,0,si,0,1,0,-si,0,co));});
   for(const leaf of leaves){const a=availableWardrobeAngle(leaf,boxes,null);console.log(id,leaf.side,a*180/Math.PI);if(a>0){assert.ok(wardrobeSweepClear(leaf,a,boxes,null));setWardrobeAngle(leaf,a);assert.ok(wardrobeSweepClear(leaf,0,boxes,null));setWardrobeAngle(leaf,0);}assert.equal(leaf.angle,0);assert.ok(leaf.pivot.quaternion.equals(new THREE.Quaternion()));}
  }
+});
+
+test('exact actual narrow standalone lateral miss can choose a same-cushion reversible 12cm max standing correction',async()=>{
+ const {slot}=await donor('sofa_main','tb_sofa'),boxes=typicalWalkBoxes();
+ const from=[2.2360547850579677,1.5,-.9083469020549281] as const;
+ assert.equal(typicalSeatPlan(slot,from,boxes),null,'old direct strict guard must remain unchanged');
+ const rayClear=(a:readonly [number,number,number],b:readonly [number,number,number])=>{
+  const dir=new THREE.Vector3(b[0]-a[0],0,b[2]-a[2]),len=dir.length();if(len<1e-5)return true;
+  dir.normalize();const ray=new THREE.Raycaster();
+  for(const h of [.25,.75,1.25,1.58])for(const side of [-.22,0,.22]){
+   ray.set(new THREE.Vector3(a[0]-side*dir.z,h,a[2]+side*dir.x),dir);ray.far=len+(side===0?.38:.30);
+   if(ray.intersectObject(slot,true).length)return false;
+  }return true;
+ };
+ const result=typicalSeatNearApproach(slot,from,boxes,rayClear,()=>true);assert.ok(result);
+ const distance=Math.hypot(result.entry[0]-from[0],result.entry[2]-from[2]);assert.ok(distance>0&&distance<=.12);
+ assert.deepEqual(typicalSeatPlan(slot,result.entry,boxes),result.seat);
+ assert.ok(rayClear(from,result.entry)&&rayClear(result.entry,from));
+ assert.equal(typicalSeatNearApproach(slot,from,boxes,()=>false,()=>true),null);
+ assert.equal(typicalSeatNearApproach(slot,from,boxes,rayClear,()=>false),null);
+ for(const bad of [[.39,1.5,2.14],[3.4,1.55,-.08],[2.20,1.55,.15],[2.18,.8,-.90],[2.18303,1.55,-.90]] as const)assert.equal(typicalSeatNearApproach(slot,bad,boxes,rayClear,()=>true),null);
 });

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { sofaSeatLocalPose,seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPoint } from '../utils/g13Seat';
+import { sofaSeatLocalPose,seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,modernSeatLateralIntent,modernSeatApproachLaneClear,type SeatPoint } from '../utils/g13Seat';
 import {MASTER_ASSET_CATALOG,TWOBED_FURNISHING_PLACEMENTS} from '../data/furnishingManifest';
 import { circleBoxPenetration,placementCollisionBox,segmentCollisionBox,type WalkCollisionBox } from '../utils/walkCollision';
 import {G13_FRIDGE_OPEN_RAD,type G13Compartment,type G13FridgeHandle} from './g13FridgeReview';
@@ -50,6 +50,36 @@ export function typicalSeatPlan(slot:THREE.Group,from:SeatPoint,obstacles:readon
  const to=slot.localToWorld(new THREE.Vector3().fromArray(pose)).toArray(),remaining=obstacles.filter(o=>o.id!=='tb_sofa');
  if(!seatPathClear(from,to,remaining,0)||!seatPathClear(to,from,remaining,0)||seatSegmentExtraClearance(from,to,remaining,0)<SEAT_ARC_MIN_EXTRA_CLEARANCE_M)return null;
  if(!typicalSeatContact(slot,l,pose))return null;return to;
+}
+
+/** Narrow, same-cushion standing correction for the existing exact measured
+ * donor sofa. Never permission to seat outside the original contact guard.
+ * Actual runtime must supply full ordinary ray and existing contact checks;
+ * caller must animate the verified standing leg and reverse it on Stand.
+ * A far/behind/obstructed pose or direct valid seat has no near-intent plan. */
+export function typicalSeatNearApproach(slot:THREE.Group,from:SeatPoint,obstacles:readonly WalkCollisionBox[],ordinaryClear:(a:SeatPoint,b:SeatPoint)=>boolean,contactClear:(a:SeatPoint,b:SeatPoint)=>boolean):{entry:SeatPoint;seat:SeatPoint}|null{
+ if(!from.every(Number.isFinite)||Math.abs(from[1]-1.55)>.10||!obstacles.some(o=>o.id==='tb_sofa'))return null;
+ slot.updateWorldMatrix(true,true);
+ const bounds={xMin:-1.65726/2,xMax:1.65726/2,zMin:-.69394/2,zMax:.69394/2,yMax:.84};
+ const local=slot.worldToLocal(new THREE.Vector3().fromArray(from)).toArray(),intent=modernSeatLateralIntent(local,bounds);
+ if(!intent)return null;
+ const sign=Math.sign(intent[0]-local[0]),intended=slot.localToWorld(new THREE.Vector3().fromArray(intent)).toArray();
+ const candidates:{entry:SeatPoint;clear:number;distance:number}[]=[];
+ for(const dx of [.015,.02,.03,.05,.075,.10])for(const dz of [0,.015,.03,.05,.075,.10]){
+  const distance=Math.hypot(dx,dz);if(distance>.12)continue;
+  const l:SeatPoint=[local[0]+sign*dx,local[1],local[2]+dz],entry=slot.localToWorld(new THREE.Vector3().fromArray(l)).toArray();
+  const strict=sofaSeatLocalPose(l,bounds);if(!strict||strict.some((v,i)=>Math.abs(v-intent[i])>.005))continue;
+  const clear=seatSegmentExtraClearance(entry,entry,obstacles,0);if(clear<SEAT_ARC_MIN_EXTRA_CLEARANCE_M)continue;
+  candidates.push({entry,clear,distance});
+ }
+ candidates.sort((a,b)=>a.distance-b.distance||b.clear-a.clear);
+ // Exact world ray and actual upholstery contact checks only after cheap
+ // source clearance ranking; bounded first valid shortest correction.
+ for(const {entry} of candidates.slice(0,16)){
+  if(!modernSeatApproachLaneClear(from,entry,obstacles,0,ordinaryClear))continue;
+  const seat=typicalSeatPlan(slot,entry,obstacles);if(!seat||seat.some((v,i)=>Math.abs(v-intended[i])>.005)||!contactClear(entry,seat))continue;
+  return {entry,seat};
+ }return null;
 }
 
 /** Exact existing typical walking volumes, extracted unchanged for repeatable fixture QA. */
