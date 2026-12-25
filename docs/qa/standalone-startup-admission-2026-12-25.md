@@ -22,3 +22,22 @@ Only three explicit **noncollidable** artwork source IDs (`tb_art_living`, `tb_b
 ## CPU tests
 
 `src/utils/standaloneStartupReview.test.ts`: opt-in/rollback, exact source ID allowlist and immediate-art-fallback contract, two-frame and one-job-per-frame scheduling/cancellation, terminal progress de-duplication and source ordering. TypeScript and sparse Vite code build required. Existing unrelated `lowerGfInitRenderGate.test.ts` source-regex test is stale on base main (`if(!runtimePointSession)setReady(true)` already replaces unconditional line); do not modify LowerGF tests in this standalone lane.
+
+## Native paired follow-up — HOLD (actual browser)
+
+Same production-code build at `f511e9eb0ddc7399c65298255c71dc8d1f4472fc`, Chromium D3D11 headless 1280×720 fresh contexts, private localhost, direct Guided Gallery-default standalone overview. Candidate first, stock second. Network local-only. No source camera assignment. This is not a fully settled matched A/B, not a public deployment or mobile test.
+
+| Observation | Opt-in candidate | Stock rollback |
+|---|---:|---:|
+| DOM-ready observed | 12.645 s, 4 local pending | 11.957 s, 4 local pending |
+| First actual populated dollhouse screenshot (upper bound) | 13.631 s, visible shell and fallback furnishings, progress 1/58 | 25.577 s, some model donors already visible |
+| First real Orbit attempt | Canvas bounding-box read timed out at 5 s during a long task; no accepted camera motion | Trusted drag completed after 2.600 s; actual rotated dollhouse screenshot at 47.445 s |
+| Walk | Not reached | Trusted click dispatched; URL switched to `preset=i_living&walk=1`, click completion timed out at 10 s; no native Walk frame/return proof |
+| Maximum observed long task / RAF gap | 9.043 s / 9.067 s | 24.480 s / 24.500 s |
+| Total long-task time before bounded stop | 19.868 s (8 entries; incomplete lane) | 51.430 s (18 entries; longer lane) |
+| Bounded actual elapsed | 23.163 s | 58.918 s |
+| Local completed requests / pending | 58 / 3 | 128 / 1 |
+
+No same-origin HTTP error or request failure recorded on either lane; one blocked external console-resource error each. Candidate pending exact paths: `potted_plant_01.bin`, `dining-chair.glb`, `Chandelier_01_1k.gltf`; stock pending `vanity-basin.glb`. No complete settled image, physical Walk return, or TV operation captured. Candidate earlier first populated screenshot does **not** prove earlier usable controls, equivalent quality, or reduced settled loading; differing lane duration makes aggregate long-task totals non-comparable. Remain opt-in only; prioritize actual main-thread/render attribution and repeat with relaxed observation timeout (not relaxed interaction acceptance) when GPU is available. Presentation semantics unchanged.
+
+Evidence retained privately: candidate ledger SHA256 `8c71cf0af0ae2437de9604e11e63c49b4455698dbdca313b94fa36cbb58ddbb8`, initial PNG `ef3ed9e4febb5e14f87534393f0a4e6b69319217ec683de232c9318fb2edc4e6`; stock ledger `0ad62b1be9241e1a7ff86f33fc5e71cd010cb35ade832e39d930e2b08e64401d`, initial PNG `d6cf0d7d1d0c17583badacfd045987fc866cb6cb2cfa7bcb27765549e7cef2e2`, rotated PNG `b5787efcacda654a2a6fef3cd987bed84e89964f27d10ac19159872ad4ff8ad4`. Both fresh browser contexts and dedicated private server closed at completion.
