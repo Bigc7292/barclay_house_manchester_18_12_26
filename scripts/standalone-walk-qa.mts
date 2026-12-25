@@ -59,7 +59,14 @@ try{
  if(entry==='i_hall'||entry==='interior'){
  let hall=roomAt(point(initial))==='hall'||await go('hall');record({op:'hall origin',pass:hall});if(hall)await controls();
  for(const room of targetList){if(!TWO_BED_ROOMS.some(r=>r.id===room)||room==='hall')continue;if(!hall){record({op:'room unverified, hall return failed',room});continue;}
- const arrived=await go(room);record({op:'room verdict',room,arrived});if(arrived&&room.startsWith('bed'))await inspectWardrobe(room);
+ const arrived=await go(room);record({op:'room verdict',room,arrived});
+ if(!arrived&&(room==='bed2'||room==='kitchen')){
+  // Actual source-derived frontier, not a candidate path/room PASS. Approach only
+  // with real movement, then use a bounded native key and retain actual block IDs.
+  const stance:XZ=room==='bed2'?[.04,-.65]:[1.10,2.40],target:XZ=room==='bed2'?[.04,-1.10]:[1.15,2.65];
+  if(await go('living',stance,.20)){const before=await state();await face([target[0],before.pose.p[1],target[1]]);await pulse('w',180);const after=await state();record({op:'actual native frontier diagnostic (not room pass)',room,stance,target,before:before.pose,after:after.pose,travel:d(point(before),point(after)),evidence:await shot('frontier-'+room+'-'+now())});}
+  else record({op:'frontier stance HOLD',room,stance});
+ }if(arrived&&room.startsWith('bed'))await inspectWardrobe(room);
  if(arrived&&room==='kitchen'){const s=await state();record({op:'physical kitchen interaction gating',preset:s.pose.preset,fridge:s.features.find((x:any)=>x.kind==='fridge'),openFridgeButton:await page.getByRole('button',{name:/Open fridge/}).count()});}
  hall=await go('hall');record({op:'reverse path to hall',from:room,arrived:hall});await save();}
  }else if(entry==='i_bed1'||entry==='i_bed2'){await inspectWardrobe(entry.slice(2));record({op:'direct room preset interaction only; not a round trip'});}
