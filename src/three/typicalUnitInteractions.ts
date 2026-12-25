@@ -4,11 +4,18 @@ import {MASTER_ASSET_CATALOG,TWOBED_FURNISHING_PLACEMENTS} from '../data/furnish
 import { circleBoxPenetration,placementCollisionBox,segmentCollisionBox,type WalkCollisionBox } from '../utils/walkCollision';
 import {G13_FRIDGE_OPEN_RAD,type G13Compartment,type G13FridgeHandle} from './g13FridgeReview';
 import {sharedUnitInteractionsRequested} from '../utils/sharedUnitInteractions';
+import {seatObstacleSnapshot} from '../utils/g13SeatBroadphase';
+import {loungeStandingLegClear} from '../utils/loungeSeatApproach';
 export function typicalUnitInteractionsRequested(search:string){
  // App mounts this viewer only for the typical interior, including navigation
  // before the URL serialization effect updates space. Use the same release
  // switch as Lower GF so no renderer rebuild is triggered by a stale route.
  return sharedUnitInteractionsRequested(search);
+}
+/** Isolated review until actual browser seating and Standing are confirmed. */
+export function typicalSeatJumpRequested(search:string){
+ const values=new URLSearchParams(search).getAll('typicalSeatJumpReview');
+ return typicalUnitInteractionsRequested(search)&&values.length===1&&values[0]==='1'&&search.replace(/^\?/,'').split('&').includes('typicalSeatJumpReview=1');
 }
 /** A conservative SAT between the moving leaf world AABB and the existing
  * oriented furniture/wall footprint. Include vertical overlap and 5mm margin. */
@@ -42,14 +49,48 @@ export function typicalSeatContact(slot:THREE.Group,from:SeatPoint,to:SeatPoint)
  for(let i=0;i<=steps;i++){const t=i/steps,h=height(from[0]+t*(to[0]-from[0]),from[2]+t*(to[2]-from[2]));if(h!==undefined&&h>.56)return false;}
  const h=height(to[0],to[2]);return h!==undefined&&h>.30&&h<.50;
 }
+const typicalSeatBounds={xMin:-1.65726/2,xMax:1.65726/2,zMin:-.69394/2,zMax:.69394/2,yMax:.84};
 export function typicalSeatPlan(slot:THREE.Group,from:SeatPoint,obstacles:readonly WalkCollisionBox[]){
  if(!from.every(Number.isFinite)||Math.abs(from[1]-1.55)>.10)return null;
  slot.updateWorldMatrix(true,true);const l=slot.worldToLocal(new THREE.Vector3().fromArray(from)).toArray();
- const b={xMin:-1.65726/2,xMax:1.65726/2,zMin:-.69394/2,zMax:.69394/2,yMax:.84};const pose=sofaSeatLocalPose(l,b);
+ const pose=sofaSeatLocalPose(l,typicalSeatBounds);
  if(!pose||obstacles.some(o=>circleBoxPenetration(from[0],from[2],.34,o)>.0001))return null;
  const to=slot.localToWorld(new THREE.Vector3().fromArray(pose)).toArray(),remaining=obstacles.filter(o=>o.id!=='tb_sofa');
  if(!seatPathClear(from,to,remaining,0)||!seatPathClear(to,from,remaining,0)||seatSegmentExtraClearance(from,to,remaining,0)<SEAT_ARC_MIN_EXTRA_CLEARANCE_M)return null;
  if(!typicalSeatContact(slot,l,pose))return null;return to;
+}
+
+/** Explicit viewpoint navigation, never ordinary Sit or Walk. Try the measured
+ * sofa's front standing envelope with a full .34m body, existing strict contact
+ * and actual walker rays, and a reversible nearby ordinary exit. No contact
+ * sweep bypass or geometry changes. A null result leaves the camera untouched. */
+export function typicalSeatJumpPlan(slot:THREE.Group,from:SeatPoint,obstacles:readonly WalkCollisionBox[],contactClear:(a:SeatPoint,b:SeatPoint)=>boolean,ordinaryClear:(a:SeatPoint,b:SeatPoint)=>boolean):{entry:SeatPoint;seat:SeatPoint}|null{
+ if(!from.every(Number.isFinite)||Math.abs(from[1]-1.55)>.10||!obstacles.some(o=>o.id==='tb_sofa'))return null;
+ slot.updateWorldMatrix(true,true);
+ const local=slot.worldToLocal(new THREE.Vector3().fromArray(from)).toArray(),b=typicalSeatBounds;
+ if(Math.hypot(local[0],local[2]-b.zMax)>5)return null;
+ const remaining=obstacles.filter(o=>o.id!=='tb_sofa'),stand=seatObstacleSnapshot(obstacles,0),contact=seatObstacleSnapshot(remaining,0);
+ const candidates:{entry:SeatPoint;seat:SeatPoint;clear:number;distance:number}[]=[];
+ for(let i=0;i<=32;i++)for(let k=0;k<=20;k++){
+  const lp:SeatPoint=[b.xMin+(b.xMax-b.xMin)*i/32,1.55,b.zMax+.35+k*.025];
+  const sp=sofaSeatLocalPose(lp,b);if(!sp)continue;
+  const entry=slot.localToWorld(new THREE.Vector3().fromArray(lp)).toArray(),seat=slot.localToWorld(new THREE.Vector3().fromArray(sp)).toArray();
+  const clear=seatSegmentExtraClearance(entry,entry,obstacles,0,stand);
+  if(clear<SEAT_ARC_MIN_EXTRA_CLEARANCE_M||!seatPathClear(entry,seat,remaining,0,contact)||!seatPathClear(seat,entry,remaining,0,contact)||seatSegmentExtraClearance(entry,seat,remaining,0,contact)<SEAT_ARC_MIN_EXTRA_CLEARANCE_M)continue;
+  candidates.push({entry,seat,clear,distance:Math.hypot(entry[0]-from[0],entry[2]-from[2])});
+ }
+ candidates.sort((a,b)=>b.clear-a.clear||a.distance-b.distance);
+ for(const {entry,seat} of candidates.slice(0,24)){
+  // Reuse the exact old strict sofa contact guard, not inferred upholstery.
+  if(!contactClear(entry,seat))continue;
+  const verified=typicalSeatPlan(slot,entry,obstacles);
+  if(!verified||verified.some((v,i)=>Math.abs(v-seat[i])>1e-6))continue;
+  for(const len of [.22,.32])for(let i=0;i<8;i++){
+   const q:SeatPoint=[entry[0]+Math.cos(i*Math.PI/4)*len,entry[1],entry[2]+Math.sin(i*Math.PI/4)*len];
+   if(loungeStandingLegClear(entry,q,obstacles,0,ordinaryClear,()=>0,stand))return {entry,seat};
+  }
+ }
+ return null;
 }
 
 /** Exact existing typical walking volumes, extracted unchanged for repeatable fixture QA. */

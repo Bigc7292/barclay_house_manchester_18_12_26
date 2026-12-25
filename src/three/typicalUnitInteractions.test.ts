@@ -5,8 +5,9 @@ import path from 'node:path';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {createG13FridgeHandle,G13_FRIDGE_OPEN_RAD} from './g13FridgeReview';
-import {typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan,typicalWalkBoxes} from './typicalUnitInteractions';
-import {placementCollisionBox} from '../utils/walkCollision';
+import {typicalUnitInteractionsRequested,typicalFridgeSweepBlockers,typicalFridgeWalkBoxes,typicalSeatPlan,typicalSeatJumpPlan,typicalSeatJumpRequested,typicalWalkBoxes} from './typicalUnitInteractions';
+import {placementCollisionBox,circleBoxPenetration,walkMoveBlocked} from '../utils/walkCollision';
+import {seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M} from '../utils/g13Seat';
 import {MASTER_ASSET_CATALOG,TWOBED_FURNISHING_PLACEMENTS,type MasterAssetKey} from '../data/furnishingManifest';
 import { authoredWardrobeLeaves,availableWardrobeAngle } from './authoredWardrobe';
 import { wardrobeSweepClear,setWardrobeAngle } from './g13Wardrobe';
@@ -70,4 +71,26 @@ test('actual wardrobe donor pivots validated, static conservative typical boxes 
   const boxes=typicalWalkBoxes().filter(b=>b.id!==id).map(b=>{const min=b.minY??0,max=b.maxY??2.5,co=Math.cos(b.rotY??0),si=Math.sin(b.rotY??0);return new OBB(new THREE.Vector3(b.cx,(min+max)/2,b.cz),new THREE.Vector3(b.hx,(max-min)/2,b.hz),new THREE.Matrix3().set(co,0,si,0,1,0,-si,0,co));});
   for(const leaf of leaves){const a=availableWardrobeAngle(leaf,boxes,null);console.log(id,leaf.side,a*180/Math.PI);if(a>0){assert.ok(wardrobeSweepClear(leaf,a,boxes,null));setWardrobeAngle(leaf,a);assert.ok(wardrobeSweepClear(leaf,0,boxes,null));setWardrobeAngle(leaf,0);}assert.equal(leaf.angle,0);assert.ok(leaf.pivot.quaternion.equals(new THREE.Quaternion()));}
  }
+});
+
+test('typical jump is strict opt-in and disables with shared feature rollback',()=>{
+ assert.equal(typicalSeatJumpRequested('?space=interior&typicalSeatJumpReview=1'),true);
+ for(const search of ['', '?typicalSeatJumpReview=0','?typicalSeatJumpReview=%31','?typicalSeatJumpReview=1&typicalSeatJumpReview=1','?typicalSeatJumpReview=1&unitInteractionsReview=0'])assert.equal(typicalSeatJumpRequested(search),false);
+});
+test('explicit typical sofa Jump & sit: original lounge preset cannot Sit directly; measured donor supports a checked landing, strict contact and escape, blocked rays fail closed',async()=>{
+ const sofa=await donor('sofa_main','tb_sofa'),boxes=typicalWalkBoxes().map(b=>b.id==='tb_sofa'?sofa.box:b);
+ const start=[.39,1.5,2.14] as const;
+ assert.equal(typicalSeatPlan(sofa.slot,start,boxes),null,'ordinary Sit remains strict');
+ let checks=0,exitChecks=0;
+ const startMs=performance.now(),result=typicalSeatJumpPlan(sofa.slot,start,boxes,()=>{checks++;return true;},(a,b)=>{exitChecks++;return !walkMoveBlocked(a[0],a[2],b[0]-a[0],b[2]-a[2],boxes,.34,0);});
+ assert.ok(result,'exact donor and authored obstacle fixture yield a destination');
+ assert.deepEqual(typicalSeatPlan(sofa.slot,result.entry,boxes),result.seat);
+ assert.ok(boxes.every(b=>circleBoxPenetration(result.entry[0],result.entry[2],.34,b)<=0));
+ assert.ok(seatSegmentExtraClearance(result.entry,result.entry,boxes,0)>=SEAT_ARC_MIN_EXTRA_CLEARANCE_M);
+ assert.ok(checks>0&&exitChecks>=2);console.log('typical explicit jump fixture',result,'planner ms',performance.now()-startMs,'contact attempts',checks,'escape ray callback count',exitChecks);
+ assert.equal(typicalSeatJumpPlan(sofa.slot,start,boxes,()=>false,()=>true),null,'contact ray rejection');
+ assert.equal(typicalSeatJumpPlan(sofa.slot,start,boxes,()=>true,()=>false),null,'ordinary exit ray rejection');
+ assert.equal(typicalSeatJumpPlan(sofa.slot,[50,1.55,50],boxes,()=>true,()=>true),null);
+ assert.equal(typicalSeatJumpPlan(sofa.slot,[.39,.9,2.14],boxes,()=>true,()=>true),null);
+ assert.equal(typicalSeatJumpPlan(sofa.slot,start,[...boxes,{id:'blocked-lounge',cx:2.2,cz:-.55,hx:2,hz:2}],()=>true,()=>true),null);
 });
