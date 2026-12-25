@@ -141,6 +141,7 @@ export function buildLowerGfScene(options: {
   g12KitchenDiningReview?: boolean;
   g12PlantNookReview?: boolean;
   onUnitFridgeReady?: (unit:LowerGfInteractionUnit) => void;
+  onUnitTvReady?: (unit:LowerGfInteractionUnit) => void;
   onUnitWardrobeReady?: (id:string)=>void;
   g13ShowerReview?: boolean;
 }): LowerGfSceneResources {
@@ -178,6 +179,7 @@ export function buildLowerGfScene(options: {
     g12KitchenDiningReview=false,
     g12PlantNookReview=false,
     onUnitFridgeReady,
+    onUnitTvReady,
     onUnitWardrobeReady,
     g13ShowerReview = false,
   } = options;
@@ -2943,6 +2945,7 @@ export function buildLowerGfScene(options: {
                       };
                       applyTvChannelState(tvHandle, 'off');
                       tvHandles.push(tvHandle);
+                      onUnitTvReady?.(unitKey);
                     }
                     interactiveMeshes.push(propSlot);
                   } else if (dp.assetKey === 'bedside_lamp') {

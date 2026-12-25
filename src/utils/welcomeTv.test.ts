@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWelcomeTv,welcomeTvRequested,welcomeTvReleased,WELCOME_TRACK_URL,insideWelcomeRoom, type WelcomeTvState} from './welcomeTv';
+import {createWelcomeTv,welcomeTvRequested,welcomeTvReleased,welcomeTvAvailability,WELCOME_TRACK_URL,insideWelcomeRoom, type WelcomeTvState} from './welcomeTv';
 import {INTERIOR_PRESETS} from '../data/barclayGeo';
 import {LOWER_GF_ROOMS,LOWER_GF_PRESETS} from '../data/lowerGfPlan';
 import {TWO_BED_ROOMS} from '../data/twoBedPlan';
@@ -26,3 +26,10 @@ test('screen texture lazy on first actual welcome state only; same cached canvas
 
 
 test('candidate defaults on, zero or malformed/duplicate query retains exact legacy',()=>{for(const s of ['','?space=interior','?welcomeTvReview=1'])assert.ok(welcomeTvReleased(s));for(const s of ['?welcomeTvReview=0','?welcomeTvReview=','?welcomeTvReview=2','?welcomeTvReview=1&welcomeTvReview=1','?welcomeTvReview=1&welcomeTvReview=0'])assert.ok(!welcomeTvReleased(s))});
+
+test('native owner readiness prevents accidental cross-unit availability and no owner select room',()=>{
+ const ready:Record<string,boolean>={g13:true,g12:false,g11:false,twobed:false};
+ for(const id of ['g13','g12','g11','twobed']){assert.equal(welcomeTvAvailability(true,ready[id]).disabled,id!=='g13');assert.equal(welcomeTvAvailability(false,ready[id]).disabled,false)}
+ assert.deepEqual(welcomeTvAvailability(true,false,false),{disabled:true,label:'Select room'});
+ ready.g12=true;assert.deepEqual(welcomeTvAvailability(true,ready.g12),{disabled:false,label:undefined});assert.deepEqual(welcomeTvAvailability(true,ready.g11),{disabled:true,label:'Loading'});
+});

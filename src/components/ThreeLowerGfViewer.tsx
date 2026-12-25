@@ -8,7 +8,7 @@ import {g12WardrobeBodyObbReleased,g12WardrobeBodyWalkBox} from '../utils/g12War
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
 import {createLowerGfRuntimePointSession} from '../three/lowerGfRuntimePointSession';
 import {resolveLowerGfRendererRelease} from '../three/lowerGfRendererReleasePolicy';
-import {sharedUnitInteractionsRequested,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
+import {sharedUnitInteractionsRequested,lowerGfInteractionUnit,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
 import { g13SculptedSofaRequested, g13SoftPickColliders, g13SoftSofaRequested, isG13SoftVisual } from '../three/g13SoftSofa';
@@ -28,7 +28,7 @@ import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
 import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
 import { g13ShowerRequested } from '../three/g13ShowerReview';
 import { createLocalTvAudio, localTvAudioRequested, type LocalAudioState } from '../utils/localTvAudio';
-import {createWelcomeTv,welcomeTvReleased,insideWelcomeRoom} from '../utils/welcomeTv';
+import {createWelcomeTv,welcomeTvReleased,insideWelcomeRoom,welcomeTvAvailability} from '../utils/welcomeTv';
 import {LOWER_GF_ROOMS} from '../data/lowerGfPlan';
 import { chooseModernSeatAutoApproach, chooseModernSeatContactArc, g13SeatRequested, modernSeatApproachLaneClear, modernSeatLateralIntent, seatContactSegmentClear, seatPathClear, seatSegmentExtraClearance, SEAT_ARC_MIN_EXTRA_CLEARANCE_M, sofaSeatLocalPose, type SeatContactBounds, type SeatPhase } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -158,6 +158,10 @@ export function ThreeLowerGfViewer({
   const [audioState, setAudioState] = useState<LocalAudioState>('empty');
   const welcomeTvEnabled=welcomeTvReleased(typeof window==='undefined'?'':window.location.search);
   const [welcomeSelected,setWelcomeSelected]=useState(false);
+  const [welcomeTvReadyByUnit,setWelcomeTvReadyByUnit]=useState<Partial<Record<LowerGfInteractionUnit,boolean>>>({});
+  const welcomeUiUnit=lowerGfInteractionUnit(activePreset);
+  const welcomeUiReady=!!(welcomeUiUnit&&welcomeTvReadyByUnit[welcomeUiUnit]);
+  const welcomeAvailability=welcomeTvAvailability(welcomeTvEnabled,welcomeUiReady,!!welcomeUiUnit);
   const localAudioEnabled = localTvAudioRequested(typeof window === 'undefined' ? '' : window.location.search)||releasedInteriorFeature(window.location.search,'g13Audio');
   const wardrobeEnabled = g13WardrobeRequested(typeof window === 'undefined' ? '' : window.location.search, activePreset)||releasedG13Room(window.location.search,'g13WardrobeReview',activePreset);
   const [wardrobeAvailable,setWardrobeAvailable]=useState(false);
@@ -272,7 +276,7 @@ export function ThreeLowerGfViewer({
     const host = containerRef.current;
     if (!host) return;
 
-    setReady(false);
+    setReady(false);if(welcomeTvEnabled){setWelcomeTvReadyByUnit({});setWelcomeSelected(false);}
     setSeatPhase('standing');
     setAudioState('empty');
     setFridgeReadyByUnit({});setFridgeOpenByUnit({});
@@ -510,6 +514,7 @@ export function ThreeLowerGfViewer({
       g12DiningPassageReview:sharedInteractions&&g12DiningPassageReleased(rendererReleaseSearch??window.location.search),
       g12KitchenDiningReview:sharedInteractions&&g12DiningPassageReleased(rendererReleaseSearch??window.location.search)&&g12KitchenDiningReleased(rendererReleaseSearch??window.location.search),
       g12PlantNookReview:g12PlantNookReleased(rendererReleaseSearch??window.location.search),
+      ...(welcomeTvEnabled?{onUnitTvReady:(unit:LowerGfInteractionUnit)=>{if(!disposed)setWelcomeTvReadyByUnit(old=>old[unit]?old:{...old,[unit]:true})}}:{}),
       onUnitFridgeReady:unit=>setFridgeReadyByUnit(old=>({...old,[unit]:true})),
       onUnitWardrobeReady:id=>setSharedWardrobesReady(old=>({...old,[id]:true})),
       g13ShowerReview: g13ShowerRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13ShowerReview'),
@@ -1168,7 +1173,7 @@ export function ThreeLowerGfViewer({
           ? resources.curtainHandles
           : resources.curtainHandles.filter((c) => c.unitId === activeUnit);
 
-      setTvChannel(tvs[0]?.channel ?? resources.tvHandles[0]?.channel ?? 'off');
+      setTvChannel(welcomeTvEnabled?(tvs[0]?.channel??'off'):(tvs[0]?.channel ?? resources.tvHandles[0]?.channel ?? 'off'));
       setLampsOn(lamps.some((l) => l.on));
       setMainLightsOn(currentMainLightsOn);
       setCurtainsOpen(curtains.length ? curtains.some((c) => c.open) : true);
@@ -1356,11 +1361,11 @@ export function ThreeLowerGfViewer({
         if(handle){toggleFridge(resolved.compartment??handle.compartmentAt(resolved.point),resolved.unitId);return true;}
       }
       if (resolved.kind === 'tv') {
-        const tv =
-          resources.tvHandles.find((t) => t.id === resolved.interactiveId) ??
-          resources.tvHandles[0];
+        const exactTv=resources.tvHandles.find(t=>t.id===resolved.interactiveId);
+        if(welcome){const tv=exactTv??resources.tvHandles.find(t=>resolved.interactiveId===t.unitId+'_tv'&&t.id.startsWith(resolved.interactiveId+'_prop_'));if(!tv){showHint('TV is still loading. Try again when available.');return true}toggleWelcome(tv.unitId);return true;}
+        const tv=exactTv??resources.tvHandles[0];
         if (tv) {
-          if(welcome){toggleWelcome(tv.unitId);return true;}
+
           if (useLocalTv() && tv.unitId === lowerGfLoungeUnit(currentPreset)) { toggleLocalTvAudio(); return true; }
           const nextCh = nextTvChannel(tv.channel);
           applyTvChannelState(tv, nextCh);
@@ -2305,7 +2310,7 @@ export function ThreeLowerGfViewer({
             type="button"
             onClick={() => {
               setWebglError(null);
-              setReady(false);
+              setReady(false);if(welcomeTvEnabled){setWelcomeTvReadyByUnit({});setWelcomeSelected(false);}
               setRetryNonce((n) => n + 1);
             }}
             className="mt-4 border border-amber-500/60 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:bg-amber-500/25"
@@ -2428,6 +2433,8 @@ export function ThreeLowerGfViewer({
           onToggleMainLights={() => sceneApiRef.current?.toggleMainLights()}
           onToggleCurtains={() => sceneApiRef.current?.toggleCurtains()}
           tvWelcomeMode={welcomeTvEnabled}
+          tvDisabled={welcomeAvailability.disabled}
+          tvUnavailableLabel={welcomeAvailability.label}
           tvLocalAudioLabel={welcomeTvEnabled?(tvChannel==='welcome'?(audioState==='playing'?'Music On':audioState==='starting'?'Starting...':audioState==='error'?'On · Audio unavailable':'On'):'Off'):localAudioEnabled && walkMode && (activePreset === 'g13_lounge'||(sharedInteractions&&!!lowerGfLoungeUnit(activePreset)))
             ? audioState === 'playing' ? 'Music On' : audioState === 'starting' ? 'Starting...' : 'Music Off'
             : undefined}

@@ -13,6 +13,8 @@ interface RoomInteractiveControlsProps {
   extraControl?: ReactNode;
   tvLocalAudioLabel?: string;
   tvWelcomeMode?: boolean;
+  tvDisabled?: boolean;
+  tvUnavailableLabel?: string;
   lampsOn: boolean;
   mainLightsOn: boolean;
   curtainsOpen: boolean;
@@ -28,6 +30,8 @@ export function RoomInteractiveControls({
   extraControl,
   tvLocalAudioLabel,
   tvWelcomeMode=false,
+  tvDisabled=false,
+  tvUnavailableLabel,
   lampsOn,
   mainLightsOn,
   curtainsOpen,
@@ -59,7 +63,7 @@ export function RoomInteractiveControls({
     return ()=>{observer.disconnect();window.removeEventListener('resize',update);reset();};
   },[hudCollapsible]);
   const tvActive = tvChannel !== 'off';
-  const tvShort = tvLocalAudioLabel ?? TV_CHANNEL_SHORT_LABELS[tvChannel];
+  const tvShort = tvUnavailableLabel ?? tvLocalAudioLabel ?? TV_CHANNEL_SHORT_LABELS[tvChannel];
 
   return (
     <div ref={roomPanelRef} className="pointer-events-none absolute top-3 left-3 z-20 max-w-[calc(100vw-1.5rem)] sm:top-4 sm:left-5">
@@ -76,8 +80,10 @@ export function RoomInteractiveControls({
         <button
           type="button"
           onClick={onCycleTv}
-          title={tvWelcomeMode ? "Turn the Welcome TV on or off (original track or chosen local audio)" : tvLocalAudioLabel ? "Start or stop selected local TV audio" : "Turn TV on or switch channels (or click any TV in 3D)"}
-          className={`flex items-center justify-center gap-1 border px-1.5 py-1 text-[10px] font-medium transition sm:px-2 sm:text-[11px] ${
+          disabled={tvDisabled}
+          aria-busy={tvUnavailableLabel==='Loading'||undefined}
+          title={tvDisabled ? (tvUnavailableLabel==="Loading"?"TV is loading; turn it on when available":"Select an apartment with a TV") : tvWelcomeMode ? "Turn the Welcome TV on or off (original track or chosen local audio)" : tvLocalAudioLabel ? "Start or stop selected local TV audio" : "Turn TV on or switch channels (or click any TV in 3D)"}
+          className={`flex items-center justify-center gap-1 border px-1.5 py-1 text-[10px] font-medium transition sm:px-2 sm:text-[11px] disabled:opacity-50 disabled:cursor-not-allowed ${
             tvActive
               ? 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200'
               : 'border-zinc-700 bg-zinc-950/90 text-zinc-300 hover:border-cyan-400/60 hover:text-white'

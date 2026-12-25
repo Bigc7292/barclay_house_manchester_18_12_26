@@ -5,7 +5,7 @@ import { wardrobeMeshObstacle,wardrobeSweepClear,setWardrobeAngle,createWardrobe
 import { OBB } from 'three/examples/jsm/math/OBB.js';
 import { createG13FridgeHandle,type G13FridgeHandle,type G13Compartment } from '../three/g13FridgeReview';
 import { createLocalTvAudio,type LocalAudioState } from '../utils/localTvAudio';
-import {createWelcomeTv,welcomeTvReleased,insideWelcomeRoom} from '../utils/welcomeTv';
+import {createWelcomeTv,welcomeTvReleased,insideWelcomeRoom,welcomeTvAvailability} from '../utils/welcomeTv';
 import {TWO_BED_ROOMS} from '../data/twoBedPlan';
 import { seatPathClear,seatSegmentExtraClearance,SEAT_ARC_MIN_EXTRA_CLEARANCE_M,type SeatPhase,type SeatPoint } from '../utils/g13Seat';
 import { createSceneTapTracker } from '../three/sceneTap';
@@ -146,6 +146,8 @@ export function ThreeBarclayViewer({
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
   const welcomeTvEnabled=welcomeTvReleased(typeof window==='undefined'?'':window.location.search);
   const [welcomeSelected,setWelcomeSelected]=useState(false);
+  const [welcomeTvReady,setWelcomeTvReady]=useState(false);
+  const welcomeAvailability=welcomeTvAvailability(welcomeTvEnabled,welcomeTvReady);
   const unitInteractionsEnabled=typicalUnitInteractionsRequested(typeof window==='undefined'?'':window.location.search);
   const [fridgeAvailable,setFridgeAvailable]=useState<readonly G13Compartment[]>([]);
   const [fridgeState,setFridgeState]=useState({fridge:false,freezer:false});
@@ -233,7 +235,7 @@ export function ThreeBarclayViewer({
   } | null>(null);
 
   useEffect(() => {
-    const host = containerRef.current;
+    const host = containerRef.current;if(welcomeTvEnabled){setWelcomeTvReady(false);setWelcomeSelected(false);}
     if (!host) return;
 
     let disposed = false;
@@ -1123,7 +1125,7 @@ export function ThreeBarclayViewer({
                   channel: 'off',
                 };
                 applyTvChannelState(tvHandle, 'off');
-                tvHandles.push(tvHandle);
+                tvHandles.push(tvHandle);if(welcomeTvEnabled&&!disposed)setWelcomeTvReady(true);
               }
               interactiveMeshes.push(loadedSlot);
             } else if (
@@ -2452,6 +2454,8 @@ export function ThreeBarclayViewer({
           hudCollapsible={hudControlsEnabled}
           tvChannel={tvChannel}
           tvWelcomeMode={welcomeTvEnabled}
+          tvDisabled={welcomeAvailability.disabled}
+          tvUnavailableLabel={welcomeAvailability.label}
           tvLocalAudioLabel={welcomeTvEnabled?(tvChannel==='welcome'?(audioState==='playing'?'Music On':audioState==='starting'?'Starting...':audioState==='error'?'On · Audio unavailable':'On'):'Off'):unitInteractionsEnabled&&walkMode&&activePreset==='i_living'?(audioState==='playing'?'Music':audioState==='starting'?'Starting':audioState==='ready'?'Ready':'Off'):undefined}
           extraControl={(unitInteractionsEnabled||welcomeTvEnabled)&&!hudHidden&&walkMode&&<>
             {unitInteractionsEnabled&&activePreset==='i_living'&&seatAvailable&&<button type="button" className="border border-zinc-700 px-2 py-1 text-xs text-zinc-200" disabled={seatPhase==='sitting'||seatPhase==='rising'} onClick={()=>sceneApiRef.current?.toggleSeat()}>{seatPhase==='seated'?'Stand from sofa':seatPhase==='sitting'?'Sitting...':seatPhase==='rising'?'Standing...':'Sit on sofa'}</button>}
