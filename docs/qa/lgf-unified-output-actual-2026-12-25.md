@@ -178,3 +178,69 @@ Both pending0, exact all20 points/12 lamps/3 TVs, 157 local requests,
   No broad graphics/geometry changes. Prior Sit failure reproduced
   both arms, unrelated to this output path based on equal repro.
   Browser/server5448 stopped, GPU released.
+
+### Same-loaded actual scene stock-output/unified-output/stock repeat — PASS
+
+Exact cb99f9a source, private QA build only; local explicit output bypass
+switch on same already-loaded renderer/scene, no app edits. Default
+canonical G13 preset, identical all camera pose/world/projection values,
+same actual mirror target/position, matched both canal phase axes
+[.25,.125] with immediate restoration, all assets and exact source
+handles pending0/157 requests/0 errors. Real Main Off→On for each frame.
+All three actual draw sequences 1,516 direct screen+mirror draws;
+same object/material/geometry ID, side/group and order for every row.
+Exact material runtime callback/point state across three draws:
+20 point objects,17 visible,3 emitting, all20 native layer masks0,
+279 original-audited runtime point hooks. Real program cache proof:
+stock-output55 unique actual keys/0 unified; unified-output29/29 unified;
+stock-repeat55/0. QA override bypassed registry entirely for stock,
+normal scoped registration for unified. No fake stock output mode.
+
+All three actual 3,435,520 RGBA8 screen channels **byte-identical**
+and all three 1,048,576 HalfFloat HDR mirror channels **bit-identical**,
+zero changed/max0. Four independent-scene art seam pixels not reproduced;
+same-scene equality with exact draw identity establishes output-path
+visual parity. Prior small inter-loaded-scene edge variation remains
+source/order-dependent, not evidence of unified output shading mismatch.
+Existing ordinary Sit failure both arms remains separate, not regression.
+
+### Production full-stock point path still HOLD
+
+After completing above captures, QA-only callback invoked existing
+runtimePointSession.dispose() to restore original material callbacks/
+program keys, then actual requestRender with same settled scene/camera/
+light/phase. No new scene loads and output QA bypass stock. True-stock
+point first frame did not return within 20s external wait; subsequent
+5s trace export also timed out. No actual true-stock framebuffer or
+actual program/mask row readback, cannot claim production-stock vs
+combined full-app pixel parity. Browser/server5450 stopped after
+bounded timeout. Runtime-point tiny physical fixture earlier matched
+stock within 1 LSB, but this is not full-scene evidence. Combined default
+release gate remains separate from output-only visual PASS. No main or
+public deploy.
+
+### Production integration proposal (not implemented)
+
+Keep explicit review build env BH_LGF_UNIFIED_OUTPUT_REVIEW=1 and strict
+opt-in runtime-point + unified-output queries until root approves full
+production semantic comparison. Current ordinary default build uses stock
+stub and no vendor source alias/transform. A future accepted production
+build would need explicit r187 exact-hash vendor transform with same
+single Three source identity; runtime per-renderer registry only scoped
+LowerGF desktop hardware all-floor initial path, exact logical point
+preflight and stock reflector targets. Leave Building/typical/native
+Maps and unknown targets/materials stock; no global tone/color output
+modification. Include explicit one-click stock rollback controlling BOTH
+runtime points and unified output, and preserve exact public baseline
+branch and deployment. Vendor source alias causes bundle differences in
+accepted build even while unrelated runtime guards false; actual Building
+and typical regression testing on that build required. Do not expose
+experimental QA bypass or point-dispose test controls in any deployment.
+
+For true-stock full-app parity, a dedicated direct same-preset full
+stock→combined visual pair on capable GPU (or exact stock KHR precompile
+of original 17-light screen and mirror program keys before capture,
+without changing lighting/materials) is necessary. Current user hardware
+stock first-use >20s, so avoid repeated broad trials. Distinguish
+output-unification bit-exact proof from unverified full combined
+production-default semantics.
