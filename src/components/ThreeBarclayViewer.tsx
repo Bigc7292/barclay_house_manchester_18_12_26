@@ -142,6 +142,7 @@ export function ThreeBarclayViewer({
   const [loadPct, setLoadPct] = useState<number>(0);
   const [modelsReady, setModelsReady] = useState<boolean>(false);
   const [progressiveUi,setProgressiveUi]=useState<{stage:PreviewStage;loaded:number;total:number;reason?:string}|null>(null);
+  const progressiveFallbackRef=useRef<(()=>void)|null>(null);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [doorHint, setDoorHint] = useState<string | null>(null);
   const [tvChannel, setTvChannel] = useState<TvChannelId>('off');
@@ -326,7 +327,7 @@ export function ThreeBarclayViewer({
     const progressiveGate=progressiveTrial?createProgressiveQualityGate():null;
     const progressiveView=progressiveTrial?createTypicalGeometryPreview():null;
     const progressiveExpected=progressiveTrial?new Set(TWOBED_FURNISHING_PLACEMENTS.filter(p=>MASTER_ASSET_CATALOG[p.assetKey]?.renderMode==='model'||p.assetKey==='tv_display').map(p=>p.id)):null;
-    const progressiveLoaded=new Set<string>();let progressiveRootReady=false,progressiveDeadline=0,progressiveTimer=0,progressiveWarmScheduled=false,progressiveFirstRaf=0,progressiveSecondRaf=0,progressiveLastInput=0;
+    const progressiveLoaded=new Set<string>();let progressiveRootReady=false,progressiveDeadline=0,progressiveTimer=0,progressiveWarmScheduled=false,progressiveFirstRaf=0,progressiveSecondRaf=0,progressiveLastInput=0,progressiveRetryTimer=0,progressiveWarmAttempts=0,progressiveStableToken='',progressiveStableSince=0,progressivePreparedToken='';
     const noteProgressiveInput=(e:Event)=>{if(e.type!=='pointermove'||(e as PointerEvent).buttons!==0)progressiveLastInput=performance.now();};
     if(progressiveTrial){for(const type of ['pointerdown','pointermove','pointerup','keydown','wheel'])window.addEventListener(type,noteProgressiveInput,{capture:true,passive:true});}
     const showProgressive=()=>{
@@ -339,7 +340,7 @@ export function ThreeBarclayViewer({
       if(!progressiveGate||progressiveGate.stockPermitted)return;
       progressiveGate.fallback(reason);progressiveView?.dispose();showProgressive();requestRender();
     };
-    if(progressiveGate)showProgressive();
+    if(progressiveGate){progressiveFallbackRef.current=()=>fallbackProgressive('manual-standard-request');showProgressive();}
 
     scene.background = new THREE.Color(0x18181b);
     const fog = new THREE.FogExp2(0x18181b, 0.008);
@@ -353,24 +354,32 @@ export function ThreeBarclayViewer({
 
     const camera = new THREE.PerspectiveCamera(45, 1, 0.03, 200);
     const maybePrepareProgressive=()=>{
-      if(!progressiveGate||!progressiveExpected||!progressiveGate.previewReturnedAtLeastOnce||progressiveGate.stockPermitted||progressiveWarmScheduled||progressiveLoaded.size!==progressiveExpected.size||![...progressiveExpected].every(id=>progressiveLoaded.has(id)))return;
-      progressiveWarmScheduled=true;
-      // Yield a real browser frame before background submission. User input
-      // remains on the untouched original scene and camera.
+      if(!progressiveGate||!progressiveExpected||!progressiveGate.previewReturnedAtLeastOnce||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete'||progressiveLoaded.size!==progressiveExpected.size||![...progressiveExpected].every(id=>progressiveLoaded.has(id)))return;
+      const now=performance.now(),token=nativeScreenTopology(scene,camera);
+      if(progressiveWarmScheduled){
+        if(!progressivePreparedToken||progressivePreparedToken===token)return;
+        progressiveWarmScheduled=false;progressivePreparedToken='';
+      }
+      if(progressiveWarmAttempts>=5||now>=progressiveDeadline)return;
+      if(progressiveStableToken!==token){progressiveStableToken=token;progressiveStableSince=now;}
+      const quiet=Math.max(350-(now-progressiveStableSince),350-(now-progressiveLastInput));
+      if(quiet>0){if(!progressiveRetryTimer)progressiveRetryTimer=window.setTimeout(()=>{progressiveRetryTimer=0;requestRender();},Math.ceil(quiet));return;}
+      progressiveWarmScheduled=true;progressiveWarmAttempts++;
       progressiveFirstRaf=requestAnimationFrame(()=>{progressiveSecondRaf=requestAnimationFrame(()=>{
-        if(disposed||progressiveGate.stockPermitted)return;
+        if(disposed||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete')return;
         progressiveGate.preparing();showProgressive();
         const yieldToInput=async()=>{
-          do{await new Promise<void>(resolve=>window.setTimeout(resolve,20));}while(!disposed&&!progressiveGate.stockPermitted&&performance.now()<progressiveDeadline&&performance.now()-progressiveLastInput<120);
+          do{await new Promise<void>(resolve=>window.setTimeout(resolve,20));}while(!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete'&&performance.now()<progressiveDeadline&&performance.now()-progressiveLastInput<150);
         };
-        void warmExactScreenBatches({renderer,source:scene,camera,deadline:progressiveDeadline,alive:()=>!disposed&&!progressiveGate.stockPermitted,yieldToInput,
+        void warmExactScreenBatches({renderer,source:scene,camera,deadline:progressiveDeadline,alive:()=>!disposed&&!progressiveGate.stockPermitted&&progressiveGate.stage!=='incomplete',yieldToInput,
           onBatch:(done,total)=>{if(!disposed)renderer.domElement.dataset.typicalProgressiveWarm=done+'/'+total;}
         }).then(result=>{
-          if(disposed||progressiveGate.stockPermitted)return;
-          renderer.domElement.dataset.typicalProgressiveNative=result.reason;renderer.domElement.dataset.typicalProgressiveKeys=String(result.keys.length);
-          // Screen-only proof must never authorize native quality. All target,
-          // shadow, transmission and current point variants remain separate.
-          if(result.proof&&progressiveGate.admit(result.proof,nativeScreenTopology(scene,camera))){progressiveView?.dispose();requestRender();}
+          if(disposed||progressiveGate.stockPermitted||progressiveGate.stage==='incomplete')return;
+          renderer.domElement.dataset.typicalProgressiveNative=result.reason;renderer.domElement.dataset.typicalProgressiveKeys=String(result.keys.length);renderer.domElement.dataset.typicalProgressiveAttempts=String(progressiveWarmAttempts);
+          if(result.proof){progressivePreparedToken=result.proof.topology;if(progressiveGate.admit(result.proof,nativeScreenTopology(scene,camera))){progressiveView?.dispose();requestRender();}}
+          else if(result.reason==='stale-or-deadline'&&performance.now()<progressiveDeadline&&progressiveWarmAttempts<5){
+            progressiveWarmScheduled=false;progressiveStableToken='';if(!progressiveRetryTimer)progressiveRetryTimer=window.setTimeout(()=>{progressiveRetryTimer=0;requestRender();},400);
+          }
         },()=>{if(!disposed)renderer.domElement.dataset.typicalProgressiveNative='screen-preparation-rejected';});
       });});
     };
@@ -2124,7 +2133,7 @@ export function ThreeBarclayViewer({
           renderer.domElement.dataset.typicalProgressiveDrawables=String(snapshot.drawables);
           if(!progressiveGate.previewReturnedAtLeastOnce){
             progressiveGate.previewReturned();renderer.domElement.dataset.typicalProgressiveFirstReturn=String(performance.now());
-            progressiveDeadline=performance.now()+65000;progressiveTimer=window.setTimeout(()=>fallbackProgressive('native-pass-proof-deadline'),65000);showProgressive();
+            progressiveDeadline=performance.now()+65000;progressiveTimer=window.setTimeout(()=>{if(!disposed&&!progressiveGate.stockPermitted){progressiveGate.incomplete('native-pass-proof-deadline');showProgressive();requestRender();}},65000);showProgressive();
           }
           maybePrepareProgressive();
         }
@@ -2208,7 +2217,7 @@ export function ThreeBarclayViewer({
 
     cleanupFn = () => {
       if(progressiveTrial){for(const type of ['pointerdown','pointermove','pointerup','keydown','wheel'])window.removeEventListener(type,noteProgressiveInput,true);}
-      if(progressiveFirstRaf)cancelAnimationFrame(progressiveFirstRaf);if(progressiveSecondRaf)cancelAnimationFrame(progressiveSecondRaf);if(progressiveTimer)clearTimeout(progressiveTimer);progressiveView?.dispose();
+      if(progressiveFirstRaf)cancelAnimationFrame(progressiveFirstRaf);if(progressiveSecondRaf)cancelAnimationFrame(progressiveSecondRaf);if(progressiveTimer)clearTimeout(progressiveTimer);if(progressiveRetryTimer)clearTimeout(progressiveRetryTimer);if(progressiveTrial)progressiveFallbackRef.current=null;progressiveView?.dispose();
 
       if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;
@@ -2436,8 +2445,9 @@ export function ThreeBarclayViewer({
       )}
 
       {progressiveUi&&progressiveUi.stage!=='full'&&progressiveUi.stage!=='requested'&&(
-        <div role="status" aria-live="polite" className="pointer-events-none absolute bottom-28 left-1/2 z-20 max-w-[90%] -translate-x-1/2 border border-amber-500/60 bg-zinc-950/90 px-3 py-1.5 text-center text-xs text-amber-100">
-          {progressiveUi.stage==='fallback'?'Standard renderer — enhancement preparation unavailable':`Enhancing details — movement available · ${progressiveUi.loaded}/${progressiveUi.total} furniture models loaded`}
+        <div role="status" aria-live="polite" className="pointer-events-none absolute top-16 left-1/2 z-50 max-w-[75%] -translate-x-1/2 border border-amber-500/60 bg-zinc-950/90 px-3 py-1.5 text-center text-xs text-amber-100">
+          {progressiveUi.stage==='fallback'?'Standard renderer — enhancement preparation unavailable':progressiveUi.stage==='incomplete'?'Geometry preview is interactive — full-quality preparation incomplete':`Enhancing details — movement available · ${progressiveUi.loaded}/${progressiveUi.total} furniture models loaded`}
+          {progressiveUi.stage==='incomplete'&&<button type="button" className="pointer-events-auto ml-2 border border-amber-500/60 px-2 py-1 text-xs text-amber-100" onClick={()=>progressiveFallbackRef.current?.()}>Use standard rendering (may pause)</button>}
         </div>
       )}
       {/* Interactive Point-to-Point & Area Measurement Overlay */}

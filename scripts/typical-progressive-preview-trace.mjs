@@ -13,7 +13,7 @@ export function recordReservationEvent(status,detail){if(active)active.reservati
 export function recordReservationHandover(id,real,owner,accepted){if(active)active.handovers.push({at:performance.now(),id,owner:owner.name,asset:owner.userData.assetKey,accepted:accepted??null,name:real.name,intensity:real.intensity,color:real.color.toArray(),castShadow:!!real.castShadow,distance:real.distance,decay:real.decay,parent:real.parent?.name});}
 export function recordProgressiveSource(source,preview,camera){
  if(!active)return;previewSceneRef=preview;
- const refs=[];source.traverseVisible(o=>{if(o.isMesh||o.isLine)refs.push(o);});const wrappers=preview.children;
+ const refs=[];source.traverseVisible(o=>{if(o.isMesh||o.isLine)refs.push(o);});const wrappers=preview.children.filter(o=>o.isMesh||o.isLine);
  const matches=refs.length===wrappers.length&&refs.every((o,i)=>{const w=wrappers[i];return w.geometry===o.geometry&&w.name===o.name&&w.layers.mask===o.layers.mask&&w.matrixWorld.elements.every((v,j)=>v===o.matrixWorld.elements[j])&&w.material!==o.material;});
  previewSnapshot={at:performance.now(),matches,count:refs.length,wrappers:wrappers.length,camera:{position:camera.position.toArray(),quaternion:camera.quaternion.toArray(),projection:Array.from(camera.projectionMatrix.elements)}};
  previewOriginalRefs=refs.map(o=>[o,o.geometry,o.material]);

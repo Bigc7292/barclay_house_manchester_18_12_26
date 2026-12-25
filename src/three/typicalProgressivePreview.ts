@@ -10,7 +10,8 @@ export function typicalProgressivePreviewRequested(href:string,cap:Cap){
  }catch{return false;}
 }
 type Drawable=T.Mesh|T.Line;
-type PreviewMat=T.MeshBasicMaterial|T.LineBasicMaterial;
+type MeshPreviewMat=T.MeshBasicMaterial|T.MeshLambertMaterial;
+type PreviewMat=MeshPreviewMat|T.LineBasicMaterial;
 const finiteMatrix=(m:T.Matrix4)=>m.elements.every(Number.isFinite);
 const asMaterial=(m:T.Material)=>m as T.Material&{color?:T.Color;map?:T.Texture|null;alphaMap?:T.Texture|null;vertexColors?:boolean;alphaTest:number;transmission?:number;wireframe?:boolean};
 const isDrawable=(o:T.Object3D):o is Drawable=>(o as T.Mesh).isMesh===true||(o as T.Line).isLine===true;
@@ -30,20 +31,24 @@ function createWrapper(o:Drawable,m:T.Material|T.Material[]):Drawable{
  * or disposed; all transforms reflect actual source world matrices. A visibly
  * disclosed geometry preview, not a reduced-quality final renderer. */
 export function createTypicalGeometryPreview(){
- const scene=new T.Scene(),wrappers=new Map<Drawable,Drawable>(),meshMats=new Map<T.Material,T.MeshBasicMaterial>(),lineMats=new Map<T.Material,T.LineBasicMaterial>();
+ const scene=new T.Scene(),wrappers=new Map<Drawable,Drawable>(),meshMats=new Map<T.Material,MeshPreviewMat>(),lineMats=new Map<T.Material,T.LineBasicMaterial>();
+ // Preview-only constant cheap diffuse lighting. Never touches the original lights.
+ const sky=new T.HemisphereLight(0xe3ecff,0xa79c8d,0.95),sun=new T.DirectionalLight(0xfff7ea,1.1);sun.position.set(3,8,4);sun.castShadow=false;scene.add(sky,sun);
  const background=new T.Color(0x18181b);scene.background=background;let disposed=false;
  const make=(m:T.Material,line:boolean):PreviewMat=>{
   const src=asMaterial(m);
-  const out=line?(lineMats.get(m)??(()=>{const x=new T.LineBasicMaterial();lineMats.set(m,x);return x;})()):(meshMats.get(m)??(()=>{const x=new T.MeshBasicMaterial();meshMats.set(m,x);return x;})());
+  const originalUnlit=(m as T.MeshBasicMaterial).isMeshBasicMaterial||(m as T.ShaderMaterial).isShaderMaterial;
+  const out=line?(lineMats.get(m)??(()=>{const x=new T.LineBasicMaterial();lineMats.set(m,x);return x;})()):(meshMats.get(m)??(()=>{const x=originalUnlit?new T.MeshBasicMaterial():new T.MeshLambertMaterial();meshMats.set(m,x);return x;})());
   const trans=(src.transmission??0)>0;
   const opacity=trans?Math.min(0.25,m.opacity):m.opacity;
-  const maskMap=src.alphaTest>0?src.map??null:null,alphaMap=src.alphaTest>0?src.alphaMap??null:null;
+  const readyTexture=(t:T.Texture|null|undefined)=>{const d=t?.source?.data as {width?:number;height?:number;complete?:boolean}|null;return !!(t?.isTexture&&d&&(d.width??0)>0&&(d.height??0)>0&&d.complete!==false)?t!:null;};
+  const colorMap=readyTexture(src.map),alphaMap=(src.alphaTest>0||m.transparent)?readyTexture(src.alphaMap):null;
   const changes=out.side!==m.side||out.transparent!==(m.transparent||trans)||out.vertexColors!==!!src.vertexColors||out.alphaTest!==src.alphaTest||out.clippingPlanes!==m.clippingPlanes||out.clipIntersection!==m.clipIntersection;
   if(src.color?.isColor)out.color.copy(src.color);else out.color.setHex(0xb9b9b4);
   out.opacity=opacity;out.transparent=m.transparent||trans;out.side=m.side;out.visible=m.visible;out.vertexColors=!!src.vertexColors;out.alphaTest=src.alphaTest;
   out.clippingPlanes=m.clippingPlanes;out.clipIntersection=m.clipIntersection;out.depthTest=m.depthTest;out.depthWrite=m.depthWrite&&!trans;out.colorWrite=m.colorWrite;out.toneMapped=m.toneMapped;
   let mapChange=false;
-  if(out instanceof T.MeshBasicMaterial){mapChange=out.map!==maskMap||out.alphaMap!==alphaMap||out.wireframe!==!!src.wireframe;out.map=maskMap;out.alphaMap=alphaMap;out.wireframe=!!src.wireframe;}
+  if(out instanceof T.MeshBasicMaterial||out instanceof T.MeshLambertMaterial){mapChange=out.map!==colorMap||out.alphaMap!==alphaMap||out.wireframe!==!!src.wireframe;out.map=colorMap;out.alphaMap=alphaMap;out.wireframe=!!src.wireframe;}
   if(changes||mapChange)out.needsUpdate=true;
   return out;
  };
@@ -71,7 +76,7 @@ export function createTypicalGeometryPreview(){
   // Traversal order identical to actual source in each given frame. Transparent
   // ordering still uses renderer's same camera/position and the simplified mat.
   const ordered=drawables.map(src=>wrappers.get(src)!);
-  if(scene.children.length!==ordered.length||scene.children.some((o,i)=>o!==ordered[i])){for(const o of ordered)scene.add(o);}
+  const present=scene.children.filter(isDrawable);if(present.length!==ordered.length||present.some((o,i)=>o!==ordered[i])){for(const o of ordered)scene.add(o);}
   scene.updateMatrixWorld(true);
   return{ok:true as const,drawables:drawables.length,materials:meshMats.size+lineMats.size};
  }
@@ -80,7 +85,7 @@ export function createTypicalGeometryPreview(){
 }
 
 export type NativePassProof={topology:string;screen:boolean;shadow:boolean;mirror:boolean;transmission:boolean;pointVariant:boolean};
-export type PreviewStage='requested'|'enhancing'|'preparing'|'fallback'|'full';
+export type PreviewStage='requested'|'enhancing'|'preparing'|'incomplete'|'fallback'|'full';
 /** State gate: actual preview first, exact all native pass evidence, current
  * topology, actual original renderer return before full quality claim. */
 export function createProgressiveQualityGate(){
@@ -92,6 +97,7 @@ export function createProgressiveQualityGate(){
    if(!previewReturned||stage!=='preparing'||!proof.topology||proof.topology!==currentTopology||!(proof.screen&&proof.shadow&&proof.mirror&&proof.transmission&&proof.pointVariant))return false;
    stockPermitted=true;return true;
   },
+  incomplete(why:string){if(stage==='full'||stockPermitted)return;reason=why;stage='incomplete';},
   fallback(why:string){if(stage==='full')return;reason=why;stockPermitted=true;stage='fallback';},
   originalReturned(){if(stockPermitted&&stage==='preparing')stage='full';},
   get stage(){return stage;},get stockPermitted(){return stockPermitted;},get previewReturnedAtLeastOnce(){return previewReturned;},get reason(){return reason;}
