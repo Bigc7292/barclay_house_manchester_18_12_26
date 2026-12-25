@@ -4,16 +4,21 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {unifiedOutputReviewPlugin,unifiedOutputSourceAlias} from './scripts/lgf-output-fixture-transform.mjs';
+import {nestedFixturePlugin} from './scripts/typical-nested-output-fixture-transform.mjs';
+import {opaqueTransmissionFixturePlugin} from './scripts/typical-opaque-transmission-fixture-transform.mjs';
 
 export default defineConfig(() => {
   // Pin the verified vendor transform in this release candidate; an explicit
   // build-time =0 retains the completely stock source/bundle as a rollback.
   const unifiedOutputReview = process.env.BH_LGF_UNIFIED_OUTPUT_REVIEW !== '0';
+  const typicalNestedReview=unifiedOutputReview&&process.env.BH_TYPICAL_NESTED_OUTPUT_REVIEW==='1';
+  const typicalOpaqueReview=typicalNestedReview&&process.env.BH_TYPICAL_OPAQUE_OUTPUT_REVIEW==='1';
   return {
+    define:{__BH_TYPICAL_NESTED_OUTPUT_REVIEW__:JSON.stringify(typicalNestedReview),__BH_TYPICAL_OPAQUE_OUTPUT_REVIEW__:JSON.stringify(typicalOpaqueReview)},
     plugins: [
       react(),
       tailwindcss(),
-      unifiedOutputReviewPlugin(unifiedOutputReview),
+      typicalOpaqueReview?opaqueTransmissionFixturePlugin():typicalNestedReview?nestedFixturePlugin():unifiedOutputReviewPlugin(unifiedOutputReview),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

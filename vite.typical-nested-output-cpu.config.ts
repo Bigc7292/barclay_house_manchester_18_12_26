@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';import {nestedFixturePlugin,unifiedOutputSourceAlias} from './scripts/typical-nested-output-fixture-transform.mjs';
+export default defineConfig({publicDir:false,resolve:{alias:[unifiedOutputSourceAlias()]},plugins:[nestedFixturePlugin()],build:{lib:{entry:'scripts/typical-nested-output-key-proof.mjs',formats:['es'],fileName:()=> 'nested-key-proof.mjs'},rollupOptions:{external:['node:assert/strict']}}});

@@ -28,6 +28,9 @@ import {
   type MasterAssetKey,
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
+import {createTypicalRuntimePointSession,typicalRuntimePointRequested} from '../three/typicalRuntimePointSession';
+import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
+import type {RuntimePointOutputScope} from '../three/typicalRuntimePointGuardedSession';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -285,6 +288,36 @@ export function ThreeBarclayViewer({
       let yaw = 0;
       let pitch = 0;
       let currentPreset: InteriorPresetKey = activePreset;
+      let runtimeRenderFailed=false,modelMounted=false,firstModelDrawComplete=false;
+      const runtimePointsTrial=window.location.search.includes('typicalRuntimePoints=1')&&typicalRuntimePointRequested(window.location.href,{isMobile,isSoftwareGl,uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),preset:activePreset,walk:walkMode,unifiedOutputBuild:unifiedOutputBuildAvailable,nestedOutputBuild:__BH_TYPICAL_NESTED_OUTPUT_REVIEW__,opaqueOutputBuild:__BH_TYPICAL_OPAQUE_OUTPUT_REVIEW__});
+      const unifiedOutputTrial=runtimePointsTrial&&unifiedOutputBuildAvailable&&new URLSearchParams(window.location.search).get('typicalUnifiedOutput')==='1';
+      const nestedOutputTrial=unifiedOutputTrial&&__BH_TYPICAL_NESTED_OUTPUT_REVIEW__&&new URLSearchParams(window.location.search).get('typicalNestedOutput')==='1';
+      const opaqueOutputTrial=nestedOutputTrial&&__BH_TYPICAL_OPAQUE_OUTPUT_REVIEW__&&new URLSearchParams(window.location.search).get('typicalOpaqueOutput')==='1';
+      const outputScope:RuntimePointOutputScope|undefined=unifiedOutputTrial?({materials,reflectors},draw)=>{
+        const report=(notice:{status:'active'|'stock';materials:number;reflectors:number;skipped:number;reason?:string})=>{renderer.domElement.dataset.typicalUnifiedOutput=notice.status;renderer.domElement.dataset.typicalUnifiedOutputStats=JSON.stringify(notice);if(nestedOutputTrial)renderer.domElement.dataset.typicalNestedOutput=notice.status;if(opaqueOutputTrial)renderer.domElement.dataset.typicalOpaqueOutput=notice.status;};
+        if(opaqueOutputTrial)runUnifiedOutputScope(renderer,materials,reflectors,draw,report,true,true);
+        else if(nestedOutputTrial)runUnifiedOutputScope(renderer,materials,reflectors,draw,report,true);
+        else runUnifiedOutputScope(renderer,materials,reflectors,draw,report);
+      }:undefined;
+      let runtimePointsTraceKey='',runtimePointsTraceCount=0;
+      let runtimePointSession:ReturnType<typeof createTypicalRuntimePointSession>|null=null;
+      if(runtimePointsTrial){
+        try{
+          runtimePointSession=createTypicalRuntimePointSession(notice=>{
+            renderer.domElement.dataset.typicalRuntimePoints=notice.status;
+            if(notice.reason){if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput=notice.status==='failed'?'failed':'stock';if(nestedOutputTrial)renderer.domElement.dataset.typicalNestedOutput=notice.status==='failed'?'failed':'stock';if(opaqueOutputTrial)renderer.domElement.dataset.typicalOpaqueOutput=notice.status==='failed'?'failed':'stock';renderer.domElement.dataset.typicalRuntimePointsReason=notice.reason;if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP]',JSON.stringify(notice));return;}
+            if(!notice.stats)return;const x=notice.stats;
+            renderer.domElement.dataset.typicalRuntimePointStats=JSON.stringify(x);
+            const key=[x.stage,x.sourcePoints,x.visiblePoints,x.pointCount,x.programs,x.cameraCount].join('/');
+            if(import.meta.env.DEV&&runtimePointsTraceCount<200&&(key!==runtimePointsTraceKey||x.duration>=200)){runtimePointsTraceKey=key;runtimePointsTraceCount++;console.info('[TYPICAL POINT LOOP]',JSON.stringify(notice));}
+          });
+          renderer.domElement.dataset.typicalRuntimePoints='requested';
+        }catch(error){
+          renderer.domElement.dataset.typicalRuntimePoints='rejected';
+          renderer.domElement.dataset.typicalRuntimePointsReason=String(error);
+          if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP] initial topology rejected',error);
+        }
+      }
       let ceilMesh: THREE.Object3D | null = null;
       let rafId = 0;
       let swTimerId = 0;
@@ -1253,8 +1286,8 @@ export function ThreeBarclayViewer({
         prepInterior(gltf.scene);
         applyTimeOfDay(timeOfDayRef.current, solarHourRef.current);
         setLoadPct(100);
-        setModelsReady(true);
-        setLoadMsg('');
+        modelMounted=true;
+        if(!runtimePointSession){setModelsReady(true);setLoadMsg('');}
         requestRender();
       },
       (evt) => {
@@ -2065,7 +2098,27 @@ export function ThreeBarclayViewer({
       }
 
       measureTool.group.visible = !hudHiddenRef.current;
-      renderer.render(scene, camera);
+      if(runtimePointSession){
+        try{
+          runtimePointSession.scope(renderer,scene,camera,{pointLights,exteriorLights:streetLights,lampHandles,tvHandles,directionalLights:[sunLight],hemisphereLights:[hemi]},'render',()=>renderer.render(scene,camera),outputScope);
+        }catch(error){
+          // Never silently retry a failed patched draw, particularly inside a
+          // reflection pass. The shared session restored source masks/hooks.
+          runtimeRenderFailed=true;renderBusy=false;renderDirty=false;loopActive=false;
+          renderer.domElement.dataset.typicalRuntimePoints='failed';
+          if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput='failed';
+          if(nestedOutputTrial)renderer.domElement.dataset.typicalNestedOutput='failed';
+          if(opaqueOutputTrial)renderer.domElement.dataset.typicalOpaqueOutput='failed';
+          setWebglError('The isolated runtime point-light review could not render. Return to the ordinary 3D link without typicalRuntimePoints=1.');
+          if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP] draw failed',error);
+          return;
+        }
+        if(modelMounted&&!firstModelDrawComplete){
+          firstModelDrawComplete=true;
+          renderer.domElement.dataset.typicalRuntimeModelFrame=runtimePointSession.enabled?'runtime-returned':'stock-fallback-returned';
+          setModelsReady(true);setLoadMsg('');
+        }
+      }else renderer.render(scene, camera);
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -2126,7 +2179,7 @@ export function ThreeBarclayViewer({
     };
 
     scheduleFrame = (continuing = false) => {
-      if (disposed) return;
+      if (disposed||runtimeRenderFailed) return;
       if (renderBusy) {
         renderDirty = true;
         return;
@@ -2160,6 +2213,7 @@ export function ThreeBarclayViewer({
 
       scene.remove(measureTool.group);
       measureTool.dispose();
+      runtimePointSession?.dispose();
       disposeMirrorReflectors(scene);
       loadedTextures.forEach((t) => t.dispose());
       extraDisposables.forEach((d) => d.dispose());
