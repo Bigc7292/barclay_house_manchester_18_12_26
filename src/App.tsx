@@ -13,7 +13,8 @@ import {releasedInteriorFeature} from './utils/releasedInterior';
 import {lowerGfDockLayoutRequested,lowerGfDockClearance} from './utils/lowerGfDockLayout';
 import {INTERIOR_HUD_RESET_EVENT,interiorHudRequested,interiorHudShortcutAllowed} from './utils/interiorHud';
 import {googleRouteFor} from './utils/routeDisplay';
-import { buildingView, initialStandaloneBuilding } from './data/buildingViews';
+import { buildingView, initialBuildingFirst, initialBuildingView, initialStandaloneBuilding } from './data/buildingViews';
+import {sharedModuleImport,eligibleMapWarmup,scheduleMapModuleWarmup} from './utils/mapModuleWarmup';
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
@@ -90,7 +91,8 @@ import {
 const Exterior = lazy(() => import('./components/Exterior').then(m => ({default:m.Exterior})));
 const ThreeBarclayViewer = lazy(() => import('./components/ThreeBarclayViewer').then(m => ({default:m.ThreeBarclayViewer})));
 const ThreeLowerGfViewer = lazy(() => import('./components/ThreeLowerGfViewer').then(m => ({default:m.ThreeLowerGfViewer})));
-const GoogleMap3DSurroundings = lazy(() => import('./components/GoogleMap3DSurroundings').then(m => ({default:m.GoogleMap3DSurroundings})));
+const loadGoogleMap3DSurroundings=sharedModuleImport(()=>import('./components/GoogleMap3DSurroundings').then(m=>({default:m.GoogleMap3DSurroundings})));
+const GoogleMap3DSurroundings=lazy(loadGoogleMap3DSurroundings);
 
 type AppViewMode = 'map3d' | InteriorSpaceId;
 
@@ -251,9 +253,28 @@ export default function App() {
     return ()=>window.removeEventListener('keydown',exit);
   },[clear]);
   const [showBuilding, setShowBuilding] = useState(() => initialStandaloneBuilding(params));
-  const [buildingPreset,setBuildingPreset] = useState(() => buildingView(params.get('preset')==='facade'?'front':params.get('preset')));
+  const [buildingPreset,setBuildingPreset] = useState(() => initialBuildingView(params));
   const [viewMode, setViewMode] = useState<AppViewMode>(initialUrlState.viewMode);
   const exterior = viewMode === 'map3d' && showBuilding;
+  const [initialBareBuilding]=useState(()=>initialBuildingFirst(params));
+  const mapWarmupController=useRef<AbortController|null>(null);
+  const mapWarmupStarted=useRef(false);
+  useEffect(()=>{
+    if(!initialBareBuilding||!exterior||mapWarmupStarted.current)return;
+    const controller=new AbortController();mapWarmupController.current=controller;
+    const hidden=()=>{if(document.hidden)controller.abort()};
+    document.addEventListener('visibilitychange',hidden);
+    return()=>{controller.abort();document.removeEventListener('visibilitychange',hidden);if(mapWarmupController.current===controller)mapWarmupController.current=null};
+  },[initialBareBuilding,exterior]);
+  const onBuildingFirstPresented=useCallback(()=>{
+    const controller=mapWarmupController.current;
+    if(!controller||controller.signal.aborted||mapWarmupStarted.current||!window.requestIdleCallback||!window.cancelIdleCallback)return;
+    const connection=()=> (navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+    if(!eligibleMapWarmup(!document.hidden,connection()))return;
+    scheduleMapModuleWarmup({signal:controller.signal,eligible:()=>eligibleMapWarmup(!document.hidden,connection()),
+      requestIdle:callback=>window.requestIdleCallback(callback),cancelIdle:id=>window.cancelIdleCallback(id),
+      load:()=>{mapWarmupStarted.current=true;return loadGoogleMap3DSurroundings()}});
+  },[]);
   const [lastInteriorSpace, setLastInteriorSpace] = useState<InteriorSpaceId>(
     initialUrlState.viewMode === 'map3d' ? 'lowergf' : initialUrlState.viewMode
   );
@@ -693,6 +714,7 @@ export default function App() {
   }, []);
 
   const switchMode = useCallback((next: AppViewMode, building = false) => {
+    if(next!=='map3d'||!building)mapWarmupController.current?.abort();
     setNavCommand(null);
     setShowBuilding(building);
     setInfoOpen(false);
@@ -1250,7 +1272,7 @@ export default function App() {
         <Suspense fallback={<div role="status" className="grid h-full place-items-center text-sm">Barclay House · Preparing view…</div>}>
         {exterior ? (
           <Exterior time={timeOfDay} view={buildingPreset} onView={setBuildingPreset}
-            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive} hudHidden={buildingHudHidden}/>
+            enter={()=>setSpacesDrawerOpen(true)} touring={tourActive} hudHidden={buildingHudHidden} onFirstPresented={initialBareBuilding?onBuildingFirstPresented:undefined}/>
         ) : viewMode === 'map3d' ? (
           <GoogleMap3DSurroundings
             apiKey={apiKey}

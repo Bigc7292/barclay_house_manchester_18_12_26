@@ -58,6 +58,7 @@ export function Exterior({
   enter,
   touring,
   hudHidden=false,
+  onFirstPresented,
 }: {
   view: BuildingView;
   time: TimeOfDayKey;
@@ -65,8 +66,10 @@ export function Exterior({
   enter: () => void;
   touring: boolean;
   hudHidden?:boolean;
+  onFirstPresented?:()=>void;
 }) {
   const host = useRef<HTMLDivElement>(null);
+  const firstPresentedRef=useRef(onFirstPresented);firstPresentedRef.current=onFirstPresented;
   const [status, setStatus] = useState('Loading Barclay House…');
   const [retry, setRetry] = useState(0);
   const [tiltUiEnabled] = useState(() => explicitTiltRequested(location.search));
@@ -210,11 +213,11 @@ export function Exterior({
             coreDisk?.afterFirstDraw();
             perf('first-model-render-submitted');
             if(compileUsed)setStatus('');
-            if(!trace)return;
+            if(!trace&&!firstPresentedRef.current)return;
             paintTick=requestAnimationFrame(()=>{
               paintTick=requestAnimationFrame(()=>{
                 paintTick=0;
-                if(!disposed&&!contextLost&&!document.hidden)perf('first-model-post-two-raf');
+                if(!disposed&&!contextLost&&!document.hidden){perf('first-model-post-two-raf');firstPresentedRef.current?.();}
               });
             });
           }
