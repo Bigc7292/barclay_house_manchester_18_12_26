@@ -1,3 +1,4 @@
+import { buildingEarlyReleaseRequested } from '../three/buildingEarlyRelease';
 import {BUILDING_HUD_RESET_EVENT,preserveBuildingHudPose,resetBuildingHudInput} from '../utils/buildingHud';
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
 import { startExteriorReviewManifest, loadBaseReviewManifest } from '../three/exteriorReviewManifest';
@@ -11,7 +12,7 @@ import { frontTwinOrielRequested, frontOrielCentreRequested, installFrontTwinOri
 import { applyExteriorPatina } from '../three/exteriorPatina';
 import { installSideRearPaletteReview, sideRearPaletteRequested } from '../three/sideRearPaletteReview';
 import { nativeAsset } from '../utils/nativeReplacement';
-import { loadExteriorRelease, exteriorReleaseFiles } from '../three/exteriorRelease';
+import { loadExteriorRelease, requestExteriorReleaseBytes, exteriorReleaseFiles } from '../three/exteriorRelease';
 import { browserBuildingCoreDiskSession, buildingCoreDiskRequested, BUILDING_CORE_DISK_CAP, type BuildingCoreDiskSession } from '../three/buildingCoreDiskReview';
 import { buildingCompileRequested, scheduleBuildingCompile } from '../three/buildingCompile';
 import { createExteriorPerf, exteriorPerfRequested } from '../utils/exteriorPerf';
@@ -172,6 +173,23 @@ export function Exterior({
     const entry=new T.PointLight(0xffcc89,0,6,2);
     entry.position.set(-0.3,3.4,16.7);
     scene.add(sun, sky, canalSky, floor, entry);
+    const load = new AbortController();
+    let coreDisk:BuildingCoreDiskSession|undefined;
+    const useTextureSpeed = reviewTextureSpeedRequested(search);
+    const westRequested = westCornerReviewRequested(search, true) && !westRejected.current;
+    const initializeCoreDisk=()=>{
+      if(buildingCoreDiskRequested(search,westRequested&&westUpperGfReviewRequested(search,westRequested))){
+        coreDisk=browserBuildingCoreDiskSession({sha256:exteriorReleaseFiles.model[1],bytes:BUILDING_CORE_DISK_CAP},s=>{renderer.domElement.dataset.buildingCoreDiskState=s;});
+        renderer.domElement.dataset.buildingCoreDiskReview=coreDisk?'active':'unavailable';
+      }
+    };
+    const early=buildingEarlyReleaseRequested(search,{width:innerWidth,coarse:matchMedia('(pointer: coarse)').matches,visible:!document.hidden,saveData:!!caps.connection?.saveData});
+    if(early)initializeCoreDisk();
+    if(early)perf('model-byte-requests-early');
+    const earlyBytes=early?requestExteriorReleaseBytes(load.signal,coreDisk):undefined;
+    // If any synchronous setup step fails, abandon the early byte request.
+    // Existing render error and fallback behavior is otherwise untouched.
+    try {
     const pm = new T.PMREMGenerator(renderer);
     const room = new RoomEnvironment();
     const env = pm.fromScene(room);
@@ -182,7 +200,6 @@ export function Exterior({
       frame = 0,
       selected: BuildingView = 'building',
       tod: TimeOfDayKey = 'noon';
-    let coreDisk:BuildingCoreDiskSession|undefined;
     let windows = new Set<T.MeshStandardMaterial>();
     let masonry: ReturnType<typeof captureExteriorMasonry> = new Map();
     let applyMasonryTime = setExteriorMasonryTime;
@@ -387,15 +404,9 @@ export function Exterior({
     const observer = new ResizeObserver(resize);
     observer.observe(el);
     resize();
-    const load = new AbortController();
     let verifiedCanonical = true;
     perf('model-load-start');
-    const useTextureSpeed = reviewTextureSpeedRequested(location.search);
-    const westRequested = westCornerReviewRequested(location.search, true) && !westRejected.current;
-    if(buildingCoreDiskRequested(search,westRequested&&westUpperGfReviewRequested(search,westRequested))){
-      coreDisk=browserBuildingCoreDiskSession({sha256:exteriorReleaseFiles.model[1],bytes:BUILDING_CORE_DISK_CAP},s=>{renderer.domElement.dataset.buildingCoreDiskState=s;});
-      renderer.domElement.dataset.buildingCoreDiskReview=coreDisk?'active':'unavailable';
-    }
+    if(!early)initializeCoreDisk();
     let westReady = false;
     setReviewFallback(westRejected.current);
     if(westRequested)renderer.domElement.dataset.westCornerReview='loading';
@@ -411,7 +422,7 @@ export function Exterior({
     reviewManifestPromise?.catch(() => {});
     const textureSpeedPromise = useTextureSpeed ? import('../three/reviewTextureSpeed') : null;
     textureSpeedPromise?.catch(() => {});
-    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,coreDisk)
+    loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined,coreDisk,earlyBytes)
       .catch((error: unknown) => {
         if (disposed) throw error;
         if(westRequested)throw error; // retry the exact canonical route, never a partial west scene
@@ -592,6 +603,11 @@ export function Exterior({
       if(compileUsed)renderer.forceContextLoss();
       renderer.domElement.remove();
     };
+    } catch(error) {
+      load.abort();
+      coreDisk?.dispose();
+      throw error;
+    }
   }, [retry]);
   useEffect(() => api.current?.aim(view), [view, retry]);
   useEffect(() => api.current?.light(time), [time, retry]);

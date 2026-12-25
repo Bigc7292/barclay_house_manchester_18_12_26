@@ -2,6 +2,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import { currentExteriorModel } from '../data/exteriorAssets';
+import { startExteriorReleaseBytes, type ExteriorReleaseBytes } from './buildingEarlyRelease';
 import type { BuildingCoreDiskSession } from './buildingCoreDiskReview';
 
 // Model is shared with native Maps; the AO files are standalone-only.
@@ -83,15 +84,20 @@ async function fetchVerified([url, hash]: readonly [string, string], signal: Abo
   return bytes;
 }
 
+export function requestExteriorReleaseBytes(signal: AbortSignal, coreDisk?: BuildingCoreDiskSession) {
+  return startExteriorReleaseBytes([
+    ()=>coreDisk?coreDisk.load(()=>fetchVerified(exteriorReleaseFiles.model,signal),signal):fetchVerified(exteriorReleaseFiles.model,signal),
+    ()=>fetchVerified(exteriorReleaseFiles.ao, signal),
+    ()=>fetchVerified(exteriorReleaseFiles.layout, signal),
+  ]);
+}
+
 export async function loadExteriorRelease(
   signal: AbortSignal,
   dispose: (scene: T.Object3D) => void, onVerifiedModel?: (bytes:ArrayBuffer)=>void, coreDisk?:BuildingCoreDiskSession,
+  prestarted?:Promise<ExteriorReleaseBytes>,
 ) {
-  const [model, ao, metadata] = await Promise.all([
-    coreDisk?coreDisk.load(()=>fetchVerified(exteriorReleaseFiles.model,signal),signal):fetchVerified(exteriorReleaseFiles.model,signal),
-    fetchVerified(exteriorReleaseFiles.ao, signal),
-    fetchVerified(exteriorReleaseFiles.layout, signal),
-  ]);
+  const [model, ao, metadata] = await (prestarted??requestExteriorReleaseBytes(signal,coreDisk));
   signal.throwIfAborted();
   const layout: unknown = JSON.parse(new TextDecoder().decode(metadata));
   const gltf = await new GLTFLoader().parseAsync(model, '/stage/');
