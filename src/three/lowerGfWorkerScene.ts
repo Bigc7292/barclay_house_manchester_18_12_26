@@ -20,6 +20,9 @@ import { buildLowerGfScene, type LowerGfSceneResources } from './buildLowerGfSce
 import { resolveSolarAngleAndKey, attachClipPlaneToRoot } from './viewerHelpers';
 import { accentLampHandles, syncLampCircuits, applyLampState } from './interactivePropsThree';
 import type { WorkerSceneState } from './lowerGfWorkerProtocol';
+import {createScenePreparationTracker} from './lowerGfScenePreparation';
+import {LOWER_GF_FURNITURE} from '../data/lowerGfPlan';
+import {LOWER_GF_CORE_REPLACEMENTS,LOWER_GF_EXTRA_PLACEMENTS,MASTER_ASSET_CATALOG} from '../data/furnishingManifest';
 
 /** Isolated renderer-ownership experiment, not a replacement for the full viewer.
  * Same actual buildLowerGfScene, default feature flags, desktop render quality,
@@ -60,8 +63,32 @@ export function createLowerGfWorkerScene(
   fillLight.position.set(-4,7,-14);fillLight.castShadow=false;scene.add(fillLight);
   let currentMainLightsOn=true,disposed=false,initialized=false,queued=false,assetChanges=0;
   let state=initial,seq=0,timer:ReturnType<typeof setTimeout>|undefined;
+  const flags=new URLSearchParams(search).getAll('firstFrame');
+  const prepareFirst=flags.length===1&&flags[0]==='allPrepared';
+  let prepareTimeout:ReturnType<typeof setTimeout>|undefined,prepared=false,startPermitted=false,holdReported=false;
+  const preparation=prepareFirst?createScenePreparationTracker(preparationChanged):undefined;
+  function preparationChanged(){
+    if(!initialized||disposed||!preparation)return;
+    const p=preparation.snapshot();
+    if(p.lateOrDuplicate||p.failed){holdPreparation('Preparation transaction failure or violation');return;}
+    if(p.ready&&!prepared){
+      prepared=true;if(prepareTimeout!==undefined)clearTimeout(prepareTimeout);
+      const expected=expectedLightHandles();
+      const actualLamps=resources.lampHandles.map(x=>x.id).sort(),actualTv=resources.tvHandles.map(x=>x.id).sort();
+      if(JSON.stringify(actualLamps)!==JSON.stringify(expected.lamps)||JSON.stringify(actualTv)!==JSON.stringify(expected.tv)){
+        holdPreparation('Exact authored lights/TV registration mismatch');return;
+      }
+      report({kind:'prepared',slotIds:p.records.filter(x=>x.kind==='slot').map(x=>x.id).sort(),textureCount:p.records.filter(x=>x.kind==='texture').length,actualLamps,actualTv});
+      // Host releases the first render with its latest bounded state snapshot.
+    }
+  }
+  function holdPreparation(message:string){
+    if(holdReported)return;holdReported=true;
+    report({kind:'error',message,ledger:preparation?.snapshot()});dispose();
+  }
   function assetChanged(){assetChanges++;if(initialized)requestRender();}
     const resources: LowerGfSceneResources = buildLowerGfScene({
+      ...(preparation?{scenePreparation:preparation}:{}),
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(search)||releasedInteriorFeature(search,'g13GroundingReview'),
       g13BlueSofa: releasedInteriorFeature(search,'g13BlueSofa'),
@@ -255,7 +282,7 @@ export function createLowerGfWorkerScene(
     camera.fov=p.f;camera.lookAt(target);camera.updateProjectionMatrix();
   }
   function requestRender(){
-    if(disposed||queued)return;
+    if(disposed||queued||prepareFirst&&(!prepared||!startPermitted))return;
     queued=true;
     timer=setTimeout(()=>{
       queued=false;if(disposed)return;
@@ -265,17 +292,37 @@ export function createLowerGfWorkerScene(
         renderer.render(scene,camera);
         // This is a renderer return, not display presentation or full asset settle.
         report({kind:'render-returned',seq,renderMs:performance.now()-begin,assetChanges,programs:renderer.info.programs?.length,
-          drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,lamps:resources.lampHandles.length});
+          drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,lamps:resources.lampHandles.length,tv:resources.tvHandles.length});
       }catch(e){report({kind:'error',message:String(e)});dispose();}
     },0);
   }
-  function dispose(){if(disposed)return;disposed=true;if(timer!==undefined)clearTimeout(timer);resources.dispose();envTarget.dispose();renderer.dispose();}
+  function dispose(){if(disposed)return;disposed=true;if(timer!==undefined)clearTimeout(timer);if(prepareTimeout!==undefined)clearTimeout(prepareTimeout);resources.dispose();envTarget.dispose();renderer.dispose();}
   canvas.addEventListener('webglcontextlost', (e:Event)=>{e.preventDefault();report({kind:'error',message:'Context lost'});dispose();},{once:true});
   initialized=true;
-  report({kind:'initialized',gpu});
-  requestRender();
+  report({kind:'initialized',gpu,prepareFirst});
+  if(preparation){
+    prepareTimeout=setTimeout(()=>holdPreparation('Prepared first frame deadline: actual slot/texture closure not reached'),30000);
+    preparation.seal();
+  }else requestRender();
   return {apply(nextSeq:number,next:WorkerSceneState){
     if(disposed||nextSeq<=seq)return;
     seq=nextSeq;state=next;report({kind:'accepted',seq});requestRender();
+  },startPreparedFrame(nextSeq:number,next:WorkerSceneState){
+    if(disposed||!prepareFirst||!prepared||startPermitted||nextSeq<seq)return;
+    startPermitted=true;seq=nextSeq;state=next;report({kind:'accepted',seq});requestRender();
   },dispose};
+}
+
+export function expectedLightHandles(){
+  const tv:string[]=[],lamps:string[]=[];
+  for(const furn of LOWER_GF_FURNITURE){
+    const rule=LOWER_GF_CORE_REPLACEMENTS[furn.kind];
+    if(!rule||MASTER_ASSET_CATALOG[rule.assetKey].renderMode!=='model')continue;
+    rule.decorProps?.forEach((p,i)=>{
+      if(p.assetKey==='tv_display')tv.push(furn.id+'_prop_'+i);
+      if(p.assetKey==='bedside_lamp'&&MASTER_ASSET_CATALOG[p.assetKey].renderMode==='model')lamps.push(furn.id+'_prop_'+i);
+    });
+  }
+  for(const extra of LOWER_GF_EXTRA_PLACEMENTS)if(extra.id==='g12_floor_lamp'||(extra.assetKey==='floor_lamp'||extra.assetKey==='dining_pendant')&&MASTER_ASSET_CATALOG[extra.assetKey].renderMode==='model')lamps.push(extra.id);
+  return {tv:tv.sort(),lamps:lamps.sort()};
 }

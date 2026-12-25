@@ -34,7 +34,8 @@ import {
   LOWER_GF_EXTRA_PLACEMENTS,
   MASTER_ASSET_CATALOG,
 } from '../data/furnishingManifest';
-import { disposeMirrorReflectors, mountFurnishingSlot } from './barclayAssetLoader';
+import { disposeMirrorReflectors, mountFurnishingSlot as mountActualFurnishingSlot, type PlaceAssetOptions } from './barclayAssetLoader';
+import type {ScenePreparationTracker} from './lowerGfScenePreparation';
 import { g13FurnishingPriority } from './g13AssetPriorityReview';
 import {
   createArtCanvasTexture,
@@ -101,6 +102,8 @@ export interface LowerGfSceneResources {
 }
 
 export function buildLowerGfScene(options: {
+  /** Only isolated prepared-first-frame review tracks terminal transactions. */
+  scenePreparation?:ScenePreparationTracker;
   isMobile: boolean;
   isSoftwareGl: boolean;
   maxAnisotropy: number;
@@ -179,7 +182,24 @@ export function buildLowerGfScene(options: {
     return g;
   };
 
-  const texLoader = createLowerGfTextureLoader();
+  const loader = createLowerGfTextureLoader();
+  const preparation=options.scenePreparation;
+  // Default path is the same actual loader, without any transaction tracking.
+  const texLoader:ReturnType<typeof createLowerGfTextureLoader> = preparation ? {
+    load(url,onLoad,onProgress,onError){
+      const terminal=preparation.start('texture',url);
+      try{return loader.load(url,value=>{
+        try{onLoad?.(value);}catch(e){terminal('failed');throw e;}
+        terminal('loaded');
+      },onProgress,error=>{try{onError?.(error);}finally{terminal('failed');}});}
+      catch(e){terminal('failed');throw e;}
+    }
+  }:loader;
+  const mountFurnishingSlot=preparation ? (args:PlaceAssetOptions)=>{
+    const terminal=preparation.start('slot',args.slotId);
+    try{return mountActualFurnishingSlot({...args,onTerminal:terminal});}
+    catch(e){terminal('failed');throw e;}
+  }:mountActualFurnishingSlot;
   let sceneOakCache: ReturnType<typeof createG13SceneOakCache> | null = null;
   const subscribeG13Oak = (subscriber: Parameters<ReturnType<typeof createG13SceneOakCache>['subscribe']>[0]) => {
     // Lazy scene life: absent style flags request nothing; both styles share the

@@ -10,6 +10,7 @@ channel.onmessage=({data})=>{
     channel.postMessage({kind:'accepted',seq:0});
     renderer=createLowerGfWorkerScene(data.canvas,data.search,data.width,data.height,data.dpr,data.state,m=>channel.postMessage(m));
   }else if(data.kind==='state')renderer?.apply(data.seq,data.state);
+  else if(data.kind==='start-first')renderer?.startPreparedFrame(data.seq,data.state);
   else{renderer?.dispose();renderer=undefined;}
  }catch(e){channel.postMessage({kind:'error',message:String(e)});}
 };

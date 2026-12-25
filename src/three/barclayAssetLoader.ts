@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import type { LowerGfCanvasTexture } from './lowerGfCanvas';
+import type {PreparationTerminal} from './lowerGfScenePreparation';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
@@ -586,6 +587,8 @@ export interface PlaceAssetOptions {
   hideFallbackOnLoad?: boolean;
   isDisposed?: () => boolean;
   onLoaded?: (slotGroup: THREE.Group, spec: MasterAssetSpec, fittedSize: THREE.Vector3) => void;
+  /** Optional review-only terminal receipt after nested registrations in onLoaded. */
+  onTerminal?: (outcome:PreparationTerminal)=>void;
   showWirePlaceholderIfNoFallback?: boolean;
 }
 
@@ -653,6 +656,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       opts.proceduralFallback.visible = false;
     }
     opts.onLoaded?.(slotGroup, spec, size);
+    opts.onTerminal?.('loaded');
     return slotGroup;
   }
 
@@ -660,6 +664,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     if (!opts.proceduralFallback && opts.showWirePlaceholderIfNoFallback) {
       slotGroup.add(createPendingAssetPlaceholder(dims, spec.anchorMode));
     }
+    opts.onTerminal?.('intentional-placeholder');
     return slotGroup;
   }
 
@@ -680,7 +685,7 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
     loadPriority: opts.loadPriority,
   })
     .then(({ group: modelClone, size }) => {
-      if (opts.isDisposed?.()) return;
+      if (opts.isDisposed?.()) { opts.onTerminal?.('cancelled'); return; }
       if (placeholder) {
         slotGroup.remove(placeholder);
         placeholder.traverse((o) => {
@@ -718,8 +723,10 @@ export function mountFurnishingSlot(opts: PlaceAssetOptions): THREE.Group {
       }
 
       opts.onLoaded?.(slotGroup, spec, size);
+      opts.onTerminal?.('loaded');
     })
     .catch((err) => {
+      opts.onTerminal?.('failed');
       // Keep procedural fallback or clean architectural placeholder if an asset fails to fetch
       if (import.meta.env.DEV) {
         console.warn(`[barclayAssetLoader] Keeping fallback for ${opts.slotId} (${spec.url}):`, err);

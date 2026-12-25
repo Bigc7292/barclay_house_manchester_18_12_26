@@ -3,18 +3,19 @@ const el=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T;
 const canvas=el<HTMLCanvasElement>('scene'),status=el('status');
 const mode=new URLSearchParams(location.search).get('mode')==='main'?'main':'worker';
 const initial=workerInitialState();
-let renderer:{apply(seq:number,state:WorkerSceneState):void;dispose():void}|undefined;
+let renderer:{apply(seq:number,state:WorkerSceneState):void;startPreparedFrame(seq:number,state:WorkerSceneState):void;dispose():void}|undefined;
 let worker:Worker|undefined,stopped=false,firstRender=false;
 let lastReport='';
 const refresh=()=>{status.textContent=firstRender?
   mode+': local intent #'+queue.queuedSeq+'; renderer owner accepted #'+queue.accepted+'; render returned #'+queue.returned+'. '+lastReport:
   mode+': local intent #'+queue.queuedSeq+'; accepted #'+queue.accepted+'; waiting for actual first render return. '+lastReport;};
-const queue=createLatestWorkerStateQueue((intent:WorkerStateIntent)=>{if(stopped)return;worker?worker.postMessage(intent):renderer?.apply(intent.seq,intent.state);});
+const queue=createLatestWorkerStateQueue((intent:WorkerStateIntent)=>{if(stopped)return;worker?worker.postMessage(intent):intent.kind==='start-first'?renderer?.startPreparedFrame(intent.seq,intent.state):renderer?.apply(intent.seq,intent.state);});
 const report=(m:any)=>{
  if(stopped)return;
  if(m.kind==='error'){stopped=true;status.textContent='HOLD: '+m.message;status.className='hold';worker?.terminate();renderer?.dispose();return;}
  if(m.kind==='accepted')queue.onAccepted(m.seq);
  if(m.kind==='initialized')lastReport=String(m.gpu);
+ if(m.kind==='prepared'){lastReport='Actual asset transactions closed; requesting first frame.';queue.onPrepared();}
  if(m.kind==='render-returned'){
    firstRender=true;queue.onRenderReturned(m.seq);
    lastReport='render '+m.renderMs.toFixed(1)+'ms; asset callbacks '+m.assetChanges+'; lamps '+m.lamps+'; programs '+m.programs+'; triangles '+m.triangles+'. Not a GPU-presented or settled-assets receipt.';
