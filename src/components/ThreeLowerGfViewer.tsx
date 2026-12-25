@@ -1,3 +1,4 @@
+import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
 import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
 import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
@@ -345,6 +346,7 @@ export function ThreeLowerGfViewer({
       const runtimePointSession=runtimePointsTrial?createLowerGfRuntimePointSession(notice=>{
         renderer.domElement.dataset.lgfRuntimePoints=notice.status;
         if(notice.reason){renderer.domElement.dataset.lgfRuntimePointsReason=notice.reason;
+          if(renderer.domElement.dataset.lgfUnifiedOutput==='active')renderer.domElement.dataset.lgfUnifiedOutput='stock';
           if(import.meta.env.DEV)console.warn('[LGF POINT LOOP]',JSON.stringify(notice));return;}
         if(!notice.stats)return;
         const x=notice.stats;
@@ -354,6 +356,11 @@ export function ThreeLowerGfViewer({
           runtimePointsTraceKey=key;runtimePointsTraceCount++;console.info('[LGF POINT LOOP]',JSON.stringify(notice));}
       }):null;
       if(runtimePointSession)renderer.domElement.dataset.lgfRuntimePoints='requested';
+      const outputParams=new URLSearchParams(window.location.search).getAll('lgfUnifiedOutput');
+      const outputRequested=outputParams.length===1&&outputParams[0]==='1'&&window.location.search.replace(/^\?/,'').split('&').includes('lgfUnifiedOutput=1');
+      const unifiedOutputTrial=unifiedOutputBuildAvailable&&!!runtimePointSession&&outputRequested;
+      if(outputRequested&&!unifiedOutputTrial)renderer.domElement.dataset.lgfUnifiedOutput='stock';
+      let outputNoticeKey='';
 
       let clearAudioOnContextLoss = () => {};
       const requestRenderWhenReady = createLowerGfInitRenderGate(
@@ -475,7 +482,9 @@ export function ThreeLowerGfViewer({
     });
     scene.add(resources.root);
     const runtimePointDraw=(stage:'compile'|'render',draw:()=>void)=>{
-      if(runtimePointSession)runtimePointSession.scope(renderer,scene,camera,resources,stage,draw);
+      if(runtimePointSession)runtimePointSession.scope(renderer,scene,camera,resources,stage,draw,unifiedOutputTrial?({materials,reflectors},render)=>runUnifiedOutputScope(renderer,materials,reflectors,render,notice=>{
+        const key=JSON.stringify(notice);if(key!==outputNoticeKey){outputNoticeKey=key;renderer.domElement.dataset.lgfUnifiedOutput=notice.status;renderer.domElement.dataset.lgfUnifiedOutputStats=key;}
+      }):undefined);
       else draw();
     };
 

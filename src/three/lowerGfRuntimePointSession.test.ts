@@ -60,3 +60,26 @@ test('draw exception or unexpected virtual-camera layer never leaves masks, shad
  assert.throws(()=>x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>x.original.onBeforeRender(x.renderer,x.scene,x.mirrorCam,x.mesh.geometry,x.mesh,null as any)),/camera layer/);
  assert.equal(x.notices[0].status,'failed');assert.ok(x.sourcesAll().every(l=>l.layers.mask===1));assert.equal(x.renderer.debug.onShaderError,null);assert.equal(x.original.onBeforeCompile,old);
 });
+import {Reflector} from 'three/examples/jsm/objects/Reflector.js';
+import {blueG13DonorSofa} from './g13BlueDonorSofa';
+test('actual output registry only receives exact default or audited source shader hooks and stock reflector, late arrivals rescanned',()=>{
+ const x=setup();const standard=new T.MeshStandardMaterial(),basic=new T.MeshBasicMaterial(),unknown=new T.MeshBasicMaterial();
+ unknown.onBeforeCompile=s=>{s.fragmentShader+='\n// unknown';};
+ x.scene.add(new T.Mesh(new T.BoxGeometry(),standard),new T.Mesh(new T.BoxGeometry(),basic),new T.Mesh(new T.BoxGeometry(),unknown));
+ const group=new T.Group();group.name='AssetSlot_g13_sofa';const donor=new T.MeshStandardMaterial({map:new T.Texture()});donor.name='Sofa_01';const donorMesh=new T.Mesh(new T.BoxGeometry(),donor);group.add(donorMesh);x.scene.add(group);
+ assert.equal(blueG13DonorSofa(group,()=>{}),1);
+ const mirror=new Reflector(new T.PlaneGeometry(1,1),{textureWidth:512,textureHeight:512});mirror.name='MirrorReflectorPane';mirror.userData.isMirrorReflector=true;x.scene.add(mirror);
+ const fakeMirror=new Reflector(new T.PlaneGeometry(1,1),{textureWidth:512,textureHeight:512});fakeMirror.name='NotApproved';x.scene.add(fakeMirror);
+ let draws=0;
+ x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>draws++,({materials,reflectors},draw)=>{
+  assert.deepEqual(new Set(materials),new Set([standard,basic,donorMesh.material]));assert.deepEqual(reflectors,[mirror]);draw();
+ });
+ const late=new T.MeshPhysicalMaterial({clearcoat:.9});x.scene.add(new T.Mesh(new T.BoxGeometry(),late));
+ x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>draws++,({materials},draw)=>{assert.ok(materials.includes(late));assert.ok(!materials.includes(x.original));draw();});
+ assert.equal(draws,2);x.q.dispose();mirror.dispose();fakeMirror.dispose();
+});
+test('runtime point source guard rejects before unified scope, original stock draw preserved',()=>{
+ const x=setup();x.scene.add(new T.PointLight());let collected=0,draws=0;
+ x.q.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>draws++,(_p,draw)=>{collected++;draw();});
+ assert.equal(collected,0);assert.equal(draws,1);assert.equal(x.q.enabled,false);
+});

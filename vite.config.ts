@@ -3,12 +3,15 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {unifiedOutputReviewPlugin,unifiedOutputSourceAlias} from './scripts/lgf-output-fixture-transform.mjs';
 
 export default defineConfig(() => {
+  const unifiedOutputReview = process.env.BH_LGF_UNIFIED_OUTPUT_REVIEW === '1';
   return {
     plugins: [
       react(),
       tailwindcss(),
+      unifiedOutputReviewPlugin(unifiedOutputReview),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -29,9 +32,7 @@ export default defineConfig(() => {
       },
     ],
     resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
+      alias: [...(unifiedOutputReview?[unifiedOutputSourceAlias()]:[]),{find:'@',replacement:path.resolve(__dirname,'.')}],
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

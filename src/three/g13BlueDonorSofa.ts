@@ -3,6 +3,12 @@ import * as THREE from 'three';
 /** Recolour existing Poly Haven Sofa_01 upholstery, not its dark wooden frame.
  * The donor's material, geometry, UV, normal and roughness are retained.
  * The loaded slot shares source materials with other units; clone before styling. */
+const outputSafeBlueHooks = new WeakMap<THREE.Material,{compile:THREE.Material['onBeforeCompile'];key:THREE.Material['customProgramCacheKey']}>();
+/** Exact original donor hook identity; no trust in arbitrary cache-key strings. */
+export function isOutputSafeG13BlueDonorHook(material:THREE.Material,compile:THREE.Material['onBeforeCompile'],key:THREE.Material['customProgramCacheKey']){
+  const approved=outputSafeBlueHooks.get(material);
+  return !!approved&&approved.compile===compile&&approved.key===key;
+}
 export function blueG13DonorSofa(group: THREE.Group, track: (mat:THREE.Material)=>void) {
   if (group.name !== 'AssetSlot_g13_sofa') return 0;
   const clones = new Map<THREE.Material,THREE.Material>();
@@ -24,6 +30,7 @@ export function blueG13DonorSofa(group: THREE.Group, track: (mat:THREE.Material)
         `);
       };
       material.customProgramCacheKey = () => 'bh-g13-blue-textile-v1';
+      outputSafeBlueHooks.set(material,{compile:material.onBeforeCompile,key:material.customProgramCacheKey});
       clones.set(original,material); track(material);
       return material;
     };

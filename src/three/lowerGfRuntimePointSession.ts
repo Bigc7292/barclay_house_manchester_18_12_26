@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {Reflector} from 'three/examples/jsm/objects/Reflector.js';
+import {isOutputSafeG13BlueDonorHook} from './g13BlueDonorSofa';
 import {captureShadowlessPointRows,patchShadowlessPointLoop,MAX_REVIEW_POINTS} from './lowerGfRuntimePointLoopProof';
 import {LOWER_GF_FURNITURE} from '../data/lowerGfPlan';
 import {LOWER_GF_CORE_REPLACEMENTS,LOWER_GF_EXTRA_PLACEMENTS,MASTER_ASSET_CATALOG} from '../data/furnishingManifest';
@@ -28,8 +30,9 @@ export function expectedRuntimeLightIds(){
 }
 function uniqueSubset(ids:readonly string[],expected:readonly string[]){return ids.length===new Set(ids).size&&ids.every(id=>expected.includes(id));}
 const allowedUnlit=new Set(['MeshBasicMaterial','LineBasicMaterial','LineDashedMaterial','PointsMaterial','SpriteMaterial','MeshDepthMaterial','MeshDistanceMaterial','MeshNormalMaterial','ShadowMaterial']);
-type StandardHook={material:T.MeshStandardMaterial;compile:T.Material['onBeforeCompile'];key:T.Material['customProgramCacheKey'];before:T.Material['onBeforeRender'];keyValue:string;disposeHook:()=>void};
+type StandardHook={material:T.MeshStandardMaterial;compile:T.Material['onBeforeCompile'];key:T.Material['customProgramCacheKey'];before:T.Material['onBeforeRender'];keyValue:string;disposeHook:()=>void;patchedCompile?:T.Material['onBeforeCompile'];patchedKey?:T.Material['customProgramCacheKey']};
 type DrawStats={stage:'compile'|'render';duration:number;prepMs:number;pointCount:number;visiblePoints:number;sourcePoints:number;lampIds:string[];tvIds:string[];patchedMaterials:number;programs:number;cameraCount:number};
+export type RuntimePointOutputScope=(inputs:{materials:readonly T.Material[];reflectors:readonly T.Object3D[]},draw:()=>void)=>void;
 export type RuntimePointNotice={status:'active'|'rejected'|'failed';reason?:string;stats?:DrawStats};
 
 /** Runtime-point opt-in. Source logical objects keep original masks and
@@ -71,21 +74,28 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
    }
    h.before.apply(this,args);
   };
+  h.patchedCompile=material.onBeforeCompile;h.patchedKey=material.customProgramCacheKey;
   material.addEventListener('dispose',h.disposeHook);
   material.needsUpdate=true;
  }
- function verify(scene:T.Scene,camera:T.Camera,sources:PointSources){
+ function verify(scene:T.Scene,camera:T.Camera,sources:PointSources,collectOutput=false){
   if(T.REVISION!=='187'||camera.layers.mask!==1)throw Error('Unsupported renderer revision or camera layers');
   const lamps=sources.lampHandles.map(x=>x.id).sort(),tv=sources.tvHandles.map(x=>x.id).sort();
   if(sources.pointLights.length!==3||sources.exteriorLights.length!==2||!uniqueSubset(lamps,expected.lamps)||!uniqueSubset(tv,expected.tv))throw Error('Unrecognized Lower GF logical point IDs');
   const authored=[...sources.pointLights,...sources.exteriorLights,...sources.lampHandles.map(x=>x.light),...sources.tvHandles.map(x=>x.bounceLight)];
   if(authored.length>MAX_REVIEW_POINTS||new Set(authored).size!==authored.length||authored.some(p=>!p.isPointLight||p.castShadow||p.layers.mask!==1||!p.parent))throw Error('Unrecognized point topology/mask/shadow');
-  const scenePoints:T.PointLight[]=[],materials=new Set<T.MeshStandardMaterial>();
+  const scenePoints:T.PointLight[]=[],materials=new Set<T.MeshStandardMaterial>(),outputCandidates=collectOutput?new Set<T.Material>():null,outputReflectors:T.Object3D[]=[];
   scene.traverse(obj=>{
    const p=obj as T.PointLight;if(p.isPointLight)scenePoints.push(p);
    const candidate=(obj as T.Mesh).material;
    if(!candidate)return;
+   if(collectOutput&&obj instanceof Reflector&&obj.userData.isMirrorReflector===true&&obj.name==='MirrorReflectorPane'&&obj.material instanceof T.ShaderMaterial){
+    const stock=(Reflector as unknown as {ReflectorShader?:{vertexShader:string;fragmentShader:string}}).ReflectorShader;
+    const m=obj.material;
+    if(stock&&m.vertexShader===stock.vertexShader&&m.fragmentShader===stock.fragmentShader&&m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&m.customProgramCacheKey===T.Material.prototype.customProgramCacheKey&&m.uniforms.tDiffuse?.value===obj.getRenderTarget().texture)outputReflectors.push(obj);
+   }
    for(const mat of Array.isArray(candidate)?candidate:[candidate]){
+    if(outputCandidates&&(mat instanceof T.MeshStandardMaterial||mat instanceof T.MeshBasicMaterial))outputCandidates.add(mat);
     if(mat instanceof T.MeshStandardMaterial)materials.add(mat);
     else if(!allowedUnlit.has(mat.type)&&!((mat instanceof T.ShaderMaterial)&&!mat.lights))throw Error('Unsupported lit material: '+mat.type);
    }
@@ -95,15 +105,15 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
   scene.traverseVisible(obj=>{if((obj as T.DirectionalLight).isDirectionalLight&&obj.layers.test(camera.layers))dirs++;});
   // Original r187 direct multiscattering guard remains valid.
   if(dirs!==2)throw Error('Unexpected directional light topology');
-  return {authored,materials,lamps,tv};
+  return {authored,materials,lamps,tv,outputCandidates,outputReflectors};
  }
- function scope(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,sources:PointSources,stage:DrawStats['stage'],draw:()=>void){
+ function scope(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,sources:PointSources,stage:DrawStats['stage'],draw:()=>void,outputScope?:RuntimePointOutputScope){
   if(!enabled){draw();return;}
   if(inScope)throw Error('Nested runtime-point scope (reflector must reuse world uniforms)');
   const begun=performance.now();
   let plan:ReturnType<typeof verify>,rows:ReturnType<typeof captureShadowlessPointRows>;
   try{
-   plan=verify(scene,camera,sources);rows=captureShadowlessPointRows(scene,camera);
+   plan=verify(scene,camera,sources,!!outputScope);rows=captureShadowlessPointRows(scene,camera);
    for(const material of plan.materials)patch(material);
   }catch(e){enabled=false;restore();report({status:'rejected',reason:String(e)});draw();return;}
   // Update before masking; world-space data valid for all actual draw cameras.
@@ -120,7 +130,17 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
   for(const l of plan.authored)l.layers.disableAll();
   const prepMs=performance.now()-begun,drawBegin=performance.now();
   try{
-   draw();
+   if(outputScope&&plan.outputCandidates){
+    const eligible=[...plan.outputCandidates].filter(m=>{
+     if(m instanceof T.MeshStandardMaterial){
+      const h=hooks.get(m);if(!h||m.onBeforeCompile!==h.patchedCompile||m.customProgramCacheKey!==h.patchedKey)return false;
+      const originalDefault=h.compile===T.Material.prototype.onBeforeCompile&&h.key===T.Material.prototype.customProgramCacheKey;
+      return originalDefault||isOutputSafeG13BlueDonorHook(m,h.compile,h.key);
+     }
+     return m.onBeforeCompile===T.Material.prototype.onBeforeCompile&&m.customProgramCacheKey===T.Material.prototype.customProgramCacheKey;
+    });
+    outputScope({materials:eligible,reflectors:plan.outputReflectors},draw);
+   }else draw();
    if(shaderFailure)throw Error(shaderFailure);
   }catch(e){
    enabled=false;report({status:'failed',reason:String(e)});throw e;
