@@ -29,6 +29,7 @@ import {
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot, loadNormalizedMasterAsset } from '../three/barclayAssetLoader';
 import {startTypicalShowerPrefetch} from '../three/typicalShowerPrefetch';
+import {typicalStaticScreenCompileRequested,supportsStaticScreenCompile,selectStaticScreenLeaves,staticCompileGroup,staticScreenSignature,scheduleStaticScreenCompile} from '../three/typicalStaticScreenCompile';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -310,6 +311,19 @@ export function ThreeBarclayViewer({
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFShadowMap;
     }
+    const staticConnection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+    const staticCap={preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,saveData:staticConnection?.saveData,effectiveType:staticConnection?.effectiveType};
+    const staticRequested=window.location.search.includes('typicalStaticScreenCompile=1')&&typicalStaticScreenCompileRequested(window.location.href,staticCap);
+    const staticCompileTrial=staticRequested&&supportsStaticScreenCompile(renderer);
+    let staticModelMounted=false,staticShowerMounted=false,staticAttempted=false,staticPending=false,staticFirstReturned=false;
+    let staticAbort:AbortController|null=null,staticCurrent:(()=>boolean)|null=null;
+    if(staticRequested)renderer.domElement.dataset.typicalStaticScreenCompile=staticCompileTrial?'requested':'unsupported';
+    const releaseStatic=(status:'compiled'|'timeout'|'rejected'|'stale',resume=true)=>{
+      if(!staticPending)return;staticPending=false;staticAbort?.abort();staticAbort=null;staticCurrent=null;
+      if(!disposed){renderer.domElement.dataset.typicalStaticScreenCompile=status;renderBusy=false;if(resume)requestRender();}
+    };
+    const onStaticContextLoss=()=>releaseStatic('stale',false);
+    if(staticCompileTrial)renderer.domElement.addEventListener('webglcontextlost',onStaticContextLoss);
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
     renderer.domElement.style.height = '100%';
@@ -1098,6 +1112,12 @@ export function ThreeBarclayViewer({
             }
             // Donor is already mounted; retain original fallback on failed loads.
             hideExplicitTwoBedLegacyMeshes(nodeByName, p.replacesTwoBedNodes ?? []);
+            if(staticCompileTrial&&p.id==='tb_shower'){
+              const originals=new Set(nodeByName.get('Shower_glass_wall')??[]),old=[...originals][0] as THREE.Mesh|undefined;
+              const oldMat=old&&!Array.isArray(old.material)?old.material as THREE.MeshPhysicalMaterial:null;
+              let donorMeshes=0;loadedSlot.traverse(o=>{if((o as THREE.Mesh).isMesh&&o.visible)donorMeshes++;});
+              staticShowerMounted=originals.size===1&&old?.isMesh===true&&old.visible===false&&oldMat?.transmission===1&&donorMeshes>0;
+            }
             if (p.assetKey === 'tv_display') {
               const screenMat = loadedSlot.userData.tvScreenMat as
                 | THREE.MeshPhysicalMaterial
@@ -1254,8 +1274,8 @@ export function ThreeBarclayViewer({
         prepInterior(gltf.scene);
         applyTimeOfDay(timeOfDayRef.current, solarHourRef.current);
         setLoadPct(100);
-        setModelsReady(true);
-        setLoadMsg('');
+        staticModelMounted=true;
+        if(!staticCompileTrial){setModelsReady(true);setLoadMsg('');}
         requestRender();
       },
       (evt) => {
@@ -2075,7 +2095,26 @@ export function ThreeBarclayViewer({
       }
 
       measureTool.group.visible = !hudHiddenRef.current;
+      if(staticCompileTrial&&staticModelMounted&&!staticAttempted){
+        staticAttempted=true;
+        const validPose=()=>!disposed&&!document.hidden&&currentPreset==='i_bath'&&fp&&!flying&&typicalStaticScreenCompileRequested(window.location.href,staticCap)&&sectionHeightRef.current===null&&timeOfDayRef.current==='noon'&&solarHourRef.current===null&&supportsStaticScreenCompile(renderer);
+        const leaves=staticShowerMounted&&validPose()?selectStaticScreenLeaves(scene,camera):null;
+        const signature=leaves?staticScreenSignature(scene,camera,leaves):null;
+        if(leaves&&signature){
+          try{
+            const group=staticCompileGroup(leaves);staticAbort=new AbortController();staticPending=true;
+            staticCurrent=()=>{if(!validPose())return false;const selected=selectStaticScreenLeaves(scene,camera);return !!selected&&selected.every((o,i)=>o===leaves[i])&&staticScreenSignature(scene,camera,selected)===signature;};
+            renderer.domElement.dataset.typicalStaticScreenCompile='pending';
+            renderer.domElement.dataset.typicalStaticScreenLeaves=leaves.map(m=>m.name).join('|');
+            renderBusy=false;loopActive=false;
+            scheduleStaticScreenCompile({signal:staticAbort.signal,compile:()=>renderer.compileAsync(group,camera,scene),isCurrent:()=>staticCurrent?.()===true,finish:status=>releaseStatic(status)});
+            return;
+          }catch{staticPending=false;staticAbort?.abort();staticAbort=null;staticCurrent=null;}
+        }
+        renderer.domElement.dataset.typicalStaticScreenCompile='skipped';
+      }
       renderer.render(scene, camera);
+      if(staticCompileTrial&&staticModelMounted&&!staticFirstReturned){staticFirstReturned=true;setModelsReady(true);setLoadMsg('');}
       measureTool.syncLabelPositions(
         camera,
         host.clientWidth,
@@ -2137,6 +2176,7 @@ export function ThreeBarclayViewer({
 
     scheduleFrame = (continuing = false) => {
       if (disposed) return;
+      if(staticPending){renderDirty=true;if(staticCurrent?.()!==true)releaseStatic('stale');return;}
       if (renderBusy) {
         renderDirty = true;
         return;
@@ -2148,6 +2188,7 @@ export function ThreeBarclayViewer({
     scheduleFrame(false);
 
     cleanupFn = () => {
+      staticAbort?.abort();staticPending=false;staticCurrent=null;if(staticCompileTrial)renderer.domElement.removeEventListener('webglcontextlost',onStaticContextLoss);
       if(unitInteractionsEnabled){localTvAudio.clear();renderer.domElement.removeEventListener('webglcontextlost',onAudioContextLoss);window.removeEventListener('pagehide',onAudioContextLoss);}
       disposed = true;
       cancelAnimationFrame(animFrameFly);
