@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { BUILDING_CORE_DISK_CAP, BUILDING_CORE_DISK_NAME, CORE_DISK_HEADROOM, CORE_DISK_TTL_MS, buildingCoreDiskRequested, buildingCoreDiskEligible, coreDiskBudgetAllows, createBuildingCoreDiskSession, type CoreDiskClock, type CoreDiskStorage } from './buildingCoreDiskReview';
+import { BUILDING_CORE_DISK_CAP, BUILDING_CORE_DISK_NAME, CORE_DISK_HEADROOM, CORE_DISK_TTL_MS, buildingCoreDiskRequested, buildingCoreDiskEligible, buildingCoreDiskTraceRequested, coreDiskBudgetAllows, createBuildingCoreDiskSession, type CoreDiskClock, type CoreDiskStorage, type CoreDiskTrace } from './buildingCoreDiskReview';
 import { westCornerReviewRequested } from './westCornerReviewRoute';
 import { westUpperGfReviewRequested } from './westUpperGfReview';
 const original=new Uint8Array([1,2,3,4]), lock={bytes:4,sha256:createHash('sha256').update(original).digest('hex')};
@@ -38,9 +38,9 @@ function fakeClock(){
  return {clock,frames,idle,timers,frame:()=>run(frames),idleNow:()=>run(idle),expire:()=>run(timers),hide:()=>{visible=false}};
 }
 // Correctness fixtures are not GPU/CPU timing benchmarks; explicit timeout test still uses 10 ms.
-function setup(fs=fakeStorage(),budget=allowed,ms=2000){
+function setup(fs=fakeStorage(),budget=allowed,ms=2000,trace?:CoreDiskTrace){
  const fc=fakeClock(),states:string[]=[];
- const session=createBuildingCoreDiskSession({lock,origin,storage:fs.storage,estimate:async()=>budget,clock:fc.clock,state:s=>states.push(s),readMs:ms,writeMs:2000});
+ const session=createBuildingCoreDiskSession({lock,origin,storage:fs.storage,estimate:async()=>budget,clock:fc.clock,state:s=>states.push(s),trace,readMs:ms,writeMs:2000});
  return {...fs,...fc,states,session};
 }
 async function until(check:()=>boolean){
@@ -155,3 +155,22 @@ test('ordinary verified west upper-GF route only; prior/fallback/original/other 
  }
 });
 
+
+test('diagnostic trace strictly loopback-only and rejects ambiguous flags',()=>{
+ for(const host of ['127.0.0.1','localhost','[::1]'])assert.equal(buildingCoreDiskTraceRequested('?buildingCoreDiskTrace=1',host),true);
+ for(const q of ['', '?buildingCoreDiskTrace=0','?buildingCoreDiskTrace=1&buildingCoreDiskTrace=1','?buildingCoreDiskTrace=true'])assert.equal(buildingCoreDiskTraceRequested(q,'localhost'),false);
+ assert.equal(buildingCoreDiskTraceRequested('?buildingCoreDiskTrace=1','barclayhousemanchestergf.vercel.app'),false);
+});
+test('timing diagnostic preserves exact write semantics including sink errors',async()=>{
+ const events:string[]=[];
+ const x=setup(fakeStorage(),allowed,2000,(phase)=>{events.push(phase);if(phase==='hash-start')throw Error('diagnostic sink')});
+ await x.session.load(async()=>copy(),sig());x.session.afterFirstDraw();x.frame();x.frame();x.idleNow();await until(()=>x.states.includes('stored'));
+ const expected=['read-start','read-end','state-miss','network-start','network-verified','lease-start','state-pending-first-frame','after-first-draw','post-draw-raf-one','post-draw-raf-two','idle-requested','idle-admitted','quota-start','quota-end','hash-start','hash-end','owner-start','owner-end','state-writing','put-start','put-end','state-stored'];
+ assert.deepEqual(events,expected);assert.equal(x.items.size,1);assert.deepEqual(new Uint8Array(await x.items.get(key)!.clone().arrayBuffer()),original);
+});
+test('diagnostic distinguishes lease expiry before post-draw admission without retaining body',async()=>{
+ const events:string[]=[];const x=setup(fakeStorage(),allowed,2000,(phase)=>events.push(phase));
+ await x.session.load(async()=>copy(),sig());x.session.afterFirstDraw();x.frame();x.expire();x.frame();x.idleNow();
+ assert.ok(events.includes('lease-expiry-fired'));assert.ok(!events.includes('idle-admitted'));assert.ok(!events.includes('hash-start'));assert.equal(x.items.size,0);
+ assert.deepEqual(x.states,['miss','pending-first-frame','write-expired']);
+});
