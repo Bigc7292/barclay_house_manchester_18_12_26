@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
+import {Reflector} from 'three/examples/jsm/objects/Reflector.js';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -101,10 +102,32 @@ test('actual source GLB and every potential donor has no additional punctual lig
 
 test('actual typical viewer keeps sole main render path, mirror renderer and stock readiness; opt-in readiness only after actual mounted-model draw returns',()=>{
  const viewer=readFileSync(new URL('../components/ThreeBarclayViewer.tsx',import.meta.url),'utf8'),loader=readFileSync(new URL('./barclayAssetLoader.ts',import.meta.url),'utf8');
- assert.match(viewer,/typicalRuntimePointRequested\(window.location.href/);assert.match(viewer,/runtimePointSession\.scope\(renderer,scene,camera,\{pointLights,exteriorLights:streetLights,lampHandles,tvHandles,directionalLights:\[sunLight\],hemisphereLights:\[hemi\]\},'render',\(\)=>renderer\.render\(scene,camera\)\)/);
+ assert.match(viewer,/typicalRuntimePointRequested\(window.location.href/);assert.match(viewer,/runtimePointSession\.scope\(renderer,scene,camera,\{pointLights,exteriorLights:streetLights,lampHandles,tvHandles,directionalLights:\[sunLight\],hemisphereLights:\[hemi\]\},'render',\(\)=>renderer\.render\(scene,camera\),outputScope\)/);
  assert.match(viewer,/if\(modelMounted&&!firstModelDrawComplete\)\{[\s\S]*?setModelsReady\(true\)/);assert.match(viewer,/if\(!runtimePointSession\)\{setModelsReady\(true\);setLoadMsg\(''\);\}/);
  assert.match(viewer,/else renderer\.render\(scene, camera\);/);assert.match(viewer,/if\s*\(disposed\|\|runtimeRenderFailed\) return;/);assert.match(viewer,/runtimePointSession\?\.dispose\(\);\s*disposeMirrorReflectors\(scene\);/);
  assert.match(viewer,/renderer\.shadowMap\.type = THREE\.PCFShadowMap/);assert.match(viewer,/pmrem\.fromScene\(new RoomEnvironment\(\), 0\.04\)/);
  assert.match(loader,/textureWidth: 512,\s*textureHeight: 512/);assert.match(loader,/limitMirrorPasses\(reflector\)/);
  assert.equal([...viewer.matchAll(/renderer\.compileAsync\(|renderer\.compile\(/g)].length,0);
+});
+
+
+test('strict build and route composition: combined query requires exact transformed build, no stock/mobile/software or duplicate admission',()=>{
+ const yes={...orbitCap,unifiedOutputBuild:true};const combined=orbit+'&typicalUnifiedOutput=1';
+ assert.equal(typicalRuntimePointRequested(combined,orbitCap),false);assert.ok(typicalRuntimePointRequested(combined,yes));assert.ok(typicalRuntimePointRequested(orbit,yes));
+ assert.ok(typicalRuntimePointRequested(walk+'&typicalUnifiedOutput=1',{...walkCap,unifiedOutputBuild:true}));
+ for(const url of [combined+'&typicalUnifiedOutput=1',combined.replace('Output=1','Output=%31'),combined.replace('Output=1','Output=0'),combined.replace('&typicalRuntimePoints=1',''),combined.replace('127.0.0.1:5480','example.com')])assert.equal(typicalRuntimePointRequested(url,yes),false,url);
+ assert.equal(typicalRuntimePointRequested(combined,{...yes,isMobile:true}),false);assert.equal(typicalRuntimePointRequested(combined,{...yes,isSoftwareGl:true}),false);
+});
+
+test('actual point scope approves only default-source hooks and native authored reflector identity; late assets included, changed hooks/spoof excluded, failures restore',()=>{
+ const x=setup(),standard=new T.MeshStandardMaterial(),basic=new T.MeshBasicMaterial(),physical=new T.MeshPhysicalMaterial({transmission:.7});
+ x.scene.add(new T.Mesh(new T.BoxGeometry(),standard),new T.Mesh(new T.BoxGeometry(),basic),new T.Mesh(new T.BoxGeometry(),physical));
+ function mir(slotId:string){const slot=new T.Group();slot.userData.slotId=slotId;slot.name=`AssetSlot_${slotId}`;slot.userData.assetKey=slotId==='tb_bath_mirror'?'wall_mirror_bath':'wall_mirror_full';const m=new Reflector(new T.PlaneGeometry(),{textureWidth:512,textureHeight:512});m.name='MirrorReflectorPane';m.userData.isMirrorReflector=true;slot.add(m);x.scene.add(slot);return m;}
+ const valid=mir('tb_bath_mirror'),unknown=mir('foreign_slot'),changed=mir('tb_hall_mirror');(changed.material as T.ShaderMaterial).fragmentShader+='\n// custom';
+ const echo=(inputs:{materials:readonly T.Material[];reflectors:readonly T.Object3D[]},draw:()=>void)=>{assert.ok(inputs.materials.includes(standard));assert.ok(inputs.materials.includes(basic));assert.ok(inputs.materials.includes(physical));assert.ok(!inputs.materials.includes(x.material));assert.ok(!inputs.materials.includes(x.unlit));assert.deepEqual(inputs.reflectors,[valid]);assert.ok(x.all().every(p=>p.layers.mask===0));draw();};
+ x.session.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{},echo);
+ const late=new T.MeshStandardMaterial();x.scene.add(new T.Mesh(new T.BoxGeometry(),late));x.session.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{},(inputs,draw)=>{echo(inputs,()=>{assert.ok(inputs.materials.includes(late));draw();});});
+ basic.onBeforeCompile=()=>{};x.session.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{},(inputs,draw)=>{assert.ok(!inputs.materials.includes(basic));draw();});
+ assert.throws(()=>x.session.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{},()=>{throw Error('guard draw exception');}),/guard draw exception/);assert.ok(x.all().every(p=>p.layers.mask===1));assert.equal(standard.onBeforeCompile,T.Material.prototype.onBeforeCompile);
+ for(const m of [valid,unknown,changed])m.dispose();
 });

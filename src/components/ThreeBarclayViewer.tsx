@@ -29,6 +29,8 @@ import {
 } from '../data/furnishingManifest';
 import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
 import {createTypicalRuntimePointSession,typicalRuntimePointRequested} from '../three/typicalRuntimePointSession';
+import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
+import type {RuntimePointOutputScope} from '../three/lowerGfRuntimePointSession';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -287,14 +289,16 @@ export function ThreeBarclayViewer({
       let pitch = 0;
       let currentPreset: InteriorPresetKey = activePreset;
       let runtimeRenderFailed=false,modelMounted=false,firstModelDrawComplete=false;
-      const runtimePointsTrial=window.location.search.includes('typicalRuntimePoints=1')&&typicalRuntimePointRequested(window.location.href,{isMobile,isSoftwareGl,uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),preset:activePreset,walk:walkMode});
+      const runtimePointsTrial=window.location.search.includes('typicalRuntimePoints=1')&&typicalRuntimePointRequested(window.location.href,{isMobile,isSoftwareGl,uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),preset:activePreset,walk:walkMode,unifiedOutputBuild:unifiedOutputBuildAvailable});
+      const unifiedOutputTrial=runtimePointsTrial&&unifiedOutputBuildAvailable&&new URLSearchParams(window.location.search).get('typicalUnifiedOutput')==='1';
+      const outputScope:RuntimePointOutputScope|undefined=unifiedOutputTrial?({materials,reflectors},draw)=>{runUnifiedOutputScope(renderer,materials,reflectors,draw,notice=>{renderer.domElement.dataset.typicalUnifiedOutput=notice.status;renderer.domElement.dataset.typicalUnifiedOutputStats=JSON.stringify(notice);});}:undefined;
       let runtimePointsTraceKey='',runtimePointsTraceCount=0;
       let runtimePointSession:ReturnType<typeof createTypicalRuntimePointSession>|null=null;
       if(runtimePointsTrial){
         try{
           runtimePointSession=createTypicalRuntimePointSession(notice=>{
             renderer.domElement.dataset.typicalRuntimePoints=notice.status;
-            if(notice.reason){renderer.domElement.dataset.typicalRuntimePointsReason=notice.reason;if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP]',JSON.stringify(notice));return;}
+            if(notice.reason){if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput=notice.status==='failed'?'failed':'stock';renderer.domElement.dataset.typicalRuntimePointsReason=notice.reason;if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP]',JSON.stringify(notice));return;}
             if(!notice.stats)return;const x=notice.stats;
             renderer.domElement.dataset.typicalRuntimePointStats=JSON.stringify(x);
             const key=[x.stage,x.sourcePoints,x.visiblePoints,x.pointCount,x.programs,x.cameraCount].join('/');
@@ -2089,12 +2093,13 @@ export function ThreeBarclayViewer({
       measureTool.group.visible = !hudHiddenRef.current;
       if(runtimePointSession){
         try{
-          runtimePointSession.scope(renderer,scene,camera,{pointLights,exteriorLights:streetLights,lampHandles,tvHandles,directionalLights:[sunLight],hemisphereLights:[hemi]},'render',()=>renderer.render(scene,camera));
+          runtimePointSession.scope(renderer,scene,camera,{pointLights,exteriorLights:streetLights,lampHandles,tvHandles,directionalLights:[sunLight],hemisphereLights:[hemi]},'render',()=>renderer.render(scene,camera),outputScope);
         }catch(error){
           // Never silently retry a failed patched draw, particularly inside a
           // reflection pass. The shared session restored source masks/hooks.
           runtimeRenderFailed=true;renderBusy=false;renderDirty=false;loopActive=false;
           renderer.domElement.dataset.typicalRuntimePoints='failed';
+          if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput='failed';
           setWebglError('The isolated runtime point-light review could not render. Return to the ordinary 3D link without typicalRuntimePoints=1.');
           if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP] draw failed',error);
           return;
