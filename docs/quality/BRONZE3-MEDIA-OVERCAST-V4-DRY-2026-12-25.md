@@ -1,0 +1,16 @@
+# Bronze Studio 3 V4 media + overcast dry candidate
+Explicit owner feedback: television and TV unit in rejected actual matched V3 are not realistic. Source and prior exact checkpoints preserved. No production changes or further paid GPU in this step.
+
+## Repeatable importer fault pattern
+An active glTF scene is not the same as the renderer's imported node list: retained two unreachable original console nodes became standalone Blender objects and obscured genuinely authored joinery. Derivative prunes ONLY those two inactive nodes via the existing checked cloud GLB helper. Every active node, transform, mesh, material, accessor, buffer view and binary byte remains exact aside from necessary remapped node indices. Actual Blender import independently verifies 32 active media-kit meshes, 4,040 triangles, five expected owner roots, no orphan body/top. Original prior and rejected scenes are still available for rollback.
+
+## Physical TV representation, render-only
+Separate fit candidate reserves exact existing outer display dimensions and matrix; retains original source owner, name and stand; thin dark slightly reflective display glass, satin bezel, slim rear case and physical stand neck bridging the prior unsupported gap. Existing stand and source shared hob material untouched. Original TV mesh and source binary still retained. Blender imports 38 active media-kit meshes, 5,148 triangles, all owner vertices inside original conservative source footprint. Original runtime control bindings/Welcome/audio remain untouched; any eventual runtime integration requires real interaction/visual/physics verification. No fake screen image.
+
+## Daylight diagnosis
+V3 showed giant artificial aperture disk emitters and darkened room. Remove exclusively two render-only environmental disks, retain existing 95W interior fill. Actual source windows, perimeter frames, .97 transmission, walls and apertures unchanged. Broad continuous procedural neutral overcast World supplies the same incident, camera, glossy and transmission illumination; no divergent camera-specific sky, no invented city or source-photo pixels. Strength is a diagnostic starting point, not an as-built measured illuminance. Matched prior exact camera/exposure and sample settings retained.
+
+## Target visibility
+Full emitted triangle BVH from actual scene (114,828 triangles), 96×54 complete-scene vs target-only ray silhouette comparison, full vertex projections and prior proven native stance (not runtime teleports). Matched TV 100% target silhouette visible; console 75.3% due genuine adjacent kitchen cabinetry and TV overlap, old orphan blockers gone. Separate static media-detail camera from actual prior safe bedroom stance, 32mm, whole target geometry in frame: TV 100%, console 93.43% visible, combined coverage 16.78%. Both exact packed candidates and independent cap-13 dry receipts retained privately. Detail angle is diagnostic, not yet rendered and not proof of photorealism. No second paid submission until explicit allocation. Source position data and proprietary plans remain private.
+
+Strict V2 HOLD. Fresh actual matched and detail render, independent source-fit/native/visual/browser evidence, further cloth and wardrobe refinement and owner review required. No release.
