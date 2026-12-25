@@ -1,17 +1,18 @@
 import * as THREE from 'three';
+import {createLowerGfCanvas,type LowerGfCanvasTexture} from './lowerGfCanvas';
 import {
   classifyInteractiveUserData,
   type TvChannelId,
 } from './interactiveProps';
 
-const tvTexCache = new Map<Exclude<TvChannelId, 'off'>, THREE.CanvasTexture>();
-let canalBackdropTexCache: THREE.CanvasTexture | null = null;
+const tvTexCache = new Map<Exclude<TvChannelId, 'off'>, LowerGfCanvasTexture>();
+let canalBackdropTexCache: LowerGfCanvasTexture | null = null;
 
-export function getTvChannelTexture(channel: Exclude<TvChannelId, 'off'>): THREE.CanvasTexture {
+export function getTvChannelTexture(channel: Exclude<TvChannelId, 'off'>): LowerGfCanvasTexture {
   const existing = tvTexCache.get(channel);
   if (existing) return existing;
 
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = 512;
   canvas.height = 288;
   const ctx = canvas.getContext('2d')!;
@@ -126,12 +127,12 @@ export function getTvChannelTexture(channel: Exclude<TvChannelId, 'off'>): THREE
   return tex;
 }
 
-export function getCanalBackdropTexture(): THREE.CanvasTexture {
+export function getCanalBackdropTexture(): LowerGfCanvasTexture {
   if (canalBackdropTexCache) return canalBackdropTexCache;
 
   const w = 1024;
   const h = 384;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d')!;

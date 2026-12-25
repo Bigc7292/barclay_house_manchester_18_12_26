@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { LowerGfCanvasTexture } from './lowerGfCanvas';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { Reflector } from 'three/examples/jsm/objects/Reflector.js';
@@ -158,8 +159,8 @@ _sharedLoadingManager.addHandler(
 const _sharedLoader = new GLTFLoader(_sharedLoadingManager);
 _sharedLoader.setMeshoptDecoder(MeshoptDecoder);
 
-let _cachedTvTexture: THREE.CanvasTexture | null = null;
-function getSharedTvTexture(): THREE.CanvasTexture {
+let _cachedTvTexture: LowerGfCanvasTexture | null = null;
+function getSharedTvTexture(): LowerGfCanvasTexture {
   if (!_cachedTvTexture) {
     _cachedTvTexture = createTvAmbientTexture();
   }

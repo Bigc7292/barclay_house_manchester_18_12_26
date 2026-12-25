@@ -4,6 +4,7 @@ import {makeG12WallSconce} from './g12WallSconce';
 import {blueG13DonorSofa} from './g13BlueDonorSofa';
 import {makeG13Wardrobe,useG13Wardrobe,type WardrobeLeaf} from './g13Wardrobe';
 import * as THREE from 'three';
+import {createLowerGfTextureLoader} from './lowerGfCanvas';
 import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
@@ -178,7 +179,7 @@ export function buildLowerGfScene(options: {
     return g;
   };
 
-  const texLoader = new THREE.TextureLoader();
+  const texLoader = createLowerGfTextureLoader();
   let sceneOakCache: ReturnType<typeof createG13SceneOakCache> | null = null;
   const subscribeG13Oak = (subscriber: Parameters<ReturnType<typeof createG13SceneOakCache>['subscribe']>[0]) => {
     // Lazy scene life: absent style flags request nothing; both styles share the

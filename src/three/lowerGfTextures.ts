@@ -1,18 +1,19 @@
 import * as THREE from 'three';
+import {createLowerGfCanvas,type LowerGfCanvasTexture} from './lowerGfCanvas';
 
 export interface OakTextureSet {
-  albedo: THREE.CanvasTexture;
-  roughness: THREE.CanvasTexture;
+  albedo: LowerGfCanvasTexture;
+  roughness: LowerGfCanvasTexture;
 }
 
 export function createProceduralOakTextures(maxAnisotropy: number, isMobile: boolean): OakTextureSet {
   const size = isMobile ? 512 : 1024;
-  const albedoCanvas = document.createElement('canvas');
+  const albedoCanvas = createLowerGfCanvas();
   albedoCanvas.width = size;
   albedoCanvas.height = size;
   const ctx = albedoCanvas.getContext('2d')!;
 
-  const roughCanvas = document.createElement('canvas');
+  const roughCanvas = createLowerGfCanvas();
   roughCanvas.width = size;
   roughCanvas.height = size;
   const rctx = roughCanvas.getContext('2d')!;
@@ -107,16 +108,16 @@ export function createProceduralOakTextures(maxAnisotropy: number, isMobile: boo
 }
 
 export function createProceduralTileTextures(maxAnisotropy: number, isMobile: boolean): {
-  albedo: THREE.CanvasTexture;
-  roughness: THREE.CanvasTexture;
+  albedo: LowerGfCanvasTexture;
+  roughness: LowerGfCanvasTexture;
 } {
   const size = 512;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
 
-  const rCanvas = document.createElement('canvas');
+  const rCanvas = createLowerGfCanvas();
   rCanvas.width = size;
   rCanvas.height = size;
   const rctx = rCanvas.getContext('2d')!;
@@ -185,16 +186,16 @@ export function createProceduralTileTextures(maxAnisotropy: number, isMobile: bo
 }
 
 export function createProceduralPlasterTextures(): {
-  albedo: THREE.CanvasTexture;
-  roughness: THREE.CanvasTexture;
+  albedo: LowerGfCanvasTexture;
+  roughness: LowerGfCanvasTexture;
 } {
   const size = 512;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
 
-  const rCanvas = document.createElement('canvas');
+  const rCanvas = createLowerGfCanvas();
   rCanvas.width = size;
   rCanvas.height = size;
   const rctx = rCanvas.getContext('2d')!;
@@ -247,9 +248,9 @@ export function createProceduralPlasterTextures(): {
   return { albedo, roughness };
 }
 
-export function createProceduralQuartzTexture(): THREE.CanvasTexture {
+export function createProceduralQuartzTexture(): LowerGfCanvasTexture {
   const size = 512;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
@@ -280,8 +281,8 @@ export function createProceduralQuartzTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export function createInductionHobTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
+export function createInductionHobTexture(): LowerGfCanvasTexture {
+  const canvas = createLowerGfCanvas();
   canvas.width = 256;
   canvas.height = 256;
   const ctx = canvas.getContext('2d')!;
@@ -325,8 +326,8 @@ export function createInductionHobTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export function createTvAmbientTexture(): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
+export function createTvAmbientTexture(): LowerGfCanvasTexture {
+  const canvas = createLowerGfCanvas();
   canvas.width = 512;
   canvas.height = 288;
   const ctx = canvas.getContext('2d')!;
@@ -350,8 +351,8 @@ export function createTvAmbientTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export function createArtCanvasTexture(variant: 0 | 1 | 2): THREE.CanvasTexture {
-  const canvas = document.createElement('canvas');
+export function createArtCanvasTexture(variant: 0 | 1 | 2): LowerGfCanvasTexture {
+  const canvas = createLowerGfCanvas();
   canvas.width = 256;
   canvas.height = 320;
   const ctx = canvas.getContext('2d')!;
@@ -400,9 +401,9 @@ export function createArtCanvasTexture(variant: 0 | 1 | 2): THREE.CanvasTexture 
   return tex;
 }
 
-export function createContactShadowTexture(): THREE.CanvasTexture {
+export function createContactShadowTexture(): LowerGfCanvasTexture {
   const size = 128;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
@@ -476,9 +477,9 @@ export function createPlasterNormalTexture(): THREE.DataTexture {
   return tex;
 }
 
-export function createProceduralRugTexture(maxAnisotropy: number, isMobile: boolean): THREE.CanvasTexture {
+export function createProceduralRugTexture(maxAnisotropy: number, isMobile: boolean): LowerGfCanvasTexture {
   const size = 512;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
@@ -487,7 +488,7 @@ export function createProceduralRugTexture(maxAnisotropy: number, isMobile: bool
   ctx.fillRect(0, 0, size, size);
 
   // Fast woven bouclé tile pattern (avoids >10k fillRect calls per mount)
-  const patCanvas = document.createElement('canvas');
+  const patCanvas = createLowerGfCanvas();
   patCanvas.width = 24;
   patCanvas.height = 16;
   const pctx = patCanvas.getContext('2d')!;
@@ -525,9 +526,9 @@ export function createProceduralRugTexture(maxAnisotropy: number, isMobile: bool
   return tex;
 }
 
-export function createProceduralCurtainTexture(): THREE.CanvasTexture {
+export function createProceduralCurtainTexture(): LowerGfCanvasTexture {
   const size = 256;
-  const canvas = document.createElement('canvas');
+  const canvas = createLowerGfCanvas();
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d')!;
@@ -555,9 +556,9 @@ export function createProceduralCurtainTexture(): THREE.CanvasTexture {
 export function createProceduralBrickCobbleTexture(
   maxAnisotropy: number,
   isMobile: boolean
-): { brick: THREE.CanvasTexture; cobble: THREE.CanvasTexture } {
+): { brick: LowerGfCanvasTexture; cobble: LowerGfCanvasTexture } {
   const bSize = 512;
-  const bCanvas = document.createElement('canvas');
+  const bCanvas = createLowerGfCanvas();
   bCanvas.width = bSize;
   bCanvas.height = bSize;
   const bctx = bCanvas.getContext('2d')!;
@@ -588,7 +589,7 @@ export function createProceduralBrickCobbleTexture(
   brick.repeat.set(3.5, 1.8);
 
   // Dark Yorkstone / granite cobble towpath texture
-  const cCanvas = document.createElement('canvas');
+  const cCanvas = createLowerGfCanvas();
   cCanvas.width = bSize;
   cCanvas.height = bSize;
   const cctx = cCanvas.getContext('2d')!;
