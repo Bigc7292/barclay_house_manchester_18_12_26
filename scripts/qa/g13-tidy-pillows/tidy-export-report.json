@@ -1,0 +1,19 @@
+{
+  "sha256": "6fbf666d4aa8eaebcdbb063e3f986b14503a4bf4f6719cb2ebd69e9bd1268048",
+  "bytes": 836852,
+  "quiltSHA": "14255717de6931ae79fe72aa945a206b08815a4adcc95c35bdbf8121681d9c05",
+  "parts": [
+    {
+      "part": 1,
+      "verticesChanged": 5087,
+      "AOmin": 217,
+      "AOmax": 255
+    },
+    {
+      "part": 2,
+      "verticesChanged": 1653,
+      "AOmin": 216,
+      "AOmax": 255
+    }
+  ]
+}

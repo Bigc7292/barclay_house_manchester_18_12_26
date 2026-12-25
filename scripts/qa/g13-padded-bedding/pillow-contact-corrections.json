@@ -1,0 +1,151 @@
+{
+  "g13_bed1": [
+    {
+      "name": "rear left",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "rear right",
+      "initialOverlap": [
+        [
+          "Vertical channel",
+          28
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.003
+      ],
+      "remaining": []
+    },
+    {
+      "name": "front left",
+      "initialOverlap": [
+        [
+          "quilt",
+          16
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.002,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "front right",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "ivory accent",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "navy accent",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    }
+  ],
+  "g13_bed2": [
+    {
+      "name": "rear left",
+      "initialOverlap": [
+        [
+          "Vertical channel",
+          24
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0,
+        0.003
+      ],
+      "remaining": []
+    },
+    {
+      "name": "rear right",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "front left",
+      "initialOverlap": [
+        [
+          "quilt",
+          18
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.003,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "front right",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "ivory accent",
+      "initialOverlap": [],
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remaining": []
+    },
+    {
+      "name": "navy accent",
+      "initialOverlap": [
+        [
+          "quilt",
+          16
+        ]
+      ],
+      "translation": [
+        0.0,
+        0.0005,
+        0.0
+      ],
+      "remaining": []
+    }
+  ]
+}

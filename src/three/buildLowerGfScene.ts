@@ -8,6 +8,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
+import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS} from './g13PaddedBedding';
 import { G13_BED_DONOR_ENVELOPE, makeG13BedroomStyle, useG13BedroomStyle } from './g13BedroomStyleReview';
 import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13BedroomSoftReview';
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
@@ -123,6 +124,8 @@ export function buildLowerGfScene(options: {
   g13WardrobeReview?: boolean;
   g13BedroomStyleReview?: boolean;
   g13BedroomSoftReview?: boolean;
+  g13PaddedBeddingRelease?:boolean;
+  onG13PaddedBeddingReady?:(id:string)=>void;
   g13FridgeReview?: boolean;
   onG13FridgeReady?: () => void;
   sharedUnitInteractions?: boolean;
@@ -153,6 +156,8 @@ export function buildLowerGfScene(options: {
     g13WardrobeReview = false,
     g13BedroomStyleReview = false,
     g13BedroomSoftReview = false,
+    g13PaddedBeddingRelease=false,
+    onG13PaddedBeddingReady,
     g13FridgeReview = false,
     onG13FridgeReady,
     sharedUnitInteractions=false,
@@ -197,6 +202,8 @@ export function buildLowerGfScene(options: {
       ready(loaded);
     },undefined,failed));
   },()=>!!isDisposed?.());
+  const paddedBeddingCache=g13PaddedBeddingRelease?track(createPaddedBeddingCache(verifiedPaddedBytes,()=>!!isDisposed?.())):undefined;
+  const paddedMapCache=createPaddedMapCache((role,ready,failed)=>{track(texLoader.load(PADDED_MAPS[role].path,loaded=>ready(configurePaddedMap(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));},()=>!!isDisposed?.());
   const mSuffix = isMobile ? '_m' : '';
   const loadTex = (url: string, srgb: boolean, rep = 1) => {
     const t = track(texLoader.load(url, onTextureLoad));
@@ -1759,6 +1766,18 @@ export function buildLowerGfScene(options: {
         slot.name = `AssetSlot_${f.id}`;
         slot.userData = { slotId: f.id, assetKey: 'double_bed', roomLabel: f.roomId, provisionalG13BedStyle: true };
         slot.add(prototype.mesh);
+        // Exact accepted source IDs only. Do not replace visible bedding until both
+        // verified geometry bytes and the complete decoded texture set are ready.
+        if(paddedBeddingCache&&isPaddedBedId(f.id)){
+          paddedBeddingCache.subscribe(f.id,parts=>paddedMapCache.subscribe(maps=>{
+            if(isDisposed?.())return;
+            const tailored=prototype.applyTailoredBedding?.(undefined,parts);
+            if(!tailored)return;
+            for(const resource of tailored.resources)track(resource);
+            if(clipPlane)attachClipPlaneToRoot(tailored.group,clipPlane);
+            if(tailored.applyPaddedFabric?.(maps)){onG13PaddedBeddingReady?.(f.id);onTextureLoad?.();}
+          }));
+        }
         if(prototype.applyTeddyMaps) bedroomTeddyCache.subscribe(maps=>{
           if(!isDisposed?.() && prototype.applyTeddyMaps?.(maps))onTextureLoad?.();
         });
