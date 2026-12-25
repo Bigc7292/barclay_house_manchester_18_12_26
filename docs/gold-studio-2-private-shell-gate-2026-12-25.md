@@ -1,0 +1,7 @@
+# Private Gold Studio Layout 2 shell gate
+Date: 2026-12-25. Private proof only. No public deployment or indicated actual apartment.
+
+- Exact supplied original and derived calibrated plan visually compared. Traced rectangular outer envelope, enclosed storage and stepped bath/shower core, open living/sleeping/kitchen zones. Window, entry and bath leaf arcs traced; storage partial swing is unresolved and represented as a portal only, not asserted as a safe mechanism. Thin partition thickness and all verticals are explicitly illustrative, following existing LowerGF visual precedent.
+- Strict independent-layout validator passed. Private exact shell adapter admitted neutral input and supplemental geometry digest; both modeled entry and bathroom sweeps clear on CPU. Source symbols remain conservative obstacles, not fitted visual assets.
+- Nominal supplied ruler retained. Marketed category average does not specify gross/net; net-area sensitivity is a separate counterfactual and cannot replace the original. No walls or opening sizes were changed independent of that scale. Nominal collision route flags narrow transitions, so the shell remains HOLD for complete walking.
+- Direct private source/overlay/geometry, prior revisions and test ledgers retained locally. This rights-safe repository receipt excludes all source images, exact private coordinates, and raw plan-derived model data. No native full room robot, detailed furniture, appliance placement, material or performance claim; no GPU, public catalogue or main changes.
