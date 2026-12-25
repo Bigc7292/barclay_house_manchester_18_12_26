@@ -1,0 +1,9 @@
+# Legacy inventory normalization proof (private archive details omitted)
+
+Generic recovery procedure was independently run against the three already whole-archive-SHA-bound common migration packages and an exact trusted private registry. Their existing inventory used a list of member path, bytes and SHA, but omitted the separate human-readable migration note and the inventory itself. Do not weaken complete-inventory verification for legacy bundles.
+
+1. Independently verify original full archive SHA against the prior durable receipt; never internally regenerate an expected whole SHA from an untrusted copy.
+2. Normalize the original list of per-file digests into a map unchanged. Exactly enumerate archive regular files and intersect the list. If unknown unlisted content exists, stop. For the two known supplemental metadata files only, derive byte counts/digests from bytes of the already whole-archive-SHA-verified original and record the derivation explicitly; do not say these additional hashes were part of the prior member inventory.
+3. Use an external sidecar with explicit prior archive digest and every member hash/count. Preserve original archive unchanged; sidecar itself is separately SHA-bound and stored privately. Generic verifier uses manifestSidecar and membersField. No raw photos, plans, private paths, identities or sidecars committed.
+4. Observed generic source archive 121 files (119 original records + 2 supplemental metadata), reference archive 84 files (82+2), donor archive 50 files (48+2); total 255 current member CRC and independent SHA checks passed. Private sidecar package CRC and Library SHA readback verified. Registry retained 27 private entries and exact full prior SHA. Never claim source authenticity or rights from checksum alone.
+5. No provider/network install, no paid render, no production change. This is independent recovery verification, not a visual/native quality pass.
