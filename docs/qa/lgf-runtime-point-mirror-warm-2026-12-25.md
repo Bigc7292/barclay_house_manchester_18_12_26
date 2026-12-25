@@ -151,3 +151,56 @@ material group metadata, two GL calls forwarded and all wrappers restored.
 Actual native method configurability and overhead still unverified; trace
 timings are instrumentation-inclusive, not comparable performance scores.
 No GPU proof yet, no default deployment.
+
+### Actual first-mirror key trace — decisive bottleneck, still HOLD
+
+Exact baseline 3caf95f + private trace-only build; Chrome Iris Xe
+D3D11 1280x720, Building→Lower GF, actual first draw 4.150s,
+initial capture6.275s, click+label MainOff1195/LampOn917/MainOn612/
+LampOff572ms. One actual orbit at entry+9.6s, first mirror return
+6,879.5ms within enclosing 6,955.9ms renderer, drag screenshot8,182ms.
+Different asset/cache timing from previous run; not a speed A/B.
+First nested mirror 511 direct draws / 6,866.3ms total direct calls.
+
+* **26 new WebGLProgram keys, count45→71**; all26 identified exact
+  material/geometry/group. The actual first-use shader calls took
+  6,725.0ms (97.75% of nested mirror). In particular getProgramInfoLog
+  26 calls / **6,694.1ms** (97.30%, max442.5ms). linkProgram26 /0.6ms;
+  compileShader52 /0.2ms; getShaderInfoLog52 /15.7ms; getProgramParameter
+  78 /10.6ms; 950 active uniform and 950 uniform-location queries
+  total3.5ms, 66 attribute/location pairs0.3ms. Buffer/VAO5.3ms,
+  draw/clear/blit0.5ms, no traced texture uploads in mirror. This is
+  wall time of existing synchronous GL calls, not GPU timer-query time.
+  r187 lazy onFirstUse is waiting at program diagnostic query; do not
+  disable checks to hide wait. Enclosing parent direct calls59.7ms.
+* All26 new reflected program keys had exactly one prior screen key
+  among34 observed before mirror. Raw token difference only output
+  srgb→srgb-linear and ACES tone4→NoToneMapping0 (one basic key already
+  tone0). No missing or ambiguous pair; tone index exactly output+48.
+  Fixed target output validation at output+54. Classes: 16 standard,
+  6 physical, 3 basic, 1 ShaderMaterial. Lobby oak/plaster, bath tile,
+  unmapped/colored/sided materials, wardrobe envelope, upholstered bed
+  3 variants, backdrop, canal normal, tangent dining table, nightstand,
+  TV clearcoat, vertex-colored coffee table, plant leaves, actual mirror
+  shader, instanced leaves, both sides of window glass/street lamp and
+  shower glass, transparent basic contact/art. Exact key data preserved
+  privately, no source paths or private user metadata in this report.
+* Lazy diagnostic is the bottleneck on this pass, not geometry count,
+  texture upload or shadow draw. This supports an actual distinct-key
+  queue sourced from real screen draws, target-state exact key check,
+  same renderer compile one representative, KHR completion polling,
+  then normal program.getUniforms() after ready to finish lazy diagnostics.
+  No fake readiness or reflection skipping. Unknown/late variants stay
+  original rendering path; cannot promise zero stall. JS synchronous GL
+  calls cannot be hard-preempted; bounded admission and stop-on-overrun.
+* Trace 73 unique target-class keys, all26 new IDs accounted, no overflow,
+  all32 native methods patched, recorded bookkeeping351.1ms over
+  19.18s (not total instrumentation overhead). Trace stopped after first
+  mirror and following outer frame. All20 point sources, 12 lamp/3 TV
+  handles, pending0, 180 local requests, zero errors; last settled draw
+  50.1ms. No stock visual parity, no Walk/Sit proof. HOLD.
+* Private raw trace SHA256
+  75BB0586FE05554AB4A3EF8453004F2F1A52A062F270AF00569C7E26935054E7;
+  timing log SHA256
+  85F423E76DE9113893762A0B71B44C4E1547D2E81826D22EB4590DA72BFF2FBC.
+  Test browser/server stopped, no deployment.
