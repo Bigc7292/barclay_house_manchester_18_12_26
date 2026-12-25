@@ -15,3 +15,11 @@ Use an adaptive test goal, not a modified collider:
 - Doors are real native leaf actions with clearance and sweep checks. Test sequential entry close, bathroom open, bathroom traversal, return, bathroom close. An actual blocker or missing view remains HOLD.
 - Distinctly record near fixture, observed actual fixture geometry, interaction open/close, and round trip. Shell proxies cannot certify sofa sitting, wardrobe contents, fridge/freezer operation or finished shower use.
 - Repeat on final detailed fitted assets. Source-only footprint adjustments may pass reachability and still fail real collision, visible object fit or a hinge sweep. Require actual unchanged native collider behavior.
+
+## Fitted actual-asset follow-up
+
+The private fitted scene completed native entrance opening/closing, kitchen-to-sleeping-area-to-wardrobe-to-kitchen-to-entry movement and a separate actual living-area visit and return. Both independently aimed wardrobe leaves opened and closed, with an actual aperture/inside view; a curtain leaf, visual TV state and visual hob indicator activated and restored. These are observed state changes, not a claim of media audio playback or kitchen appliance simulation. The furnished lighting appearance was overexposed and explicitly remains a separate visual quality HOLD.
+
+The bathroom leaf initially correctly rejected a walker inside its sweep. After moving organically to a conservatively clear stance it opened and closed. The next traversal was not attempted because the old shell target was invalid in the updated fitted vanity collision envelope. A recalculated target using the exact live wall, furniture and approved open-leaf boxes now has clear source-level reachability with unchanged body clearance. That is a revised candidate for the next actual pass, not actual entry proof. Do not move the fixture or weaken the collision to rescue an obsolete QA target.
+
+Shower slider, actual bathroom walk-in/return, simultaneous wardrobe leaf configuration, second curtain and sofa sitting remain unverified. Fridge/freezer placement was not established by the source plan and must not be silently invented. Further interactions require exact feature availability and trusted proof. All private asset manifests, raw traces and images are retained privately; no raw source geometry or fitted derived data are published by this note.
