@@ -3,6 +3,7 @@ import {g12DiningPassageReleased,g12KitchenDiningReleased,g12PlantNookReleased} 
 import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
 import {wardrobeIdForPreset,availableWardrobeAngle} from '../three/authoredWardrobe';
 import {chooseLoungeSeatRoute,chooseLoungeSeatEntry,loungeStandingLegClear} from '../utils/loungeSeatApproach';
+import {seatGuidanceRequested,safeOuterSeatGuidance} from '../utils/safeOuterSeatGuidance';
 import {donorSofaWalkBox} from '../utils/donorSofaWalkBox';
 import {g12WardrobeBodyObbReleased,g12WardrobeBodyWalkBox} from '../utils/g12WardrobeBodyWalkBox';
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
@@ -1658,7 +1659,8 @@ export function ThreeLowerGfViewer({
         };
         step(0);return true;
       };
-      if (!seat) { if(!approachLounge())showHint('No clear path from here. Move closer or choose Jump to sofa & sit.'); return; }
+      const refusedSeatHint=(fallback:string)=>{const help=sharedInteractions&&seatGuidanceRequested(rendererReleaseSearch??window.location.search)&&sofa.userData.provisionalModernSofa!==true&&!bounds.isEmpty()?safeOuterSeatGuidance(unit,sofa.name,camera.position.toArray(),sofaBounds,toWorld,seatObstacles(),seatObstacles(true),floor,ordinarySeatWalkClear,lowerGfFloorYAt):null;showHint(help??fallback);};
+      if (!seat) { if(!approachLounge())refusedSeatHint('No clear path from here. Move closer or choose Jump to sofa & sit.'); return; }
       const p = toWorld(seat);
       if (Math.abs(lowerGfFloorYAt(p[0], p[2]) - floor) > .01) {
         showHint('No clear route to the sofa from here. Try the other cushion.'); return;
@@ -1699,7 +1701,7 @@ export function ThreeLowerGfViewer({
       }
       if(!directClear&&!waypoint&&!entry){
         if(approachLounge())return;
-        showHint(sofa.userData.provisionalModernSofa===true
+        refusedSeatHint(sofa.userData.provisionalModernSofa===true
           ? 'No clear route. Step slightly toward the open outer edge of the cushion, or try the other cushion.'
           : 'No clear route to the sofa from here. Try the other cushion.');
         return;
