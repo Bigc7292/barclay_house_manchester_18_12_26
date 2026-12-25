@@ -27,7 +27,8 @@ import {
   TWOBED_FURNISHING_PLACEMENTS,
   type MasterAssetKey,
 } from '../data/furnishingManifest';
-import { disposeMirrorReflectors, mountFurnishingSlot } from '../three/barclayAssetLoader';
+import { disposeMirrorReflectors, mountFurnishingSlot, loadNormalizedMasterAsset } from '../three/barclayAssetLoader';
+import {startTypicalShowerPrefetch} from '../three/typicalShowerPrefetch';
 import { createTwoBedCushionGeometry, createTwoBedThrowGeometry, isMeasuredTwoBedSofa, isTwoBedSoftRecoveryRequested, TWO_BED_MEASURED_SOFA_DECOR_Y, TWO_BED_MEASURED_THROW_X, TWO_BED_MEASURED_CUSHIONS, createTwoBedPlantFallback, hasCataloguePlantFoliage, hideExplicitTwoBedLegacyMeshes, isTypicalPlantVariant } from '../three/twoBedSoftFurnishings';
 import { createProceduralCurtainTexture, createProceduralRugTexture } from '../three/lowerGfTextures';
 import { inspectAtNdc, type InspectSpecResult } from '../three/inspectSpecs';
@@ -1268,6 +1269,15 @@ export function ThreeBarclayViewer({
         setLoadMsg('Unable to load the Two Bed apartment model.');
       }
     );
+
+    // One exact local Bath-only experiment after the original GLB request is
+    // started. Keep existing progressive mount/failure fallback unchanged.
+    if(window.location.search.includes('typicalShowerPrefetch=1')){
+      const connection=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+      startTypicalShowerPrefetch(window.location.href,{preset:activePreset,walk:walkMode,isMobile,isSoftwareGl,saveData:connection?.saveData,effectiveType:connection?.effectiveType},loadNormalizedMasterAsset,status=>{
+        if(!disposed)renderer.domElement.dataset.typicalShowerPrefetch=status;
+      });
+    }
 
     const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     let animFrameFly = 0;
