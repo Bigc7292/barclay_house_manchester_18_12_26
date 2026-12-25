@@ -12,18 +12,25 @@ export function recordShowerMount(slot,nodes){
 export function installShowerQa(r){
  if(!['127.0.0.1','localhost'].includes(location.hostname))return;
  const gl=r.getContext(),info=r.info,frames=[],started=performance.now();const state={mount:null,frames,gpu:null,traceOverheadMs:0,firstModel:null,firstDonor:null,frameCap:false};active=state;
- const ext=gl.getExtension('WEBGL_debug_renderer_info');state.gpu=String(gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER));
- let depth=0,frame=null,pending=false,latest=null,original=null,mirrorTargets=new Map(),returnedMirrors=new Map();
+ const ext=gl.getExtension('WEBGL_debug_renderer_info');state.gpu=String(gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER));state.parallelShaderCompile=gl.getExtension('KHR_parallel_shader_compile')!==null;
+ let depth=0,frame=null,activeDraw=null,pending=false,latest=null,original=null,mirrorTargets=new Map(),returnedMirrors=new Map(),knownLights=[],knownMirrors=[];
  const originalDirect=r.renderBufferDirect,originalRender=r.render,glMethods=['compileShader','linkProgram','getProgramInfoLog','getShaderInfoLog','getProgramParameter','getActiveUniform','getActiveAttrib'];
- for(const name of glMethods){const old=gl[name];if(typeof old!=='function')continue;gl[name]=function(){if(!frame)return old.apply(this,arguments);const t=performance.now();try{return old.apply(this,arguments);}finally{const v=frame.gl[name]??(frame.gl[name]={calls:0,ms:0});v.calls++;v.ms+=performance.now()-t;}};}
+ for(const name of glMethods){const old=gl[name];if(typeof old!=='function')continue;gl[name]=function(){if(!frame)return old.apply(this,arguments);const t=performance.now();try{return old.apply(this,arguments);}finally{const delta=performance.now()-t,v=frame.gl[name]??(frame.gl[name]={calls:0,ms:0});v.calls++;v.ms+=delta;if(activeDraw){const d=activeDraw[name]??(activeDraw[name]={calls:0,ms:0});d.calls++;d.ms+=delta;}}};}
  r.renderBufferDirect=function(camera,scene,geometry,material,object,group){
-  if(frame){frame.draws++;if(object?.name==='Shower_glass_wall'&&material.transmission>0)frame.originalTransmissionDraws++;if(material.transmission>0)frame.trueGlassDraws++;}
-  return originalDirect.apply(this,arguments);
+  if(!frame)return originalDirect.apply(this,arguments);
+  frame.draws++;if(object?.name==='Shower_glass_wall'&&material.transmission>0)frame.originalTransmissionDraws++;if(material.transmission>0)frame.trueGlassDraws++;
+  const previous=activeDraw,draw={};activeDraw=draw;const t=performance.now(),target=r.getRenderTarget();
+  try{return originalDirect.apply(this,arguments);}finally{
+   activeDraw=previous;if(draw.getProgramInfoLog?.calls||draw.linkProgram?.calls){
+    const program=r.properties.get(material).currentProgram,shadow=knownLights.find(o=>o.shadow?.map===target),mirror=knownMirrors.find(o=>o.getRenderTarget()===target);
+    if(frame.shaderRows.length<100)frame.shaderRows.push({duration:performance.now()-t,target:target===null?'screen':shadow?'exactShadow':mirror?'exactMirror':'other',targetOwner:shadow?.name??mirror?.name??null,targetWidth:target?.width??null,targetHeight:target?.height??null,material:{name:material.name,type:material.type,side:material.side,transparent:material.transparent,transmission:material.transmission??0,sheen:material.sheen??0,clearcoat:material.clearcoat??0,maps:['map','normalMap','roughnessMap','metalnessMap','aoMap','lightMap','emissiveMap','alphaMap','clearcoatMap','transmissionMap'].filter(k=>!!material[k])},object:{name:object.name,type:object.type,receiveShadow:object.receiveShadow},geometry:{attributes:Object.keys(geometry.attributes),group:group?{start:group.start,count:group.count,materialIndex:group.materialIndex}:null},program:{id:program?.id??null,key:program?.cacheKey??null},gl:draw});else frame.shaderRowOverflow++;
+   }
+  }
  };
  r.render=function(scene,camera){
   const outer=depth===0,rt=r.getRenderTarget(),capture=pending;let collected=false;
-  if(outer){const t=performance.now();if(!original)original=scene.getObjectByName('Shower_glass_wall');
-   const donor=state.mount;frame={start:performance.now(),duration:0,draws:0,originalTransmissionDraws:0,trueGlassDraws:0,originalVisible:visible(original),originalTransmission:materialTransmission(original),modelPresent:!!original,donorMounted:!!donor,programsBefore:info.programs?.length??0,gl:{}};
+  if(outer){const t=performance.now();if(!original)original=scene.getObjectByName('Shower_glass_wall');knownLights=[];knownMirrors=[];scene.traverseVisible(o=>{if(o.isLight)knownLights.push(o);if(o.isReflector&&o.getRenderTarget)knownMirrors.push(o);});
+   const donor=state.mount;frame={start:performance.now(),duration:0,draws:0,originalTransmissionDraws:0,trueGlassDraws:0,originalVisible:visible(original),originalTransmission:materialTransmission(original),modelPresent:!!original,donorMounted:!!donor,programsBefore:info.programs?.length??0,lights:knownLights.map(o=>({name:o.name,type:o.type,castShadow:!!o.castShadow,intensity:o.intensity})),shaderRows:[],shaderRowOverflow:0,gl:{}};
    if(capture){mirrorTargets=new Map();returnedMirrors=new Map();scene.traverse(o=>{if(o.isReflector&&o.userData?.isMirrorReflector&&o.getRenderTarget){const target=o.getRenderTarget(),pos=o.matrixWorld?.elements??[];let names=[];for(let x=o;x&&names.length<5;x=x.parent)if(x.name)names.push(x.name);mirrorTargets.set(target,{name:names.join('/'),position:[pos[12],pos[13],pos[14]],width:target.width,height:target.height});}});}
    state.traceOverheadMs+=performance.now()-t;
   }
