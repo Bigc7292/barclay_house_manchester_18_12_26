@@ -1,9 +1,10 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {footprintBoxes,shellContains,type ShellPlan} from './independentShellPlan';
+import {verifyContactAtlasReceipt,type ContactAtlasReceipt} from './independentDaylightPreview';
 import type {XZ} from './independentLayout';
 export type AssetFile={id:string;sha256:string;bytes:number};
-export type FurnishedManifest={schema:1;layoutSha256:string;geometrySha256:string;fitSha256:string;files:AssetFile[];fits:{id:string;sourceFootprintXZ:XZ[];fittedFootprintXZ:XZ[]}[];models:{file:string;positionXYZ:[number,number,number];yaw:number;owners:{id:string;node:string|null;boundsXYZ?:number[][];actions?:{node:string;kind:string;openRad?:number;openOffsetXZ?:XZ;openScaleAlongTrack?:number}[]}[]}[];reviewPose?:{eyeXYZ:[number,number,number];targetXYZ:[number,number,number]};lights:{id:string;positionXYZ:[number,number,number];targetXYZ:[number,number,number];lumenTarget:number}[]};
+export type FurnishedManifest={schema:1;layoutSha256:string;geometrySha256:string;fitSha256:string;files:AssetFile[];fits:{id:string;sourceFootprintXZ:XZ[];fittedFootprintXZ:XZ[]}[];models:{file:string;positionXYZ:[number,number,number];yaw:number;owners:{id:string;node:string|null;boundsXYZ?:number[][];actions?:{node:string;kind:string;openRad?:number;openOffsetXZ?:XZ;openScaleAlongTrack?:number}[]}[]}[];contactAtlas?:ContactAtlasReceipt;reviewPose?:{eyeXYZ:[number,number,number];targetXYZ:[number,number,number]};lights:{id:string;positionXYZ:[number,number,number];targetXYZ:[number,number,number];lumenTarget:number}[]};
 export const hash=async(b:ArrayBuffer)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
 export async function verifyFurnishedManifest(raw:string,expected:string,plan:ShellPlan):Promise<FurnishedManifest>{
  if(await hash(new TextEncoder().encode(raw).buffer)!==expected)throw Error('Furnishing manifest digest mismatch');
@@ -15,7 +16,7 @@ export async function verifyFurnishedManifest(raw:string,expected:string,plan:Sh
  const owners=new Set<string>();for(const model of m.models){if(!ids.has(model.file)||!Number.isFinite(model.yaw)||model.positionXYZ.length!==3||!model.positionXYZ.every(Number.isFinite))throw Error('Invalid model binding');for(const o of model.owners){if(owners.has(o.id)||(!fits.has(o.id)&&!o.boundsXYZ))throw Error('Unknown/duplicate owner '+o.id);owners.add(o.id)}}
  if([...fits].some(id=>!owners.has(id)&&!['hob','sink'].includes(id)))throw Error('Missing fitted visual owner');
  if(m.lights.length!==4||m.lights.some(l=>!l.positionXYZ.every(Number.isFinite)||!l.targetXYZ.every(Number.isFinite)||l.lumenTarget<=0||l.lumenTarget>1000))throw Error('Unexpected light topology');
- if(m.reviewPose){const {eyeXYZ:e,targetXYZ:t}=m.reviewPose;if(e.length!==3||t.length!==3||![...e,...t].every(Number.isFinite)||!shellContains([e[0],e[2]],plan.floor.perimeterXZ)||e[1]<plan.floor.floorY+1.5||e[1]>plan.floor.ceilingY)throw Error('Invalid private review camera')}
+ if(m.contactAtlas)verifyContactAtlasReceipt(m.contactAtlas,plan,m.files,m.models);if(m.reviewPose){const {eyeXYZ:e,targetXYZ:t}=m.reviewPose;if(e.length!==3||t.length!==3||![...e,...t].every(Number.isFinite)||!shellContains([e[0],e[2]],plan.floor.perimeterXZ)||e[1]<plan.floor.floorY+1.5||e[1]>plan.floor.ceilingY)throw Error('Invalid private review camera')}
  return m
 }
 export function fittedPlan(plan:ShellPlan,m:FurnishedManifest):ShellPlan{
