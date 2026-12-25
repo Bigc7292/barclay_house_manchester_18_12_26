@@ -1,0 +1,20 @@
+import type {IndependentLayoutV1,XZ} from './independentLayout';
+/** Shared pixel topology is a reuse candidate, never metric or product identity. */
+type Config={layoutId:string;topologySHA256:string;sourceSHA256:string;categoryAverageM2:number;reportedCalibratedInteriorPixels:number;derivedMetersPerPixel:number;finishIntent:unknown;status:string};
+type Template={sourceSHA256:string;sourceSizePx:number[];originPixel:number[];outerSourcePx:XZ[];walls:{id:string;startSourcePx:XZ;endSourcePx:XZ}[];rooms:{id:string;sourcePolygonPx:XZ[]}[];openings:{id:string;wallId:string;kind:string;t0:number;t1:number;connects:unknown;hinge:string;swingRad:number|null}[];fixtures:{id:string;sourceFootprintPx:XZ[]}[]};
+const sha=(s:string)=>/^[a-f0-9]{64}$/.test(s);
+const eq=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
+function projection(l:IndependentLayoutV1){return {origin:l.frame.originPixel,perimeter:l.perimeter.sourcePolygonPx,walls:l.walls.map(w=>({id:w.id,startSourcePx:w.sourceStartPx,endSourcePx:w.sourceEndPx})),rooms:l.rooms.map(r=>({id:r.id,sourcePolygonPx:r.sourcePolygonPx})),openings:l.openings.map(o=>({id:o.id,wallId:o.wallId,kind:o.kind,t0:o.t0,t1:o.t1,connects:o.connects,hinge:o.hinge,swingRad:o.swingRad})),fixtures:l.fixtures.map(f=>({id:f.id,sourceFootprintPx:f.sourceFootprintPx}))};}
+export function classifySharedPair(l:IndependentLayoutV1,r:IndependentLayoutV1,lc:Config,rc:Config,hash:string,t:Template){
+ const errors:string[]=[];const assert=(x:unknown,msg:string)=>{if(!x)errors.push(msg);};
+ const leftSource=l.sources.find(s=>s.id===l.frame.sourceId),rightSource=r.sources.find(s=>s.id===r.frame.sourceId);
+ assert(l.layoutId!==r.layoutId,'layout identity must remain independent');assert(l.status==='draft'&&r.status==='draft','source reuse is draft only');
+ assert(sha(hash)&&lc.topologySHA256===hash&&rc.topologySHA256===hash,'template digest binding mismatch');
+ assert(leftSource&&rightSource&&leftSource.sha256===rightSource.sha256&&leftSource.sha256===t.sourceSHA256&&lc.sourceSHA256===t.sourceSHA256&&rc.sourceSHA256===t.sourceSHA256,'source digest mismatch');
+ assert(leftSource&&rightSource&&eq([leftSource.widthPx,leftSource.heightPx],t.sourceSizePx)&&eq([rightSource.widthPx,rightSource.heightPx],t.sourceSizePx),'source extent mismatch');
+ const p=projection(l),q=projection(r),tr={origin:t.originPixel,perimeter:t.outerSourcePx,walls:t.walls.map(({id,startSourcePx,endSourcePx})=>({id,startSourcePx,endSourcePx})),rooms:t.rooms.map(({id,sourcePolygonPx})=>({id,sourcePolygonPx})),openings:t.openings.map(({id,wallId,kind,t0,t1,connects,hinge,swingRad})=>({id,wallId,kind,t0,t1,connects,hinge,swingRad})),fixtures:t.fixtures.map(({id,sourceFootprintPx})=>({id,sourceFootprintPx}))};
+ assert(eq(p,q)&&eq(p,tr),'canonical pixel topology differs from immutable shared template');
+ for(const [layout,c] of [[l,lc],[r,rc]] as const){assert(layout.layoutId===c.layoutId,'configuration belongs to wrong layout');assert(Number.isFinite(c.categoryAverageM2)&&c.categoryAverageM2>0&&Number.isFinite(c.reportedCalibratedInteriorPixels)&&c.reportedCalibratedInteriorPixels>0,'calibration inputs invalid');assert(Math.abs(c.derivedMetersPerPixel-layout.frame.metersPerPixel)<=1e-12&&Math.abs(Math.sqrt(c.categoryAverageM2/c.reportedCalibratedInteriorPixels)-c.derivedMetersPerPixel)<=1e-12,'unit metric scale differs from its own stated calibration');assert(!!c.finishIntent&&c.status.includes('illustrative-only'),'finish/illustrative qualification missing');}
+ assert(l.frame.metersPerPixel!==r.frame.metersPerPixel,'this pair requires independent category calibrations');assert(!eq(lc.finishIntent,rc.finishIntent),'distinct finish intents must remain separate');
+ return {ok:errors.length===0,errors,layoutIds:[l.layoutId,r.layoutId],sharedSourceSHA256:t.sourceSHA256,templateSHA256:hash,independentScales:[l.frame.metersPerPixel,r.frame.metersPerPixel],counts:{walls:l.walls.length,rooms:l.rooms.length,openings:l.openings.length,fixtures:l.fixtures.length},qualification:'Pixel-source/topology binding only, not measured size, author-approved 3D, collision or public-rights acceptance.'};
+}
