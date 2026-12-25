@@ -1,4 +1,4 @@
-import {g12DiningPassagePosition,g12DiningPendantX,g12DiningPendantZ} from '../utils/g12DiningPassageReview';
+import {g12DiningPassagePosition,g12DiningPendantX,g12DiningPendantZ,g12KitchenDiningPlantPosition} from '../utils/g12DiningPassageReview';
 import {authoredWardrobeLeaves} from './authoredWardrobe';
 import type {LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {makeG12WallSconce} from './g12WallSconce';
@@ -3126,7 +3126,7 @@ export function buildLowerGfScene(options: {
       slotId: extra.id,
       assetKey: extra.assetKey,
       parent: parentTarget,
-      position: extra.id==='g12_dining_pendant'&&g12DiningPassageReview?[g12DiningPendantX(true,g12KitchenDiningReview),extra.position[1],g12DiningPendantZ(true,g12KitchenDiningReview)]:extra.position,
+      position: extra.id==='g12_dining_pendant'&&g12DiningPassageReview?[g12DiningPendantX(true,g12KitchenDiningReview),extra.position[1],g12DiningPendantZ(true,g12KitchenDiningReview)]:(g12KitchenDiningPlantPosition(extra.id,g12DiningPassageReview,g12KitchenDiningReview)??extra.position),
       rotY: extra.rotY,
       scale: extra.scale,
       targetDimsOverride: extra.targetDimsOverride,

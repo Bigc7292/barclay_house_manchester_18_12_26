@@ -22,3 +22,7 @@ export function g12DiningPendantZ(enabled:boolean,kitchenReview=false){return en
 
 /** LowerGF scene-only default; preserve raw URL before App serialization. */
 export function g12DiningPassageReleased(search:string){const key='g12DiningPassageReview',q=new URLSearchParams(search),a=q.getAll(key);return a.length===0||(a.length===1&&a[0]==='1'&&search.replace(/^\?/,'').split('&').includes(key+'=1'));}
+
+/** Keep the original planter out of the verified shifted chair and appliance sweep.
+ * This correction belongs to the final dining option only; legacy rollback remains exact. */
+export function g12KitchenDiningPlantPosition(id:string,enabled:boolean,kitchenReview=false):readonly [number,number,number]|null {return enabled&&kitchenReview&&id==='g12_plant_lounge'?[3.725,-.7,1.825]:null;}
