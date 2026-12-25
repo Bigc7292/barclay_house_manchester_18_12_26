@@ -118,3 +118,63 @@ source change or masking water. Both trusted Walk entered G13 Lounge;
 ordinary Sit did not reach true Stand from sofa within 10s in BOTH
 arms from same entry, so pre-existing approach issue, not proven
 unified regression; do not call Sit fixed. Both browser/server stopped.
+
+### Corrected BOTH-axis animation phase and repeated stock visual control
+
+Exact cb99f9a source again, separate QA-only build, no app edits.
+Direct all-floor → G13 View, no orbit; canonical camera position,
+quaternion, projection and world matrices bit-identical across all
+three actual captures. Main Light Off→On trusted clicks (stock35/15ms,
+repeat20/38ms, unified77/36ms). For capture only set actual animated
+CanalWater normal texture offset [X=.25,Y=.125] before real returned
+draw; restore BOTH original offsets and texture matrix immediately
+after readback. Stock offsets before capture [.2828088,.1728276],
+repeat [.301709988,.184378326], unified [.186513588,.113980526].
+Same actual mirror G13 bath vanity, position
+[-6.124744479420456,1.41328,2.8300006822775696], 512² resolved f16.
+Both pending0, exact all20 points/12 lamps/3 TVs, 157 local requests,
+0 errors. Unified registered289 materials/8 real mirrors/skipped0.
+
+* Stock first and stock repeated screen RGBA8 read full 1280x671
+  **exactly identical** (3,435,520 channels, all0 difference).
+  Stock first/repeat and unified actual HDR mirror **bit-identical**
+  (1,048,576 HalfFloat channels, all0, max linear value1.1416015625).
+  Confirms canal phase was the prior large mismatch.
+* Unified screen compared to matched stock differs only **12 RGB
+  channels across FOUR individual pixels**, max22, remaining
+  3,435,508 channels exact (99.9996507%). Alpha unchanged. Exact
+  screen coordinates (top-origin): (1240,227), (1247,237), (1255,247),
+  (1262,255). Stock→unified RGB differences respectively
+  [13,9,3], [22,19,12], [22,18,11], [19,16,9].
+  All four pixels lie on the same diagonal inner edge of the framed
+  painting at far right of G13 camera view (CPU pixel crop). No
+  canal, walls, floor or room-wide color/lighting difference remains.
+  Actual source wall art primary donor fancy_picture_frame_01
+  uses separate double-sided normal/roughness textured frame and
+  planar canvas meshes (canvas plane z≈.006579, nearby frame vertices
+  z≈.007427 in source). This supports investigating seam/edge
+  rasterization/near depth overlap or separate-scene async draw-order
+  differences; does not establish root cause. No texture/geometry
+  change permitted or attempted. Stock repeated in same scene is
+  deterministic, but independent stock/unified scene creation can
+  differ in material IDs/arrival order.
+* Raw screen SHA stock/repeat
+  4ef0e68b07553a4ecd53088ebe767dac468c7486d8a80b5e77a53d18905cf459;
+  unified 0493a22324f99433164a9b7029bfe3f102d2396079deb6174bbe8e7b063f4329.
+  All three actual HDR SHA
+  6e8e527866312fe7ff7b80a7238f83c929b681c5d5a71855ba690d80fabce0f6.
+  Screen/HDR raw, metadata, and four-pixel diagnostic crop preserved.
+* Strict >1 screen gate remains HOLD despite near-exact result.
+  Previous actual performance mechanism proof unchanged and real
+  linear/output tone fidelity confirmed in HDR. No release/default.
+  Next narrowly scoped diagnostic if parent approves: capture stock
+  then unified output in SAME already-loaded actual scene/renderer,
+  same material IDs, actual preset/camera, fixed canal X/Y, identical
+  scene light/texture/geometry state; QA-only runtime registry override
+  for that controlled capture, not production flag or new feature.
+  If the four pixels persist, isolate registered art frame/canvas
+  material output path and compare seam behavior; consider only a
+  strictly scoped stock-output fallback if exact pixel parity proven.
+  No broad graphics/geometry changes. Prior Sit failure reproduced
+  both arms, unrelated to this output path based on equal repro.
+  Browser/server5448 stopped, GPU released.
