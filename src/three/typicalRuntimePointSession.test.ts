@@ -131,3 +131,12 @@ test('actual point scope approves only default-source hooks and native authored 
  assert.throws(()=>x.session.scope(x.renderer,x.scene,x.cam,x.sources,'render',()=>{},()=>{throw Error('guard draw exception');}),/guard draw exception/);assert.ok(x.all().every(p=>p.layers.mask===1));assert.equal(standard.onBeforeCompile,T.Material.prototype.onBeforeCompile);
  for(const m of [valid,unknown,changed])m.dispose();
 });
+
+
+test('actual nested opt-in requires both explicit builds, combined URL, exact local desktop only',()=>{
+ const yes={...orbitCap,unifiedOutputBuild:true,nestedOutputBuild:true},combined=orbit+'&typicalUnifiedOutput=1',nested=combined+'&typicalNestedOutput=1';
+ assert.ok(typicalRuntimePointRequested(nested,yes));assert.ok(typicalRuntimePointRequested(combined,yes));assert.ok(typicalRuntimePointRequested(orbit,yes));
+ assert.equal(typicalRuntimePointRequested(nested,{...yes,nestedOutputBuild:false}),false);assert.equal(typicalRuntimePointRequested(nested,{...yes,unifiedOutputBuild:false}),false);
+ for(const u of [nested.replace('&typicalUnifiedOutput=1',''),nested+'&typicalNestedOutput=1',nested.replace('NestedOutput=1','NestedOutput=%31'),nested.replace('NestedOutput=1','NestedOutput=0'),nested.replace('127.0.0.1:5480','example.com')])assert.equal(typicalRuntimePointRequested(u,yes),false,u);
+ assert.equal(typicalRuntimePointRequested(nested,{...yes,isMobile:true}),false);assert.equal(typicalRuntimePointRequested(nested,{...yes,isSoftwareGl:true}),false);
+});

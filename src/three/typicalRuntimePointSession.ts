@@ -6,7 +6,7 @@ import {createGuardedRuntimePointSession,type RuntimePointNotice} from './lowerG
 /** Exact standalone direct Walk or Dollhouse entry on local desktop physical GPU.
  * Once mounted, the scope remains through Walk/Orbit, ceiling and light changes;
  * the per-frame guard always revalidates actual source objects and camera. */
-export function typicalRuntimePointRequested(href:string,cap:{isMobile:boolean;isSoftwareGl:boolean;uniformVectors:number;preset:string;walk:boolean;unifiedOutputBuild?:boolean}){
+export function typicalRuntimePointRequested(href:string,cap:{isMobile:boolean;isSoftwareGl:boolean;uniformVectors:number;preset:string;walk:boolean;unifiedOutputBuild?:boolean;nestedOutputBuild?:boolean}){
  if(cap.isMobile||cap.isSoftwareGl||!Number.isFinite(cap.uniformVectors)||cap.uniformVectors<256)return false;
  try{
   const u=new URL(href),q=u.searchParams;
@@ -16,6 +16,7 @@ export function typicalRuntimePointRequested(href:string,cap:{isMobile:boolean;i
    (preset==='interior')===cap.walk||!['morning','noon','golden','night'].includes(tod??''))return false;
   const expected=['space=interior','model=project','typicalRuntimePoints=1',`preset=${preset}`,`walk=${walk}`,`tod=${tod}`];
   if(q.has('typicalUnifiedOutput')){if(!cap.unifiedOutputBuild||q.get('typicalUnifiedOutput')!=='1')return false;expected.push('typicalUnifiedOutput=1');}
+  if(q.has('typicalNestedOutput')){if(!cap.unifiedOutputBuild||!cap.nestedOutputBuild||q.get('typicalUnifiedOutput')!=='1'||q.get('typicalNestedOutput')!=='1')return false;expected.push('typicalNestedOutput=1');}
   if(q.get('mode')==='pro')expected.push('mode=pro');else if(q.has('mode'))return false;
   const raw=u.search.slice(1).split('&');
   return raw.length===expected.length&&expected.every(part=>raw.filter(r=>r===part).length===1);

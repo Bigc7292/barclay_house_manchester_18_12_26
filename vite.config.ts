@@ -4,14 +4,17 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 import {unifiedOutputReviewPlugin,unifiedOutputSourceAlias} from './scripts/lgf-output-fixture-transform.mjs';
+import {nestedFixturePlugin} from './scripts/typical-nested-output-fixture-transform.mjs';
 
 export default defineConfig(() => {
   const unifiedOutputReview = process.env.BH_LGF_UNIFIED_OUTPUT_REVIEW === '1';
+  const typicalNestedReview=unifiedOutputReview&&process.env.BH_TYPICAL_NESTED_OUTPUT_REVIEW==='1';
   return {
+    define:{__BH_TYPICAL_NESTED_OUTPUT_REVIEW__:JSON.stringify(typicalNestedReview)},
     plugins: [
       react(),
       tailwindcss(),
-      unifiedOutputReviewPlugin(unifiedOutputReview),
+      typicalNestedReview?nestedFixturePlugin():unifiedOutputReviewPlugin(unifiedOutputReview),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

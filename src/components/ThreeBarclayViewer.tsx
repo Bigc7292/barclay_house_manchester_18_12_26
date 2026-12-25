@@ -289,16 +289,21 @@ export function ThreeBarclayViewer({
       let pitch = 0;
       let currentPreset: InteriorPresetKey = activePreset;
       let runtimeRenderFailed=false,modelMounted=false,firstModelDrawComplete=false;
-      const runtimePointsTrial=window.location.search.includes('typicalRuntimePoints=1')&&typicalRuntimePointRequested(window.location.href,{isMobile,isSoftwareGl,uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),preset:activePreset,walk:walkMode,unifiedOutputBuild:unifiedOutputBuildAvailable});
+      const runtimePointsTrial=window.location.search.includes('typicalRuntimePoints=1')&&typicalRuntimePointRequested(window.location.href,{isMobile,isSoftwareGl,uniformVectors:renderer.getContext().getParameter(renderer.getContext().MAX_FRAGMENT_UNIFORM_VECTORS),preset:activePreset,walk:walkMode,unifiedOutputBuild:unifiedOutputBuildAvailable,nestedOutputBuild:__BH_TYPICAL_NESTED_OUTPUT_REVIEW__});
       const unifiedOutputTrial=runtimePointsTrial&&unifiedOutputBuildAvailable&&new URLSearchParams(window.location.search).get('typicalUnifiedOutput')==='1';
-      const outputScope:RuntimePointOutputScope|undefined=unifiedOutputTrial?({materials,reflectors},draw)=>{runUnifiedOutputScope(renderer,materials,reflectors,draw,notice=>{renderer.domElement.dataset.typicalUnifiedOutput=notice.status;renderer.domElement.dataset.typicalUnifiedOutputStats=JSON.stringify(notice);});}:undefined;
+      const nestedOutputTrial=unifiedOutputTrial&&__BH_TYPICAL_NESTED_OUTPUT_REVIEW__&&new URLSearchParams(window.location.search).get('typicalNestedOutput')==='1';
+      const outputScope:RuntimePointOutputScope|undefined=unifiedOutputTrial?({materials,reflectors},draw)=>{
+        const report=(notice:{status:'active'|'stock';materials:number;reflectors:number;skipped:number;reason?:string})=>{renderer.domElement.dataset.typicalUnifiedOutput=notice.status;renderer.domElement.dataset.typicalUnifiedOutputStats=JSON.stringify(notice);if(nestedOutputTrial)renderer.domElement.dataset.typicalNestedOutput=notice.status;};
+        if(nestedOutputTrial)runUnifiedOutputScope(renderer,materials,reflectors,draw,report,true);
+        else runUnifiedOutputScope(renderer,materials,reflectors,draw,report);
+      }:undefined;
       let runtimePointsTraceKey='',runtimePointsTraceCount=0;
       let runtimePointSession:ReturnType<typeof createTypicalRuntimePointSession>|null=null;
       if(runtimePointsTrial){
         try{
           runtimePointSession=createTypicalRuntimePointSession(notice=>{
             renderer.domElement.dataset.typicalRuntimePoints=notice.status;
-            if(notice.reason){if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput=notice.status==='failed'?'failed':'stock';renderer.domElement.dataset.typicalRuntimePointsReason=notice.reason;if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP]',JSON.stringify(notice));return;}
+            if(notice.reason){if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput=notice.status==='failed'?'failed':'stock';if(nestedOutputTrial)renderer.domElement.dataset.typicalNestedOutput=notice.status==='failed'?'failed':'stock';renderer.domElement.dataset.typicalRuntimePointsReason=notice.reason;if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP]',JSON.stringify(notice));return;}
             if(!notice.stats)return;const x=notice.stats;
             renderer.domElement.dataset.typicalRuntimePointStats=JSON.stringify(x);
             const key=[x.stage,x.sourcePoints,x.visiblePoints,x.pointCount,x.programs,x.cameraCount].join('/');
@@ -2100,6 +2105,7 @@ export function ThreeBarclayViewer({
           runtimeRenderFailed=true;renderBusy=false;renderDirty=false;loopActive=false;
           renderer.domElement.dataset.typicalRuntimePoints='failed';
           if(unifiedOutputTrial)renderer.domElement.dataset.typicalUnifiedOutput='failed';
+          if(nestedOutputTrial)renderer.domElement.dataset.typicalNestedOutput='failed';
           setWebglError('The isolated runtime point-light review could not render. Return to the ordinary 3D link without typicalRuntimePoints=1.');
           if(import.meta.env.DEV)console.warn('[TYPICAL POINT LOOP] draw failed',error);
           return;
