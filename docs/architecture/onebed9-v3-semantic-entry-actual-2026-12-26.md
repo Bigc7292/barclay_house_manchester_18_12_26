@@ -1,0 +1,23 @@
+# Onebed9 V2 private portal: external semantic gate V3 actual result — 2026-12-26
+
+**HOLD (partial actual pass).** Single authorized cloud native test; no runtime, geometry, source, body radii or production changes. No paid services, laptop, public deployment, or user-facing claim.
+
+## Recovery / exact preflight
+
+Original immutable V2 build archive SHA-256 `7ea51b49da370722d508f00a1724ee32d95ad89f8cd6fb3846389649fa5d3ee4`; V3 external harness archive `03f71c245d2258e260a0f5433456159444e0e869ef19111662a5cfc678808b6b`. Cloud scratch had reset; restored five exact archives to fresh isolated scope. Normal pinned npm restore @sparticuz/chromium 158.0.1 and Playwright Core 1.66.1, pinned lock and compressed executable verified; 58 V2 artifact checks and 7 V3 harness hashes. Eight prior/static CPU tests rerun 8/8; both harness syntax checks passed. Ordinary same-process loopback preflight verified 7/7 HTTP 200 exact body hashes, audio Range 206 exact bytes, launcher SHA `78af8b346e62fd075f14f898754c867a217302095cac0efb5560f9307aff3121`.
+
+## Actual browser evidence
+
+Chromium 158.0.8127.0, ANGLE Vulkan SwiftShader software rendering on Dot Cloud, first actual meaningful frame 2,830 ms. Not a physical GPU benchmark or app speed claim. Exact V2 portal loader `staticVerified`, three original closed hardware leaves, native Walk spawn and unchanged .36/.34 m radii. 56 native pose records, 68 trusted input records, 32 block records, 4 interaction records, no observed page errors.
+
+- **Entry complete actual cycle PASS:** source-exact semantic stable stance admitted; trusted E opened the entry to −90°. Native walked into an actual swept-walker guard pose; trusted E close correctly refused with unchanged angle and explicit `walker` veto; native returned to separately verified stable safe stance; trusted on-screen Toggle Door click closed entry to 0°. This proves actual private entry cycle, not all doors.
+- **Storage actual opening PASS:** native reached exact physical stance and trusted on-screen Toggle Door click opened storage to +90°.
+- **Storage deep entry HOLD:** native advanced across the storage boundary but final settled depth 154.17 mm, short of archived deep target and 55 mm goal tolerance. 19 actual analytic storage-west solid blocks, 9 emitted storage leaf ray blocks, 4 analytic storage leaf blocks earlier in the approach; final two trusted pulses had zero displacement with no additional logged blocks. No storage return/close, bath, seated TV/audio or full route test occurred. The harness stopped at first substantive gate failure (exit 1). Browser and normal loopback server closed; no retry.
+
+## Separate read-only source diagnosis (not actual route proof)
+
+Exact original source triangles (119,130) and reconstructed portal module triangles (4,212), actual open-storage pivot and other leaf states, original analytic walls/furniture boxes, original radii. CPU sampled direct fixed segment from **actual settled** position to existing verified deep target (254.79 mm, 22 points per direction, max step .0125 m) and ran conservative emitted triangle first-hit checks at the native 4 heights / 3 lateral rays with unchanged lookahead. Both directions had zero sampled ray hits; minimum body clearance +2.669 mm at original west solid, +27.200 mm at fixed trim. Goal wall clearance +102.118 mm and other +137.526 mm. This shows a very narrow source-compatible candidate, not proof the entire native route is collision-free. Earlier real collision blocks retained; final no-displacement input cause unproven. Next try can require actual native stable admission on the proven source-safe lane, preserve original goal depth and all native safety checks, use measurable input/frame delivery rather than reducing the body or widening tolerance arbitrarily. Do not rerun old failed harness blindly.
+
+## Archive and rollback
+
+Private Library recovery archives held separately from Git; source media, plan data, native coordinates, and trace artifacts not published. Exact final archive SHA-256 `1b9124d40b1076ff3529fa3c979ee8e9ca2348f2912ca88385754cd3db37e56e` (93,812 B), independent Library roundtrip byte-identical; native final ledger SHA `16e778064d7f3c5970dbf52c1531885e5de4b0b0befd8f2ee6f4e3de7968c431`; stage archive `cb6e39b823e3a4de9a4fa4f2eaf6ad8fa5a81f005ccb0607a9adc82b3e977deb`; source diagnosis receipt `18cd565ae75bd011894c59d649f98e438d3765d0157f3a817678843d19e1421f`. Prior exact source and original V2 no-flag behavior unchanged. Documentation-only review from `5611785d091cfcfaf5a69015041f33b6557c9b06`, immutable backup `backup/pre-onebed9-v3-actual-5611785-2026-12-26`. No release until full native functionality, visual, performance and rollback gates pass.
