@@ -8,6 +8,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
+import {gothicOwner,createGothicPaddedCache,verifiedGothicPaddedBytes,installGothicPaddedBedding,type GothicPaddedUnit} from './lgfGothicPaddedBedding';
 import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS,type PaddedBeddingParts} from './g13PaddedBedding';
 import {isPhysicalBedId,createPhysicalBeddingCache,verifiedPhysicalBytes,type PhysicalBeddingParts} from './g13PhysicalBedding';
 import { useG13TailoredBedding,TAILORED_FABRIC,configureTailoredFabric,createTailoredFabricCache } from './g13TailoredBedding';
@@ -130,6 +131,8 @@ export function buildLowerGfScene(options: {
   g13PhysicalBeddingReview?: boolean;
   g13PaddedBeddingReview?: boolean;
   onG13PaddedBeddingReady?:(id:string)=>void;
+  gothicPaddedUnit?:GothicPaddedUnit|null;
+  onGothicPaddedReady?:(id:string)=>void;
   onG13PaddedFabricReady?:(id:string)=>void;
   onG13PhysicalBeddingReady?:(id:string)=>void;
   onG13TailoredFabricReady?:(id:string)=>void;
@@ -167,6 +170,7 @@ export function buildLowerGfScene(options: {
     g13PhysicalBeddingReview = false,
     g13PaddedBeddingReview = false,
     onG13PaddedBeddingReady,
+    gothicPaddedUnit=null,onGothicPaddedReady,
     onG13PaddedFabricReady,
     onG13PhysicalBeddingReady,
     onG13TailoredFabricReady,
@@ -215,6 +219,7 @@ export function buildLowerGfScene(options: {
     },undefined,failed));
   },()=>!!isDisposed?.());
   const paddedBeddingCache=g13PaddedBeddingReview?track(createPaddedBeddingCache(verifiedPaddedBytes,()=>!!isDisposed?.())):undefined;
+  const gothicPaddedCache=gothicPaddedUnit?track(createGothicPaddedCache(gothicPaddedUnit,verifiedGothicPaddedBytes,()=>!!isDisposed?.())):undefined;
   const paddedMapCache=createPaddedMapCache((role,ready,failed)=>{track(texLoader.load(PADDED_MAPS[role].path,loaded=>ready(configurePaddedMap(loaded,role,isMobile?1:maxAnisotropy)),undefined,failed));},()=>!!isDisposed?.());
   const physicalBeddingCache=g13PhysicalBeddingReview?track(createPhysicalBeddingCache(verifiedPhysicalBytes,()=>!!isDisposed?.())):undefined;
   const tailoredFabricCache=createTailoredFabricCache((role,ready,failed)=>{
@@ -2867,6 +2872,8 @@ export function buildLowerGfScene(options: {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
+        if(gothicPaddedCache&&gothicOwner(furn.id,gothicPaddedUnit)){const owner=furn.id;gothicPaddedCache.subscribe(owner,parts=>paddedMapCache.subscribe(maps=>{if(isDisposed?.())return;const installed=installGothicPaddedBedding(slotGroup,owner,parts,maps);if(!installed)return;installed.resources.forEach(track);if(clipPlane)attachClipPlaneToRoot(installed.group,clipPlane);onGothicPaddedReady?.(owner);onTextureLoad?.();}));}
+
           if (g13BlueSofa && furn.id === 'g13_sofa') blueG13DonorSofa(slotGroup, mat=>track(mat));
           if(sharedUnitInteractions&&furn.kind==='wardrobe') {
             const leaves=authoredWardrobeLeaves(slotGroup,furn.id);

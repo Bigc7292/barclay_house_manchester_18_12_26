@@ -1,0 +1,26 @@
+# Lower GF G12/G11 donor-preserving pressure bedding review
+
+Colin accepted G13 V4 and requested the other units' beds. This isolated candidate covers only G12 and G11. Exact G13 tidy V4 branch/docs 5f5e23c retained and backed up at backup/pre-lgf-padded-bedding-2026-12-25. No ordinary default, no exterior or other standalone apartment work. Production not changed. V4 G13 asset hashes unchanged.
+
+Review routes:
+- G12 /?space=lowergf&unit=g12&preset=lgf_all&walk=0&tod=noon&model=project&interiorHud=1&lowerGfDock=1&lgfPaddedBeddingReview=1
+- G11 /?space=lowergf&unit=g11&preset=lgf_all&walk=0&tod=noon&model=project&interiorHud=1&lowerGfDock=1&lgfPaddedBeddingReview=1
+Literal exclusive opt-in, selected unit only, no mixed G13 flag, no other units, no default. All candidate packages for selected unit hash verified atomically; maps already used in approved V4 loaded together with verified geometry before visible substitution. G13 remains independently reviewable using existing g13PaddedBeddingReview=1 as before.
+
+## Actual donor and scope
+Unlike G13 these three ordinary bedrooms mount existing carved wood GothicBed_01 from Poly Haven CC0, original source file GothicBed_01.bin SHA2276e86480c49dfb63a4671a9637621f88727708cf83342156c157a1d89f747b. One baked material, 17,068 vertices, 18,745 triangles, topology welded by position revealed 46 disconnected components. Linen duvet component 2 (1,809 triangles) and two pillow components 13/14 (220 each) isolated as 4 exact original triangle-index ranges [5342,984],[12885,246],[15426,825],[18551,194]. All 16,496 retained original triangles, position/normal/UV arrays and texture/material/collision references preserved. Exact source FNV on raw attrs and full index checks; alternate or edited source fails closed. Original exact full indexed mesh remains invisible with original raycast material side; visible retained subset shares original material/maps, frame/headboard/footposts/mattress end geometry and original slot owner position/yaw/scale untouched. Source actual texture atlas is white linens and carved brown wood; no distinct colored foot runner on existing donor, so no new foot throw invented. No dimensions asserted as survey.
+
+Raw donor envelope x[-.711307,.782444], y[-.000000118,1.533840], z[-1.053105,.986895]. Actual fit uniform factor from catalog [1.52,1.44,2.02], original per-owner G12 Bed2 [.74,1,.95] narrow; G12 Bed1/G11 unscaled. All solve physics in actual fitted units, not blind scale of a common cloth. Existing center duvet open cloth, independent mattress head/foot end surfaces. Source actual center top ~.43–.46 raw units; original mattress ends top~.438. Invisible hidden support proxy bounded by actual mattress end cross-section, not exported or rendered. Existing mattress end triangles remain intact.
+
+## Physical cloth and pillows
+Two sewn panels, closed pressure shell (9,986 vertices, 19,968 triangles), actual Blender 5.2.2 LTS local CPU two threads, unique owner seed, actual source fitted frame/mattress collisions, hidden support, pressure .31, mass .22, internal springs 8/12, 3mm collision/self margin, 30 simulated frames. Initial Bed1 foot hem too long and intersected protected footwood; rejected and retained privately. Final pre-solve foot shaping and pinned seam resolves exact BVH wood overlap to zero, original source hem bounds. Source mesh has no continuous hidden mattress middle, so end mattress contact pairs preserved as bedding contact (not zero penetration claim). Final detailed reports in scripts/qa/lgf-gothic-padded.
+
+|owner|actual median central loft|solved volume|wood overlap|original mattress contact pairs|pillows|
+|---|---:|---:|---:|---:|---|
+|G12 Bed1|79.8 mm|.12645m3|0|383|4 white + 1 navy|
+|G12 Bed2 narrow|68.8 mm|.08933m3|0|396|2 white + 1 navy|
+|G11 Bed|67.6 mm|.13169m3|0|399|4 white + 1 navy|
+
+Existing V4 CC0 original author Poly Haven Throw Pillows 01 atlas geometry/source normals/UV and cotton Stretch Poplin textures. Distinct per-owner pillow positions and physically appropriate fit; bed2 single width arranged one rear, one front and one navy rather than crowded double arrangement. Actual source frame, quilt and pillow pair BVH zero intersections; actual close support vertices reported per cushion. Gentle 105mm/20-ray local contact AO baked only on new geometry, source material exact unchanged. Exact five V4 texture map bytes reused, no duplicate texture downloads, no external request at runtime. G12 1,295,572B geometry, G11 711,161B; maps 914,422 B selected unit only. No runtime simulation and no paid compute.
+
+CC0 original bed: https://polyhaven.com/a/GothicBed_01 ; pillow https://polyhaven.com/a/throw_pillows_01 ; cotton https://polyhaven.com/a/stretch_poplin ; https://polyhaven.com/license. Source actual current model geometry, not external marketing image inference. Scripts and original source mask in scripts/qa/lgf-gothic-padded. Run audit.py and source-mask.py with source directory, then Blender -b -t 2 --python solve-donor-quilt-fit.py -- SOURCE_DIR OWNER, Blender -b -t 2 --python fit-donor-pillows.py -- ORIGINAL_POLYHAVEN_PILLOW_SOURCE OWNER. Solver archives and intermediate source geometry retained privately; not committed external images. CPU proof then actual browser comparison and owner approval required.
