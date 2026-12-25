@@ -11,7 +11,7 @@ export type ShellWallPiece={id:string;owner:string;a:XZ;b:XZ;thickness:number;ba
 export type ShellDoor={id:string;hingeXZ:XZ;width:number;thicknessM:number;bottomY:number;topY:number;closedYaw:number;swingRad:number;wallId:string;connects:readonly [string,string];operationHold?:true};
 export type ShellFloor={perimeterXZ:readonly XZ[];floorY:number;ceilingY:number};
 export type ShellFixture={id:string;roomId:string;kind:string;footprintXZ:readonly XZ[];boxes:readonly WalkCollisionBox[];qualification:'provisional footprint only'};
-export type ShellPlan={layout:IndependentLayoutV1;digest:string;geometryDigest:string|null;floor:ShellFloor;wallPieces:readonly ShellWallPiece[];solidLayers:readonly ShellSolidLayer[]|null;wallBoxes:readonly WalkCollisionBox[];doors:readonly ShellDoor[];fixtures:readonly ShellFixture[];windows:readonly ShellWallPiece[];qualification:'illustrative approved shell; not surveyed or furniture render'};
+export type ShellPlan={layout:IndependentLayoutV1;digest:string;geometryDigest:string|null;floor:ShellFloor;wallPieces:readonly ShellWallPiece[];solidLayers:readonly ShellSolidLayer[]|null;wallBoxes:readonly WalkCollisionBox[];doors:readonly ShellDoor[];fixtures:readonly ShellFixture[];windows:readonly ShellWallPiece[];qualification:'illustrative approved shell; not surveyed or furniture render';fixtureCollisionMode?:'rotated-conservative'};
 type Result={ok:true;plan:ShellPlan}|{ok:false;issues:readonly string[]};
 const EPS=1e-7;
 function signedArea(p:readonly XZ[]){return p.reduce((s,a,i)=>s+a[0]*p[(i+1)%p.length][1]-p[(i+1)%p.length][0]*a[1],0)/2}
@@ -85,7 +85,7 @@ export async function createIndependentShellPlan(input:unknown,receipt:ShellAppr
  from=o.t1;}piece('solid-'+from,from,1,w.baseY!,w.topY!);
  }
  const fixtures=v.fixtures.filter(f=>f.footprintXZ).map(f=>({id:f.id,roomId:f.roomId,kind:f.kind,footprintXZ:f.footprintXZ!,boxes:f.collidable?(receipt?.fixtureCollisionMode==='rotated-conservative'?orientedFootprintBoxes(f.id,f.footprintXZ!,floorY!):footprintBoxes(f.id,f.footprintXZ!,floorY!)):[],qualification:'provisional footprint only' as const}));
- return{ok:true,plan:{layout:v,digest,geometryDigest:exact?.digest??null,floor:{perimeterXZ:exact?.g.inner??v.perimeter.polygonXZ,floorY:floorY!,ceilingY:ceilingY!},wallPieces,solidLayers:exact?.g.solidLayers??null,wallBoxes,doors,fixtures,windows,qualification:'illustrative approved shell; not surveyed or furniture render'}};
+ return{ok:true,plan:{layout:v,digest,geometryDigest:exact?.digest??null,floor:{perimeterXZ:exact?.g.inner??v.perimeter.polygonXZ,floorY:floorY!,ceilingY:ceilingY!},wallPieces,solidLayers:exact?.g.solidLayers??null,wallBoxes,doors,fixtures,windows,qualification:'illustrative approved shell; not surveyed or furniture render',...(receipt?.fixtureCollisionMode?{fixtureCollisionMode:receipt.fixtureCollisionMode}:{})}};
  }catch(e){return{ok:false,issues:[String(e)]}}
 }
 export function doorBox(d:ShellDoor,angle:number):WalkCollisionBox{
