@@ -119,3 +119,35 @@ main shader keys as representative queue only after exact trace coverage,
 including grouped and double-sided paths, not another speculative
 UUID-ordered prewarm. If full key coverage still stalls, isolate physical
 first-use/renderer architecture instead of broad load-delay.
+
+### Private actual program-key trace harness prepared (not executed)
+
+Trace-only Vite build uses exact 3caf95f git-show viewer and runtime
+session, verified source SHA256 1dc48811126a289bd41426b1d545b610db77370f8e77d9dd19c5b58b8a8b1032
+and 110c8b06e8a22adc05ce56ab42516f0f5df311135e6bf664e2dfe9c9cd061a0c.
+Only a private pretransform inserts a localhost strict bhProgramKeyTrace=1
+hook after renderer creation; no app source or default edits. All other
+tracked source unchanged relative to baseline. Built viewer SHA256
+83C8861E52735D4755D7903AA2A57C9F6DB1032116C5226469BD75A2F4BCC443;
+trace present, mirror warm absent. Vite compile completed; optional
+postbuild asset copy found src/assets absent (original plugin would
+no-op), so conditional copy fixed in private reproduction script. Asset
+public stage model present. No browser started.
+
+Trace wraps renderer.renderBufferDirect, render, compile, and selected
+existing GL methods, forwarding exact original this/args/return. Records
+program.cacheKey and id from real materialProperties.currentProgram
+after successful direct render; exact mirror target identified via loaded
+Reflector.getRenderTarget. First nested mirror captures entry/exit IDs and
+new cache keys, material/geometry/group/side/map/feature metadata, per
+first/slow direct draw duration and GL timings for shader/texture/buffer/
+draw categories. No new GL query, screenshot, draw, shader, geometry, or
+resource change. Stops after first mirror and following outer frame, or
+85s/600-frame cap; bookkeeping recorded, 180 frame rows / 180 unique
+target-class program rows / 72 slow rows / 256000 key characters, explicit
+overflow. Raw key strings bounded; no URL or private paths in source-name
+metadata. CPU fake renderer test passed nested target exact delta,
+material group metadata, two GL calls forwarded and all wrappers restored.
+Actual native method configurability and overhead still unverified; trace
+timings are instrumentation-inclusive, not comparable performance scores.
+No GPU proof yet, no default deployment.
