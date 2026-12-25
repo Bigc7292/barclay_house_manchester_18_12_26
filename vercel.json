@@ -1,1 +1,19 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","git":{"deploymentEnabled":{"review/**":false}}}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "review/**": false
+    }
+  },
+  "headers": [
+    {
+      "source": "/hybrid/canonical-review/native-scene-v3-approved-side-rear-de38ef62b3d2.glb",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
