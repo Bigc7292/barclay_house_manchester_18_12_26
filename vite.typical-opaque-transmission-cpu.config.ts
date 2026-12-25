@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';import {opaqueTransmissionFixturePlugin,unifiedOutputSourceAlias} from './scripts/typical-opaque-transmission-fixture-transform.mjs';
+export default defineConfig({publicDir:false,resolve:{alias:[unifiedOutputSourceAlias()]},plugins:[opaqueTransmissionFixturePlugin()],build:{lib:{entry:'scripts/typical-opaque-transmission-key-proof.mjs',formats:['es'],fileName:()=> 'opaque-key-proof.mjs'},rollupOptions:{external:['node:assert/strict']}}});
