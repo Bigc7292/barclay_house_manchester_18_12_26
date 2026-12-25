@@ -33,3 +33,16 @@ Actual CacheStorage independent probe: exactly one synthetic owned key, 17,149,9
 
 Warm first-frame observed **+242.1ms** slower locally (5.052→5.294), core transport repeat body nonetheless eliminated17.15MB. Cold order warmed GPU/cache, no causal speed claim from 10.680→5.802. Network-limited return may benefit, but must measure. **HOLD** pending reversed matched simulated realistic connection route-return test and release review. GPU slot released after first bounded pair.
 
+## Reversed-order throttled actual route return — material warm transport win
+
+One additional bounded actual Chrome/Playwright pair on the same compiled source, fresh disposable contexts, candidate flag1 **first**, ordinary flag0 second (reverse earlier unthrottled order). Normal unthrottled prime before test, then trusted header Maps 3D click → actual local no-key placeholder (confirmed `Google Maps key missing` and Building canvas detached; SDK not mounted), CDP Network.emulateNetworkConditions (simulated 20Mbps download=2,500,000 B/s, 10Mbps upload, 50ms latency, wifi), trusted header Building click; fixed Front preset, actual scene-ready + last real renderer-submitted+2RAF relative to click. No external DNS/API requests, no physical ISP/hosted or mobile claim. This is an actual standalone UI route return/remount, not native Map/Dollhouse performance. Ordinary route uses local no-key fallback; real project visitor's Maps context may vary.
+
+| Route | Actual warm Building return +2RAF | Core HTTP requests | Model response body B | Browser model transfer B |
+| --- | ---: | ---: | ---: | ---: |
+| On (first) | 3811.9 ms | 0 | 0 | 4,800 |
+| Off (second) | 11050.0 ms | 1 | 17,149,972 | 17,155,072 |
+
+**7,238.1ms / 65.5% faster measured warm return under this simulated connection**, matching elimination of 17.15 MB core transfer (both 16 other conditional 304s; body zero for cache hit). Candidate `hit` dataset, one exact 17,149,972B owned entry with independent SHA bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4; real isolated origin quota10,754,568,545 B, usage17,150,305 B, ordinary no cache entry. Both 921,600-pixel prime and warm-route Front matched pairs exactly identical (difference bbox null), zero page/shader errors, palette473 and route preserved. Cold primes unthrottled candidate first5999.7ms, ordinary second3467.1ms; shader order, no cold speed win and not comparable to simulated warm timing. Previous unthrottled revisit +242.1ms first-frame regression remains recorded, despite same repeat body elimination; no universal speed claim. Previous actual stale-entry expiry refresh and unit quota/abort/ownership guards also stand.
+
+**GO to evaluate bounded, opt-in/guarded warm network path with owner/release judgment** based on actual verified bytes, exact appearance, quota/TTL and measured simulated warm benefit. Keep default off until release decision, retain explicit rollback. No GPU/decode retention, no change to user browser cache outside disposable tests. No main/deploy action. Repro harness scripts/qa/building-core-disk-route-throttle.py, private report and screenshots retained. Browser closed and GPU slot released.
+
