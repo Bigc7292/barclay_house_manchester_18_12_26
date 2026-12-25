@@ -19,6 +19,7 @@ import { g13MediaStyleRequested } from '../three/g13MediaStyle';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
 import { g13FridgeRequested, type G13Compartment } from '../three/g13FridgeReview';
 import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
+import { g13PhysicalBeddingRequested } from '../three/g13PhysicalBedding';
 import { g13TailoredBeddingRequested } from '../three/g13TailoredBedding';
 import { g13BedroomSoftRequested } from '../three/g13BedroomSoftReview';
 import { g13ShowerRequested } from '../three/g13ShowerReview';
@@ -467,7 +468,7 @@ export function ThreeLowerGfViewer({
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
     let currentMainLightsOn = true;
-    const g13TailoredFabricReady=new Set<string>();
+    const g13TailoredFabricReady=new Set<string>(),g13PhysicalReady=new Set<string>();
     const resources: LowerGfSceneResources = buildLowerGfScene({
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
@@ -484,6 +485,8 @@ export function ThreeLowerGfViewer({
       g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13WardrobeReview'),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomStyleReview'),
       g13TailoredBeddingReview: g13TailoredBeddingRequested(window.location.search,activePresetRef.current),
+      g13PhysicalBeddingReview: g13PhysicalBeddingRequested(window.location.search,activePresetRef.current),
+      onG13PhysicalBeddingReady:id=>{g13PhysicalReady.add(id);renderer.domElement.dataset.g13PhysicalBedding=[...g13PhysicalReady].sort().join(',');},
       onG13TailoredFabricReady:id=>{g13TailoredFabricReady.add(id);renderer.domElement.dataset.g13TailoredFabric=[...g13TailoredFabricReady].sort().join(',');},
       g13BedroomSoftReview: g13BedroomSoftRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomSoftReview'),
       g13FridgeReview: g13FridgeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13FridgeReview'),

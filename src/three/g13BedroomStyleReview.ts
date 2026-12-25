@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { buildPhysicalBedding,type PhysicalBeddingParts } from './g13PhysicalBedding';
 import { buildTailoredBedding,makeCottonNormal,neutralTailoredMap,validTailoredFabric,type TailoredFabricMaps } from './g13TailoredBedding';
 import { loftPillow, makeBeddingPileNormal, makeFluffyFootRunner, useG13BedroomSoft, validTeddyMaps, type TeddyMaps } from './g13BedroomSoftReview';
 
@@ -38,7 +39,7 @@ function cloth(width: number, zStart: number, zEnd: number, top: number, sideDro
 /** Original source-owned style study. One grouped visual mesh keeps the donor's
  * conservative one-mesh collision envelope and real surface ray intersections.
  * No extra image requests, no catalogue or shared material mutations. */
-export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean; applyTailoredBedding?:()=>{group:THREE.Group;resources:Disposable[];applyFabric:(m:TailoredFabricMaps)=>boolean}|null } | null {
+export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THREE.Mesh; resources: Disposable[]; partNames: string[]; applyTeddyMaps?: (maps:TeddyMaps)=>boolean; applyTailoredBedding?:(physical?:PhysicalBeddingParts)=>{group:THREE.Group;resources:Disposable[];applyFabric:(m:TailoredFabricMaps)=>boolean}|null } | null {
   if(!useG13BedroomStyle(id,true)) return null;
   const soft = useG13BedroomSoft(id,softReview);
   const geometries: THREE.BufferGeometry[] = [], materials: THREE.Material[] = [], partNames: string[] = [];
@@ -110,9 +111,9 @@ export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THR
     throwMat.normalScale.set(.85,.85);throwMat.roughness=1;throwMat.needsUpdate=true;applied=true;return true;
   }:undefined;
   let tailoredApplied=false;
-  const applyTailoredBedding=soft?()=>{
+  const applyTailoredBedding=soft?(physical?:PhysicalBeddingParts)=>{
     if(tailoredApplied||!mesh.parent)return null;
-    const replacement=buildTailoredBedding(id);if(!replacement)return null;
+    const replacement=physical?buildPhysicalBedding(physical):buildTailoredBedding(id);if(!replacement)return null;
     const pieces=[replacement.cotton,replacement.navy];
     for(const piece of pieces){piece.translate(...originalTranslate);piece.scale(...originalScale);piece.computeBoundingBox();piece.computeBoundingSphere();}
     const originalBounds=geometry.boundingBox!.clone().expandByScalar(.00001);
@@ -136,7 +137,7 @@ export function makeG13BedroomStyle(id: string, softReview = false): { mesh: THR
     // continue to be the exact ordinary bed. Do not alter its transform or raycast.
     const proxies=uniqueMaterials.map(original=>new THREE.MeshBasicMaterial({visible:false,colorWrite:false,depthWrite:false,side:original.side}));
     mesh.material=proxies;mesh.castShadow=mesh.receiveShadow=false;mesh.userData.g13BeddingCollisionProxy=true;
-    mesh.parent.add(group);mesh.parent.userData.g13TailoredBedding=true;tailoredApplied=true;
+    mesh.parent.add(group);mesh.parent.userData.g13TailoredBedding=true;if(physical)mesh.parent.userData.g13PhysicalBedding=true;tailoredApplied=true;
     let installed=false;group.userData.g13TailoredFabric='fallback';
     const applyFabric=(m:TailoredFabricMaps)=>{if(installed)return true;if(!validTailoredFabric(m))return false;for(const mat of [fabric,blue]){mat.map=m.diffuse;mat.normalMap=m.normal;mat.roughnessMap=m.roughness;mat.normalScale.set(.90,.90);mat.needsUpdate=true;}installed=true;group.userData.g13TailoredFabric='scanned';return true;};
     return{group,resources:[visibleGeometry,...pieces,normal,neutralColor,neutralRoughness,fabric,blue,...proxies],applyFabric};
