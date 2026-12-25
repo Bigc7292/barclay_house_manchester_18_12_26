@@ -498,6 +498,11 @@ export function ThreeLowerGfViewer({
       isDisposed: () => disposed,
     });
     scene.add(resources.root);
+    if(g13TailoredBeddingRequested(window.location.search,activePresetRef.current)){
+      const applied:string[]=[];
+      resources.root.traverse(o=>{if(o.userData.g13TailoredBedding===true&&typeof o.userData.slotId==='string')applied.push(o.userData.slotId);});
+      renderer.domElement.dataset.g13TailoredBedding=applied.sort().join(',')||'fallback';
+    }
     const runtimePointDraw=(stage:'compile'|'render',draw:()=>void)=>{
       if(runtimePointSession)runtimePointSession.scope(renderer,scene,camera,resources,stage,draw,unifiedOutputTrial?({materials,reflectors},render)=>runUnifiedOutputScope(renderer,materials,reflectors,render,notice=>{
         const key=JSON.stringify(notice);if(key!==outputNoticeKey){outputNoticeKey=key;renderer.domElement.dataset.lgfUnifiedOutput=notice.status;renderer.domElement.dataset.lgfUnifiedOutputStats=key;}
