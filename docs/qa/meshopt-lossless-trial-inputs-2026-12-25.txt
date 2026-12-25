@@ -1,0 +1,4 @@
+production: ace481a8b8fcda1e73f7b7fddc8a9c3e4296a7b2 READY dpl_GB5fnLvnwtsZL1PxvFGvQW5iefJp
+URL https://barclayhousemanchestergf.vercel.app/stage/plain.glb
+input SHA-256 bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4
+meshoptimizer 0.25.0 MIT package SHA-256 dc81f04fda9e01efe4d46636b813b28a5376a72ab0628717f73c0a05eb465d5b
