@@ -7,3 +7,24 @@ One isolated extra position: exact `g12_plant_lounge` [4.10,-.7,1.45] → [3.725
 New exact fitted source convex hull vs all four chair bounds, table, sofa, original fridge body, both actual full 75-degree refrigerator door motion boxes, source wall OBBs: positive minimum separation 5.595cm. Exact new plant XZ extents [3.44780406,1.60448182] to [4.06302353,2.08987470]. Closest previously recorded real default physical Walk pose [2.80823581,2.22776464] lies .654264m from full projected bounding rectangle (all existing radii unchanged .36/.34); candidate further safe fridge stance [2.85,2.4] .673459m from plot. Original exact pot/wood interpenetration is eliminated by full convex hull separation, not just sampling. It also avoids actual full appliance sweep; no seat/furniture safety weakening. The move may affect visual layout, so actual new matched overview, physical kitchen and both bedroom returns required before promotion.
 
 16/16 exact donor/source tests including new planter hull, previous dining, wardrobe, desk; ambient TS passes and sparse normal Vite build passes. Candidate only branch; no production change. Existing backup and rollback prior13ec9fd preserved. Previous fully tested table-only runtime 446d1c8 remains archived as recovery; do not promote it uncorrected. Fridge/freezer/ordinary sofa remain separate HOLD pending real safe stance and actual seat diagnostics.
+
+## Actual combined release gate — PASS
+
+Exact runtime `0f32c3a035867c8c9561809403a6843c820de6e3`; QA-only observer launcher `665709374c0835483683cb90704587c5494c4082`, hash-pinned viewer same b8582ec3... as prior tested table branch. Two fresh isolated actual Chrome 1280x720 contexts, ordinary route `/?space=lowergf&model=project&tod=noon&unit=all&preset=lgf_all&walk=0` plus private observer flag `embodiedWalkQa=1`; explicit independent rollback adds `g12KitchenDiningReview=0`. Actual native controls through trusted overview and Walk input, no teleport, no audio, no altered safety radii. Zero reported errors, browser/server closed, GPU released.
+
+| Gate | Combined default | Independent rollback |
+|---|---|---|
+| Actual table world pose / yaw | [3.6,-.7,.8] /0 | [2.98,-.7,1.22] /0 |
+| Actual plant world pose / yaw | [3.725,-.7,1.825] /.4 | [4.1,-.7,1.45] /.4 |
+| Kitchen goal | PASS 36.471s | HOLD 44.591s, preceding known obstruction |
+| Living/kitchen actual return | PASS 53.485s | PASS 48.176s |
+| B1 physical enter / return | PASS 60.003/67.494s | Earlier independent release evidence, not rerun |
+| B2 physical enter / return | PASS 76.715/85.291s | Earlier independent release evidence, not rerun |
+| Actual poses / trusted inputs / attempted blockers | 413/302/10 | 194/165/19 |
+| Total elapsed | 85.479s | 48.283s |
+
+Native fridge/freezer now independently actual PASS at a legitimate further standing stance, not a code change or guard bypass. Reached goal [2.85,2.4] at42.184s; actual camera [2.87086349160966,.85,2.49549615786509]. E opened fridge to exact -75°43.764s, closed0°45.154s, freezer opened -75°46.700s, closed0°48.074s. Both native shelf/liner/drawer visible in actual screenshots; both fully restored, walker physically returns. Previous near appliance E HOLD was correct sweep guard; this source-backed safe stance resolves user experience without modifying appliance guard or reducing any radius. Ordinary near-sofa seating remains unrelated HOLD; no Jump or test-only stand substitution used.
+
+Actual matched unit overview p[1.5,10.6,8.800000000000002], quaternion[-.422525226882073,0,0,.9063511640905266], FOV45, settled/no flight. Original pot no longer visibly embedded in chair; actual screenshot shows pot behind chairs with gap, same table/plant appearance, appliance open view reveals no visible material intersection at sweep. Exact projected source geometry certificate above covers full motion. Dynamic water/frame variation prevents whole screenshot pixel identity claim. Actual both flags preserve renderer runtime points and unified output active, gothic original duvet pillow owners G11/G12, all three approved second bedside tables, and G13 padded bedding, all unchanged by plant correction. No additional production code changes after runtime above. Parent may integrate exact verified runtime + this documentation, all prior backups preserved.
+
+Private witness hashes (not screenshots committed): combined ledger `cd2b10443c09f7039ac1e998696f528de727a0a8f7ef7bf24398265d3e46f0ce`, trace `f94c916e70c34bf54011a06a5345f749fdad51a83bdf85091414bc8e970bae2a`, overview `70eec2b63a63056fbd8cc9e859730bed75591a678e43033f7dc0c652fb0565f7`; rollback ledger `6f7b4b54dfe862af209e168d978fed15284cbb2c427f815b5a1c2b84aedb63ab`, trace `11e61312052fdc7e141257a4299defdbbaf30b5fef7e2ee772f7b8062fded54`, overview `e60c0322eb3866d0b7b3e52051ca7b108d93932bc29085e90fe3355f04f49a06`; combined visual contact sheet `ef497fe03ce16e9c0c44dc64690ff2993495fcae9798419f7cb3d38dbe16f67e`.
