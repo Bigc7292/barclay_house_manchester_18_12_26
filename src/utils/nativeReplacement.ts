@@ -4,9 +4,8 @@ import { BARCLAY_FOOTPRINT_XZ, BARCLAY_ORIGIN, localXZToLatLng } from '../data/b
 
 // Legacy Building fallback/fixtures only. Native Maps uses a renderer-compatible material-only derivative.
 export const nativeProjectAsset = '/hybrid/project-side-rear-geometry-v4.glb';
-// Versioned Maps parity bake of Building 71484c1 (scripts/maps-parity-bake.mjs,
-// generated in prepare-map). Original native-scene-v3-packed.glb stays in repo
-// as rollback; ?canonicalOriginal selects the legacy asset below.
+// Versioned prior parity bake of Building 71484c1; explicit nativeCombinedReview=0
+// or malformed/conflicting overrides restore it. ?canonicalOriginal retains legacy.
 export const canonicalNativeProjectAsset = '/hybrid/canonical-review/native-scene-v3-packed-71484c1.glb';
 export const geometryReviewAsset = {path:'/hybrid/canonical-review/native-scene-v3-geometry-noon-review-2d845743de30.glb',bytes:34282648,rangeBytes:425984 as const} as const;
 export const geometryReviewIntegrity={sha256:'2d845743de3059a1a1f54c48351f9d4452b5010b278ab434a8b4e7de88db01f1',rangeSha256:'6eb6fca02acbaab8aba73a35543ac82ac4555540d005e2c9c4d29f2c72b10c9b',bytes:34282648} as const;
@@ -16,6 +15,9 @@ export const sideRearNativeAsset={path:'/hybrid/canonical-review/native-scene-v3
 export const sideRearNativeIntegrity={sha256:'de38ef62b3d23a52389722be90d3f02f4a9fd341e74a8d01a5f3fd56906c4f26',rangeSha256:'c667d62930f2dfbf01fecc3288845a816b9f5edf18eb2143714587f272c677e7',bytes:34290216} as const;
 export function canonicalNativeAssetForSearch(search:string){
   const q=new URLSearchParams(search),flags=q.getAll('nativeCombinedReview');
+  // Actual matched native desktop/mobile review passed for =3. Ordinary canonical
+  // Maps now selects that immutable asset. All prior explicit reviews are retained.
+  if(useCanonicalExterior(search)&&flags.length===0&&!q.has('nativeWestReview'))return sideRearNativeAsset;
   if(useCanonicalExterior(search)&&flags.length===1&&!q.has('nativeWestReview')){
     if(flags[0]==='1')return geometryReviewAsset;
     if(flags[0]==='2')return frontProtectedAsset;

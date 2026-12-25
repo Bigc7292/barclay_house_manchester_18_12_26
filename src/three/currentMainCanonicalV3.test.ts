@@ -8,7 +8,7 @@ import {compactReviewManifest,verifiedCanonicalSlices} from './reviewTextureSpee
 import {canonicalNativeAssetForSearch,preflightNativeAsset} from '../utils/nativeReplacement';
 import {projectSceneReady} from '../utils/nativeStartup';
 
-const canonical=canonicalNativeAssetForSearch('');
+const canonical=canonicalNativeAssetForSearch('?nativeCombinedReview=0');
 const raw=readFileSync('public'+canonical.path);
 const sha=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 
@@ -25,7 +25,7 @@ test('canonical Building assembles exactly seven V3 add-ins, including four comp
   assert.equal((await verifiedCanonicalSlices(Uint8Array.from(readFileSync('public/stage/plain.glb')).buffer,seed)).length,9);
 });
 
-test('canonical native asset is the exact V3 pack and approved material is limited to the four carvings',()=>{
+test('prior native rollback is the exact V3 pack and approved material is limited to the four carvings',()=>{
   assert.equal(canonical.bytes,22517428);
   assert.equal(raw.length,canonical.bytes);
   assert.equal(sha(raw),'dd6e5eea3ccf3f5acaa354ce59d86c0e1b2254e7833e2be340797011ec7caea1');
@@ -45,7 +45,7 @@ test('canonical native asset is the exact V3 pack and approved material is limit
     assert.deepEqual(canonicalNativeAssetForSearch(q),{path:'/hybrid/project-side-rear-geometry-v4.glb',bytes:20245304,rangeBytes:131072});
 });
 
-test('canonical native 192 KiB probe is bounded, and only the full selected bytes plus later steady unmask',async t=>{
+test('prior native rollback 192 KiB probe is bounded, and only the full selected bytes plus later steady unmask',async t=>{
   const url='https://example.test'+canonical.path;
   const signal=new AbortController().signal;
   const response=new Response(Uint8Array.from(raw.subarray(0,196608)),{status:206,headers:{'Content-Range':'bytes 0-196607/'+raw.length}});

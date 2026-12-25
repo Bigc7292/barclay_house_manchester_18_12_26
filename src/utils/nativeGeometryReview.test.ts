@@ -7,16 +7,16 @@ import {projectSceneReady} from './nativeStartup';
 import {Matrix4,Vector3,Quaternion} from 'three';
 const hash=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
 function unpack(path:string){const raw=readFileSync(path),end=28+raw.readUInt32LE(12);assertNativeAsset(Uint8Array.from(raw).buffer);return {raw,j:JSON.parse(raw.toString('utf8',20,end-8)),bin:raw.subarray(end),end};}
-const prior=unpack('public'+canonicalNativeAssetForSearch('').path);
+const prior=unpack('public'+canonicalNativeAssetForSearch('?nativeCombinedReview=0').path);
 const base=unpack('public/hybrid/canonical-review/native-scene-v3-packed.glb');
 const neutral=unpack('assets-handoff/native-parity/native-scene-v3-west-granite3gf-oriels-neutral-r4-eed6a92ae115.glb');
 const review=unpack('public'+geometryReviewAsset.path);
 function ix(x:ReturnType<typeof unpack>,p:any){const a=x.j.accessors[p.indices],v=x.j.bufferViews[a.bufferView];const size=a.componentType===5121?1:a.componentType===5123?2:4,off=(v.byteOffset??0)+(a.byteOffset??0);return Array.from({length:a.count/3},(_,i)=>[0,1,2].map(k=>x.bin.readUIntLE(off+(3*i+k)*size,size)).join(','));}
 function bounds(x:ReturnType<typeof unpack>){const lo=new Vector3(Infinity,Infinity,Infinity),hi=new Vector3(-Infinity,-Infinity,-Infinity);let meshes=0,triangles=0;function visit(id:number,world:Matrix4){const n=x.j.nodes[id],local=n.matrix?new Matrix4().fromArray(n.matrix):new Matrix4().compose(new Vector3(...(n.translation??[0,0,0])),new Quaternion(...(n.rotation??[0,0,0,1])),new Vector3(...(n.scale??[1,1,1])));const m=world.clone().multiply(local);if(n.mesh!==undefined){meshes++;for(const p of x.j.meshes[n.mesh].primitives){const a=x.j.accessors[p.attributes.POSITION],v=x.j.bufferViews[a.bufferView];const off=(v.byteOffset??0)+(a.byteOffset??0);for(const tri of ix(x,p)){triangles++;for(const index of tri.split(',').map(Number)){const o=off+index*(v.byteStride??12);const pt=new Vector3(x.bin.readFloatLE(o),x.bin.readFloatLE(o+4),x.bin.readFloatLE(o+8)).applyMatrix4(m);assert.ok(pt.toArray().every(Number.isFinite));lo.min(pt);hi.max(pt);}}}}for(const c of n.children??[])visit(c,m);}for(const r of x.j.scenes[x.j.scene??0].nodes)visit(r,new Matrix4());return {lo:lo.toArray(),hi:hi.toArray(),meshes,triangles};}
-test('review geometry is explicit opt-in and production/legacy routes remain exact',()=>{
+test('prior geometry review and explicit old/legacy rollback routes remain exact',()=>{
  assert.equal(hash(prior.raw),'dd6e5eea3ccf3f5acaa354ce59d86c0e1b2254e7833e2be340797011ec7caea1');
  assert.deepEqual(canonicalNativeAssetForSearch('?space=map3d&nativeCombinedReview=1'),geometryReviewAsset);
- for(const q of ['?nativeCombinedReview=0','?nativeCombinedReview=1&nativeCombinedReview=1','?nativeCombinedReview=true','?nativeCombinedReview=1&nativeWestReview=1'])assert.deepEqual(canonicalNativeAssetForSearch(q),canonicalNativeAssetForSearch(''));
+ for(const q of ['?nativeCombinedReview=0','?nativeCombinedReview=1&nativeCombinedReview=1','?nativeCombinedReview=true','?nativeCombinedReview=1&nativeWestReview=1'])assert.deepEqual(canonicalNativeAssetForSearch(q),canonicalNativeAssetForSearch('?nativeCombinedReview=0'));
  assert.deepEqual(canonicalNativeAssetForSearch('?canonicalOriginal&nativeCombinedReview=1'),canonicalNativeAssetForSearch('?canonicalOriginal'));
 });
 test('exact neutral r4 geometry, calibrated production descriptors, no native image/anchor drift',()=>{

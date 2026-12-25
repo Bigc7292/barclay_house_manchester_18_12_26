@@ -9,7 +9,7 @@ import {sideRearPaletteSpecs} from '../three/sideRearPaletteReview';
 // @ts-ignore -- build-only plain JS module, no TS declaration.
 import {unpack,evaluateScope,scope,paletteDescriptor,triangleIndices} from '../../scripts/native-side-rear-palette.mjs';
 const digest=(b:Buffer)=>createHash('sha256').update(b).digest('hex');
-const previous=unpack('public'+geometryReviewAsset.path),protectedFront=unpack('public'+frontProtectedAsset.path),palette=unpack('public'+sideRearNativeAsset.path),legacy=unpack('public'+canonicalNativeAssetForSearch('').path);
+const previous=unpack('public'+geometryReviewAsset.path),protectedFront=unpack('public'+frontProtectedAsset.path),palette=unpack('public'+sideRearNativeAsset.path),legacy=unpack('public'+canonicalNativeAssetForSearch('?nativeCombinedReview=0').path);
 const cloned=JSON.parse(JSON.stringify(previous.j));
 const tuples=(ix:number[])=>Array.from({length:ix.length/3},(_,i)=>ix.slice(3*i,3*i+3).join(','));
 function verifyIntegrity(x:any,a:any,integrity:any){assertNativeAsset(Uint8Array.from(x.raw).buffer);assert.equal(x.raw.length,a.bytes);assert.equal(digest(x.raw),integrity.sha256);assert.equal(digest(x.raw.subarray(0,a.rangeBytes)),integrity.rangeSha256);assert.ok(x.end<a.rangeBytes);}
@@ -54,12 +54,14 @@ test('standalone approved 16 exact source identities equal native manifest and =
  assert.deepEqual(active(palette),{n:157336,meshes:227});assert.deepEqual(active(palette),active(protectedFront));
  assert.deepEqual(anchor,{lat:53.47415,lng:-2.24419});assert.deepEqual(mapModelOrientation,{heading:0,tilt:270,roll:0});
 });
-test('opt-in =2 and =3 expose exact assets; default, =0, legacy, invalid, duplicate and conflicts stay on prior model',()=>{
+test('normal canonical Maps =3; =0/1/2, legacy, invalid, duplicate and conflicts preserve recoverability',()=>{
  assert.equal(digest(legacy.raw),'dd6e5eea3ccf3f5acaa354ce59d86c0e1b2254e7833e2be340797011ec7caea1');
+ assert.deepEqual(canonicalNativeAssetForSearch(''),sideRearNativeAsset);
+ assert.deepEqual(canonicalNativeAssetForSearch('?space=map3d&preset=street&tod=noon&model=project'),sideRearNativeAsset);
  assert.deepEqual(canonicalNativeAssetForSearch('?space=map3d&nativeCombinedReview=2'),frontProtectedAsset);
  assert.deepEqual(canonicalNativeAssetForSearch('?space=map3d&nativeCombinedReview=3'),sideRearNativeAsset);
  assert.deepEqual(canonicalNativeAssetForSearch('?space=map3d&nativeCombinedReview=1'),geometryReviewAsset);
- for(const q of ['?nativeCombinedReview=0','?nativeCombinedReview=true','?nativeCombinedReview=3&nativeCombinedReview=3','?nativeCombinedReview=3&nativeWestReview=1'])assert.deepEqual(canonicalNativeAssetForSearch(q),canonicalNativeAssetForSearch(''));
+ for(const q of ['?nativeCombinedReview=0','?nativeCombinedReview','?nativeCombinedReview=true','?nativeCombinedReview=3&nativeCombinedReview=3','?nativeCombinedReview=3&nativeWestReview=1','?nativeWestReview=1'])assert.deepEqual(canonicalNativeAssetForSearch(q),canonicalNativeAssetForSearch('?nativeCombinedReview=0'));
  assert.deepEqual(canonicalNativeAssetForSearch('?canonicalOriginal&nativeCombinedReview=3'),canonicalNativeAssetForSearch('?canonicalOriginal'));
 });
 test('native =2 and =3 exact range digest; complete full-byte transfer still required for SDK readiness',async t=>{
