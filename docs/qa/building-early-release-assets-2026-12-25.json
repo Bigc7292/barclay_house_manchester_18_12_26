@@ -1,0 +1,134 @@
+[
+  {
+    "path": "candidate/public/stage/plain.glb",
+    "url": "/stage/plain.glb",
+    "bytes": 17149972,
+    "sha256": "bcced34ac72c3ce9765507455add9436fe5ec754dd4e3654098047e6c2f657b4"
+  },
+  {
+    "path": "candidate/public/stage/plain.ao.bin",
+    "url": "/stage/plain.ao.bin",
+    "bytes": 138206,
+    "sha256": "ff959c8abcf2a8be4dba8c756a497466910bc10296e00b9a5c1892c22810bdde"
+  },
+  {
+    "path": "candidate/public/stage/plain.ao.json",
+    "url": "/stage/plain.ao.json",
+    "bytes": 1793,
+    "sha256": "a6e212fa08c4d6ff950abc844446fbb6b2220a3447898789b8aecb13bbfee415"
+  },
+  {
+    "path": "candidate/public/hybrid/side-rear-geometry-overlay.glb",
+    "url": "/hybrid/side-rear-geometry-overlay.glb",
+    "bytes": 1093308,
+    "sha256": "e9c5874e249888a559f2620ca01a09061f27a5aa5a3e2e70a35dffd4cb298806"
+  },
+  {
+    "path": "candidate/public/review-west-upper-gf/west-three-upper-gf-wall-v2.glb",
+    "url": "/review-west-upper-gf/west-three-upper-gf-wall-v2.glb",
+    "bytes": 570112,
+    "sha256": "9f11a472d0d11275d7a9b22f2adc0c0db4d634f5053d677dc736b1948727db78"
+  },
+  {
+    "path": "candidate/public/review-west-upper-gf/west-three-upper-gf-glazing-v1.glb",
+    "url": "/review-west-upper-gf/west-three-upper-gf-glazing-v1.glb",
+    "bytes": 2869036,
+    "sha256": "f0f1d86b412642a96395365a46d7cae7d65de54f6093d8faf219ea7ff9507e62"
+  },
+  {
+    "path": "candidate/public/review-external-first/frontarch-wfg10-review-overlay.glb",
+    "url": "/review-external-first/frontarch-wfg10-review-overlay.glb",
+    "bytes": 2312452,
+    "sha256": "19e16598cc66d4a4f5ea5364963c743de197ea141023777d568a7efbfc931aaa"
+  },
+  {
+    "path": "candidate/public/review-external-first/west-escape-rigid-shift-review.glb",
+    "url": "/review-external-first/west-escape-rigid-shift-review.glb",
+    "bytes": 202508,
+    "sha256": "932a3e6de453ee910939dd51b7543042bbfdb74f14ca8ddd1941c22540efd2ae"
+  },
+  {
+    "path": "candidate/public/review-external-first/east-return-overlay.glb",
+    "url": "/review-external-first/east-return-overlay.glb",
+    "bytes": 350696,
+    "sha256": "7dde7ce7f590439ec5b56242bc8453dd62234bd3547fa5878520a609a7aec91f"
+  },
+  {
+    "path": "candidate/public/review-geometry-v3/upper-registration-e1-v3.glb",
+    "url": "/review-geometry-v3/upper-registration-e1-v3.glb",
+    "bytes": 6884160,
+    "sha256": "eb9cce673aa2963101d8bc6ef834627ef1951264636134410f9c5811366944a9"
+  },
+  {
+    "path": "candidate/public/review-external-first/upper-coping-registration-addon.glb",
+    "url": "/review-external-first/upper-coping-registration-addon.glb",
+    "bytes": 15028,
+    "sha256": "c272cfdbaec1ce1c745bac737c969b2feb5a0c107234340977d43a891b475b19"
+  },
+  {
+    "path": "candidate/public/review-external-first/entrance-pillars-review-overlay.glb",
+    "url": "/review-external-first/entrance-pillars-review-overlay.glb",
+    "bytes": 1218420,
+    "sha256": "13af0a9c6848aa6f6b1a3288bbb12f84fecaffce11ef082553ec16dea569a0b3"
+  },
+  {
+    "path": "candidate/public/review-frontarch-five/frontarch-five-arches.glb",
+    "url": "/review-frontarch-five/frontarch-five-arches.glb",
+    "bytes": 2954592,
+    "sha256": "12aa007066798303b2555b08b0cf3ad79cdb87c3bc94384f9fab74f7f066b17b"
+  },
+  {
+    "path": "candidate/public/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+    "url": "/review-west-corner/west-first-bay-wall-apertures-fixture.glb",
+    "bytes": 519576,
+    "sha256": "82777b425adb9f292c9239d3c8b88d4a9666027c8022594a7ee06eb625f3feaa"
+  },
+  {
+    "path": "candidate/public/review-west-corner/west-slab-coincident-side-correction.glb",
+    "url": "/review-west-corner/west-slab-coincident-side-correction.glb",
+    "bytes": 2488,
+    "sha256": "df84dd9838f1d2508f9c8b1862edfe250df150514f3af9372f95dec94c22db5a"
+  },
+  {
+    "path": "candidate/public/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+    "url": "/review-west-corner/west-corner-retained-fixture-fragments-capped.glb",
+    "bytes": 2346812,
+    "sha256": "d373941ea42da0a094f6e5da5ee4de0877b5b2ed93f74b3ff72bc8b6d8f27afe"
+  },
+  {
+    "path": "candidate/public/review-west-corner/west-corner-registered-fixture-glazing.glb",
+    "url": "/review-west-corner/west-corner-registered-fixture-glazing.glb",
+    "bytes": 2827832,
+    "sha256": "693b020a0a7f309353ae7fd62725328a847c64a34b34208777e933a668aa5636"
+  },
+  {
+    "path": "candidate/public/review-west-corner/west-corner-safe-raised-trim.glb",
+    "url": "/review-west-corner/west-corner-safe-raised-trim.glb",
+    "bytes": 233500,
+    "sha256": "00e7a43ff4fd382e189f2cc58228afb0b0b1bc43e7d217e9dd5f1936f5ee743e"
+  },
+  {
+    "path": "candidate/public/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+    "url": "/review-speed/addons/frontarch-wfg10-review-overlay.glb",
+    "bytes": 161848,
+    "sha256": "077375ce5210b4a0e2b69d19fe3943fa1c00e22d33a0d8878fae87df329df745"
+  },
+  {
+    "path": "candidate/public/review-speed/addons/east-return-overlay.glb",
+    "url": "/review-speed/addons/east-return-overlay.glb",
+    "bytes": 232240,
+    "sha256": "b646e2d23d30edc5f5a4f2fe3d47918c783b127e6ba896fbe2649e585da8240c"
+  },
+  {
+    "path": "candidate/public/review-speed/addons/upper-registration-e1-v3.glb",
+    "url": "/review-speed/addons/upper-registration-e1-v3.glb",
+    "bytes": 2768244,
+    "sha256": "4333d8053d65ed65b59eea008bc47eb9a25235ef69fd41dc64f6442a1f6ae144"
+  },
+  {
+    "path": "candidate/public/review-speed/addons/frontarch-five-arches.glb",
+    "url": "/review-speed/addons/frontarch-five-arches.glb",
+    "bytes": 803964,
+    "sha256": "57b352f42316b5fca65b0b28de4004888a7fab5d1e7279fb7ab037b93f203cb5"
+  }
+]

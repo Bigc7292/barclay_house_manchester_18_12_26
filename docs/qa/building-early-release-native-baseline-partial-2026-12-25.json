@@ -1,0 +1,187 @@
+{
+  "revision": "ace481a8b8fcda1e73f7b7fddc8a9c3e4296a7b2",
+  "browser": "158.0.8127.0",
+  "notes": "Partial baseline; no candidate browser, source built only. Explicit Building route; local network; warm cache not proven.",
+  "runs": [
+    {
+      "phase": "cold",
+      "caps": {
+        "width": 1000,
+        "height": 600,
+        "deviceMemory": 8,
+        "coarse": false,
+        "visible": true,
+        "secure": true,
+        "cache": true,
+        "idle": true
+      },
+      "marks": [
+        {
+          "name": "bh-exterior:building:mount",
+          "start": 432.4000000000233,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:renderer-created",
+          "start": 464.9000000000233,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:renderer-setup-ready",
+          "start": 628.5999999999767,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:model-load-start",
+          "start": 662.8000000000466,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:assets-ready",
+          "start": 4435.900000000023,
+          "detail": {
+            "verified": true
+          }
+        },
+        {
+          "name": "bh-exterior:building:compile-capability",
+          "start": 4816.300000000047,
+          "detail": {
+            "desktop": true,
+            "extension": false,
+            "enabled": false
+          }
+        },
+        {
+          "name": "bh-exterior:building:first-model-render-start",
+          "start": 4820.099999999977,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:first-model-render-submitted",
+          "start": 11121,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:first-model-post-two-raf",
+          "start": 11145.099999999977,
+          "detail": null
+        }
+      ],
+      "canonicalGate": {
+        "engine": "three.js r187",
+        "buildingCoreDiskReview": "active",
+        "westCornerReview": "ready",
+        "buildingCoreDiskState": "write-expired",
+        "westUpperGfReview": "ready",
+        "reviewSpeed": "ready",
+        "externalLoad": "2",
+        "externalReview": "ready",
+        "entranceGraniteJambReview": "ready",
+        "entranceGraniteReview": "ready",
+        "entranceGraniteVariant": "2",
+        "sideRearPaletteReview": "ready",
+        "sideRearPaletteTriangles": "473",
+        "frontTwinOrielReview": "ready"
+      },
+      "sceneReady": "true",
+      "maxLongTaskMs": 6301,
+      "maxRafMs": 6449.7,
+      "controls": {
+        "dragWheel": true,
+        "entrance": true,
+        "front": true,
+        "retractRestore": true
+      },
+      "cacheAfter": "write-expired"
+    },
+    {
+      "phase": "reload",
+      "caps": {
+        "width": 1000,
+        "height": 600,
+        "deviceMemory": 8,
+        "coarse": false,
+        "visible": true,
+        "secure": true,
+        "cache": true,
+        "idle": true
+      },
+      "marks": [
+        {
+          "name": "bh-exterior:building:mount",
+          "start": 4300,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:renderer-created",
+          "start": 4343,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:renderer-setup-ready",
+          "start": 4541.29999999993,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:model-load-start",
+          "start": 4563.5,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:assets-ready",
+          "start": 8856.900000000023,
+          "detail": {
+            "verified": true
+          }
+        },
+        {
+          "name": "bh-exterior:building:compile-capability",
+          "start": 9169.400000000023,
+          "detail": {
+            "desktop": true,
+            "extension": false,
+            "enabled": false
+          }
+        },
+        {
+          "name": "bh-exterior:building:first-model-render-start",
+          "start": 9170.099999999977,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:first-model-render-submitted",
+          "start": 14148.900000000023,
+          "detail": null
+        },
+        {
+          "name": "bh-exterior:building:first-model-post-two-raf",
+          "start": 14162.400000000023,
+          "detail": null
+        }
+      ],
+      "canonicalGate": {
+        "engine": "three.js r187",
+        "buildingCoreDiskReview": "active",
+        "westCornerReview": "ready",
+        "buildingCoreDiskState": "pending-first-frame",
+        "westUpperGfReview": "ready",
+        "reviewSpeed": "ready",
+        "externalLoad": "2",
+        "externalReview": "ready",
+        "entranceGraniteJambReview": "ready",
+        "entranceGraniteReview": "ready",
+        "entranceGraniteVariant": "2",
+        "sideRearPaletteReview": "ready",
+        "sideRearPaletteTriangles": "473",
+        "frontTwinOrielReview": "ready"
+      },
+      "sceneReady": "true",
+      "maxLongTaskMs": 4979,
+      "maxRafMs": 5049.700000000001,
+      "controls": null,
+      "cacheAfter": null
+    }
+  ],
+  "failure": "locator.screenshot: Timeout 11837.392999999996ms exceeded.\nCall log:\n\u001b[2m  - taking element screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts loaded\u001b[22m\n\u001b[2m  - attempting scroll into view action\u001b[22m\n\u001b[2m    - waiting for element to be stable\u001b[22m"
+}
