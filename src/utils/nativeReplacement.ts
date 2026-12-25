@@ -265,3 +265,32 @@ export async function preflightNativeAsset(url:string, signal:AbortSignal,rangeB
   if(identity){if(bytes.byteLength!==identity.bytes)throw Error('Native review length mismatch');await assertIdentity(bytes,identity.sha256);}
   return bytes.byteLength;
 }
+
+// Only the immutable, visually accepted =3 asset is eligible for an early
+// bounded probe. No full-body speculative request, no new SDK or city fetch.
+// A rejected/aborted probe returns undefined and the existing normal preflight
+// remains authoritative in NativeBuilding after actual map mount.
+export async function probeSideRearNativeRangeOnly(url:string,signal:AbortSignal):Promise<number|undefined>{
+  const {bytes,rangeSha256}=sideRearNativeIntegrity,range=sideRearNativeAsset.rangeBytes;
+  try{
+    signal.throwIfAborted();
+    const response=await fetch(url,{signal,headers:{Range:'bytes=0-'+(range-1)}});
+    if(response.status!==206||response.headers.get('Content-Range')!==`bytes 0-${range-1}/${bytes}`||!response.body){
+      await response.body?.cancel();return;
+    }
+    // Bound actual decoded bytes even if an unexpected server sends a larger
+    // body under an otherwise correct Content-Range header.
+    const reader=response.body.getReader(),out=new Uint8Array(range);let count=0;
+    try{
+      for(;;){
+        signal.throwIfAborted();const part=await reader.read();
+        if(part.done)break;
+        if(count+part.value.byteLength>range){await reader.cancel();return;}
+        out.set(part.value,count);count+=part.value.byteLength;
+      }
+    }finally{reader.releaseLock();}
+    signal.throwIfAborted();if(count!==range)return;
+    assertNativeAssetMetadata(out.buffer,bytes);await assertIdentity(out.buffer,rangeSha256);
+    signal.throwIfAborted();return bytes;
+  }catch{return;}
+}

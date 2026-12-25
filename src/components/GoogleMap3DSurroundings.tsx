@@ -4,6 +4,8 @@ import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {keyboardMotion,isPedestrianKey,pedestrianMotion,pedestrianReviewRequested,stepPedestrianCamera,pedestrianCameraFromTarget,pedestrianTargetFromCamera,pedestrianSharePose,zeroMotion,type PedestrianCamera,type PedestrianTarget,type PedestrianKey} from '../utils/mapPedestrian';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
+import {canonicalNativeAssetForSearch,sideRearNativeAsset} from '../utils/nativeReplacement';
+import {createEarlyNativeProbe,createNativeStartupTrace,nativeStartupPerfRequested,nativeStartupTraceRequested,type EarlyNativeProbe,type NativeStartupTrace} from '../utils/nativeEarlyProbe';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AltitudeMode,
@@ -874,8 +876,8 @@ function Map3DViewport({
   onBirdsEyeFlyStepChange,
   onBirdsEyeFlyPlayingChange,
   onEnterInterior,
-  onMapError,
-}: Omit<GoogleMap3DSurroundingsProps, 'apiKey'>) {
+  onMapError,nativeProbe,nativeTrace,
+}: Omit<GoogleMap3DSurroundingsProps, 'apiKey'>&{nativeProbe?:EarlyNativeProbe;nativeTrace?:NativeStartupTrace}) {
   const todPreset = TIME_OF_DAY_PRESETS[timeOfDay];
   const status = useApiLoadingStatus();
   const map3dRef = useRef<Map3DRef | null>(null);
@@ -1099,7 +1101,7 @@ function Map3DViewport({
             }
           }}
         >
-          {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} />}
+          {custom && <NativeBuilding onFailure={revert} onReady={markProjectReady} nativeProbe={nativeProbe} nativeTrace={nativeTrace}/>}
           <BarclayMapController
             restoreRoute={!!restored} savePose={savePose}
             initialPedestrianTarget={initialPedestrianTarget} pedestrianReady={!custom||projectReady}
@@ -1170,6 +1172,18 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
     ctx?.getExtension('WEBGL_lose_context')?.loseContext();
     return Boolean(ctx);
   });
+  // Begin the bounded range only while entering the actual custom Maps view;
+  // do not prefetch native/Google assets while visiting Building or interiors.
+  const trace=useMemo(()=>createNativeStartupTrace(nativeStartupTraceRequested(location.search)),[]);
+  const nativeProbe=useMemo(()=>{
+    if(!props.apiKey||!webgl||!props.custom||!nativeStartupPerfRequested(location.search)||canonicalNativeAssetForSearch(location.search).path!==sideRearNativeAsset.path)return;
+    return createEarlyNativeProbe(new URL(sideRearNativeAsset.path,location.origin).href,trace);
+  },[props.apiKey,props.custom,webgl,trace]);
+  useEffect(()=>{
+    trace?.('maps-view-mount');
+    if(nativeProbe)void nativeProbe.start();
+    return()=>{nativeProbe?.abort();trace?.('maps-view-cleanup');};
+  },[nativeProbe,trace]);
   if (!props.apiKey || !webgl) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-zinc-950 p-6 text-center">
@@ -1201,6 +1215,7 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
       >
         <Map3DViewport
           custom={props.custom} onCustom={props.onCustom} initialPose={props.initialPose} savePose={props.savePose}
+          nativeProbe={nativeProbe} nativeTrace={trace}
           activePreset={props.activePreset}
           presetNonce={props.presetNonce}
           navCommand={props.navCommand}
