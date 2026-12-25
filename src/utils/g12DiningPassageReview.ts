@@ -8,10 +8,14 @@ export const G12_DINING_ORIGINAL_Z=1.02;
 export const G12_DINING_REVIEW_Z=G12_DINING_ORIGINAL_Z+G12_DINING_SHIFT_SOUTH_M;
 export const G12_DINING_REVIEW_X=G12_DINING_ORIGINAL_X+G12_DINING_SHIFT_M;
 export function g12DiningPassageRequested(search:string){const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&');return q.getAll('space').length===1&&q.get('space')==='lowergf'&&q.getAll('g12DiningPassageReview').length===1&&q.get('g12DiningPassageReview')==='1'&&raw.includes('g12DiningPassageReview=1');}
-export function g12DiningPassagePosition(id:string,enabled:boolean):readonly [number,number,number]|null {return enabled&&id==='g12_dining'?[G12_DINING_REVIEW_X,-.7,G12_DINING_REVIEW_Z]:null;}
-export function g12DiningPendantX(enabled:boolean){return enabled?G12_DINING_REVIEW_X:G12_DINING_ORIGINAL_X;}
+export const G12_KITCHEN_DINING_X=3.6;
+export const G12_KITCHEN_DINING_Z=.8;
+/** Strict separate review; default and rollback retain proven earlier table/pendant. */
+export function g12KitchenDiningRequested(search:string){const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&'),key='g12KitchenDiningReview';return q.getAll('space').length===1&&q.get('space')==='lowergf'&&q.getAll(key).length===1&&q.get(key)==='1'&&raw.includes(key+'=1');}
+export function g12DiningPassagePosition(id:string,enabled:boolean,kitchenReview=false):readonly [number,number,number]|null {return enabled&&id==='g12_dining'?[g12DiningPendantX(true,kitchenReview),-.7,g12DiningPendantZ(true,kitchenReview)]:null;}
+export function g12DiningPendantX(enabled:boolean,kitchenReview=false){return enabled?(kitchenReview?G12_KITCHEN_DINING_X:G12_DINING_REVIEW_X):G12_DINING_ORIGINAL_X;}
 
-export function g12DiningPendantZ(enabled:boolean){return enabled?G12_DINING_REVIEW_Z:G12_DINING_ORIGINAL_Z;}
+export function g12DiningPendantZ(enabled:boolean,kitchenReview=false){return enabled?(kitchenReview?G12_KITCHEN_DINING_Z:G12_DINING_REVIEW_Z):G12_DINING_ORIGINAL_Z;}
 
 /** LowerGF scene-only default; preserve raw URL before App serialization. */
 export function g12DiningPassageReleased(search:string){const key='g12DiningPassageReview',q=new URLSearchParams(search),a=q.getAll(key);return a.length===0||(a.length===1&&a[0]==='1'&&search.replace(/^\?/,'').split('&').includes(key+'=1'));}
