@@ -4,7 +4,7 @@ import {readPose, stepMapZoomRange, viewportMapPreset} from '../utils/mapPose';
 import {keyboardMotion,isPedestrianKey,pedestrianMotion,pedestrianReviewRequested,stepPedestrianCamera,pedestrianCameraFromTarget,pedestrianTargetFromCamera,pedestrianSharePose,zeroMotion,type PedestrianCamera,type PedestrianTarget,type PedestrianKey} from '../utils/mapPedestrian';
 import {googleRouteFor} from '../utils/routeDisplay';
 import { NativeBuilding } from './NativeBuilding';
-import {canonicalNativeAssetForSearch,sideRearNativeAsset} from '../utils/nativeReplacement';
+import {canonicalNativeAssetForSearch,isSideRearNativeAssetPath} from '../utils/nativeReplacement';
 import {createEarlyNativeProbe,createNativeStartupTrace,nativeStartupPerfRequested,nativeStartupTraceRequested,type EarlyNativeProbe,type NativeStartupTrace} from '../utils/nativeEarlyProbe';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -1176,8 +1176,9 @@ export function GoogleMap3DSurroundings(props: GoogleMap3DSurroundingsProps) {
   // do not prefetch native/Google assets while visiting Building or interiors.
   const trace=useMemo(()=>createNativeStartupTrace(nativeStartupTraceRequested(location.search)),[]);
   const nativeProbe=useMemo(()=>{
-    if(!props.apiKey||!webgl||!props.custom||!nativeStartupPerfRequested(location.search)||canonicalNativeAssetForSearch(location.search).path!==sideRearNativeAsset.path)return;
-    return createEarlyNativeProbe(new URL(sideRearNativeAsset.path,location.origin).href,trace);
+    const selected=canonicalNativeAssetForSearch(location.search);
+    if(!props.apiKey||!webgl||!props.custom||!nativeStartupPerfRequested(location.search)||!isSideRearNativeAssetPath(selected.path))return;
+    return createEarlyNativeProbe(new URL(selected.path,location.origin).href,trace);
   },[props.apiKey,props.custom,webgl,trace]);
   useEffect(()=>{
     trace?.('maps-view-mount');

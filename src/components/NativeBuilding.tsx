@@ -2,7 +2,7 @@ import { projectSceneReady } from '../utils/nativeStartup';
 import { useEffect } from 'react';
 import type {EarlyNativeProbe,NativeStartupTrace} from '../utils/nativeEarlyProbe';
 import { useMap3D } from '@vis.gl/react-google-maps/3d';
-import { attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset, nativeProjectAsset, geometryReviewAsset, geometryReviewIntegrity, frontProtectedAsset, frontProtectedIntegrity, sideRearNativeAsset, sideRearNativeIntegrity } from '../utils/nativeReplacement';
+import { attachReplacement, canonicalNativeAssetForSearch, preflightNativeAsset, nativeProjectAsset, geometryReviewAsset, geometryReviewIntegrity, frontProtectedAsset, frontProtectedIntegrity, isSideRearNativeAssetPath, sideRearNativeIntegrity } from '../utils/nativeReplacement';
 
 // Keep the yard treatment independently switchable on the current project model.
 const requestedYard=new URLSearchParams(location.search).get('yard');
@@ -50,11 +50,11 @@ export function NativeBuilding({onFailure,onReady,nativeProbe,nativeTrace}:{onFa
     async function place(host:HTMLElement){
       try{
         // The native renderer needs a plain .glb URL. Use a file revision, not a query parameter.
-        const early=selected.path===sideRearNativeAsset.path&&nativeProbe?await nativeProbe.start():undefined;
+        const early=isSideRearNativeAssetPath(selected.path)&&nativeProbe?await nativeProbe.start():undefined;
         if(request.signal.aborted)return;
         if(early!==undefined)nativeTrace?.('early-range-consumed');
         else nativeTrace?.('normal-preflight-start');
-        const bytes=early??await preflightNativeAsset(url, request.signal, selected.rangeBytes,selected.path===geometryReviewAsset.path?geometryReviewIntegrity:selected.path===frontProtectedAsset.path?frontProtectedIntegrity:selected.path===sideRearNativeAsset.path?sideRearNativeIntegrity:undefined);
+        const bytes=early??await preflightNativeAsset(url, request.signal, selected.rangeBytes,selected.path===geometryReviewAsset.path?geometryReviewIntegrity:selected.path===frontProtectedAsset.path?frontProtectedIntegrity:isSideRearNativeAssetPath(selected.path)?sideRearNativeIntegrity:undefined);
         nativeTrace?.('preflight-complete',{bytes});
         if(canonicalBytes!==undefined&&bytes!==canonicalBytes)throw Error('Native candidate length mismatch');
         nativeTrace?.('sdk-import-start');

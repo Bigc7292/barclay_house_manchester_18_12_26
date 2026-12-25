@@ -64,3 +64,5 @@ execFileSync(process.execPath,['scripts/maps-parity-bake.mjs','--geometry-review
 execFileSync(process.execPath,['scripts/maps-parity-bake.mjs','--protected-front-review'],{stdio:'inherit'});
 
 execFileSync(process.execPath,['scripts/native-side-rear-palette.mjs'],{stdio:'inherit'});
+
+execFileSync(process.execPath,['scripts/native-cache-review-alias.mjs'],{stdio:'inherit'});

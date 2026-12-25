@@ -12,16 +12,21 @@ export const geometryReviewIntegrity={sha256:'2d845743de3059a1a1f54c48351f9d4452
 export const frontProtectedAsset={path:'/hybrid/canonical-review/native-scene-v3-geometry-front-protected-2e782e6ce0cb.glb',bytes:34282640,rangeBytes:425984 as const} as const;
 export const frontProtectedIntegrity={sha256:'2e782e6ce0cbeb795c7e7230d287488ccf4aefa8aa2ca2027087b7a5bc6b52b6',rangeSha256:'601f6f56a54d29df70adda469c1bb08b76047316cbd04f58df9f22da3386fedb',bytes:34282640} as const;
 export const sideRearNativeAsset={path:'/hybrid/canonical-review/native-scene-v3-approved-side-rear-de38ef62b3d2.glb',bytes:34290216,rangeBytes:425984 as const} as const;
+// Separate plain GLB URL, generated from exactly the same SHA-locked bytes. The
+// review cache header applies only to this alias, never to ordinary =3.
+export const sideRearNativeCacheAsset={...sideRearNativeAsset,path:'/hybrid/canonical-review/native-scene-v3-approved-side-rear-cache-review-de38ef62b3d2.glb'} as const;
+export function isSideRearNativeAssetPath(path:string){return path===sideRearNativeAsset.path||path===sideRearNativeCacheAsset.path;}
 export const sideRearNativeIntegrity={sha256:'de38ef62b3d23a52389722be90d3f02f4a9fd341e74a8d01a5f3fd56906c4f26',rangeSha256:'c667d62930f2dfbf01fecc3288845a816b9f5edf18eb2143714587f272c677e7',bytes:34290216} as const;
 export function canonicalNativeAssetForSearch(search:string){
-  const q=new URLSearchParams(search),flags=q.getAll('nativeCombinedReview');
+  const q=new URLSearchParams(search),flags=q.getAll('nativeCombinedReview'),cache=q.getAll('nativeCacheReview');
+  const selectedApproved=cache.length===1&&cache[0]==='1'?sideRearNativeCacheAsset:sideRearNativeAsset;
   // Actual matched native desktop/mobile review passed for =3. Ordinary canonical
   // Maps now selects that immutable asset. All prior explicit reviews are retained.
-  if(useCanonicalExterior(search)&&flags.length===0&&!q.has('nativeWestReview'))return sideRearNativeAsset;
+  if(useCanonicalExterior(search)&&flags.length===0&&!q.has('nativeWestReview'))return selectedApproved;
   if(useCanonicalExterior(search)&&flags.length===1&&!q.has('nativeWestReview')){
     if(flags[0]==='1')return geometryReviewAsset;
     if(flags[0]==='2')return frontProtectedAsset;
-    if(flags[0]==='3')return sideRearNativeAsset;
+    if(flags[0]==='3')return selectedApproved;
   }
   return useCanonicalExterior(search) ? {path:canonicalNativeProjectAsset,bytes:22517428,rangeBytes:196608 as const} : {path:nativeProjectAsset,bytes:20245304,rangeBytes:131072 as const};
 }
