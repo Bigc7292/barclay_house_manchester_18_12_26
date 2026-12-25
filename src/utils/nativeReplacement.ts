@@ -109,6 +109,17 @@ export function westRearWallTrialPaths(){
     yardRing([[l,south(l)],[r,south(r)],[r,north(r)],[l,north(l)]]));
 }
 
+// Source-derived display margin for the short curved east/front return only.
+// Existing east wall ring stops at z=9.46; the building footprint ends z=12.94.
+// Do not extend south beyond the footprint into the street or toward the
+// adjacent tower. This is a bounded trial, not a measurement of provider mesh.
+export function eastFrontSeamPath(){
+  return yardRing([[12.45,9.05],[14.26,9.05],[14.26,12.94],[12.45,12.94]]);
+}
+export function eastFrontSeamRequested(search:string){
+  const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&'),k='eastFrontSeamReview';
+  return q.getAll('space').length===1&&q.get('space')==='map3d'&&q.getAll(k).length===1&&q.get(k)==='1'&&raw.includes(k+'=1')&&isSideRearNativeAssetPath(canonicalNativeAssetForSearch(search).path);
+}
 // Keep clear of the apartment block, canal towpath and street gate.
 export function yardEdges(){
   return yardRing([[-36.15,-14.8],[-32.15,-14.8],[-32.15,5.4],
@@ -139,7 +150,7 @@ function paving(lib:NativeLibrary){
 
 // The original map stays in place until local asset validation succeeds.
 // No provider data is read back, traced, exported or stored.
-export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false) {
+export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:string, failed:()=>void,trial:string|null=null,northTrial:string|null=null,east=false,rearSeam=false,westRear=false,eastFrontSeam=false) {
   if (!lib?.FlattenerElement || !lib.Model3DElement) throw Error('Native 3D unavailable');
   const model=new lib.Model3DElement({src:url,position:anchor,altitudeMode:'CLAMP_TO_GROUND',orientation:mapModelOrientation,scale:1});
   const zone=new lib.FlattenerElement({path:footprint});
@@ -170,6 +181,8 @@ export function attachReplacement(map: HTMLElement, lib: NativeLibrary, url:stri
       rings.push(yardRing([point(start,-0.25),point(start,width),point(end,width),point(end,-0.25)]));
     }
   }
+  // One narrowly bounded front-return seam, independent of existing east masks.
+  if(east && trial==='clean' && eastFrontSeam) rings.push(eastFrontSeamPath());
   // Outside the access recess, follow the continuation of the long wall.
   const tip=yardRing([[12.42,-3.2],[14.62,-3.2],[18.64,4.6],[16.44,4.6]]);
   if(east && trial==='clean') rings.push(tip);
