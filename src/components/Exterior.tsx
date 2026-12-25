@@ -1,5 +1,5 @@
 import { applyExternalFirstReview, reviewRequested, reviewLoadConcurrency, reviewTextureSpeedRequested } from '../three/externalFirstReview';
-import manifest from '../three/externalGeometryV3Manifest.json';
+import { startExteriorReviewManifest, loadBaseReviewManifest } from '../three/exteriorReviewManifest';
 import { westCornerReviewRequested, loadVerifiedWestOverlay } from '../three/westCornerReviewRoute';
 import { entranceGraniteReviewVariant, installGraniteLintelReview } from '../three/entranceGraniteReview';
 import { graniteJambReviewRequested, installGraniteJambReview } from '../three/entranceGraniteJambReview';
@@ -383,8 +383,8 @@ export function Exterior({
     // promises are only awaited at their original points.
     const westOverlayPromise = westRequested ? loadVerifiedWestOverlay(load.signal) : null;
     westOverlayPromise?.catch(() => {});
-    const westManifestPromise = westRequested ? import('../three/westCornerReviewManifest.json') : null;
-    westManifestPromise?.catch(() => {});
+    const reviewManifestPromise = startExteriorReviewManifest(reviewRequested(location.search),westRequested);
+    reviewManifestPromise?.catch(() => {});
     const textureSpeedPromise = useTextureSpeed ? import('../three/reviewTextureSpeed') : null;
     textureSpeedPromise?.catch(() => {});
     loadExteriorRelease(load.signal, release, useTextureSpeed ? bytes => {verifiedModelBytes=bytes;} : undefined)
@@ -424,7 +424,7 @@ export function Exterior({
           model.add(detail.scene);
           if(reviewRequested(location.search)){
             try {
-              const selectedManifest=westManifestPromise ? (await westManifestPromise).default : manifest;
+              const selectedManifest=(await (reviewManifestPromise??loadBaseReviewManifest())).default;
               const reviewConcurrency=reviewLoadConcurrency(location.search);
               const gfReview=westUpperGfReviewRequested(location.search,westRequested);
               const applySelected=async(base:ReviewManifest,loader?:typeof verifiedAsset)=>{
