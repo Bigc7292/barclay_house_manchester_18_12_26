@@ -29,7 +29,7 @@ export function expectedRuntimeLightIds(){
 function uniqueSubset(ids:readonly string[],expected:readonly string[]){return ids.length===new Set(ids).size&&ids.every(id=>expected.includes(id));}
 const allowedUnlit=new Set(['MeshBasicMaterial','LineBasicMaterial','LineDashedMaterial','PointsMaterial','SpriteMaterial','MeshDepthMaterial','MeshDistanceMaterial','MeshNormalMaterial','ShadowMaterial']);
 type StandardHook={material:T.MeshStandardMaterial;compile:T.Material['onBeforeCompile'];key:T.Material['customProgramCacheKey'];before:T.Material['onBeforeRender'];keyValue:string;disposeHook:()=>void};
-type DrawStats={stage:'compile'|'render';duration:number;prepMs:number;pointCount:number;visiblePoints:number;sourcePoints:number;lampIds:string[];tvIds:string[];patchedMaterials:number;programs:number;cameraCount:number};
+type DrawStats={stage:'compile'|'render'|'mirrorWarm';duration:number;prepMs:number;pointCount:number;visiblePoints:number;sourcePoints:number;lampIds:string[];tvIds:string[];patchedMaterials:number;programs:number;cameraCount:number};
 export type RuntimePointNotice={status:'active'|'rejected'|'failed';reason?:string;stats?:DrawStats};
 
 /** Runtime-point opt-in. Source logical objects keep original masks and
@@ -98,14 +98,14 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
   return {authored,materials,lamps,tv};
  }
  function scope(renderer:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,sources:PointSources,stage:DrawStats['stage'],draw:()=>void){
-  if(!enabled){draw();return;}
+  if(!enabled){if(stage==='mirrorWarm')throw Error('Runtime point session rejected');draw();return;}
   if(inScope)throw Error('Nested runtime-point scope (reflector must reuse world uniforms)');
   const begun=performance.now();
   let plan:ReturnType<typeof verify>,rows:ReturnType<typeof captureShadowlessPointRows>;
   try{
    plan=verify(scene,camera,sources);rows=captureShadowlessPointRows(scene,camera);
    for(const material of plan.materials)patch(material);
-  }catch(e){enabled=false;restore();report({status:'rejected',reason:String(e)});draw();return;}
+  }catch(e){enabled=false;restore();report({status:'rejected',reason:String(e)});if(stage==='mirrorWarm')throw e;draw();return;}
   // Update before masking; world-space data valid for all actual draw cameras.
   uniforms.bhPointCount.value=rows.count;
   uniforms.bhPointWorldRange.value.set(rows.worldRange);
