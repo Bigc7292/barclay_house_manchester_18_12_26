@@ -81,6 +81,7 @@ test('failed 3D distinguishes disabled WebGL from other errors and keeps the pla
   assert(error.includes('3D View Unavailable'));
   assert(error.includes('Retry 3D View'));
   assert(error.includes('onClick={onOpenFloorPlan}'));
-  assert(error.includes('Open 2D Plan &amp; CAD'));
+  assert(error.includes('Open 2D Plan'));
+  assert(!error.includes('Open 2D Plan &amp; CAD'));
   assert(app.includes('onOpenFloorPlan={() => setLgfPlanOpen(true)}'));
 });
