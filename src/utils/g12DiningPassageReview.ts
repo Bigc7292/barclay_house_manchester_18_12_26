@@ -27,4 +27,6 @@ export function g12DiningPassageReleased(search:string){const key='g12DiningPass
  * This correction belongs to the final dining option only; legacy rollback remains exact. */
 /** Independent, strict review of one plant on the kitchen-side stair partition. */
 export function g12PlantNookRequested(search:string){const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&'),key='g12PlantNookReview';return q.getAll('space').length===1&&q.get('space')==='lowergf'&&q.getAll(key).length===1&&q.get(key)==='1'&&raw.includes(key+'=1');}
+/** Mounted LowerGF defaults to the verified wall-side planter; explicit 0 or invalid retains prior corrected layout. */
+export function g12PlantNookReleased(search:string){return new URLSearchParams(search).getAll('g12PlantNookReview').length===0||g12PlantNookRequested(search);}
 export function g12KitchenDiningPlantPosition(id:string,enabled:boolean,kitchenReview=false,nookReview=false):readonly [number,number,number]|null {return enabled&&kitchenReview&&id==='g12_plant_lounge'?(nookReview?[2.585,-.7,3.195]:[3.725,-.7,1.825]):null;}
