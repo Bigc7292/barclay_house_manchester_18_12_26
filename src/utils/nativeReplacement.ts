@@ -118,7 +118,11 @@ export function eastFrontSeamPath(){
 }
 export function eastFrontSeamRequested(search:string){
   const q=new URLSearchParams(search),raw=search.replace(/^\?/,'').split('&'),k='eastFrontSeamReview';
-  return q.getAll('space').length===1&&q.get('space')==='map3d'&&q.getAll(k).length===1&&q.get(k)==='1'&&raw.includes(k+'=1')&&isSideRearNativeAssetPath(canonicalNativeAssetForSearch(search).path);
+  const flags=q.getAll(k),models=q.getAll('model');
+  if(q.getAll('space').length!==1||q.get('space')!=='map3d'||models.length>1||(models.length===1&&models[0]!=='project')||!isSideRearNativeAssetPath(canonicalNativeAssetForSearch(search).path))return false;
+  // Matched actual native gate passed. Normal approved project uses the seam;
+  // explicit 0, malformed or duplicate flags retain the original 14 masks.
+  return flags.length===0||(flags.length===1&&flags[0]==='1'&&raw.includes(k+'=1'));
 }
 // Keep clear of the apartment block, canal towpath and street gate.
 export function yardEdges(){

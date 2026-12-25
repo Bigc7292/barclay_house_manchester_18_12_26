@@ -6,10 +6,12 @@ import {BARCLAY_FOOTPRINT_XZ,BARCLAY_ORIGIN} from '../data/barclayGeo';
 const base='?space=map3d&model=project',flag='&eastFrontSeamReview=1';
 const asXZ=({lat,lng}:typeof footprint[number])=>[(lng-BARCLAY_ORIGIN.lng)*111320*Math.cos(BARCLAY_ORIGIN.lat*Math.PI/180),(BARCLAY_ORIGIN.lat-lat)*111290];
 
-test('east-front seam is opt-in only and excludes conflicting or old model variants',()=>{
+test('east-front seam defaults for exact approved Maps project only, with rollback and conflict guards',()=>{
  assert.equal(eastFrontSeamRequested(base+flag),true);
+ assert.equal(eastFrontSeamRequested(base),true);
+ assert.equal(eastFrontSeamRequested('?space=map3d'),true);
  assert.equal(eastFrontSeamRequested(base+'&nativeCombinedReview=3'+flag),true);
- for(const q of [base,base+'&eastFrontSeamReview=0',base+'&eastFrontSeamReview=%31',base+'&%65astFrontSeamReview=1',base+flag+flag,base+flag+'&eastFrontSeamReview=0',base+flag+'&space=map3d',base+flag+'&nativeCombinedReview=0',base+flag+'&nativeCombinedReview=2',base+flag+'&nativeCombinedReview=3&nativeCombinedReview=3',base+flag+'&nativeWestReview=1','?space=building'+flag,'?'+flag.slice(1),base+flag+'&canonicalOriginal=1'])assert.equal(eastFrontSeamRequested(q),false,q);
+ for(const q of ['?space=map3d&model=google','?space=map3d&model=project&model=google','?space=map3d&model=unknown','?space=building&model=project','',base+'&eastFrontSeamReview=0',base+'&eastFrontSeamReview=%31',base+'&%65astFrontSeamReview=1',base+flag+flag,base+flag+'&eastFrontSeamReview=0',base+flag+'&space=map3d',base+flag+'&nativeCombinedReview=0',base+flag+'&nativeCombinedReview=2',base+flag+'&nativeCombinedReview=3&nativeCombinedReview=3',base+flag+'&nativeWestReview=1','?space=building'+flag,'?'+flag.slice(1),base+flag+'&canonicalOriginal=1'])assert.equal(eastFrontSeamRequested(q),false,q);
  assert.deepEqual(canonicalNativeAssetForSearch(base+flag),canonicalNativeAssetForSearch(base));
  assert.deepEqual(canonicalNativeAssetForSearch(base+flag),sideRearNativeAsset);
 });
