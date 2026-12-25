@@ -22,3 +22,13 @@ export function planCandidate(start:XZ,unit:LowerGfUnitId,target:string,w:Obstac
 }
 export const unitTargets=(unit:'g13'|'g12'|'g11')=>LOWER_GF_ROOMS.filter(r=>r.unit===unit).map(r=>r.id);
 export const startPreset=(unit:'g13'|'g12'|'g11')=>LOWER_GF_PRESETS[`${unit}_lounge`];
+
+/** QA planning-only micro-alignment candidate. The returned target must be
+ * reached via trusted ordinary movement, never by setting the camera. */
+export function narrowAlignmentCandidate(start:XZ,unit:LowerGfUnitId,target:string,w:Obstacles,avoid:readonly XZ[]=[],desired?:XZ,goalTolerance=.45):XZ|null {
+ if(unit!=='g11'||target!=='g11_st'||Math.abs(start[0]-7.15)>.65||start[1]<3.79||start[1]>4.584)return null;
+ const p:XZ=[start[0],4.2],distance=dist(start,p);
+ if(distance<.003||distance>.03000001||!roomAt(p,unit)||!candidateEdge(start,p,w))return null;
+ if(!planCandidate(p,unit,target,w,avoid,desired,goalTolerance))return null;
+ return p;
+}
