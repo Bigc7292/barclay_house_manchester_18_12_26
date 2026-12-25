@@ -1,0 +1,16 @@
+# Cloud-independent layout production: source-label and fit gates
+25 December 2026 — docs only; no runtime/deployment modifications.
+
+The supplied Gold Plus catalogue contains plan source labels 2, 3 and 4. Source label 1 is not a plan. Source labels and category photograph labels must not be treated as installed unit numbers. Independent source trace and preserved provenance are required.
+
+## Portable production method
+- Verify private source archive integrity, then use the exact original and its supplemental coloured/scaled plan. Trace outer, inner and centerline envelope, openings and fixtures independently. Preserve a source overlay privately. Distinguish a partial sleeping screen from an enclosed room and a shower threshold from a step.
+- Separate nominal calibration from conditional category-net sensitivity. Never choose a scale to pass a route. Draft schema validation is not survey verification; uncertain heights, build-ups and appliance locations remain explicit.
+- Build a layered shell by clipping doorway/window openings from polygonal wall bands; correct glTF accessors and nonrectangular floors. Preserve earlier artifacts and never publish private source coordinates or images.
+- Execute the existing native collision predicates on CPU with unchanged safety radii, conservative oriented fixture bounds and separate door-state cases. This study finds that a storage leaf can block both a storage opening and main circulation even when an empty-shell route appears to pass. Do not reduce collision radii or remove a source opening to make metrics pass. Require actual door sweep, reachability and interaction tests.
+- Fit actual pressure-authored upholstered donors and actual owner subtrees with closed-state vertex containment and reasonable scale thresholds. Reject visibly undersized deeper-seat chairs and other oversized fixtures rather than squeeze them. Keep original donor geometry and bytes; preserve exact backup and only emit fit candidates that satisfy containment. Actual wardrobe sightline, door articulation, shower, seating and user interactions need native checks.
+- Use approved licensed material maps from private migration, verify their hashes, preserve appropriate colour spaces, define UV/tangents, and separate category styling from installed-unit certainty. Unavailable tile textures are flagged. No marketing photo pixels embedded.
+- Merge active owner trees while deduplicating identical source mesh tables and binary chunks; inspect actual Blender import on CPU and exact active triangle/material counts. Custom structural checks and an actual import do not substitute for official validator or browser QA.
+- Save source-derived private artifacts, scripts, mesh files and receipts in a hash-manifest checkpoint, without duplicating raw source photos/plans or credentials. This run demonstrates CPU-only independent modelling on the portable cloud workspace. No hosted GPU, no paid-service operation and no production release.
+
+Status: canonical and separate metric variants, fitted candidate meshes, actual cloud CPU import verified. Storage-door circulation, several unfit fixtures, appliance placement, photoreal render, actual native browser and mobile interactions remain HOLD. No new public model was admitted.
