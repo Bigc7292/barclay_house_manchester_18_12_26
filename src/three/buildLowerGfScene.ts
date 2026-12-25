@@ -8,6 +8,7 @@ import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13Coff
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
+import {secondBedsideFurniture,isSecondBedsideId,verifySecondBedsideDonor} from './lgfSecondBedsideTables';
 import {createOriginalPillowCache,verifiedOriginalPillowBytes,createOriginalPillowMapCache,installOriginalDuvetPillows} from './lgfOriginalDuvetPillows';
 import {gothicOwner,createGothicPaddedCache,verifiedGothicPaddedBytes,installGothicPaddedBedding,type GothicPaddedUnit} from './lgfGothicPaddedBedding';
 import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS,type PaddedBeddingParts} from './g13PaddedBedding';
@@ -134,6 +135,9 @@ export function buildLowerGfScene(options: {
   onG13PaddedBeddingReady?:(id:string)=>void;
   gothicPaddedUnit?:GothicPaddedUnit|null;
   originalDuvetPillowUnit?:GothicPaddedUnit|null;
+  secondBedsideUnit?:GothicPaddedUnit|null;
+  onSecondBedsideReady?:(id:string)=>void;
+  onSecondBedsideLampReady?:(id:string)=>void;
   onOriginalDuvetPillowsReady?:(id:string)=>void;
   onGothicPaddedReady?:(id:string)=>void;
   onG13PaddedFabricReady?:(id:string)=>void;
@@ -175,6 +179,7 @@ export function buildLowerGfScene(options: {
     onG13PaddedBeddingReady,
     gothicPaddedUnit=null,onGothicPaddedReady,
     originalDuvetPillowUnit=null,onOriginalDuvetPillowsReady,
+    secondBedsideUnit=null,onSecondBedsideReady,onSecondBedsideLampReady,
     onG13PaddedFabricReady,
     onG13PhysicalBeddingReady,
     onG13TailoredFabricReady,
@@ -2824,7 +2829,7 @@ export function buildLowerGfScene(options: {
     }
   };
 
-  for (const originalFurniture of LOWER_GF_FURNITURE) {
+  for (const originalFurniture of [...LOWER_GF_FURNITURE,...secondBedsideFurniture(secondBedsideUnit)]) {
     // Test-only seating clearance. Preserve the same donor and move away from
     // G12 bedroom opening / G11 sofa; no other furniture is repositioned.
     const reviewPosition = sharedUnitInteractions
@@ -2840,7 +2845,9 @@ export function buildLowerGfScene(options: {
       collidableMeshes.push(...shower.colliders);
       continue;
     }
-    const furnGroup = buildFurnitureGroup(furn);
+    const newBedside=isSecondBedsideId(furn.id);
+    const furnGroup = buildFurnitureGroup(newBedside?{...furn,collidable:false}:furn);
+    if(newBedside)furnGroup.visible=false;
     root.add(furnGroup);
     if ((g13GroundingReview || useG13CoffeeStyle(furn.id, g13CoffeeStyleReview)) && furn.id === 'g13_ctable') {
       const rug = root.getObjectByName('Furn_g13_rug');
@@ -2878,6 +2885,9 @@ export function buildLowerGfScene(options: {
       // Keep one common decor/interaction callback for the donor and the scoped
       // G.13 cabinet so nested TV/soundbar registration follows the same path.
       const finishCorePlacement = (slotGroup: THREE.Group, fittedSize: THREE.Vector3) => {
+        const secondBedside=isSecondBedsideId(furn.id)&&verifySecondBedsideDonor(slotGroup,furn.id,fittedSize);
+        if(newBedside&&!secondBedside){for(let i=collidableMeshes.length-1;i>=0;i--){let node:THREE.Object3D|null=collidableMeshes[i];while(node&&node!==slotGroup)node=node.parent;if(node===slotGroup)collidableMeshes.splice(i,1);}slotGroup.removeFromParent();onAsyncAssetLoaded?.();return;}
+        if(secondBedside)onSecondBedsideReady?.(furn.id);
         if(originalPillowCache&&gothicOwner(furn.id,originalDuvetPillowUnit)){const owner=furn.id;originalPillowCache.subscribe(owner,parts=>originalPillowMapCache.subscribe(maps=>{if(isDisposed?.())return;const installed=installOriginalDuvetPillows(slotGroup,owner,parts,maps);if(!installed)return;installed.resources.forEach(track);if(clipPlane)attachClipPlaneToRoot(installed.group,clipPlane);onOriginalDuvetPillowsReady?.(owner);onTextureLoad?.();}));}
         if(gothicPaddedCache&&gothicOwner(furn.id,gothicPaddedUnit)){const owner=furn.id;gothicPaddedCache.subscribe(owner,parts=>paddedMapCache.subscribe(maps=>{if(isDisposed?.())return;const installed=installGothicPaddedBedding(slotGroup,owner,parts,maps);if(!installed)return;installed.resources.forEach(track);if(clipPlane)attachClipPlaneToRoot(installed.group,clipPlane);onGothicPaddedReady?.(owner);onTextureLoad?.();}));}
 
@@ -2951,6 +2961,7 @@ export function buildLowerGfScene(options: {
                     track(lampHandle.bulbMat);
                     lampHandle.shadeMaterials.forEach((s) => track(s.mat));
                     lampHandles.push(lampHandle);
+                    if(secondBedside)onSecondBedsideLampReady?.(furn.id);
                     interactiveMeshes.push(propSlot);
                   }
                   onAsyncAssetLoaded?.();

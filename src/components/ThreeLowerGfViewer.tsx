@@ -19,6 +19,7 @@ import { g13MediaStyleRequested } from '../three/g13MediaStyle';
 import { g13PlasterRequested } from '../three/g13PlasterReview';
 import { g13FridgeRequested, type G13Compartment } from '../three/g13FridgeReview';
 import { g13BedroomStyleRequested } from '../three/g13BedroomStyleReview';
+import { secondBedsideUnitRequested } from '../three/lgfSecondBedsideTables';
 import { originalDuvetPillowUnitRequested } from '../three/lgfOriginalDuvetPillows';
 import { gothicPaddedUnitRequested } from '../three/lgfGothicPaddedBedding';
 import { g13PaddedBeddingRequested } from '../three/g13PaddedBedding';
@@ -472,7 +473,7 @@ export function ThreeLowerGfViewer({
       g13AssetPriorityReviewRequested(window.location.href);
     let currentMainLightsOn = true;
     const g13TailoredFabricReady=new Set<string>(),g13PhysicalReady=new Set<string>(),g13PaddedReady=new Set<string>(),g13PaddedFabricReady=new Set<string>();
-    const gothicPaddedReady=new Set<string>(),originalDuvetPillowsReady=new Set<string>();
+    const gothicPaddedReady=new Set<string>(),originalDuvetPillowsReady=new Set<string>(),secondBedsideReady=new Set<string>(),secondBedsideLampReady=new Set<string>();
     const resources: LowerGfSceneResources = buildLowerGfScene({
       getMainLightsOn:()=>currentMainLightsOn,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
@@ -493,6 +494,9 @@ export function ThreeLowerGfViewer({
       g13PaddedBeddingReview: g13PaddedBeddingRequested(window.location.search,activePresetRef.current),
       gothicPaddedUnit:gothicPaddedUnitRequested(window.location.search,activePresetRef.current),
       originalDuvetPillowUnit:originalDuvetPillowUnitRequested(window.location.search,activePresetRef.current),
+      secondBedsideUnit:secondBedsideUnitRequested(window.location.search,activePresetRef.current),
+      onSecondBedsideReady:id=>{secondBedsideReady.add(id);renderer.domElement.dataset.secondBedsideTables=[...secondBedsideReady].sort().join(',');},
+      onSecondBedsideLampReady:id=>{secondBedsideLampReady.add(id);renderer.domElement.dataset.secondBedsideLamps=[...secondBedsideLampReady].sort().join(',');},
       onOriginalDuvetPillowsReady:id=>{originalDuvetPillowsReady.add(id);renderer.domElement.dataset.gothicOriginalDuvetPillows=[...originalDuvetPillowsReady].sort().join(',');},
       onGothicPaddedReady:id=>{gothicPaddedReady.add(id);renderer.domElement.dataset.gothicPaddedBedding=[...gothicPaddedReady].sort().join(',');},
       onG13PaddedBeddingReady:id=>{g13PaddedReady.add(id);renderer.domElement.dataset.g13PaddedBedding=[...g13PaddedReady].sort().join(',');},
