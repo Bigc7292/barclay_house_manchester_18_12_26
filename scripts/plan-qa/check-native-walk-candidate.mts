@@ -9,7 +9,7 @@ import { segmentCollisionBox, circleBoxPenetration, walkMoveBlocked, type WalkCo
 type XZ=[number,number];
 type Poly=XZ[];
 type Wall={id:string;role:string;startXZ:XZ;endXZ:XZ;thicknessM:number|null};
-type Opening={id:string;kind:string;wallId:string;t0:number;t1:number;hinge:string;sourceLeafPx?:XZ[]|null};
+type Opening={id:string;kind:string;wallId:string;t0:number;t1:number;hinge:string;sourceLeafPx?:XZ[]|null;prototypeClosedDirectionXZ?:XZ;prototypeOpenDirectionXZ?:XZ};
 type Furn={id:string;kind:string;roomId:string;footprintXZ:Poly;heightM:number|null};
 type Room={id:string;polygonXZ:Poly;label:string};
 type Plan={layoutId:string;frame:{axis:string;metersPerPixel:number;originPixel:XZ};interiorEnvelope:{polygonXZ:Poly};walls:Wall[];openings:Opening[];rooms:Room[];furniture:Furn[]};
@@ -59,8 +59,10 @@ export function buildScenario(plan:Plan,config:Config,mode:Mode){
    let cursor=0;for(const o of os){assert(o.t0>=cursor-INSIDE_EPS,'overlapping openings');if(o.t0>cursor+INSIDE_EPS){const x=lineAt(a,b,cursor),z=lineAt(a,b,o.t0);walls.push(segmentCollisionBox(w.id+':'+cursor,...x,...z,t));}cursor=o.t1;
       if(o.kind==='door'){
         let p: XZ,q:XZ;
-        if(mode[o.id]){assert(o.sourceLeafPx?.length===2&&o.sourceLeafPx.every(isPoint),'unknown source opened leaf');p=localSource(o.sourceLeafPx[0],plan.frame,k);q=localSource(o.sourceLeafPx[1],plan.frame,k);}
-        else {p=lineAt(a,b,o.t0);q=lineAt(a,b,o.t1);}
+        if(mode[o.id]){
+          if(o.prototypeOpenDirectionXZ){assert(isPoint(o.prototypeOpenDirectionXZ)&&Math.abs(Math.hypot(...o.prototypeOpenDirectionXZ)-1)<1e-6&&['start','end'].includes(o.hinge),'invalid explicit prototype leaf direction');p=lineAt(a,b,o.hinge==='start'?o.t0:o.t1);const len=Math.hypot(b[0]-a[0],b[1]-a[1])*(o.t1-o.t0);q=[p[0]+o.prototypeOpenDirectionXZ[0]*len,p[1]+o.prototypeOpenDirectionXZ[1]*len];}
+          else{assert(o.sourceLeafPx?.length===2&&o.sourceLeafPx.every(isPoint),'unknown source opened leaf');p=localSource(o.sourceLeafPx[0],plan.frame,k);q=localSource(o.sourceLeafPx[1],plan.frame,k);}
+        } else {p=lineAt(a,b,o.t0);q=lineAt(a,b,o.t1);}
         leaves.push(segmentCollisionBox(o.id+':'+(mode[o.id]?'open':'closed'),...p,...q,config.doorLeafThicknessM*k));
       }
    }
@@ -92,7 +94,7 @@ export function checkDoorSequence(plan:Plan,config:Config,mode:Mode){
    const op=localSource(o.sourceLeafPx![0],plan.frame,k),oq=localSource(o.sourceLeafPx![1],plan.frame,k),length=Math.hypot(q[0]-p[0],q[1]-p[1]);
    // Source leaf must reasonably map to own hinge; the adapter does not relocate it.
    const hingeOffset=Math.hypot(op[0]-p[0],op[1]-p[1]);
-   const closedYaw=Math.atan2(q[1]-p[1],q[0]-p[0]),openYaw=Math.atan2(oq[1]-op[1],oq[0]-op[0]),delta=Math.atan2(Math.sin(openYaw-closedYaw),Math.cos(openYaw-closedYaw));
+   const closedYaw=Math.atan2(q[1]-p[1],q[0]-p[0]),openYaw=o.prototypeOpenDirectionXZ?Math.atan2(o.prototypeOpenDirectionXZ[1],o.prototypeOpenDirectionXZ[0]):Math.atan2(oq[1]-op[1],oq[0]-op[0]),delta=Math.atan2(Math.sin(openYaw-closedYaw),Math.cos(openYaw-closedYaw));
    const steps=Math.max(1,Math.ceil(Math.abs(delta)/(2*Math.PI/180)));let mutual:any=null;
    const other=s.leaves.filter(b=>!b.id.startsWith(o.id+':'));
    for(let i=0;i<=steps&&!mutual;i++){const ang=closedYaw+delta*i/steps;const leaf=segmentCollisionBox(o.id,...p,p[0]+Math.cos(ang)*length,p[1]+Math.sin(ang)*length,config.doorLeafThicknessM*k);const hit=other.find(b=>intersects2D(leaf,b));if(hit)mutual={other:hit.id,angleDeg:delta*i/steps*180/Math.PI};}
@@ -117,7 +119,7 @@ export function checkScenario(plan:Plan,config:Config,mode:Mode){
     let candidate=-1,free=0,reached=0;for(let i=0;i<valid.length;i++){if(valid[i]&&qualifies(point(i))){free++;if(visited[i]){reached++;if(candidate<0)candidate=i;}}}
     const path:XZ[]=[];if(candidate>=0){let i=candidate;while(i>=0){path.push(point(i));i=parent[i];}path.reverse();}
     return {id:g.id,status:candidate>=0?'SOURCE_ROUTE_CANDIDATE':'HOLD',freeStances:free,reachableStances:reached,path};});
- return {qualification:'Source-only conservative candidate, not actual browser PASS or certified scale. Unknown Y, door frames/angles, mesh rays and real controls unverified.',mode,cellM:cell,scale:config.scale,entryCandidate:queue.length?point(queue[0]):null,totalValidCells:valid.reduce((a,b)=>a+b,0),reachableCells:queue.length,goals,doorSequence:checkDoorSequence(plan,config,mode)};
+ return {qualification:'Source-only conservative candidate, not actual browser PASS or certified scale. Unknown/assumed Y, door frames/angles, mesh rays and real controls unverified.',doorGeometry:plan.openings.some(o=>o.prototypeOpenDirectionXZ)?'explicit provisional prototype direction':'source drawn leaf symbol',mode,cellM:cell,scale:config.scale,entryCandidate:queue.length?point(queue[0]):null,totalValidCells:valid.reduce((a,b)=>a+b,0),reachableCells:queue.length,goals,doorSequence:checkDoorSequence(plan,config,mode)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [planPath,configPath,outputPath]=process.argv.slice(2);assert(planPath&&configPath,'usage: node --import tsx check-native-walk-candidate.mts PRIVATE_PLAN PRIVATE_CONFIG [PRIVATE_OUTPUT]');
