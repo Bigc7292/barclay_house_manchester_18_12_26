@@ -1,0 +1,3 @@
+# Cloud typecheck addendum
+
+Exact baseline `ace481a8b8fcda1e73f7b7fddc8a9c3e4296a7b2`: the ordinary baseline `tsc --noEmit` initially failed for missing Google Maps ambient declarations. An isolated tooling install of `@types/google.maps`, with no tracked package or tsconfig modification, and `tsc --noEmit --types vite/client,google.maps` completed successfully (exit 0). This is a cloud environment validation, not a claim that the baseline lint command itself is fixed. Vite production build already passed. One build-generated untracked native GLB is retained in the private cloud checkout, not pushed to main or substituted for an existing source. Review docs only, exact production and backup unchanged.
