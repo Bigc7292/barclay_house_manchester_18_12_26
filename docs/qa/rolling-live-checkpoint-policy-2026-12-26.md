@@ -5,9 +5,10 @@ Owner direction, 26 December 2026: maintain one primary rollback checkpoint at t
 ## Current primary checkpoint
 
 - Public URL: https://barclayhousemanchestergf.vercel.app/
-- Main commit: `ace481a8b8fcda1e73f7b7fddc8a9c3e4296a7b2`
-- Active Vercel deployment: `dpl_GB5fnLvnwtsZL1PxvFGvQW5iefJp`, Production READY, public alias confirmed 26 December 2026.
-- Existing recovery branch: `backup/pre-cloud-production-readiness-ace481a-2026-12-25`.
+- Main commit: `3f5dd08ac830286e5d63409162d0fbb9048a3948`
+- Active Vercel deployment: `dpl_3od6CJXY41aMHzNZcU3CgpWs8dQ2`, Production READY, public alias confirmed 26 December 2026.
+- Primary rolling Git reference: `backup/current-live-verified`, verified identical to the live commit.
+- Previous historical version: `ace481a8b8fcda1e73f7b7fddc8a9c3e4296a7b2`, deployment `dpl_GB5fnLvnwtsZL1PxvFGvQW5iefJp`, existing recovery branch `backup/pre-cloud-production-readiness-ace481a-2026-12-25`. It is not the primary reference now; source history remains intact.
 - Keep the current deployment, commit, required assets and exact manifest recoverable until a replacement passes the release and recovery checks.
 
 ## Move the checkpoint forwards
@@ -22,4 +23,8 @@ Owner direction, 26 December 2026: maintain one primary rollback checkpoint at t
 
 The repository remains the source/version history; large binary files should use verified, access-appropriate storage with exact integrity manifests, not needless replicated snapshots. Git LFS is a metered account service; neither regular repo size nor an unverified warning establishes quota exhaustion. See https://docs.github.com/en/billing/concepts/product-billing/git-lfs.
 
-This document changes no application runtime, deployment or stored asset.
+## Actual owner-review entry release verification, 26 December 2026
+
+The only application runtime difference is the Gallery entry linking to the authenticated owner-review site; existing geometry, public model assets, and controls are unchanged. The exact source and builds previously passed focused 14/14 tests, TypeScript, and SSR rollback. Actual public browser navigation: Apartments → Owner review → Open apartment review catalogue opened the protected catalogue; its rendered DOM counted 27 draft review links and 30 original coloured plan links, and opening a representative presentation image showed its 2480×1754 dimensions. `ownerReview=0` hid the link while keeping four existing model cards and the gallery functional. The catalogue contains limited native, static orbit and shell drafts, not final published apartments; cloud browser WebGL creation failed for the existing building and a sampled shell route, so rendered geometry, full walkthroughs and photorealism have not been independently accepted. Protected preview deployment source hashes and anonymous authentication gates verified; access remains owner-restricted.
+
+The exact source backup and protected review manifest were independently recovered. The new primary Git reference above was verified identical before advancing. Prior recovery remains available. This document changes no application runtime, deployment or stored asset.
