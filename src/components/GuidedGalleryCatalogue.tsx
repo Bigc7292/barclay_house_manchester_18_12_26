@@ -4,6 +4,16 @@ import {GALLERY_CATEGORIES,GALLERY_LAYOUT_COUNT,GALLERY_LIVE_MODELS,galleryLayou
 import type {InteriorViewpointDef} from '../data/interiorSpaces';
 import {useInteriorPlanDialog} from '../utils/interiorPlanDialog';
 
+const OWNER_REVIEW_URL='https://barclayhousemanchester181226-git-own26-colin-loaders-projects.vercel.app/';
+function OwnerReviewLink(){
+  if(typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('ownerReview')==='0')return null;
+  return <section className="gallery-published" aria-label="Protected owner review">
+    <div className="gallery-section-heading"><h3>Owner review</h3></div>
+    <p><a href={OWNER_REVIEW_URL} target="_blank" rel="noopener noreferrer" style={{color:'inherit',textDecoration:'underline'}}>Open apartment review catalogue <span aria-hidden="true">↗</span></a></p>
+    <p className="gallery-disclaimer">Sign-in required. Drafts may have limited interactions or unfinished furnishings; they are not final published apartments.</p>
+  </section>;
+}
+
 interface Props {
   onClose:()=>void;
   onOpenDirectory:()=>void;
@@ -55,6 +65,7 @@ export function GuidedGalleryCatalogue({onClose,onOpenDirectory,onView,onPlan}:P
               {GALLERY_LIVE_MODELS.map(model=><article key={model.unit.id} className="gallery-card"><div className="gallery-card-title"><DoorOpen size={18} aria-hidden="true"/><h4>{model.unit.label}</h4></div><p>{model.unit.occupancy} · {model.unit.areaSqm.toFixed(1)} m²</p><button type="button" onClick={()=>setSelected(model)}>View layout <ArrowRight size={15}/></button></article>)}
             </div>
           </section>
+          <OwnerReviewLink/>
           <div className="gallery-catalogue-grid">
             <aside aria-label="Filter apartment categories"><h3>Filter layouts</h3>
               {GALLERY_CATEGORIES.map(c=><button key={c.id} type="button" aria-pressed={category===c.id} onClick={()=>setCategory(c.id)}><span>{c.label}</span><span>{c.count}</span></button>)}
