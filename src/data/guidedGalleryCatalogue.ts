@@ -1,3 +1,4 @@
+import {museCatalogueSource} from './musePresentationPlans';
 import {BARCLAY_INTERIOR_SPACES,type InteriorSpaceId,type InteriorUnitDef,type InteriorViewpointDef} from './interiorSpaces';
 
 /** Counts only from the approved catalogue design. Not listings, occupancy or surveyed data. */
@@ -13,10 +14,11 @@ export const GALLERY_LAYOUT_COUNT=GALLERY_CATEGORIES.reduce((total,category)=>to
 export function galleryLayouts(id:GalleryCategoryId) {
   const category=GALLERY_CATEGORIES.find(c=>c.id===id);
   if(!category)return [];
-  // Catalog slots do not assert any mapping to existing live units or expose plans.
-  // The category and ordinal are UI identifiers only.
+  // Stable slot ID is independent of the exact supplied source layout label.
+  // Never infer a physical apartment or floor assignment from a source slot.
   return Array.from({length:category.count},(_,index)=>({
-    id:category.id+'-'+(index+1), label:category.label+' '+(index+1),
+    id:category.id+'-'+(index+1), label:category.label+' '+museCatalogueSource(id,index)!.sourceLayout,
+    sourceLayout:museCatalogueSource(id,index)!.sourceLayout, sourceId:museCatalogueSource(id,index)!.sourceId,
     category:category.label,ordinal:index+1,
     status:category.id==='bronze'&&index===1?'Prototype in private review':'Model not published',
   }));

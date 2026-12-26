@@ -113,26 +113,26 @@ test('typical plan clearly states approximate model dimensions and preserves roo
   assert.match(html, /Model floor-to-floor 3\.663 m/);
   assert.match(html, /Modeled room areas \(approximate\)/);
   assert.match(html, /Model total \(approx\.\)/);
-  assert.match(html, /Room schematic/);
-  assert.match(html, /Marketing 2D Plan/);
+  assert.match(html, /Presentation plan not available yet/);
+  assert.doesNotMatch(html, /Room schematic|Marketing 2D Plan|apt02_fp\.png|<svg[^>]+viewBox="-4\.5/);
   assert.match(html, /Bedroom 1 \(Principal\)/);
   assert.match(html, /63\.0 m²/);
   assert.doesNotMatch(html, /E05|Interactive CAD|Total Apartment NIA/);
 });
 
-test('lower ground visitor plan is a model-derived schematic without architecture sheet links', () => {
+test('lower ground visitor plan waits for a verified furnished sheet without architecture links', () => {
   const html = renderToStaticMarkup(createElement(LowerGfPlanModal, {
     activePreset: 'lgf_all', onSelectRoom: () => {}, onClose: () => {}
   }));
   assert.match(html, /<dialog/);
-  assert.match(html, /data-visitor-lgf-schematic/);
-  assert.match(html, /Illustrative 2D model layout/);
+  assert.doesNotMatch(html, /data-visitor-lgf-schematic/);
+  assert.match(html, /Presentation plan not available yet/);
   assert.match(html, /Walk inside G\.13/);
   assert.match(html, /data-plan-dialog-close/);
   assert.doesNotMatch(html, /Howard|CAD|iframe|\.pdf|image_8341bce2/);
   const src = readFileSync(new URL('../components/LowerGfPlanModal.tsx',import.meta.url),'utf8');
   assert.doesNotMatch(src, /12_982-4001-A|image_8341bce2|Architect CAD PDF/);
-  assert.match(src,/LOWER_GF_ROOMS\.filter/);
+  assert.match(src,/museModelSheet\(unit\)/);
 });
 
 test('drawer room button gives full title/name, 44px target and responsive metadata without label truncation', () => {

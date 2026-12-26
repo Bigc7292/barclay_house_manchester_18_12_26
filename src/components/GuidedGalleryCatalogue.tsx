@@ -2,6 +2,8 @@ import {useState} from 'react';
 import {ArrowLeft,ArrowRight,Compass,DoorOpen,Footprints,Layers,LayoutGrid,MapPin,X} from 'lucide-react';
 import {GALLERY_CATEGORIES,GALLERY_LAYOUT_COUNT,GALLERY_LIVE_MODELS,galleryLayouts,type GalleryLiveModel,type GalleryCategoryId} from '../data/guidedGalleryCatalogue';
 import type {InteriorViewpointDef} from '../data/interiorSpaces';
+import {MusePresentationSheet} from './MusePresentationSheet';
+import {museCatalogueSheet} from '../data/musePresentationPlans';
 import {useInteriorPlanDialog} from '../utils/interiorPlanDialog';
 
 interface Props {
@@ -39,14 +41,14 @@ export function GuidedGalleryCatalogue({onClose,onOpenDirectory,onView,onPlan}:P
               </div>
               <h3>Explore the real project model</h3>
               <p>{selected.unit.summary}</p>
-              <p className="gallery-disclaimer">Existing published model and plan only. Plan measurements and illustrative furnishings are not independently surveyed; check approved sources and current availability separately.</p>
+              <p className="gallery-disclaimer">Existing published model. Presentation plan matching is separate. Plan measurements and illustrative furnishings are not independently surveyed; check approved sources and current availability separately.</p>
             </section>
             <section className="gallery-room-list" aria-label="Choose a viewing point"><h3>Choose a room</h3>
               {selected.unit.viewpoints.map(v=><button type="button" key={v.id} onClick={()=>onView(v)}><span>{v.cameraMode==='orbit'?<Compass size={16}/>:<MapPin size={16}/>} {v.shortLabel}</span><ArrowRight size={15} aria-hidden="true"/></button>)}
             </section>
           </div>
         </div>:pending?<div className="gallery-detail"><p className="gallery-eyebrow">{pending.category} / supplied layout</p><h2>{pending.label}</h2><p className="gallery-chip">{pending.status}</p>
-          <section className="gallery-detail-main"><h3>Layout awaiting publication</h3><p>A verified model and public plan have not been published for this catalogue entry. No model, exact area, floor assignment, photographs or current rental availability are implied.</p><button type="button" onClick={back}>Browse published project models</button></section>
+          <section className="gallery-detail-main"><MusePresentationSheet key={pending.id} sheet={museCatalogueSheet(category,pending.ordinal-1)} label={pending.label}/><h3>Model awaiting publication</h3><p>No 3D model, surveyed area, floor assignment, photographs or current rental availability are implied by a catalogue presentation sheet.</p><button type="button" onClick={back}>Browse published project models</button></section>
         </div>:<>
           <div className="gallery-detail-title"><div><p className="gallery-eyebrow">Barclay House / Explore layouts</p><h2>Find your space.</h2><p>Browse by apartment category or explore an existing project model.</p></div><span className="gallery-chip">{GALLERY_LAYOUT_COUNT} supplied layouts</span></div>
           <section aria-label="Existing project models" className="gallery-published">
@@ -62,7 +64,7 @@ export function GuidedGalleryCatalogue({onClose,onOpenDirectory,onView,onPlan}:P
             </aside>
             <section aria-label="Supplied layout catalogue"><div className="gallery-section-heading"><h3>{GALLERY_CATEGORIES.find(c=>c.id===category)?.label}</h3><span>{layouts.length} layouts</span></div>
               <div className="gallery-layout-grid">{layouts.map(layout=><article key={layout.id} className="gallery-card gallery-pending-card"><span className="gallery-layout-icon" aria-hidden="true"><LayoutGrid size={25}/></span><h4>{layout.label}</h4><p>{layout.status}</p><button type="button" onClick={()=>setPending(layout)}>View layout <ArrowRight size={15}/></button></article>)}</div>
-              <p className="gallery-disclaimer">Plan pack category slots are separate from the published models above. No surveyed dimensions or private plan imagery are included here.</p>
+              <p className="gallery-disclaimer">Plan pack category slots are separate from the published models above. Presentation plans are approximate marketing conversions, not surveyed dimensions.</p>
             </section>
           </div>
         </>}

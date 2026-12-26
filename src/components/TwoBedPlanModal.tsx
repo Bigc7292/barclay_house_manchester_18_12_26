@@ -1,8 +1,9 @@
-import { useState } from 'react';
 import { useInteriorPlanDialog } from '../utils/interiorPlanDialog';
-import { FileImage, MapPin, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { InteriorPresetKey } from '../data/barclayGeo';
 import { TWO_BED_ROOMS } from '../data/twoBedPlan';
+import {MusePresentationSheet} from './MusePresentationSheet';
+import {museModelSheet} from '../data/musePresentationPlans';
 
 interface TwoBedPlanModalProps {
   activePreset: InteriorPresetKey;
@@ -10,17 +11,11 @@ interface TwoBedPlanModalProps {
   onClose: () => void;
 }
 
-function pointsAttr(poly: ReadonlyArray<readonly [number, number]>): string {
-  return poly.map(([x, z]) => `${x.toFixed(2)},${z.toFixed(2)}`).join(' ');
-}
-
 export function TwoBedPlanModal({
   activePreset,
   onSelectRoom,
   onClose,
 }: TwoBedPlanModalProps) {
-  const [tab, setTab] = useState<'interactive' | 'marketing'>('interactive');
-
   const dialogRef = useInteriorPlanDialog(onClose);
 
   return (
@@ -42,38 +37,11 @@ export function TwoBedPlanModal({
               2B3P · Model area ≈ 63.0 m² · Model floor-to-floor 3.663 m
             </p>
             <p className="text-[11px] text-zinc-300">
-              Illustrative model / marketing plan · measurements not independently verified.
+              Illustrative model · measurements not independently verified.
             </p>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <div className="flex border border-zinc-800 bg-zinc-900 p-0.5">
-              <button
-                type="button"
-                onClick={() => setTab('interactive')}
-                className={`flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
-                  tab === 'interactive'
-                    ? 'bg-amber-500 text-zinc-950'
-                    : 'text-zinc-300 hover:text-white'
-                }`}
-              >
-                <MapPin className="h-3.5 w-3.5" />
-                <span>Room schematic</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTab('marketing')}
-                className={`flex min-h-[44px] items-center gap-1 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap transition ${
-                  tab === 'marketing'
-                    ? 'bg-amber-500 text-zinc-950'
-                    : 'text-zinc-300 hover:text-white'
-                }`}
-              >
-                <FileImage className="h-3.5 w-3.5" />
-                <span>Marketing 2D Plan</span>
-              </button>
-            </div>
-
             <button
               type="button"
               onClick={onClose}
@@ -87,61 +55,8 @@ export function TwoBedPlanModal({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
-          {tab === 'interactive' ? (
             <div className="grid gap-4 lg:grid-cols-[1fr_290px]">
-              <div className="flex flex-col border border-zinc-800 bg-zinc-900/70 p-3">
-                <div className="mb-2 text-[11px] text-zinc-300">
-                  Click any room zone below to step directly inside in 3D Walk Mode.
-                </div>
-                <svg
-                  viewBox="-4.5 -5.3 9.2 10.6"
-                  className="mx-auto max-h-[58vh] w-full bg-zinc-950 p-2"
-                >
-                  {TWO_BED_ROOMS.map((room) => {
-                    const isActive = activePreset === room.presetKey;
-                    return (
-                      <g
-                        key={room.id}
-                        onClick={() => {
-                          onSelectRoom(room.presetKey);
-                          onClose();
-                        }}
-                        className="cursor-pointer"
-                      >
-                        <polygon
-                          points={pointsAttr(room.polygonXZ)}
-                          className={`transition-colors ${
-                            isActive
-                              ? 'fill-amber-500/30 stroke-amber-400'
-                              : 'fill-zinc-800/80 stroke-zinc-300 hover:fill-zinc-700'
-                          }`}
-                          strokeWidth={0.09}
-                        />
-                        <text
-                          x={room.labelXZ[0]}
-                          y={room.labelXZ[1] - 0.14}
-                          fill={isActive ? '#fde68a' : '#f4f4f5'}
-                          fontSize={0.34}
-                          fontWeight="600"
-                          textAnchor="middle"
-                        >
-                          {room.shortName}
-                        </text>
-                        <text
-                          x={room.labelXZ[0]}
-                          y={room.labelXZ[1] + 0.24}
-                          fill="#a1a1aa"
-                          fontSize={0.25}
-                          textAnchor="middle"
-                        >
-                          {room.areaSqm.toFixed(1)} m²
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
-
+              <MusePresentationSheet sheet={museModelSheet('apt_02')} label="Two Bed Apartment (Apt 02 / 03)"/>
               <div className="space-y-3 text-xs">
                 <div className="border border-zinc-800 bg-zinc-900/70 p-3">
                   <div className="font-semibold text-white">Modeled room areas (approximate)</div>
@@ -178,15 +93,6 @@ export function TwoBedPlanModal({
                 </div>
               </div>
             </div>
-          ) : (
-            <div className="mx-auto max-w-md border border-zinc-800 bg-white p-3">
-              <img
-                src="/apt02_fp.png"
-                alt="Barclay House Two Bed Apartment Marketing Floor Plan"
-                className="block h-auto w-full"
-              />
-            </div>
-          )}
         </div>
       </div>
     </dialog>

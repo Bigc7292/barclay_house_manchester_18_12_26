@@ -1766,7 +1766,7 @@ export default function App() {
             ) : viewMode === 'lowergf' ? (
               <div className="mt-3 space-y-2.5">
                 <p>
-                  <strong className="text-white">Lower Ground Floor:</strong> Explore the three published apartment models. The 2D layout is illustrative and is not a measured survey.
+                  <strong className="text-white">Lower Ground Floor:</strong> Explore the three published apartment models. Presentation sheets require confirmed model correspondence and are not measured surveys.
                 </p>
                 <div className="divide-y divide-zinc-800/80 border border-zinc-800 bg-zinc-900/60 px-2.5 py-1 font-mono text-[11px] tabular-nums">
                   {LOWER_GF_UNITS.map((u) => (
@@ -1790,7 +1790,7 @@ export default function App() {
                     }}
                     className="block min-h-[44px] w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-left font-medium text-zinc-100 transition hover:border-amber-400"
                   >
-                    Open interactive 2D plan
+                    Open presentation plan & room list
                   </button>
                 </div>
               </div>
@@ -1824,7 +1824,7 @@ export default function App() {
                     }}
                     className="block min-h-[44px] w-full border border-zinc-700 bg-zinc-900 px-3 py-2 text-left font-medium text-zinc-100 transition hover:border-amber-400"
                   >
-                    Open interactive 2D plan
+                    Open presentation plan & room list
                   </button>
                 </div>
               </div>
