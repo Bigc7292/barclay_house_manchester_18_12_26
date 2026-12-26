@@ -1,0 +1,9 @@
+# Bronze2 scoped owner-only candidate checkpoint
+
+The designated noncustom owner-review Vercel alias was independently tested with harmless probe content; anonymous access reached official SSO and no production alias changed. Explicit exact candidate origin is https://barclayhousemanchester181226-git-own26-colin-loaders-projects.vercel.app, scoped entry /review/bronze-studio-2/index.html. The owner-authenticated session and protection for intended private assets have not yet been proved. No deployment of generated private data or link published.
+
+Private host-specific subtree contains 26 files totalling 15,939,336 bytes, original assets unchanged, individual byte length/SHA-1/SHA-256 manifest independently verified. Generated candidate compiled SHA-256 db3a3ec8f674548beacdf017c89e62d0d42170f718c21e8d9b7ebd4395c07bb1, reverse exact original 922fb4a0b3b469cabe75e2284b2d4bd4b2ce7ac800dba4d8cfcf08b842e39775. Deployment tree excludes both private receipt files; only the generated scoped subtree is allowed after access/protection authorization. Do not move production alias, push private outputs to Git, or bypass SSO.
+
+Bounded local-scoped browser prereview independently recovered; pinned original Chromium 158.0.8127.0 exact executable and five graphics companion byte identities. Genuine UI-only smoke planned for review landing, exact model readiness, stationary native Interior review camera and trusted source Walk entry; no direction or fixture inputs, route/visual/hosted claim. Corrected prereview distinguishes trusted native UI button events from original canvas trace without modifying runtime. Previous source-only draft preserved. No browser started while exclusive slot held elsewhere.
+
+Original review and prior checkpoints recoverable, no production or spend. Predecessor 9025b14f03e9c241a292c7c60490055458ce74ba and immutable prior backup remain available.
