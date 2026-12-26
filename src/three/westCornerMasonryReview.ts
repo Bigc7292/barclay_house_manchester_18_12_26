@@ -65,7 +65,7 @@ function installWestBlueUpperNoon(material: MeshStandardMaterial) {
 }
 
 const redIndexGains: RedIndexGains = new WeakMap();
-export function captureExteriorMasonry(model: Object3D): MasonryColors {
+export function captureExteriorMasonry(model: Object3D, narrowReview = false): MasonryColors {
   installRedIndexReview(model, redIndexGains);
   installNewOwnerMarkReview(model, redIndexGains);
   const materials = new Map<MeshStandardMaterial, MasonryColor>();
@@ -79,7 +79,7 @@ export function captureExteriorMasonry(model: Object3D): MasonryColors {
       installWestCourseNoon(material);
       installWestBlueUpperNoon(material);
       materials.set(material, { original: material.color.clone(), kind });
-      installWallFinish(material, kind);
+      installWallFinish(material, kind, narrowReview);
       const flat = roofSlabPlantNoon[kind as 'roof' | 'slab' | 'plant'];
       if (flat) material.color.setRGB(flat[0], flat[1], flat[2]);
     }
