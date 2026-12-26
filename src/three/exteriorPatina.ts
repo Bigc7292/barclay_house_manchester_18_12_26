@@ -21,8 +21,9 @@ type PatinaReceipt = {
 };
 const originalPatina = new WeakMap<T.MeshStandardMaterial, PatinaReceipt>();
 function originalMapless(m: T.MeshStandardMaterial) {
-  return m.constructor === T.MeshStandardMaterial && Object.keys(m.defines).length === 1 &&
-    Object.hasOwn(m.defines, 'STANDARD') && m.defines.STANDARD === '' &&
+  const defines = m.defines;
+  return m.constructor === T.MeshStandardMaterial && defines != null && Object.keys(defines).length === 1 &&
+    Object.hasOwn(defines, 'STANDARD') && defines.STANDARD === '' &&
     !m.map && !m.alphaMap && !m.aoMap && !m.lightMap && !m.bumpMap &&
     !m.normalMap && !m.displacementMap && !m.roughnessMap && !m.metalnessMap &&
     !m.emissiveMap && !m.envMap && m.alphaTest === 0 && !m.transparent;
