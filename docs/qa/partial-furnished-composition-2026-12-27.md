@@ -1,0 +1,19 @@
+# Partial furnished composition and native QA checkpoint — 27 December 2026
+
+All reviewed layouts are provisional owner-only drafts. No production model, deployment alias, public plan or geometry changed. Existing protected shell views and live rollback are retained.
+
+## Bronze Studio 3
+
+The exact five-part world-fitted source and strict owner-only route passed 14 CPU checks, 18 exact source HTTP checks and ten rejected-path checks. Native pinned Chrome initialized the scene with 17 exact HTTP 200 responses and no observed console/CSP errors. The preregistered bitmap threshold of 18 was incorrect for this layout: source material/texture reachability proves 16 active images, with two declared images unused. Actual decoded bitmap dimension multiset matches all 16. The test stopped before orbit, drag/reset and screenshot acceptance; no retry or release in this pass. Next predeclare source-derived exact count and dimension multiset rather than reuse a different apartment's bitmap count. Independently archive the corrected driver before a single native rerun. No photorealism or walking acceptance asserted. The drafted catalogue link passed 44 source/DOM/negative tests but remains undeployed.
+
+## Diamond Studio 2
+
+Recovered ten exact, previously fitted source assets from immutable original archives. Eight kit selections retain identical original GLB binary/data tables, but have distinct active root selections and historical world wrappers. The independently computed in-memory composition retains the single original BIN, all original material/mesh/accessor/image tables and eight exact wrappers. All 25,509 active world vertices match concatenated historical fitted owners exactly; active node sets disjoint, primitive/material identity exact. Four-part assembly with existing shell, bed, sofa and consolidated kit: 7,167,248 bytes, 106 active nodes, 87 primitives, 112,792 triangles. It avoids 17,410,508 duplicate raw bytes; this is not a measured transfer or rendering gain. No output file was saved after the cloud became read-only. Original backups and deterministic composition recipe are retained. Nine other source visual owners are still unmodelled; bathroom/storage, approach, walk, interactions and visual quality remain HOLD. Do not label this a finished furnished apartment.
+
+## Gold Plus Studio 4
+
+Original conditional shell matches the protected deployment's scene file. Exact ten-part partially furnished source recovery covers 12 of 14 source visual owners, 19,675,836 bytes, 101 active nodes, 86 primitives, 105,444 triangles. Historical wrappers retain original donor BIN/tables, exact world matrices, source-fit hull/footprint and actual bounds verified against historical receipts; original full-triangle coverage receipt retained, not independently repeated. Two chairs, bathroom and storage entry/approach and remaining interactions remain HOLD. Original ceiling preserved; orbit visibility remains untested. No new output archive due read-only cloud. No new dimensions or invented furniture placement.
+
+## Rights, gates and recovery
+
+Images and shared authored donor resources were traced to original source/verified CC0 texture provenance, with the exact CC BY 4.0 toilet donor requiring visible creator attribution including adaptation of placement, orientation, fit and mesh packaging. Restricted owner preview review is not commercial rights certification. No private plan pixels, exact source coordinates or private archive references are included in Git. Original files and all supplied plans remain intact; recover exact historical assets and revalidate source IDs and active roots before further composition. Do not publish until real native render/controls and protected hosting gates pass. High-standard photorealism and full trusted robot walkthrough are separate later acceptance gates. Public main remains at 3f5dd08ac830286e5d63409162d0fbb9048a3948, identical to the verified rollback branch.
