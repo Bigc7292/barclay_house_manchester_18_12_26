@@ -1,0 +1,16 @@
+# Bronze3 partial diffuse reference — LW-only dry sensitivity
+
+26 December 2026 GST. Private review-only; exact predecessor `05b7327bb60239fc3bd838311c2085dc5e196542` backed up as `backup/bronze3-pre-weight-sensitivity-05b7327-2026-12-26`. No app, geometry, exposure, lighting or production edit.
+
+## Why this distinct test
+
+Prior AB5 nominal ad8192→16384 failed independent sample-stability gates (both kitchen and living). The exact previous rtrace command fixed `-lw .0001` and left recursion implicit. Current tagged Radiance source [ambient hemisphere sampling](https://github.com/LBNL-ETA/Radiance/blob/rad6R0P4/src/rt/ambcomp.c) caps the non-cached effective division weight using reflectance, parent ray weight and minweight. At hypothetical unit reflectance/parent weight the cap is roughly 8000 before square rounding with lw .0001, so nominal ad doubling need not proportionally increase effective ray samples. [Maintainer explanation](https://discourse.radiance-online.org/t/setting-an-appropriate-value-of-lw-for-rcontrib-rfluxmtx/5842), [termination source](https://github.com/LBNL-ETA/Radiance/blob/rad6R0P4/src/rt/raytrace.c) and [manual](https://www.radiance-online.org/learning/documentation/manual-pages/pdfs/rtrace.pdf) support the hypothesis. Exact older pinned binary equivalence and actual ray counts are not established; no measured attribution yet.
+
+## Dry verified
+
+- Restored exact previous pre-test and actual failing raw packages, SHA-256 d379e9c5a3b1ce9c967a7b52395f67ea63c31d533bc3da5553c3d6e00f90dfad and fda05bfa27eb8bcf58d4d278955a534f4d30db23ef52773815c5aca49b6cc60c; 39+3 manifest members and nested manifests exact. Wheel/rtrace/octree/raw/probe bytes pinned; previous actual normalized RGB and weighted values recomputed exactly.
+- Actual configuration query only: pinned rtrace binary SHA cf2e96e8d5310f25fb34dea2836e933d963dc69d385f98be89aa3c2496a01482, `-lr -10` (Russian roulette); explicitly adding -lr -10 yields byte-identical defaults. Candidate defaults differ solely in displayed lw 1.00e-04→3.05e-05; exact CLI argument .000030517578125. Both AB5, ad16384, as4096, aa0, one thread, correlated sampling, same source, order, probe input and actual octree.
+- One preregistered candidate only, compared to exact archived AB5/ad16384 baseline. Require <=2% weighted and every normalized RGB channel per probe, or hold that probe; exterior <=1%; valid raw eight rows and zero stderr; stop if neither target qualifies. A pass means threshold stability only, not sample/bounce convergence. No next scene solve unless separately justified and allocated. No Cycles.
+- Ten dry controls including malformed, zero, nonfinite input, exact pair comparator and all-channel failure-boundary checks passed. Dry recovery SHA 8dd42f511574400adf79038b154a54e203c06785d96cd11575fae2ab6f246fa7, 10,036,522B, 8 payload entries independently restored and byte/hash checked; archive contains prior exact packages, runner, plan and all three default outputs. No private source coordinates/files or artifact identifiers published.
+
+Actual solver gate remains pending. Review docs only; rollback at immutable predecessor.
