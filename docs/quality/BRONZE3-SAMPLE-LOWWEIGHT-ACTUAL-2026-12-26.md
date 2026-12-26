@@ -1,0 +1,16 @@
+# Bronze3 partial diffuse reference — fixed-low-weight sample sensitivity HOLD
+
+26 December 2026 GST. No changes to the app, geometry, materials, room lighting, optics or exposure, no production release. Predecessor weight-half threshold-only PASS `7aab51c2fe37f62a6d1ab3960954bc9c2852e993` retained at `backup/bronze3-half-7aab51c-2026-12-26`.
+
+Restored exact prior 6/3/8/39-member manifests, pinned Radiance binary/existing octree/8 ordered probe rows and archived actual baseline. 10 dry checks passed. The exact native -defaults changes only ambient divisions 16384 to 32768 and ambient super-samples 4096 to 8192 (coupled sample-control change); fixed AB5, AA0, LW .0000152587890625, LR −10, -u-, -n1 and all other scene/optical/source conditions. One bounded free CPU invocation, elapsed 10.722077 s, exit 0, no stderr, finite positive eight rows, input hashes unchanged after. Solver no longer running.
+
+| Probe | Prior weighted daylight factor | Actual weighted daylight factor | Weighted relative difference | Maximum normalized RGB relative difference |
+|---|---:|---:|---:|---:|
+| Kitchen | 7.502368% | 7.342250% | 2.180778% | 2.275584% |
+| Living | 9.922382% | 9.863477% | 0.597207% | 0.728508% |
+
+Exterior weighted/channel reference shifted only 0.0335944% (strict <=1%). Normalized differences use the later candidate denominator. Kitchen fails <=2% weighted and every RGB gate; living meets it at this pair. Strict combined sample gate **FAIL**, no target has combined sample/bounce qualification, no additional solver run or bounce following this failed gate. Stop; do not label the candidate as validated reference. Actual sample-count mechanism is not shown; current upstream minweight cap is a source-supported hypothesis, not pinned binary proof.
+
+Next decide a separate bounded diagnostic rather than repeating same settings: 32768 sample run may still be threshold-limited at fixed .0000152587890625; test a new half-LW at fixed AD32768/AS8192/AB5 independently, using exact archived 32768 raw, or obtain exact effective sample-count evidence before another nominal AD increase. New low-weight baseline must be independently archived. Only advance to a sample-qualified same-AD bounce trial if actual prior gates pass. Do not claim site daylight, adjust brightness or execute a Cycles comparison until independently qualified.
+
+Recovery: private prereview SHA-256 `30b8b1788bc01e78c9c993e62ff85aa6939787603bc8d8106ccc88800eed9184` (10,059,952 B, six members plus manifest); private actual SHA-256 `76b917932f14eea4e1a960bb3bfe1ab3bac377f4be3c2f61fe450151d1e391c3` (2,526 B, raw/stderr/receipt + manifest). Both fresh byte-identical round trips, CRC and every manifest member verified. Runner SHA `76b3357c232a4d3f9a634638007e8eca7133b299a35092ed03905245e51e1afb`; receipt SHA `c2a4e3cdaa8199f298a3f767a4e18b569fe79071a38e4bfdca367014ec6e624e`; actual raw SHA `a0f1eeea5e0c0c66ad4a586d01958021e073123ce86e0de0992e2c86246df032`. No private source coordinates, asset contents or Library identifiers published. No paid processing; release unauthorized.
