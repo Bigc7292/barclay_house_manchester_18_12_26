@@ -8,7 +8,7 @@ Independent [tevy Wooden Frame Sofa](https://tevy.dev/models/sofa) v1, CC0 1.0 a
 
 ## Exact projected footprint checks
 
-Compared eleven previously traced source variants in their exact original archives. Neutral geometry and all source footprints unchanged. Invariants reject five variants, while four additional candidates fail the two long-edge-aligned rigid placement tests (no off-axis forcing, no shape resizing). Only One-bedroom source 4 nominal (both directions approximately 23.95–24.34 mm) and One-bedroom source 3 conditional net sensitivity (31.46 mm) pass the 10 mm projected reserve. Diamond1 conditional passes area/diameter only but actual aligned half-plane fit fails by 36.65–37.23 mm. A positive result does not authorize conditional scaling, establish collision/seat function or prove 3D clearance. Source heading and room appearance must still be confirmed.
+Compared eleven previously traced source variants in their exact original archives. Neutral geometry and all source footprints unchanged. Invariants reject six variants, while three additional candidates fail the two long-edge-aligned rigid placement tests (no off-axis forcing, no shape resizing). Only One-bedroom source 4 nominal (both directions approximately 23.95–24.34 mm) and One-bedroom source 3 conditional net sensitivity (31.46 mm) pass the 10 mm projected reserve. Diamond1 conditional passes area/diameter only but actual aligned half-plane fit fails by 36.65–37.23 mm. A positive result does not authorize conditional scaling, establish collision/seat function or prove 3D clearance. Source heading and room appearance must still be confirmed.
 
 ## Decision
 
