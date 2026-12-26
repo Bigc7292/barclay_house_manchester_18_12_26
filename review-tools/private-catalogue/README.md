@@ -1,0 +1,5 @@
+# Private review catalogue source and harmless protection probe
+
+Standalone review tooling only, not application runtime. The checked-in data contains only generic placeholders. No model or plan links, private evidence or source asset data. Do not use as an apartment preview. The private owner-reviewed catalogue manifest can be restored separately in the authorised environment, only after protected audience verification.
+
+The route schema permits only exact relative review slots and approved coloured plan routes; evidence and production flags fail closed. The development server binds only loopback; do not expose it externally. For deployment, use an isolated unaliased preview and verify SSO denial for unauthenticated requests, authenticated exact output, unchanged production aliases and recipient rights before derived private files are added. No SSO disablement, public bypass or production updates. No raw plan/photo, source geometry metadata, backup archive, credentials or private evidence in Git or public files.
