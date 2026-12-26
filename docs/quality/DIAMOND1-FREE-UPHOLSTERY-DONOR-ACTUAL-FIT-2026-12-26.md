@@ -1,0 +1,22 @@
+# Free upholstery donor actual fit gate — 26 December 2026
+
+Review only, exact predecessor ef3f1f1b86da1144382283ad47a29ac9fc8c1659, backup branch `backup/diamond1-pre-free-donor-ef3f1f1-2026-12-26`. Existing Diamond1 source and all approved geometry, visual assets and navigation unchanged. No render, browser, account, purchase, paid service, or public release.
+
+## Actual acquisition
+
+- [HAVEN 224](https://www.innerscene.com/tools/library/3d-parts/haven-224-oatmeal-two-seat-sofa-40262c27) page described CC0 original sofa; [library terms](https://www.innerscene.com/tools/library/terms) dated 2026-09-24. One ordinary advertised public GLB GET reported HTTP 200, but the returned valid GLB was a notice slab, not a sofa: 246,304 bytes, one mesh, two notice/slab materials, no images, and explicit embedded bulk-download restriction. No repeat, alternate provider path, account, or Lowline attempt. A status 200 and filename are insufficient asset-integrity evidence.
+- Independent [Khronos GlamVelvetSofa](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/Models/GlamVelvetSofa/README.md) original [GLB](https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/GlamVelvetSofa/glTF-Binary/GlamVelvetSofa.glb) actually obtained, 3,149,844 bytes, SHA-256 67202c74a1a33377771f162dc7fad612a6c9bd51ee15124c488e9851d9ac5266. Embedded copyright Wayfair 2021, CC BY 4.0, creator README credits Eric Chadwick for Everything. Attribution and separate product design-right assessment required before redistribution; no product photos used. Three indexed mesh parts, decoded triangle count 4,196 (README advertised 4,319), two embedded 1024-square PNG maps, five variants including Navy. Directional key light node intensity 3 must be isolated in any future admissible room integration. No external buffer or image URI; original bytes retained.
+
+## Exact source-rigid containment rejection
+
+Previous actual upholstery trial and exact V5b archive restored; outer hashes, CRC, every manifest member (6 + 46) and the actual source GLB SHA matched prior receipt. Source plan's two scale alternatives independently retained; no surveyed-size claim.
+
+Decode source donor's actual vertex positions, project onto horizontal XZ and construct convex hull. Rigid rotations/translations preserve its area and diameter. A contained hull cannot have either invariant larger than the traced source outline. Donor actual axis extents 2.18844 × 1.02283 m footprint, 0.78754 m height; convex-hull area 1.834221 m², diameter 2.191685 m. Both area **and** diameter exceed both Diamond1 source outline alternatives (conditional excesses 0.477257 m² and 0.407161 m; nominal excesses 1.256824 m² and 1.027625 m). Thus rigid placement is impossible at all yaw/translation, not just one AABB orientation. A hypothetical scale upper bound 0.814224 for the conditional case is not a permitted modification and is not a fit.
+
+A separate screen of nine extant exact source variants (Gold1, Silver2, Premium1 nominal and conditional; One-bedroom3 nominal and conditional; One-bedroom4 current) used already-held archives, independently verified outer SHA and CRC. Every one also rejects by both invariants; largest screened source caps 1.631035 m² and 1.943778 m. This is only a subset, not a full catalogue rejection. No source positions or raw plan contents published. No furniture resized, changed, or moved.
+
+## Recovery and next gate
+
+Private original donor/denial, creator README, filtered HTTP receipts, reproducible CPU script, fit receipt and pinned prior source references form an 8-member manifest packet (3,147,302 bytes) SHA-256 f4cbae281935c7c6146342fa2b737b9de94a31bd99aa67c02e02f9900cda0531. Private separate cross-layout audit 2-member manifest, 3,351 bytes, SHA-256 d77e1be1d6e42a531832b33c0e134574e462182de145bff954ca1c25f52df3ed. Both exact independent Library materializations matched outer and per-member SHA and CRC. No raw donor or source file published to this repo. No need to undo source changes; original preserved.
+
+HOLD: no admitted donor or photorealism/fit/native acceptance. Pause these donors for screened layouts; don't bypass download denial or shrink assets to match. Seek a genuinely smaller commercial-use authored two-seat model with verified actual geometry and compatible style; apply the same source-specific containment and rigid fit screen, then if genuinely admitted use exact collision/triangle/fabric/render/native/rights gates. Continue independent project lanes rather than speculative retries.
