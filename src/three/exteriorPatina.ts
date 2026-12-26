@@ -7,7 +7,48 @@ export function exteriorWeatherKind(name:string): 'stone'|'render'|'roof'|undefi
   if (/^(Inferred painted masonry reveal$|Concrete_block(?:\.001)?|MAT_Canal_Render)$/.test(name)) return 'render';
   if (/^Roof(?:\.001)?$/.test(name)) return 'roof';
 }
-export function applyExteriorPatina(root:T.Object3D) {
+// Candidate admission is specific to the original, default-hook, mapless
+// reveal/sill materials. Never inherit this receipt via material.clone().
+const narrowFamilies = new Map<string, { weather: 'stone'|'render'; masonry: 'reveal'|'sillTrim' }>([
+  ['Inferred painted masonry reveal', { weather: 'render', masonry: 'reveal' }],
+  ['Inferred aged sill stone', { weather: 'stone', masonry: 'sillTrim' }],
+  ['Inferred limestone return trim', { weather: 'stone', masonry: 'sillTrim' }],
+]);
+type PatinaReceipt = {
+  name: string; kind: 'stone'|'render'; baseKey: string;
+  hook: T.Material['onBeforeCompile']; keyHook: T.Material['customProgramCacheKey'];
+  owners: { mesh: T.Mesh; geometry: T.BufferGeometry }[];
+};
+const originalPatina = new WeakMap<T.MeshStandardMaterial, PatinaReceipt>();
+function originalMapless(m: T.MeshStandardMaterial) {
+  return m.constructor === T.MeshStandardMaterial && Object.keys(m.defines).length === 1 &&
+    Object.hasOwn(m.defines, 'STANDARD') && m.defines.STANDARD === '' &&
+    !m.map && !m.alphaMap && !m.aoMap && !m.lightMap && !m.bumpMap &&
+    !m.normalMap && !m.displacementMap && !m.roughnessMap && !m.metalnessMap &&
+    !m.emissiveMap && !m.envMap && m.alphaTest === 0 && !m.transparent;
+}
+// Verify both function identities and exact original key; same-name clones,
+// local shader stages, index-only splits of an admitted owner, and future
+// names/kinds or map substitutions are intentionally ineligible.
+export function narrowPatinaBaseKey(m: T.MeshStandardMaterial, masonry: string): string|undefined {
+  const receipt = originalPatina.get(m), family = narrowFamilies.get(m.name);
+  if (!receipt || !family || family.masonry !== masonry || family.weather !== receipt.kind ||
+      m.name !== receipt.name || !originalMapless(m) ||
+      m.onBeforeCompile !== receipt.hook || m.customProgramCacheKey !== receipt.keyHook ||
+      m.customProgramCacheKey() !== receipt.baseKey + '|barclay-patina-v3-' + receipt.kind ||
+      receipt.owners.length === 0 ||
+      receipt.owners.some(({mesh, geometry}) => mesh.material !== m || mesh.geometry !== geometry)) return;
+  return receipt.baseKey;
+}
+export function applyExteriorPatina(root:T.Object3D, narrowReview = false) {
+  const owners = new WeakMap<T.MeshStandardMaterial, PatinaReceipt['owners']>();
+  if (narrowReview) root.traverse(o => {
+    if (!(o instanceof T.Mesh) || !(o.material instanceof T.MeshStandardMaterial) ||
+        !narrowFamilies.has(o.material.name)) return;
+    const list = owners.get(o.material) ?? [];
+    list.push({mesh:o, geometry:o.geometry});
+    owners.set(o.material,list);
+  });
   const seen=new Set<T.MeshStandardMaterial>();
   root.traverse(o=>{
     if(!(o instanceof T.Mesh)||!(o.material instanceof T.MeshStandardMaterial)||seen.has(o.material))return;
@@ -16,6 +57,13 @@ export function applyExteriorPatina(root:T.Object3D) {
     seen.add(m);
     const prior=m.onBeforeCompile.bind(m),priorKey=m.customProgramCacheKey.bind(m);
     const key=priorKey();
+    const family = narrowReview ? narrowFamilies.get(m.name) : undefined;
+    const sourceOwners = owners.get(m);
+    const admit = !!family && kind === family.weather && originalMapless(m) &&
+      m.onBeforeCompile === T.Material.prototype.onBeforeCompile &&
+      m.customProgramCacheKey === T.Material.prototype.customProgramCacheKey &&
+      key === T.Material.prototype.onBeforeCompile.toString() &&
+      !!sourceOwners?.length;
     m.onBeforeCompile=(shader,renderer)=>{
       prior(shader,renderer);
       shader.vertexShader='varying vec3 vPatinaPos;\nvarying vec3 vPatinaNormal;\n'+shader.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
@@ -43,6 +91,10 @@ export function applyExteriorPatina(root:T.Object3D) {
         `);
     };
     m.customProgramCacheKey=()=>key+'|barclay-patina-v3-'+kind;
+    if (admit && family && sourceOwners) originalPatina.set(m, {
+      name:m.name, kind:family.weather, baseKey:key,
+      hook:m.onBeforeCompile, keyHook:m.customProgramCacheKey, owners:sourceOwners,
+    });
     m.needsUpdate=true;
   });
 }

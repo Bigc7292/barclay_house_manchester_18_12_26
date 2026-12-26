@@ -24,7 +24,7 @@ import { ArrowRight, RotateCcw, ChevronUp, ChevronDown } from 'lucide-react';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 import { refurbish } from '../three/refurbishment';
 import { exteriorLights } from '../three/exteriorLighting';
-import { captureExteriorMasonry, setExteriorMasonryTime } from '../three/exteriorMasonry';
+import { captureExteriorMasonry, setExteriorMasonryTime, masonryUniformReviewRequested } from '../three/exteriorMasonry';
 import { finishExteriorPane, lightExteriorPane, exteriorPaneVariant } from '../three/exteriorGlazing';
 import { canalPreviewLocation, readCanalPreview, usePlanarCanalReflection } from '../three/canalPrototype';
 import type { createCanalWater } from '../three/canalWater';
@@ -486,7 +486,9 @@ export function Exterior({
         verifiedModelBytes=undefined;
         perf('assets-ready',{verified:verifiedCanonical});
         windows = refurbish(model);
-        applyExteriorPatina(model);
+        const narrowMasonryReview = masonryUniformReviewRequested(location.search,location.hostname,
+          verifiedCanonical&&westReady&&renderer.domElement.dataset.westUpperGfReview==='ready');
+        applyExteriorPatina(model,narrowMasonryReview);
         if(westReady){
           const graniteVariant=entranceGraniteReviewVariant(location.search,westReady);
           if(graniteVariant){const granite=installGraniteLintelReview(model,graniteVariant);if(graniteJambReviewRequested(location.search,graniteVariant)){installGraniteJambReview(model,granite);renderer.domElement.dataset.entranceGraniteJambReview='ready';}renderer.domElement.dataset.entranceGraniteReview='ready';renderer.domElement.dataset.entranceGraniteVariant=String(graniteVariant);}
@@ -494,7 +496,7 @@ export function Exterior({
           if(disposed)return;
           if(shadeReviewRequested(location.search)) installLowerMatteShadeReview(model);
           if(sideRearPaletteRequested(location.search,verifiedCanonical&&renderer.domElement.dataset.westUpperGfReview==='ready')){try{const scoped=installSideRearPaletteReview(model);renderer.domElement.dataset.sideRearPaletteReview='ready';renderer.domElement.dataset.sideRearPaletteTriangles=String(scoped.triangles);}catch(e){renderer.domElement.dataset.sideRearPaletteReview='rejected';console.warn('Side/rear palette review rejected',e);}}
-          masonry=review.captureExteriorMasonry(model);
+          masonry=review.captureExteriorMasonry(model,narrowMasonryReview);
             if(frontTwinOrielRequested(location.search,westReady)){try{installFrontTwinOrielReview(model,frontOrielCentreRequested(location.search));renderer.domElement.dataset.frontTwinOrielReview='ready';}catch(e){console.warn('Front twin oriel review rejected',e);renderer.domElement.dataset.frontTwinOrielReview='rejected';}}
           applyMasonryTime=(materials,time)=>{review.setExteriorMasonryTime(materials,time);applyWestPlaneShadeTime(materials,time);};
           renderer.domElement.dataset.westCornerReview='ready';

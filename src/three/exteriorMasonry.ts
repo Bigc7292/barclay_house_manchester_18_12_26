@@ -1,4 +1,5 @@
-import { Mesh, MeshStandardMaterial, Vector2, type Color, type Object3D } from 'three';
+import { Mesh, MeshStandardMaterial, Vector2, Vector3, type Color, type Object3D } from 'three';
+import { narrowPatinaBaseKey } from './exteriorPatina';
 import type { TimeOfDayKey } from '../data/barclayGeo';
 
 // Candidate whitewalls2 small-patch check (awaiting Colin visual
@@ -70,27 +71,53 @@ export function exteriorMasonryKind(name: string): MasonryKind | undefined {
 
 const wallTodUniforms = new WeakMap<MeshStandardMaterial, { value: Vector2 }>();
 const vec3 = (c: Rgb) => `vec3(${c[0].toFixed(6)},${c[1].toFixed(6)},${c[2].toFixed(6)})`;
+// Private, default-off, exact standalone review. Maps/legacy/unverified and
+// non-loopback hosts cannot activate it, even using malformed/duplicate flags.
+export function masonryUniformReviewRequested(search: string, hostname: string, verifiedWestGf: boolean): boolean {
+  const flags = new URLSearchParams(search).getAll('masonryUniformReview');
+  return verifiedWestGf && ['localhost','127.0.0.1','[::1]'].includes(hostname) &&
+    flags.length === 1 && flags[0] === '1';
+}
+const exactNarrowGain: Readonly<Record<string, Rgb>> = {
+  reveal:[0.348, 0.327, 0.308], sillTrim:[0.390, 0.370, 0.350],
+};
+// Values must still match the original published literals; changing the
+// table is not part of this candidate. Keep both independent uniform vectors
+// and original mix operation, not a different algebraic simplification.
+function narrowMasonryGain(material: MeshStandardMaterial, kind: MasonryKind, mult: {lower:Rgb;upper:Rgb}) {
+  const baseKey = narrowPatinaBaseKey(material, kind), expected = exactNarrowGain[kind];
+  if (baseKey === undefined || !expected ||
+      mult.lower.length !== 3 || mult.upper.length !== 3 ||
+      expected.some((v,i)=>mult.lower[i]!==v || mult.upper[i]!==v)) return;
+  const uniform = (rgb: Rgb) => ({value:new Vector3(...rgb.map(v=>Number(v.toFixed(6))) as [number,number,number])});
+  return {baseKey, lower:uniform(mult.lower), upper:uniform(mult.upper)};
+}
 // Height-blended diffuse multiplier. Back (-z) faces gain x1.30 to offset the
 // shaded rear elevation; the final multiplier is capped at 1.0 per channel.
-export function installWallFinish(material: MeshStandardMaterial, kind: MasonryKind): void {
+export function installWallFinish(material: MeshStandardMaterial, kind: MasonryKind, narrowReview = false): void {
   const mult = wallMultipliers[kind];
   if (!mult || wallTodUniforms.has(material)) return;
   const tod = { value: new Vector2(1, 1) }; // x = lower ratio, y = upper ratio
   wallTodUniforms.set(material, tod);
   const prior = material.onBeforeCompile.bind(material), key = material.customProgramCacheKey();
+  const narrow = narrowReview ? narrowMasonryGain(material, kind, mult) : undefined;
   material.onBeforeCompile = (shader, renderer) => {
     prior(shader, renderer);
     shader.uniforms.wallTodRatio = tod;
+    if (narrow) {
+      shader.uniforms.wallMasonryReviewLower = narrow.lower;
+      shader.uniforms.wallMasonryReviewUpper = narrow.upper;
+    }
     shader.vertexShader = 'varying vec3 vWallPos;\nvarying vec3 vWallNormal;\n' +
       shader.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vWallPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
       vWallNormal = normalize(mat3(modelMatrix) * normal);`);
-    shader.fragmentShader = `uniform vec2 wallTodRatio;
+    shader.fragmentShader = (narrow ? 'uniform vec3 wallMasonryReviewLower;\nuniform vec3 wallMasonryReviewUpper;\n' : '') + `uniform vec2 wallTodRatio;
       varying vec3 vWallPos;
       varying vec3 vWallNormal;
     ` + shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       float wallBlend = smoothstep(5.5, 6.1, vWallPos.y);
-      vec3 wallMult = mix(${vec3(mult.lower)}, ${vec3(mult.upper)}, wallBlend)
+      vec3 wallMult = mix(${narrow ? 'wallMasonryReviewLower' : vec3(mult.lower)}, ${narrow ? 'wallMasonryReviewUpper' : vec3(mult.upper)}, wallBlend)
         * mix(wallTodRatio.x, wallTodRatio.y, wallBlend);
       float wallBack = smoothstep(0.56, 0.88, -normalize(vWallNormal).z);
       wallMult *= mix(1.0, 1.30, wallBack);
@@ -101,7 +128,9 @@ export function installWallFinish(material: MeshStandardMaterial, kind: MasonryK
       wallMult *= mix(vec3(1.0), vec3(0.880, 0.855, 0.790), wallWest);` : ''}
       diffuseColor.rgb *= min(wallMult, vec3(1.0));`);
   };
-  material.customProgramCacheKey = () => key + '|whitewalls2-' + kind;
+  material.customProgramCacheKey = () => narrow
+    ? narrow.baseKey + '|barclay-patina-v3-nonroof|whitewalls2-masonry-uniform-review-v1'
+    : key + '|whitewalls2-' + kind;
   material.color.setRGB(1, 1, 1); // multiplier replaces the colour factor
   material.needsUpdate = true;
 }
