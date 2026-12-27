@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "approvedBaseline": "3f5dd08ac830286e5d63409162d0fbb9048a3948",
+  "index": {
+    "bytes": 1925,
+    "sha256": "08ff01ef243a184edf04848c376df5fd2dcfe7f3a919e5f0b47d7fc522f41548"
+  },
+  "entries": [
+    {
+      "path": "/assets/index-CtUveZVm.js",
+      "role": "module-entry",
+      "bytes": 396317,
+      "sha256": "90b55449305bffdb4d56422e3758aaba2b4aafa777c1e8635dc5a088ad953486"
+    },
+    {
+      "path": "/assets/index-BwQwxSaQ.css",
+      "role": "stylesheet-entry",
+      "bytes": 69466,
+      "sha256": "a30ebe8960ee49347ea8cfc9112648b40f6f204e947eae2c08513d18ab063da7"
+    }
+  ],
+  "history": {
+    "/assets/index-CtUveZVm.js": "90b55449305bffdb4d56422e3758aaba2b4aafa777c1e8635dc5a088ad953486",
+    "/assets/index-BwQwxSaQ.css": "a30ebe8960ee49347ea8cfc9112648b40f6f204e947eae2c08513d18ab063da7"
+  },
+  "sourcePins": {
+    "package.json": "e8474008d3c34258121491e31da09d7319932b772b9b6b8dddcc3f01aaca71ca",
+    "vite.config.ts": "7188f0251ff6414428d4d5e4a07f77e7870577a2f63287032a76aca6891c60f4",
+    "index.html": "fa054a458d8d8a0e10d1363edf47b8ef8ac93e3eb3f7e9fb4649c2672409ee7d"
+  }
+}
