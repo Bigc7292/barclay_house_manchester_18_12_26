@@ -1,0 +1,19 @@
+# One-bedroom source layout 5 — stationary native entry and hallway-route QA, 27 December 2026
+
+**Status:** private conditional furnished draft only; production HOLD. No source geometry, furnishings, collision kernel, renderer, public deployment or rollback reference changed.
+
+## Observed native result
+
+The independently recovered exact original 27-member source and eight-member stationary test addon were verified byte-for-byte; original 21/21 tests and addon 25/25 passed again. The actual pinned Chromium 158.0.8127.0 software-rendering session made the exact 15 expected successful HTTP requests and reconciled all 194 active primitives. Actual collision arrays matched same-engine re-derivation; independent Node collision-envelope comparison admitted only mathematical floating-point roundoff, not physical shrinkage. One trusted Walk button activation, two stationary native pose samples and two animation frames passed with original 0.36 m wall and 0.34 m furniture radii. No motion, collision, interaction, console warning, exception or failed request occurred. A single unobstructed 480×180 hallway crop at 800×600 DPR1 rendered 86,400 opaque pixels, 1,125 colors. Human inspection: corridor and part of furnished room visible; flat grey walls, visually simple wardrobe and distant furniture are not final photorealism. Local software scene ready 3,463.545 ms; this is not visitor-device speed. CDP/context/browser/server all closed, no surviving process observed.
+
+The exact private raw receipt and image were independently restored and checked against the retained manifest (5 members, archive SHA-256 ec11d474310c09b574c09e317347ecab7dbc6ffc59e85b03eb8e479b82d63c4a). Raw source geometry/imagery is not committed.
+
+## New source-only diagnosis
+
+A 15 mm sampled grid at 0/5/15/25 mm extra clearance found no sampled route into kitchen or living. At zero extra clearance the maximum sampled bedroom region depth was only 30.5 mm and storage 310.4 mm, compared with bathroom 725.2 mm. At 25 mm extra margin bedroom maximum was 15.5 mm, storage 295.4 mm and bathroom 697.2 mm. These are sampled source-space diagnostics, not continuous impossibility proofs or native walk results. The earlier grid had different lattice/sample choices; a shallow region touch must not be counted as a successful bedroom walk. Portal leaves and fixture actuation remain unsupported. No fixture relocation or reduced collision radius was authorized by this proof.
+
+A separate source-tested straight hallway forward and near-entry return diagnostic uses historical actual entry yaw, original body, 251 samples at 5 mm, minimum sampled collision clearance 52.24 mm and mathematical between-sample OBB clearance lower bound 49.74 mm. The new guard covers trusted W/S input sequence, native maximum step, collision-free successive physical segments, stationary restoration, no interactions and exact scene identity. 25/25 synthetic and negative tests passed twice; exact route receipt reproduced. Native forward/return is **not yet run**. Runtime/QA-only addon independently restored (8 members, archive SHA-256 4b39580fd9a943a1ba7f1a2e78f1937252f894c0c4118e655259334019e5dae9). Source preserves originals and does not introduce a production effect.
+
+## Gate
+
+Full native walk to rooms, return, wardrobe and appliance access, actual supported doors/fixtures, photo realism and public/commercial rights remain HOLD. Current production and rollback both point to 3f5dd08ac830286e5d63409162d0fbb9048a3948; public deployment dpl_3od6CJXY41aMHzNZcU3CgpWs8dQ2 READY, protected owner review unchanged. No paid compute or provider deployment was used. Next: one bounded actual hallway forward/return session, preserving all exact physical collision checks. If it fails, keep raw evidence and diagnose rather than rerun or shrink the body.
