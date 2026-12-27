@@ -1,0 +1,10 @@
+# Conditional media / chair / finish owner-review delivery — 27 Dec 2026
+
+Restricted owner review only; no new production model or physical-as-built claim.
+
+- Existing protected generated review passed authenticated page/attribution; generated origin gate correctly held rendering. Separate stable host authorisation and exact page scope confirmed, 36/36 anonymous requests SSO + no-store. Prior local source native orbit/zoom/reset and exact raw proof retained. Hosted cloud WebGL disabled, so hosted rendering not accepted.
+- 14/17 traced furnishings plus one illustrative TV console/support assembly represented; three chair outlines, full native walking, fixtures, physical installation and photorealism remain held. Original nominal shell review and previous plans unchanged.
+- Catalogue rebase on prior stable owner hub: exact previous 111 provider refs, 108 reused and only catalogue data/policy/UI changed. 65/65 CPU/DOM tests, re-run independently after recovery. Exact prior 36 review links plus one protected alternate; 27 layouts, 37 review links, 30 plans, 10 additional furnished reviews (7 partial), zero new production releases.
+- Generated hub READY, 111 exact file refs, 41/41 anonymous protection; actual authenticated filter showed original shell, new alternate and approved plan. Stable hub alias moved only after pre-alias proof; previous hub retained READY. Stable anonymous 6/6 protection. Actual navigation public main → Apartments → Owner review → One-bedroom 6 → new partial draft confirmed.
+- Stable review proof SHA256 c73813004520242f1e6299f4d29d3948d6db6274f3ebae0e09e41aa4d7923d34 /4. Hub source SHA256 3143b3797d5bd53dc28a5a6aacb83b17f0b3ce92f21e92fec6442359cb81bf3c /21. Generated proof SHA256 380d4bcb88316da47565f48f4bf149a93ab81bf972c6c1fdcb6db6531cb01a14 /5. Final proof SHA256 69da013b8d18b10f7024bf75f4bf33328b295e35d3eebe47219a14ece64a1778 /4. All independently restored.
+- Public project and exact main/rollback source unchanged. No deletion, paid compute, protection weakening or unrelated changes.
