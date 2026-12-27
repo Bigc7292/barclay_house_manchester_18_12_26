@@ -1,0 +1,9 @@
+# Silver Studio 4: cumulative material review, 27 December 2026
+
+Scope: private, nominal material-only adapter. Existing geometry, physical collision and production remain unchanged.
+
+- The source-only suite independently passed 14 exact collision identity guards, including expected engine-specific signed zero and chair OBB values. Native Chromium 158.0.8127.0 recorded 15 exact HTTP 200 responses, 73 active primitives, no page errors or console warnings, and matching initial canonical/collision/asset identity. No trusted control or screenshot occurred: initial orbit camera assertion failed. Software scene ready 4.848 seconds is not a visitor performance measurement.
+- Source-only diagnosis on pinned Three r187 independently established that the CPU comparator used precise `Box3.setFromObject(scene, true)`, but the real viewer uses the default conservative transformed bounds. Reproducing the real API from the unchanged GLB predicts the frozen actual camera pose to within 2e-15 m; the earlier precise-box prediction differs by approximately 0.2 micrometres per axis. Do not broaden numerical tolerances or alter geometry to hide the discrepancy. The correct source reference is viewer-defined default bounds; no change has been made to the viewer.
+- Native orbit, zoom, exact reset, materials visually, Walk, fixture completeness, photorealism and release all remain HOLD; no screenshots. Context/server closed; browser close reached bounded timeout, no surviving browser process observed. Exact original and work proofs are retained, independently downloaded and hash-verified. Stop repeat attempts on this adapter and prioritize separate source-qualified review lanes.
+
+Public and rollback checkpoint verified identical at `3f5dd08ac830286e5d63409162d0fbb9048a3948`; no production or protected review alias changed.
