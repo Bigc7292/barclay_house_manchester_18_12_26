@@ -1,0 +1,13 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {linearTranslationSweep,checkSameOwnerTranslation} from './linear-sweep.mjs';
+const b=(x0,x1,y0=0,y1=1,z0=0,z1=1)=>[[x0,y0,z0],[x1,y1,z1]];
+test('separate parallel fixed and sliding parts clear continuously even if track intervals overlap',()=>assert.equal(linearTranslationSweep(b(0,.01),b(.021,.03),[0,0,1]).status,'CLEAR_AABB_SWEEP'));
+test('intermediate-only crossing is not missed by endpoints',()=>{const r=linearTranslationSweep(b(1,2),b(-1,0),[4,0,0]);assert.equal(r.status,'HOLD_NARROW_PHASE');assert.deepEqual(r.interval,[.25,.75])});
+test('endpoint touch is HOLD, not clear',()=>assert.equal(linearTranslationSweep(b(1,2),b(-1,0),[1,0,0]).status,'HOLD_NARROW_PHASE'));
+test('opposite direction computes interval',()=>{const r=linearTranslationSweep(b(1,2),b(3,4),[-4,0,0]);assert.deepEqual(r.interval,[.25,.75])});
+test('simultaneous overlap near a crossing is HOLD',()=>assert.equal(linearTranslationSweep(b(1,2,3,4),b(-1,0,-1,0),[4,5,0]).status,'HOLD_NARROW_PHASE'));
+// Disjoint X/Y time windows: x hits t .25.. .5; y hits t .75..1
+test('multiaxis time windows can exclude simultaneous AABB contact',()=>assert.equal(linearTranslationSweep(b(1,1,3,3),b(0,0,0,0),[4,4,0]).status,'CLEAR_AABB_SWEEP'));
+test('additional clearance padding can turn narrow clear gap into HOLD',()=>{assert.equal(linearTranslationSweep(b(0,.01),b(.015,.025),[0,0,1],.006).status,'HOLD_NARROW_PHASE')});
+test('malformed bounds and negative padding fail closed',()=>{assert.throws(()=>linearTranslationSweep(b(2,1),b(0,1),[0,0,0]));assert.throws(()=>linearTranslationSweep(b(0,1),b(0,1),[0,0,0],-1));assert.throws(()=>linearTranslationSweep(b(0,1),b(0,1),[0,NaN,0]))});
+test('same owner must still check moving/static component pair',()=>{const moving=[{id:'pull',owner:'enclosure',box:b(0,1)}],stationary=[{id:'fixed-pane',owner:'enclosure',box:b(2,3)}];const v=checkSameOwnerTranslation({moving,stationary,delta:[2,0,0]});assert.equal(v.passed,false);assert.equal(v.pairs[0].status,'HOLD')});
+test('declared mount requires evidence and still needs review',()=>{const moving=[{id:'hinge',owner:'door',box:b(0,1)}],stationary=[{id:'frame',owner:'door',box:b(.5,1.5)}];assert.throws(()=>checkSameOwnerTranslation({moving,stationary,delta:[0,0,0],approvedMounts:[{movingId:'hinge',staticId:'frame',reason:'mount'}]}));const r=checkSameOwnerTranslation({moving,stationary,delta:[0,0,0],approvedMounts:[{movingId:'hinge',staticId:'frame',reason:'authored mount contact',sourceReceipt:'verified-part-record'}]});assert.equal(r.passed,false);assert.equal(r.pairs[0].status,'DECLARED_MOUNT_REQUIRES_REVIEW')});
