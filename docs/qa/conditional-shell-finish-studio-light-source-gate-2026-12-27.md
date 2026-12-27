@@ -1,0 +1,10 @@
+# Conditional shell finish and studio-light source gate — 27 Dec 2026
+
+Isolated source-only review trial. Original nominal and exact conditional static version remain recoverable; no room/furniture geometry, transform, source scale or collision changes.
+
+- Actual source wall UVs are degenerate on vertical faces; do not apply normal/roughness texture maps to corrupt coordinates. Keep clean matte plaster, color #e8e5dd, roughness .88.
+- Source floor X, 1−Z UVs valid on upward triangles. Exact historical licensed scanned-oak maps, physical tile 1.08×2.4m, 756×1680. Diffuse sRGB, normal/roughness data colorless; repeat and offset align original coordinates. Cloned floor geometry retains identical original position/UV/index bytes; four upward triangles mapped, bottom/side material unchanged. Eight contiguous draw groups, 60 indices. Verify owned textures disposal and exact rollback.
+- Illustrative review-only studio lighting: lower fill plus directional PCF shadow 2048×2048, actual exact full source bounds/vertices fit shadow camera. 79 opaque casters, two transparent excluded. Geometry/material/world transform identity and exact original shadow flags/renderer/scene restoration proven. Not surveyed daylight.
+- Additional exact CPU depth-tested kitchen and TV front inspection camera aids. Original TV faces away from sofa; support/mount not proven, original source trace and missing collision contract prevent approved reorientation. Do not claim a corrected or working TV. Four chairs remain unresolved in original finish trial. Separate donor-fit feasibility work is not included.
+- Actual combined pinned Three.js CPU checks 20/20, source HTTP30 exact and 13 denied; expected native 29 requests and 17 bitmaps, 81 source primitives, 176 draws and 205,752 submitted triangles including floor groups and shadow pass. Actual native render and material/fixture visual assessment still pending. Do not publish based on CPU only.
+- Exact independent source recovery SHA256 4f762bf796be53dcb2787f0d6167694bc80b4ac2b37c16a88f4f83a817c22ba5, 61 members. Original raw visual HOLD retained. No deployment, alias, production or paid service mutation.
