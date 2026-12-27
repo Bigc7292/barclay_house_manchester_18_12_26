@@ -1,0 +1,19 @@
+# One-bedroom source layout 5 — native hallway route HOLD and source fit diagnosis
+
+27 December 2026, 21:45 GST. Private conditional draft only. No production, model geometry, collision kernel, furniture, rights or viewer state was changed.
+
+## Actual scoped session
+
+Exact restored original and two test addons and browser archive verified; original 21/21, stationary 25/25 and route 25/25 source tests repeated, both source receipts byte-identical. Actual Chromium 158.0.8127.0, 15 expected HTTP 200 responses, 194 active primitives, same-browser collision geometry exact and independent floating-point comparison preserved. Trusted Walk, W down/up; actual 0.6234096 m forward displacement, 16 native poses, original wall/furniture radii 0.36/0.34 m, zero observed collisions, fixtures, console or request errors. The forward guard stopped at **reordered pose**. The initial two poses have identical position but the first records event observation time, the next records RAF frame timestamp 2.534 ms earlier; first moving RAF frame timestamp also precedes the W-down observation timestamp by 0.468 ms. The trace mixes time semantics. This is not evidence of a physical obstruction and not a retrospective pass. The return S action was not taken, and no new capture was attempted. Browser bounded cleanup timed out (context/server closed and post-exit process check found no surviving session). Overall HOLD. Prior verified stationary crop remains intact. Software readiness 2,656.620 ms is not visitor speed. Raw evidence independently restored, six members, archive SHA-256 e120573582f71f322df2c01f6dc85e3f4b6d64f6da514352e77246f7145d823e. No automatic retry.
+
+Future QA should record separate observation time, RAF frame time and input sequence at each pose, preserving original physics and event order. Do not just discard the first sample, enlarge timestamp tolerances or weaken collision constraints.
+
+## Source fit and bath route
+
+Original full bed footprint 1.9924 × 1.4119 m with long axis preserved west-facing. Its west bound is already 1 mm behind the inner shell boundary, leaving no positive westward slack. The east-of-bed center region depth upper bound is only 39.1 mm as placed, 38.1 mm if the exact full footprint rests at inner shell. Reaching 360 mm depth would require >320 mm westward shift, infeasible within that specific preserved orientation and footprint. This is a necessary local bound, not proof that every different furnishing arrangement is impossible. The exact source/donor fit must be rechecked before rearrangement. No shrinking of bed or visitor body. Previously sampled living and kitchen access remain unverified.
+
+Separate source-only bathroom centerline via the center of the unsupported 780.96 mm opening has two legs, 461.28 mm and 1451.16 mm. Original analytical bodies, both directions sampled at <=3 mm; continuous box/shell clearance lower bounds 94.86 and 28.98 mm, respectively. A 20 mm centerline tube leaves >=8.98 mm analytical clearance; terminal source room depth 495.92 mm and clearance 62.56 mm. This proves an analytically promising source route, not native traversal, physical door leaf/actuator or collision ray verification. An actual trusted movement controller must meet that tube and a terminal region-depth criterion; do not run it unsupervised until precision is source-tested. Diagnostic reproduced byte-for-byte and independently recovered (three member archive SHA-256 dba1b2a37cb8b06572007804c2e290f8f20ff73ce866a661dd3311d7bd162d63). Any furniture or geometry change must be independently verifiable and kept reversible.
+
+## Release gate
+
+Further whole-room access, supported doors, fixtures, photo realism, visitor performance and public/commercial rights remain HOLD. Main/rollback 3f5dd08ac830286e5d63409162d0fbb9048a3948; public dpl_3od6CJXY41aMHzNZcU3CgpWs8dQ2 READY and protected review unchanged. No paid compute, model modification or public release.
