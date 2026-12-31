@@ -122,6 +122,8 @@ export function buildLowerGfScene(options: {
   g13DarkLinenReview?: boolean;
   g13SoftSofaReview?: boolean;
   g13SculptedSofaReview?: boolean;
+  g11BedScreenPlasterReview?: boolean;
+  lowerGfPlasterSamplingReview?: boolean;
   g13PlasterReview?: boolean;
   g13CoffeeStyleReview?: boolean;
   g13MediaStyleReview?: boolean;
@@ -162,6 +164,8 @@ export function buildLowerGfScene(options: {
     g13DarkLinenReview = false,
     g13SoftSofaReview = false,
     g13SculptedSofaReview = false,
+    g11BedScreenPlasterReview = false,
+    lowerGfPlasterSamplingReview = false,
     g13PlasterReview = false,
     g13CoffeeStyleReview = false,
     g13MediaStyleReview = false,
@@ -254,6 +258,13 @@ export function buildLowerGfScene(options: {
   track(plasterTexSet.albedo);
   track(plasterTexSet.roughness);
   const plasterNormalTex = track(createPlasterNormalTexture());
+  if (lowerGfPlasterSamplingReview) {
+    plasterNormalTex.magFilter = THREE.LinearFilter;
+    plasterNormalTex.minFilter = THREE.LinearMipmapLinearFilter;
+    plasterNormalTex.generateMipmaps = true;
+    plasterNormalTex.anisotropy = isMobile ? 1 : Math.min(8, maxAnisotropy);
+    plasterNormalTex.needsUpdate = true;
+  }
 
   const rugTex = track(createProceduralRugTexture(maxAnisotropy, isMobile));
   const curtainTex = track(createProceduralCurtainTexture());
@@ -1287,6 +1298,8 @@ export function buildLowerGfScene(options: {
   const g13PlasterBindings:G13PlasterBinding[]=[];
   let g13PlasterMaterial:THREE.MeshStandardMaterial|null=null;
   let g13PlasterWallOverlay=false;
+  const g11ScreenMeshes: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>[] = [];
+  let g11ScreenMaterial: THREE.MeshStandardMaterial | null = null;
   const addWallBox = (
     segGroup: THREE.Group,
     wallType: WallTypeId,
@@ -1301,6 +1314,16 @@ export function buildLowerGfScene(options: {
     if (len < 0.01 || h < 0.01) return;
     const geo = track(new THREE.BoxGeometry(len, h, thick));
     const mesh = new THREE.Mesh(geo, wallMaterialsByType[wallType]);
+    if (g11BedScreenPlasterReview && segGroup.name === 'Wall_g11_bed_screen' && wallType === 'type3') {
+      if (!g11ScreenMaterial) {
+        const base = wallMaterialsByType.type3;
+        g11ScreenMaterial = track(base.clone());
+        g11ScreenMaterial.clippingPlanes = base.clippingPlanes;
+        g11ScreenMaterial.normalScale.multiplyScalar(0.5);
+      }
+      mesh.material = g11ScreenMaterial;
+      g11ScreenMeshes.push(mesh);
+    }
     mesh.position.set(cx, y0 + h / 2, 0);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -3643,6 +3666,7 @@ export function buildLowerGfScene(options: {
   }
 
   const setWallTypeOverlay = (enabled: boolean) => {
+    if (g11ScreenMaterial) for (const mesh of g11ScreenMeshes) mesh.material = enabled ? wallMaterialsByType.type3 : g11ScreenMaterial;
     g13PlasterWallOverlay=enabled;
     // Architectural wall-type display remains the existing procedural overlay.
     if(g13PlasterMaterial)for(const binding of g13PlasterBindings)setG13PlasterFace(binding,enabled?null:g13PlasterMaterial);
