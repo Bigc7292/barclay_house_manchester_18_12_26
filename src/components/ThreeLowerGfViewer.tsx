@@ -497,6 +497,9 @@ export function ThreeLowerGfViewer({
       g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
       g13SoftSofaReview: g13SoftSofaRequested(window.location.search, activePresetRef.current),
       g13SculptedSofaReview: g13SculptedSofaRequested(window.location.search, activePresetRef.current),
+      // Isolated ground-floor review; restore both false for independent A/B.
+      g11BedScreenPlasterReview: true,
+      lowerGfPlasterSamplingReview: true,
       g13PlasterReview: g13PlasterRequested(window.location.search, activePresetRef.current),
       g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13CoffeeStyleReview'),
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13MediaStyleReview'),
@@ -918,6 +921,8 @@ export function ThreeLowerGfViewer({
       },
     };
 
+    // Local review guard only; never exposed to URLs or UI.
+    const privateDaylightCircuitReview: boolean = true;
     const applyTimeOfDay = (todKey: TimeOfDayKey, customHour: number | null) => {
       const { effectiveKey, elevDeg, azimDeg } = resolveSolarAngleAndKey(todKey, customHour);
       const tod = TIME_OF_DAY_PRESETS[effectiveKey];
@@ -931,21 +936,21 @@ export function ThreeLowerGfViewer({
         -Math.cos(azim) * Math.cos(elev) * dist
       );
       sunLight.color.setHex(tod.sunColor);
-      sunLight.intensity = currentMainLightsOn
+      sunLight.intensity = (privateDaylightCircuitReview || currentMainLightsOn)
         ? profile.sun
         : profile.sun * (effectiveKey === 'night' ? 0.55 : 0.42);
 
       hemi.color.setHex(tod.hemiSky);
       hemi.groundColor.setHex(tod.hemiGround);
-      hemi.intensity = currentMainLightsOn ? profile.hemi : profile.hemi * 0.24;
+      hemi.intensity = (privateDaylightCircuitReview || currentMainLightsOn) ? profile.hemi : profile.hemi * 0.24;
 
-      scene.environmentIntensity = currentMainLightsOn ? profile.env : profile.env * 0.24;
+      scene.environmentIntensity = (privateDaylightCircuitReview || currentMainLightsOn) ? profile.env : profile.env * 0.24;
       (scene.background as THREE.Color).setHex(tod.sceneBg);
       fog.color.setHex(tod.sceneBg);
       renderer.toneMappingExposure = profile.exposure;
 
       fillLight.color.setHex(profile.rectColor);
-      fillLight.intensity = currentMainLightsOn ? profile.fill : profile.fill * 0.22;
+      fillLight.intensity = (privateDaylightCircuitReview || currentMainLightsOn) ? profile.fill : profile.fill * 0.22;
 
       for (const em of resources.emissiveMaterials) {
         em.emissiveIntensity = profile.emissive;
