@@ -3,13 +3,20 @@ import {authoredWardrobeLeaves} from './authoredWardrobe';
 import type {LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {makeG12WallSconce} from './g12WallSconce';
 import {blueG13DonorSofa} from './g13BlueDonorSofa';
+import {upgradeG11SofaNormal,upgradeG12SofaNormal} from './g11SofaNormalTrial';
 import {makeG13Wardrobe,useG13Wardrobe,type WardrobeLeaf} from './g13Wardrobe';
 import * as THREE from 'three';
 import { G13_COFFEE_MAPS, configureCoffeeTexture, makeG13CoffeeStyle, useG13CoffeeStyle } from './g13CoffeeStyle';
+import { createG11SatinCabinetGate, G11_SATIN_CABINET_MAPS, type CabinetMapRole, useG11SatinCabinet, validCabinetFrontMetricUv } from './g11SatinCabinetReview';
+import {useLgfSatinCabinet,type LgfSatinCabinetScope} from './lgfSatinCabinetReview';
+import {useWorktopClearcoat,makeWorktopClearcoat} from './lgfWorktopClearcoatReview';
+import {makeLgfSkirtingEdge,type SkirtScope} from './lgfSkirtingEdgeReview';
+import {RUG_MAPS,planRugBinding,completeRugBindings,makeRugReviewMaterial,type RugScope,type RugBinding,type RugRole} from './lgfWoolRugReview';
 import { createG13MediaChoice, createG13SceneOakCache, makeG13MediaStyle, useG13MediaStyle } from './g13MediaStyle';
 import { attachClipPlaneToRoot } from './viewerHelpers';
 import { createG13FridgeHandle, type G13FridgeHandle } from './g13FridgeReview';
 import {gothicOwner} from './lgfGothicSource';
+import {G11_QUILT_NORMAL,G11_QUILT_ROUGH,configureG11CottonNormal,cloneG11CottonRoughness,installG11CottonQuilt,g12QuiltNormalUrl,configureG12CottonNormal,cloneG12CottonRoughness,installG12CottonQuilt,type G12CottonQuiltOwner} from './g11CottonQuiltReview';
 import {createOriginalPillowCache,verifiedOriginalPillowBytes,createOriginalPillowMapCache,installOriginalDuvetPillows} from './lgfOriginalDuvetPillows';
 import {secondBedsideFurniture,isSecondBedsideId,verifySecondBedsideDonor,secondBedsideDecorPropsAllowed} from './lgfSecondBedsideTables';
 import {isPaddedBedId,createPaddedBeddingCache,verifiedPaddedBytes,createPaddedMapCache,configurePaddedMap,PADDED_MAPS} from './g13PaddedBedding';
@@ -18,7 +25,9 @@ import { G13_TEDDY_MAPS, configureTeddyMap, createTeddyCache } from './g13Bedroo
 import { groundG13VisibleBase, fitG13UndercounterHeight } from './g13Grounding';
 import { makeG13Shower, useG13Shower } from './g13ShowerReview';
 import { G13_CURRENT_SOFA_ENVELOPE, makeG13ModernSofa, useG13ModernSofa } from './g13ModernSofa';
-import { configureG13LinenTexture, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
+import { configureG13LinenTexture, G13_LINEN_TILE_M, G13_LINEN_MAP_URLS, type G13LinenMaps, type LinenMapRole } from './g13ScannedLinen';
+import { createG11CurtainLinenGate, G11_CURTAIN_LINEN_MAPS, type G11CurtainMapRole } from './g11CurtainLinenReview';
+import { createLgfCurtainLinenGate, type CurtainMaterialBinding, type CurtainReviewRole } from './lgfCurtainLinenReview';
 import {
   LOWER_GF_DOORS,
   LOWER_GF_FURNITURE,
@@ -66,6 +75,7 @@ import {
   type InteractiveTvHandle,
 } from './interactivePropsThree';
 
+import { SCANNED_TV_WALL_MAPS, type ScannedTvWallUnit, type ScannedTvWallRole, type ScannedTvWallBinding, scannedTvWallGroupMatches, planScannedTvWallFace, completeScannedTvWallBindings, setScannedTvWallFace, createScannedTvWallMapGate } from './lgfScannedTvWallReview';
 import { G13_PLASTER_URLS, G13_PLASTER_SEGMENTS, type G13PlasterBinding, type G13PlasterRole, configureG13PlasterTexture, createG13PlasterMapGate, planG13PlasterFace, setG13PlasterFace } from './g13PlasterReview';
 
 export interface LowerGfDoorHandle {
@@ -113,23 +123,47 @@ export function buildLowerGfScene(options: {
   onTextureLoad?: () => void;
   onAsyncAssetLoaded?: () => void;
   getMainLightsOn?: () => boolean;
+  ownedRuntimePointStockHooks?: (m:THREE.MeshStandardMaterial)=>boolean;
   isDisposed?: () => boolean;
   /** Local G.13 lounge queue experiment only; absent for ordinary scene creation. */
   g13InitialPriorityActive?: () => boolean;
   g13BlueSofa?: boolean;
+  g11SofaNormalReview?: boolean;
+  g12SofaNormalReview?: boolean;
   g13ModernSofaReview?: boolean;
   g13LinenReview?: boolean;
+  /** Local G.11 blackout curtain finish only; absent for ordinary scenes. */
+  g11CurtainLinenReview?: boolean;
+  /** Strict all-ground-floor curtain material preview, independent of geometry. */
+  lgfCurtainLinenReview?: boolean;
   g13DarkLinenReview?: boolean;
   g13SoftSofaReview?: boolean;
   g13SculptedSofaReview?: boolean;
+  g11BedScreenPlasterReview?: boolean;
+  lowerGfPlasterSamplingReview?: boolean;
+  lgfSkirtingEdgeScope?:SkirtScope|null;
+  lowerGfSozaiWoodFloorReview?: boolean;
+  g11SozaiPlasterReview?: boolean;
+  g11SozaiRugReview?: boolean;
+  lgfWoolRugScope?: RugScope|null;
+  scannedTvWallUnit?: ScannedTvWallUnit | null;
+  scannedTvWallUnits?: readonly ScannedTvWallUnit[];
   g13PlasterReview?: boolean;
   g13CoffeeStyleReview?: boolean;
+  /** Local G11 south cabinet-front finish only; default off. */
+  g11SatinCabinetReview?: boolean;
+  lgfSatinCabinetScope?: LgfSatinCabinetScope|null;
+  lgfWorktopClearcoatScope?:LgfSatinCabinetScope|null;
   g13MediaStyleReview?: boolean;
   g13WardrobeReview?: boolean;
   g13BedroomStyleReview?: boolean;
   g13BedroomSoftReview?: boolean;
   g13PaddedBeddingRelease?:boolean;
   originalDuvetPillowsRelease?:boolean;
+  g11CottonQuiltReview?:boolean;
+  onG11CottonQuiltReady?:()=>void;
+  g12CottonQuiltReview?:boolean;
+  onG12CottonQuiltReady?:(owner:G12CottonQuiltOwner)=>void;
   onOriginalDuvetPillowsReady?:(id:string)=>void;
   secondBedsideRelease?:boolean;
   onSecondBedsideReady?:(id:string)=>void;
@@ -154,22 +188,41 @@ export function buildLowerGfScene(options: {
     onTextureLoad,
     onAsyncAssetLoaded,
     getMainLightsOn,
+    ownedRuntimePointStockHooks,
     isDisposed,
     g13InitialPriorityActive,
     g13BlueSofa = false,
+    g11SofaNormalReview = false,
+    g12SofaNormalReview = false,
     g13ModernSofaReview = false,
     g13LinenReview = false,
+    g11CurtainLinenReview = false,
+    lgfCurtainLinenReview = false,
     g13DarkLinenReview = false,
     g13SoftSofaReview = false,
     g13SculptedSofaReview = false,
+    g11BedScreenPlasterReview = false,
+    lowerGfPlasterSamplingReview = false,
+    lgfSkirtingEdgeScope=null,
+    lowerGfSozaiWoodFloorReview = false,
+    g11SozaiPlasterReview = false,
+    g11SozaiRugReview = false,
+    lgfWoolRugScope = null,
+    scannedTvWallUnit = null,
+    scannedTvWallUnits,
     g13PlasterReview = false,
     g13CoffeeStyleReview = false,
+    g11SatinCabinetReview = false,
+    lgfSatinCabinetScope = null,
+    lgfWorktopClearcoatScope = null,
     g13MediaStyleReview = false,
     g13WardrobeReview = false,
     g13BedroomStyleReview = false,
     g13BedroomSoftReview = false,
     g13PaddedBeddingRelease=false,
     originalDuvetPillowsRelease=false,onOriginalDuvetPillowsReady,
+    g11CottonQuiltReview=false,onG11CottonQuiltReady,
+    g12CottonQuiltReview=false,onG12CottonQuiltReady,
     secondBedsideRelease=false,onSecondBedsideReady,
     onG13PaddedBeddingReady,
     g13FridgeReview = false,
@@ -254,6 +307,13 @@ export function buildLowerGfScene(options: {
   track(plasterTexSet.albedo);
   track(plasterTexSet.roughness);
   const plasterNormalTex = track(createPlasterNormalTexture());
+  if (lowerGfPlasterSamplingReview) {
+    plasterNormalTex.magFilter = THREE.LinearFilter;
+    plasterNormalTex.minFilter = THREE.LinearMipmapLinearFilter;
+    plasterNormalTex.generateMipmaps = true;
+    plasterNormalTex.anisotropy = isMobile ? 1 : Math.min(8, maxAnisotropy);
+    plasterNormalTex.needsUpdate = true;
+  }
 
   const rugTex = track(createProceduralRugTexture(maxAnisotropy, isMobile));
   const curtainTex = track(createProceduralCurtainTexture());
@@ -284,6 +344,59 @@ export function buildLowerGfScene(options: {
       metalness: 0.0,
     })
   );
+
+  // Sozai discovery candidate: ambientCG WoodFloor051, CC0, 1.8 x 1.8 m.
+  // Explicit trial only. These maps never touch the stair, door or joinery materials.
+  // Keep the existing oak maps live until all four maps have loaded successfully.
+  if (lowerGfSozaiWoodFloorReview) {
+    const tileM = 1.8;
+    const slabUvPerM = 0.22;
+    const repeat = 1 / (tileM * slabUvPerM);
+    const maps = {} as Record<'color' | 'normal' | 'roughness' | 'ao', THREE.Texture>;
+    const sources = {
+      color: '/review-sozai-floor/color.webp',
+      normal: '/review-sozai-floor/normal-gl.webp',
+      roughness: '/review-sozai-floor/roughness.webp',
+      ao: '/review-sozai-floor/ao.webp',
+    } as const;
+    const roles = Object.keys(sources) as Array<keyof typeof sources>;
+    let remaining = roles.length;
+    let failed = false;
+    floorOakMat.userData.sozaiWoodFloor = 'pending';
+    for (const role of roles) {
+      const texture = track(texLoader.load(sources[role], loaded => {
+        if (failed || isDisposed?.()) return;
+        loaded.colorSpace = role === 'color' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+        loaded.wrapS = loaded.wrapT = THREE.RepeatWrapping;
+        loaded.repeat.set(repeat, repeat);
+        loaded.magFilter = THREE.LinearFilter;
+        loaded.minFilter = THREE.LinearMipmapLinearFilter;
+        loaded.generateMipmaps = true;
+        loaded.anisotropy = isMobile ? 1 : Math.min(8, maxAnisotropy);
+        loaded.channel = 0; // all slab maps use the existing world-metre UV0
+        loaded.needsUpdate = true;
+        maps[role] = loaded;
+        remaining--;
+        if (remaining !== 0) return;
+        // This is the shared FLOOR ONLY material; stair and door mats remain untouched.
+        floorOakMat.map = maps.color;
+        floorOakMat.normalMap = maps.normal;
+        floorOakMat.roughnessMap = maps.roughness;
+        floorOakMat.aoMap = maps.ao;
+        floorOakMat.aoMapIntensity = 0.35;
+        floorOakMat.color.setHex(0xffffff); // source albedo already carries colour
+        floorOakMat.roughness = 1;
+        floorOakMat.normalScale.set(0.75, 0.75);
+        floorOakMat.userData.sozaiWoodFloor = 'ready';
+        floorOakMat.needsUpdate = true;
+        onTextureLoad?.();
+      }, undefined, () => {
+        failed = true;
+        if (!isDisposed?.()) floorOakMat.userData.sozaiWoodFloor = 'fallback';
+      }));
+      texture.name = 'SozaiFloor051_' + role;
+    }
+  }
 
   const bathTileMat = track(
     new THREE.MeshStandardMaterial({
@@ -1284,9 +1397,26 @@ export function buildLowerGfScene(options: {
   }
 
   // ─── 3. ARCHITECTURAL WALL BUILDER WITH OPENINGS, BRICK CLADDING, CURTAINS & WINDOW SOFTBOXES ───
+  const scannedTvWallAllowed:readonly ScannedTvWallUnit[]=g13PlasterReview?[]:
+    [...new Set(scannedTvWallUnits??(scannedTvWallUnit?[scannedTvWallUnit]:[]))].filter(u=>u==='g12'||u==='g13');
+  const legacyPlasterAllowed=g13PlasterReview&&!scannedTvWallUnit&&!scannedTvWallUnits?.length;
+  const scannedTvWallBindings:Record<ScannedTvWallUnit,(ScannedTvWallBinding|null)[]>={g12:[],g13:[]};
+  const scannedTvWallMaterial:Partial<Record<ScannedTvWallUnit,THREE.MeshStandardMaterial>>={};
   const g13PlasterBindings:G13PlasterBinding[]=[];
   let g13PlasterMaterial:THREE.MeshStandardMaterial|null=null;
   let g13PlasterWallOverlay=false;
+  // The long east-angle wall has exterior finish on local -Z (BoxGeometry group 5).
+  // Trial only its inward +Z face (group 4), preserving all other material owners.
+  const g11SozaiWallMeshes: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial | THREE.MeshStandardMaterial[]>[] = [];
+  let g11SozaiWallMaterial: THREE.MeshStandardMaterial | null = null;
+  const restoreG11SozaiWall = (overlay: boolean) => {
+    const wall = g11SozaiWallMeshes[0];
+    if (!wall || !g11SozaiWallMaterial) return;
+    const base = wallMaterialsByType.type4;
+    wall.material = overlay ? base : [base, base, base, base, g11SozaiWallMaterial, base];
+  };
+  const g11ScreenMeshes: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial>[] = [];
+  let g11ScreenMaterial: THREE.MeshStandardMaterial | null = null;
   const addWallBox = (
     segGroup: THREE.Group,
     wallType: WallTypeId,
@@ -1301,12 +1431,28 @@ export function buildLowerGfScene(options: {
     if (len < 0.01 || h < 0.01) return;
     const geo = track(new THREE.BoxGeometry(len, h, thick));
     const mesh = new THREE.Mesh(geo, wallMaterialsByType[wallType]);
+    if (g11SozaiPlasterReview && segGroup.name === 'Wall_ext_east_angled' && wallType === 'type4'
+        && geo.groups.length === 6 && geo.groups.every((g,i)=>g.materialIndex===i)) {
+      g11SozaiWallMeshes.push(mesh);
+    }
+    if (g11BedScreenPlasterReview && segGroup.name === 'Wall_g11_bed_screen' && wallType === 'type3') {
+      if (!g11ScreenMaterial) {
+        const base = wallMaterialsByType.type3;
+        g11ScreenMaterial = track(base.clone());
+        g11ScreenMaterial.clippingPlanes = base.clippingPlanes;
+        g11ScreenMaterial.normalScale.multiplyScalar(0.5);
+      }
+      mesh.material = g11ScreenMaterial;
+      g11ScreenMeshes.push(mesh);
+    }
     mesh.position.set(cx, y0 + h / 2, 0);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     segGroup.add(mesh);
     if (isCollidable) collidableMeshes.push(mesh);
-    if(g13PlasterReview){
+    for(const unit of scannedTvWallAllowed)if(scannedTvWallGroupMatches(unit,segGroup))
+      scannedTvWallBindings[unit].push(planScannedTvWallFace(unit,segGroup,wallType,mesh,wallMaterialsByType.type1));
+    if(legacyPlasterAllowed){
       const binding=planG13PlasterFace(mesh,segGroup.name,wallType);
       if(binding)g13PlasterBindings.push(binding);
     }
@@ -1339,7 +1485,7 @@ export function buildLowerGfScene(options: {
   const addSkirtingRun = (segGroup: THREE.Group, x0: number, x1: number, baseY: number, thick: number) => {
     const len = x1 - x0;
     if (len < 0.08 || baseY < -0.76) return;
-    const skirtGeo = track(new THREE.BoxGeometry(len, 0.085, thick + 0.016));
+    const skirtGeo = track(makeLgfSkirtingEdge(lgfSkirtingEdgeScope,segGroup.name,x0,x1,thick)??new THREE.BoxGeometry(len, 0.085, thick + 0.016));
     const skirt = new THREE.Mesh(skirtGeo, skirtingMat);
     skirt.position.set((x0 + x1) / 2, baseY + 0.0425, 0);
     skirt.receiveShadow = true;
@@ -1354,6 +1500,9 @@ export function buildLowerGfScene(options: {
     ext_east_south: -1,
   };
 
+  const allCurtainBindings: CurtainMaterialBinding[] = [];
+  const allCurtainsTrial = lgfCurtainLinenReview && !g11CurtainLinenReview;
+  const legacyCurtainTrial = g11CurtainLinenReview && !lgfCurtainLinenReview;
   for (const wall of LOWER_GF_WALLS) {
     const dx = wall.end[0] - wall.start[0];
     const dz = wall.end[1] - wall.start[1];
@@ -1515,11 +1664,29 @@ export function buildLowerGfScene(options: {
                 : tMid < 0.72
                   ? 'g12'
                   : 'g11';
+          // One strictly owner-scoped material clone; geometry, original
+          // diffuse, clipping, opaque blackout behaviour and animation are preserved.
+          const panelMaterial = (allCurtainsTrial || (legacyCurtainTrial && curtainUnit === 'g11'))
+            ? track(curtainMat.clone()) : curtainMat;
+          if (allCurtainsTrial) {
+            allCurtainBindings.push({material:panelMaterial, wallId:wall.id, unitId:curtainUnit,
+              curtainId,t0:op.t0,t1:op.t1,bottomY:op.bottomY,topY:op.topY,
+              panelWidth:panelW,panelHeight:panelH});
+          } else if (panelMaterial !== curtainMat) {
+            const gate = track(createG11CurtainLinenGate(
+              panelMaterial, panelW, panelH, isMobile ? 1 : maxAnisotropy,
+              () => !!isDisposed?.(), () => onTextureLoad?.(),
+            ));
+            for (const role of Object.keys(G11_CURTAIN_LINEN_MAPS) as G11CurtainMapRole[]) {
+              track(texLoader.load(G11_CURTAIN_LINEN_MAPS[role], texture => gate.loaded(role, texture),
+                undefined, gate.failed));
+            }
+          }
           const curtainPanels: InteractiveCurtainHandle['panels'] = [];
           for (const sideSign of [-1, 1]) {
             const closedX = opCx + sideSign * (opW * 0.25);
             const openX = opCx + sideSign * (opW * 0.5 + 0.03);
-            const drape = new THREE.Mesh(drapeGeo, curtainMat);
+            const drape = new THREE.Mesh(drapeGeo, panelMaterial);
             drape.position.set(openX, panelY, curtainZ);
             drape.scale.x = 0.22;
             drape.castShadow = true;
@@ -1601,6 +1768,20 @@ export function buildLowerGfScene(options: {
     }
 
     root.add(segGroup);
+  }
+
+  // Load the two existing rights-cleared local maps once, only if the exact eight
+  // curtains and their closed-panel metric sizes match the pinned plan.
+  if (allCurtainsTrial) {
+    const gate = track(createLgfCurtainLinenGate(allCurtainBindings, curtainMat,
+      G13_LINEN_TILE_M, isMobile ? 1 : maxAnisotropy, track, configureG13LinenTexture,
+      () => !!isDisposed?.(), () => onTextureLoad?.()));
+    if (gate.state === 'pending') {
+      for (const role of Object.keys(G11_CURTAIN_LINEN_MAPS) as CurtainReviewRole[]) {
+        track(texLoader.load(G11_CURTAIN_LINEN_MAPS[role], texture => gate.loaded(role,texture),
+          undefined, gate.failed));
+      }
+    }
   }
 
   // Framed architectural wall art above select solid interior furniture walls
@@ -1687,10 +1868,89 @@ export function buildLowerGfScene(options: {
     });
   }
 
+  // Sozai-selected ambientCG PaintedPlaster017 (CC0 surface photogrammetry).
+  // 1024x512 source has no published physical tile size. 2m x 1m is an
+  // explicit illustrative trial; the existing wall geometry/UVs are untouched.
+  if (g11SozaiPlasterReview && g11SozaiWallMeshes.length === 1) {
+    const wall = g11SozaiWallMeshes[0];
+    const width = wall.geometry.parameters.width;
+    const height = wall.geometry.parameters.height;
+    const base = wallMaterialsByType.type4;
+    const sources = {color:'/review-sozai-plaster/color.webp',normal:'/review-sozai-plaster/normal-gl.webp',roughness:'/review-sozai-plaster/roughness.webp'} as const;
+    const roles = Object.keys(sources) as Array<keyof typeof sources>;
+    const maps = {} as Record<keyof typeof sources, THREE.Texture>;
+    let remaining = roles.length;
+    let failed = false;
+    wall.userData.sozaiPlaster = 'pending';
+    for (const role of roles) {
+      const texture = track(texLoader.load(sources[role], loaded => {
+        if (failed || isDisposed?.()) return;
+        if (loaded.image?.width !== 1024 || loaded.image?.height !== 512) {
+          failed = true;wall.userData.sozaiPlaster = 'fallback';return;
+        }
+        loaded.colorSpace = role === 'color' ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+        loaded.wrapS = loaded.wrapT = THREE.RepeatWrapping;
+        loaded.repeat.set(width / 2, height);
+        loaded.magFilter = THREE.LinearFilter;
+        loaded.minFilter = THREE.LinearMipmapLinearFilter;
+        loaded.generateMipmaps = true;
+        loaded.anisotropy = isMobile ? 1 : Math.min(8,maxAnisotropy);
+        loaded.needsUpdate = true;
+        maps[role] = loaded;
+        if (--remaining !== 0) return;
+        const material = track(base.clone());
+        material.color.setHex(defaultWallColors.type4);
+        material.map=maps.color;material.normalMap=maps.normal;material.roughnessMap=maps.roughness;
+        material.normalScale.set(.12,.12); // subdued scanned paint relief, not eroded stucco
+        material.clippingPlanes=base.clippingPlanes;
+        material.name='G11_Inward_PaintedPlaster017_Review';
+        material.needsUpdate=true;
+        g11SozaiWallMaterial=material;
+        wall.userData.sozaiPlaster = 'ready';
+        restoreG11SozaiWall(g13PlasterWallOverlay);
+        onTextureLoad?.();
+      },undefined,()=>{failed=true;if(!isDisposed?.())wall.userData.sozaiPlaster='fallback'}));
+      texture.name='SozaiPlaster017_'+role;
+    }
+  }
+
   // Exact G13 interior partition: floor and shared wall materials unchanged.
   // No request or UV/material mutation unless opt-in and all three expected
   // segments are structurally verified. Decode failure retains procedural face.
-  if(g13PlasterReview&&g13PlasterBindings.length===G13_PLASTER_SEGMENTS){
+  // Existing admitted PaintedPlaster017 map bytes; keep type1 tint and
+  // continuous face-local metres across the lounge TV wall and door header.
+  for(const unit of scannedTvWallAllowed)if(completeScannedTvWallBindings(unit,scannedTvWallBindings[unit])){
+    const bindings=scannedTvWallBindings[unit];
+    const base=wallMaterialsByType.type1;
+    const gate=createScannedTvWallMapGate(maps=>{
+      if(isDisposed?.())return;
+      const material=track(base.clone());
+      material.color.setHex(defaultWallColors.type1);
+      material.map=maps.color;material.normalMap=maps.normal;material.roughnessMap=maps.roughness;
+      material.normalScale.set(.12,.12);
+      material.clippingPlanes=base.clippingPlanes;
+      material.name=unit.toUpperCase()+'_Lounge_PaintedPlaster017_Review';
+      material.needsUpdate=true;
+      scannedTvWallMaterial[unit]=material;
+      if(!g13PlasterWallOverlay)for(const binding of bindings)setScannedTvWallFace(binding,material);
+      onTextureLoad?.();
+    },()=>!!isDisposed?.());
+    for(const role of Object.keys(SCANNED_TV_WALL_MAPS) as ScannedTvWallRole[]){
+      const texture=track(texLoader.load(SCANNED_TV_WALL_MAPS[role],loaded=>{
+        if(isDisposed?.())return;
+        loaded.colorSpace=role==='color'?THREE.SRGBColorSpace:THREE.NoColorSpace;
+        loaded.wrapS=loaded.wrapT=THREE.RepeatWrapping;
+        loaded.repeat.set(1,1);loaded.offset.set(0,0);loaded.rotation=0;
+        loaded.magFilter=THREE.LinearFilter;loaded.minFilter=THREE.LinearMipmapLinearFilter;
+        loaded.generateMipmaps=true;loaded.anisotropy=isMobile?1:Math.max(1,Math.min(8,maxAnisotropy));
+        loaded.needsUpdate=true;
+        gate.accept(role,loaded);
+      },undefined,()=>gate.fail()));
+      texture.name='ScannedTvWall017_'+role;
+    }
+  }
+
+  if(legacyPlasterAllowed&&g13PlasterBindings.length===G13_PLASTER_SEGMENTS){
     const gate=createG13PlasterMapGate(maps=>{
       if(isDisposed?.())return;
       const base=wallMaterialsByType.type1;
@@ -1720,6 +1980,17 @@ export function buildLowerGfScene(options: {
   const sharedLeafGeo = track(createLeafGeo(0.2, 0.11));
   const sharedSmallLeafGeo = track(createLeafGeo(0.08, 0.045));
 
+  // Identical stock door material and physical-scale UVs permit one reuse-only
+  // shared review clone across the explicitly admitted runs.
+  let lgfSatinDoorMat: THREE.MeshStandardMaterial | undefined;
+  let worktopClearcoat:THREE.MeshPhysicalMaterial|null=null;
+  const pickWorktop=(id:string)=>{
+    if(!useWorktopClearcoat(lgfWorktopClearcoatScope,id,isMobile,isSoftwareGl))return quartzCounterMat;
+    if(!worktopClearcoat){const next=makeWorktopClearcoat(quartzCounterMat);if(next)worktopClearcoat=track(next);}
+    return worktopClearcoat??quartzCounterMat;
+  };
+  const woolRugBindings:RugBinding[]=[];
+  const woolRugScope=g11SozaiRugReview?null:lgfWoolRugScope;
   const buildFurnitureGroup = (f: LowerGfFurnitureDef): THREE.Group => {
     const g = new THREE.Group();
     g.name = `Furn_${f.id}`;
@@ -1838,9 +2109,42 @@ export function buildLowerGfScene(options: {
       return g;
     }
     switch (f.kind) {
-      case 'rug':
-        addPart(createBevelBoxGeo(1, 0.014, 1, 0.03, 0.005), rugMat, 0, 0.008, 0);
+      case 'rug': {
+        const rug=addPart(createBevelBoxGeo(1, 0.014, 1, 0.03, 0.005), rugMat, 0, 0.008, 0);
+        // Preserve the accepted beige diffuse/border pattern and the exact rug
+        // geometry; two data maps from photographic Wool Boucle (Poly Haven CC0).
+        const woolBinding=planRugBinding(woolRugScope,f,rug,rugMat);
+        if(woolBinding)woolRugBindings.push(woolBinding);
+        if(g11SozaiRugReview && !lgfWoolRugScope && f.id==='g11_rug' && f.scale?.[0]===1.8 && f.scale?.[2]===1.75){
+          const tile=[.3148,.3901] as const; // Sozai catalog reported physical tile size in metres
+          const paths={normal:'/review-sozai-rug/normal-gl.jpg',roughness:'/review-sozai-rug/roughness.webp'} as const;
+          const maps={} as Record<keyof typeof paths,THREE.Texture>;
+          let left=2,failed=false;
+          rug.userData.sozaiRug='pending';
+          for(const role of Object.keys(paths) as Array<keyof typeof paths>){
+            const tex=track(texLoader.load(paths[role], loaded=>{
+              if(failed||isDisposed?.())return;
+              if(loaded.image?.width!==1024||loaded.image?.height!==1269){failed=true;rug.userData.sozaiRug='fallback';return;}
+              loaded.colorSpace=THREE.NoColorSpace;
+              loaded.wrapS=loaded.wrapT=THREE.RepeatWrapping;
+              // ExtrudeGeometry top UVs are unscaled local metres; parent has
+              // exactly 1.8 x 1.75 scale. Retain existing UVs and pattern.
+              loaded.repeat.set(1.8/tile[0],1.75/tile[1]);
+              loaded.generateMipmaps=true;loaded.minFilter=THREE.LinearMipmapLinearFilter;loaded.magFilter=THREE.LinearFilter;
+              loaded.anisotropy=isMobile?1:Math.min(8,maxAnisotropy);
+              loaded.needsUpdate=true;maps[role]=loaded;
+              if(--left!==0)return;
+              const material=track(rugMat.clone());material.name='G11_BoucleRug_Review';
+              material.normalMap=maps.normal;material.roughnessMap=maps.roughness;
+              material.normalScale.set(.65,.65);material.clippingPlanes=rugMat.clippingPlanes;
+              material.needsUpdate=true;rug.material=material;
+              rug.userData.sozaiRug='ready';onTextureLoad?.();
+            },undefined,()=>{failed=true;if(!isDisposed?.())rug.userData.sozaiRug='fallback'}));
+            tex.name='SozaiWoolBoucle_'+role;
+          }
+        }
         break;
+      }
 
       case 'sofa': {
         addShadow(2.22, 1.02);
@@ -2258,6 +2562,27 @@ export function buildLowerGfScene(options: {
         const baseSpans = subtractOpenSlots(openSlots);
         const topSpans = subtractOpenSlots(openSlots.filter((s) => s.mode === 'full'));
 
+        // Exact stock door fronts only; legacy G11 south or explicitly selected
+        // G-floor runs. Carcasses, worktops and handles remain unchanged.
+        let satinDoorMat: THREE.MeshStandardMaterial | undefined;
+        const chooseDoorMat = (geo: THREE.BufferGeometry) => {
+          if(g11SatinCabinetReview&&lgfSatinCabinetScope)return kitchenDoorMat;
+          const wide=useLgfSatinCabinet(lgfSatinCabinetScope,f.id);
+          const legacy=useG11SatinCabinet(g11SatinCabinetReview,f.id);
+          if ((!wide&&!legacy) || !validCabinetFrontMetricUv(geo)) return kitchenDoorMat;
+          if (wide&&lgfSatinDoorMat) return lgfSatinDoorMat;
+          if (!satinDoorMat) {
+            satinDoorMat = track(kitchenDoorMat.clone());
+            if(wide)lgfSatinDoorMat=satinDoorMat;
+            const gate = track(createG11SatinCabinetGate(satinDoorMat, isMobile ? 1 : maxAnisotropy,
+              () => !!isDisposed?.(), () => onTextureLoad?.()));
+            for (const role of Object.keys(G11_SATIN_CABINET_MAPS) as CabinetMapRole[]) {
+              track(texLoader.load(G11_SATIN_CABINET_MAPS[role], texture => gate.loaded(role, texture), undefined, gate.fail));
+            }
+          }
+          return satinDoorMat;
+        };
+
         // Base carcass, end cheeks, recessed kickboard & bevelled doors only in non-open spans
         for (const [sa, sb] of baseSpans) {
           const segLen = sb - sa;
@@ -2289,9 +2614,10 @@ export function buildLowerGfScene(options: {
             const doorW = (segLen - 0.03) / doorCount - 0.008;
             for (let di = 0; di < doorCount; di++) {
               const dx = sa + 0.015 + (di + 0.5) * ((segLen - 0.03) / doorCount);
+              const doorGeo = createBevelBoxGeo(doorW, 0.74, 0.022, 0.005, 0.003);
               addPart(
-                createBevelBoxGeo(doorW, 0.74, 0.022, 0.005, 0.003),
-                kitchenDoorMat,
+                doorGeo,
+                chooseDoorMat(doorGeo),
                 dx,
                 0.48,
                 0.305
@@ -2347,7 +2673,7 @@ export function buildLowerGfScene(options: {
                 return geo;
               }
             );
-            addPart(topGeo, quartzCounterMat, topCx, 0.864, 0);
+            addPart(topGeo, pickWorktop(f.id), topCx, 0.864, 0);
 
             // Recessed stainless steel sink basin walls + floor + chrome strainer + mixer tap
             addPart(new THREE.BoxGeometry(0.51, 0.012, 0.38), brushedSteelMat, sinkX, 0.725, 0);
@@ -2390,7 +2716,7 @@ export function buildLowerGfScene(options: {
           } else {
             addPart(
               createBevelBoxGeo(topLen + 0.02, 0.04, 0.65, 0.012, 0.006),
-              quartzCounterMat,
+              pickWorktop(f.id),
               topCx,
               0.88,
               0
@@ -2885,13 +3211,43 @@ export function buildLowerGfScene(options: {
         if(secondBedside)onSecondBedsideReady?.(furn.id);
         const originalCache=gothicOwner(furn.id,'g12')?originalG12PillowCache:gothicOwner(furn.id,'g11')?originalG11PillowCache:undefined;
         if(originalCache&&(gothicOwner(furn.id,'g12')||gothicOwner(furn.id,'g11'))){const owner=furn.id;originalCache.subscribe(owner,parts=>{
-          const apply=(maps:import('./lgfOriginalDuvetPillows').OriginalPillowMaps)=>{if(isDisposed?.())return;const installed=installOriginalDuvetPillows(slotGroup,owner,parts,maps);if(!installed)return;installed.resources.forEach(track);if(clipPlane)attachClipPlaneToRoot(installed.group,clipPlane);onOriginalDuvetPillowsReady?.(owner);onTextureLoad?.();};
+          const apply=(maps:import('./lgfOriginalDuvetPillows').OriginalPillowMaps)=>{if(isDisposed?.())return;const installed=installOriginalDuvetPillows(slotGroup,owner,parts,maps);if(!installed)return;installed.resources.forEach(track);if(clipPlane)attachClipPlaneToRoot(installed.group,clipPlane);onOriginalDuvetPillowsReady?.(owner);onTextureLoad?.();
+            if(g11CottonQuiltReview&&owner==='g11_bed'){
+              const aniso=isMobile?1:maxAnisotropy;let normal:THREE.Texture|null=null,rough:THREE.Texture|null=null,failed=false;
+              const admit=()=>{if(failed||isDisposed?.()||!normal||!rough)return;const cotton=installG11CottonQuilt(slotGroup,installed,normal,rough);if(!cotton)return;track(cotton);onG11CottonQuiltReady?.();onTextureLoad?.();};
+              const fail=()=>{failed=true;};
+              const onRough=(t:THREE.Texture)=>{if(failed||isDisposed?.())return;const clone=cloneG11CottonRoughness(t,aniso);if(!clone){fail();return;}rough=track(clone);admit();};
+              // Reuse decoded authorized G13 quilt roughness when that independent
+              // review is on; otherwise load the same existing CC0 source once.
+              if('quiltRoughness' in maps&&maps.quiltRoughness instanceof THREE.Texture)onRough(maps.quiltRoughness);
+              else track(texLoader.load(G11_QUILT_ROUGH,onRough,undefined,fail));
+              track(texLoader.load(G11_QUILT_NORMAL,t=>{if(failed||isDisposed?.())return;normal=configureG11CottonNormal(t,aniso);if(!normal){fail();return;}admit();},undefined,fail));
+            } else if(g12CottonQuiltReview&&(owner==='g12_bed1'||owner==='g12_bed2')){
+              const id=owner,aniso=isMobile?1:maxAnisotropy;let normal:THREE.Texture|null=null,rough:THREE.Texture|null=null,failed=false;
+              const admit=()=>{if(failed||isDisposed?.()||!normal||!rough)return;const cotton=installG12CottonQuilt(slotGroup,installed,normal,rough,id);if(!cotton)return;track(cotton);onG12CottonQuiltReady?.(id);onTextureLoad?.();};
+              const fail=()=>{failed=true;};
+              const onRough=(t:THREE.Texture)=>{if(failed||isDisposed?.())return;const clone=cloneG12CottonRoughness(t,aniso,id);if(!clone){fail();return;}rough=track(clone);admit();};
+              if('quiltRoughness' in maps&&maps.quiltRoughness instanceof THREE.Texture)onRough(maps.quiltRoughness);
+              else track(texLoader.load(G11_QUILT_ROUGH,onRough,undefined,fail));
+              track(texLoader.load(g12QuiltNormalUrl(id),t=>{if(failed||isDisposed?.())return;normal=configureG12CottonNormal(t,aniso,id);if(!normal){fail();return;}admit();},undefined,fail));
+            }
+          };
           // Reuse exact same decoded atlas maps from accepted G13 bedding when
           // active. With independent G13 rollback only the 3 pillow maps load.
           if(g13PaddedBeddingRelease)paddedMapCache.subscribe(apply);else originalPillowMapCache.subscribe(apply);
         });}
 
           if (g13BlueSofa && furn.id === 'g13_sofa') blueG13DonorSofa(slotGroup, mat=>track(mat));
+          const sofaNormalUpgrade = g11SofaNormalReview && furn.id === 'g11_sofa' ? upgradeG11SofaNormal :
+            g12SofaNormalReview && furn.id === 'g12_sofa' ? upgradeG12SofaNormal : null;
+          if (sofaNormalUpgrade) {
+            void sofaNormalUpgrade(slotGroup, {
+              load: url => texLoader.loadAsync(url),
+              isDisposed: () => !!isDisposed?.(),
+              track: resource => { track(resource); },
+              ownsStockMaterialHooks:ownedRuntimePointStockHooks,
+            }).then(installed => { if (installed && !isDisposed?.()) onTextureLoad?.(); });
+          }
           if(sharedUnitInteractions&&furn.kind==='wardrobe') {
             const leaves=authoredWardrobeLeaves(slotGroup,furn.id);
             if(leaves){wardrobeLeaves.push(...leaves);interactiveMeshes.push(...leaves.map(x=>x.pivot));onUnitWardrobeReady?.(furn.id);}
@@ -3024,6 +3380,27 @@ export function buildLowerGfScene(options: {
       } else {
         mountDonor();
       }
+    }
+  }
+
+  // Exact existing living-room rug cohorts; preserve their original diffuse
+  // and border, original owner scale and all collision/contact geometry.
+  if(completeRugBindings(woolRugScope,woolRugBindings)){
+    const maps:Partial<Record<RugRole,THREE.Texture>>={};let failed=false,committed=false;
+    for(const role of Object.keys(RUG_MAPS) as RugRole[]){
+      track(texLoader.load(RUG_MAPS[role],texture=>{
+        if(failed||committed||isDisposed?.()||maps[role])return;
+        maps[role]=texture;
+        if(!maps.normal||!maps.roughness)return;
+        if(!completeRugBindings(woolRugScope,woolRugBindings)){failed=true;return;}
+        const candidates=woolRugBindings.map(binding=>makeRugReviewMaterial(binding,{normal:maps.normal!,roughness:maps.roughness!},isMobile?1:maxAnisotropy));
+        if(candidates.some(c=>!c)){
+          for(const c of candidates)if(c){c.material.dispose();c.normal.dispose();c.roughness.dispose();}
+          failed=true;return;
+        }
+        for(const c of candidates){if(!c)continue;track(c.material);track(c.normal);track(c.roughness);c.binding.mesh.material=c.material;}
+        committed=true;onTextureLoad?.();
+      },undefined,()=>{if(!committed)failed=true;}));
     }
   }
 
@@ -3643,7 +4020,14 @@ export function buildLowerGfScene(options: {
   }
 
   const setWallTypeOverlay = (enabled: boolean) => {
+    if (g11ScreenMaterial) for (const mesh of g11ScreenMeshes) mesh.material = enabled ? wallMaterialsByType.type3 : g11ScreenMaterial;
     g13PlasterWallOverlay=enabled;
+    restoreG11SozaiWall(enabled);
+    for(const unit of scannedTvWallAllowed){
+      const material=scannedTvWallMaterial[unit],bindings=scannedTvWallBindings[unit];
+      if(material&&completeScannedTvWallBindings(unit,bindings))
+        for(const binding of bindings)setScannedTvWallFace(binding,enabled?null:material);
+    }
     // Architectural wall-type display remains the existing procedural overlay.
     if(g13PlasterMaterial)for(const binding of g13PlasterBindings)setG13PlasterFace(binding,enabled?null:g13PlasterMaterial);
     (Object.keys(wallMaterialsByType) as WallTypeId[]).forEach((wt) => {

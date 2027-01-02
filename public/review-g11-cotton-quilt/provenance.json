@@ -1,0 +1,45 @@
+{
+  "metricMedianPxPerM": 238.70404947,
+  "densityPxPerMQuantiles": [
+    152.0836880314308,
+    228.54524283297343,
+    238.7040494656739,
+    242.93677513091197,
+    260.8527683491693
+  ],
+  "scale": 0.9388200331318196,
+  "tileMetres": [
+    0.291023324,
+    0.280800015
+  ],
+  "repeat": [
+    14.740505366224593,
+    15.277174643735394
+  ],
+  "crop": [
+    0.5625,
+    0.546875,
+    0.4375,
+    0.453125
+  ],
+  "filteredScannerTilePixels": [
+    159,
+    148
+  ],
+  "coveredPixels": 876791,
+  "RNMAngleDegreesMeanMax": [
+    0.33889891102776704,
+    1.102016045858273
+  ],
+  "coveredChangedPixels": 646111,
+  "sourceNormalSHA": "27533a33617689035cf9880803ed19af45550864442734ee9898697933b7319f",
+  "sourcePoplinSHA": "c07f0c6840a866dac7f72c485beecc373bb03d1c05b7b65b855951d62a71765e",
+  "sourcePoplinRoughSHA": "6f352fb18286193a5debda34bbb70d7c2da735b5f54268ec923c1d990a7ae835",
+  "outputSHA": "915c2d1fa890b6a10aa27fc6fc47425fc3add0a4e21ef2462aa9f8d248d6f889",
+  "outputBytes": 620158,
+  "outputPixels": [
+    1024,
+    1024
+  ],
+  "note": "Retain original diffuse atlas and macro fold normal contribution; RNM blends authorized physical-scale Stretch Poplin micro-normal; no geometry deformation or material on protected faces."
+}

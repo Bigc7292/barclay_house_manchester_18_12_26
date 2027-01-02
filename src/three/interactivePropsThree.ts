@@ -401,6 +401,30 @@ export function registerLampInteractiveGroup(opts: {
   group.userData.interactiveId = id;
   group.userData.interactiveLabel = label;
 
+  // Private source-only Lower GF bedside review; never expose through query or UI.
+  const privateLowerGfBedsideArmReview: boolean = true;
+  let lowerGfNonEmitter: THREE.Material | undefined;
+  const exactBedsideOwner = unitId === 'g11' ? id === 'g11_bed_ns_prop_0'
+    : unitId === 'g12' ? (id === 'g12_bed1_ns_prop_0' || id === 'g12_bed2_ns_prop_0')
+    : unitId === 'g13' ? (id === 'g13_bed1_ns_w_prop_0' || id === 'g13_bed1_ns_e_prop_0' || id === 'g13_bed2_ns_prop_0')
+    : false;
+  if (privateLowerGfBedsideArmReview && exactBedsideOwner &&
+      group.name === `AssetSlot_${id}` && group.userData.slotId === id &&
+      group.userData.assetKey === 'bedside_lamp') {
+    const donorMaterials = new Set<THREE.Material>();
+    group.traverse(obj => {
+      const mesh = obj as THREE.Mesh;
+      if (mesh.isMesh && mesh.material) {
+        for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material])) donorMaterials.add(m);
+      }
+    });
+    const body = [...donorMaterials].find(m => m.name === 'desk_lamp_arm_01');
+    const emitter = [...donorMaterials].find(m => m.name === 'desk_lamp_arm_01_light');
+    if (donorMaterials.size === 2 && body instanceof THREE.MeshStandardMaterial &&
+        emitter instanceof THREE.MeshStandardMaterial && body.emissive.getHex() === 0 &&
+        emitter.emissive.getHex() !== 0) lowerGfNonEmitter = body;
+  }
+
   const shadeMaterials: InteractiveLampHandle['shadeMaterials'] = [];
   const clonedCache = new Map<THREE.Material, THREE.MeshStandardMaterial>();
 
@@ -433,7 +457,7 @@ export function registerLampInteractiveGroup(opts: {
         shadeMaterials.push({
           mat: c,
           baseEmissive: c.emissive.getHex() || 0xffbe6b,
-          baseEmissiveIntensity: Math.max(c.emissiveIntensity, isMain ? 2.4 : 0.72),
+          baseEmissiveIntensity: m === lowerGfNonEmitter ? 0 : Math.max(c.emissiveIntensity, isMain ? 2.4 : 0.72),
         });
       }
       return c;

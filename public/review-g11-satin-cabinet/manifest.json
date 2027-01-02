@@ -1,0 +1,72 @@
+{
+  "asset": "Poly Haven Oak Veneer 03",
+  "license": "CC0",
+  "artist": "Jenelle van Heerden",
+  "sourceDoc": "docs/G13_COFFEE_STYLE_REVIEW.md",
+  "tileM": [
+    1,
+    1
+  ],
+  "status": "Veneer-sourced, subtle satin paint-response derivative; not an authentic cabinet scan, no as-built claim. Original charcoal color preserved; no diffuse grain.",
+  "transform": "BOX 2x downsample; normal centered x/y mean and renormalized; roughness 0.90 + 0.07*source linear value; lossless WebP.",
+  "maps": [
+    {
+      "role": "normal",
+      "input": "public/review-g13-coffee/oak_veneer_03_nor_gl_1k.jpg",
+      "inputSha256": "f933166a6a3d3dff1dc671b4b93a3a19598c798b621f65bfe5d9bb37ab437ee4",
+      "inputBytes": 278961,
+      "output": "public/review-g11-satin-cabinet/veneer-micronormal-512.webp",
+      "outputSha256": "4e1fe4fb792901e99911b4826cad90a883b3d7c2307590a3a5cf871bfd47854e",
+      "outputBytes": 109488,
+      "decodedMean": [
+        127.17097854614258,
+        127.73196029663086,
+        255.0
+      ],
+      "decodedStd": [
+        1.0343185927231233,
+        0.8886336492496683,
+        0.0
+      ],
+      "decodedMin": [
+        119,
+        123,
+        255
+      ],
+      "decodedMax": [
+        134,
+        133,
+        255
+      ]
+    },
+    {
+      "role": "roughness",
+      "input": "public/review-g13-coffee/oak_veneer_03_rough_1k.jpg",
+      "inputSha256": "a681ab188a9066528dce5003dd5ddd00070f762101719aefa2172ee7f8a124d0",
+      "inputBytes": 789620,
+      "output": "public/review-g11-satin-cabinet/veneer-satin-roughness-512.webp",
+      "outputSha256": "84239f6294d1375e73d2035d42393a51d91feab9cce961451a7e6ab9745701a5",
+      "outputBytes": 50376,
+      "decodedMean": [
+        238.08617782592773,
+        238.08617782592773,
+        238.08617782592773
+      ],
+      "decodedStd": [
+        0.8551836638210653,
+        0.8551836638210653,
+        0.8551836638210653
+      ],
+      "decodedMin": [
+        237,
+        237,
+        237
+      ],
+      "decodedMax": [
+        246,
+        246,
+        246
+      ]
+    }
+  ]
+}

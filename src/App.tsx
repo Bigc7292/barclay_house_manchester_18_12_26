@@ -1,3 +1,4 @@
+import {createG13FreshGalleryEntry} from './three/g13WalkRuntimePointRelease';
 import {GuidedGalleryHeader, GalleryNavigation} from './components/GuidedGalleryHeader';
 import {GuidedGalleryCatalogue} from './components/GuidedGalleryCatalogue';
 import type {GalleryLiveModel} from './data/guidedGalleryCatalogue';
@@ -234,6 +235,7 @@ export default function App() {
   const initialUrlState = useMemo(() => parseInitialUrlState(), []);
   const [params] = useState(() => new URLSearchParams(location.search));
   const [rendererReleaseSearch] = useState(() => typeof window==='undefined'?'':window.location.search);
+  const g13FreshGalleryEntry=useRef(createG13FreshGalleryEntry()).current;
   const [guidedGallery] = useState(()=>guidedGalleryRequested(location.search));
   const [mapPedestrianReview] = useState(()=>pedestrianReviewRequested(location.search));
   const [custom,setCustom] = useState(params.get('model') !== 'google');
@@ -729,6 +731,7 @@ export default function App() {
     setSectionPanelOpen(false);
     setSectionHeightM(null);
     setSolarHour(null);
+    g13FreshGalleryEntry.clear();
     setViewMode(next);
     if (next === 'interior') setLastInteriorSpace('interior');
     if (next === 'lowergf') {
@@ -747,6 +750,7 @@ export default function App() {
     setInspectMode(false);
     setTourActive(false);
     setTourPlaying(false);
+    g13FreshGalleryEntry.clear();
     setViewMode('interior');
     setLastInteriorSpace('interior');
     setIntPreset(presetKey);
@@ -772,12 +776,13 @@ export default function App() {
         presetKey === 'g13_overview' ||
         presetKey === 'g12_overview' ||
         presetKey === 'g11_overview';
+      g13FreshGalleryEntry.offer(exterior,custom,rendererReleaseSearch,resolvedUnit,presetKey);
       setLgfUnit(resolvedUnit);
       setLgfPreset(presetKey);
       setLgfWalkMode(!isOverview);
       setLgfPresetNonce((n) => n + 1);
     },
-    []
+    [exterior,custom,rendererReleaseSearch,g13FreshGalleryEntry]
   );
 
   const handleOpenPlanFromDrawer = useCallback((spaceId: InteriorSpaceId) => {
@@ -785,6 +790,7 @@ export default function App() {
     setBirdsEyeFlyPlaying(false);
     setMeasureMode(false);
     setInspectMode(false);
+    g13FreshGalleryEntry.clear();
     setViewMode(spaceId);
     setLastInteriorSpace(spaceId);
     if (spaceId === 'lowergf') {
@@ -797,6 +803,7 @@ export default function App() {
   const applyTourStop = useCallback((idx: number) => {
     const stop = GUIDED_TOUR_STOPS[idx];
     if (!stop) return;
+    g13FreshGalleryEntry.clear();
     setTimeOfDay(stop.id==='closing'?'golden':'noon');
     setTourStepIdx(idx);
     setMeasureMode(false);
@@ -1324,6 +1331,8 @@ export default function App() {
         ) : (
           <ThreeLowerGfViewer
             rendererReleaseSearch={rendererReleaseSearch}
+            g13ProjectUnit={custom&&lgfUnit==='g13'}
+            consumeG13FreshGalleryEntry={g13FreshGalleryEntry.consume}
             activePreset={lgfPreset}
             presetNonce={lgfPresetNonce}
             walkMode={lgfWalkMode}

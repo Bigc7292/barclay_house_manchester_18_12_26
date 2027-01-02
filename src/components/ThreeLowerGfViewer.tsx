@@ -1,3 +1,4 @@
+import { publicLowerGfRealismProfile } from '../three/publicLowerGfRealismProfile';
 import {g12DeskTopObbReleased,g12DeskTopWalkBox} from '../utils/g12DeskTopWalkBox';
 import {g12DiningPassageReleased,g12KitchenDiningReleased,g12PlantNookReleased} from '../utils/g12DiningPassageReview';
 import {unifiedOutputBuildAvailable,runUnifiedOutputScope} from 'virtual:bh-output-fixture-guard';
@@ -8,6 +9,7 @@ import {g12WardrobeBodyObbReleased,g12WardrobeBodyWalkBox} from '../utils/g12War
 import {withDeferredMirrorRefresh} from '../three/mirrorPass';
 import {createLowerGfRuntimePointSession} from '../three/lowerGfRuntimePointSession';
 import {resolveLowerGfRendererRelease} from '../three/lowerGfRendererReleasePolicy';
+import {g13WalkRuntimePointReleased,createG13WalkRuntimePointLease} from '../three/g13WalkRuntimePointRelease';
 import {sharedUnitInteractionsRequested,lowerGfInteractionUnit,lowerGfLoungeUnit,lowerGfKitchenUnit,lowerGfSeatUnit,sofaSlotNames,tvSlotNames,chooseDonorSeatApproach,type LowerGfInteractionUnit} from '../utils/sharedUnitInteractions';
 import {releasedInteriorFeature,releasedG13Room} from '../utils/releasedInterior';
 import {g13WardrobeRequested,createWardrobeObstacleCache,wardrobeMeshObstacle,type WardrobeObstacle,wardrobeSweepClear,setWardrobeAngle,wardrobeMaxOpen,type WardrobeSide} from '../three/g13Wardrobe';
@@ -19,7 +21,6 @@ import { g13ModernSofaRequested } from '../three/g13ModernSofa';
 import { g13DarkLinenRequested, g13LinenRequested } from '../three/g13ScannedLinen';
 import { g13CoffeeStyleRequested } from '../three/g13CoffeeStyle';
 import { g13MediaStyleRequested } from '../three/g13MediaStyle';
-import { g13PlasterRequested } from '../three/g13PlasterReview';
 import { g13FridgeRequested, type G13Compartment } from '../three/g13FridgeReview';
 import { releasedOriginalDuvetPillows } from '../three/lgfOriginalDuvetPillows';
 import { releasedSecondBedsideTables } from '../three/lgfSecondBedsideTables';
@@ -92,6 +93,8 @@ const STORAGE_KEY_LGF_MEASURES = 'barclay_measures_lowergf_v1';
 
 interface ThreeLowerGfViewerProps {
   rendererReleaseSearch?: string;
+  g13ProjectUnit?: boolean;
+  consumeG13FreshGalleryEntry?: (preset:string)=>boolean;
   activePreset: LowerGfPresetKey;
   presetNonce: number;
   walkMode: boolean;
@@ -119,6 +122,8 @@ const EYE_OFFSET_M = 1.55;
 
 export function ThreeLowerGfViewer({
   rendererReleaseSearch,
+  g13ProjectUnit=false,
+  consumeG13FreshGalleryEntry,
   activePreset,
   presetNonce,
   walkMode,
@@ -222,6 +227,9 @@ export function ThreeLowerGfViewer({
   sectionHeightRef.current = sectionHeightM;
   const showWallTypesRef = useRef<boolean>(showWallTypes);
   showWallTypesRef.current = showWallTypes;
+  const g13ProjectUnitRef=useRef(g13ProjectUnit);
+  g13ProjectUnitRef.current=g13ProjectUnit;
+  const g13SceneAttempted=useRef(false);
   const activePresetRef = useRef<LowerGfPresetKey>(activePreset);
   activePresetRef.current = activePreset;
   const walkModeRef = useRef<boolean>(walkMode);
@@ -365,12 +373,18 @@ export function ThreeLowerGfViewer({
         releaseVectors=Number(releaseGl.getParameter(releaseGl.MAX_FRAGMENT_UNIFORM_VECTORS));
         releaseKhr=!!releaseGl.getExtension('KHR_parallel_shader_compile');
       }catch{/* unknown capability remains stock */}
-      const rendererRelease=resolveLowerGfRendererRelease(rendererReleaseSearch??window.location.search,{
+      const rendererCapabilities={
         isMobile,isSoftwareGl,uniformVectors:releaseVectors,
         overview:activePresetRef.current==='lgf_all'&&!walkModeRef.current,
         buildAvailable:unifiedOutputBuildAvailable,gpuName:releaseGpu,parallelShaderCompile:releaseKhr,revision:THREE.REVISION,
-      });
-      const runtimePointsTrial=rendererRelease.runtimePoints;
+      };
+      const rendererRelease=resolveLowerGfRendererRelease(rendererReleaseSearch??window.location.search,rendererCapabilities);
+      const g13StandardView=()=>g13ProjectUnitRef.current&&timeOfDayRef.current==='noon'&&solarHourRef.current===null&&sectionHeightRef.current===null&&!showWallTypesRef.current&&!measureModeRef.current&&!inspectModeRef.current;
+      const g13FirstScene=!g13SceneAttempted.current;
+      g13SceneAttempted.current=true;
+      const g13FreshGallery=consumeG13FreshGalleryEntry?.(activePresetRef.current)??false;
+      const g13WalkPointReview=g13FirstScene&&g13WalkRuntimePointReleased(window.location.href,rendererReleaseSearch,rendererCapabilities,activePresetRef.current,walkModeRef.current,g13ProjectUnitRef.current,g13StandardView(),g13FreshGallery);
+      const runtimePointsTrial=rendererRelease.runtimePoints||g13WalkPointReview;
       let runtimePointsTraceKey='',runtimePointsTraceCount=0;
       const runtimePointSession=runtimePointsTrial?createLowerGfRuntimePointSession(notice=>{
         renderer.domElement.dataset.lgfRuntimePoints=notice.status;
@@ -386,7 +400,12 @@ export function ThreeLowerGfViewer({
       },{strictRelease:true}):null;
       if(runtimePointSession)renderer.domElement.dataset.lgfRuntimePoints='requested';
       else renderer.domElement.dataset.lgfRuntimePoints='stock';
-      renderer.domElement.dataset.lgfRendererReleaseReason=rendererRelease.reason;
+      renderer.domElement.dataset.lgfRendererReleaseReason=g13WalkPointReview?'verified-scope G13 Walk point-only release candidate':rendererRelease.reason;
+      const g13WalkLease=createG13WalkRuntimePointLease(g13WalkPointReview,()=>{
+        runtimePointSession?.dispose();
+        renderer.domElement.dataset.lgfRuntimePoints='stock';
+        renderer.domElement.dataset.lgfRendererReleaseReason='G13 Walk lease ended; stock restored';
+      });
       const unifiedOutputTrial=!!runtimePointSession&&rendererRelease.unifiedOutput;
       if(!unifiedOutputTrial)renderer.domElement.dataset.lgfUnifiedOutput='stock';
       let outputNoticeKey='';
@@ -480,7 +499,7 @@ export function ThreeLowerGfViewer({
       !disposed && activePresetRef.current === 'g13_lounge' && walkModeRef.current &&
       g13AssetPriorityReviewRequested(window.location.href);
     let currentMainLightsOn = true;
-    const paddedReady=new Set<string>(),originalDuvetPillowsReady=new Set<string>(),secondBedsideReady=new Set<string>();
+    const paddedReady=new Set<string>(),originalDuvetPillowsReady=new Set<string>(),secondBedsideReady=new Set<string>(),g12CottonQuiltsReady=new Set<string>();
     const originalDuvetPillowsRelease=releasedOriginalDuvetPillows(rendererReleaseSearch??window.location.search);
     const secondBedsideRelease=releasedSecondBedsideTables(rendererReleaseSearch??window.location.search);
     renderer.domElement.dataset.gothicOriginalDuvetPillows=originalDuvetPillowsRelease?'pending':'stock';
@@ -489,6 +508,7 @@ export function ThreeLowerGfViewer({
     renderer.domElement.dataset.g13PaddedBedding=paddedRelease?'pending':'stock';
     const resources: LowerGfSceneResources = buildLowerGfScene({
       getMainLightsOn:()=>currentMainLightsOn,
+      ownedRuntimePointStockHooks:runtimePointSession?.ownsStockMaterialHooks,
       g13GroundingReview: g13GroundingReviewRequested(window.location.search)||releasedInteriorFeature(window.location.search,'g13GroundingReview'),
       ...(g13InitialPriorityActive() ? { g13InitialPriorityActive } : {}),
       g13BlueSofa: releasedInteriorFeature(window.location.search,'g13BlueSofa'),
@@ -497,13 +517,17 @@ export function ThreeLowerGfViewer({
       g13DarkLinenReview: g13DarkLinenRequested(window.location.search, activePresetRef.current),
       g13SoftSofaReview: g13SoftSofaRequested(window.location.search, activePresetRef.current),
       g13SculptedSofaReview: g13SculptedSofaRequested(window.location.search, activePresetRef.current),
-      g13PlasterReview: g13PlasterRequested(window.location.search, activePresetRef.current),
+      // Isolated ground-floor review; restore both false for independent A/B.
+      g11BedScreenPlasterReview: true,
+      lowerGfPlasterSamplingReview: true,
       g13CoffeeStyleReview: g13CoffeeStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13CoffeeStyleReview'),
       g13MediaStyleReview: g13MediaStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13MediaStyleReview'),
       g13WardrobeReview: g13WardrobeRequested(window.location.search,activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13WardrobeReview'),
       g13BedroomStyleReview: g13BedroomStyleRequested(window.location.search, activePresetRef.current)||releasedInteriorFeature(window.location.search,'g13BedroomStyleReview'),
       g13PaddedBeddingRelease:paddedRelease,
       originalDuvetPillowsRelease,
+      onG11CottonQuiltReady:()=>{renderer.domElement.dataset.g11CottonQuiltReview='ready';},
+      onG12CottonQuiltReady:id=>{g12CottonQuiltsReady.add(id);renderer.domElement.dataset.g12CottonQuiltReview=[...g12CottonQuiltsReady].sort().join(',');},
       onOriginalDuvetPillowsReady:id=>{originalDuvetPillowsReady.add(id);renderer.domElement.dataset.gothicOriginalDuvetPillows=[...originalDuvetPillowsReady].sort().join(',');},
       secondBedsideRelease,
       onSecondBedsideReady:id=>{secondBedsideReady.add(id);renderer.domElement.dataset.secondBedsideTables=[...secondBedsideReady].sort().join(',');},
@@ -525,10 +549,11 @@ export function ThreeLowerGfViewer({
       onTextureLoad: requestRenderWhenReady,
       onAsyncAssetLoaded: () => { seatObstacleRevision++; wardrobeObstacleRevision++; requestRenderWhenReady(); },
       isDisposed: () => disposed,
+      ...publicLowerGfRealismProfile(originalDuvetPillowsRelease),
     });
     scene.add(resources.root);
     const runtimePointDraw=(stage:'compile'|'render',draw:()=>void)=>{
-      if(runtimePointSession)runtimePointSession.scope(renderer,scene,camera,resources,stage,draw,unifiedOutputTrial?({materials,reflectors},render)=>runUnifiedOutputScope(renderer,materials,reflectors,render,notice=>{
+      if(runtimePointSession&&(rendererRelease.runtimePoints||g13WalkLease.admitDraw(currentPreset,activePresetRef.current,(fp||flying)&&walkModeRef.current,disposed,g13StandardView())))runtimePointSession.scope(renderer,scene,camera,resources,stage,draw,unifiedOutputTrial?({materials,reflectors},render)=>runUnifiedOutputScope(renderer,materials,reflectors,render,notice=>{
         const key=JSON.stringify(notice);if(key!==outputNoticeKey){outputNoticeKey=key;renderer.domElement.dataset.lgfUnifiedOutput=notice.status;renderer.domElement.dataset.lgfUnifiedOutputStats=key;}
       }):undefined);
       else draw();
@@ -755,7 +780,7 @@ export function ThreeLowerGfViewer({
       if(runtimePointSession)runtimePointDraw('render',()=>withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera)));
       else withDeferredMirrorRefresh(renderer,deferMirrors,()=>renderer.render(scene,camera));
       // This opt-in only marks ready after the actual first renderer return.
-      if(runtimePointSession&&!firstDrawComplete)setReady(true);
+      if(rendererRelease.runtimePoints&&!firstDrawComplete)setReady(true);
       firstDrawComplete=true;
       if(deferMirrors){
         if(mirrorRefreshTimer)window.clearTimeout(mirrorRefreshTimer);
@@ -918,6 +943,8 @@ export function ThreeLowerGfViewer({
       },
     };
 
+    // Local review guard only; never exposed to URLs or UI.
+    const privateDaylightCircuitReview: boolean = true;
     const applyTimeOfDay = (todKey: TimeOfDayKey, customHour: number | null) => {
       const { effectiveKey, elevDeg, azimDeg } = resolveSolarAngleAndKey(todKey, customHour);
       const tod = TIME_OF_DAY_PRESETS[effectiveKey];
@@ -931,21 +958,21 @@ export function ThreeLowerGfViewer({
         -Math.cos(azim) * Math.cos(elev) * dist
       );
       sunLight.color.setHex(tod.sunColor);
-      sunLight.intensity = currentMainLightsOn
+      sunLight.intensity = (privateDaylightCircuitReview || currentMainLightsOn)
         ? profile.sun
         : profile.sun * (effectiveKey === 'night' ? 0.55 : 0.42);
 
       hemi.color.setHex(tod.hemiSky);
       hemi.groundColor.setHex(tod.hemiGround);
-      hemi.intensity = currentMainLightsOn ? profile.hemi : profile.hemi * 0.24;
+      hemi.intensity = (privateDaylightCircuitReview || currentMainLightsOn) ? profile.hemi : profile.hemi * 0.24;
 
-      scene.environmentIntensity = currentMainLightsOn ? profile.env : profile.env * 0.24;
+      scene.environmentIntensity = (privateDaylightCircuitReview || currentMainLightsOn) ? profile.env : profile.env * 0.24;
       (scene.background as THREE.Color).setHex(tod.sceneBg);
       fog.color.setHex(tod.sceneBg);
       renderer.toneMappingExposure = profile.exposure;
 
       fillLight.color.setHex(profile.rectColor);
-      fillLight.intensity = currentMainLightsOn ? profile.fill : profile.fill * 0.22;
+      fillLight.intensity = (privateDaylightCircuitReview || currentMainLightsOn) ? profile.fill : profile.fill * 0.22;
 
       for (const em of resources.emissiveMaterials) {
         em.emissiveIntensity = profile.emissive;
@@ -2138,7 +2165,7 @@ export function ThreeLowerGfViewer({
     }
 
     sceneReady = true;
-    if(!runtimePointSession)setReady(true);
+    if(!rendererRelease.runtimePoints)setReady(true);
     requestRender();
     };
 

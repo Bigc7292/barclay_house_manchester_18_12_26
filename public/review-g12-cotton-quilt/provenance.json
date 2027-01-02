@@ -1,0 +1,80 @@
+{
+  "referenceMetricMedianPxPerM": 238.70404947,
+  "g12Bed2SlotScale": [
+    0.74,
+    1.0,
+    0.95
+  ],
+  "relativeUVStretch": [
+    0.9499912778739839,
+    0.8602606970664953
+  ],
+  "relativeUVStretchQuantiles": [
+    [
+      0.7421153021155263,
+      0.740001109210073
+    ],
+    [
+      0.8921022695761962,
+      0.7404285772605568
+    ],
+    [
+      0.9499912778739839,
+      0.8602606970664953
+    ],
+    [
+      0.9661827920669003,
+      0.9812660105725238
+    ],
+    [
+      0.9999613969660596,
+      0.999913676441034
+    ]
+  ],
+  "referenceRepeats": [
+    14.740505366224593,
+    15.277174643735394
+  ],
+  "densityPxPerMQuantiles": [
+    152.0836880314308,
+    228.54524283297343,
+    238.7040494656739,
+    242.93677513091197,
+    260.8527683491693
+  ],
+  "scale": 0.9388200331318196,
+  "tileMetres": [
+    0.291023324,
+    0.280800015
+  ],
+  "repeat": [
+    14.003351529368016,
+    13.142352908226398
+  ],
+  "crop": [
+    0.5625,
+    0.546875,
+    0.4375,
+    0.453125
+  ],
+  "filteredScannerTilePixels": [
+    167,
+    172
+  ],
+  "coveredPixels": 876791,
+  "RNMAngleDegreesMeanMax": [
+    0.3368424562178089,
+    1.0147977166423259
+  ],
+  "coveredChangedPixels": 641802,
+  "sourceNormalSHA": "27533a33617689035cf9880803ed19af45550864442734ee9898697933b7319f",
+  "sourcePoplinSHA": "c07f0c6840a866dac7f72c485beecc373bb03d1c05b7b65b855951d62a71765e",
+  "sourcePoplinRoughSHA": "6f352fb18286193a5debda34bbb70d7c2da735b5f54268ec923c1d990a7ae835",
+  "outputSHA": "fa5bff741732cf08351db4441f9b208247c55f005915fe34c3603b65574a6f09",
+  "outputBytes": 618082,
+  "outputPixels": [
+    1024,
+    1024
+  ],
+  "note": "Retain original diffuse atlas and macro fold normal contribution; owner-specific RNM uses existing scan and reference metric, with median relative U/V source surface stretch under nonuniform G12 bed2 slot. Illustrative, not surveyed. No geometry deformation or material on protected faces."
+}

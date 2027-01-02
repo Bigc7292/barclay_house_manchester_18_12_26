@@ -1,0 +1,42 @@
+{
+  "source": "Existing Poly Haven CC0 rough_linen derivative, documented in original docs/g13-scanned-linen-manifest.json; illustrative material, not measured curtain.",
+  "transform": "2x BOX downsample; normal remapped to unit RGB vector and losslessly encoded, roughness factor .8+.2*linear source value and losslessly encoded; retain stock diffuse.",
+  "maps": [
+    {
+      "role": "normal",
+      "input": "public/review-g13-linen/rough-linen-nor-gl-1k.webp",
+      "inputBytes": 1850586,
+      "inputSHA256": "85f89b1ce53f5ef51ce6df64d2406002207289dbf026739be44028930c37a905",
+      "output": "public/review-g11-curtain-linen/rough-linen-normal-512.webp",
+      "outputBytes": 337712,
+      "outputSHA256": "21c6c25fd54c8e2dfddbde910c05e5f0f952e5f373072744487d7f9723fcac70",
+      "dimensions": [
+        512,
+        513
+      ],
+      "decodedMean": [
+        127.9658184088694,
+        128.02848212110138,
+        254.72275523879142
+      ]
+    },
+    {
+      "role": "roughness",
+      "input": "public/review-g13-linen/rough-linen-rough-1k.webp",
+      "inputBytes": 881498,
+      "inputSHA256": "1f6bef72767779139b2177e1d09aa13edeccff5214d4e8323b4521aae2b4372c",
+      "output": "public/review-g11-curtain-linen/rough-linen-roughness-512.webp",
+      "outputBytes": 117936,
+      "outputSHA256": "0b4f3393feb30631d527f2ac0b8489030963f99d405bd1dd97d47a6209ee6016",
+      "dimensions": [
+        512,
+        513
+      ],
+      "decodedMean": [
+        240.73603877314815,
+        240.73603877314815,
+        240.73603877314815
+      ]
+    }
+  ]
+}

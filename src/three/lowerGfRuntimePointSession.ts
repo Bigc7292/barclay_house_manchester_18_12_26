@@ -30,7 +30,7 @@ export function expectedRuntimeLightIds(){
 }
 function uniqueSubset(ids:readonly string[],expected:readonly string[]){return ids.length===new Set(ids).size&&ids.every(id=>expected.includes(id));}
 const allowedUnlit=new Set(['MeshBasicMaterial','LineBasicMaterial','LineDashedMaterial','PointsMaterial','SpriteMaterial','MeshDepthMaterial','MeshDistanceMaterial','MeshNormalMaterial','ShadowMaterial']);
-type StandardHook={material:T.MeshStandardMaterial;compile:T.Material['onBeforeCompile'];key:T.Material['customProgramCacheKey'];before:T.Material['onBeforeRender'];keyValue:string;disposeHook:()=>void;patchedCompile?:T.Material['onBeforeCompile'];patchedKey?:T.Material['customProgramCacheKey']};
+type StandardHook={material:T.MeshStandardMaterial;compile:T.Material['onBeforeCompile'];key:T.Material['customProgramCacheKey'];before:T.Material['onBeforeRender'];keyValue:string;disposeHook:()=>void;patchedCompile?:T.Material['onBeforeCompile'];patchedKey?:T.Material['customProgramCacheKey'];patchedBefore?:T.Material['onBeforeRender']};
 type DrawStats={stage:'compile'|'render';duration:number;prepMs:number;pointCount:number;visiblePoints:number;sourcePoints:number;lampIds:string[];tvIds:string[];patchedMaterials:number;programs:number;cameraCount:number};
 export type RuntimePointOutputScope=(inputs:{materials:readonly T.Material[];reflectors:readonly T.Object3D[]},draw:()=>void)=>void;
 export type RuntimePointNotice={status:'active'|'rejected'|'failed';reason?:string;stats?:DrawStats};
@@ -74,7 +74,7 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
    }
    h.before.apply(this,args);
   };
-  h.patchedCompile=material.onBeforeCompile;h.patchedKey=material.customProgramCacheKey;
+  h.patchedCompile=material.onBeforeCompile;h.patchedKey=material.customProgramCacheKey;h.patchedBefore=material.onBeforeRender;
   material.addEventListener('dispose',h.disposeHook);
   material.needsUpdate=true;
  }
@@ -160,5 +160,16 @@ export function createLowerGfRuntimePointSession(report:(notice:RuntimePointNoti
    pointCount:rows.count,visiblePoints:rows.visibleSourceCount,sourcePoints:plan.authored.length, lampIds:plan.lamps,tvIds:plan.tv,patchedMaterials:hooks.size,
    programs:renderer.info.programs?.length??0,cameraCount:cameraIds.size}});
  }
- return {scope,dispose(){enabled=false;restore();},get enabled(){return enabled;}};
+ /** Authoritative local session attestation for late owner material admission only.
+  * Do not accept a cache-key string, a foreign hook or a custom original callback.
+  * The original donor stays owned/restorable; a new stock clone is rescanned on next draw. */
+ function ownsStockMaterialHooks(material:T.MeshStandardMaterial){
+  if(!enabled||inScope)return false;
+  const h=hooks.get(material);
+  return !!h&&h.material===material&&h.compile===T.Material.prototype.onBeforeCompile&&
+   h.key===T.Material.prototype.customProgramCacheKey&&h.before===T.Material.prototype.onBeforeRender&&
+   !!h.patchedCompile&&!!h.patchedKey&&!!h.patchedBefore&&
+   material.onBeforeCompile===h.patchedCompile&&material.customProgramCacheKey===h.patchedKey&&material.onBeforeRender===h.patchedBefore;
+ }
+ return {scope,ownsStockMaterialHooks,dispose(){enabled=false;restore();},get enabled(){return enabled;}};
 }
